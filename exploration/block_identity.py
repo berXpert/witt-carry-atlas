@@ -56,6 +56,15 @@ def check(b):
     assert actual == predicted.expand(), (b, actual, predicted)
     print(f"b={b:+d} through weight 21 verified: {actual}")
 
+    # Fourth coordinate D through weight 27. The sixth input h enters
+    # additively. Compute D-h, then subtract G^3. Since the cube is
+    # undivided, only G through weight 9 contributes modulo three.
+    assert truncate(W, 4, True) == 0 and truncate(C, 14, True) == 0
+    D_minus_h = truncate(-delta(b, 4, x, 27) - delta(b, 3, X, 13), 27, True)
+    gap = truncate(D_minus_h - G**3, 27, True)
+    assert gap == x**27 - v**3, (b, gap)
+    print(f"b={b:+d} through weight 27 verified: D - G^3 - h = {gap}")
+
 
 if __name__ == "__main__":
     if not __debug__:

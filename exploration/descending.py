@@ -86,9 +86,9 @@ def sign(c):
 
 
 def difference_row(y):
-    """Recover y - V(y) using integral ghost congruences through coordinate 4."""
+    """Recover y - V(y) using integral ghost congruences through the last supplied coordinate."""
     size = len(y[0])
-    modulus = 3**5
+    modulus = 3**len(y)
     # Pack nonnegative coefficients. Every convolution coefficient is
     # smaller than this radix, even before reducing the product.
     bits = (size * modulus**2).bit_length()

@@ -55,6 +55,8 @@ $$
 
 If it holds, the ratio increases by 2 each time. The matrix from then on would be the shear $\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$ with both eigenvalues 1. The open problem is to establish the required input bounds for reachable words.
 
+The [fourth-coordinate calculation](fourth-coordinate.md) gives a separate criterion for the second zero and a candidate explanation of its coefficient.
+
 ## A sufficient condition for the odd multiples
 
 **Conditional argument on paper.** Write $r^{(g)}$ for the Witt difference row at gap $g$, with first entries $A_g,B_g,C_g,\ldots$. Let $S$ remove coordinate zero and $[a]$ denote a Teichmüller vector. Then
@@ -68,20 +70,20 @@ Indeed the underlying suffixes satisfy $y_g=[A_g]+V(y_{g+1})$ and $r^{(g)}=y_g-V
 Suppose at gap 2 we know $d_2=e$, $e_2=3e$, the initial coefficient of $B_2$ is $\beta$, and
 
 $$
-\operatorname{ord}r^{(2)}_k>(2k+3)e\quad(k\ge2).
+\operatorname{ord}r^{(2)}_k>(2k+1)e\quad(k\ge2).
 $$
 
 Then the displayed odd-multiple law follows for every later gap. To prove it, maintain the stronger induction hypothesis
 
 $$
-\operatorname{ord}r^{(g)}_k>(2g+2k-1)e\quad(k\ge2).
+\operatorname{ord}r^{(g)}_k>(2g+2k-3)e\quad(k\ge2).
 $$
 
 1. The first coordinate updates by $A_g+B_g$, preserving the term at degree $e$. The second updates by $C_g-A_gB_g(A_g+B_g)$. The product has order $(2g+1)e$ and the same initial coefficient as $B_g$, since the nonzero initial coefficient of $A_g$ squares to 1. The strict bound on $C_g$ makes the minus sign decisive.
 2. In coordinate $k\ge2$, the input $r^{(g)}_{k+1}$ already satisfies the next strict bound. The remaining addition polynomial is homogeneous of weight $3^k$ with weight $3^j$ on coordinate $j$. This follows recursively from the integral Witt ghost identities. Each remaining monomial contains at least one shifted input since adding $[A_g]$ to zero has no higher coordinates.
-3. Pick a shifted factor $r^{(g)}_{j+1}$ of largest index $j<k$ in that monomial. Its order is at least $(2g+2j+1)e$, strictly greater for $j\ge1$. All other factors have weight at most $3^j$ and order at least $e$. There must be at least $3^{k-j}-1\ge2(k-j)$ of them, counting multiplicities. For $j=0$ this last inequality is strict since $k\ge2$. Thus every such monomial has order strictly above $(2g+2k+1)e$, as required.
+3. Pick a shifted factor $r^{(g)}_{j+1}$ of largest index $j<k$ in that monomial. Its order is at least $(2g+2j-1)e$, strictly greater for $j\ge1$. All other factors have weight at most $3^j$ and order at least $e$. There must be at least $3^{k-j}-1\ge2(k-j)$ of them, counting multiplicities. For $j=0$ this last inequality is strict since $k\ge2$. Thus every such monomial has order strictly above $(2g+2k-1)e$, as required.
 
-Only the bounds at $k=2,3$ are needed for gaps through 4. Each additional gap requires one more starting coordinate. The unrestricted starting inequalities and the gap-2 second order and sign are research targets.
+At gap 2 the bounds for $k=2,3$ read $o(C_2)>5e$ and $o(r^{(2)}_3)>7e$, with $o$ denoting order at zero. These are precisely the two bounds needed for gaps through 4. An earlier draft used an unnecessarily strong bound two units of $e$ higher and incorrectly described it as tested. Each additional gap requires one more starting coordinate. The unrestricted starting inequalities and the gap-2 second order and sign are research targets.
 
 ## Finite evidence
 
