@@ -7,6 +7,7 @@ No finite check is a proof of the infinite-family assertions.
 from argparse import ArgumentParser
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 import re
@@ -42,12 +43,38 @@ def families(exe):
     print('constructed second orders', len(tests), 'largest', max(y for w, y in tests))
 
 
-def check(exe, batch):
+def check_threshold(exe, same):
+    """Revisit the equal-sign rises without assuming an upper bound on e₂."""
+    ratios = Counter()
+    probes = []
+    rows = ghosts(exe, [(w+'00', 7*d, 2) for w, d in same])
+    for (w, d), (_, b) in zip(same, rows):
+        h = len(b)-len(b.lstrip('0'))
+        require(h > 5*d, w, d, h)
+        if h > 7*d:
+            ratios['>7'] += 1
+            # E₂ at 9d contributes before the delayed correction.
+            probes.append((w+'000', 9*d, None, False))
+        else:
+            ratios[str(Fraction(h, d))] += 1
+            probes.append((w+'000', h+2*d, 3-int(b[h]), h < 7*d))
+    rows = ghosts(exe, [(w, h, 2) for w, h, _, _ in probes])
+    for (w, h, sign, expected), (_, b) in zip(probes, rows):
+        if sign is None:
+            require(first(b)[0] == h, w, h)
+        else:
+            matches = not b[:h].strip('0') and int(b[h]) == sign
+            require(matches == expected, w, h, sign, expected)
+    return ratios
+
+
+def check(exe, batch, threshold=False):
     # At length <= 7 the first order is bounded by 3^8-1, use a smaller
     # experimental cap and reject any first-order overflow explicitly.
     counts = Counter()
     starts = list(ghosts(exe, [(w, 512, 2) for w in batch]))
     probes = []
+    same = []
     for w, (A, B) in zip(batch, starts):
         d, alpha = first(A)
         require(2*d <= 512, w, d)
@@ -61,6 +88,8 @@ def check(exe, batch):
         else:
             sign = (int(B[e])-alpha) % 3
             kind, h = ('opposite' if sign else 'same'), 5*d
+        if kind == "same":
+            same.append((w, d))
         counts[kind] += 1
         probes.append((w+'0', d, alpha, 3*d, alpha))
         for g in range(2, 5 if sign else 3):
@@ -72,7 +101,8 @@ def check(exe, batch):
             require(first(B) == (h, sign), w, h, sign)
         else:
             require(not B.strip('0'), w, h)
-    return counts, len(probes)
+    ratios = check_threshold(exe, same) if threshold and same else Counter()
+    return counts, len(probes), ratios
 
 
 if __name__ == '__main__':
@@ -80,16 +110,22 @@ if __name__ == '__main__':
     ap.add_argument('ghost', type=Path)
     ap.add_argument('--jobs', type=int, default=1)
     ap.add_argument('--length', type=int, default=6, choices=range(1, 8))
+    ap.add_argument('--threshold', action='store_true',
+                    help='also test the 7d signed step criterion on equal-sign rises')
     args = ap.parse_args()
     exe = args.ghost.resolve()
     labels()
     families(exe)
     words = [''.join(w)+b for n in range(args.length) for w in product('012', repeat=n) for b in '12']
-    counts, probes = Counter(), 0
+    counts, probes, ratios = Counter(), 0, Counter()
     with ThreadPoolExecutor(args.jobs) as pool:
         batches = [words[i:i+16] for i in range(0, len(words), 16)]
-        for groups, n in pool.map(lambda batch: check(exe, batch), batches):
+        for groups, n, seen in pool.map(lambda batch: check(exe, batch, args.threshold), batches):
+            ratios.update(seen)
             counts.update(groups)
             probes += n
     print('unit endings', len(words), 'eligible', sum(counts.values()), dict(counts))
     print('signed zero tests', probes)
+    if args.threshold:
+        require(sum(ratios.values()) == counts['same'])
+        print('equal-sign threshold tests', sum(ratios.values()), 'ratios', dict(ratios))

@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -59,4 +59,4 @@ The [divisibility study](ternary/divisibility/witt-divisibility.md) uses the pai
 
 The [two-unit study](exploration/two-units.md) follows the first of the three possible histories at the insertion barrier. It derives a signed sibling split, isolates the additional term at openings and includes a reproducible search. These arguments await formal review.
 
-The [08.3 handoff](exploration/08-3.md) proposes classifying every second order with the existing degree-15 certificate and arbitrary zero runs. The signed crossing at $5/3$ identifies the stems of the 64 observed insertion survivors in that family.
+[08.3](lean/STATUS.md#milestone-083-results) classifies every second order using the degree-15 certificate and two infinite zero-run families. The [signed crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) detects the two-zero rise at $3e=5d$ and proves the sharp $7d$ continuation test. The association with 64 insertion survivors remains a finite observation.

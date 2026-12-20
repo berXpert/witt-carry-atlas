@@ -62,6 +62,7 @@ The mathematical arguments are research drafts. The table distinguishes general 
 | When do terms cancel? | The run lengths and signs determine whether the predicted leading term survives. | [Run law](ternary/orders/run-law.md) · [Carry analysis](ternary/cancellation/cancellation.md) |
 | Are powers of three missing? | The calculations exclude $3,9,27,81,243,729$ as first orders at every word length. The general statement remains open. | [Classification and exclusions](ternary/pairs/witt-pair-classification.md) |
 | Which ratios can occur? | A proposed construction produces every rational $r\ge1$ when trailing zeros are allowed. | [Argument and finite certificate](ratios/rational/rational-witt.md) |
+| Which second orders occur? | All even integers from 4 and all odd integers from 15, with either second sign possible for each even order. | [Lean classification](lean/STATUS.md#milestone-083-results) |
 | Which pairs can occur? | 903 pairs in $1\le d,e\le243$, representing 328 distinct ratios. | [Table with witnesses](ternary/pairs/attainable-pairs.csv) |
 | Does $e<2d$ force $6\mid e$? | Lean proves this [through 72](lean/STATUS.md#milestone-081-results) for all words and at every order on safe words. The proposed bound through 756 still needs finite certification. | [Analytic proof](lean/STATUS.md#milestone-07-results) · [Divisibility argument](ternary/divisibility/witt-divisibility.md) |
 

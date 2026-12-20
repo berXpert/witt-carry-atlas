@@ -1177,3 +1177,12 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.second_spectrum
 #print axioms WittCarryAtlas.Examples.second_spectrum_e
 #print axioms WittCarryAtlas.Examples.missing_seconds
+#print axioms WittCarryAtlas.Ternary.stateR.two_below
+#print axioms WittCarryAtlas.Ternary.stateR.cross_coeff
+#print axioms WittCarryAtlas.Ternary.stateR.two_equal
+#print axioms WittCarryAtlas.Ternary.stateR.two_rise_iff
+#print axioms WittCarryAtlas.Ternary.stateR.two_high
+#print axioms WittCarryAtlas.Ternary.unitEnd.signed_crossing
+#print axioms WittCarryAtlas.Ternary.stateR.after_two
+#print axioms WittCarryAtlas.Ternary.unitEnd.crossing_gap
+#print axioms WittCarryAtlas.Ternary.stateR.next_signed_iff

@@ -2,7 +2,7 @@
 
 **Research calculation · December 19, 2026**
 
-This note gives an exact membership algorithm for any fixed pair, a complete table through 243, a classification of second orders, and exclusions for first orders. The proofs use finite computations and earlier carry results. They have not been independently reviewed or formalized.
+This note gives an exact membership algorithm for any fixed pair, a complete table through 243, a classification of second orders, and exclusions for first orders. The proofs use finite computations and earlier carry results. The [second-coordinate classification in section 3](../../lean/STATUS.md#milestone-083-results) and the [minimum for 8/7](../../lean/STATUS.md#milestone-082-results) now have Lean proofs. The large paired table and the remaining exclusions in this manuscript have separate verification requirements.
 
 ## 1. Results and scope
 
@@ -47,6 +47,8 @@ In the computed graph, whenever $e<2d$ and $e\le243$, $6\mid e$. This includes p
 For $e=27,81,243$ the graph permits only $d=1$, even checking the overflow first-order label. These second orders cannot pass directly to the next first order because the square starts at degree 2. This explains one obstruction. A cancellation could in principle create a power of three without that power appearing as the previous $e$. An all-exponent proof needs to control that route too.
 
 ## 3. Classification of the second coordinate
+
+The [Lean proof](../../lean/WittCarryAtlas/Examples/SecondSpectrum.lean) uses the certified degree-15 graph for exclusion and constructs the two families below. It works without the larger paired graph or any safety hypothesis. The [signed proof](../../lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) also determines the precise continuation criterion following two zeros.
 
 The finite graph at cutoff 27 excludes $1,2,3,5,7,9,11,13$. It has 191 explored states and 94 states after compression. All larger possibilities follow from two explicit families.
 

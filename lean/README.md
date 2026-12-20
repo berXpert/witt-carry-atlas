@@ -50,6 +50,9 @@ $6\mid e$. The target 756 remains open.
 Milestone 08.2 proves [the minimum multiplier of 9 for 8/7](WittCarryAtlas/Examples/MinimumScale.lean),
 four signed witnesses and the exact safe spectrum in the stated range.
 The all-word multiplier rule uses the 08.1 cutoff only at the final stage.
+Milestone 08.3 classifies the second orders at arbitrary lengths and proves
+the two-zero sign test for $3e=5d$. The [independent signed tests](../exploration/08-3.md#checks)
+use the GMP suffix program.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -98,6 +101,10 @@ open Polynomial WittCarryAtlas
 #check Ternary.safe_scale_spectrum
 #check Examples.minimum_seven_eight
 #check Examples.unique_reduced72
+#check Examples.second_spectrum_e
+#check Examples.even_second_word
+#check Ternary.unitEnd.signed_crossing
+#check Ternary.stateR.next_signed_iff
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
 #check Witt.response_top

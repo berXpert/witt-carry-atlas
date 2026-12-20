@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.2 handoff](exploration/08-2.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.3 handoff](exploration/08-3.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -28,8 +28,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 07 | Exact safe tie spectrum, divisibility before a first exceptional edge and persistent bounds after it. | [Scales](lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) · [Windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean) · [Divisibility](lean/WittCarryAtlas/Ternary/SixDivides.lean) · [First exception](lean/WittCarryAtlas/Ternary/FirstException.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/TieSpectrum.lean) |
 | 08.1 | First exceptional depth at least 24. For all words with $e<2d$, six divides e through 72. | [Cutoff](lean/WittCarryAtlas/Ternary/FiniteCutoff.lean) · [Simulation](lean/WittCarryAtlas/Ternary/FiniteRows.lean) · [Checker](lean/WittCarryAtlas/Ternary/RowChecker.lean) · [Largest certificate](lean/WittCarryAtlas/Ternary/Coverage15.lean) |
 | 08.2 | The first scale of 8/7 is 9. The safe strict band has a multiplier law and an exact three-source spectrum for $3\nmid m$. | [Witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean) · [Minimum](lean/WittCarryAtlas/Examples/MinimumScale.lean) · [Spectrum](lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean) |
+| 08.3 | Exact second-order spectrum, signed zero runs, and sharp continuation criterion after two zeros. | [Spectrum](lean/WittCarryAtlas/Examples/SecondSpectrum.lean) · [Zero tails](lean/WittCarryAtlas/Ternary/ZeroTail.lean) · [Crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 874 public theorems and 207 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 925 public theorems and 213 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -490,6 +491,14 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 
 **Paper argument pending formal review.** For a safe unit-ending p of orders $(2s,3s)$, put $m=3s$ and let b be the first sign of $A(p)$. The [two-unit calculation](exploration/two-units.md) predicts the first difference of $A(p10bb0)$ and $A(p20bb0)$ at exactly $19s$, with sign b times the first sign of $B(p)$. At most one sibling can reach $8m$. In one class the barrier reduces to $d(pab)<4m$. At openings a term of degree $27s/2$ can interfere, with a further test at $13m/2$. The [signed scan](exploration/two_units.py) checked 13,790 parents and found 80 opening branches above this latter threshold. None reached $8m$. The general bound remains open.
 
-## After 08.2 · A signed crossing at the second zero
+## 08.3 · All second orders and the signed crossing
 
-**[08.3 proposal](exploration/08-3.md), pending Lean verification.** The degree-15 certificate already contains the small labels needed for the complete second-order spectrum in the pair manuscript. A common zero-run induction would supply both infinite families. For unit-ending stems with $3e=5d$, the predicted coefficient of B after two zeros at degree $5d$ is the first sign of B minus that of A. Among 64 such stems through length seven the 32 with opposite signs give exactly the 64 earlier $5/3$ insertion survivors, two per stem. This finite count makes no claim about frequencies at greater lengths. The [independent check](exploration/second_orders.py) tested 7,400 signed continuations.
+**[Exact spectrum](lean/WittCarryAtlas/Examples/SecondSpectrum.lean).** The missing positive second orders are exactly $1,2,3,5,7,9,11,13$. The exclusions use only the second labels of the verified degree-15 table. Neither safety nor the full paired classification is required.
+
+**Two explicit families.** The [all-zero words](lean/WittCarryAtlas/Ternary/OddSeconds.lean) of lengths 0, 1 and 2 give signed second orders $(4,-1),(10,-1),(15,1)$. From length two each extra zero adds two and flips the sign. Every $3^j$ from 27 occurs as a second order at first depth one. The missing-power question about first orders remains open. Starting instead with a unit b and repeating 0b gives ties of depths $2,4,8,\ldots$. Positive zero runs realize odd multiples of those depths, and varying b gives **both signs at every even second order from four**.
+
+**[The crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean).** In state R, including every unit ending, suppose $3d\le2e$. Write $\alpha,\beta$ for the lowest A and B coefficients. At two zeros the second order is $\min(3e,5d)$ except when $3e=5d$ and $\alpha=\beta$. At equality the coefficient at $5d$ is $\beta-\alpha$. Opposite signs give $\alpha$, while equal signs force a strict rise of undetermined size.
+
+**A sharp continuation threshold.** Let $e_2,\beta_2$ denote the new second order and sign. The [higher rows](lean/WittCarryAtlas/Ternary/ZeroBounds.lean) vanish below $(2j+5)d$ for $j\ge2$, with coefficient $\alpha$ at $9d$ in row two. The next zero adds $2d$ and reverses the sign **if and only if** $e_2<7d$. Under this bound the same progression persists indefinitely. At $e_2=7d$ the coefficient at $9d$ is $\alpha-\beta_2$, ruling out the predicted sign even if the degree survives.
+
+**Independent experiments.** The [signed checks](exploration/08-3.md#checks) verified 112 explicit constructions and 7,400 continuations. Among 64 stems through length seven on $3e=5d$, the 32 opposite-sign stems correspond to the 64 observed insertion survivors in this family. The 32 equal-sign rises had $e_2/d$ between $46/9$ and $49/9$, all below seven. These finite observations imply neither a universal frequency nor a bound on every rise. The insertion argument remains separate.
