@@ -24,3 +24,30 @@ import WittCarryAtlas
 
 #print axioms WittCarryAtlas.Examples.one_step_rise
 #print axioms WittCarryAtlas.Examples.complete_cancellation
+
+#print axioms WittCarryAtlas.Witt.response
+#print axioms WittCarryAtlas.Witt.map_response
+#print axioms WittCarryAtlas.Witt.coeff_add_of_zero_below
+#print axioms WittCarryAtlas.Witt.response_congr
+#print axioms WittCarryAtlas.Witt.add_teichmuller_coeff_congr
+
+#print axioms WittCarryAtlas.Witt.input
+#print axioms WittCarryAtlas.Witt.input_zero
+#print axioms WittCarryAtlas.Witt.input_interior
+#print axioms WittCarryAtlas.Witt.input_padding
+#print axioms WittCarryAtlas.Witt.input_append_zero
+#print axioms WittCarryAtlas.Witt.input_nil
+#print axioms WittCarryAtlas.Witt.U
+#print axioms WittCarryAtlas.Witt.A
+#print axioms WittCarryAtlas.Witt.B
+#print axioms WittCarryAtlas.Witt.d
+#print axioms WittCarryAtlas.Witt.e
+#print axioms WittCarryAtlas.Witt.d_eq_iff
+#print axioms WittCarryAtlas.Witt.e_eq_iff
+#print axioms WittCarryAtlas.Witt.U_eq_coeff
+#print axioms WittCarryAtlas.Witt.B_eq_sub_coeff
+#print axioms WittCarryAtlas.Witt.response_append
+
+#print axioms WittCarryAtlas.Ternary.response_one
+#print axioms WittCarryAtlas.Ternary.U_nil
+#print axioms WittCarryAtlas.Ternary.d_nil
