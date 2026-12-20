@@ -1,5 +1,7 @@
 # Insertion, the degree-16m coefficient and a period of three
 
+[Follow-up on the two-unit family](two-units.md)
+
 [Original question](insertion.md) · [07 dependencies](tie-spectrum.md) · [Symbolic check](insertion_identity.py) · [Signed scan](insertion_scan.cpp) · [Audit](insertion_audit.py) · [Laurent experiment](insertion_laurent.py)
 
 **Research proof on paper, pending independent review.** This uses the verified results through 07. The conclusions below have not been formalized. The finite tests are independent of the argument. Safety means that no exceptional zero edge has yet been crossed. No assertion that all words are safe is needed here.

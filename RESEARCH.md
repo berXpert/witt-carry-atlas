@@ -56,3 +56,7 @@ The Cantor-set calculation describes a restricted choice of repeated blocks. Den
 The [pair classification](ternary/pairs/witt-pair-classification.md) returns to the integers before reduction. The [first-order table](ternary/pairs/first-orders.csv) records possible and missing values through 287. The [prior calculations](ternary/pairs/prior/) preserve the separate case studies behind the exclusion of 729. Numbers in those archive names can refer to starting weights.
 
 The [divisibility study](ternary/divisibility/witt-divisibility.md) uses the pair graph and an additional symbolic calculation. The [next questions](OPEN-QUESTIONS.md) describe what remains to be shown.
+
+The [two-unit study](exploration/two-units.md) follows the first of the three possible histories at the insertion barrier. It derives a signed sibling split, isolates the additional term at openings and includes a reproducible search. These arguments await formal review.
+
+The [08.3 handoff](exploration/08-3.md) proposes classifying every second order with the existing degree-15 certificate and arbitrary zero runs. The signed crossing at $5/3$ identifies the stems of the 64 observed insertion survivors in that family.

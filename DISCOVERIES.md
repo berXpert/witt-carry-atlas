@@ -485,3 +485,11 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 **Independent experiment.** [Integral ghosts and graph checks](exploration/scale_nine.py) reproduced all four signed witnesses. The experimental graph through degree 243 gave 730 one-zero comparisons, 2,224 double-zero comparisons and 33 eligible pairs, split 11, 17 and 5. These counts do not establish coverage of that graph.
 
 **Separate insertion research.** The [boundary calculation](exploration/insertion-boundary.md) studies the coefficient at degree $16m$ and a period-three Laurent coefficient. All 59,050 signed insertions through prefix length ten agreed with the original first-term prediction. Neither the insertion conjecture nor the large minimized graph is required by the 08.2 proofs.
+
+## Insertion research · Two consecutive units
+
+**Paper argument pending formal review.** For a safe unit-ending p of orders $(2s,3s)$, put $m=3s$ and let b be the first sign of $A(p)$. The [two-unit calculation](exploration/two-units.md) predicts the first difference of $A(p10bb0)$ and $A(p20bb0)$ at exactly $19s$, with sign b times the first sign of $B(p)$. At most one sibling can reach $8m$. In one class the barrier reduces to $d(pab)<4m$. At openings a term of degree $27s/2$ can interfere, with a further test at $13m/2$. The [signed scan](exploration/two_units.py) checked 13,790 parents and found 80 opening branches above this latter threshold. None reached $8m$. The general bound remains open.
+
+## After 08.2 · A signed crossing at the second zero
+
+**[08.3 proposal](exploration/08-3.md), pending Lean verification.** The degree-15 certificate already contains the small labels needed for the complete second-order spectrum in the pair manuscript. A common zero-run induction would supply both infinite families. For unit-ending stems with $3e=5d$, the predicted coefficient of B after two zeros at degree $5d$ is the first sign of B minus that of A. Among 64 such stems through length seven the 32 with opposite signs give exactly the 64 earlier $5/3$ insertion survivors, two per stem. This finite count makes no claim about frequencies at greater lengths. The [independent check](exploration/second_orders.py) tested 7,400 signed continuations.
