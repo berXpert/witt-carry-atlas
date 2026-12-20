@@ -867,3 +867,15 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.stateR.short_open
 #print axioms WittCarryAtlas.Ternary.stateR.short_equal
 #print axioms WittCarryAtlas.Ternary.stateR.rise_open
+#print axioms WittCarryAtlas.Ternary.twoZeros
+#print axioms WittCarryAtlas.Ternary.repeatDepth
+#print axioms WittCarryAtlas.Ternary.repeatMin
+#print axioms WittCarryAtlas.Ternary.exceptionalStep
+#print axioms WittCarryAtlas.Ternary.stateR.two_zero_split
+#print axioms WittCarryAtlas.Ternary.stateR.two_ordinary
+#print axioms WittCarryAtlas.Ternary.stateR.two_boundary
+#print axioms WittCarryAtlas.Ternary.stateR.two_strict
+#print axioms WittCarryAtlas.Ternary.stateR.boundary_min
+#print axioms WittCarryAtlas.Ternary.stateR.two_tests
+#print axioms WittCarryAtlas.Ternary.exceptional_iff
+#print axioms WittCarryAtlas.Ternary.no_exception_iff

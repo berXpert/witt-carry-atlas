@@ -89,3 +89,4 @@ import WittCarryAtlas.Ternary.RunPairs
 import WittCarryAtlas.Ternary.TieCounts
 import WittCarryAtlas.Ternary.TrapRuns
 import WittCarryAtlas.Ternary.GapOpen
+import WittCarryAtlas.Ternary.TwoZeros
