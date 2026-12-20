@@ -51,6 +51,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.3 extension | 05.3c, 04f, 05.2c | [Internal powers](WittCarryAtlas/Ternary/InternalPower.lean) | Source bounds proved, displacement under $2d<3W$ |
 | 05.4a | 05.3a–c | [Quantitative costs and starting windows](WittCarryAtlas/Ternary/RunGaps.lean) | Proved for ternary words |
 | 05.4b | 05.4a, 05.2c, 04f | [Polynomial windows](WittCarryAtlas/Ternary/RunWindows.lean) and [gap](WittCarryAtlas/Ternary/RunBlocks.lean) | Proved for normalized ternary words |
+| 05.4c | 05.4b, 05.3c | [Digit restriction and exclusion of order three](WittCarryAtlas/Ternary/RunPowers.lean) | Proved for normalized ternary words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1455,14 +1456,38 @@ reachability assumptions enter.
 | Gap | `WittCarryAtlas.Ternary.d_gap` | Strict rise implies 8d ≥ 9W | `A_gap`, `A_ne_zero` | Proved for Witt words |
 | Gap | `WittCarryAtlas.Ternary.d_gap_no_pair` | Strict rise without pair implies 6d ≥ 7W and 8d > 9W | `A_gap`, `W_pos` | Proved for Witt words |
 
+### 05.4c · Nonzero digits
+
+[Digit arithmetic](../exploration/05-4.md#precision-and-arithmetic-details).
+Write $m=a+2u$ and $W=2^a3^u$ for the nonzero count and weight.
+A positive power $d=3^k>1$ forces cancellation and $4\mid W$.
+Equality in the gap would require a pair, hence $16\mid W$, contradicting
+oddness of $3^k$. This gives $9\cdot2^a<8\cdot3^{k-u}$.
+Writing $r=k-u$, we have $a\ge2$ and $r\ge2$. For all $r\ge2$,
+$8\cdot3^r\le9\cdot2^{2r-1}$ by induction, including equality at two.
+Thus $a\le2r-2$. This gives the requested count and excludes $k=1$
+without any condition on the number of zeros.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Counting | `WittCarryAtlas.Ternary.nonzeroCount` | Length after removing zeros | `List.filter` | Proved for ternary lists |
+| Counting | `WittCarryAtlas.Ternary.four_dvd_H` | Positive even factor divisible by four | `H_even` | Proved for ternary lists |
+| Counting | `WittCarryAtlas.Ternary.pair_dvd_weight` | Valid blocks containing a pair force 16 dividing weight | `base_weight`, `four_dvd_H` | Proved for ternary lists |
+| Counting | `WittCarryAtlas.Ternary.weight_count` | Simultaneous digit count and weight factorization | `blocks_spec`, `base_weight`, `H_even`, `H_odd` | Proved for ternary lists |
+| Powers | `WittCarryAtlas.Ternary.boundary_pair` | 8d = 9W forces an eligible pair and 16 dividing W | `d_gap_no_pair`, `pair_dvd_weight` | Proved for Witt words |
+| Powers | `WittCarryAtlas.Ternary.rise_four_dvd` | Strict rise forces 4 dividing W | `d_gt_W_iff`, `W_prod`, `four_dvd_H` | Proved for Witt words |
+| Powers | `WittCarryAtlas.Ternary.power_digit_bound` | d = 3^k with k ≥ 1 forces k ≥ 2 and at most 2k−2 nonzero digits | `weight_count`, `rise_four_dvd`, `boundary_pair`, `d_gap` | Proved for Witt words |
+| Powers | `WittCarryAtlas.Ternary.d_ne_three` | No normalized ternary word has order three | `power_digit_bound` | Proved for Witt words |
+| Powers | `WittCarryAtlas.Ternary.d_all_zero` | All-zero words have order one at every length | `d_eq_W_iff`, `runs_all_zero` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1982 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 362 public theorems and 59 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1983 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 370 public theorems and 60 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3107,4 +3132,29 @@ WittCarryAtlas.Ternary.d_gap_no_pair (w : List (ZMod 3)) (hc : ↑(WittCarryAtla
   (hp : ¬WittCarryAtlas.Ternary.hasPair (WittCarryAtlas.Ternary.blocks w)) :
   ↑(7 * WittCarryAtlas.Ternary.W w) ≤ 6 * WittCarryAtlas.Witt.d w ∧
     ↑(9 * WittCarryAtlas.Ternary.W w) < 8 * WittCarryAtlas.Witt.d w
+
+WittCarryAtlas.Ternary.nonzeroCount (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.four_dvd_H {n : ℕ} (h : WittCarryAtlas.Ternary.posEven n) : 4 ∣ WittCarryAtlas.Ternary.H n
+
+WittCarryAtlas.Ternary.pair_dvd_weight {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (hp : WittCarryAtlas.Ternary.hasPair l) : 16 ∣ WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l)
+
+WittCarryAtlas.Ternary.boundary_pair (w : List (ZMod 3))
+  (h : 8 * WittCarryAtlas.Witt.d w = ↑(9 * WittCarryAtlas.Ternary.W w)) :
+  WittCarryAtlas.Ternary.hasPair (WittCarryAtlas.Ternary.blocks w) ∧ 16 ∣ WittCarryAtlas.Ternary.W w
+
+WittCarryAtlas.Ternary.rise_four_dvd (w : List (ZMod 3)) (h : ↑(WittCarryAtlas.Ternary.W w) < WittCarryAtlas.Witt.d w) :
+  4 ∣ WittCarryAtlas.Ternary.W w
+
+WittCarryAtlas.Ternary.weight_count (w : List (ZMod 3)) :
+  ∃ a u,
+    WittCarryAtlas.Ternary.nonzeroCount w = a + 2 * u ∧ WittCarryAtlas.Ternary.W w = 2 ^ a * 3 ^ u ∧ (a = 0 → u = 0)
+
+WittCarryAtlas.Ternary.power_digit_bound (w : List (ZMod 3)) (k : ℕ) (hk : 1 ≤ k)
+  (hd : WittCarryAtlas.Witt.d w = ↑(3 ^ k)) : 2 ≤ k ∧ WittCarryAtlas.Ternary.nonzeroCount w ≤ 2 * k - 2
+
+WittCarryAtlas.Ternary.d_ne_three (w : List (ZMod 3)) : WittCarryAtlas.Witt.d w ≠ 3
+
+WittCarryAtlas.Ternary.d_all_zero (n : ℕ) : WittCarryAtlas.Witt.d (List.replicate n 0) = 1
 ```

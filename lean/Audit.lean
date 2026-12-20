@@ -469,3 +469,12 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.A_gap
 #print axioms WittCarryAtlas.Ternary.d_gap
 #print axioms WittCarryAtlas.Ternary.d_gap_no_pair
+#print axioms WittCarryAtlas.Ternary.nonzeroCount
+#print axioms WittCarryAtlas.Ternary.four_dvd_H
+#print axioms WittCarryAtlas.Ternary.pair_dvd_weight
+#print axioms WittCarryAtlas.Ternary.boundary_pair
+#print axioms WittCarryAtlas.Ternary.rise_four_dvd
+#print axioms WittCarryAtlas.Ternary.weight_count
+#print axioms WittCarryAtlas.Ternary.power_digit_bound
+#print axioms WittCarryAtlas.Ternary.d_ne_three
+#print axioms WittCarryAtlas.Ternary.d_all_zero

@@ -53,3 +53,4 @@ import WittCarryAtlas.Examples.RunLaw
 import WittCarryAtlas.Ternary.RunGaps
 import WittCarryAtlas.Ternary.RunWindows
 import WittCarryAtlas.Ternary.RunBlocks
+import WittCarryAtlas.Ternary.RunPowers
