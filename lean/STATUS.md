@@ -1,8 +1,9 @@
 # Verification status
 
-**[05.2 is proved](#milestone-052-results)**, including the first two
-surviving scalar coefficients for every positive ternary index and both
-signs. The passage to whole runs remains open. [05.1](#milestone-051-results)
+**[05.3 is proved](#milestone-053-results)** for genuine ternary Witt words.
+The signed coefficient at the run weight determines equality or strict rise.
+The size of a rise is left to 05.4. [05.2](#milestone-052-results)
+gives both scalar windows and their sharp endpoints. [05.1](#milestone-051-results)
 proves the residual identities, lift stability and highest terms of the
 whole difference row at every prime. The higher-coordinate order predictions remain open.
 [04f](#milestone-04f-results) covers the original pair. Every normalized
@@ -46,6 +47,8 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.2c | 05.2b | [Run-law cutoffs and sharp two-term windows](WittCarryAtlas/Ternary/ScalarBounds.lean) | Proved for ternary scalar polynomials |
 | 05.3a | 05.1b–c, 05.2a | [Integral substitution](WittCarryAtlas/Witt/Substitution.lean) and [normalized word update](WittCarryAtlas/Ternary/WordRows.lean) | Proved for all primes with ternary specialization |
 | 05.3b | List and natural number arithmetic | [Maximal runs, weights and signed multipliers](WittCarryAtlas/Ternary/Runs.lean) | Proved for ternary lists |
+| 05.3c | 05.3a–b, 05.2c | [Signed run law](WittCarryAtlas/Ternary/RunLaw.lean) and cancellation equivalences | Proved for genuine ternary Witt words |
+| 05.3 extension | 05.3c, 04f, 05.2c | [Internal powers](WittCarryAtlas/Ternary/InternalPower.lean) | Source bounds proved, displacement under $2d<3W$ |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1307,14 +1310,81 @@ always costs strictly more, even at the ends. No quantitative gap is used.
 | Runs | `WittCarryAtlas.Ternary.runSign_append` | Signed fold update | `runSign` | Proved for ternary lists |
 | Runs | `WittCarryAtlas.Ternary.runSign_sq` | Product of squared multipliers | `runSign_append` | Proved for ternary lists |
 
+### 05.3c · The signed coefficient
+
+[The word target](../exploration/05-3.md#053c--carry-only-the-coefficient-at-the-weight)
+follows from a stronger simultaneous induction. Let $P$ be the product
+of the closed weights, $c$ the signed fold on the closed runs and $R$
+the pending run. In the normalized difference ghost at every index $j$,
+all degrees below $P H(\operatorname{length}(R)+j)$ are negligible.
+At this degree the residue is as follows.
+
+* If $R$ is empty it is $c$ for $j=0$ and zero otherwise.
+* Otherwise it is $c^2$ times the run multiplier with parity determined
+  by $\operatorname{length}(R)+j$. Only positions already in $R$
+  contribute to the sum.
+
+This statement uses additive agreement with integer representatives.
+It imposes no integrality on later rational coefficients. At $j=0$,
+reduction gives the actual polynomial $A$. Thus $d\ge W$ and the
+coefficient at $W$ is exactly the signed fold, even when zero.
+Equality is equivalent to every even run surviving. Strict rise is
+equivalent to at least one cancelling even run. [Ten checked examples](WittCarryAtlas/Examples/RunLaw.lean)
+test $W$ and this coefficient. Later orders after cancellation require
+separate proofs or computations.
+
+### Tracked scalar powers
+
+[The optional displacement corollary](../exploration/05-3.md#optional-corollary--where-the-internal-power-can-enter)
+uses $q=3^s$ and $s\ge2$ for the positive second terms. The degree
+inequalities themselves hold at all $s$, for an arbitrary suffix of the
+specified length. The interior polynomial has exact order $M=3q\,d(v)$,
+with $2M\ge3W(w)$. Initially $M=3q$ and $4M\ge9W(w)$.
+Displacement follows under $2d(w)<3W(w)$, hence for every word
+attaining its weight. The statement concerns individual terms.
+Unrestricted displacement, the proposed growth bounds, and the
+missing-power conjecture remain open. No graph data enter the proofs.
+The quantitative run gap is reserved for 05.4. No 05.3 targets remain.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Precision | `WittCarryAtlas.Ternary.AtWeight` | Negligible below m, specified residue at m including zero | `negligible` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.AtWeight.congr` | Transfer across inclusive agreement | `AgreeThrough` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.AtWeight.sub` | Subtract residues at a common bound | `AtWeight` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.AtWeight.lower` | Zero residue at any smaller index | `AtWeight` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.atWeight_rational` | Exact equivalence for integral lifts | `negligible_int`, `le_order_iff` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.AtWeight.comp` | Positive input bound m, scalar bound n, coefficient at mn | `AgreeThrough.comp_zeroLift`, `coeff_mul_of_order_ge` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.scalar_unit_at` | Nonzero digit, any j including zero | `scalarD_even_window`, `scalarD_odd_window` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.scalar_zero_at` | Zero digit at H(j), including j=0 | `scalarD_zero_digit`, `H_lt_pow` | Proved for polynomials |
+| Runs | `WittCarryAtlas.Ternary.runPhase` | Pending run coefficient at arbitrary ghost index | `evenSum` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runPhase_zero` | Index zero recovers the signed fold | `runSign_append` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.pow_H` | Every positive run exponent acts as squaring | `H` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runPhase_append` | Coefficient update for zero-free pending run | `H_split`, `evenSum_append` | Proved for ternary lists |
+| Signed law | `WittCarryAtlas.Ternary.wordGhost_at` | Every normalized row, bound and residue | `wordGhost_append`, `AtWeight.comp`, `runPhase_append`, `H_gap` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.run_law` | Order ≥ W and exact coefficient for every word | `wordGhost_at`, `wordGhost_zero`, `atWeight_rational` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.A_below_W` | All lower coefficients vanish | `run_law`, `le_order_iff` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.coeff_W_zero` | Appending zero preserves the coefficient | `run_law`, `runs_zero` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.coeff_W_run` | Append nonempty run at empty or zero boundary | `run_law`, `runs_run`, `runSign_append` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.coeff_W_sq` | Product over all squared multipliers | `run_law`, `runSign_sq` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.coeff_W_all_zero` | Coefficient −1 at degree one, all lengths | `run_law`, `runs_all_zero`, `W_all_zero` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.d_gt_W_iff` | Strict rise iff some even run cancels | `run_law`, `runs_units`, `lt_order_iff` | Proved for Witt words |
+| Signed law | `WittCarryAtlas.Ternary.d_eq_W_iff` | Equality iff every even run survives | `d_gt_W_iff`, `run_law` | Proved for Witt words |
+| Internal powers | `WittCarryAtlas.Ternary.wordGhost_internal` | Unit, s ≥ 2, two-term update through actual source order | `wordGhost_append`, `scalarD_even_sharp`, `AgreeThrough.comp_zeroLift`, `d_bounds` | Proved for Witt words |
+| Internal powers | `WittCarryAtlas.Ternary.wordGhost_initial` | Initial digit, s ≥ 2, two-term window | `wordGhost_empty`, `scalarD_even_sharp` | Proved for Witt words |
+| Internal powers | `WittCarryAtlas.Ternary.internal_power_bound` | Any suffix of length 2s+1, exact power order and bound | `W_suffix`, `run_law`, `d_eq_natTrailingDegree` | Proved for Witt words |
+| Internal powers | `WittCarryAtlas.Ternary.initial_power_bound` | Length 2s, initial bound | `W_le_H`, `H_even` | Proved for Witt words |
+| Internal powers | `WittCarryAtlas.Ternary.displacement_of_no_cancel` | No cancelling run implies small rise condition | `d_eq_W_iff`, `W_pos` | Proved for Witt words |
+| Displacement | `WittCarryAtlas.Ternary.internal_power_displaced` | Suffix length 2s+1 and 2d < 3W | `internal_power_bound` | Proved under displayed bound |
+| Displacement | `WittCarryAtlas.Ternary.initial_power_displaced` | Length 2s and 2d < 3W | `initial_power_bound` | Proved under displayed bound |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1974 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 305 public theorems and 49 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1979 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 331 public theorems and 51 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -1324,6 +1394,9 @@ always costs strictly more, even at the ends. No quantitative gap is used.
 | [Research checks](../CHECKS.md#fourth-coordinate-and-consecutive-zeros) | All 960 fourth-coordinate and four-zero tests passed. Regenerating `descending.csv` reproduced every byte. |
 | `python3 exploration/scalar_bounds.py` | Both signs, indices 1–15, 52,476 coefficients through the second survivors passed. |
 | [Higher discrepancy checks](../exploration/six-seven.md#reproduction) | `scalar_windows.py` and `six_seven.py --limit 4` passed. The full eight-worker GMP rerun reproduced `six_seven.csv` byte for byte for all 1,040 words. Finite evidence only. |
+| `python3 exploration/run_leading.py` | Through length six, 1,093 words with 278 zero, 404 positive and 411 negative coefficients. The depth-ten GMP run checked 88,573 words with counts 31,730, 28,416 and 28,427 respectively. |
+| `python3 exploration/internal_powers.py` and `power_boundary.py` with GMP for the latter | 1,448 augmented graph states, both local checks, the boundary family through j=9 and both continuation sets passed. Finite evidence only. |
+| Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
 
@@ -2674,4 +2747,120 @@ WittCarryAtlas.Ternary.runSign_append (rs : List (List (ZMod 3))) (R : List (ZMo
 
 WittCarryAtlas.Ternary.runSign_sq (rs : List (List (ZMod 3))) :
   WittCarryAtlas.Ternary.runSign rs ^ 2 = (List.map (fun R => WittCarryAtlas.Ternary.mu R ^ 2) rs).prod
+
+WittCarryAtlas.Ternary.AtWeight (f : Polynomial ℚ) (m : ℕ) (a : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.AtWeight.congr {f g : Polynomial ℚ} {m : ℕ} {a : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.AtWeight f m a) (h : WittCarryAtlas.Witt.AgreeThrough 3 m g f) :
+  WittCarryAtlas.Ternary.AtWeight g m a
+
+WittCarryAtlas.Ternary.AtWeight.sub {f g : Polynomial ℚ} {m : ℕ} {a b : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.AtWeight f m a) (hg : WittCarryAtlas.Ternary.AtWeight g m b) :
+  WittCarryAtlas.Ternary.AtWeight (f - g) m (a - b)
+
+WittCarryAtlas.Ternary.AtWeight.lower {f : Polynomial ℚ} {m n : ℕ} {a : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.AtWeight f m a) (h : n < m) : WittCarryAtlas.Ternary.AtWeight f n 0
+
+WittCarryAtlas.Ternary.atWeight_rational {m : ℕ} {a : ZMod 3} (u : Polynomial ℤ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Witt.rational u) m a ↔
+    ↑m ≤ ((WittCarryAtlas.Witt.reducePoly 3) u).trailingDegree ∧ ((WittCarryAtlas.Witt.reducePoly 3) u).coeff m = a
+
+WittCarryAtlas.Ternary.AtWeight.comp {f : Polynomial ℚ} {m n : ℕ} {a : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.AtWeight f n a) {u : Polynomial (ZMod 3)} (hu : ↑m ≤ u.trailingDegree) (hm : 0 < m) :
+  WittCarryAtlas.Ternary.AtWeight (f.comp (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift u))) (m * n)
+    (a * u.coeff m ^ n)
+
+WittCarryAtlas.Ternary.scalar_unit_at {b : ZMod 3} (hb : b ≠ 0) (j : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.scalarD j (WittCarryAtlas.Ternary.digitLift b))
+    (WittCarryAtlas.Ternary.H (j + 1)) (if j % 2 = 0 then b else -b)
+
+WittCarryAtlas.Ternary.scalar_zero_at (j : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.scalarD j 0) (WittCarryAtlas.Ternary.H j)
+    (if j = 0 then -1 else 0)
+
+WittCarryAtlas.Ternary.runPhase (R : List (ZMod 3)) (c : ZMod 3) (j : ℕ) : ZMod 3
+
+WittCarryAtlas.Ternary.runPhase_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.runPhase (WittCarryAtlas.Ternary.activeRun w)
+      (WittCarryAtlas.Ternary.runSign (WittCarryAtlas.Ternary.closedRuns w)) 0 =
+    WittCarryAtlas.Ternary.runSign (WittCarryAtlas.Ternary.runs w)
+
+WittCarryAtlas.Ternary.pow_H (x : ZMod 3) (j : ℕ) : x ^ WittCarryAtlas.Ternary.H (j + 1) = x ^ 2
+
+WittCarryAtlas.Ternary.runPhase_append (R : List (ZMod 3)) (hR : 0 ∉ R) (c b : ZMod 3) (j : ℕ) :
+  WittCarryAtlas.Ternary.runPhase (R ++ [b]) c j =
+    WittCarryAtlas.Ternary.runPhase R c (j + 1) -
+      if
+          WittCarryAtlas.Ternary.H (R.length + (j + 1)) =
+            WittCarryAtlas.Ternary.H R.length * WittCarryAtlas.Ternary.H (j + 1) then
+        (if j % 2 = 0 then b else -b) * WittCarryAtlas.Ternary.runPhase R c 0 ^ 2
+      else 0
+
+WittCarryAtlas.Ternary.wordGhost_at (w : List (ZMod 3)) (j : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost w j)
+    (WittCarryAtlas.Ternary.closedWeight w * WittCarryAtlas.Ternary.H ((WittCarryAtlas.Ternary.activeRun w).length + j))
+    (WittCarryAtlas.Ternary.runPhase (WittCarryAtlas.Ternary.activeRun w)
+      (WittCarryAtlas.Ternary.runSign (WittCarryAtlas.Ternary.closedRuns w)) j)
+
+WittCarryAtlas.Ternary.run_law (w : List (ZMod 3)) :
+  ↑(WittCarryAtlas.Ternary.W w) ≤ WittCarryAtlas.Witt.d w ∧
+    (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Ternary.W w) =
+      WittCarryAtlas.Ternary.runSign (WittCarryAtlas.Ternary.runs w)
+
+WittCarryAtlas.Ternary.A_below_W (w : List (ZMod 3)) (i : ℕ) :
+  i < WittCarryAtlas.Ternary.W w → (WittCarryAtlas.Witt.A w).coeff i = 0
+
+WittCarryAtlas.Ternary.coeff_W_zero (w : List (ZMod 3)) :
+  (WittCarryAtlas.Witt.A (w ++ [0])).coeff (WittCarryAtlas.Ternary.W (w ++ [0])) =
+    (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Ternary.W w)
+
+WittCarryAtlas.Ternary.coeff_W_run (v R : List (ZMod 3)) (hv : WittCarryAtlas.Ternary.activeRun v = []) (hne : R ≠ [])
+  (hR : 0 ∉ R) :
+  (WittCarryAtlas.Witt.A (v ++ R)).coeff (WittCarryAtlas.Ternary.W (v ++ R)) =
+    WittCarryAtlas.Ternary.mu R * (WittCarryAtlas.Witt.A v).coeff (WittCarryAtlas.Ternary.W v) ^ 2
+
+WittCarryAtlas.Ternary.coeff_W_sq (w : List (ZMod 3)) :
+  (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Ternary.W w) ^ 2 =
+    (List.map (fun R => WittCarryAtlas.Ternary.mu R ^ 2) (WittCarryAtlas.Ternary.runs w)).prod
+
+WittCarryAtlas.Ternary.coeff_W_all_zero (n : ℕ) : (WittCarryAtlas.Witt.A (List.replicate n 0)).coeff 1 = -1
+
+WittCarryAtlas.Ternary.d_gt_W_iff (w : List (ZMod 3)) :
+  ↑(WittCarryAtlas.Ternary.W w) < WittCarryAtlas.Witt.d w ↔
+    ∃ R ∈ WittCarryAtlas.Ternary.runs w, R.length % 2 = 0 ∧ R.headD 0 = WittCarryAtlas.Ternary.evenSum R
+
+WittCarryAtlas.Ternary.d_eq_W_iff (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.d w = ↑(WittCarryAtlas.Ternary.W w) ↔
+    ∀ R ∈ WittCarryAtlas.Ternary.runs w, R.length % 2 = 0 → R.headD 0 ≠ WittCarryAtlas.Ternary.evenSum R
+
+WittCarryAtlas.Ternary.wordGhost_internal (v : List (ZMod 3)) {b : ZMod 3} (hb : b ≠ 0) (s : ℕ) (hs : 2 ≤ s) :
+  have u := WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift (WittCarryAtlas.Witt.A v));
+  WittCarryAtlas.Witt.AgreeThrough 3 (3 * 3 ^ s * (WittCarryAtlas.Witt.A v).natTrailingDegree)
+    (WittCarryAtlas.Ternary.wordGhost (v ++ [b]) (2 * s))
+    (WittCarryAtlas.Ternary.wordGhost v (2 * s + 1) -
+        Polynomial.C ↑(WittCarryAtlas.Ternary.digitLift b) * u ^ (2 * 3 ^ s) +
+      u ^ (3 * 3 ^ s))
+
+WittCarryAtlas.Ternary.wordGhost_initial (s : ℕ) (hs : 2 ≤ s) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (3 * 3 ^ s) (WittCarryAtlas.Ternary.wordGhost [] (2 * s))
+    (-Polynomial.X ^ (2 * 3 ^ s) + Polynomial.X ^ (3 * 3 ^ s))
+
+WittCarryAtlas.Ternary.internal_power_bound (v u : List (ZMod 3)) (s : ℕ) (hu : u.length = 2 * s + 1) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A v ^ (3 * 3 ^ s))
+      (3 * 3 ^ s * (WittCarryAtlas.Witt.A v).natTrailingDegree) ∧
+    3 * WittCarryAtlas.Ternary.W (v ++ u) ≤ 2 * (3 * 3 ^ s * (WittCarryAtlas.Witt.A v).natTrailingDegree)
+
+WittCarryAtlas.Ternary.initial_power_bound (w : List (ZMod 3)) (s : ℕ) (hw : w.length = 2 * s) :
+  9 * WittCarryAtlas.Ternary.W w ≤ 4 * (3 * 3 ^ s)
+
+WittCarryAtlas.Ternary.displacement_of_no_cancel (w : List (ZMod 3))
+  (h : ∀ R ∈ WittCarryAtlas.Ternary.runs w, R.length % 2 = 0 → R.headD 0 ≠ WittCarryAtlas.Ternary.evenSum R) :
+  2 * WittCarryAtlas.Witt.d w < ↑(3 * WittCarryAtlas.Ternary.W w)
+
+WittCarryAtlas.Ternary.internal_power_displaced (v u : List (ZMod 3)) (s : ℕ) (hu : u.length = 2 * s + 1)
+  (h : 2 * WittCarryAtlas.Witt.d (v ++ u) < ↑(3 * WittCarryAtlas.Ternary.W (v ++ u))) :
+  WittCarryAtlas.Witt.d (v ++ u) < (WittCarryAtlas.Witt.A v ^ (3 * 3 ^ s)).trailingDegree
+
+WittCarryAtlas.Ternary.initial_power_displaced (w : List (ZMod 3)) (s : ℕ) (hw : w.length = 2 * s)
+  (h : 2 * WittCarryAtlas.Witt.d w < ↑(3 * WittCarryAtlas.Ternary.W w)) : WittCarryAtlas.Witt.d w < ↑(3 * 3 ^ s)
 ```

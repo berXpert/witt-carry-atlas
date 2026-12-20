@@ -22,6 +22,9 @@ changes of integral lifts and finite positive orders for the entire
 difference row and its two-step discrepancies.
 Milestone 05.2 proves the ternary scalar bounds and the exact first
 two surviving degrees at every positive index for both signs.
+Milestone 05.3 proves the signed run law for normalized ternary words,
+including the cancellation criterion and a bound at every normalized
+ghost index. Tracked internal powers are displaced when $2d<3W$.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

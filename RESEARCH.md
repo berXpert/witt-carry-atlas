@@ -4,11 +4,11 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–05.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–05.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
-[05.2](lean/STATUS.md#milestone-052-results) proves the [first two surviving scalar terms](exploration/scalar-bounds.md) for both signs and every positive index. The exceptional row $r=2$ skips degree 9. Passing from these scalar estimates to the response order of a word still requires the run induction.
+[05.2](lean/STATUS.md#milestone-052-results) proves the [first two surviving scalar terms](exploration/scalar-bounds.md) for both signs and every positive index. The exceptional row $r=2$ skips degree 9. [05.3](lean/STATUS.md#milestone-053-results) proves the signed coefficient at the run weight for every normalized ternary word. An even run cancels exactly when its first digit equals the sum at even positions. Any such run forces strict rise. The quantitative gap remains open in Lean.
 
 The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below.
 

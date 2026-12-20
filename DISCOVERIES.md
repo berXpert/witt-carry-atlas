@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.2 handoff](exploration/05-2.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.3 handoff](exploration/05-3.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -19,8 +19,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 04f | For every prime and word, $A,B$ are nonzero and have finite positive orders. Both highest coefficients are $-1$. | [Nonvanishing](lean/WittCarryAtlas/Witt/Nonvanishing.lean) · [Sibling corollaries](lean/WittCarryAtlas/Ternary/FiniteSiblings.lean) |
 | 05.1 | The normalized residuals are suffix ghosts on actual lifts. Every difference coordinate and two-step discrepancy has finite positive order. | [Residuals](exploration/residuals.md) · [Proof map](lean/STATUS.md#milestone-051-results) |
 | 05.2 | Both ternary scalar cutoffs and the exact second surviving exponents hold for either sign, including the exception at $r=2$. | [Boundary](lean/WittCarryAtlas/Ternary/ScalarCoefficients.lean) · [Sharp bounds](lean/WittCarryAtlas/Ternary/ScalarBounds.lean) |
+| 05.3 | The signed run coefficient and both cancellation equivalences hold for every normalized ternary word. The induction controls every normalized difference ghost. | [Run law](lean/WittCarryAtlas/Ternary/RunLaw.lean) · [Internal powers](lean/WittCarryAtlas/Ternary/InternalPower.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 267 public theorems and 37 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 331 public theorems and 51 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -203,7 +204,7 @@ can be nonzero for independently chosen representatives. It is an
 integral multiple of $p$ for compatible lifts. Higher rational rows may
 have denominators divisible by $p$, so comparisons remain additive.
 
-The run law, spacing argument and reachability estimates remain open in Lean.
+The quantitative run gap, spacing argument and reachability estimates remain open in Lean.
 
 ## From verified residuals to scalar estimates
 
@@ -231,10 +232,57 @@ The independent test passed on 52,476 positive-degree coefficients
 across both signs and indices 1–15. The theorems cover every positive
 index. In particular the powers $27,81,243,\ldots$ occur as **second
 scalar exponents**. Whether a given power occurs as the first order
-$d(w)$ of a normalized Witt word remains a separate question. The next
-step is 05.3, where substitution and interaction of runs must be justified.
+$d(w)$ of a normalized Witt word remains a separate question. The signed run law below detects exactly when the predicted first degree is lost.
+
+## A signed coefficient for every normalized ghost
+
+**Proved in [05.3](lean/STATUS.md#milestone-053-results).** Read the
+maximal nonzero runs in order. Start with $c=-1$ and replace $c$ by
+$\mu(R)c^2$ for each run $R$. For odd length $\mu$ is minus the first
+digit. For even length it is the first digit minus the sum of the
+one-based even positions. All coefficients below $W$ vanish and
+$[X^W]A(w)=c$. Thus $d=W$ exactly when every even run survives.
+The coefficient can be zero. The run `11` cancels, `111` has one odd
+run and survives, and in `1101` the zero fixes the cancelled run.
+
+The proof obtains more information without unrolling the whole word.
+Let $P$ and $c$ be the weight and signed coefficient of the runs already
+closed by zeros. Let $R$ be the remaining suffix, of length $L$.
+[`wordGhost_at`](lean/WittCarryAtlas/Ternary/RunLaw.lean) controls
+**every** normalized difference ghost $j$ at $P H(L+j)$. Earlier
+coefficients lie in $3\mathbb Z_{(3)}$. If $L>0$, the residue at the
+bound is $\mu(R)c^2$ with the parity test changed to $L+j$ and the
+sum still taken over the existing digits. If $L=0$, the residue is
+$c$ at index zero and zero at all higher indices. These are statements
+about normalized ghosts. Higher Witt coordinates require separate
+control of the divided powers.
+
+A nonzero digit ties the previous contribution only at the start of
+a run or at an odd/odd split. In the latter case the earlier odd
+multiplier squares to one. At a zero the previous higher ghost falls
+strictly beyond the new bound. This explains why no estimate of the
+size of an earlier cancellation is needed. The independent ghost test
+matched all 88,573 predictions through length ten, with 31,730 zero
+coefficients. The proof has no length limit.
 
 ## When a power occurs inside a carry
+
+**Proved bounds and conditional displacement.** For $s\ge2$ and
+$q=3^s$, the scalar update at an interior unit after $v$ with $2s$
+digits remaining includes $+A(v)^{3q}$ after reduction of this term.
+Its order $M=3q\,d(v)$ satisfies $2M\ge3W$. The analogous initial
+source is $+X^{3q}$ with $4M\ge9W$. Hence $2d<3W$ suffices for both
+sources to arrive strictly after the first response. This includes
+every word attaining its weight. Other terms can contribute to the
+same degree.
+
+**Consequence for the proposed boundary family.** In $2(02)^j111$
+the $j$ singleton runs precede `2111`, whose multiplier is $2-1-1=0$.
+Thus $W=12\cdot2^j=6x$ for $x=2^{j+1}$ and the signed law forces
+$d>W$. If the proposed formula $d=9x-3$ holds for every $j$, then
+$2d=3W-6$. The family would approach the sufficient threshold from
+below. This observation does not prove the proposed order formula
+or sharpness for an individual source.
 
 **Finite evidence and a conditional reduction.** The [internal power experiment](exploration/internal-powers.md) tested 797,161 normalized ternary words through interior length 12. All 2,657,205 tracked second terms of the even scalar rows arrived after the first response. The coefficients themselves can survive, vanish or change sign. The existing graph gives displacement for arbitrary lengths when the substituted source degree is at most 243.
 

@@ -45,3 +45,8 @@ import WittCarryAtlas.Ternary.ScalarBounds
 import WittCarryAtlas.Witt.Substitution
 import WittCarryAtlas.Ternary.WordRows
 import WittCarryAtlas.Ternary.Runs
+import WittCarryAtlas.Ternary.RowPrecision
+import WittCarryAtlas.Ternary.RunPhase
+import WittCarryAtlas.Ternary.RunLaw
+import WittCarryAtlas.Ternary.InternalPower
+import WittCarryAtlas.Examples.RunLaw
