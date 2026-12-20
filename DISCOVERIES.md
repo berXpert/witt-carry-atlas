@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.1 handoff](exploration/05-1.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.2 handoff](exploration/05-2.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -204,3 +204,9 @@ have denominators divisible by $p$, so comparisons remain additive.
 
 The next dependency is the scalar coefficient estimates of 05.2.
 The run law, spacing argument and reachability estimates remain open in Lean.
+
+## From verified residuals to scalar estimates
+
+**Finite evidence and conditional derivations.** The [sixth and seventh discrepancies](exploration/six-seven.md) were checked on 1,040 descending words. With $e=o(B)$ and $c=o(C)$ the sixth starts at $18e+3c$ with coefficient $-C_c$. The seventh starts at $81e/2$ with the same initial coefficient as the fourth discrepancy. The stronger sixth-coordinate formula passed through degree $30e$. The general hypotheses on reachable prefixes remain unresolved.
+
+**05.2 proposal.** The [scalar calculation](exploration/scalar-bounds.md) uses the verified normalization from 05.1. It predicts the first two surviving terms of $F_{r+1}-F_r$ for either ternary sign. The even row $r=2$ skips degree 9 and reaches degree 10. Later positive even rows have a second scalar exponent $3^{r/2+1}$. This is distinct from the question of which first orders occur at a word. Both signs passed the exact check through row 15. The [Lean assignment](exploration/05-2.md) prioritizes the bounds needed by the run law.

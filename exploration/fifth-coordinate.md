@@ -63,6 +63,8 @@ The additional run revisited all 2,624 length-ten paths for which the saved grap
 
 ## A separate sixth-coordinate observation
 
+[Follow-up on 1,040 words](six-seven.md) gives a conditional derivation and tests the seventh coordinate.
+
 For the 214 words from the original selection with $e\le48$, let $F$ be the next coordinate and $c=o(C)$. The sample satisfied
 
 $$

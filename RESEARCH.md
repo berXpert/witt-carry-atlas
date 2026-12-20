@@ -6,7 +6,9 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 The [discovery log](DISCOVERIES.md) connects milestones 01–05.1 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
-The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md) and [fifth](exploration/fifth-coordinate.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
+The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
+
+The [05.2 handoff](exploration/05-2.md) turns to the [first two surviving scalar terms](exploration/scalar-bounds.md). These estimates control how an individual digit contributes to the carry recurrence.
 
 ## 1. From families to carry rules
 

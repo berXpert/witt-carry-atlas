@@ -97,3 +97,15 @@ python3 exploration/row_checks.py
 ~~~
 
 The symbolic test now reaches weight 54. The [full sample instructions](exploration/fifth-coordinate.md#reproduce-the-checks) cover 960 recorded words, 80 additional descents and a separate 214-word probe. The [small integral checks](exploration/residuals.md#small-full-degree-checks) compare complete polynomials for primes 2, 3 and 5. They are independent of the Lean audit.
+
+## Ternary coefficients after 05.1
+
+Run these checks from the root with assertions enabled.
+
+~~~sh
+python3 exploration/scalar_bounds.py
+python3 exploration/scalar_windows.py
+python3 exploration/six_seven.py --limit 4
+~~~
+
+The [05.2 scalar test](exploration/scalar-bounds.md) checks the first two surviving terms at each index from 1 through 15, for each sign. The second command checks a different comparison involving the substitution $Z\mapsto Z^3$. The [full sixth- and seventh-coordinate instructions](exploration/six-seven.md#reproduction) include the optional accelerator and byte-for-byte reproduction of the 1,040-word CSV.
