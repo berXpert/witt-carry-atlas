@@ -65,6 +65,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.5d | 05.5a, 05.5c | [Returning blocks](WittCarryAtlas/Ternary/OpposedLoops.lean), [index construction](WittCarryAtlas/Ternary/OpposedIndices.lean) | Both families at every positive index |
 | 05.5 corollary | 05.4–05.5 | [Strict power gap](WittCarryAtlas/Ternary/PowerGap.lean) | Proved |
 | 06.1a | 05.1, 05.2 | [Sharp tripling](WittCarryAtlas/Ternary/ScalarTripling.lean) | Proved for scalar polynomials |
+| 06.1b | 05.1–05.3, 05.5b, 06.1a | [Row agreement](WittCarryAtlas/Ternary/RowAgreement.lean) and [updates](WittCarryAtlas/Ternary/RowUpdates.lean) | Proved for genuine ternary rows |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1780,14 +1781,89 @@ A shorter proof of the [proposed table](../exploration/tripling.md) isolates the
 | ScalarTripling | `WittCarryAtlas.Ternary.tripling_zero_digit` | Zero digit through first failure, exact rational coefficient | `scalarD_zero_digit` | Proved for scalars |
 | ScalarTripling | `WittCarryAtlas.Ternary.tripling_zero_digit_sharp` | Non-negligible zero-digit endpoint | `tripling_zero_digit`, `negligible_int` | Proved for scalars |
 
+### 06.1b · Normalized carry rows
+
+`depth w` is the natural first order, finite and positive by 04f. `row_zero_iff` identifies row zero with A for signed tests at any degree. `row_one_iff` identifies row one with B strictly below $3d$. `lift_tripling` transports the full scalar agreement for any input of order at least m through every $N<L_jm$, using a zero-preserving integral lift. The change from cubing to tripling the variable takes place inside a divided difference by lift stability. All comparisons remain additive over rationals.
+
+For parity index k, `marks f s h a` tests the coefficient at $h3^k$ with lower vanishing for every $k\ge s$. `aligned` requires one common nonzero residue. `above f s t` means strict order above $t/3$ after normalization by $3^k$. It also covers infinite order. `windows w s r u` compares adjacent even rows from index s and odd rows from index one, through actual degrees $r4^{k-1}$ and $u4^{k-1}$ respectively. `wideOdd` includes index zero. The update API handles subtraction at ties as well as strict dominance. The initial strict bounds are $4/3$ for positive evens and $8/3$ for all odds.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| OpposedStart | `WittCarryAtlas.Ternary.ghost_one_B_of_van` | Any input order bound m, below 3m | `normalized_shift`, `scaled_pow_congr` | Proved for Witt words |
+| RowAgreement | `WittCarryAtlas.Ternary.depth` | Finite first order | `natTrailingDegree` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.depth_pos` | All words | `d_bounds` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.depth_first` | Signed first term | `A_ne_zero`, `d_eq_natTrailingDegree` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.ghost_B_below` | Actual order cutoff | `ghost_one_B_of_van` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.AtWeight.via` | Transfer signed test through field representative | `atWeight_rational`, `negligible_int` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.row_zero_iff` | Unrestricted signed coefficient test | `AtWeight.via`, `Through.start` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.row_one_iff` | Signed test below 3d | `AtWeight.via`, `ghost_B_below` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.cutoff` | First scalar discrepancy by digit | `triplingLimit` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.cutoff_pos` | All indices and digits | `cutoff` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.scalar_cut` | Below cutoff including zero digit | `scalar_tripling`, `tripling_zero_digit` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.expand_cube` | Tripling exponents in the ternary field | `map_frobenius_expand` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.lift_tripling` | Any field input with lower order bound and zero-preserving lift | `AgreeThrough.comp_zeroLift`, `carryF_congr`, `expand_cube` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.rowAgree` | Same parity comparison through actual degree | `wordGhost`, `AgreeThrough` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.rowAgree.mono` | Weaken cutoff | `AgreeThrough.mono` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.expand_agree` | Tripling the variable preserves agreement | `coeff_expand` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.rowAgree.shift` | Transfer to appended digit at permitted cutoff | `lift_tripling`, `wordGhost_append`, `expand_agree` | Proved |
+| RowAgreement | `WittCarryAtlas.Ternary.rowAgree.initial` | Initial comparison in both scalar windows | `scalar_cut`, `wordGhost_empty` | Proved |
+| RowWindows | `WittCarryAtlas.Ternary.evenRows` | Parity zero | `wordGhost` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.oddRows` | Parity one | `wordGhost` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.windows` | Two inclusive comparisons with separate starts | `rowAgree` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.windows.shift` | Bounded changes of both cutoff parameters | `rowAgree.shift`, `tripling_spacing_bound` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.windows.initial` | Empty word, starts at one | `rowAgree.initial` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.wideOdd` | All odd comparisons including index zero | `rowAgree` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.windows.to_wideOdd` | Shift at zero when 4h < 3d | `rowAgree.shift` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.AtWeight.expand_three` | Signed test with tripled degree | `coeff_expand` | Proved for Witt rows |
+| RowWindows | `WittCarryAtlas.Ternary.wideOdd.unit` | Propagate a row-zero test through 4h after a unit | `AtWeight.expand_three`, `rowAgree.shift`, `tripling_parity_bound` | Proved for Witt rows |
+| RowFamilies | `WittCarryAtlas.Ternary.marks` | Signed family at normalized integer h | `AtWeight` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned` | Unit signed family | `marks` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above` | Strict normalized bound in thirds | `AtWeight` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.nextRow` | Index shift by one | `Nat` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.marks.low` | Strictly smaller cuts | `AtWeight.lower` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned.low` | Weaken alignment | `marks.low` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.marks.cancel` | Zero residue gives strict rise | `AtWeight.lower` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.marks.dichotomy` | Alignment or strict rise | `marks.cancel` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.atMark` | Vanishing test | `above` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.cut` | Weaken normalized threshold | `above` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.tail` | Restrict to positive indices | `above` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned.tail` | Restrict alignment | `aligned` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned.next` | Triple normalized leading degree | `aligned` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.next` | Triple strict bound | `above` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned.depth_eq` | Read exact first order | `row_zero_iff` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.depth_lt` | Read strict first-order bound | `depth_first`, `row_zero_iff` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.aligned.B_first` | Transfer below 3d | `row_one_iff` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.above.B_zero` | Vanishing below 3d in range | `row_one_iff` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update` | Additive subtraction of two families | `AgreeThrough` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.test` | Signed subtraction | `AtWeight.sub` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.left` | Left dominates | `update.test` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.right` | Right dominates | `update.test` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.tie` | Equal leading degrees | `marks.dichotomy` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.high` | Common strict lower bound | `AtWeight.sub` | Proved |
+| RowFamilies | `WittCarryAtlas.Ternary.update.lower` | Two aligned terms above cutoff | `update.high` | Proved |
+| RowUpdates | `WittCarryAtlas.Ternary.evenCost` | Even scalar term before subtraction | `delta` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.oddCost` | Odd scalar term before subtraction | `delta` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.even_update` | Every digit | `wordGhost_append` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.odd_update` | Every digit with shifted even index | `wordGhost_append` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.unit_even_cost` | Unit, signed term at 2d | `scalar_unit_at`, `AtWeight.comp` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.unit_odd_cost` | Unit, signed term at 4d | `scalar_unit_at`, `AtWeight.comp` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.zero_cost_low` | Below the exact monomial threshold | `scalarD_zero_digit`, `AgreeThrough.comp_zeroLift` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.zero_even_cost` | Positive even indices below 3d | `zero_cost_low` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.zero_odd_cost` | All odd indices below 3d | `zero_cost_low` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.zero_depth_eq` | Row one vanishes through d | `row_zero_iff`, `scalar_zero_at` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.zero_depth_gt` | Both terms above threshold | `row_zero_iff`, `zero_cost_low` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.initial_even` | Strictly above 4/3 for positive indices | `wordGhost_empty`, `scalar_unit_at` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.initial_odd` | Strictly above 8/3 | `wordGhost_empty`, `scalar_unit_at` | Proved for Witt rows |
+| RowUpdates | `WittCarryAtlas.Ternary.initial_depth` | Empty word | `d_all_zero` | Proved for Witt rows |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2006 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 514 public theorems and 107 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2010 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 566 public theorems and 121 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4272,4 +4348,212 @@ WittCarryAtlas.Ternary.tripling_zero_digit (j : ℕ) {i : ℕ} (hi : i ≤ 3 ^ (
 
 WittCarryAtlas.Ternary.tripling_zero_digit_sharp (j : ℕ) :
   (WittCarryAtlas.Ternary.triplingDelta j 0).coeff (3 ^ (j + 1)) ∉ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.ghost_one_B_of_van (w : List (ZMod 3)) {N m : ℕ}
+  (hv : WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w) m) (hn : N < 3 * m) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w 1) (WittCarryAtlas.Witt.B w)
+
+WittCarryAtlas.Ternary.depth (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.depth_pos (w : List (ZMod 3)) : 0 < WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.depth_first (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Ternary.depth w)
+    ((WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Ternary.depth w))
+
+WittCarryAtlas.Ternary.ghost_B_below {w : List (ZMod 3)} {N : ℕ} (h : N < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w 1) (WittCarryAtlas.Witt.B w)
+
+WittCarryAtlas.Ternary.AtWeight.via {a : ZMod 3} {n : ℕ} {f : Polynomial ℚ} {x : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Through n f x) :
+  WittCarryAtlas.Ternary.AtWeight f n a ↔ WittCarryAtlas.Ternary.Van x n ∧ x.coeff n = a
+
+WittCarryAtlas.Ternary.row_zero_iff {w : List (ZMod 3)} {a : ZMod 3} {n : ℕ} :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost w 0) n a ↔
+    WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w) n ∧ (WittCarryAtlas.Witt.A w).coeff n = a
+
+WittCarryAtlas.Ternary.row_one_iff {w : List (ZMod 3)} {a : ZMod 3} {n : ℕ}
+  (hn : n < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost w 1) n a ↔
+    WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B w) n ∧ (WittCarryAtlas.Witt.B w).coeff n = a
+
+WittCarryAtlas.Ternary.cutoff (b : ZMod 3) (j : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.cutoff_pos (b : ZMod 3) (j : ℕ) : 0 < WittCarryAtlas.Ternary.cutoff b j
+
+WittCarryAtlas.Ternary.scalar_cut {b : ZMod 3} {N j : ℕ} (hn : N < WittCarryAtlas.Ternary.cutoff b j) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N (WittCarryAtlas.Ternary.scalarD (j + 2) (WittCarryAtlas.Ternary.digitLift b))
+    ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD j (WittCarryAtlas.Ternary.digitLift b)))
+
+WittCarryAtlas.Ternary.expand_cube (x : Polynomial (ZMod 3)) : (Polynomial.expand (ZMod 3) 3) x = x ^ 3
+
+WittCarryAtlas.Ternary.lift_tripling {b : ZMod 3} {N j m : ℕ} {u : Polynomial (ZMod 3)}
+  (hv : WittCarryAtlas.Ternary.Van u m) (hn : N < WittCarryAtlas.Ternary.cutoff b j * m) :
+  have r := WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift u);
+  WittCarryAtlas.Witt.AgreeThrough 3 N
+    ((WittCarryAtlas.Ternary.scalarD (j + 2) (WittCarryAtlas.Ternary.digitLift b)).comp r)
+    ((Polynomial.expand ℚ 3) ((WittCarryAtlas.Ternary.scalarD j (WittCarryAtlas.Ternary.digitLift b)).comp r))
+
+WittCarryAtlas.Ternary.rowAgree (w : List (ZMod 3)) (j N : ℕ) : Prop
+
+WittCarryAtlas.Ternary.rowAgree.mono {w : List (ZMod 3)} {j n m : ℕ} (h : WittCarryAtlas.Ternary.rowAgree w j n)
+  (hm : m ≤ n) : WittCarryAtlas.Ternary.rowAgree w j m
+
+WittCarryAtlas.Ternary.expand_agree {N : ℕ} {f g : Polynomial ℚ} (h : WittCarryAtlas.Witt.AgreeThrough 3 N f g) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N ((Polynomial.expand ℚ 3) f) ((Polynomial.expand ℚ 3) g)
+
+WittCarryAtlas.Ternary.rowAgree.shift {w : List (ZMod 3)} {b : ZMod 3} {N j : ℕ}
+  (h : WittCarryAtlas.Ternary.rowAgree w (j + 1) N)
+  (hn : N < WittCarryAtlas.Ternary.cutoff b j * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.rowAgree (w ++ [b]) j N
+
+WittCarryAtlas.Ternary.rowAgree.initial {N j : ℕ} (hu : N < WittCarryAtlas.Ternary.triplingLimit j)
+  (hz : N < 3 ^ (j + 1)) : WittCarryAtlas.Ternary.rowAgree [] j N
+
+WittCarryAtlas.Ternary.evenRows (w : List (ZMod 3)) (k : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.oddRows (w : List (ZMod 3)) (k : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.windows (w : List (ZMod 3)) (s r u : ℕ) : Prop
+
+WittCarryAtlas.Ternary.windows.shift {w : List (ZMod 3)} {b : ZMod 3} {s t n m r u : ℕ}
+  (ha : WittCarryAtlas.Ternary.windows w s r u) (hs : s ≤ 2) (ht : 1 ≤ t) (hm : m ≤ u) (hn : n ≤ 4 * r)
+  (hx : m ≤ 24 * WittCarryAtlas.Ternary.depth w) (hy : n ≤ 48 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.windows (w ++ [b]) t m n
+
+WittCarryAtlas.Ternary.windows.initial : WittCarryAtlas.Ternary.windows [] 1 12 24
+
+WittCarryAtlas.Ternary.wideOdd (w : List (ZMod 3)) (h : ℕ) : Prop
+
+WittCarryAtlas.Ternary.windows.to_wideOdd {w : List (ZMod 3)} {h : ℕ}
+  (ha : WittCarryAtlas.Ternary.windows w 1 (12 * h) (24 * h)) (hx : 4 * h < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.wideOdd (w ++ [0]) h
+
+WittCarryAtlas.Ternary.AtWeight.expand_three {a : ZMod 3} {n : ℕ} {f : Polynomial ℚ}
+  (ha : WittCarryAtlas.Ternary.AtWeight f n a) : WittCarryAtlas.Ternary.AtWeight ((Polynomial.expand ℚ 3) f) (n * 3) a
+
+WittCarryAtlas.Ternary.wideOdd.unit {w : List (ZMod 3)} {b a : ZMod 3} {h n : ℕ}
+  (ha : WittCarryAtlas.Ternary.wideOdd w h) (hb : b ≠ 0) (hx : 4 * h < 3 * WittCarryAtlas.Ternary.depth w)
+  (hn : n ≤ 4 * h) (hf : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost (w ++ [b]) 0) n a) (k : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.evenRows (w ++ [b]) k) (n * 3 ^ k) a
+
+WittCarryAtlas.Ternary.marks (f : ℕ → Polynomial ℚ) (s h : ℕ) (a : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.aligned (f : ℕ → Polynomial ℚ) (s h : ℕ) : Prop
+
+WittCarryAtlas.Ternary.above (f : ℕ → Polynomial ℚ) (s t : ℕ) : Prop
+
+WittCarryAtlas.Ternary.nextRow (f : ℕ → Polynomial ℚ) (k : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.marks.low {a : ZMod 3} {s t h : ℕ} {f : ℕ → Polynomial ℚ}
+  (hf : WittCarryAtlas.Ternary.marks f s h a) (ht : t < 3 * h) : WittCarryAtlas.Ternary.above f s t
+
+WittCarryAtlas.Ternary.aligned.low {s t h : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.aligned f s h)
+  (ht : t < 3 * h) : WittCarryAtlas.Ternary.above f s t
+
+WittCarryAtlas.Ternary.marks.cancel {s h : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.marks f s h 0) :
+  WittCarryAtlas.Ternary.above f s (3 * h)
+
+WittCarryAtlas.Ternary.marks.dichotomy {a : ZMod 3} {s h : ℕ} {f : ℕ → Polynomial ℚ}
+  (hf : WittCarryAtlas.Ternary.marks f s h a) :
+  WittCarryAtlas.Ternary.aligned f s h ∨ WittCarryAtlas.Ternary.above f s (3 * h)
+
+WittCarryAtlas.Ternary.above.atMark {s t h : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.above f s t)
+  (hh : 3 * h ≤ t) : WittCarryAtlas.Ternary.marks f s h 0
+
+WittCarryAtlas.Ternary.above.cut {s t n : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.above f s t)
+  (hn : n ≤ t) : WittCarryAtlas.Ternary.above f s n
+
+WittCarryAtlas.Ternary.above.tail {t : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.above f 0 t) :
+  WittCarryAtlas.Ternary.above f 1 t
+
+WittCarryAtlas.Ternary.aligned.tail {h : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.aligned f 0 h) :
+  WittCarryAtlas.Ternary.aligned f 1 h
+
+WittCarryAtlas.Ternary.aligned.next {h : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.aligned f 1 h) :
+  WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.nextRow f) 0 (3 * h)
+
+WittCarryAtlas.Ternary.above.next {t : ℕ} {f : ℕ → Polynomial ℚ} (hf : WittCarryAtlas.Ternary.above f 1 t) :
+  WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.nextRow f) 0 (3 * t)
+
+WittCarryAtlas.Ternary.aligned.depth_eq {w : List (ZMod 3)} {h : ℕ}
+  (hf : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenRows w) 0 h) : WittCarryAtlas.Ternary.depth w = h
+
+WittCarryAtlas.Ternary.above.depth_lt {w : List (ZMod 3)} {t : ℕ}
+  (hf : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows w) 0 t) : t < 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.aligned.B_first {w : List (ZMod 3)} {h : ℕ}
+  (hf : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 h)
+  (ht : h < 3 * WittCarryAtlas.Ternary.depth w) : ∃ a, WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B w) h a
+
+WittCarryAtlas.Ternary.above.B_zero {w : List (ZMod 3)} {i t : ℕ}
+  (hf : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 t) (hi : 3 * i ≤ t)
+  (ht : i < 3 * WittCarryAtlas.Ternary.depth w) : (WittCarryAtlas.Witt.B w).coeff i = 0
+
+WittCarryAtlas.Ternary.update (u f g : ℕ → Polynomial ℚ) : Prop
+
+WittCarryAtlas.Ternary.update.test {b a : ZMod 3} {s h : ℕ} {f g u : ℕ → Polynomial ℚ}
+  (he : WittCarryAtlas.Ternary.update u f g) (hf : WittCarryAtlas.Ternary.marks f s h a)
+  (hg : WittCarryAtlas.Ternary.marks g s h b) : WittCarryAtlas.Ternary.marks u s h (a - b)
+
+WittCarryAtlas.Ternary.update.left {s h : ℕ} {f g u : ℕ → Polynomial ℚ} (he : WittCarryAtlas.Ternary.update u f g)
+  (hf : WittCarryAtlas.Ternary.aligned f s h) (hg : WittCarryAtlas.Ternary.above g s (3 * h)) :
+  WittCarryAtlas.Ternary.aligned u s h
+
+WittCarryAtlas.Ternary.update.right {s h : ℕ} {f g u : ℕ → Polynomial ℚ} (he : WittCarryAtlas.Ternary.update u f g)
+  (hf : WittCarryAtlas.Ternary.above f s (3 * h)) (hg : WittCarryAtlas.Ternary.aligned g s h) :
+  WittCarryAtlas.Ternary.aligned u s h
+
+WittCarryAtlas.Ternary.update.tie {s h : ℕ} {f g u : ℕ → Polynomial ℚ} (he : WittCarryAtlas.Ternary.update u f g)
+  (hf : WittCarryAtlas.Ternary.aligned f s h) (hg : WittCarryAtlas.Ternary.aligned g s h) :
+  WittCarryAtlas.Ternary.aligned u s h ∨ WittCarryAtlas.Ternary.above u s (3 * h)
+
+WittCarryAtlas.Ternary.update.high {s t : ℕ} {f g u : ℕ → Polynomial ℚ} (he : WittCarryAtlas.Ternary.update u f g)
+  (hf : WittCarryAtlas.Ternary.above f s t) (hg : WittCarryAtlas.Ternary.above g s t) :
+  WittCarryAtlas.Ternary.above u s t
+
+WittCarryAtlas.Ternary.update.lower {s t h n : ℕ} {f g u : ℕ → Polynomial ℚ} (he : WittCarryAtlas.Ternary.update u f g)
+  (hf : WittCarryAtlas.Ternary.aligned f s h) (hg : WittCarryAtlas.Ternary.aligned g s n) (ht : t < 3 * h)
+  (ht' : t < 3 * n) : WittCarryAtlas.Ternary.above u s t
+
+WittCarryAtlas.Ternary.evenCost (w : List (ZMod 3)) (b : ZMod 3) (k : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.oddCost (w : List (ZMod 3)) (b : ZMod 3) (k : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.even_update (w : List (ZMod 3)) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.update (WittCarryAtlas.Ternary.evenRows (w ++ [b])) (WittCarryAtlas.Ternary.oddRows w)
+    (WittCarryAtlas.Ternary.evenCost w b)
+
+WittCarryAtlas.Ternary.odd_update (w : List (ZMod 3)) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.update (WittCarryAtlas.Ternary.oddRows (w ++ [b]))
+    (WittCarryAtlas.Ternary.nextRow (WittCarryAtlas.Ternary.evenRows w)) (WittCarryAtlas.Ternary.oddCost w b)
+
+WittCarryAtlas.Ternary.unit_even_cost {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.marks (WittCarryAtlas.Ternary.evenCost w b) 0 (2 * WittCarryAtlas.Ternary.depth w) b
+
+WittCarryAtlas.Ternary.unit_odd_cost {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.marks (WittCarryAtlas.Ternary.oddCost w b) 0 (4 * WittCarryAtlas.Ternary.depth w) (-b)
+
+WittCarryAtlas.Ternary.zero_cost_low {w : List (ZMod 3)} {i j : ℕ} (hi : i < WittCarryAtlas.Ternary.depth w * 3 ^ j) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.delta w 0 j) i 0
+
+WittCarryAtlas.Ternary.zero_even_cost {w : List (ZMod 3)} {t : ℕ} (ht : t < 9 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenCost w 0) 1 t
+
+WittCarryAtlas.Ternary.zero_odd_cost {w : List (ZMod 3)} {t : ℕ} (ht : t < 9 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddCost w 0) 0 t
+
+WittCarryAtlas.Ternary.zero_depth_eq {w : List (ZMod 3)}
+  (ho : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.oddRows w 0) (WittCarryAtlas.Ternary.depth w) 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.zero_depth_gt {w : List (ZMod 3)} {h : ℕ}
+  (ho : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.oddRows w 0) h 0)
+  (hh : h < WittCarryAtlas.Ternary.depth w) : h < WittCarryAtlas.Ternary.depth (w ++ [0])
+
+WittCarryAtlas.Ternary.initial_even : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows []) 1 4
+
+WittCarryAtlas.Ternary.initial_odd : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows []) 0 8
+
+WittCarryAtlas.Ternary.initial_depth : WittCarryAtlas.Ternary.depth [] = 1
 ```

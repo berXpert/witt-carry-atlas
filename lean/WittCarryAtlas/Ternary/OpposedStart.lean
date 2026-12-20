@@ -39,15 +39,18 @@ private theorem lifted_coeff (w : List 𝔽) (j : ℕ) :
   rw [← WittVector.map_coeff, lifted, reduce_row, List.map_map,
     show (Int.castRingHom 𝔽) ∘ digitLift = id from funext cast_digitLift, List.map_id]
 
-theorem ghost_one_B (w : List 𝔽) {N : ℕ} (hn : N < 3*W w) :
+theorem ghost_one_B_of_van (w : List 𝔽) {N m : ℕ} (hv : Van (A w) m) (hn : N < 3*m) :
     Through N (wordGhost w 1) (B w) := by
-  have hh : Van (reducePoly 3 ((lifted w).coeff 0)) (W w) := by
-    rw [lifted_coeff, (differenceRow_head w).1]; exact van_A _
+  have hh : Van (reducePoly 3 ((lifted w).coeff 0)) m := by
+    rw [lifted_coeff, (differenceRow_head w).1]; exact hv
   have ht := shifted (r := lifted w) (j := 0) hh hn
   rw [normalized_zero, shift_coeff, Nat.add_zero] at ht
   have he := (through_int _ _).transfer ht.symm
   rw [lifted_coeff, (differenceRow_head w).2] at he
   exact he
+
+theorem ghost_one_B (w : List 𝔽) {N : ℕ} (hn : N < 3*W w) :
+    Through N (wordGhost w 1) (B w) := ghost_one_B_of_van w (van_A _) hn
 
 theorem ghost_two_C (w : List 𝔽) {N m : ℕ} (hb : Van (B w) m)
     (hn : N < 9*W w) (hm : N < 3*m) : Through N (wordGhost w 2) (auxC w) := by
