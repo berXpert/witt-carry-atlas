@@ -22,6 +22,8 @@ The [index construction](exploration/opposed-indices.md) realizes both families 
 
 The [overlap calculation](exploration/power-overlap.md) and [third contribution](exploration/third-term.md) trace cancellations in selected parts of the word response. These follow-ups are independent of the 06.2 proofs.
 
+The [06.3 handoff](exploration/06-3.md) connects the zero-gap manuscript to a proposed [two-zero test and counting recurrence](exploration/gap-counts.md). These calculations allow exceptional steps. Their occurrence remains open.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

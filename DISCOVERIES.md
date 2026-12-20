@@ -403,3 +403,9 @@ $$
 Every tied predecessor has exactly one cancelling digit. For a tied R start the fraction cancelling on the last digit of a length $2s+1$ unit extension is $1/3+(-1/2)^s/6$. Lean also verifies convergence for every positive rational tolerance. At positive even lengths the fraction is zero. Allowing zeros or mixing lengths gives a different sampling question.
 
 **Independent checks.** The [direct ghost computation](exploration/tie_counts.py) passed all 1,897 cases across five stems. The overlap and third-term investigations supply no proof assumptions.
+
+## After one and two zeros
+
+**[06.3 proposal](exploration/06-3.md), outside Lean.** For a unit-ending stem $w$, set $t=d(w0)$. The [two-zero test](exploration/gap-counts.md) predicts that the smaller of $d(w0011)$ and $d(w0022)$ is above, equal to or below $4t$ exactly when $2t$ is below, equal to or above $3d(w)$. All 6,560 stems through length eight gave the ordinary case, including 118 first-zero rises. The exceptional cases remain open.
+
+For any ternary prefix let $J_n$ count length-$n$ unit continuations that cancel on their last digit. Splitting off one or two units in the 06.2 population formulas gives the proposed recurrence $J_{n+4}=2J_{n+2}+8J_n$ for $n\ge2$. All 1,636 available checks in the depth-12 tree passed. Starting at one fails for 10110, where the counts at lengths 1, 3, 5 are 0, 0, 16. The [script](exploration/gap_counts.py) detected 14 such failures, all following a first-zero rise.

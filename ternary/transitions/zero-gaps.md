@@ -1,6 +1,6 @@
 # Zero gaps in ternary Witt addition
 
-This note gives a proposed proof using the carry-row induction in the enclosed cancellation.md and the coefficient estimates in run-law.md. It has not been independently reviewed or formally verified.
+The [06.1 and 06.2 results](../../lean/STATUS.md#milestone-062-results) establish the state induction and one-unit trapped map. The remaining gap formulas are proposed for [06.3](../../exploration/06-3.md). See also the [two-zero test and counts](../../exploration/gap-counts.md).
 
 ## One zero gives the shortest escape
 

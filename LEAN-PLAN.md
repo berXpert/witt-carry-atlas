@@ -112,7 +112,7 @@ Requires the actual carry recurrence and the relevant bounds from 05. Read terna
 
 1. [06.1 verified](lean/STATUS.md#milestone-061-results). The [handoff](exploration/06-1.md) covers the strict power gap, [exact scalar tripling](exploration/tripling.md), normalized row agreement and all unconditional state transitions. The pre-exception induction remains in 07.
 2. [06.2 verified](lean/STATUS.md#milestone-062-results). The [handoff](exploration/06-2.md) is complete. Separation holds at every tie. The signed transitions, two- and four-step first returns and exact unit counts use R, automatic after a nonzero final digit. The odd-step one-third formula starts at a tied R word.
-3. Prove the zero-gap transition rules and then the trapped-pair map (d,e) ↦ (e,3d) under the stated hypotheses. Avoid extending a nonzero-ending rule to arbitrary words.
+3. [06.3 handoff](exploration/06-3.md). Iterate the verified one-unit trapped map and prove the signed zero-gap transitions, [two-zero test](exploration/gap-counts.md), exact repeated-digit orders and suffix counting recurrence. Retain the end-digit hypotheses.
 
 For a separate follow-up on descending words, see [the silver ratio and consecutive zeros](exploration/silver-ratio.md). Distinguish the arithmetic of a single predicted transition from the higher-coordinate estimates needed to continue a zero run.
 
