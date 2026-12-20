@@ -2,7 +2,7 @@
 
 [05.4 handoff](05-4.md) · [Run law](../ternary/orders/run-law.md) · [Lean 05.3](../lean/WittCarryAtlas/Ternary/RunLaw.lean) · [Independent checks](run_boundary.py)
 
-**Research argument for review, outside Lean.** Milestone 05.3 gives the coefficient at the weight. The calculation below keeps one extra contribution from the preceding run. It predicts the exact equality cases in the manuscript's gap bound and explains how two contributions at that degree can cancel.
+**[Verified in Lean for normalized ternary words](../lean/STATUS.md#milestone-054-results).** The [polynomial windows](../lean/WittCarryAtlas/Ternary/RunWindows.lean), [signed fold](../lean/WittCarryAtlas/Ternary/Boundary.lean), [digit test and narrow-interval necessity](../lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) are proved. The numerical sweeps and the exact later orders after a vanishing endpoint are separate computations.
 
 ## The digit test
 

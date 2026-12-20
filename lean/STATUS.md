@@ -1,8 +1,10 @@
 # Verification status
 
-**[05.3 is proved](#milestone-053-results)** for genuine ternary Witt words.
-The signed coefficient at the run weight determines equality or strict rise.
-The size of a rise is left to 05.4. [05.2](#milestone-052-results)
+**[05.4 is proved](#milestone-054-results)** for normalized ternary Witt words.
+Strict rise forces $8d\ge9W$. Equality is classified by digits and forces
+$18\mid d$. A putative order $3^k$ for $k\ge1$ requires $k\ge2$ and
+at most $2k-2$ nonzero digits. [05.3](#milestone-053-results)
+determines the signed coefficient at the run weight. [05.2](#milestone-052-results)
 gives both scalar windows and their sharp endpoints. [05.1](#milestone-051-results)
 proves the residual identities, lift stability and highest terms of the
 whole difference row at every prime. The higher-coordinate order predictions remain open.
@@ -52,6 +54,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.4a | 05.3a–c | [Quantitative costs and starting windows](WittCarryAtlas/Ternary/RunGaps.lean) | Proved for ternary words |
 | 05.4b | 05.4a, 05.2c, 04f | [Polynomial windows](WittCarryAtlas/Ternary/RunWindows.lean) and [gap](WittCarryAtlas/Ternary/RunBlocks.lean) | Proved for normalized ternary words |
 | 05.4c | 05.4b, 05.3c | [Digit restriction and exclusion of order three](WittCarryAtlas/Ternary/RunPowers.lean) | Proved for normalized ternary words |
+| 05.4d | 05.4b–c, 05.3c | [Signed endpoint](WittCarryAtlas/Ternary/Boundary.lean) and [digit classification](WittCarryAtlas/Ternary/BoundaryDigits.lean) | Proved, including open-interval necessity |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1347,7 +1350,7 @@ Displacement follows under $2d(w)<3W(w)$, hence for every word
 attaining its weight. The statement concerns individual terms.
 Unrestricted displacement, the proposed growth bounds, and the
 missing-power conjecture remain open. No graph data enter the proofs.
-The quantitative run gap is reserved for 05.4. No 05.3 targets remain.
+The quantitative run gap is proved in 05.4 below. No 05.3 targets remain.
 
 | Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
 |---|---|---|---|---|
@@ -1480,14 +1483,72 @@ without any condition on the number of zeros.
 | Powers | `WittCarryAtlas.Ternary.d_ne_three` | No normalized ternary word has order three | `power_digit_bound` | Proved for Witt words |
 | Powers | `WittCarryAtlas.Ternary.d_all_zero` | All-zero words have order one at every length | `d_eq_W_iff`, `runs_all_zero` | Proved for Witt words |
 
+### 05.4d · Signed equality and the narrow interval
+
+[The signed rule](../exploration/run-boundary.md#from-the-polynomial-to-the-test)
+is proved. `Boundary x m a` controls coefficients up to $m/8$ and
+requires $a=0$ when $8\nmid m$. This last condition matters when powers
+turn a fractional target into an integer. For a word with cancelled
+weight coefficient, `signed_boundary` applies with $m=9W$.
+`boundary_iff` and `boundary_digits_iff` need no cancellation hypothesis.
+
+`boundaryDigits` picks the first cancelled run $S$ in reading order.
+Earlier blocks must survive. With no subsequent block, the left pair
+must be eligible. Otherwise the next block $R$ can also cancel only if
+it pairs with $S$. Without that right pair we need the left pair and
+survival of $R$. With the right pair, the only additional test in the
+presence of a left pair is $\mu(R)\ne b(S)$. All blocks after $R$
+must survive. Empty blocks always survive and cannot pair.
+Equality implies $16\mid W$ and $18\mid d$ in `ℕ∞`.
+
+`narrow_interval` proves the stronger **necessary** condition when
+$9W/8<d<7W/6$. There is exactly one cancellation with both neighbors
+eligible and $\mu(R)=b(S)$. No converse is asserted.
+[Kernel regressions](WittCarryAtlas/Examples/Boundary.lean) check `11011`,
+`11012`, `12011012` and `12011021`. Only the last has zero endpoint
+coefficient, giving $d>72$. Its exact order 76 is experimental here.
+
+All requested and optional 05.4 results are complete. The unrestricted
+exclusion of powers of three, the growth conjectures and the later
+spacing arguments remain separate.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Endpoint | `WittCarryAtlas.Ternary.boundary_divisibility` | 8d = 9W implies 16 divides W and 18 divides d | `boundary_pair`, `d_eq_natTrailingDegree` | Proved for Witt words |
+| Residue | `WittCarryAtlas.Ternary.Boundary` | Coefficient at m/8 with lower vanishing and nonintegral convention | `Polynomial.coeff` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.change` | Transfer at all degrees through m/8 | `Boundary` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.zero` | Zero polynomial at any cutoff | `Boundary` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.add` | Sum of two residues at the same bound | `Boundary` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.scale` | Scale by a field constant | `Boundary` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.at_order` | Read a coefficient at an integral lower bound | `le_order_iff` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.pow` | Positive powers multiply the bound and power the residue | `order_pow_ge`, `coeff_mul_of_order_ge` | Proved for field polynomials |
+| Residue | `WittCarryAtlas.Ternary.Boundary.exact_iff` | For A, 8d = m iff residue nonzero | `hasOrder_iff`, `A_ne_zero` | Proved for field polynomials |
+| Fold | `WittCarryAtlas.Ternary.blockSign` | Weight coefficient fold retaining empty blocks | `mu` | Proved for ternary lists |
+| Fold | `WittCarryAtlas.Ternary.crossSign` | Extra residue from eligible neighbor | `paired`, `blockSign` | Proved for ternary lists |
+| Fold | `WittCarryAtlas.Ternary.boundarySign` | Signed endpoint fold, zero by convention outside cancellation | `blockSign`, `crossSign` | Proved for ternary lists |
+| Fold | `WittCarryAtlas.Ternary.blockSign_eq` | Weight coefficient after valid blocks | `base_coeff`, `coeff_W_zero` | Proved for Witt words |
+| Fold | `WittCarryAtlas.Ternary.crossing_signed` | Endpoint of the crossing summand | `pair_weight`, `blockSign_eq`, `pow_H` | Proved for Witt words |
+| Fold | `WittCarryAtlas.Ternary.signed_boundary` | Cancelled weight implies exact residue through 9W/8 | `block_window`, `crossing_signed`, `Boundary.pow` | Proved for Witt words |
+| Fold | `WittCarryAtlas.Ternary.blockSign_word` | Weight fold on any actual word | `blocks_spec`, `blockSign_eq` | Proved for Witt words |
+| Fold | `WittCarryAtlas.Ternary.boundarySign_zero` | Nonzero weight fold resets boundary fold | `boundarySign` | Proved for Witt words |
+| Fold | `WittCarryAtlas.Ternary.boundary_iff` | Equality iff nonzero boundary fold | `signed_boundary`, `Boundary.exact_iff`, `blockSign_word` | Proved for Witt words |
+| Digits | `WittCarryAtlas.Ternary.survives` | Empty block or nonzero multiplier | `mu` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.neighborTest` | Pair and sign conditions at first cancellation | `survives`, `paired` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.boundaryDigits` | First cancellation with successful neighbor test | `neighborTest` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.blockSign_ne_iff` | Weight sign nonzero iff all blocks survive | `blockSign`, `survives` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.first_cancel_test` | Valid decomposition at first cancellation, sign survives iff test passes | `boundarySign`, `blockSign_ne_iff` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.opposed` | Isolated cancellation with both neighbors eligible and matching right multiplier | `survives`, `paired` | Proved for ternary lists |
+| Digits | `WittCarryAtlas.Ternary.boundary_digits_iff` | Equality iff closed digit test passes | `boundary_iff`, `first_cancel_test` | Proved for Witt words |
+| Digits | `WittCarryAtlas.Ternary.narrow_interval` | Strictly between thresholds implies opposed configuration | `block_window`, `boundary_iff`, `d_gap`, `blockSign_eq` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1983 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 370 public theorems and 60 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1986 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 388 public theorems and 68 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -1499,6 +1560,8 @@ without any condition on the number of zeros.
 | [Higher discrepancy checks](../exploration/six-seven.md#reproduction) | `scalar_windows.py` and `six_seven.py --limit 4` passed. The full eight-worker GMP rerun reproduced `six_seven.csv` byte for byte for all 1,040 words. Finite evidence only. |
 | `python3 exploration/run_leading.py` | Through length six, 1,093 words with 278 zero, 404 positive and 411 negative coefficients. The depth-ten GMP run checked 88,573 words with counts 31,730, 28,416 and 28,427 respectively. |
 | `python3 exploration/internal_powers.py` and `power_boundary.py` with GMP for the latter | 1,448 augmented graph states, both local checks, the boundary family through j=9 and both continuation sets passed. Finite evidence only. |
+| `python3 exploration/run_boundary.py` | All 1,093 default windows passed. With `--stream` from `power_tree 12 7` and `--window-depth 8`, 797,161 orders, 9,841 short windows and 1,404 opposed windows passed. The window samples overlap. |
+| `python3 exploration/growth_checks.py` with the same stream | Scalar tests through index 10 and 797,148 three-step checks passed. Graph tests reported overflow separately. These finite checks supply no proof assumptions. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -3157,4 +3220,92 @@ WittCarryAtlas.Ternary.power_digit_bound (w : List (ZMod 3)) (k : ℕ) (hk : 1 �
 WittCarryAtlas.Ternary.d_ne_three (w : List (ZMod 3)) : WittCarryAtlas.Witt.d w ≠ 3
 
 WittCarryAtlas.Ternary.d_all_zero (n : ℕ) : WittCarryAtlas.Witt.d (List.replicate n 0) = 1
+
+WittCarryAtlas.Ternary.boundary_divisibility (w : List (ZMod 3))
+  (h : 8 * WittCarryAtlas.Witt.d w = ↑(9 * WittCarryAtlas.Ternary.W w)) :
+  16 ∣ WittCarryAtlas.Ternary.W w ∧ 18 ∣ WittCarryAtlas.Witt.d w
+
+WittCarryAtlas.Ternary.Boundary (x : Polynomial (ZMod 3)) (m : ℕ) (a : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.Boundary.change {m : ℕ} {a : ZMod 3} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Boundary x m a) (he : ∀ (i : ℕ), 8 * i ≤ m → y.coeff i = x.coeff i) :
+  WittCarryAtlas.Ternary.Boundary y m a
+
+WittCarryAtlas.Ternary.Boundary.zero (m : ℕ) : WittCarryAtlas.Ternary.Boundary 0 m 0
+
+WittCarryAtlas.Ternary.Boundary.add {m : ℕ} {a b : ZMod 3} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Boundary x m a) (k : WittCarryAtlas.Ternary.Boundary y m b) :
+  WittCarryAtlas.Ternary.Boundary (x + y) m (a + b)
+
+WittCarryAtlas.Ternary.Boundary.scale {m : ℕ} {a : ZMod 3} {x : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Boundary x m a) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.Boundary (Polynomial.C b * x) m (b * a)
+
+WittCarryAtlas.Ternary.Boundary.at_order {n : ℕ} {a : ZMod 3} {x : Polynomial (ZMod 3)} (h : ↑n ≤ x.trailingDegree)
+  (he : x.coeff n = a) : WittCarryAtlas.Ternary.Boundary x (8 * n) a
+
+WittCarryAtlas.Ternary.Boundary.pow {m : ℕ} {a : ZMod 3} {x : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Boundary x m a) (k : ℕ) (hk : 0 < k) :
+  WittCarryAtlas.Ternary.Boundary (x ^ k) (m * k) (a ^ k)
+
+WittCarryAtlas.Ternary.Boundary.exact_iff {m : ℕ} {a : ZMod 3} {w : List (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Boundary (WittCarryAtlas.Witt.A w) m a) : 8 * WittCarryAtlas.Witt.d w = ↑m ↔ a ≠ 0
+
+WittCarryAtlas.Ternary.blockSign : List (List (ZMod 3)) → ZMod 3
+
+WittCarryAtlas.Ternary.crossSign (R : List (ZMod 3)) (l : List (List (ZMod 3))) : ZMod 3
+
+WittCarryAtlas.Ternary.boundarySign : List (List (ZMod 3)) → ZMod 3
+
+WittCarryAtlas.Ternary.blockSign_eq {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l) :
+  (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l)).coeff
+      (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l)) =
+    WittCarryAtlas.Ternary.blockSign l
+
+WittCarryAtlas.Ternary.crossing_signed {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (R : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.Boundary (WittCarryAtlas.Ternary.crossing R l)
+    (9 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length))
+    (WittCarryAtlas.Ternary.crossSign R l)
+
+WittCarryAtlas.Ternary.signed_boundary (w : List (ZMod 3))
+  (hc : WittCarryAtlas.Ternary.blockSign (WittCarryAtlas.Ternary.blocks w) = 0) :
+  WittCarryAtlas.Ternary.Boundary (WittCarryAtlas.Witt.A w) (9 * WittCarryAtlas.Ternary.W w)
+    (WittCarryAtlas.Ternary.boundarySign (WittCarryAtlas.Ternary.blocks w))
+
+WittCarryAtlas.Ternary.blockSign_word (w : List (ZMod 3)) :
+  (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Ternary.W w) =
+    WittCarryAtlas.Ternary.blockSign (WittCarryAtlas.Ternary.blocks w)
+
+WittCarryAtlas.Ternary.boundarySign_zero {l : List (List (ZMod 3))} (h : WittCarryAtlas.Ternary.blockSign l ≠ 0) :
+  WittCarryAtlas.Ternary.boundarySign l = 0
+
+WittCarryAtlas.Ternary.boundary_iff (w : List (ZMod 3)) :
+  8 * WittCarryAtlas.Witt.d w = ↑(9 * WittCarryAtlas.Ternary.W w) ↔
+    WittCarryAtlas.Ternary.boundarySign (WittCarryAtlas.Ternary.blocks w) ≠ 0
+
+WittCarryAtlas.Ternary.survives (R : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.neighborTest (S : List (ZMod 3)) (pre post : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.boundaryDigits (l : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.blockSign_ne_iff (l : List (List (ZMod 3))) :
+  WittCarryAtlas.Ternary.blockSign l ≠ 0 ↔ ∀ T ∈ l, WittCarryAtlas.Ternary.survives T
+
+WittCarryAtlas.Ternary.first_cancel_test {S : List (ZMod 3)} {pre post : List (List (ZMod 3))}
+  (hv : WittCarryAtlas.Ternary.validBlocks (post ++ S :: pre)) (hp : ∀ T ∈ pre, WittCarryAtlas.Ternary.survives T)
+  (hs : ¬WittCarryAtlas.Ternary.survives S) :
+  WittCarryAtlas.Ternary.boundarySign (post ++ S :: pre) ≠ 0 ↔ WittCarryAtlas.Ternary.neighborTest S pre post
+
+WittCarryAtlas.Ternary.boundary_digits_iff (w : List (ZMod 3)) :
+  8 * WittCarryAtlas.Witt.d w = ↑(9 * WittCarryAtlas.Ternary.W w) ↔
+    WittCarryAtlas.Ternary.boundaryDigits (WittCarryAtlas.Ternary.blocks w)
+
+WittCarryAtlas.Ternary.opposed (l : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.narrow_interval (w : List (ZMod 3))
+  (hl : ↑(9 * WittCarryAtlas.Ternary.W w) < 8 * WittCarryAtlas.Witt.d w)
+  (hu : 6 * WittCarryAtlas.Witt.d w < ↑(7 * WittCarryAtlas.Ternary.W w)) :
+  WittCarryAtlas.Ternary.opposed (WittCarryAtlas.Ternary.blocks w)
 ```

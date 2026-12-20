@@ -25,6 +25,9 @@ two surviving degrees at every positive index for both signs.
 Milestone 05.3 proves the signed run law for normalized ternary words,
 including the cancellation criterion and a bound at every normalized
 ghost index. Tracked internal powers are displaced when $2d<3W$.
+Milestone 05.4 proves the quantitative gap, the exact signed boundary
+test and the nonzero digit restriction for powers of three. It also
+proves a necessary condition for $9W/8<d<7W/6$.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

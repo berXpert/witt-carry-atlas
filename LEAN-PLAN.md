@@ -103,7 +103,7 @@ Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancel
 1. [05.1 verified for every prime](lean/STATUS.md#milestone-051-results), including coefficient comparison and the full-row extension. See the [05.1 handoff](exploration/05-1.md) and [exact recurrences](exploration/residuals.md). Rational coefficients modulo the additive subgroup 3ℤ localized at 3 do not form a quotient ring for unrestricted multiplication.
 2. [05.2 verified](lean/STATUS.md#milestone-052-results), including the [required scalar cutoffs](exploration/05-2.md), odd cancellation and [sharp second exponents](exploration/scalar-bounds.md).
 3. [05.3 verified](lean/STATUS.md#milestone-053-results). The [handoff](exploration/05-3.md) covers substitution, maximal runs, the signed coefficient at W and the exact cancellation criterion. The proof also covers all normalized difference ghosts and the optional displacement test under $2d<3W$.
-4. Prove the 9/8 bound and its strict variant under the manuscript's hypotheses. Deduce the necessary digit-count restriction for d = 3^k. Check small k separately. Do not claim that the restriction alone excludes every power.
+4. [05.4 verified](lean/STATUS.md#milestone-054-results). The [handoff](exploration/05-4.md) and [signed boundary classification](exploration/run-boundary.md) are complete, including the stronger polynomial windows, the narrow-interval necessity and the exclusion of order three. The digit-count restriction alone does not exclude every power.
 
 ### 06 · Cancellation spacing and zeros
 

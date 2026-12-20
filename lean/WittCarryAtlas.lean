@@ -54,3 +54,6 @@ import WittCarryAtlas.Ternary.RunGaps
 import WittCarryAtlas.Ternary.RunWindows
 import WittCarryAtlas.Ternary.RunBlocks
 import WittCarryAtlas.Ternary.RunPowers
+import WittCarryAtlas.Ternary.Boundary
+import WittCarryAtlas.Ternary.BoundaryDigits
+import WittCarryAtlas.Examples.Boundary

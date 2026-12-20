@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.3 handoff](exploration/05-3.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.4 handoff](exploration/05-4.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -20,8 +20,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 05.1 | The normalized residuals are suffix ghosts on actual lifts. Every difference coordinate and two-step discrepancy has finite positive order. | [Residuals](exploration/residuals.md) · [Proof map](lean/STATUS.md#milestone-051-results) |
 | 05.2 | Both ternary scalar cutoffs and the exact second surviving exponents hold for either sign, including the exception at $r=2$. | [Boundary](lean/WittCarryAtlas/Ternary/ScalarCoefficients.lean) · [Sharp bounds](lean/WittCarryAtlas/Ternary/ScalarBounds.lean) |
 | 05.3 | The signed run coefficient and both cancellation equivalences hold for every normalized ternary word. The induction controls every normalized difference ghost. | [Run law](lean/WittCarryAtlas/Ternary/RunLaw.lean) · [Internal powers](lean/WittCarryAtlas/Ternary/InternalPower.lean) |
+| 05.4 | Strict rise implies $8d\ge9W$. The exact signed digit test classifies equality. Positive powers of three require at most $2k-2$ nonzero digits for exponent $k$. | [Gap](lean/WittCarryAtlas/Ternary/RunBlocks.lean) · [Powers](lean/WittCarryAtlas/Ternary/RunPowers.lean) · [Boundary](lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 331 public theorems and 51 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 388 public theorems and 68 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -204,7 +205,7 @@ can be nonzero for independently chosen representatives. It is an
 integral multiple of $p$ for compatible lifts. Higher rational rows may
 have denominators divisible by $p$, so comparisons remain additive.
 
-The quantitative run gap, spacing argument and reachability estimates remain open in Lean.
+The spacing argument and reachability estimates remain open in Lean.
 
 ## From verified residuals to scalar estimates
 
@@ -294,6 +295,50 @@ Two short growth inequalities would explain the displacement for every exponent.
 
 **Finite extension.** The [gap check](exploration/growth-checks.md) gives $2d(wabc)\le9Q(w)-6$ for arbitrary length at $Q(w)\le108$, extending displacement of the selected internal powers through substituted degree 486. In the separate twelve-digit sweep 130 triples had a gap of exactly three. None of these growth findings has been added to the Lean theorem count.
 
-## The exact 9/8 boundary after 05.3
+## The exact 9/8 boundary
 
-**Research argument awaiting verification.** The [signed boundary calculation](exploration/run-boundary.md) keeps the contribution of two even runs separated by one zero. It gives a digit test for equality, which would force $18\mid d$. In the twelve-digit stream 79,772 of 797,161 words landed at that boundary. For `12011012` the two contributions reinforce at 72. For `12011021` they cancel and the first order is 76. The [05.4 handoff](exploration/05-4.md) separates the planned gap and digit-count theorems from these extensions.
+**Proved in [05.4](lean/STATUS.md#milestone-054-results).** For every normalized ternary word with $d>W$,
+$$
+8d\ge9W,\qquad 8d=9W\ \Longrightarrow\ 16\mid W\text{ and }18\mid d.
+$$
+If no two even runs have exactly one zero between them, $6d\ge7W$.
+A pair contributes two factors of four to $W$. This arithmetic excludes
+any power of three from the equality boundary. In the digit-count proof
+it gives the strict inequality needed at the smallest borderline case.
+For $d=3^k$ with $k\ge1$ we obtain $k\ge2$ and at most $2k-2$ nonzero
+digits. The unrestricted missing-power conjecture remains open.
+
+**Polynomial precision.** Both stronger windows in the [research calculation](exploration/run-boundary.md)
+hold. The odd approximation extends strictly below $4T/3$ and the even
+one strictly below $7T/6$, where $T=W(v)H(L+j)$ for the prefix $v$,
+pending length $L>0$ and ghost index $j$. The even proof also works
+for unfinished runs if the incoming ghost is retained. Factoring the
+difference of squares in the field improves the error bound before
+Frobenius multiplies the exponents. No product of arbitrary rational
+ghost agreements is needed.
+
+**Equality and opposing signs.** The [signed fold](lean/WittCarryAtlas/Ternary/Boundary.lean)
+assigns zero to a nonintegral endpoint. A [second theorem](lean/WittCarryAtlas/Ternary/BoundaryDigits.lean)
+characterizes equality directly by the first cancelled run and its
+neighbors. With one cancellation and two eligible neighbors, the
+two terms cancel exactly when the right multiplier equals the first
+digit of the cancelled run. A second cancellation can give equality
+only when it forms an eligible pair with the first. A third precludes it.
+Every word strictly between $9W/8$ and $7W/6$ must have exactly one
+cancellation and the two opposing contributions. The converse fails
+in the independent computation for `12011021`.
+
+| Word | W | Endpoint residue | Lean conclusion | Computed d |
+|---|---:|---:|---|---:|
+| `11011` | 16 | −1 | $d=18$ | 18 |
+| `11012` | 16 | −1 | $d=18$ | 18 |
+| `12011012` | 64 | +1 | $d=72$ | 72 |
+| `12011021` | 64 | 0 | $d>72$ | 76 |
+
+**Independent checks.** The [regressions](lean/WittCarryAtlas/Examples/Boundary.lean)
+establish the Lean column. Integer ghost calculations give the final column.
+The new twelve-digit sweep reproduced 79,772 equality cases in 797,161
+words. Of 1,404 opposed cases, 224 landed strictly inside the interval.
+All 9,841 polynomial windows through length eight and all 1,404 opposed
+windows passed. The samples overlap. No graph or growth estimate enters
+the proof.
