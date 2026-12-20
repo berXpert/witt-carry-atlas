@@ -128,6 +128,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.2c | 07c, 08.2a–b | [One zero](WittCarryAtlas/Ternary/ScaleSingle.lean), [sources](WittCarryAtlas/Ternary/ScaleSource.lean), [factor nine](WittCarryAtlas/Ternary/ScaleNine.lean), [minimum](WittCarryAtlas/Examples/MinimumScale.lean) | Safe laws and unconditional minimum |
 | 08.2d | 08.2a–c | [Safe spectrum](WittCarryAtlas/Ternary/ScaleSpectrum.lean), [uniqueness](WittCarryAtlas/Examples/ScaleClassification.lean) | Exact safe classification and unconditional finite corollaries |
 | 08.3a | 08.1d | [Small exclusions](WittCarryAtlas/Ternary/SecondExclusions.lean) | Proved |
+| 08.3b | 05.1, 06.1, 06.3 | [Error rows and zero tails](WittCarryAtlas/Ternary/ZeroTail.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2564,14 +2565,43 @@ The kernel checks all 490 second labels of the existing degree-15 table. Coverag
 |---|---|---|---|---|
 | SecondExclusions | `WittCarryAtlas.Ternary.second_allowed` | Every second order is even and at least four, or at least fifteen. | `Rows.coverage15`, `Covers.word`, `Rows.block_iff` | Proved |
 
+### 08.3b · Error rows and strict tails
+
+Write $P_j(x)=x^{3^j}/3^j$ and $E_j=a_j-P_j(\widetilde A)$ with the coefficientwise integral lift. The normalized shift and lift stability identify $E_1$ with B to every finite precision, even past $3d$. On zero, $E'_j$ agrees with $E_{j+1}-[P_j(\widetilde A+\widetilde B)-P_j(\widetilde A)]$. The bracket has first coefficient $\beta$ at $e+(3^j-1)d$ for $d<e$. The proof computes the linear term over rational polynomials by induction on the ordinary exponent, then cancels its factor $3^j$ before reducing the integral representative. No negative-valuation coefficient is reduced directly.
+
+If $d<e$ and for all $j\ge2$ the row $E_j$ is negligible **through** $e+2(j-1)d$, every additional zero preserves d and its sign, adds $2d$ to e, reverses the second sign and preserves these strict tail bounds. All rational comparisons use the additive subgroup $3\mathbb Z_{(3)}$. No finiteness of a row order is required.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ZeroTail | `WittCarryAtlas.Ternary.headPower` | Normalized divided power of the integral A lift. | `scaled`, `zeroLift` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.errorRow` | Subtract headPower from the normalized ghost. | `wordGhost`, `headPower` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zeroChange` | Increment of the divided power on adding the B lift. | `carryF` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_one` | First error row represents B through arbitrary n. | `normalized_shift`, `scaled_pow_congr`, `differenceRow_head` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_zero` | All-index zero update through arbitrary n. | `wordGhost_append`, `scaled_pow_congr`, `U_append_zero` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.headPower_late` | Zero through i if i is below 3^j d. | `order_pow_ge` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.power_change` | Exact coefficient of the first possible linear term for exponent k+1, over rationals with m<n. | `coeff_mul_of_order_ge`, `order_mul_ge` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zeroChange_first` | For d<e, the correction at e+(3^j−1)d has B sign and lower vanishing. | `power_change`, `unit_sq` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_read` | A mark of E₁ reads as a B coefficient with lower vanishing. | `error_one`, `AtWeight.via` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_first` | Nonzero E₁ mark gives exact second depth and sign. | `error_read`, `First.second_sign` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zero_keeps` | A zero preserves first depth and sign whenever d<e. | `U_append_zero`, `First.congr` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.triple_gap` | 2j+5 ≤ 3^j for j ≥ 2. | `Nat.le_induction` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.lateRows` | Strict tail bounds relative to a proposed second order s. | `errorRow`, `AtWeight` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.lateRows.cut` | Decrease the proposed second order. | `AtWeight.lower` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zeroTail` | d<e and strict bounds relative to e. | `lateRows` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zeroTail.step` | Signed step and closure under zero. | `error_zero`, `zeroChange_first`, `error_first`, `triple_gap` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.zeroTail.iterate` | Signed formula after g zeros and continued closure. | `zeroTail.step`, `zero_keeps` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_from_ghost` | Transfer a ghost mark below 3^j d. | `headPower_late` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.error_shift_low` | Transfer a higher error mark below the next correction. | `error_zero`, `zeroChange_first` | Proved |
+| ZeroTail | `WittCarryAtlas.Ternary.gap_add` | Split any zero run into consecutive runs. | `gap` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2056 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 875 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2057 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 890 public theorems and 212 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -7013,4 +7043,82 @@ WittCarryAtlas.Examples.scale_spectrum72 {m n : ℕ} (hn : ¬3 ∣ m) (hc : 6 * 
 WittCarryAtlas.Ternary.second_allowed (w : List (ZMod 3)) :
   4 ≤ WittCarryAtlas.Ternary.secondDepth w ∧ 2 ∣ WittCarryAtlas.Ternary.secondDepth w ∨
     15 ≤ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.headPower (w : List (ZMod 3)) (j : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.errorRow (w : List (ZMod 3)) (j : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.zeroChange (w : List (ZMod 3)) (j : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.error_one (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.Through n (WittCarryAtlas.Ternary.errorRow w 1) (WittCarryAtlas.Witt.B w)
+
+WittCarryAtlas.Ternary.error_zero (w : List (ZMod 3)) (j n : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 n (WittCarryAtlas.Ternary.errorRow (w ++ [0]) j)
+    (WittCarryAtlas.Ternary.errorRow w (j + 1) - WittCarryAtlas.Ternary.zeroChange w j)
+
+WittCarryAtlas.Ternary.headPower_late {w : List (ZMod 3)} {j i : ℕ} (hi : i < 3 ^ j * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.headPower w j) i 0
+
+WittCarryAtlas.Ternary.power_change {n m : ℕ} {x y : Polynomial ℚ} (hx : ↑m ≤ x.trailingDegree)
+  (hy : ↑n ≤ y.trailingDegree) (hm : m < n) (k : ℕ) :
+  have f := (x + y) ^ (k + 1) - x ^ (k + 1);
+  ↑(n + k * m) ≤ f.trailingDegree ∧ f.coeff (n + k * m) = (↑k + 1) * y.coeff n * x.coeff m ^ k
+
+WittCarryAtlas.Ternary.zeroChange_first {w : List (ZMod 3)}
+  (he : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) (j : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.zeroChange w j)
+    (WittCarryAtlas.Ternary.secondDepth w + (3 ^ j - 1) * WittCarryAtlas.Ternary.depth w)
+    (WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.error_read {w : List (ZMod 3)} {a : ZMod 3} {n : ℕ}
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w 1) n a) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B w) n ∧ (WittCarryAtlas.Witt.B w).coeff n = a
+
+WittCarryAtlas.Ternary.error_first {w : List (ZMod 3)} {a : ZMod 3} {n : ℕ}
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w 1) n a) (ha : a ≠ 0) :
+  WittCarryAtlas.Ternary.secondDepth w = n ∧ WittCarryAtlas.Ternary.secondSign w = a
+
+WittCarryAtlas.Ternary.zero_keeps {w : List (ZMod 3)}
+  (he : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (w ++ [0]) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.triple_gap {j : ℕ} (hj : 2 ≤ j) : 2 * j + 5 ≤ 3 ^ j
+
+WittCarryAtlas.Ternary.lateRows (w : List (ZMod 3)) (s : ℕ) : Prop
+
+WittCarryAtlas.Ternary.lateRows.cut {w : List (ZMod 3)} {s n : ℕ} (ht : WittCarryAtlas.Ternary.lateRows w s)
+  (hn : n ≤ s) : WittCarryAtlas.Ternary.lateRows w n
+
+WittCarryAtlas.Ternary.zeroTail (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.zeroTail.step {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.zeroTail w) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [0]) =
+      WittCarryAtlas.Ternary.secondDepth w + 2 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondSign (w ++ [0]) = -WittCarryAtlas.Ternary.secondSign w ∧
+      WittCarryAtlas.Ternary.zeroTail (w ++ [0])
+
+WittCarryAtlas.Ternary.zeroTail.iterate {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.zeroTail w) (g : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap w g) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.gap w g) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap w g) =
+          WittCarryAtlas.Ternary.secondDepth w + 2 * g * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.gap w g) =
+            (-1) ^ g * WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Ternary.zeroTail (WittCarryAtlas.Ternary.gap w g)
+
+WittCarryAtlas.Ternary.error_from_ghost {w : List (ZMod 3)} {a : ZMod 3} {j i : ℕ}
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost w j) i a)
+  (hi : i < 3 ^ j * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w j) i a
+
+WittCarryAtlas.Ternary.error_shift_low {w : List (ZMod 3)} {a : ZMod 3} {j i : ℕ}
+  (he : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hi : i < WittCarryAtlas.Ternary.secondDepth w + (3 ^ j - 1) * WittCarryAtlas.Ternary.depth w)
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w (j + 1)) i a) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow (w ++ [0]) j) i a
+
+WittCarryAtlas.Ternary.gap_add (w : List (ZMod 3)) (n k : ℕ) :
+  WittCarryAtlas.Ternary.gap w (n + k) = WittCarryAtlas.Ternary.gap (WittCarryAtlas.Ternary.gap w n) k
 ```
