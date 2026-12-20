@@ -99,6 +99,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 07a | 06.1–3 | [Safety and scales](WittCarryAtlas/Ternary/DivisibilityScales.lean) | Safe inputs, zero bounds include the exceptional edge |
 | 07b | 06.1, 07a | [Five comparisons](WittCarryAtlas/Ternary/DivisibilityWindows.lean) | Safe inputs, including the next edge |
 | 07c | 07a–b, 06.3b/d | [Source and divisibility](WittCarryAtlas/Ternary/SixDivides.lean) | Safe words, global corollaries conditional |
+| 07d | 06.1, 07a–c | [First exception](WittCarryAtlas/Ternary/FirstException.lean) | Shape, suffix bounds and parameterized cutoff |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2268,14 +2269,41 @@ Every safe w with $e<2d$ ends in a unit and has length at least two. Writing $w=
 | SixDivides | `WittCarryAtlas.Ternary.six_of_repeats` | Conditional on universal repeat cancellations | `six_of_no_exception`, `no_exception_iff` | Proved |
 | SixDivides | `WittCarryAtlas.Ternary.six_of_counts` | Conditional on universal count test | `six_of_no_exception`, `no_exception_count_iff` | Proved |
 
+### 07d · A first exceptional edge
+
+`firstExceptional w` means a safe stem w with `exceptionalStep w`. Even the weaker condition $e(w)\le d(w)$ at a safe unit ending forces a cancellation from a safe unit-ending tie of even depth p, and $e(w)=3p$. At a first exceptional stem $d(w)=e(w)=h=3p$.
+
+For $z=w0l$ and arbitrary l, $2d(z)\ge3h$ and every positive row vanishes below the **absolute** degree $3h$. Hence $e(z)\ge3h$. At entry the bound is sharp on row 2, with the old B sign. A counterexample to divisibility below twice the depth must therefore admit such a prefix with $3h<e(z)$ strictly, since $6\mid h$. Consequently a lower bound H on every first exceptional depth suffices for divisibility through $e=3H$ inclusive, even without parity of H. No numerical lower bound from the graph is assumed.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional` | Safe stem with exceptional step | `Safe`, `exceptionalStep` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.fails` | The zero child is outside safety | `safe_zero` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.safe_or_first` | Every word is safe or contains a first exceptional edge | `Safe.unit`, `safe_zero` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.Safe.strict_scale` | P strictly exceeds min(2d,e) | `Safe.cases`, `e_bounds` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.Safe.descent` | Safe unit extension with e′ ≤ d′ forces cancellation and e′ = 3d | `Safe.strict_scale`, `Safe.scale_unit`, `depth_off_tie`, `Safe.even_depth` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.Safe.equal_parent` | Equal orders require a safe tied parent and cancelling unit | `Safe.descent`, `Safe.low_end` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.shape` | Entrance from even p through h = 3p | `Safe.equal_parent`, `exceptionalStep` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.rowFloor` | Absolute floor m on doubled depth and all positive rows | `AtWeight`, `wordGhost` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.rowFloor.second` | e is at least the floor | `row_one_iff` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.rowFloor.step` | All digits preserve the absolute floor | `rowFloor.second`, `unit_odd_cost`, `unit_even_cost`, `zero_cost_low`, `wordGhost_append` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.rowFloor.suffix` | Any finite suffix preserves the floor | `rowFloor.step` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.entry` | At the exceptional child, floor 3h | `Safe.first_row_zero`, `stateR.low_zero` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.persistent` | After every suffix, 2d and e ≥ 3h and positive rows retain that floor | `firstExceptional.entry`, `rowFloor.suffix` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.six` | First exceptional stem depth divisible by six | `firstExceptional.shape` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.firstExceptional.entry_mark` | Row 2 attains 3h at entry with the old B sign | `stateR.low_zero`, `second_first` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.exception_of_failure` | Any failure gives a first exceptional prefix with 3h strictly smaller than e | `safe_or_first`, `Safe.six`, `firstExceptional.persistent`, `firstExceptional.six` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.six_through` | e < 2d and e ≤ 3H under a lower bound H on all first exceptions | `exception_of_failure` | Proved |
+| FirstException | `WittCarryAtlas.Ternary.six_below` | Strict-cutoff corollary | `six_through` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2038 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 766 public theorems and 165 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2039 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 782 public theorems and 167 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6052,4 +6080,92 @@ WittCarryAtlas.Ternary.six_of_counts {w : List (ZMod 3)}
       WittCarryAtlas.Ternary.unitEnd v → WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros v) 2 = 2)
   (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
   6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.firstExceptional (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.firstExceptional.fails {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  ¬WittCarryAtlas.Ternary.Safe (w ++ [0])
+
+WittCarryAtlas.Ternary.safe_or_first (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.Safe w ∨ ∃ p l, WittCarryAtlas.Ternary.firstExceptional p ∧ w = p ++ [0] ++ l
+
+WittCarryAtlas.Ternary.Safe.strict_scale {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  min (2 * WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w) < WittCarryAtlas.Ternary.P w
+
+WittCarryAtlas.Ternary.Safe.descent {w : List (ZMod 3)} {b : ZMod 3} (hs : WittCarryAtlas.Ternary.Safe (w ++ [b]))
+  (hb : b ≠ 0) (hl : WittCarryAtlas.Ternary.secondDepth (w ++ [b]) ≤ WittCarryAtlas.Ternary.depth (w ++ [b])) :
+  WittCarryAtlas.Ternary.unitEnd w ∧
+    WittCarryAtlas.Ternary.tied w ∧
+      WittCarryAtlas.Ternary.cancelsAt w b ∧
+        2 ∣ WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Safe.equal_parent {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (he : WittCarryAtlas.Ternary.depth w = WittCarryAtlas.Ternary.secondDepth w) :
+  ∃ p b,
+    w = p ++ [b] ∧
+      WittCarryAtlas.Ternary.Safe p ∧
+        WittCarryAtlas.Ternary.unitEnd p ∧
+          WittCarryAtlas.Ternary.tied p ∧
+            WittCarryAtlas.Ternary.cancelsAt p b ∧
+              2 ∣ WittCarryAtlas.Ternary.depth p ∧ WittCarryAtlas.Ternary.depth w = 3 * WittCarryAtlas.Ternary.depth p
+
+WittCarryAtlas.Ternary.firstExceptional.shape {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  ∃ p b,
+    w = p ++ [b] ∧
+      WittCarryAtlas.Ternary.Safe p ∧
+        WittCarryAtlas.Ternary.unitEnd p ∧
+          WittCarryAtlas.Ternary.tied p ∧
+            WittCarryAtlas.Ternary.cancelsAt p b ∧
+              2 ∣ WittCarryAtlas.Ternary.depth p ∧
+                WittCarryAtlas.Ternary.depth w = 3 * WittCarryAtlas.Ternary.depth p ∧
+                  WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.depth p ∧
+                    9 * WittCarryAtlas.Ternary.depth p ≤ 2 * WittCarryAtlas.Ternary.depth (w ++ [0])
+
+WittCarryAtlas.Ternary.rowFloor (w : List (ZMod 3)) (m : ℕ) : Prop
+
+WittCarryAtlas.Ternary.rowFloor.second {w : List (ZMod 3)} {m : ℕ} (hf : WittCarryAtlas.Ternary.rowFloor w m) :
+  m ≤ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.rowFloor.step {w : List (ZMod 3)} {m : ℕ} (hf : WittCarryAtlas.Ternary.rowFloor w m)
+  (b : ZMod 3) : WittCarryAtlas.Ternary.rowFloor (w ++ [b]) m
+
+WittCarryAtlas.Ternary.rowFloor.suffix {w : List (ZMod 3)} {m : ℕ} (hf : WittCarryAtlas.Ternary.rowFloor w m)
+  (l : List (ZMod 3)) : WittCarryAtlas.Ternary.rowFloor (w ++ l) m
+
+WittCarryAtlas.Ternary.firstExceptional.entry {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  WittCarryAtlas.Ternary.rowFloor (w ++ [0]) (3 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.firstExceptional.persistent {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w)
+  (l : List (ZMod 3)) :
+  have z := w ++ [0] ++ l;
+  3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.depth z ∧
+    3 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth z ∧
+      WittCarryAtlas.Ternary.rowFloor z (3 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.firstExceptional.six {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  6 ∣ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.firstExceptional.entry_mark {w : List (ZMod 3)}
+  (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost (w ++ [0]) 2) (3 * WittCarryAtlas.Ternary.depth w)
+      (WittCarryAtlas.Ternary.secondSign w) ∧
+    WittCarryAtlas.Ternary.secondSign w ≠ 0
+
+WittCarryAtlas.Ternary.exception_of_failure {w : List (ZMod 3)}
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (hn : ¬6 ∣ WittCarryAtlas.Ternary.secondDepth w) :
+  ∃ p l,
+    WittCarryAtlas.Ternary.firstExceptional p ∧
+      w = p ++ [0] ++ l ∧ 3 * WittCarryAtlas.Ternary.depth p < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.six_through {w : List (ZMod 3)} {h : ℕ}
+  (hh : ∀ (v : List (ZMod 3)), WittCarryAtlas.Ternary.firstExceptional v → h ≤ WittCarryAtlas.Ternary.depth v)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 3 * h) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.six_below {w : List (ZMod 3)} {h : ℕ}
+  (hh : ∀ (v : List (ZMod 3)), WittCarryAtlas.Ternary.firstExceptional v → h ≤ WittCarryAtlas.Ternary.depth v)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w < 3 * h) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
 ```
