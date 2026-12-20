@@ -1,6 +1,7 @@
 # Verification status
 
-**[04e.1 and 04e.2 are proved](#milestone-04e-results).** In 04e.3 Lean
+**[04f is proved for all primes](#milestone-04f-results).** Every normalized
+word has nonzero $A,B$ and finite positive orders. [04e.1 and 04e.2](#milestone-04e-results) are proved. In 04e.3 Lean
 proves the coefficient symmetry from explicit predecessor conditions.
 Its extension to all qualifying words remains open. The earlier
 [04d sibling witnesses](#milestone-04d-results) are complete.
@@ -30,6 +31,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 04e.1 | 02–03, 04c.3 coordinates | [Exact second response after a unit](WittCarryAtlas/Ternary/UnitResponse.lean) | Proved for Witt words |
 | 04e.2 | 01, 04e.1, 04a checker for example | [Repeated-digit predictor](WittCarryAtlas/Ternary/RepeatPredictor.lean) and [neither sign at 1110](WittCarryAtlas/Examples/NeitherSign.lean) | Proved for Witt words |
 | 04e.3 | 04c.3 coordinates, 04e.1–2 | [Sufficient predecessor conditions](WittCarryAtlas/Ternary/ZeroSymmetry.lean) | Conditional proof complete, general reachability open |
+| 04f | 01, 02a–b, integral ghosts, 04c–d for corollaries | [Highest terms and finite bounds](WittCarryAtlas/Witt/Nonvanishing.lean), [sibling laws](WittCarryAtlas/Ternary/FiniteSiblings.lean) | Proved for every prime, sibling laws for ternary words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -57,11 +59,10 @@ The checked example $A=t^2$, $B=t^4$, $b=1$ shows why finite input
 orders alone cannot guarantee a finite new order. No milestone 01 claim
 required a correction.
 
-**Scope of the order rules.** The unequal-order rules include infinity.
-At a finite tie the strict rise can be to infinity. These results do not
-require or prove that all word responses are nonzero. The top-term argument
-in Classification, the spacing laws and the [open conjectures](../OPEN-QUESTIONS.md)
-remain outside this verification.
+**Scope of the order rules.** The general polynomial rules include infinity.
+For normalized Witt words [04f](#milestone-04f-results) excludes infinity
+for both responses, including the child after a strict rise. The spacing
+laws and the [open conjectures](../OPEN-QUESTIONS.md) remain separate.
 
 ## Milestone 01 results
 
@@ -193,8 +194,8 @@ Here $p=3$, $b$ is either sign, and $d,e$ are the orders of the parent.
 A **finite tie** means $d=n$ and $e=2n$ for a natural number $n$. Using
 $e=2d$ alone in extended orders would also include $d=e=∞$, where both
 terms vanish and the children have identical responses. This is a logical
-edge case, with no claim that such a parent occurs. For a finite tie,
-the comparison of child orders remains valid even if one child is zero.
+edge case excluded for genuine words by 04f. The original tie proof
+allows full cancellation at the polynomial level.
 
 | Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
 |---|---|---|---|---|
@@ -428,7 +429,7 @@ $a=x_0$, $c=x_1$ and $\Delta_2=(x+[1])_2-(x+[-1])_2$.
 ### 04c.1 · Unconditional separation law
 
 For any ternary word with finite $d=n>0$ and finite $e=m$ (even $m=0$
-is allowed), put $D=A(w11)-A(w22)$ and $k=\min(8n,2m)$.
+is allowed by the original statement, though excluded by 04f), put $D=A(w11)-A(w22)$ and $k=\min(8n,2m)$.
 [`repeated_separation`](WittCarryAtlas/Ternary/Siblings.lean) proves the full table.
 
 | Condition | $o(D)$ | $D_k$ |
@@ -846,18 +847,83 @@ are the explicit hypotheses above. Full signatures follow the audit.
 | Repeat | `WittCarryAtlas.Examples.bounds_1110` | $(d,e)(1110)=(6,18)$, $o(K)>24$, $o(C)>36$ | `table11100_ok`, `auxC_coeff`, `above_of_prefix`, `mul_prefix` | Proved for Witt words |
 | Repeat | `WittCarryAtlas.Examples.neither_1110` | Either sign gives $d(1110bb)=36$ and $A(1110bb)_{36}=-b$ | `bounds_1110`, `repeat_sign_cases`, `repeat_at_six` | Proved for Witt words |
 
+## Milestone 04f results
+
+**Proved for every prime.** The [nonvanishing argument](../exploration/nonvanishing.md)
+applies to all sequences of constant digits $a$ with $a_0=1$, at every
+index $n>0$. Write $U_n$ for the coordinate change after adding $[X]$.
+For $N=p^n$, its highest term is $-X^{N-1}$ and its constant term is zero.
+This includes $p=2$, where $-1=1$ in the field. The constant-term theorem
+even allows arbitrary polynomial coordinates over any commutative ring
+and $n=0$. The highest-term theorem needs the normalization and $n>0$.
+At $n=0$ the response is $X$.
+
+[Nonvanishing](WittCarryAtlas/Witt/Nonvanishing.lean) first compares all
+coefficients at $k\ge N-1$ in the integral ghost equation. By strong
+induction, every intermediate coordinate power has degree at most
+$N-p^{n-i}<N-1$ for $0<i<n$. The degree-$N$ terms cancel and
+$\binom N{N-1}=N$. Cancelling the nonzero multiplier $N$ in $\mathbb Z$
+gives coefficient $-1$ at $N-1$ and zero at every higher degree.
+Reduction commutes with the genuine Witt sum and preserves this coefficient.
+The proof uses no certificate, recurrence conjecture or graph input.
+
+For every word $w$, put $n=\operatorname{length}(w)+1$, $N=p^n$ and
+$M=p^{n+1}$. The padded input for $w0$ is unchanged. Its later readout
+has strictly larger degree, so the top term survives subtraction in $B$.
+Thus both orders lie in explicit finite intervals. This gives a stopping
+bound for coefficient searches. An all-zero prefix below the bound still
+gives only a lower bound. Auxiliary coordinates and polynomial differences
+retain the general extended-order interpretation.
+
+In the table, **Top** refers to [the integral argument](../exploration/nonvanishing.md#integral-proof)
+and **Word** to [its consequences](../exploration/nonvanishing.md#consequences-for-a-word).
+For **Siblings** let $s=d(w)$ and $t=e(w)$ as natural numbers.
+[FiniteSiblings](WittCarryAtlas/Ternary/FiniteSiblings.lean) specializes
+the 04c and 04d results without additional hypotheses on the ternary word.
+
+| Source | Lean declaration | Hypotheses and scope | Dependencies | Status |
+|---|---|---|---|---|
+| Top | `WittCarryAtlas.Witt.response_coeff_zero` | Any prime, commutative $R$, input over $R[X]$, any index, $U_n(0)=0$ | `map_response`, `constantCoeff` | Proved for Witt vectors |
+| Top | `WittCarryAtlas.Witt.integral_response_top` | Any prime, integer digits, $a_0=1$, $n>0$, degree $p^n-1$ and highest coefficient $-1$ | `integral_high`, `ghost_high`, `binomial_high` | Proved over $\mathbb Z[X]$ |
+| Top | `WittCarryAtlas.Witt.response_top` | Any prime, field digits, $a_0=1$, $n>0$, same degree and highest coefficient | `integral_response_top`, `map_response`, `coeff_map` | Proved over $\mathbb F_p[X]$ |
+| Word | `WittCarryAtlas.Witt.A_top` | Every prime and word, degree $N-1$, highest coefficient $-1$ | `response_top`, `input` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.B_top` | Every prime and word, degree $M-1$, highest coefficient $-1$ | `A_top`, `leadingCoeff_sub_of_degree_lt` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.A_ne_zero` | Every prime and word, $A\ne0$ | `A_top` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.B_ne_zero` | Every prime and word, $B\ne0$ | `B_top` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.d_bounds` | Every prime and word, $1\le d\le N-1$ | `A_top`, `A_ne_zero`, `response_coeff_zero`, `order_bounds` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.e_bounds` | Every prime and word, $1\le e\le M-1$ | `B_top`, `B_ne_zero`, `response_coeff_zero`, `order_bounds` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.d_eq_natTrailingDegree` | Every prime and word, $d$ is the coercion of the natural order of $A$ | `A_ne_zero` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.e_eq_natTrailingDegree` | Every prime and word, $e$ is the coercion of the natural order of $B$ | `B_ne_zero` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.d_ne_top` | Every prime and word, $d\ne\infty$ | `d_eq_natTrailingDegree` | Proved for Witt words |
+| Word | `WittCarryAtlas.Witt.e_ne_top` | Every prime and word, $e\ne\infty$ | `e_eq_natTrailingDegree` | Proved for Witt words |
+| Siblings | `WittCarryAtlas.Ternary.B_sibling_separation_word` | Any ternary $w$, $B(w1)-B(w2)$ has order $\min(4s,2s+2t)$, initial coefficient $1$ for $s=t$ and $-1$ otherwise | `B_sibling_separation`, both natural orders, `d_bounds` | Proved for Witt words |
+| Siblings | `WittCarryAtlas.Ternary.repeated_separation_word` | Any ternary $w$, $A(w11)-A(w22)$ has order $\min(8s,2t)$, initial coefficient $-1$ for $t=4s$ and $1$ otherwise | `repeated_separation`, both natural orders, `d_bounds` | Proved for Witt words |
+
+### Separate research dependencies
+
+[The second-zero equivalence](../exploration/fourth-coordinate.md) is a
+conditional paper deduction from the 04e identities for $d>e$ and $o(C)>e$.
+Its left side specifies both order and coefficient. The weighted calculation
+of the $9e/2$ discrepancy requires further prefix bounds and a comparison
+at the boundary to get the predicted coefficient. The later
+[odd-multiple rule](../exploration/silver-ratio.md) needs strict bounds
+on higher coordinates at gap two. These deductions and the universal
+reachability questions are outside the Lean audit. No general-prime
+obligation remains for 04f.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1955 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 146 public theorems and 18 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1957 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 161 public theorems and 18 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
-| `python3 exploration/symmetry.py --jobs 4 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
-| `python3 exploration/block_identity.py` with SymPy | Both symbolic checks passed through weight 21, separate from the Lean proofs. |
+| `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
+| `python3 exploration/block_identity.py` with SymPy | Both signs passed through weights 21 and 27, including the separate expansions for $G$ and $D-H$. |
+| [Research checks](../CHECKS.md#fourth-coordinate-and-consecutive-zeros) | All 960 fourth-coordinate and four-zero tests passed. Regenerating `descending.csv` reproduced every byte. |
 
 ## Exact signatures
 
@@ -1538,4 +1604,57 @@ WittCarryAtlas.Examples.bounds_1110 :
 
 WittCarryAtlas.Examples.neither_1110 {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
   WittCarryAtlas.Witt.d ([1, 1, 1, 0] ++ [b, b]) = 36 ∧ (WittCarryAtlas.Witt.A ([1, 1, 1, 0] ++ [b, b])).coeff 36 = -b
+
+WittCarryAtlas.Witt.response_coeff_zero.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] {R : Type u_1} [CommRing R]
+  (x : WittVector p (Polynomial R)) (n : ℕ) : (WittCarryAtlas.Witt.response x Polynomial.X n).coeff 0 = 0
+
+WittCarryAtlas.Witt.integral_response_top {p : ℕ} [hp : Fact (Nat.Prime p)] (a : ℕ → ℤ) (ha : a 0 = 1) {n : ℕ}
+  (hn : 0 < n) :
+  have f := WittCarryAtlas.Witt.response (WittVector.mk p fun i => Polynomial.C (a i)) Polynomial.X n;
+  f.natDegree = p ^ n - 1 ∧ f.leadingCoeff = -1
+
+WittCarryAtlas.Witt.response_top {p : ℕ} [hp : Fact (Nat.Prime p)] (a : ℕ → ZMod p) (ha : a 0 = 1) {n : ℕ}
+  (hn : 0 < n) :
+  have f := WittCarryAtlas.Witt.response (WittVector.mk p fun i => Polynomial.C (a i)) Polynomial.X n;
+  f.natDegree = p ^ n - 1 ∧ f.leadingCoeff = -1
+
+WittCarryAtlas.Witt.A_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  (WittCarryAtlas.Witt.A w).natDegree = p ^ (w.length + 1) - 1 ∧ (WittCarryAtlas.Witt.A w).leadingCoeff = -1
+
+WittCarryAtlas.Witt.B_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  (WittCarryAtlas.Witt.B w).natDegree = p ^ (w.length + 2) - 1 ∧ (WittCarryAtlas.Witt.B w).leadingCoeff = -1
+
+WittCarryAtlas.Witt.A_ne_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : WittCarryAtlas.Witt.A w ≠ 0
+
+WittCarryAtlas.Witt.B_ne_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : WittCarryAtlas.Witt.B w ≠ 0
+
+WittCarryAtlas.Witt.d_bounds {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  1 ≤ WittCarryAtlas.Witt.d w ∧ WittCarryAtlas.Witt.d w ≤ ↑(p ^ (w.length + 1) - 1)
+
+WittCarryAtlas.Witt.e_bounds {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  1 ≤ WittCarryAtlas.Witt.e w ∧ WittCarryAtlas.Witt.e w ≤ ↑(p ^ (w.length + 2) - 1)
+
+WittCarryAtlas.Witt.d_eq_natTrailingDegree {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.d w = ↑(WittCarryAtlas.Witt.A w).natTrailingDegree
+
+WittCarryAtlas.Witt.e_eq_natTrailingDegree {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.e w = ↑(WittCarryAtlas.Witt.B w).natTrailingDegree
+
+WittCarryAtlas.Witt.d_ne_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : WittCarryAtlas.Witt.d w ≠ ⊤
+
+WittCarryAtlas.Witt.e_ne_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : WittCarryAtlas.Witt.e w ≠ ⊤
+
+WittCarryAtlas.Ternary.B_sibling_separation_word (w : List (ZMod 3)) :
+  have n := (WittCarryAtlas.Witt.A w).natTrailingDegree;
+  have m := (WittCarryAtlas.Witt.B w).natTrailingDegree;
+  have k := min (4 * n) (2 * n + 2 * m);
+  have f := WittCarryAtlas.Witt.B (w ++ [1]) - WittCarryAtlas.Witt.B (w ++ [2]);
+  WittCarryAtlas.HasOrder f k ∧ f.coeff k = if n = m then 1 else -1
+
+WittCarryAtlas.Ternary.repeated_separation_word (w : List (ZMod 3)) :
+  have n := (WittCarryAtlas.Witt.A w).natTrailingDegree;
+  have m := (WittCarryAtlas.Witt.B w).natTrailingDegree;
+  have k := min (8 * n) (2 * m);
+  have f := WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2]);
+  WittCarryAtlas.HasOrder f k ∧ f.coeff k = if m = 4 * n then -1 else 1
 ```

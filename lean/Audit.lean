@@ -197,3 +197,19 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.predecessor_111
 #print axioms WittCarryAtlas.Examples.bounds_1110
 #print axioms WittCarryAtlas.Examples.neither_1110
+
+#print axioms WittCarryAtlas.Witt.response_coeff_zero
+#print axioms WittCarryAtlas.Witt.integral_response_top
+#print axioms WittCarryAtlas.Witt.response_top
+#print axioms WittCarryAtlas.Witt.A_top
+#print axioms WittCarryAtlas.Witt.B_top
+#print axioms WittCarryAtlas.Witt.A_ne_zero
+#print axioms WittCarryAtlas.Witt.B_ne_zero
+#print axioms WittCarryAtlas.Witt.d_bounds
+#print axioms WittCarryAtlas.Witt.e_bounds
+#print axioms WittCarryAtlas.Witt.d_eq_natTrailingDegree
+#print axioms WittCarryAtlas.Witt.e_eq_natTrailingDegree
+#print axioms WittCarryAtlas.Witt.d_ne_top
+#print axioms WittCarryAtlas.Witt.e_ne_top
+#print axioms WittCarryAtlas.Ternary.B_sibling_separation_word
+#print axioms WittCarryAtlas.Ternary.repeated_separation_word

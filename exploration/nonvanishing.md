@@ -2,7 +2,9 @@
 
 [Plan](../LEAN-PLAN.md) · [Original observation](../ternary/cancellation/cancellation.md#classification) · [Lean definitions](../lean/WittCarryAtlas/Witt/Experiment.lean)
 
-**Status.** This is a proof on paper and a proposed Lean assignment. It is independent of the descending-word conjecture and the 04e symmetry experiment.
+**Status.** [04f is verified for every prime](../lean/STATUS.md#milestone-04f-results).
+The [general proof](../lean/WittCarryAtlas/Witt/Nonvanishing.lean) also gives
+[unconditional ternary sibling formulas](../lean/WittCarryAtlas/Ternary/FiniteSiblings.lean). It is independent of the descending-word conjecture and the 04e symmetry experiment.
 
 ## Read the polynomial from the other end
 
@@ -45,7 +47,7 @@ $$
 
 Both highest coefficients are $-1$. Neither response can vanish identically. A certificate that sees only zeros through a **smaller** cutoff still gives only a lower bound on the order. The result supplies a finite ceiling for adaptive precision.
 
-## Request for local Codex
+## Original assignment (completed)
 
 ~~~text
 After 04e, implement milestone 04f only. Read LEAN-PLAN.md, lean/STATUS.md

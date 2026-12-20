@@ -15,6 +15,8 @@ Milestone 04d verifies both nonzero children of each zero branch and
 determines the exact degree where their second responses first differ.
 Milestone 04e proves the second response after a unit, predicts cancellation
 on two equal units and gives sufficient conditions for a coefficient symmetry.
+Milestone 04f proves the exact highest terms and finite positive orders
+of both responses for every prime.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -54,6 +56,11 @@ open Polynomial WittCarryAtlas
 #check Ternary.unique_cancelling_sign
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
+#check Witt.response_top
+#check Witt.d_bounds
+#check Witt.e_bounds
+#check Ternary.B_sibling_separation_word
+#check Ternary.repeated_separation_word
 #check Ternary.U_nil
 #check Ternary.U_append_sign
 #check Ternary.unique_cancelling_digit
@@ -98,6 +105,8 @@ proof for 5 without adding any global instances.
 - [Examples](WittCarryAtlas/Examples/Sign.lean) checks a one-degree rise and complete cancellation.
 - [Response](WittCarryAtlas/Witt/Response.lean) proves coordinate independence and change of coefficient ring for every prime and commutative ring.
 - [Experiment](WittCarryAtlas/Witt/Experiment.lean) defines `Witt.U`, `Witt.A`, `Witt.B`, `Witt.d` and `Witt.e` on lists of field digits. The first list element is coordinate 1. The readout is coordinate `w.length + 1`.
+- [Nonvanishing](WittCarryAtlas/Witt/Nonvanishing.lean) proves the integral and reduced highest terms and finite bounds for every word.
+- [FiniteSiblings](WittCarryAtlas/Ternary/FiniteSiblings.lean) gives both ternary separation formulas directly from the word.
 - [Empty](WittCarryAtlas/Ternary/Empty.lean) proves the first ternary carry over integral polynomials, maps it to any commutative ring and specializes it to the empty word.
 - [Append](WittCarryAtlas/Witt/Append.lean) reduces appending a digit to adding two Teichmüller vectors at any prime.
 - [Recurrence](WittCarryAtlas/Ternary/Recurrence.lean) derives the nonzero-digit recurrence over 𝔽₃[X].
@@ -151,7 +160,9 @@ Each table includes both terminal coordinates for computing $A$ and $B$.
 The generator supplies no trusted facts. Lean uses `decide +kernel` to
 verify the integral equations, and `Certificates.check_sound` connects
 that check to ordinary Witt addition. An all-zero prefix proves an order
-strictly above the cutoff, which includes infinity.
+strictly above the cutoff. This can include infinity for arbitrary
+polynomials. For normalized words `Witt.d_bounds` and `Witt.e_bounds`
+supply finite upper bounds even when the prefix is too short.
 
 To try a larger certificate without editing the library, run after `lake build`
 

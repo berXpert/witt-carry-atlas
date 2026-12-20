@@ -16,8 +16,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 04c | The complete separation law includes the equality case. The zero children have pairs $(13,36)$ and $(12,37)$. An exact auxiliary-coordinate criterion characterizes the proposed order **and sign** rule for $d>e$. | [Zero continuations](lean/WittCarryAtlas/Examples/ZeroContinuations.lean) · [Difference row](lean/WittCarryAtlas/Ternary/Difference.lean) · [Criterion](lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) |
 | 04d | Both nonzero children of `10110` have $(26,36)$ and both of `10220` have $(24,36)$. The two sibling pairs first differ in their $B$ coefficients at degrees 52 and 48 respectively. | [Next pairs](lean/WittCarryAtlas/Examples/NextPairs.lean) · [Sharp separation](lean/WittCarryAtlas/Ternary/Siblings.lean) |
 | 04e | The unit update determines whether either repeated sign raises the first order past $6m$. Two comparisons one step earlier imply a simpler sign rule. Their general reachability remains open. | [Unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) · [Predictor](lean/WittCarryAtlas/Ternary/RepeatPredictor.lean) · [Zero extension](lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) |
+| 04f | For every prime and word, $A,B$ are nonzero and have finite positive orders. Both highest coefficients are $-1$. | [Nonvanishing](lean/WittCarryAtlas/Witt/Nonvanishing.lean) · [Sibling corollaries](lean/WittCarryAtlas/Ternary/FiniteSiblings.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 146 public theorems and 18 definitions or abbreviations. The checked coefficient range matters. Vanishing through a finite cutoff gives a lower bound on the order, even if the polynomial could be identically zero.
+The [recorded build and audit](lean/STATUS.md#verification) cover 161 public theorems and 18 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -102,3 +103,68 @@ of the predecessor form and the two comparisons, or another argument
 for the uncovered cases. The [dependency notes](lean/STATUS.md#milestone-04e-results)
 identify the required normalized row precision and the restriction on
 using draft bounds before an exceptional step.
+
+## The highest terms survive every cancellation
+
+**Verified in [04f](lean/STATUS.md#milestone-04f-results).** Let $p$ be any
+prime, $w$ any list of digits in $\mathbb F_p$ and $n=\operatorname{length}(w)+1$.
+The highest terms and order bounds are
+
+| Response | Highest term | Order at zero |
+|---|---|---|
+| $A(w)$ | $-X^{p^n-1}$ | $1\le d\le p^n-1$ |
+| $B(w)$ | $-X^{p^{n+1}-1}$ | $1\le e\le p^{n+1}-1$ |
+
+The [integral argument](exploration/nonvanishing.md) works at every
+positive index of any constant digit sequence starting with 1. The
+intermediate ghost terms have degree too small to affect the highest
+surviving coefficient. It is $-1$ before reduction and remains nonzero,
+including in characteristic two. Evaluation at zero removes the
+perturbation even when the input coordinates are polynomials.
+
+Consequently a strict rise for a normalized child is always finite.
+Both ternary sibling separation formulas now take just the parent word.
+Infinite order remains possible for general polynomials and the proof
+gives no nonvanishing assertion for the higher difference coordinates.
+
+## Second zero and fourth coordinate
+
+**Conditional on paper, separate from 04f.** Write $o$ for order at zero
+and $(A,B,C,D,\ldots)$ for the ternary difference row. Assume $d>e$
+and $o(C)>e$. The [04e identities](lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean)
+give $d_2=e$ and agreement of $B_2$ with $D$ through degree $3e$.
+Thus $o(D-B^3)>3e$ is equivalent to **both** $e_2=3e$ and
+$[X^{3e}]B_2=B_e$. Specifying the order alone loses the sign.
+
+Under the [six input bounds](exploration/fourth-coordinate.md) for
+$w=zbb$, $e=6m$. They give $o(C)\ge3e$ on a descending branch, enough
+to transfer the discrepancy through $27m=9e/2$ to $B_2$ without the sharp
+first-zero hypothesis. The boundary coefficient is
+$x_m+[X^{27m}](H-v^3)$. Its predicted value $x_m$ needs the additional
+comparison $o(H-v^3)>27m$.
+
+**Why the comparison matters.** In the weighted formulas take $m=1$,
+$b=1$ and formal input coordinates
+$(x,j,u,v,L,H)=(X,X^3,X^6,0,X^{18},cX^{27})$.
+Substitution in the repeated-digit formula gives $W=X^7$, while $G$
+starts at $-X^6$. The weight-21 expression gives $C-W^3\equiv 2X^{21}$
+through degree 21, so even $o(C)>d+2e=19$ holds. The degree-27
+coefficient of $D-G^3$ is $1+c$. Taking $c=-1$ cancels it, $c=0$
+gives the predicted sign, and $c=1$ reverses the sign at the same order.
+An independent integer-ghost calculation through degree 27 also gives
+$C=X^{23}-X^{25}$ to that precision in all three cases. To reproduce
+it, start with the indicated row $r$ and reconstruct the suffix ghosts
+by $g_0(y)=x$ and $g_i(y)=g_i(r)+3g_{i-1}(y)$. Recover coordinates
+by triangular division, twice add $[1]$ and drop coordinate zero after
+each addition. Then take the difference row and reduce modulo three.
+These are unrestricted suffixes. Whether normalized words can realize
+the exceptional inputs remains open.
+
+**Finite evidence.** The [research checks](CHECKS.md#fourth-coordinate-and-consecutive-zeros)
+reproduced all 960 selected rows. The predicted discrepancy coefficient
+was positive in 478 cases and negative in 482. Four appended zeros gave
+18 distinct first-step ratios and then ratios 3, 5 and 7. The
+[silver-ratio matrix](exploration/silver-ratio.md) describes the proposed
+first step only. Iterating it would contradict $d_2=e$. Further gaps
+need the higher-coordinate estimates in that note. The all-word
+estimates and the comparison at $27m$ remain open.
