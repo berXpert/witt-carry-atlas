@@ -297,3 +297,9 @@ Two short growth inequalities would explain the displacement for every exponent.
 ## The exact 9/8 boundary after 05.3
 
 **Research argument awaiting verification.** The [signed boundary calculation](exploration/run-boundary.md) keeps the contribution of two even runs separated by one zero. It gives a digit test for equality, which would force $18\mid d$. In the twelve-digit stream 79,772 of 797,161 words landed at that boundary. For `12011012` the two contributions reinforce at 72. For `12011021` they cancel and the first order is 76. The [05.4 handoff](exploration/05-4.md) separates the planned gap and digit-count theorems from these extensions.
+
+## What survives after the two contributions cancel?
+
+**Research argument awaiting verification.** The [middle-run calculation](exploration/opposed.md) predicts $19/16$ for an opposed word with a two-digit cancelled run. Longer cancelled runs give $37/32-1/(16f3^j)$ for $f=1$ or $2$ and $j\ge1$. Two repeated blocks approach the limit. Under the preceding reduction this would exclude a power of three throughout $9W/8<d<7W/6$.
+
+**Independent checks.** All 1,404 opposed words through length twelve matched in order and initial sign. The [224 words in the open interval](exploration/opposed-224.csv) split 116, 104 and 4 across three ratios. An additional length-twenty example agreed at degree 53,944. No Lean results were changed.

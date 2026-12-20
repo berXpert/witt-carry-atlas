@@ -12,6 +12,8 @@ The ternary discrepancy studies follow the [third](exploration/descending.md), [
 
 The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below. The [growth argument](exploration/growth.md) relates exact tripling to the exceptional zero question. The [new calculation](exploration/growth-checks.md) tests the three-degree gap at arbitrary length through scale 108.
 
+The [opposed contributions study](exploration/opposed.md) explains the 224 words between $9W/8$ and $7W/6$ and proposes two sequences approaching $37/32$ in the ratio $d/W$.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.
