@@ -67,6 +67,19 @@ def check(b):
     assert gap == x**27 - v**3, (b, gap)
     print(f"b={b:+d} through weight 27 verified: D - G^3 - h = {gap}")
 
+    # Fifth coordinate E at weight 54. The seventh input I enters
+    # additively. D starts at weight 18, so only its first term is
+    # needed in the divided cube. C^3 is an ordinary cube.
+    d18 = truncate(D_minus_h, 18, True)
+    assert d18 == -b*x**18
+    c18 = truncate(C, 18, True)
+    assert c18 == l - b*j**6 - j**3*x**6 + x**15
+    E_minus_i = truncate(-delta(b, 5, x, 54) - delta(b, 4, X, 27) - d18**3/3, 54, True)
+    assert E_minus_i == -b*j**18 - j**9*x**18 + x**45 - b*x**54
+    fifth_gap = truncate(E_minus_i - c18**3, 54, True)
+    assert fifth_gap == -l**3 - b*x**54
+    print(f"b={b:+d} through weight 54 verified: E - C^3 - I = {fifth_gap}")
+
 
 if __name__ == "__main__":
     if not __debug__:
