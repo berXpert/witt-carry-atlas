@@ -1,7 +1,9 @@
 # Verification status
 
-**Milestones 01–03 and 04a are complete.** [The first witnesses](#milestone-04a-results)
-have verified orders and initial coefficients. For every ternary word and either sign,
+**Milestones 01–03, 04a and 04b are complete.** Lean verifies
+[the first witnesses](#milestone-04a-results) and [both parents and all four
+nonzero children](#milestone-04b-results), including the first difference
+between the two cancelling branches. For every ternary word and either sign,
 Lean proves $U(wb)=B(w)-bA(w)^2$ from genuine Witt addition. At a finite tie
 exactly one sign raises the order. The two milestone 01
 examples remain polynomial examples, with no claim of realization by a word.
@@ -17,7 +19,9 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 03b | 01, 03a | [Classify the two nonzero children](WittCarryAtlas/Ternary/Children.lean) | Proved for ternary Witt words |
 | 03c | 01, 03a zero continuation | [Zero branch](WittCarryAtlas/Witt/ZeroBranch.lean) | Proved for Witt words at every prime |
 | 04a | 01–03 | [Orders, first coefficients and cancellation for `1`, `11`, `12`](WittCarryAtlas/Examples/SmallWords.lean) | Proved for Witt words |
-| 04b–04e | 04a checker and 03 | Proposed sequence `101` → `1011` → `10110` → `101101` | Open |
+| 04b.1 | 03b, 04a checker | [Parents `101` and `102`](WittCarryAtlas/Examples/BranchCertificates.lean) and their cancelling digits | Proved for Witt words |
+| 04b.2 | 02–03, 04a checker, 04b.1 | [Sibling identities](WittCarryAtlas/Ternary/Siblings.lean), [children and first difference](WittCarryAtlas/Examples/PairedBranches.lean) | Proved for Witt words |
+| 04c and following | 03c, 04a checker, 04b.2 | Continue the path `10110` → `101101` | Open |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -29,6 +33,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 - **Lift** refers to [the response proof, §1](../foundations/witt-response-proof.md#1-make-the-carry-polynomial-precise) and the empty-word target in [the proof plan](../LEAN-PLAN.md), milestone 02.
 - **Carry** refers to [the divisibility note, §1](../ternary/divisibility/witt-divisibility.md#1-a-carry-estimate-with-a-larger-range-of-agreement), specifically the formula for the next response.
 - **Witnesses** refers to [the proof plan](../LEAN-PLAN.md), milestone 04 items 1 and 3, and the [independent Python examples](../ternary/divisibility/examples.py).
+- **Paired branches** refers to [the pair classification, section 2](../ternary/pairs/witt-pair-classification.md#2-what-reducing-the-fraction-loses), milestone 04 items 2–3 of [the plan](../LEAN-PLAN.md) and the 04b extension to both signs. The exact identities below are additional derivations.
 
 Write $o(f)$ for `f.trailingDegree` and $f_i$ for `f.coeff i`. The
 parameter $t$ is `Polynomial.X`. In the notes, “leading” at the origin
@@ -280,11 +285,11 @@ A finite order requires a nonzero coefficient within the checked range.
   reproduced all three inputs exactly. In a separate negative test, changing
   the final degree-six entry of the `1` table from −10956 to −10955 failed
   the check at six and preserved the check at five. An empty table also failed.
-- **04b–04e.** A [local test](README.md#checking-a-coefficient-prefix) of
+- **Larger certificates.** A [local test](README.md#checking-a-coefficient-prefix) of
   `120102` through coordinate 8 and degree 36 passed in about 14 seconds,
-  including Lean startup. This measures a single table check. Start with
-  `101` through degree 8, then use cutoffs 12, 36 and 36 for the remaining
-  path. Increase a cutoff if the prefix vanishes.
+  including Lean startup. This measures a single table check. The remaining two
+  words on the planned path both have a proposed cutoff of 36. Increase
+  the cutoff if the prefix vanishes.
 - **08.** The triangle stores $(m+1)(m+2)(N+1)/2$ integer entries.
   Exact integer sizes grow, and the current nested convolution recomputes
   square coefficients. For larger cutoffs, first cache and check square
@@ -292,14 +297,133 @@ A finite order requires a nonzero coefficient within the checked range.
   invariance. A single-word certificate does not establish graph closure,
   all-length coverage, or minimum scale.
 
+## Milestone 04b results
+
+### 04b.1 · Two parents with the same orders
+
+[BranchCertificates](WittCarryAtlas/Examples/BranchCertificates.lean) proves
+the parent rows. [PairedBranches](WittCarryAtlas/Examples/PairedBranches.lean)
+uses the finite tie theorem `d_append_sign_gt_iff` to show that for each
+$b\in\{1,2\}$, $d(101b)>8$ iff $b=1$, and $d(102b)>8$ iff $b=2$.
+Here $2=-1$ in $\mathbb F_3$. The first coefficient of either square is $1$,
+so the degree-eight coefficient of the other child is respectively
+$1+1=-1$ and $-1-1=1$.
+
+| Word | $d$ | $e$ | $A_d$ | $B_e$ |
+|---|---:|---:|---:|---:|
+| `101` | 4 | 8 | −1 | +1 |
+| `102` | 4 | 8 | +1 | −1 |
+| `1011` | 12 | 12 | +1 | −1 |
+| `1012` | 8 | 12 | −1 | −1 |
+| `1021` | 8 | 12 | +1 | +1 |
+| `1022` | 13 | 12 | −1 | +1 |
+
+### 04b.2 · Why the cancellations end at different degrees
+
+The following coefficients follow from `terms_101`, `terms_102` and the
+milestone 03 recurrence. Each output vanishes below degree 8.
+
+| Polynomial | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---:|---:|---:|---:|---:|---:|
+| $B(101)$ | 1 | −1 | 0 | −1 | −1 | 0 |
+| $A(101)^2$ | 1 | −1 | 0 | −1 | 1 | 1 |
+| $A(1011)=B(101)-A(101)^2$ | 0 | 0 | 0 | 0 | 1 | −1 |
+| $B(102)$ | −1 | 1 | 1 | −1 | 0 | −1 |
+| $A(102)^2$ | 1 | −1 | −1 | 1 | 0 | 0 |
+| $A(1022)=B(102)+A(102)^2$ | 0 | 0 | 0 | 0 | 0 | −1 |
+
+- **Degree 6.** $A(101)+A(102)=-B(10)$ first becomes nonzero.
+- **Degree 10.** The parent squares first differ, since their difference is
+  $-B(10)A(10)^2$ of order $6+2\cdot2$. The sum $B(101)+B(102)$ also
+  starts at 10. At degree 10 one branch has two zero terms and the other
+  cancels $1+(-1)$. Both outputs still vanish through degree 11.
+- **Degree 12.** The first output difference is $(-1)-1=1$ on `1011`
+  versus $0+0=0$ on `1022`. Both outputs then have coefficient $-1$ at 13.
+  This establishes finite orders even though the general strict rise allows infinity.
+
+### Exact identities for any ternary prefix
+
+Write $A=A(w)$ and $B=B(w)$. [Siblings](WittCarryAtlas/Ternary/Siblings.lean)
+proves these identities without any finiteness or symmetry hypothesis.
+
+$$
+\begin{aligned}
+ A(w1)+A(w2)&=-B, & A(w1)-A(w2)&=A^2,\\
+ B(w1)-B(w2)&=A^8-A^4-A^2 B^2,\\
+ A(w11)-A(w22)&=A^8+(1-A^2)B^2.
+\end{aligned}
+$$
+
+For the second response, subtract the two ghost equations at index 2
+after adding $[1]$ and $[-1]$. Cancel 9 in a characteristic-zero integral
+domain. Apply the identity to a lift over an integer polynomial ring and
+map back to characteristic three. Shifting the sum to the readout coordinate
+gives the $B$ difference. Applying the recurrence again cancels the fourth powers.
+
+For finite $(d,e)=(n,m)$ with $m<4n$, the repeated difference has order
+$2m$ and coefficient $+1$ there. In particular `10` has $(2,6)$, so
+through degree 15 the difference is given by $B(10)^2$ alone.
+Its coefficient at 12 is $(-1)^2=1$. Its coefficient at 13 is
+$2B(10)_6 B(10)_7=0$ by `coeff_sq_succ`. Thus the split follows from
+the common prefix and the coefficients of just one repeated continuation.
+The identity compares the outputs and does not by itself fix their individual orders.
+
+### Proof dependencies
+
+In this table $n,m,k$ are natural numbers. For coefficient bounds on words,
+$n=d(w)$ and $m=e(w)$ are finite. For the coordinate identity write
+$a=x_0$, $c=x_1$ and $\Delta_2=(x+[1])_2-(x+[-1])_2$.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Paired branches | `WittCarryAtlas.Certificates.square_prefix` | Integer prefix equal to $f$ modulo 3 through $N$ gives $(f^2)_k$ by convolution for $k≤N$ | `coeff_mul`, `total_eq`, `Int.cast_sum` | Proved for polynomials |
+| Paired branches | `WittCarryAtlas.Ternary.second_difference` | Any commutative ring of characteristic 3 and Witt vector $x$, $\Delta_2=a^8-a^4+a^2-a^2(c-a)^2$ | `integral_difference`, `WittVector.map_surjective`, `MvPolynomial.counit` | Proved for Witt vectors |
+| Paired branches | `WittCarryAtlas.Ternary.A_sibling_sum` | Every $w$, $A(w1)+A(w2)=-B$ | `U_append_sign`, characteristic 3 | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.A_sibling_difference` | Every $w$, $A(w1)-A(w2)=A^2$ | `U_append_sign`, characteristic 3 | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.B_sibling_difference` | Every $w$, $B(w1)-B(w2)=A^8-A^4-A^2B^2$ | `second_difference`, `shifted_second`, `U_append_sign` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.repeated_difference` | Every $w$, $A(w11)-A(w22)=A^8+(1-A^2)B^2$ | `B_sibling_difference`, `U_append_sign` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.B_sibling_coeff` | $k<\min(4n,2n+2m)$ implies $B(w1)_k=B(w2)_k$ | `B_sibling_difference`, `high_terms`, `order_four` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.repeated_difference_coeff` | $k<\min(8n,2n+2m)$ implies $A(w11)_k-A(w22)_k=(B^2)_k$ | `repeated_difference`, `high_terms` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Ternary.repeated_difference_order` | Finite $(n,m)$ with $m<4n$ gives order $2m$ and first coefficient $1$ for $A(w11)-A(w22)$ | `repeated_difference_coeff`, `HasOrder.coeff_sq`, `ZMod.pow_card_sub_one_eq_one` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.prefix_10` | `10` has $(d,e,B_6,B_7)=(2,6,-1,0)$ | `table10_ok`, `A_coeff`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_101` | `101` has $(d,e,A_d,B_e)=(4,8,-1,1)$ | `table101_ok`, `A_coeff`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_102` | `102` has $(d,e,A_d,B_e)=(4,8,1,-1)$ | `table102_ok`, `A_coeff`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.terms_101` | `101` has the displayed $(B,A^2)$ coefficients at $8+i$ for $i<6$ | `table101_ok`, `B_coeff`, `square_prefix`, `A_coeff` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.terms_102` | `102` has the displayed $(B,A^2)$ coefficients at $8+i$ for $i<6$ | `table102_ok`, `B_coeff`, `square_prefix`, `A_coeff` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.second_1011` | `1011` has $(e,B_e)=(12,-1)$ | `table1011_ok`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.second_1022` | `1022` has $(e,B_e)=(12,1)$ | `table1022_ok`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.cancels_101` | For a sign $b$, $8<d(101b)↔b=1$ | `witness_101`, `d_append_sign_gt_iff` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.cancels_102` | For a sign $b$, $8<d(102b)↔b=2$ | `witness_102`, `d_append_sign_gt_iff` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.parent_sign_break` | $o(A(101)+A(102))=6$ | `A_sibling_sum`, `prefix_10`, `trailingDegree_neg` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.comparison_break` | $o(B(101)+B(102))=o(A(101)^2-A(102)^2)=10$ | Both parent witnesses and `terms` tables, `parent_sign_break`, `A_sibling_difference`, `prefix_10` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.first_split` | $D=A(1011)-A(1022)$ has $(o(D),D_{12},D_{13})=(12,1,0)$ | `prefix_10`, `repeated_difference_order`, `repeated_difference_coeff`, `HasOrder.coeff_sq_succ` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_1011` | `1011` has $(d,e,A_d,B_e)=(12,12,1,-1)$ | `cancels_101`, `coeff_1011`, `second_1011` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_1022` | `1022` has $(d,e,A_d,B_e)=(13,12,-1,1)$ | `witness_1011`, `first_split`, `HasOrder.lt_sub_iff`, `coeff_1011`, `second_1022` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_1012` | `1012` has $(d,e,A_d,B_e)=(8,12,-1,-1)$ | `witness_101`, `d_append_other_sign`, `terms_101`, `second_1011`, `B_sibling_coeff` | Proved for Witt words |
+| Paired branches | `WittCarryAtlas.Examples.witness_1021` | `1021` has $(d,e,A_d,B_e)=(8,12,1,1)$ | `witness_102`, `d_append_other_sign`, `terms_102`, `second_1022`, `B_sibling_coeff` | Proved for Witt words |
+
+### Finite checks and remaining work
+
+- The five private certificates use `decide +kernel` at degree 7 for `10`,
+  13 for `101` and `102`, and 12 for `1011` and `1022`. Each sibling pair
+  has matching $B$ coefficients below 16 by `B_sibling_coeff`, so `1012`
+  and `1021` need no additional tables. The [generator](tools/ghost_table.py)
+  reproduced all five tables exactly. The independent Python response
+  calculation agreed on all six witnesses. Neither computation enters the proofs.
+- **04c** should address `10110`. The opposite coefficients at degree
+  12 of `1011` already imply a strict rise on appending zero by 03c.
+  Certifying degree 13 of the sum and the second response through degree
+  36 remains open. Then continue to `101101`. No graph closure or general
+  bound on cancellation depth follows from these witnesses.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1940 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 63 public theorems and 15 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1943 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 88 public theorems and 15 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 
 ## Exact signatures
@@ -569,4 +693,107 @@ WittCarryAtlas.Examples.witness_12 :
   WittCarryAtlas.Witt.d [1, 2] = 4 ∧
     WittCarryAtlas.Witt.e [1, 2] = 6 ∧
       (WittCarryAtlas.Witt.A [1, 2]).coeff 4 = -1 ∧ (WittCarryAtlas.Witt.B [1, 2]).coeff 6 = -1
+
+WittCarryAtlas.Certificates.square_prefix {a : ℕ → ℤ} {f : Polynomial (ZMod 3)} {N : ℕ}
+  (ha : ∀ i ≤ N, f.coeff i = ↑(a i)) (k : ℕ) : k ≤ N → (f ^ 2).coeff k = ↑(WittCarryAtlas.Certificates.conv a a k)
+
+WittCarryAtlas.Ternary.second_difference.{u_1} {R : Type u_1} [CommRing R] [CharP R 3] (x : WittVector 3 R) :
+  (x + (WittVector.teichmuller 3) 1).coeff 2 - (x + (WittVector.teichmuller 3) (-1)).coeff 2 =
+    x.coeff 0 ^ 8 - x.coeff 0 ^ 4 + x.coeff 0 ^ 2 - x.coeff 0 ^ 2 * (x.coeff 1 - x.coeff 0) ^ 2
+
+WittCarryAtlas.Ternary.A_sibling_sum (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.A (w ++ [1]) + WittCarryAtlas.Witt.A (w ++ [2]) = -WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Ternary.A_sibling_difference (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.A (w ++ [1]) - WittCarryAtlas.Witt.A (w ++ [2]) = WittCarryAtlas.Witt.A w ^ 2
+
+WittCarryAtlas.Ternary.B_sibling_difference (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.B (w ++ [1]) - WittCarryAtlas.Witt.B (w ++ [2]) =
+    WittCarryAtlas.Witt.A w ^ 8 - WittCarryAtlas.Witt.A w ^ 4 -
+      WittCarryAtlas.Witt.A w ^ 2 * WittCarryAtlas.Witt.B w ^ 2
+
+WittCarryAtlas.Ternary.repeated_difference (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2]) =
+    WittCarryAtlas.Witt.A w ^ 8 + (1 - WittCarryAtlas.Witt.A w ^ 2) * WittCarryAtlas.Witt.B w ^ 2
+
+WittCarryAtlas.Ternary.B_sibling_coeff {w : List (ZMod 3)} {n m k : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (ha : k < 4 * n) (hab : k < 2 * n + 2 * m) :
+  (WittCarryAtlas.Witt.B (w ++ [1])).coeff k = (WittCarryAtlas.Witt.B (w ++ [2])).coeff k
+
+WittCarryAtlas.Ternary.repeated_difference_coeff {w : List (ZMod 3)} {n m k : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (ha : k < 8 * n) (hab : k < 2 * n + 2 * m) :
+  (WittCarryAtlas.Witt.A (w ++ [1, 1])).coeff k - (WittCarryAtlas.Witt.A (w ++ [2, 2])).coeff k =
+    (WittCarryAtlas.Witt.B w ^ 2).coeff k
+
+WittCarryAtlas.Ternary.repeated_difference_order {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hm : m < 4 * n) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2])) (2 * m) ∧
+    (WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2])).coeff (2 * m) = 1
+
+WittCarryAtlas.Examples.prefix_10 :
+  WittCarryAtlas.Witt.d [1, 0] = 2 ∧
+    WittCarryAtlas.Witt.e [1, 0] = 6 ∧
+      (WittCarryAtlas.Witt.B [1, 0]).coeff 6 = -1 ∧ (WittCarryAtlas.Witt.B [1, 0]).coeff 7 = 0
+
+WittCarryAtlas.Examples.witness_101 :
+  WittCarryAtlas.Witt.d [1, 0, 1] = 4 ∧
+    WittCarryAtlas.Witt.e [1, 0, 1] = 8 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 1]).coeff 4 = -1 ∧ (WittCarryAtlas.Witt.B [1, 0, 1]).coeff 8 = 1
+
+WittCarryAtlas.Examples.witness_102 :
+  WittCarryAtlas.Witt.d [1, 0, 2] = 4 ∧
+    WittCarryAtlas.Witt.e [1, 0, 2] = 8 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 2]).coeff 4 = 1 ∧ (WittCarryAtlas.Witt.B [1, 0, 2]).coeff 8 = -1
+
+WittCarryAtlas.Examples.terms_101 (i : Fin 6) :
+  ((WittCarryAtlas.Witt.B [1, 0, 1]).coeff (8 + ↑i), (WittCarryAtlas.Witt.A [1, 0, 1] ^ 2).coeff (8 + ↑i)) =
+    ![(1, 1), (-1, -1), (0, 0), (-1, -1), (-1, 1), (0, 1)] i
+
+WittCarryAtlas.Examples.terms_102 (i : Fin 6) :
+  ((WittCarryAtlas.Witt.B [1, 0, 2]).coeff (8 + ↑i), (WittCarryAtlas.Witt.A [1, 0, 2] ^ 2).coeff (8 + ↑i)) =
+    ![(-1, 1), (1, -1), (1, -1), (-1, 1), (0, 0), (-1, 0)] i
+
+WittCarryAtlas.Examples.second_1011 :
+  WittCarryAtlas.Witt.e ([1, 0, 1] ++ [1]) = 12 ∧ (WittCarryAtlas.Witt.B ([1, 0, 1] ++ [1])).coeff 12 = -1
+
+WittCarryAtlas.Examples.second_1022 :
+  WittCarryAtlas.Witt.e ([1, 0, 2] ++ [2]) = 12 ∧ (WittCarryAtlas.Witt.B ([1, 0, 2] ++ [2])).coeff 12 = 1
+
+WittCarryAtlas.Examples.cancels_101 {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  8 < WittCarryAtlas.Witt.d ([1, 0, 1] ++ [b]) ↔ b = 1
+
+WittCarryAtlas.Examples.cancels_102 {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  8 < WittCarryAtlas.Witt.d ([1, 0, 2] ++ [b]) ↔ b = 2
+
+WittCarryAtlas.Examples.parent_sign_break :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A [1, 0, 1] + WittCarryAtlas.Witt.A [1, 0, 2]) 6
+
+WittCarryAtlas.Examples.comparison_break :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.B [1, 0, 1] + WittCarryAtlas.Witt.B [1, 0, 2]) 10 ∧
+    WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A [1, 0, 1] ^ 2 - WittCarryAtlas.Witt.A [1, 0, 2] ^ 2) 10
+
+WittCarryAtlas.Examples.first_split :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A [1, 0, 1, 1] - WittCarryAtlas.Witt.A [1, 0, 2, 2]) 12 ∧
+    (WittCarryAtlas.Witt.A [1, 0, 1, 1] - WittCarryAtlas.Witt.A [1, 0, 2, 2]).coeff 12 = 1 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 1, 1] - WittCarryAtlas.Witt.A [1, 0, 2, 2]).coeff 13 = 0
+
+WittCarryAtlas.Examples.witness_1011 :
+  WittCarryAtlas.Witt.d [1, 0, 1, 1] = 12 ∧
+    WittCarryAtlas.Witt.e [1, 0, 1, 1] = 12 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 1, 1]).coeff 12 = 1 ∧ (WittCarryAtlas.Witt.B [1, 0, 1, 1]).coeff 12 = -1
+
+WittCarryAtlas.Examples.witness_1022 :
+  WittCarryAtlas.Witt.d [1, 0, 2, 2] = 13 ∧
+    WittCarryAtlas.Witt.e [1, 0, 2, 2] = 12 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 2, 2]).coeff 13 = -1 ∧ (WittCarryAtlas.Witt.B [1, 0, 2, 2]).coeff 12 = 1
+
+WittCarryAtlas.Examples.witness_1012 :
+  WittCarryAtlas.Witt.d [1, 0, 1, 2] = 8 ∧
+    WittCarryAtlas.Witt.e [1, 0, 1, 2] = 12 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 1, 2]).coeff 8 = -1 ∧ (WittCarryAtlas.Witt.B [1, 0, 1, 2]).coeff 12 = -1
+
+WittCarryAtlas.Examples.witness_1021 :
+  WittCarryAtlas.Witt.d [1, 0, 2, 1] = 8 ∧
+    WittCarryAtlas.Witt.e [1, 0, 2, 1] = 12 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 2, 1]).coeff 8 = 1 ∧ (WittCarryAtlas.Witt.B [1, 0, 2, 1]).coeff 12 = 1
 ```

@@ -5,6 +5,9 @@ Milestone 02 defines the experiment using mathlib Witt addition and verifies
 the first ternary response.
 Milestone 03 proves the recurrence and the order rules for actual words.
 Milestone 04a verifies the orders and first coefficients for `1`, `11` and `12`.
+Milestone 04b compares both parents `101` and `102` and their four nonzero
+children. It proves an identity for the difference between any two repeated
+continuations `w11` and `w22`.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -17,7 +20,7 @@ Lake command fetches the locked packages and the requested mathlib cache.
 cd lean
 lake exe cache get Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Finite.Basic \
   Mathlib.RingTheory.WittVector.Domain Mathlib.RingTheory.WittVector.InitTail \
-  Mathlib.RingTheory.WittVector.Teichmuller Mathlib.Tactic.Ring
+  Mathlib.RingTheory.WittVector.Teichmuller Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination
 lake build
 lake env lean Audit.lean
 cd ..
@@ -51,6 +54,9 @@ open Polynomial WittCarryAtlas
 #check Certificates.check_sound
 #check Examples.branch_coeffs
 #check Examples.witness_11
+#check Ternary.repeated_difference_order
+#check Examples.first_split
+#check Examples.witness_1022
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -71,9 +77,10 @@ proof for 5 without adding any global instances.
 - [Append](WittCarryAtlas/Witt/Append.lean) reduces appending a digit to adding two Teichmüller vectors at any prime.
 - [Recurrence](WittCarryAtlas/Ternary/Recurrence.lean) derives the nonzero-digit recurrence over 𝔽₃[X].
 - [Children](WittCarryAtlas/Ternary/Children.lean) proves the minimum rule and classifies finite ties by comparing both child orders.
+- [Siblings](WittCarryAtlas/Ternary/Siblings.lean) compares opposite digits at two successive Witt coordinates and derives the exact difference between repeated continuations.
 - [ZeroBranch](WittCarryAtlas/Witt/ZeroBranch.lean) proves the order rules for appending zero at any prime.
 
-The [umbrella module](WittCarryAtlas.lean) imports these modules and the three certificate modules below. [Audit.lean](Audit.lean)
+The [umbrella module](WittCarryAtlas.lean) imports these modules and the modules below. [Audit.lean](Audit.lean)
 runs separately so normal imports do not print axiom reports.
 
 ## Checking a coefficient prefix
@@ -81,13 +88,19 @@ runs separately so normal imports do not print axiom reports.
 [Ghost](WittCarryAtlas/Certificates/Ghost.lean) proves the checker sound for
 any ternary word, coordinate bound and degree bound. [Orders](WittCarryAtlas/Certificates/Orders.lean)
 extracts orders and first coefficients. [SmallWords](WittCarryAtlas/Examples/SmallWords.lean)
-contains the data and closed proofs for the three witnesses. Building the library
+contains the first three witnesses. [BranchCertificates](WittCarryAtlas/Examples/BranchCertificates.lean)
+checks the common prefix, both parents and one second response per parent.
+[PairedBranches](WittCarryAtlas/Examples/PairedBranches.lean) derives all four
+child witnesses and the first differing coefficient. Building the library
 requires no Python generation step.
 
 From `lean/`, regenerate the candidate tables on standard output with
 
 ```sh
 python3 tools/ghost_table.py 1 11 12 --cutoff 6
+python3 tools/ghost_table.py 10 --cutoff 7
+python3 tools/ghost_table.py 101 102 --cutoff 13
+python3 tools/ghost_table.py 1011 1022 --cutoff 12
 ```
 
 The [generator](tools/ghost_table.py) preserves leading zeros and lifts digit

@@ -90,3 +90,32 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.branch_coeffs
 #print axioms WittCarryAtlas.Examples.witness_11
 #print axioms WittCarryAtlas.Examples.witness_12
+
+#print axioms WittCarryAtlas.Certificates.square_prefix
+
+#print axioms WittCarryAtlas.Ternary.second_difference
+#print axioms WittCarryAtlas.Ternary.A_sibling_sum
+#print axioms WittCarryAtlas.Ternary.A_sibling_difference
+#print axioms WittCarryAtlas.Ternary.B_sibling_difference
+#print axioms WittCarryAtlas.Ternary.repeated_difference
+#print axioms WittCarryAtlas.Ternary.B_sibling_coeff
+#print axioms WittCarryAtlas.Ternary.repeated_difference_coeff
+#print axioms WittCarryAtlas.Ternary.repeated_difference_order
+
+#print axioms WittCarryAtlas.Examples.prefix_10
+#print axioms WittCarryAtlas.Examples.witness_101
+#print axioms WittCarryAtlas.Examples.witness_102
+#print axioms WittCarryAtlas.Examples.terms_101
+#print axioms WittCarryAtlas.Examples.terms_102
+#print axioms WittCarryAtlas.Examples.second_1011
+#print axioms WittCarryAtlas.Examples.second_1022
+
+#print axioms WittCarryAtlas.Examples.cancels_101
+#print axioms WittCarryAtlas.Examples.cancels_102
+#print axioms WittCarryAtlas.Examples.parent_sign_break
+#print axioms WittCarryAtlas.Examples.comparison_break
+#print axioms WittCarryAtlas.Examples.first_split
+#print axioms WittCarryAtlas.Examples.witness_1011
+#print axioms WittCarryAtlas.Examples.witness_1022
+#print axioms WittCarryAtlas.Examples.witness_1012
+#print axioms WittCarryAtlas.Examples.witness_1021

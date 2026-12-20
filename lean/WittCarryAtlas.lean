@@ -11,3 +11,6 @@ import WittCarryAtlas.Witt.ZeroBranch
 import WittCarryAtlas.Certificates.Ghost
 import WittCarryAtlas.Certificates.Orders
 import WittCarryAtlas.Examples.SmallWords
+import WittCarryAtlas.Ternary.Siblings
+import WittCarryAtlas.Examples.BranchCertificates
+import WittCarryAtlas.Examples.PairedBranches

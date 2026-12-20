@@ -42,6 +42,20 @@ theorem conv_coeff {a b : ℕ → ℤ} {f g : ℤ[X]} {N : ℕ}
   rw [Finset.mem_range] at hi
   rw [ha i (by omega), hb _ (by omega)]
 
+/-- A certified integer prefix can be squared directly after reduction.
+At degree k only the first k+1 entries are needed. -/
+theorem square_prefix {a : ℕ → ℤ} {f : (ZMod 3)[X]} {N : ℕ}
+    (ha : ∀ i ≤ N, f.coeff i = (a i : ZMod 3)) :
+    ∀ k ≤ N, (f ^ 2).coeff k = (conv a a k : ZMod 3) := by
+  intro k hk
+  rw [pow_two, coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun i j => f.coeff i * f.coeff j,
+    conv, total_eq, Int.cast_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mem_range] at hi
+  rw [ha i (by omega), ha _ (by omega), Int.cast_mul]
+
 private def cube (a : ℕ → ℤ) := conv (conv a a) a
 
 private theorem cube_coeff {a : ℕ → ℤ} {f : ℤ[X]} {N : ℕ}
