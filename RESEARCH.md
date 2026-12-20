@@ -18,6 +18,8 @@ The [index construction](exploration/opposed-indices.md) realizes both families 
 
 [06.1](lean/STATUS.md#milestone-061-results) proves the [exact scalar tripling comparison](exploration/tripling.md) and the unconditional R, C, E, O induction on genuine ternary words. It gives $6d>7W$ if $d=3^k$ with $k\ge1$. The [handoff](exploration/06-1.md) distinguishes the spacing and divisibility windows. The exceptional-zero question remains open.
 
+The [06.2 handoff](exploration/06-2.md) proposes an exact count of ties inside a nonzero run. The [overlap calculation](exploration/power-overlap.md) and [third contribution](exploration/third-term.md) trace cancellations in selected parts of the word response. These follow-ups are outside the 06.1 proof audit.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

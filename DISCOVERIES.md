@@ -376,3 +376,15 @@ The three even blocks supply a common even factor in the order and weight. This 
 On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions, zero-gap laws and the stronger induction before the first exceptional zero remain separate.
 
 **Independent computations.** [Tripling checks](exploration/tripling.py) passed for 841,434 signed coefficients through lower index 14. [Spacing checks](ternary/cancellation/verify.py) covered 1,456 nonzero extensions. Neither calculation supplies proof assumptions.
+
+## Two cancellations across digit positions
+
+**Paper derivation and finite checks, outside Lean.** At a single digit the second even-row power comes from the tripling discrepancy at index two. The [overlap calculation](exploration/power-overlap.md) isolates distinct contributions from the initial digit and the first interior unit that cancel at $M$ and $5M/3$, leaving $+1$ at $2M$. For the first example these degrees are 243, 405 and 486.
+
+**Full prefix check.** For ten-digit words beginning with `01`, the complete prefix contributes zero at 729. All three final coefficients occur among the 6,561 completions. The [reproduction script](exploration/power_overlap.py) checks the signed prefix contributions independently of the full ghost calculation. The general missing-power question remains open.
+
+**[Third contribution](exploration/third-term.md), outside Lean.** For prefixes 11 and 12, a third discrepancy removes the selected pair's term at $2M$ and leaves $20M/9$ for $M=3^k$, $k\ge7$. The longer prefix 110012 followed by either unit allows a fourth term to remove that degree for $k\ge11$. The control prefix 110021 reverses the sign. Including another pair of contributions shows why the choice of partial sum matters.
+
+## Counting returns within a run
+
+**[06.2 proposal](exploration/06-2.md), conditional on the run transition table.** From a tied R prefix all $4^s$ unit extensions of length $2s$ should have first order $3^s d$. The predicted number tied there is $(2\cdot4^s+(-2)^s)/3$. The proportion cancelling on the next unit approaches one third with alternating error. The [direct check](exploration/tie_counts.py) covered 1,897 cases across five starting prefixes. The count excludes additional zero digits.
