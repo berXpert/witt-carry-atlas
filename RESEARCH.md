@@ -14,6 +14,8 @@ The [internal power experiment](exploration/internal-powers.md) traces the secon
 
 The [opposed contributions study](exploration/opposed.md) explains the 224 words between $9W/8$ and $7W/6$ and proposes two sequences approaching $37/32$ in the ratio $d/W$.
 
+The [index construction](exploration/opposed-indices.md) gives both families at every positive index in the formal recurrence. The [proposed 05.5 assignment](exploration/05-5.md) separates this algebra from the comparison with actual Witt words.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

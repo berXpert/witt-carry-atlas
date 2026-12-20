@@ -348,3 +348,7 @@ the proof.
 **Research argument awaiting verification.** The [middle-run calculation](exploration/opposed.md) predicts $19/16$ for an opposed word with a two-digit cancelled run. Longer cancelled runs give $37/32-1/(16f3^j)$ for $f=1$ or $2$ and $j\ge1$. Two repeated blocks approach the limit. Under the preceding reduction this would exclude a power of three throughout $9W/8<d<7W/6$.
 
 **Independent checks.** All 1,404 opposed words through length twelve matched in order and initial sign. The [224 words in the open interval](exploration/opposed-224.csv) split 116, 104 and 4 across three ratios. An additional length-twenty example agreed at degree 53,944. No Lean results were changed.
+
+## Where indices four and five appear
+
+**Paper result for the recurrence.** The [index search and construction](exploration/opposed-indices.md) give both choices of $f$ at every positive index $j$. The shortest middle runs for indices four and five have 20 and 24 digits, respectively, in the finite search. A linear change of state removes the two inhomogeneous terms. Returning blocks and matrix commutators then construct any desired index. The [proposed 05.5 assignment](exploration/05-5.md) targets the missing comparison with genuine Witt responses. The large first orders predicted by the short representatives have not been expanded directly.

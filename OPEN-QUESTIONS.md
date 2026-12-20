@@ -24,9 +24,9 @@ The current argument covers $e\le756$ with no length restriction. For a putative
 
 Does $d(w)\ne3^k$ for every $k\ge1$? The first unresolved power in this collection is $2187$. Divisibility would exclude direct transfer of an odd order from a smaller second order. A higher coefficient surviving a cancellation could still produce one. Both unit and zero cancellations need attention.
 
-## Which indices occur after two contributions cancel?
+## Does the opposed recurrence give every first order in the narrow interval?
 
-The [opposed run calculation](exploration/opposed.md) predicts $d/W=37/32-1/(16 f 3^j)$ inside the open interval $(9/8,7/6)$. It gives constructions for both $f=1,2$ at $j=3^n$. Are all positive indices attainable for both choices? The recurrence through middle length eighteen reaches indices 1, 2, 3 and 6. Longer words might fill the gaps.
+[Milestone 05.4](lean/STATUS.md#milestone-054-results) proves necessity of opposing contributions. Does adding a cancelled middle run of length at least four give the converse? The [word calculation](exploration/opposed.md) predicts $d/W=37/32-1/(16 f 3^j)$ inside the open interval $(9/8,7/6)$. The [index construction](exploration/opposed-indices.md) gives a paper proof of both choices of $f$ at every positive index in the polynomial recurrence. The comparison with the first surviving Witt coefficient awaits verification.
 
 ## What fixes the minimum scale of a rational ratio?
 

@@ -2,7 +2,7 @@
 
 [Previous calculation](run-boundary.md) · [All 224 words](opposed-224.csv) · [Checker](opposed.py) · [Lean status](../lean/STATUS.md)
 
-**Research argument, pending review and formalization.** This builds on the polynomial windows in the previous calculation. Neither the general formulas here nor the reduction to opposed contributions is part of the Lean audit. Ratios here are $d/W$, distinct from the earlier $e/d$ families.
+**Research argument, pending review and formalization.** This builds on the polynomial windows in the previous calculation. The [05.4 Lean theorem](../lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) now proves the reduction to opposed contributions. The refined converse and formulas below await formalization. See the [05.5 handoff](05-5.md). Ratios here are $d/W$, distinct from the earlier $e/d$ families.
 
 ## What distinguishes the 224 words?
 
@@ -35,7 +35,7 @@ $$
 \boxed{\displaystyle \frac dW=\frac{37}{32}-\frac{1}{16 f\,3^j}},
 \qquad f\in\{1,2\},\quad 1\le j\le k-1 .
 $$
-The calculation below selects exactly one pair from the middle digits. The displayed list is a necessary set of possibilities. Realization of every index is a separate question.
+The calculation below selects exactly one pair from the middle digits. The displayed list is a necessary set of possibilities. The [index construction](opposed-indices.md) realizes every index in the polynomial recurrence. Its word interpretation still needs the comparison below.
 
 Together with the preceding reduction, this would give the word-level criterion
 $$
