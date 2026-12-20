@@ -1,0 +1,141 @@
+# Witt Carry Atlas · Lean proof plan
+
+This is a work queue for Codex. Place this file at the repository root. The plan records targets, not verification claims. It was prepared against the atlas at commit 4c157b4. Reconcile it with any later local work before starting.
+
+## First request
+
+```text
+Read LEAN-PLAN.md, README.md, RESEARCH.md, OPEN-QUESTIONS.md and any applicable AGENTS.md. Inspect the working tree and preserve my edits. Implement milestone 01 only, including the shared verification rules. Work in the local project. Build and check the actual Lean files. Do not push. Report theorem names, exact assumptions, verification output and the next dependency.
+```
+
+## How to continue
+
+```text
+Read LEAN-PLAN.md and lean/STATUS.md. Implement the next unfinished milestone whose prerequisites are established. If it spans several requests, finish one named mathematical result and record the remaining parts. Apply the shared verification rules. Do not skip missing dependencies by turning the desired result into a hypothesis. Do not push.
+```
+
+To choose a branch of the work, replace “the next unfinished milestone” with an explicit ID. Use one request for each numbered subpart of a larger milestone. Review the statements before combining results.
+
+## Shared verification rules
+
+- Use one Lean 4 project under lean/ with the WittCarryAtlas namespace. Inspect the pinned mathlib source before choosing APIs. Reuse proved library facts. Keep the existing Python and C++ experiments usable.
+- Add modules to the umbrella import and ensure the default Lake target compiles them. Run lake build from lean/ and python3 check.py from the repo root. Report commands that fail or were unavailable. Never claim a build ran if it did not.
+- Check the public results with #print axioms and report any dependencies beyond propext, Classical.choice and Quot.sound. Use kernel-checked proofs. Avoid sorry, admit, new axioms, unsafe proof shortcuts and native_decide. Do not hide an unproved claim in a structure, typeclass or imported assumption.
+- Preserve the definitions, digit orientation, zero cases, quantifiers and bounds in the source notes. Separate general algebra, results conditional on a recurrence, theorems about actual Witt words, and finite computations. A proof about a graph applies to Witt words only after a correctness proof connects them.
+- Maintain lean/STATUS.md with one line per result giving its source section, fully qualified Lean name, hypotheses and scope, verification status and unresolved dependencies. Distinguish “proved for polynomials”, “proved for Witt words”, “checked finite certificate”, “conditional” and “open”. Show a fully elaborated statement for each main theorem in the completion report.
+- If the statement is false or the manuscript omits a step, document the smallest counterexample or the precise missing lemma. Preserve the strongest correct buildable work. Keep unfinished statements in the status document. Do not silently weaken targets.
+- Avoid committing build outputs or dependency checkouts. Keep changes local unless separately asked to publish. If the local project already has an equivalent layout, extend it.
+
+## Directory layout
+
+Create modules only as they gain content. Use the matching Lake configuration format if an existing project already uses a different one.
+
+~~~text
+lean/
+  lean-toolchain
+  lakefile.toml
+  lake-manifest.json
+  README.md
+  STATUS.md
+  WittCarryAtlas.lean
+  WittCarryAtlas/
+    Algebra/
+    Witt/
+    Ternary/
+    Examples/
+    Certificates/
+    Primes/
+    Ratios/
+~~~
+
+The existing research notes stay in their original locations. Link to lean/STATUS.md from the main README once the project builds. Keep the verification status of partial results precise.
+
+## Core sequence
+
+### 01 · Polynomial order and the unique cancelling sign
+
+Sources are README.md and ternary/cancellation/cancellation.md, especially “Classification”.
+
+Set up the Lake project if needed. Pin compatible Lean and mathlib versions, record the resolved dependencies and document clean build commands. Keep the project self-contained under lean/. Create Algebra/Order.lean and Ternary/Sign.lean or equivalent.
+
+1. For polynomials over a field, define or reuse the order at t = 0. Keep the zero polynomial at infinity. A finite predicate HasOrder f n, meaning all coefficients below n vanish and the nth coefficient is nonzero, is also fine. Prove the needed facts about products, squares, unequal-order differences and cancellation of equal-order terms. State the strict rise as vanishing through the old degree if this avoids a separate zero case.
+2. Over F₃[t] let A,B have finite orders d,e. Prove that for b = 1 or −1, B − bA² has order min(e,2d) when e ≠ 2d. At e = 2d prove that exactly one sign kills the coefficient at 2d, that this sign equals the leading coefficient of B, and that the other sign gives exact order 2d. Allow the cancelled polynomial to vanish identically.
+3. Include a checked example with A = t² and B = t⁴ + t⁵. The two orders are 5 and 4. Also test B = t⁴, where the cancelling result is zero. Do not assume either example comes from a Witt word.
+
+The first deliverable is a general polynomial theorem. No Witt recurrence is needed yet.
+
+### 02 · Define the experiment using genuine Witt addition
+
+Requires 01 for the order interface. Read foundations/witt-response-proof.md and the setup of ternary/orders/run-law.md.
+
+1. Inspect mathlib's Witt vector construction. Use a prime p and coefficients in (ZMod p)[X]. Embed field digits as constants. Represent a finite interior word w in increasing index order with a leading digit 1 and a terminal 0. Zero-pad higher coordinates if needed. Perturb by the Teichmüller vector [X] and read the response at coordinate length(w)+1. Keep X formal throughout.
+2. Define U, A, B, d and e once. For zero polynomials keep the convention from 01. Prove the initial empty-word ternary response U([]) = −X − X². Prove that changing only the terminal input digit leaves its own response unchanged after subtraction, and that higher coordinates do not affect lower ones. If the full statements require additional work, split them into separate requests.
+3. For any alternate recurrence, state the comparison theorem needed to identify it with genuine addition. Never use injectivity of the ghost map directly over a characteristic-p coefficient ring. If using ghost identities, establish them over suitable integral lifts or universal polynomials before reducing, with all divisions justified.
+
+### 03 · Connect the carry to the polynomial theorem
+
+Requires 01 and 02. Read ternary/cancellation/cancellation.md and ternary/divisibility/witt-divisibility.md §1.
+
+1. Derive U(w ++ [b]) = B(w) − b A(w)² for the two nonzero ternary digits b. Here B(w) = U(w ++ [0]) − U(w). Prove it from the Witt definitions of 02. The zero continuation has response A+B.
+2. Instantiate 01 to obtain the two child orders away from a tie and the unique cancelling digit at a tie. Separate zero responses from finite orders. Prove nonvanishing separately if a stronger theorem needs it. Record which hypotheses remain.
+3. State and prove the elementary zero-branch rule when d ≠ e. Identify the necessary leading coefficient condition for a rise when d = e. Do not posit an upper bound on the rise.
+
+### 04 · Reproduce the small witnesses
+
+Requires 02 and ideally 03. Use ternary/divisibility/examples.py for expected outputs. The existing code is a cross-check.
+
+1. Prove (d,e) = (2,4) for 1, (5,6) for 11 and (4,6) for 12.
+2. Prove the path 101 → 1011 → 10110 → 101101 with pairs (4,8), (12,12), (13,36), (26,36). Preserve the digit order.
+3. If exact expansion becomes costly, first prove the correctness of truncated coefficient calculations through degree N and use a small independently checked certificate. Do not hardcode expected orders as hypotheses. The longer witness 10220011 can wait for 08.
+
+### 05 · Carry rows and the run law
+
+Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancellation.md. Use separate requests for each item.
+
+1. Prove the integral lift and normalized residual identities. Formalize the coefficient comparison precisely. Rational coefficients modulo the additive subgroup 3ℤ localized at 3 do not form a quotient ring for unrestricted multiplication.
+2. Prove the scalar coefficient bounds used by the run law, including the special exponents where the bound needs extra cancellation.
+3. Define maximal nonzero runs and the weight W, including the empty word and words with boundary zeros. Prove d ≥ W and then the exact leading-term criterion.
+4. Prove the 9/8 bound and its strict variant under the manuscript's hypotheses. Deduce the necessary digit-count restriction for d = 3^k. Check small k separately. Do not claim that the restriction alone excludes every power.
+
+### 06 · Cancellation spacing and zeros
+
+Requires the actual carry recurrence and the relevant bounds from 05. Read ternary/cancellation/cancellation.md, ternary/transitions/zero-gaps.md and ternary/divisibility/witt-divisibility.md together. Compare the two sets of row invariants and their ranges before choosing a common abstraction.
+
+1. Prove the row agreement lemmas and the invariant cases with their exact strict and weak inequalities. Make each transition a reusable theorem.
+2. Prove the nonzero-run transition table, the exclusion of consecutive unit cancellations, and the tie spacing with its end-digit restrictions.
+3. Prove the zero-gap transition rules and then the trapped-pair map (d,e) ↦ (e,3d) under the stated hypotheses. Avoid extending a nonzero-ending rule to arbitrary words.
+
+## Branches after the core
+
+### 07 · The analytic divisibility reduction
+
+Requires the stronger row agreement and induction in ternary/divisibility/witt-divisibility.md §§1–2. Ordinary cancellation spacing alone is insufficient.
+
+1. Define an exceptional step as appending zero to a unit-ending word with d=e=h and 2d(w0) ≥ 3h. Express “no exceptional step” over the relevant prefixes.
+2. Prove the parity and divisibility invariants before the first such step, respecting the R, C, E and O cases. Prove that the first exceptional step has h = 3p for even p and that every subsequent second order is at least 3h. Here p denotes a prior order, not the Witt prime.
+3. Deduce the conditional global theorem assuming the exceptional step never occurs. Keep that hypothesis visible. Leave the unrestricted conjecture open.
+
+### 08 · Certified finite computations
+
+Start after 02–03 and the lift lemmas. Read ternary/pairs/witt-pair-classification.md §§4–5 and ternary/divisibility/graph-method.md.
+
+1. Prove a truncation theorem and a sound executable checker on tiny cutoffs. Separate exact degrees from overflow. Check a witness by recomputing its trajectory. Begin at a small cutoff before scaling.
+2. Prove that the certified states include the initial state, have correct labels and are closed under every digit, including loops. Supply evidence connecting abstract states to actual carry states. A minimized graph on its own might omit that evidence. If needed, design a richer certificate and a separate generator.
+3. Prove the witness (63,72) for 10220011. Separately prove the minimal scale for ratio 8/7 by excluding all smaller scales. Then attempt the full paired classification through 243. Track all-length statements separately from enumerations at fixed length.
+4. Combine 07 with verified finite inputs and the extra polynomial identities for the overflow paths in ternary/divisibility/witt-divisibility.md §3. Target e < 2d and e < 756 implies 6 divides e. Include 756 by arithmetic. Treat the exclusion of 729 as a separate result requiring the prior case analyses.
+
+### 09 · Other primes
+
+Can proceed after 02 and the relevant lift results. Use foundations/witt-response-proof.md for p ≥ 5. Prove the scalar coefficient estimate, then the doubling law and its count consequence. Treat binary branches separately using foundations/binary-witt-notes.md. Preserve the distinction between a count observed to a finite depth and a general theorem.
+
+### 10 · Rational realization
+
+Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md, ratios/density/witt-density.md, ratios/dyadic/dyadic-witt.md and ratios/rational/rational-witt.md. Trace the dependency chain in the rational note before formalizing exploratory results.
+
+1. Prove the block transformations with their domain and state hypotheses. Select one explicit infinite family as a first application.
+2. Separately formalize the rational arithmetic descent and a sound verifier for the finite covering certificate. Prove termination and boundary cases.
+3. Compose the actual word transformations with the arithmetic construction. Target positive integers a ≥ b > 0 and a finite ternary word with finite positive d,e satisfying b·e = a·d. Allow trailing zeros. This says nothing about realizing the particular pair (b,a).
+
+## Open research
+
+Keep the unrestricted 3/2 zero-rise bound, the stronger 4/3 candidate, the unrestricted divisibility implication, universal exclusion of powers of three and general minimum-scale classification in OPEN-QUESTIONS.md until independently addressed. A verified implication with one of these as a hypothesis does not settle it.
