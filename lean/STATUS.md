@@ -57,6 +57,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.4d | 05.4b–c, 05.3c | [Signed endpoint](WittCarryAtlas/Ternary/Boundary.lean) and [digit classification](WittCarryAtlas/Ternary/BoundaryDigits.lean) | Proved, including open-interval necessity |
 | 05.5a | Polynomial arithmetic, 05.3b encoding | [Formal transfer](WittCarryAtlas/Ternary/OpposedTransfer.lean) | Proved independently of Witt comparison |
 | 05.5b | 05.1–05.5a | [Wider windows](WittCarryAtlas/Ternary/OpposedWindows.lean), [center orders](WittCarryAtlas/Ternary/OpposedOrders.lean) | Proved on genuine words |
+| 05.5c | 05.4, 05.5b | [Right neighbor](WittCarryAtlas/Ternary/OpposedRight.lean), [ratio classification](WittCarryAtlas/Ternary/OpposedRatio.lean) | Proved on genuine words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1667,14 +1668,56 @@ The ghost comparison keeps the full split responses below relative 3/2 (odd) or 
 | Orders | `WittCarryAtlas.Ternary.survivor_size` | Strict lower and upper bounds | `survivor` | Proved |
 | Orders | `WittCarryAtlas.Ternary.center_first` | Cancelled center with surviving left side | `middle_tracks`, `realize_first`, `first_pair_error`, `van_zero_append` | Proved |
 
+### 05.5c · The opposed triple in arbitrary surviving contexts
+
+The original 05.4 window statements remain available. The common even-split proof now also takes an input order bound m with `3m ≤ 4W`. Its two cutoffs are `4N < 5WH` and `6N < (4W+3m)H`. After cancellation and for input weight at least four, rounding m up from `9W/8` gives the strict `59/48` window. The late crossing cutoff is `81/64`. The incoming powers agree **through** the degree `19W/16` of the short result.
+
+`opposed_ratio` uses a valid block decomposition closed by a final zero. The left side through S survives, S and R are positive even, the intervening center is balanced, `mu R = a` equals its head, and all subsequent blocks survive. For the survivor (r,j,x) of 05.5b and `q=3^digs.length`, there is a positive even k with `W=32qk` and `d=(27q+correctionSize)k`. The low coefficient through R is a for a short center, `-a·head(S)·x` for r=1, or `a·x` for r=2. Each later nonempty run replaces this by its multiplier. Empty runs preserve it. The closing zero can be removed.
+
+`opposed_cases` classifies each witness separately, avoiding any uniqueness assumption. Short centers give `16d=19W`. Longer centers give `32·3^j d=(37·3^j−2/r)W` with `r∈{1,2}` and `1≤j≤digs.length`, strictly inside the interval. `narrow_iff` and `narrow_no_power` apply to **all** ternary words, including empty and all-zero words. Natural-number equations use the finite trailing degree identified with d in 04f.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| RunWindows | `WittCarryAtlas.Ternary.ghost_even_window_gain` | Even totals with an additional input order bound | `ghost_odd_window`, `square_frobenius_window` | Proved |
+| RunBlocks | `WittCarryAtlas.Ternary.ghost_crossing_wide` | Incoming row below relative 3/2 | `ghost_after_zero`, `ghost_odd_window`, `ghost_shift_gap` | Proved |
+| Right | `WittCarryAtlas.Ternary.cancelled_bound` | Cancelled valid blocks, rounded lower bound | `blockSign_eq`, `d_gap` | Proved |
+| Right | `WittCarryAtlas.Ternary.raised_window` | Cancelled valid prefix of weight ≥4, nonempty unit block | `ghost_even_window_gain`, `ghost_crossing_wide` | Proved |
+| Right | `WittCarryAtlas.Ternary.raised_crossing` | Tail already cancelled | `cancelled_bound`, `pair_weight` | Proved |
+| Right | `WittCarryAtlas.Ternary.incoming_match` | Left unit block positive even with nonzero multiplier | `block_window`, `crossing_below`, `Van.squares`, `Van.frob` | Proved |
+| Triple | `WittCarryAtlas.Ternary.fourth_first` | Later correction to a unit first term | `First.congr` | Proved |
+| Triple | `WittCarryAtlas.Ternary.middle_even` | Every encoded center | `middle_spec` | Proved |
+| Triple | `WittCarryAtlas.Ternary.middle_cancel` | Zero balance kills block sign | `middle_mu` | Proved |
+| Triple | `WittCarryAtlas.Ternary.triple_first` | Opposed center with surviving left and matching right | `raised_window`, `incoming_match`, `fourth_first`, `center_first` | Proved |
+| Context | `WittCarryAtlas.Ternary.latest` | Last nonempty multiplier or inherited sign | `mu` | Proved |
+| Context | `WittCarryAtlas.Ternary.signedRatio` | Common positive even scale and signed order | `First` | Proved |
+| Context | `WittCarryAtlas.Ternary.First.unclose` | Remove closing zero below relative 3/2 | `A_trailing_zero` | Proved |
+| Context | `WittCarryAtlas.Ternary.signedRatio.unclose` | Remove zero through relative 19/16 | `First.unclose` | Proved |
+| Context | `WittCarryAtlas.Ternary.signedRatio.extend` | Surviving context after two cancelled prefixes | `raised_window`, `raised_crossing`, `even_power_first` | Proved |
+| Context | `WittCarryAtlas.Ternary.opposed_ratio` | Actual word with closed decomposition and survivor | `triple_first`, `signedRatio.extend`, `signedRatio.unclose`, `four_dvd_H` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.narrow` | Strict open interval | `W`, `d` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.familyRatio` | Denominator-free equation | `natTrailingDegree` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.longOpposed` | Witness with center length ≥4 | `paired`, `survives` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.narrow_nat` | Finite order conversion | `d_eq_natTrailingDegree` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.First.index` | Natural order of a signed first term | `d_eq_natTrailingDegree` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.signedRatio.even` | Parity of the order | `First.index` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.short_ratio` | Single pair, outside interval | `signedRatio` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.long_ratio` | Nonempty pair tail, selected index, strict interval | `survivor_size`, `signedRatio` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.middle_of_even` | Encode any positive even center | `middle` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.opposed_cases` | Every opposed decomposition | `middle_of_even`, `survivor_exists`, `opposed_ratio`, `short_ratio`, `long_ratio` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.narrow_classification` | Necessary long witness, parity and ratio | `narrow_interval`, `opposed_cases` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.narrow_iff` | All ternary words | `narrow_classification`, `opposed_cases` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.narrow_no_power` | All natural exponents including zero | `narrow_classification` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.flanked` | Unit balanced center between 12 and 21 | `opposed_ratio` | Proved |
+| Ratio | `WittCarryAtlas.Ternary.order_12011021` | First term at 76 with coefficient +1 | `flanked` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1993 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 461 public theorems and 93 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1997 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 487 public theorems and 98 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3848,4 +3891,174 @@ WittCarryAtlas.Ternary.center_first {a b x : ZMod 3} {l : List (List (ZMod 3))} 
     (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (WittCarryAtlas.Ternary.middle a b digs :: S :: l)) -
       WittCarryAtlas.Ternary.incoming l S ^ 3 ^ digs.length)
     (WittCarryAtlas.Ternary.correctionSize digs.length r j * p) (if r = 1 then x else x * -S.headD 0)
+
+WittCarryAtlas.Ternary.cancelled_bound {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (hc : WittCarryAtlas.Ternary.blockSign l = 0) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l))
+    ((9 * WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) + 7) / 8)
+
+WittCarryAtlas.Ternary.raised_window {l : List (List (ZMod 3))} {R : List (ZMod 3)} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hc : WittCarryAtlas.Ternary.blockSign l = 0)
+  (hw : 4 ≤ WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l)) (hr : R ≠ []) (hu : 0 ∉ R)
+  (hn : 48 * N < 59 * WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord (R :: l))) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (R :: l)) -
+      (WittCarryAtlas.Ternary.crossing R l +
+        Polynomial.C (WittCarryAtlas.Ternary.mu R) *
+          WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l) ^ WittCarryAtlas.Ternary.H R.length))
+    (N + 1)
+
+WittCarryAtlas.Ternary.raised_crossing {l : List (List (ZMod 3))} {R : List (ZMod 3)} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hc : WittCarryAtlas.Ternary.blockSign l.tail = 0) (hu : 0 ∉ R)
+  (hn : 64 * N < 81 * WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord (R :: l))) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.crossing R l) (N + 1)
+
+WittCarryAtlas.Ternary.incoming_match {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S) (hs : WittCarryAtlas.Ternary.posEven S.length)
+  (hm : WittCarryAtlas.Ternary.mu S ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (n t : ℕ) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (S :: l)) ^ (18 * 3 ^ n * 3 ^ t) -
+      (WittCarryAtlas.Ternary.incoming l S ^ 3 ^ n) ^ (4 * 3 ^ t))
+    (38 * 3 ^ n * p * 3 ^ t + 1)
+
+WittCarryAtlas.Ternary.fourth_first {u z : Polynomial (ZMod 3)} {s x : ZMod 3} {p k : ℕ}
+  (hz : WittCarryAtlas.Ternary.First z p s) (hu : WittCarryAtlas.Ternary.First (u - z) k x) (hk : p < k) (t : ℕ) :
+  WittCarryAtlas.Ternary.First (u ^ (4 * 3 ^ t) - z ^ (4 * 3 ^ t)) (3 ^ t * (3 * p + k)) (s * x)
+
+WittCarryAtlas.Ternary.middle_even (a b : ZMod 3) (digs : List (ZMod 3 × ZMod 3)) :
+  WittCarryAtlas.Ternary.posEven (WittCarryAtlas.Ternary.middle a b digs).length
+
+WittCarryAtlas.Ternary.middle_cancel {a b : ZMod 3} {digs : List (ZMod 3 × ZMod 3)}
+  (hc : WittCarryAtlas.Ternary.balance a b digs = 0) (l : List (List (ZMod 3))) :
+  WittCarryAtlas.Ternary.blockSign (WittCarryAtlas.Ternary.middle a b digs :: l) = 0
+
+WittCarryAtlas.Ternary.triple_first {a b x : ZMod 3} {p t r j : ℕ} {l : List (List (ZMod 3))} {S R : List (ZMod 3)}
+  {digs : List (ZMod 3 × ZMod 3)} (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S)
+  (hs : WittCarryAtlas.Ternary.posEven S.length) (hx : WittCarryAtlas.Ternary.blockSign l ≠ 0)
+  (ht : WittCarryAtlas.Ternary.blockSign (S :: l) ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (ha : a ≠ 0) (hb : b ≠ 0)
+  (hd : WittCarryAtlas.Ternary.validSteps digs) (hc : WittCarryAtlas.Ternary.balance a b digs = 0)
+  (h : WittCarryAtlas.Ternary.survivor a b digs r j x) (hr : R.length = 2 * t + 2) (hvR : 0 ∉ R)
+  (hm : WittCarryAtlas.Ternary.mu R = a) :
+  have w := WittCarryAtlas.Ternary.baseWord (R :: WittCarryAtlas.Ternary.middle a b digs :: S :: l);
+  WittCarryAtlas.Ternary.W w = 32 * 3 ^ digs.length * (p * 3 ^ t) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w)
+      ((27 * 3 ^ digs.length + WittCarryAtlas.Ternary.correctionSize digs.length r j) * (p * 3 ^ t))
+      (a * (-S.headD 0 * if r = 1 then x else x * -S.headD 0))
+
+WittCarryAtlas.Ternary.latest (x : ZMod 3) : List (List (ZMod 3)) → ZMod 3
+
+WittCarryAtlas.Ternary.signedRatio (w : List (ZMod 3)) (D T : ℕ) (x : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.First.unclose {w : List (ZMod 3)} {x : ZMod 3} {n : ℕ}
+  (h : WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A (w ++ [0])) n x)
+  (hn : 2 * n < 3 * WittCarryAtlas.Ternary.W w) : WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w) n x
+
+WittCarryAtlas.Ternary.signedRatio.unclose {w : List (ZMod 3)} {x : ZMod 3} {D T : ℕ}
+  (h : WittCarryAtlas.Ternary.signedRatio (w ++ [0]) D T x) (hD : 16 * D ≤ 19 * T) :
+  WittCarryAtlas.Ternary.signedRatio w D T x
+
+WittCarryAtlas.Ternary.signedRatio.extend {l more : List (List (ZMod 3))} {x : ZMod 3} {D T : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks (more ++ l)) (hc : WittCarryAtlas.Ternary.blockSign l = 0)
+  (ht : WittCarryAtlas.Ternary.blockSign l.tail = 0) (hs : ∀ U ∈ more, WittCarryAtlas.Ternary.survives U)
+  (h : WittCarryAtlas.Ternary.signedRatio (WittCarryAtlas.Ternary.baseWord l) D T x) (hD : 16 * D ≤ 19 * T)
+  (hT : 4 ≤ T) :
+  WittCarryAtlas.Ternary.signedRatio (WittCarryAtlas.Ternary.baseWord (more ++ l)) D T
+    (WittCarryAtlas.Ternary.latest x more)
+
+WittCarryAtlas.Ternary.opposed_ratio {l more : List (List (ZMod 3))} {w R S : List (ZMod 3)} {a b x : ZMod 3} {r j : ℕ}
+  {digs : List (ZMod 3 × ZMod 3)}
+  (hw : WittCarryAtlas.Ternary.baseWord (more ++ R :: WittCarryAtlas.Ternary.middle a b digs :: S :: l) = w ++ [0])
+  (hv : WittCarryAtlas.Ternary.validBlocks (more ++ R :: WittCarryAtlas.Ternary.middle a b digs :: S :: l))
+  (hp : ∀ U ∈ S :: l, WittCarryAtlas.Ternary.survives U) (hs : WittCarryAtlas.Ternary.posEven S.length)
+  (hr : WittCarryAtlas.Ternary.posEven R.length) (hc : WittCarryAtlas.Ternary.balance a b digs = 0)
+  (hm : WittCarryAtlas.Ternary.mu R = a) (hs' : ∀ U ∈ more, WittCarryAtlas.Ternary.survives U)
+  (h : WittCarryAtlas.Ternary.survivor a b digs r j x) :
+  WittCarryAtlas.Ternary.signedRatio w (27 * 3 ^ digs.length + WittCarryAtlas.Ternary.correctionSize digs.length r j)
+    (32 * 3 ^ digs.length) (WittCarryAtlas.Ternary.latest (a * (-S.headD 0 * if r = 1 then x else x * -S.headD 0)) more)
+
+WittCarryAtlas.Ternary.narrow (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.familyRatio (w : List (ZMod 3)) (r j : ℕ) : Prop
+
+WittCarryAtlas.Ternary.longOpposed (l : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.narrow_nat (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.narrow w ↔
+    9 * WittCarryAtlas.Ternary.W w < 8 * (WittCarryAtlas.Witt.A w).natTrailingDegree ∧
+      6 * (WittCarryAtlas.Witt.A w).natTrailingDegree < 7 * WittCarryAtlas.Ternary.W w
+
+WittCarryAtlas.Ternary.First.index {w : List (ZMod 3)} {x : ZMod 3} {n : ℕ}
+  (h : WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w) n x) : (WittCarryAtlas.Witt.A w).natTrailingDegree = n
+
+WittCarryAtlas.Ternary.signedRatio.even {w : List (ZMod 3)} {x : ZMod 3} {D T : ℕ}
+  (h : WittCarryAtlas.Ternary.signedRatio w D T x) : 2 ∣ (WittCarryAtlas.Witt.A w).natTrailingDegree
+
+WittCarryAtlas.Ternary.short_ratio {w : List (ZMod 3)} {x : ZMod 3} (h : WittCarryAtlas.Ternary.signedRatio w 38 32 x) :
+  16 * (WittCarryAtlas.Witt.A w).natTrailingDegree = 19 * WittCarryAtlas.Ternary.W w ∧ ¬WittCarryAtlas.Ternary.narrow w
+
+WittCarryAtlas.Ternary.long_ratio {w : List (ZMod 3)} {a b x : ZMod 3} {r j : ℕ} {digs : List (ZMod 3 × ZMod 3)}
+  (hd : digs ≠ []) (h : WittCarryAtlas.Ternary.survivor a b digs r j x) {y : ZMod 3}
+  (hs :
+    WittCarryAtlas.Ternary.signedRatio w (27 * 3 ^ digs.length + WittCarryAtlas.Ternary.correctionSize digs.length r j)
+      (32 * 3 ^ digs.length) y) :
+  (r = 1 ∨ r = 2) ∧ 1 ≤ j ∧ j ≤ digs.length ∧ WittCarryAtlas.Ternary.familyRatio w r j ∧ WittCarryAtlas.Ternary.narrow w
+
+WittCarryAtlas.Ternary.middle_of_even {M : List (ZMod 3)} (h : WittCarryAtlas.Ternary.posEven M.length) :
+  ∃ a b digs, M = WittCarryAtlas.Ternary.middle a b digs
+
+WittCarryAtlas.Ternary.opposed_cases {w M R : List (ZMod 3)} {more pre : List (List (ZMod 3))}
+  (he : WittCarryAtlas.Ternary.blocks w = more ++ R :: M :: pre) (hp : ∀ T ∈ pre, WittCarryAtlas.Ternary.survives T)
+  (hc : ¬WittCarryAtlas.Ternary.survives M) (hs : ∀ T ∈ more, WittCarryAtlas.Ternary.survives T)
+  (hl : WittCarryAtlas.Ternary.paired M pre) (hr : WittCarryAtlas.Ternary.paired R (M :: pre))
+  (hm : WittCarryAtlas.Ternary.mu R = M.headD 0) :
+  2 ∣ (WittCarryAtlas.Witt.A w).natTrailingDegree ∧
+    (M.length = 2 ∧
+        16 * (WittCarryAtlas.Witt.A w).natTrailingDegree = 19 * WittCarryAtlas.Ternary.W w ∧
+          ¬WittCarryAtlas.Ternary.narrow w ∨
+      4 ≤ M.length ∧
+        WittCarryAtlas.Ternary.narrow w ∧
+          ∃ r j, (r = 1 ∨ r = 2) ∧ 1 ≤ j ∧ 2 * j + 2 ≤ M.length ∧ WittCarryAtlas.Ternary.familyRatio w r j)
+
+WittCarryAtlas.Ternary.narrow_classification {w : List (ZMod 3)} (hn : WittCarryAtlas.Ternary.narrow w) :
+  WittCarryAtlas.Ternary.longOpposed (WittCarryAtlas.Ternary.blocks w) ∧
+    2 ∣ (WittCarryAtlas.Witt.A w).natTrailingDegree ∧
+      ∃ r j, (r = 1 ∨ r = 2) ∧ 1 ≤ j ∧ WittCarryAtlas.Ternary.familyRatio w r j
+
+WittCarryAtlas.Ternary.narrow_iff (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.narrow w ↔ WittCarryAtlas.Ternary.longOpposed (WittCarryAtlas.Ternary.blocks w)
+
+WittCarryAtlas.Ternary.narrow_no_power {w : List (ZMod 3)} (hn : WittCarryAtlas.Ternary.narrow w) (n : ℕ) :
+  WittCarryAtlas.Witt.d w ≠ 3 ^ n
+
+WittCarryAtlas.Ternary.flanked {x : ZMod 3} {r j : ℕ} (digs : List (ZMod 3 × ZMod 3))
+  (hd : WittCarryAtlas.Ternary.validSteps digs) (hc : WittCarryAtlas.Ternary.balance 1 1 digs = 0)
+  (h : WittCarryAtlas.Ternary.survivor 1 1 digs r j x) :
+  WittCarryAtlas.Ternary.signedRatio ([1, 2, 0] ++ WittCarryAtlas.Ternary.middle 1 1 digs ++ [0, 2, 1])
+    (27 * 3 ^ digs.length + WittCarryAtlas.Ternary.correctionSize digs.length r j) (32 * 3 ^ digs.length)
+    (1 * (-1 * if r = 1 then x else x * -1))
+
+WittCarryAtlas.Ternary.order_12011021 :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A [1, 2, 0, 1, 1, 0, 2, 1]) 76 1
+
+WittCarryAtlas.Ternary.ghost_even_window_gain {N j : ℕ} {v : List (ZMod 3)}
+  (hv : WittCarryAtlas.Ternary.activeRun v = []) (R : List (ZMod 3)) (hr : R ≠ []) (hu : 0 ∉ R)
+  (hj : (R.length + j) % 2 = 0) {m : ℕ} (hm : ↑m ≤ (WittCarryAtlas.Witt.A v).trailingDegree)
+  (hl : 3 * m ≤ 4 * WittCarryAtlas.Ternary.W v)
+  (hN : 4 * N < 5 * (WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H (R.length + j)))
+  (hg : 6 * N < (4 * WittCarryAtlas.Ternary.W v + 3 * m) * WittCarryAtlas.Ternary.H (R.length + j))
+  {E : Polynomial (ZMod 3)}
+  (he : WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost v (R.length + j)) E) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (v ++ R) j)
+    (E +
+      Polynomial.C (R.headD 0 - WittCarryAtlas.Ternary.evenSum R) *
+        WittCarryAtlas.Witt.A v ^ WittCarryAtlas.Ternary.H (R.length + j))
+
+WittCarryAtlas.Ternary.ghost_crossing_wide {R : List (ZMod 3)} {l : List (List (ZMod 3))} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hr : R ≠ [])
+  (hN :
+    2 * N < 3 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length)) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l) R.length)
+    (WittCarryAtlas.Ternary.crossing R l)
 ```

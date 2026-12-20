@@ -41,7 +41,7 @@ private theorem odd_term (w : List (ZMod 3)) (hb : b ≠ 0) (hj : (j+1)%2 = 1)
   exact he
 
 private theorem even_term (w : List (ZMod 3)) (hb : b ≠ 0) (hj : (j+1)%2 = 0)
-    (hN : 6*N < 7*(W w * H (j+1))) :
+    (hN : 4*N < 5*(W w * H (j+1))) :
     Through N (correction w b j) (C (-b) * A w ^ H (j+1)) := by
   obtain ⟨s,rfl⟩ : ∃ s, j = 2*s+1 := ⟨j/2, by omega⟩
   rw [H_even] at *
@@ -91,10 +91,10 @@ theorem ghost_odd_window (hv : activeRun v = []) (R : List (ZMod 3))
       simpa only [sub_zero] using ht.sub he
 
 /-- Squaring gains m positions before Frobenius multiplies precision by q. -/
-theorem square_frobenius_window {x y : (ZMod 3)[X]} {m : ℕ}
-    (hx : (m : ℕ∞) ≤ x.trailingDegree) (hy : (m : ℕ∞) ≤ y.trailingDegree)
+private theorem square_gain {x y : (ZMod 3)[X]} {m r : ℕ}
+    (hx : (r : ℕ∞) ≤ x.trailingDegree) (hy : (r : ℕ∞) ≤ y.trailingDegree)
     (he : ∀ i, 3*i < 4*m → x.coeff i = y.coeff i) (s : ℕ)
-    (hN : 6*N < 7*(m * (2*3^s))) :
+    (hN : 6*N < (4*m+3*r) * (2*3^s)) :
     ∀ i ≤ N, (x^(2*3^s)).coeff i = (y^(2*3^s)).coeff i := by
   let t := (4*m+2)/3
   have ht : (t : ℕ∞) ≤ (x-y).trailingDegree := by
@@ -105,29 +105,39 @@ theorem square_frobenius_window {x y : (ZMod 3)[X]} {m : ℕ}
   rw [show (x-y)*(x+y) = x^2-y^2 by ring] at hs
   have h := order_pow_ge hs (3^s)
   rw [sub_pow_char_pow, ← pow_mul, ← pow_mul] at h
-  have hl : 7*m ≤ 3*(t+m) := by unfold t; omega
+  have hl : 4*m+3*r ≤ 3*(t+r) := by unfold t; omega
   have hh := Nat.mul_le_mul_left (3^s) hl
-  have hn : N < 3^s*(t+m) := by
+  have hn : N < 3^s*(t+r) := by
     ring_nf at hN hh ⊢
     omega
   intro i hi
   exact sub_eq_zero.mp (by rw [← coeff_sub]; exact le_order_iff.mp h i (hi.trans_lt hn))
 
 
+theorem square_frobenius_window {x y : (ZMod 3)[X]} {m : ℕ}
+    (hx : (m : ℕ∞) ≤ x.trailingDegree) (hy : (m : ℕ∞) ≤ y.trailingDegree)
+    (he : ∀ i, 3*i < 4*m → x.coeff i = y.coeff i) (s : ℕ)
+    (hN : 6*N < 7*(m * (2*3^s))) :
+    ∀ i ≤ N, (x^(2*3^s)).coeff i = (y^(2*3^s)).coeff i := by
+  exact square_gain hx hy he s (by rw [show 4*m+3*m = 7*m by omega, mul_assoc]; exact hN)
+
 private theorem tied_split {R : List (ZMod 3)} (hv : activeRun v = []) (hu : 0 ∉ R)
     (hr : R.length%2 = 1) (hj : (j+1)%2 = 1) (hb : b ≠ 0)
-    (hN : 6*N < 7*(W v * H (R.length+(j+1)))) :
+    {m : ℕ} (hm : (m : ℕ∞) ≤ (A v).trailingDegree) (hl : 3*m ≤ 4*W v)
+    (hN : 4*N < 5*(W v * H (R.length+(j+1))))
+    (hg : 6*N < (4*W v+3*m)*H (R.length+(j+1))) :
     Through N (correction (v ++ R) b j) (C b * A v ^ H (R.length+(j+1))) := by
   have ht := (H_split R.length (j+1)).2.mpr (.inr (.inr ⟨hr,hj⟩))
   rw [ht, ← mul_assoc (W v), ← W_run v R hv hu] at hN
+  rw [ht, ← mul_assoc, add_mul, mul_assoc 4, mul_assoc 3, ← W_run v R hv hu] at hg
   apply (odd_term (v ++ R) hb hj (N := N) (by omega)).change
   let y := C (-R.headD 0) * A v ^ H R.length
-  have hy : (W (v ++ R) : ℕ∞) ≤ y.trailingDegree := by
-    rw [W_run v R hv hu, mul_comm]
+  have hy : (↑(m * H R.length) : ℕ∞) ≤ y.trailingDegree := by
+    rw [mul_comm m]
     apply le_order_iff.mpr
     intro i hi
     unfold y
-    rw [coeff_C_mul, le_order_iff.mp (order_pow_ge (f := A v) (run_law v).1 _) i hi, mul_zero]
+    rw [coeff_C_mul, le_order_iff.mp (order_pow_ge hm _) i hi, mul_zero]
   have hp : ∀ i, 3*i < 4*W (v ++ R) → (A (v ++ R)).coeff i = y.coeff i := by
     intro i hi
     rw [W_run v R hv hu] at hi
@@ -145,10 +155,47 @@ private theorem tied_split {R : List (ZMod 3)} (hv : activeRun v = []) (hu : 0 �
     rw [mul_pow, ← map_pow, hs, map_one, one_mul, ← pow_mul, ht]
   obtain ⟨s,hq⟩ : ∃ s, H (j+1) = 2*3^s :=
     ⟨j/2, by rw [show j+1 = 2*(j/2)+1 by omega, H_odd]⟩
-  rw [hq] at hN
+  have hx : (↑(m * H R.length) : ℕ∞) ≤ (A (v ++ R)).trailingDegree := by
+    apply le_order_iff.mpr
+    intro i hi
+    have ht' := Nat.mul_le_mul_right (H R.length) hl
+    rw [mul_assoc, mul_assoc, ← W_run v R hv hu] at ht'
+    rw [hp i (by omega), le_order_iff.mp hy i hi]
+  rw [hq] at hg
   intro i hi
-  rw [coeff_C_mul, coeff_C_mul, ← he, hq, square_frobenius_window (x := A (v ++ R))
-    (run_law _).1 hy hp s hN i hi]
+  rw [coeff_C_mul, coeff_C_mul, ← he, hq, square_gain hx hy hp s hg i hi]
+
+/-- The incoming ghost is explicit. This also covers unfinished even totals. -/
+theorem ghost_even_window_gain (hv : activeRun v = []) (R : List (ZMod 3))
+    (hr : R ≠ []) (hu : 0 ∉ R) (hj : (R.length+j)%2 = 0)
+    {m : ℕ} (hm : (m : ℕ∞) ≤ (A v).trailingDegree) (hl : 3*m ≤ 4*W v)
+    (hN : 4*N < 5*(W v * H (R.length+j)))
+    (hg : 6*N < (4*W v+3*m)*H (R.length+j)) {E : (ZMod 3)[X]}
+    (he : Through N (wordGhost v (R.length+j)) E) :
+    Through N (wordGhost (v ++ R) j)
+      (E + C (R.headD 0 - evenSum R) * A v ^ H (R.length+j)) := by
+  induction R using List.reverseRec generalizing j with
+  | nil => contradiction
+  | append_singleton R a ih =>
+    simp only [List.mem_append, List.mem_singleton, not_or] at hu
+    rw [List.length_append, List.length_singleton, add_assoc, add_comm 1 j] at hj hN hg he ⊢
+    rw [← List.append_assoc, evenSum_append]
+    apply Through.transfer _ (wordGhost_append _ _ _ _)
+    by_cases h : R = []
+    · subst R
+      simp only [List.length_nil, zero_add, List.append_nil] at hj hN hg he ⊢
+      simpa [List.headD, evenSum, sub_eq_add_neg] using he.sub (even_term v (Ne.symm hu.2) hj hN)
+    · have ht := ih h hu.1 hj hN hg he
+      rw [show (R ++ [a]).headD 0 = R.headD 0 by cases R <;> simp_all [List.headD]]
+      split
+      · rename_i hrOdd
+        have hh := ht.sub (tied_split hv hu.1 hrOdd (j := j) (by omega) (Ne.symm hu.2) hm hl hN hg)
+        rw [show R.headD 0 - (evenSum R + a) = R.headD 0 - evenSum R - a by abel,
+          map_sub, sub_mul, ← add_sub_assoc]
+        exact hh
+      · have hh := skip_split hv hu.1 (List.length_pos_iff.mpr h) (Ne.symm hu.2)
+          (j := j) (N := N) (by omega) (by omega)
+        simpa only [add_zero, sub_zero] using ht.sub hh
 
 /-- The incoming ghost is explicit. This also covers unfinished even totals. -/
 theorem ghost_even_window (hv : activeRun v = []) (R : List (ZMod 3))
@@ -157,28 +204,9 @@ theorem ghost_even_window (hv : activeRun v = []) (R : List (ZMod 3))
     (he : Through N (wordGhost v (R.length+j)) E) :
     Through N (wordGhost (v ++ R) j)
       (E + C (R.headD 0 - evenSum R) * A v ^ H (R.length+j)) := by
-  induction R using List.reverseRec generalizing j with
-  | nil => contradiction
-  | append_singleton R a ih =>
-    simp only [List.mem_append, List.mem_singleton, not_or] at hu
-    rw [List.length_append, List.length_singleton, add_assoc, add_comm 1 j] at hj hN he ⊢
-    rw [← List.append_assoc, evenSum_append]
-    apply Through.transfer _ (wordGhost_append _ _ _ _)
-    by_cases h : R = []
-    · subst R
-      simp only [List.length_nil, zero_add, List.append_nil] at hj hN he ⊢
-      simpa [List.headD, evenSum, sub_eq_add_neg] using he.sub (even_term v (Ne.symm hu.2) hj hN)
-    · have ht := ih h hu.1 hj hN he
-      rw [show (R ++ [a]).headD 0 = R.headD 0 by cases R <;> simp_all [List.headD]]
-      split
-      · rename_i hl
-        have hh := ht.sub (tied_split hv hu.1 hl (j := j) (by omega) (Ne.symm hu.2) hN)
-        rw [show R.headD 0 - (evenSum R + a) = R.headD 0 - evenSum R - a by abel,
-          map_sub, sub_mul, ← add_sub_assoc]
-        exact hh
-      · have hh := skip_split hv hu.1 (List.length_pos_iff.mpr h) (Ne.symm hu.2)
-          (j := j) (N := N) (by omega) (by omega)
-        simpa only [add_zero, sub_zero] using ht.sub hh
+  apply ghost_even_window_gain hv R hr hu hj (run_law v).1 (by omega) (by omega) _ he
+  rw [show 4*W v+3*W v = 7*W v by omega, mul_assoc]
+  exact hN
 
 theorem A_run_window (hv : activeRun v = []) (R : List (ZMod 3))
     (hr : R ≠ []) (hu : 0 ∉ R) (hN : 6*N < 7*(W v * H R.length))

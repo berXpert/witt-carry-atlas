@@ -64,3 +64,7 @@ import WittCarryAtlas.Ternary.OpposedLabels
 import WittCarryAtlas.Ternary.OpposedStep
 import WittCarryAtlas.Ternary.OpposedStart
 import WittCarryAtlas.Ternary.OpposedOrders
+import WittCarryAtlas.Ternary.OpposedRight
+import WittCarryAtlas.Ternary.OpposedTriple
+import WittCarryAtlas.Ternary.OpposedContext
+import WittCarryAtlas.Ternary.OpposedRatio

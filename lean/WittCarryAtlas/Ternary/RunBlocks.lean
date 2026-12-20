@@ -77,8 +77,8 @@ theorem pair_weight (hv : validBlocks l) (hp : paired R l) :
     simp only [List.tail_cons, List.headD] at h ⊢
     rw [mul_left_comm 8, h]; ring
 
-theorem ghost_crossing (hv : validBlocks l) (hr : R ≠ [])
-    (hN : 6*N < 7*(W (baseWord l) * H R.length)) :
+theorem ghost_crossing_wide (hv : validBlocks l) (hr : R ≠ [])
+    (hN : 2*N < 3*(W (baseWord l) * H R.length)) :
     Through N (wordGhost (baseWord l) R.length) (crossing R l) := by
   have hj := List.length_pos_iff.mpr hr
   cases l with
@@ -106,6 +106,11 @@ theorem ghost_crossing (hv : validBlocks l) (hr : R ≠ [])
       apply ghost_shift_gap _ _ _ (by omega)
       rw [(scan_run _ _ hs).2, base_boundary, List.nil_append]
       exact hp
+
+theorem ghost_crossing (hv : validBlocks l) (hr : R ≠ [])
+    (hN : 6*N < 7*(W (baseWord l) * H R.length)) :
+    Through N (wordGhost (baseWord l) R.length) (crossing R l) := by
+  exact ghost_crossing_wide hv hr (by omega)
 
 /-- Includes the closing zero. Empty blocks simply preserve the window. -/
 theorem block_window (hv : validBlocks l) (hr : R ≠ []) (hu : 0 ∉ R)
