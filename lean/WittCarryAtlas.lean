@@ -8,3 +8,6 @@ import WittCarryAtlas.Witt.Append
 import WittCarryAtlas.Ternary.Recurrence
 import WittCarryAtlas.Ternary.Children
 import WittCarryAtlas.Witt.ZeroBranch
+import WittCarryAtlas.Certificates.Ghost
+import WittCarryAtlas.Certificates.Orders
+import WittCarryAtlas.Examples.SmallWords

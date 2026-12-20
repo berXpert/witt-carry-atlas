@@ -1,6 +1,7 @@
 # Verification status
 
-**Milestones 01–03 are complete.** For every ternary word and either sign,
+**Milestones 01–03 and 04a are complete.** [The first witnesses](#milestone-04a-results)
+have verified orders and initial coefficients. For every ternary word and either sign,
 Lean proves $U(wb)=B(w)-bA(w)^2$ from genuine Witt addition. At a finite tie
 exactly one sign raises the order. The two milestone 01
 examples remain polynomial examples, with no claim of realization by a word.
@@ -15,7 +16,9 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 03a | 02a–02c, 01 sign definition | [Append a digit](WittCarryAtlas/Witt/Append.lean) and [derive the recurrence](WittCarryAtlas/Ternary/Recurrence.lean) | Proved for Witt words |
 | 03b | 01, 03a | [Classify the two nonzero children](WittCarryAtlas/Ternary/Children.lean) | Proved for ternary Witt words |
 | 03c | 01, 03a zero continuation | [Zero branch](WittCarryAtlas/Witt/ZeroBranch.lean) | Proved for Witt words at every prime |
-| 04 | 02, 03 | Verify the small witness words by exact expansion or certified truncation | Open |
+| 04a | 01–03 | [Orders, first coefficients and cancellation for `1`, `11`, `12`](WittCarryAtlas/Examples/SmallWords.lean) | Proved for Witt words |
+| 04b–04e | 04a checker and 03 | Proposed sequence `101` → `1011` → `10110` → `101101` | Open |
+| 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
 
@@ -25,6 +28,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 - **Setup** refers to [the run law, Setup](../ternary/orders/run-law.md#setup) and [the response definition](../foundations/witt-response-proof.md#result).
 - **Lift** refers to [the response proof, §1](../foundations/witt-response-proof.md#1-make-the-carry-polynomial-precise) and the empty-word target in [the proof plan](../LEAN-PLAN.md), milestone 02.
 - **Carry** refers to [the divisibility note, §1](../ternary/divisibility/witt-divisibility.md#1-a-carry-estimate-with-a-larger-range-of-agreement), specifically the formula for the next response.
+- **Witnesses** refers to [the proof plan](../LEAN-PLAN.md), milestone 04 items 1 and 3, and the [independent Python examples](../ternary/divisibility/examples.py).
 
 Write $o(f)$ for `f.trailingDegree` and $f_i$ for `f.coeff i`. The
 parameter $t$ is `Polynomial.X`. In the notes, “leading” at the origin
@@ -135,12 +139,14 @@ in any commutative ring $R$. Taking $a=1$ and $b=X$ in $𝔽_3[X]$
 recovers $-X-X^2$. This uses neither division in characteristic three
 nor injectivity of a ghost map.
 
-No alternate recurrence is used. Any future proposed response $F_p(w)$ must
+The definition of the experiment uses ordinary Witt addition. Any alternate response $F_p(w)$ must
 satisfy $F_p(w)=U(w)$ for every prime and word in its claimed domain.
 For a recurrence defined on every coordinate the corresponding goal is
 $F_p(x,t,n)=u_n(x,t)$ under its stated input hypotheses. A recurrence
 using integral lifts also needs integrality and independence of lift
-where applicable. Those comparisons remain open for the experimental code.
+where applicable. Milestone 04a proves such a comparison for exact integral
+prefix certificates. It does not verify the Python implementation or its
+modular reduction strategy.
 
 ## Milestone 03 results
 
@@ -197,14 +203,103 @@ is necessary and sufficient. It supplies no upper bound on the rise.
 | Carry | `WittCarryAtlas.Witt.d_append_zero_gt_iff` | For $d=e=n∈ℕ$, $d(w0)>n$ iff $A_n=-B_n$ | `U_append_zero`, `HasOrder.lt_sub_iff`, `coeff_neg` | Proved for Witt words |
 | Carry | `WittCarryAtlas.Witt.d_append_zero_of_coeff_ne` | $d=e=n∈ℕ$, $A_n≠-B_n ⇒ d(w0)=n$ | `U_append_zero`, `HasOrder.sub_of_coeff_ne`, `coeff_neg` | Proved for Witt words |
 
+## Milestone 04a results
+
+All three statements concern genuine ternary Witt addition, with no
+hypotheses on the orders or coefficients. A first coefficient means the
+coefficient at the least nonzero degree in $𝔽_3[X]$.
+
+| Interior word | $d$ | $e$ | $[X^d]A$ | $[X^e]B$ |
+|---|---:|---:|---:|---:|
+| `1` | 2 | 4 | −1 | 1 |
+| `11` | 5 | 6 | −1 | −1 |
+| `12` | 4 | 6 | −1 | −1 |
+
+### Why the two signs differ
+
+The checked parent coefficients give $A(1)=-X^2+X^3$ through degree 3
+and $B(1)=X^4$ through degree 5. Consequently $A(1)^2=X^4+X^5$ through
+degree 5 since $2(-1)(1)=-2=1$ in the field. The recurrence gives
+
+$$
+[X^4]A(1b)=1-b,\qquad [X^5]A(1b)=-b.
+$$
+
+Thus $b=1$ kills degree 4 and leaves $-1$ at degree 5. For $b=2=-1$,
+degree 4 already has coefficient $-1$. Both first orders follow from
+the parent and milestone 03. The child tables certify the second orders
+and their coefficients independently of any general spacing claim.
+
+### Why finite tables suffice
+
+Let $x$ be the normalized input lifted to integer constants, $y=x+[X]$
+the genuine Witt sum over $ℤ[X]$, and $T(i,r,k)$ a supplied integer.
+The intended value is $[X^k]y_i^{3^r}$. For coordinate bound $m$ and
+degree bound $N$, [the checker](WittCarryAtlas/Certificates/Ghost.lean)
+checks every diagonal $i+r=n≤m$ and every $0≤k≤N$.
+
+1. For $r>0$, check the entry by cubing the previous column using convolution.
+   Products at degree $k$ only depend on degrees through $k$.
+2. Check the integral ghost equation
+   $\sum_{i=0}^n 3^i T(i,n-i,k)=[X^k]\left(\mathrm{ghost}_n(x)+X^{3^n}\right)$.
+   The preceding cubing checks determine all terms with $i<n$. The last
+   unknown is multiplied by $3^n$, which is cancellable over $ℤ$.
+3. Induction therefore identifies $T(i,0,k)$ with the exact integral
+   coefficient. Apply `WittVector.map` to reduce modulo three. No division
+   or ghost injectivity in characteristic three is needed.
+
+The generator uses signed representatives. The soundness theorem allows
+**any integer lifts**. It checks the polynomial coefficients directly,
+including degree zero. An all-zero prefix gives $o(f)>N$, allowing $∞$.
+A finite order requires a nonzero coefficient within the checked range.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Classification | `WittCarryAtlas.HasOrder.coeff_sq_succ` | Over any field, $o(f)=m ⇒ (f^2)_{2m+1}=2f_m f_{m+1}$ | `hasOrder_iff`, `coeff_mul`, `Finset.sum_subset` | Proved for polynomials |
+| Witnesses | `WittCarryAtlas.Certificates.Table` | Integer lists indexed by coordinate, cubing count and degree | `List` | Abbreviation |
+| Witnesses | `WittCarryAtlas.Certificates.entry` | $T(i,r,k)$, with missing entries treated as zero and checked as such | `Table` | Definition |
+| Witnesses | `WittCarryAtlas.Certificates.conv` | $\sum_{i=0}^k a_i b_{k-i}$ | `total` | Definition |
+| Witnesses | `WittCarryAtlas.Certificates.conv_coeff` | For integer polynomial prefixes correct through $N$, convolution gives product coefficients through $N$ | `coeff_mul`, `total_eq` | Proved for polynomials |
+| Lift | `WittCarryAtlas.Certificates.digit` | Prepend one to the integer list, then zero-pad | List lookup | Definition |
+| Witnesses | `WittCarryAtlas.Certificates.check` | Verify the triangle through coordinate $m$ and degree $N$ | `entry`, `cube`, `target` | Definition |
+| Lift | `WittCarryAtlas.Certificates.word` | Map integer digits into $𝔽_3$ in order | `Int.cast`, `List.map` | Definition |
+| Witnesses | `WittCarryAtlas.Certificates.check_sound` | If the check passes, every $i≤m,k≤N$ gives the actual sum coefficient $T(i,0,k)\bmod 3$ | `diagonal`, `reduce_input`, `map_teichmuller`, `coeff_map` | Proved for Witt words |
+| Witnesses | `WittCarryAtlas.Certificates.A_coeff` | Passing check at $m=L+2$, $k≤N ⇒ A_k=T(L+1,0,k)\bmod 3$ | `check_sound`, `U_eq_coeff` | Proved for Witt words |
+| Witnesses | `WittCarryAtlas.Certificates.B_coeff` | Same bounds, $B_k=(T(L+2,0,k)-T(L+1,0,k))\bmod 3$ | `check_sound`, `B_eq_sub_coeff` | Proved for Witt words |
+| Witnesses | `WittCarryAtlas.Certificates.first_of_prefix` | Correct prefix through $N$, vanishing below $n≤N$, $f_n=c≠0 ⇒ o(f)=n$ and $f_n=c$ | `hasOrder_iff` | Proved for polynomials |
+| Witnesses | `WittCarryAtlas.Certificates.above_of_prefix` | A correct prefix vanishing through $N$ implies $o(f)>N$ | `lt_order_iff` | Proved for polynomials |
+| Witnesses | `WittCarryAtlas.Examples.witness_1` | `1` has $(d,e,A_d,B_e)=(2,4,-1,1)$ | `table1_ok`, `A_coeff`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Examples.branch_coeffs` | Either sign $b$ gives coefficients $1-b,-b$ at degrees 4 and 5 of $A(1b)$ | `witness_1`, `square_1`, `U_append_sign` | Proved for Witt words |
+| Witnesses | `WittCarryAtlas.Examples.witness_11` | `11` has $(d,e,A_d,B_e)=(5,6,-1,-1)$ | `branch_coeffs`, `d_append_sign_gt_iff`, `table11_ok`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+| Witnesses | `WittCarryAtlas.Examples.witness_12` | `12` has $(d,e,A_d,B_e)=(4,6,-1,-1)$ | `branch_coeffs`, `d_append_other_sign`, `table12_ok`, `B_coeff`, `first_of_prefix` | Proved for Witt words |
+
+### Practical limits and next checks
+
+- **Checked finite certificates.** The three private `table*_ok` proofs use
+  `decide +kernel` through degree six. The [generator](tools/ghost_table.py)
+  reproduced all three inputs exactly. In a separate negative test, changing
+  the final degree-six entry of the `1` table from −10956 to −10955 failed
+  the check at six and preserved the check at five. An empty table also failed.
+- **04b–04e.** A [local test](README.md#checking-a-coefficient-prefix) of
+  `120102` through coordinate 8 and degree 36 passed in about 14 seconds,
+  including Lean startup. This measures a single table check. Start with
+  `101` through degree 8, then use cutoffs 12, 36 and 36 for the remaining
+  path. Increase a cutoff if the prefix vanishes.
+- **08.** The triangle stores $(m+1)(m+2)(N+1)/2$ integer entries.
+  Exact integer sizes grow, and the current nested convolution recomputes
+  square coefficients. For larger cutoffs, first cache and check square
+  rows, then consider modular precision with a separate proof of lift
+  invariance. A single-word certificate does not establish graph closure,
+  all-length coverage, or minimum scale.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1937 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 52 public theorems and eight of the nine definitions report exactly `propext`, `Classical.choice`, `Quot.sound`. `HasOrder` reports only `propext` and `Quot.sound`. |
+| `lake build` in `lean/` | Build completed successfully (1940 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 63 public theorems and 15 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 
 ## Exact signatures
@@ -413,4 +508,65 @@ WittCarryAtlas.Witt.d_append_zero_gt_iff {p : ℕ} [Fact (Nat.Prime p)] {w : Lis
 WittCarryAtlas.Witt.d_append_zero_of_coeff_ne {p : ℕ} [Fact (Nat.Prime p)] {w : List (ZMod p)} {n : ℕ}
   (hd : WittCarryAtlas.Witt.d w = ↑n) (he : WittCarryAtlas.Witt.e w = ↑n)
   (hne : (WittCarryAtlas.Witt.A w).coeff n ≠ -(WittCarryAtlas.Witt.B w).coeff n) : WittCarryAtlas.Witt.d (w ++ [0]) = ↑n
+
+WittCarryAtlas.HasOrder.coeff_sq_succ.{u_1} {K : Type u_1} [Field K] {f : Polynomial K} {m : ℕ}
+  (hf : WittCarryAtlas.HasOrder f m) : (f ^ 2).coeff (2 * m + 1) = 2 * f.coeff m * f.coeff (m + 1)
+
+WittCarryAtlas.Certificates.Table : Type
+
+WittCarryAtlas.Certificates.entry (t : WittCarryAtlas.Certificates.Table) (i r k : ℕ) : ℤ
+
+WittCarryAtlas.Certificates.conv (a b : ℕ → ℤ) (k : ℕ) : ℤ
+
+WittCarryAtlas.Certificates.conv_coeff {a b : ℕ → ℤ} {f g : Polynomial ℤ} {N : ℕ} (ha : ∀ i ≤ N, a i = f.coeff i)
+  (hb : ∀ i ≤ N, b i = g.coeff i) (k : ℕ) : k ≤ N → WittCarryAtlas.Certificates.conv a b k = (f * g).coeff k
+
+WittCarryAtlas.Certificates.digit (w : List ℤ) (i : ℕ) : ℤ
+
+WittCarryAtlas.Certificates.check (w : List ℤ) (t : WittCarryAtlas.Certificates.Table) (m N : ℕ) : Bool
+
+WittCarryAtlas.Certificates.word (w : List ℤ) : List (ZMod 3)
+
+WittCarryAtlas.Certificates.check_sound {w : List ℤ} {t : WittCarryAtlas.Certificates.Table} {m N : ℕ}
+  (h : WittCarryAtlas.Certificates.check w t m N = true) {i k : ℕ} (hi : i ≤ m) (hk : k ≤ N) :
+  ((WittCarryAtlas.Witt.input (WittCarryAtlas.Certificates.word w) + (WittVector.teichmuller 3) Polynomial.X).coeff
+          i).coeff
+      k =
+    ↑(WittCarryAtlas.Certificates.entry t i 0 k)
+
+WittCarryAtlas.Certificates.A_coeff {w : List ℤ} {t : WittCarryAtlas.Certificates.Table} {N : ℕ}
+  (h : WittCarryAtlas.Certificates.check w t (w.length + 2) N = true) (k : ℕ) :
+  k ≤ N →
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Certificates.word w)).coeff k =
+      ↑(WittCarryAtlas.Certificates.entry t (w.length + 1) 0 k)
+
+WittCarryAtlas.Certificates.B_coeff {w : List ℤ} {t : WittCarryAtlas.Certificates.Table} {N : ℕ}
+  (h : WittCarryAtlas.Certificates.check w t (w.length + 2) N = true) (k : ℕ) :
+  k ≤ N →
+    (WittCarryAtlas.Witt.B (WittCarryAtlas.Certificates.word w)).coeff k =
+      ↑(WittCarryAtlas.Certificates.entry t (w.length + 2) 0 k - WittCarryAtlas.Certificates.entry t (w.length + 1) 0 k)
+
+WittCarryAtlas.Certificates.first_of_prefix {N : ℕ} {f : Polynomial (ZMod 3)} {a : ℕ → ℤ}
+  (h : ∀ k ≤ N, f.coeff k = ↑(a k)) (n : ℕ) (c : ZMod 3) (hn : n ≤ N) (hc : c ≠ 0) (hz : ∀ (k : Fin n), ↑(a ↑k) = 0)
+  (he : ↑(a n) = c) : WittCarryAtlas.HasOrder f n ∧ f.coeff n = c
+
+WittCarryAtlas.Certificates.above_of_prefix {N : ℕ} {f : Polynomial (ZMod 3)} {a : ℕ → ℤ}
+  (h : ∀ k ≤ N, f.coeff k = ↑(a k)) (hz : ∀ (k : Fin (N + 1)), ↑(a ↑k) = 0) : ↑N < f.trailingDegree
+
+WittCarryAtlas.Examples.witness_1 :
+  WittCarryAtlas.Witt.d [1] = 2 ∧
+    WittCarryAtlas.Witt.e [1] = 4 ∧ (WittCarryAtlas.Witt.A [1]).coeff 2 = -1 ∧ (WittCarryAtlas.Witt.B [1]).coeff 4 = 1
+
+WittCarryAtlas.Examples.branch_coeffs {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  (WittCarryAtlas.Witt.A ([1] ++ [b])).coeff 4 = 1 - b ∧ (WittCarryAtlas.Witt.A ([1] ++ [b])).coeff 5 = -b
+
+WittCarryAtlas.Examples.witness_11 :
+  WittCarryAtlas.Witt.d [1, 1] = 5 ∧
+    WittCarryAtlas.Witt.e [1, 1] = 6 ∧
+      (WittCarryAtlas.Witt.A [1, 1]).coeff 5 = -1 ∧ (WittCarryAtlas.Witt.B [1, 1]).coeff 6 = -1
+
+WittCarryAtlas.Examples.witness_12 :
+  WittCarryAtlas.Witt.d [1, 2] = 4 ∧
+    WittCarryAtlas.Witt.e [1, 2] = 6 ∧
+      (WittCarryAtlas.Witt.A [1, 2]).coeff 4 = -1 ∧ (WittCarryAtlas.Witt.B [1, 2]).coeff 6 = -1
 ```

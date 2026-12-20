@@ -71,3 +71,22 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Witt.d_append_zero_of_ne
 #print axioms WittCarryAtlas.Witt.d_append_zero_gt_iff
 #print axioms WittCarryAtlas.Witt.d_append_zero_of_coeff_ne
+
+#print axioms WittCarryAtlas.HasOrder.coeff_sq_succ
+#print axioms WittCarryAtlas.Certificates.Table
+#print axioms WittCarryAtlas.Certificates.entry
+#print axioms WittCarryAtlas.Certificates.conv
+#print axioms WittCarryAtlas.Certificates.conv_coeff
+#print axioms WittCarryAtlas.Certificates.digit
+#print axioms WittCarryAtlas.Certificates.check
+#print axioms WittCarryAtlas.Certificates.word
+#print axioms WittCarryAtlas.Certificates.check_sound
+#print axioms WittCarryAtlas.Certificates.A_coeff
+#print axioms WittCarryAtlas.Certificates.B_coeff
+#print axioms WittCarryAtlas.Certificates.first_of_prefix
+#print axioms WittCarryAtlas.Certificates.above_of_prefix
+
+#print axioms WittCarryAtlas.Examples.witness_1
+#print axioms WittCarryAtlas.Examples.branch_coeffs
+#print axioms WittCarryAtlas.Examples.witness_11
+#print axioms WittCarryAtlas.Examples.witness_12

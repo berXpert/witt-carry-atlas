@@ -4,6 +4,7 @@ Milestone 01 covers order at the origin and cancellation in formal polynomials.
 Milestone 02 defines the experiment using mathlib Witt addition and verifies
 the first ternary response.
 Milestone 03 proves the recurrence and the order rules for actual words.
+Milestone 04a verifies the orders and first coefficients for `1`, `11` and `12`.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -47,6 +48,9 @@ open Polynomial WittCarryAtlas
 #check Ternary.U_append_sign
 #check Ternary.unique_cancelling_digit
 #check Witt.d_append_zero_gt_iff
+#check Certificates.check_sound
+#check Examples.branch_coeffs
+#check Examples.witness_11
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -69,5 +73,41 @@ proof for 5 without adding any global instances.
 - [Children](WittCarryAtlas/Ternary/Children.lean) proves the minimum rule and classifies finite ties by comparing both child orders.
 - [ZeroBranch](WittCarryAtlas/Witt/ZeroBranch.lean) proves the order rules for appending zero at any prime.
 
-The [umbrella module](WittCarryAtlas.lean) imports all ten modules. [Audit.lean](Audit.lean)
+The [umbrella module](WittCarryAtlas.lean) imports these modules and the three certificate modules below. [Audit.lean](Audit.lean)
 runs separately so normal imports do not print axiom reports.
+
+## Checking a coefficient prefix
+
+[Ghost](WittCarryAtlas/Certificates/Ghost.lean) proves the checker sound for
+any ternary word, coordinate bound and degree bound. [Orders](WittCarryAtlas/Certificates/Orders.lean)
+extracts orders and first coefficients. [SmallWords](WittCarryAtlas/Examples/SmallWords.lean)
+contains the data and closed proofs for the three witnesses. Building the library
+requires no Python generation step.
+
+From `lean/`, regenerate the candidate tables on standard output with
+
+```sh
+python3 tools/ghost_table.py 1 11 12 --cutoff 6
+```
+
+The [generator](tools/ghost_table.py) preserves leading zeros and lifts digit
+`2` to `-1`. Cubing then keeps all constant terms in $\{0,1,-1\}$.
+Each table includes both terminal coordinates for computing $A$ and $B$.
+The generator supplies no trusted facts. Lean uses `decide +kernel` to
+verify the integral equations, and `Certificates.check_sound` connects
+that check to ordinary Witt addition. An all-zero prefix proves an order
+strictly above the cutoff, which includes infinity.
+
+To try a larger certificate without editing the library, run after `lake build`
+
+```sh
+{
+  echo 'import WittCarryAtlas.Certificates.Ghost'
+  echo 'open WittCarryAtlas.Certificates'
+  python3 tools/ghost_table.py 120102 --cutoff 36
+} > .lake/Probe.lean
+lake env lean .lake/Probe.lean
+```
+
+This checks the table through degree 36. Claiming a particular order
+also requires the coefficient tests in `first_of_prefix`.

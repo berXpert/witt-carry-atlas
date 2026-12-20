@@ -58,6 +58,28 @@ theorem HasOrder.coeff_sq (hf : HasOrder f m) :
     coeff_mul_natTrailingDegree_add_natTrailingDegree]
   rfl
 
+/-- Only the first two coefficients can contribute just above the square's order. -/
+theorem HasOrder.coeff_sq_succ (hf : HasOrder f m) :
+    (f ^ 2).coeff (2 * m + 1) = 2 * f.coeff m * f.coeff (m + 1) := by
+  rw [pow_two, coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun i j => f.coeff i * f.coeff j]
+  have hs : ({m, m + 1} : Finset ℕ) ⊆ Finset.range (2 * m + 1 + 1) := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+    rw [Finset.mem_range]
+    omega
+  rw [← Finset.sum_subset hs]
+  · rw [Finset.sum_insert (by simp), Finset.sum_singleton,
+      show 2 * m + 1 - m = m + 1 by omega, show 2 * m + 1 - (m + 1) = m by omega,
+      two_mul, add_mul, mul_comm (f.coeff (m + 1))]
+  · intro i hi hout
+    rw [Finset.mem_range] at hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hout
+    have hz := (hasOrder_iff.mp hf).1
+    by_cases h : i < m
+    · rw [hz _ h, zero_mul]
+    · rw [hz (2 * m + 1 - i) (by omega), mul_zero]
+
 theorem HasOrder.sub_of_ne (hf : HasOrder f m) (hg : HasOrder g n) (hne : m ≠ n) :
     HasOrder (f - g) (min m n) := by
   obtain ⟨lf, cf⟩ := hasOrder_iff.mp hf
