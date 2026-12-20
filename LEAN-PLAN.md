@@ -88,6 +88,14 @@ Requires 02 and ideally 03. Use ternary/divisibility/examples.py for expected ou
 2. Prove the path 101 → 1011 → 10110 → 101101 with pairs (4,8), (12,12), (13,36), (26,36). Preserve the digit order.
 3. If exact expansion becomes costly, first prove the correctness of truncated coefficient calculations through degree N and use a small independently checked certificate. Do not hardcode expected orders as hypotheses. The longer witness 10220011 can wait for 08.
 
+### 04e · One-digit second response and repeated signs
+
+Use [the one-digit calculation](exploration/descending.md#derivation-and-precision) to derive the exact formula for $B(zb)$ and check the sibling difference. Investigate the repeated-sign coefficient test separately from the observed input symmetry. The symmetry remains a research question until proved.
+
+### 04f · Nonvanishing and finiteness
+
+Run after 04e and before 05. The mathematical dependencies are the normalized experiment and integral ghost identities. See the [proof and Codex assignment](exploration/nonvanishing.md). For $n=|w|+1$, target the top terms $-X^{p^n-1}$ for $A$ and $-X^{p^{n+1}-1}$ for $B$, and prove finite positive orders for genuine words. Preserve the general extended-order API.
+
 ### 05 · Carry rows and the run law
 
 Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancellation.md. Use separate requests for each item.
@@ -104,6 +112,8 @@ Requires the actual carry recurrence and the relevant bounds from 05. Read terna
 1. Prove the row agreement lemmas and the invariant cases with their exact strict and weak inequalities. Make each transition a reusable theorem.
 2. Prove the nonzero-run transition table, the exclusion of consecutive unit cancellations, and the tie spacing with its end-digit restrictions.
 3. Prove the zero-gap transition rules and then the trapped-pair map (d,e) ↦ (e,3d) under the stated hypotheses. Avoid extending a nonzero-ending rule to arbitrary words.
+
+For a separate follow-up on descending words, see [the silver ratio and consecutive zeros](exploration/silver-ratio.md). Distinguish the arithmetic of a single predicted transition from the higher-coordinate estimates needed to continue a zero run.
 
 ## Branches after the core
 
