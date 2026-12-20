@@ -13,6 +13,8 @@ zero children `10110` and `10220`. A difference-row identity characterizes
 the remaining conjecture for words with $d>e$.
 Milestone 04d verifies both nonzero children of each zero branch and
 determines the exact degree where their second responses first differ.
+Milestone 04e proves the second response after a unit, predicts cancellation
+on two equal units and gives sufficient conditions for a coefficient symmetry.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -74,6 +76,11 @@ open Polynomial WittCarryAtlas
 #check Examples.witness_101102
 #check Examples.witness_102201
 #check Examples.witness_102202
+#check Ternary.B_append_sign
+#check Ternary.A_repeat_sign
+#check Ternary.repeat_gt_iff
+#check Ternary.symmetry_from_predecessor
+#check Examples.neither_1110
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -86,6 +93,7 @@ finds it automatically for 2 and 3. The local instance above supplies the
 proof for 5 without adding any global instances.
 
 - [Order](WittCarryAtlas/Algebra/Order.lean) uses `Polynomial.trailingDegree` for the order in `ℕ∞` and `HasOrder` for a finite value.
+- [OrderBounds](WittCarryAtlas/Algebra/OrderBounds.lean) gives lower bounds and the product coefficient at their sum, including zero factors.
 - [Sign](WittCarryAtlas/Ternary/Sign.lean) uses `Polynomial.C` to embed the two signs in `(ZMod 3)[X]`.
 - [Examples](WittCarryAtlas/Examples/Sign.lean) checks a one-degree rise and complete cancellation.
 - [Response](WittCarryAtlas/Witt/Response.lean) proves coordinate independence and change of coefficient ring for every prime and commutative ring.
@@ -97,6 +105,9 @@ proof for 5 without adding any global instances.
 - [Siblings](WittCarryAtlas/Ternary/Siblings.lean) compares opposite digits at two successive Witt coordinates and derives the exact difference between repeated continuations.
 - [Difference](WittCarryAtlas/Ternary/Difference.lean) constructs the auxiliary coordinate from the Witt difference of the terminal suffix and its Verschiebung.
 - [ZeroPrediction](WittCarryAtlas/Ternary/ZeroPrediction.lean) proves the exact criterion for the proposed second order and sign when $d>e$.
+- [UnitResponse](WittCarryAtlas/Ternary/UnitResponse.lean) proves the second Teichmüller carry and the exact unit and repeated-digit formulas.
+- [RepeatPredictor](WittCarryAtlas/Ternary/RepeatPredictor.lean) locates the first possible repeated-digit cancellation using `K = B − A³`.
+- [ZeroSymmetry](WittCarryAtlas/Ternary/ZeroSymmetry.lean) derives the zero transition of the difference row and a sufficient predecessor criterion for symmetry.
 - [ZeroBranch](WittCarryAtlas/Witt/ZeroBranch.lean) proves the order rules for appending zero at any prime.
 
 The [umbrella module](WittCarryAtlas.lean) imports these modules and the modules below. [Audit.lean](Audit.lean)
@@ -117,6 +128,8 @@ certifies the two auxiliary orders used by [ZeroContinuations](WittCarryAtlas/Ex
 [NextCertificates](WittCarryAtlas/Examples/NextCertificates.lean) checks
 one second response per parent. [NextPairs](WittCarryAtlas/Examples/NextPairs.lean)
 transfers it to the sibling and proves the two separation degrees.
+[NeitherSign](WittCarryAtlas/Examples/NeitherSign.lean) verifies the
+prefix `1110` where both repeated digits stop at order 36.
 Building the library requires no Python generation step.
 
 From `lean/`, regenerate the candidate tables on standard output with
@@ -129,6 +142,7 @@ python3 tools/ghost_table.py 1011 1022 --cutoff 12
 python3 tools/ghost_table.py 10110 --cutoff 36
 python3 tools/ghost_table.py 10220 --cutoff 39
 python3 tools/ghost_table.py 101101 102201 --cutoff 36
+python3 tools/ghost_table.py 11100 --cutoff 36
 ```
 
 The [generator](tools/ghost_table.py) preserves leading zeros and lifts digit

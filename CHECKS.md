@@ -48,3 +48,21 @@ python3 exploration/descending.py --jobs 4 --csv "$out" && cmp "$out" exploratio
 ~~~
 
 See [sample construction and limitations](exploration/descending.md#how-we-selected-and-checked-the-words) before interpreting the output. These scripts do not rebuild the graph or check Lean proofs.
+
+## Coefficient symmetry after 04e
+
+From the repository root with Python 3.10+ and assertions enabled, run
+
+~~~sh
+python3 exploration/symmetry.py --jobs 4 --length 9
+~~~
+
+The [search](exploration/symmetry.py) strips the last two digits of each
+selected word in `descending.csv` and recomputes the input coordinates.
+It also enumerates all ternary prefixes from length zero through the
+specified length, retaining leading and trailing zeros. It uses integer
+ghost readouts and the proved zero identity to test the symmetry.
+The separate predecessor check reconstructs four difference coordinates.
+No graph label or symmetry assumption filters the exhaustive sample.
+The script reports the first failures and raises an error on unresolved
+precision. See [the scope of the tests](lean/STATUS.md#milestone-04e-results).

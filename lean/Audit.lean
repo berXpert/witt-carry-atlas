@@ -166,3 +166,34 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.witness_102202
 #print axioms WittCarryAtlas.Examples.B_split_10110
 #print axioms WittCarryAtlas.Examples.B_split_10220
+
+#print axioms WittCarryAtlas.le_order_iff
+#print axioms WittCarryAtlas.order_add_ge
+#print axioms WittCarryAtlas.order_sub_ge
+#print axioms WittCarryAtlas.order_mul_ge
+#print axioms WittCarryAtlas.order_pow_ge
+#print axioms WittCarryAtlas.coeff_mul_of_order_ge
+
+#print axioms WittCarryAtlas.Ternary.add_teichmuller_two
+#print axioms WittCarryAtlas.Ternary.B_append_sign
+#print axioms WittCarryAtlas.Ternary.B_sibling_from_units
+#print axioms WittCarryAtlas.Ternary.K
+#print axioms WittCarryAtlas.Ternary.A_repeat_sign
+
+#print axioms WittCarryAtlas.Ternary.repeat_prefix
+#print axioms WittCarryAtlas.Ternary.repeat_order_of_K_lt
+#print axioms WittCarryAtlas.Ternary.B_of_K_ge
+#print axioms WittCarryAtlas.Ternary.repeat_at_six
+#print axioms WittCarryAtlas.Ternary.repeat_gt_iff
+#print axioms WittCarryAtlas.Ternary.repeat_sign_cases
+#print axioms WittCarryAtlas.Ternary.repeat_gt_iff_of_symmetry
+
+#print axioms WittCarryAtlas.Ternary.differenceRow_append_zero
+#print axioms WittCarryAtlas.Ternary.auxC_append_zero
+#print axioms WittCarryAtlas.Ternary.auxC_zero_precision
+#print axioms WittCarryAtlas.Ternary.symmetry_from_predecessor
+#print axioms WittCarryAtlas.Ternary.repeat_after_zero_iff
+
+#print axioms WittCarryAtlas.Examples.predecessor_111
+#print axioms WittCarryAtlas.Examples.bounds_1110
+#print axioms WittCarryAtlas.Examples.neither_1110

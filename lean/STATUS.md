@@ -1,9 +1,10 @@
 # Verification status
 
-**[Milestone 04d](#milestone-04d-results) is proved.** Lean verifies both
-nonzero children of `10110` and `10220` and the first degree where each
-pair's second responses differ. The general auxiliary bound in
-[04c.3](#milestone-04c-results)
+**[04e.1 and 04e.2 are proved](#milestone-04e-results).** In 04e.3 Lean
+proves the coefficient symmetry from explicit predecessor conditions.
+Its extension to all qualifying words remains open. The earlier
+[04d sibling witnesses](#milestone-04d-results) are complete.
+The general auxiliary bound in [04c.3](#milestone-04c-results)
 remains open. For every ternary word and either sign,
 Lean proves $U(wb)=B(w)-bA(w)^2$ from genuine Witt addition. At a finite tie
 exactly one sign raises the order. The two milestone 01
@@ -26,6 +27,9 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 04c.2 | 03c, 04b.2, 04c.3 identities and checker | [Zero continuations `10110` and `10220`](WittCarryAtlas/Examples/ZeroContinuations.lean) | Proved for Witt words |
 | 04c.3 | 01–03, 04a checker | [Difference coordinates](WittCarryAtlas/Ternary/Difference.lean) and [zero criterion](WittCarryAtlas/Ternary/ZeroPrediction.lean) | Equivalence proved, universal auxiliary bound open |
 | 04d | 03b, 04a checker, 04b.2, 04c.2 | [Two sibling pairs](WittCarryAtlas/Examples/NextPairs.lean) and [exact separation of their second responses](WittCarryAtlas/Ternary/Siblings.lean) | Proved for Witt words |
+| 04e.1 | 02–03, 04c.3 coordinates | [Exact second response after a unit](WittCarryAtlas/Ternary/UnitResponse.lean) | Proved for Witt words |
+| 04e.2 | 01, 04e.1, 04a checker for example | [Repeated-digit predictor](WittCarryAtlas/Ternary/RepeatPredictor.lean) and [neither sign at 1110](WittCarryAtlas/Examples/NeitherSign.lean) | Proved for Witt words |
+| 04e.3 | 04c.3 coordinates, 04e.1–2 | [Sufficient predecessor conditions](WittCarryAtlas/Ternary/ZeroSymmetry.lean) | Conditional proof complete, general reachability open |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -658,9 +662,189 @@ mathlib and the original word orientation. No new package is required.
   cutoff. The selection excludes 2,624 double-overflow paths at length ten.
 - **Open.** The proposed suffix classification, the two input comparisons
   for reachable words and the strict upper bound on $d$ remain research
-  questions. The one-digit formula for $B(zb)$ in the note is a suitable
-  next proof target. Its difference across the two signs should recover
-  `B_sibling_difference`. No discrepancy conjecture enters 04d.
+  questions. The [04e proof](#milestone-04e-results) now establishes the
+  one-digit formula and recovers `B_sibling_difference`. No discrepancy conjecture enters 04d.
+
+## Milestone 04e results
+
+### 04e.1 · Exact unit update
+
+Let $z$ be any ternary word, $b\in\{1,-1\}$, $x=A(z)$, $j=B(z)$ and
+$u=C(z)$, where $C$ is the third Witt difference coordinate (`auxC`).
+[UnitResponse](WittCarryAtlas/Ternary/UnitResponse.lean) proves
+
+$$
+ B(zb)=u+bx^4+x^5-x^7-bx^8+bx^2j^2-x^4j.
+$$
+
+There are no order hypotheses. The proof starts from a more general
+identity. For a 3-typical vector $y$ over any commutative ring and any
+element $t$, put $a=y_0$, $c=y_1$, $P=at(a+t)$. Then
+
+$$
+ (y+[t])_2=y_2+P\big(c(c-P)-(a^2+at+t^2)^3\big).
+$$
+
+The ghost equation at index two gives nine times this identity after
+substitution of the carry at index one. Lean cancels 9 in a characteristic-zero
+domain, applies the result over an integer polynomial ring and maps to the
+target ring. No division in characteristic three is involved.
+
+For the word formula, shift the genuine Witt sum to the readout coordinate.
+The difference of indices 2 and 1 after adding $[b]$ gives $B(zb)$.
+Subtracting the two unit formulas recovers $x^8-x^4-x^2j^2$ independently.
+This module does not import `Ternary.Siblings`.
+
+### 04e.2 · Repeated digits
+
+Define $K(z)=j-x^3$ and $W=A(zbb)$. Substituting the unit update into
+$W=B(zb)-b(j-bx^2)^2$ gives the exact identity
+
+$$
+ W=u-x^2K-bj^2-x^7-bx^8+bx^2j^2-x^4j.
+$$
+
+Use the following hypotheses for [RepeatPredictor](WittCarryAtlas/Ternary/RepeatPredictor.lean).
+
+- **H** means $o(x)=m>0$ finite, $o(j)\ge3m$, $o(u)\ge6m$.
+- **L** means $o(x)=m>0$ finite, $o(u)\ge6m$, $o(K)\ge4m$.
+  These imply $o(j)=3m$ because $j$ agrees with $x^3$ at its first term.
+  Write $k=K_{4m}$ and $c=u_{6m}$.
+
+Under H, through degree $6m$ only $u-x^2K-bj^2$ contributes. The following
+cases therefore exhaust both signs.
+
+| Condition under H | Order of $W$ | Reason |
+|---|---|---|
+| $o(K)<4m$ | $2m+o(K)$ | Only $-x^2K$ contributes at that degree |
+| $o(K)\ge4m$, $b\ne c-k$ | $6m$ | $W_{6m}=c-k-b\ne0$ |
+| $o(K)\ge4m$, $b=c-k$ | $>6m$ | The coefficient vanishes, possibly with infinite order |
+
+In particular $c=k$ means neither sign raises the order. Otherwise exactly
+one sign does. This criterion uses no symmetry. If one additionally knows
+$c=-k$, then $c-k=-2k=k$. All lower bounds include the zero polynomial.
+[OrderBounds](WittCarryAtlas/Algebra/OrderBounds.lean) computes the coefficient
+of a product at the sum of two lower bounds even if either coefficient vanishes.
+
+**A reachable case with neither sign.** A single checked table for `11100`
+through degree 36 proves $d(111)=6$, $e(111)=15$ and at `1110`
+$(d,e)=(6,18)$, $o(K)>24$, $o(C)>36$. [NeitherSign](WittCarryAtlas/Examples/NeitherSign.lean)
+therefore gives $d(111011)=d(111022)=36$, with first coefficients $-1,+1$.
+This refutes the stronger requirement that every qualifying prefix must be
+a zero extension of a tie. It satisfies the proposed symmetry with $c=k=0$.
+
+### 04e.3 · A sufficient predecessor theorem
+
+For any ternary word $s$ put $r=\mathrm{differenceRow}(s)$,
+$(a,h,g,D)=(r_0,r_1,r_2,r_3)$ and $P=ah(a+h)$.
+[ZeroSymmetry](WittCarryAtlas/Ternary/ZeroSymmetry.lean) proves two
+unconditional identities
+
+$$
+\begin{aligned}
+ \mathrm{differenceRow}(s0)&=\mathrm{shift}_1(r)+[a],\\
+ C(s0)&=D+P\big(gB(s0)-(h^2+ha+a^2)^3\big).
+\end{aligned}
+$$
+
+For $o(a)=m>0$, $o(h)\ge2m$ and $o(g)\ge3m$ the correction to $D$ has
+order at least $10m$. This leads to a proof under the following **P₀**
+hypotheses at the predecessor $s$.
+
+$$
+ o(a)=m>0,\qquad o(h)\ge2m,\qquad
+ o(g-a^3)>4m,\qquad o(D-h^3)>6m.
+$$
+
+For $z=s0$, Lean proves L and the individual coefficient identities
+$$
+ K(z)_{4m}=-h_{2m},\qquad C(z)_{6m}=h_{2m}.
+$$
+Indeed $K(s0)=(g-a^3)-P-h^3$ and $P_{4m}=h_{2m}$. The second coefficient
+comes from $D$ because $D$ agrees with $h^3$ through degree $6m$.
+Consequently $d(s0bb)>6m$ iff $b=-h_{2m}$. At a tie this is the
+opposite of the cancelling digit at $s$. For $o(h)>2m$ both signs stop
+at $6m$. The predecessor theorem assumes neither a tie nor a final unit.
+
+**Remaining reachability question.** The full implication L $\Rightarrow c=-k$
+for all genuine words remains open. A sufficient route is to show every
+qualifying $z$ has the form $s0$ satisfying P₀, or separately handle any
+exceptions. These conditions have not been proved necessary. Arbitrary
+Witt suffixes alone cannot give this result. By `prescribe_difference`
+choose $(x,j,u)=(X,X^3,X^6)$. Then $K=0$, $k=0$ and $c=1$.
+This is a counterexample for unrestricted suffixes only.
+
+**Dependency for later work.** A route via the [residual estimates](../ternary/divisibility/witt-divisibility.md#2-induction-before-an-exceptional-step)
+needs the integral lift comparison and scalar bounds of milestone 05,
+plus a reachability and row agreement argument. At such a predecessor,
+the precise targets for the normalized ghost rows $\alpha_i$ are agreement of
+$\alpha_2$ with $\alpha_0(X^3)$ through $4m$ and of $\alpha_3$ with
+$\alpha_1(X^3)$ through $6m$. With lifts preserving low zeros, $h^3/3$
+and $a^9/9$ start above $4m$. Once $o(g)\ge3m$, all divided-power
+terms in $\alpha_3$ start above $6m$, as does the divided-power term in
+$\alpha_1(X^3)$. This explains the two comparisons in P₀. This route
+is a proposed argument, outside the Lean audit. The draft's restriction
+to prefixes before an exceptional step must be retained. No milestone 05
+claim or general $7e/2$ discrepancy law is used here.
+
+### Finite search
+
+[The independent search](../exploration/symmetry.py) recomputes $x,j,u$
+from three integer ghost readouts and the proved 04c zero identity. It
+tests $K$ by Frobenius and computes the predecessor's first four difference
+coordinates separately. It uses no graph labels to select the exhaustive
+prefixes. An unresolved cutoff is an error, never a successful order test.
+
+| Selection | Qualifying prefixes | $k=0$ | Symmetry failures |
+|---|---:|---:|---:|
+| 960 selected words with their last two digits removed | 960 | 0 | 0 |
+| All 1,093 prefixes of lengths 0–6 | 146 | 28 | 0 |
+| All 29,524 prefixes of lengths 0–9 | 3,504 | 648 | 0 |
+
+All 960 selected digits matched $k$. The exhaustive set adds 2,550
+qualifying prefixes outside that sample, for 3,510 distinct qualifying
+prefixes in the union. All 3,510 had the form $s0$ with a nonzero last
+digit of $s$ and met P₀ in the separate predecessor check. The 648
+cases with $k=0$ had $e(s)>2m$. The other 2,862 had $e(s)=2m$.
+These are finite observations. No counterexample to the proposed
+symmetry was found.
+
+### Proof dependencies
+
+**Units** refers to the [one-digit derivation](../exploration/descending.md#derivation-and-precision)
+and its [symbolic check](../exploration/block_identity.py). **Repeat** and
+**Symmetry** refer to the 04e.2 and 04e.3 questions above. In these rows
+$b$ is a sign, except in the arbitrary Teichmüller update. H, L and P₀
+are the explicit hypotheses above. Full signatures follow the audit.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Repeat | `WittCarryAtlas.le_order_iff` | Over any field, $m\le o(f)$ iff coefficients below $m$ vanish | `coeff_eq_zero_of_lt_trailingDegree`, `Finset.le_min` | Proved for polynomials |
+| Repeat | `WittCarryAtlas.order_add_ge` | Orders at least $m$ imply sum order at least $m$ | `le_order_iff`, `coeff_add` | Proved for polynomials |
+| Repeat | `WittCarryAtlas.order_sub_ge` | Orders at least $m$ imply difference order at least $m$ | `order_add_ge`, `trailingDegree_neg` | Proved for polynomials |
+| Repeat | `WittCarryAtlas.order_mul_ge` | Lower bounds $m,n$ give product order at least $m+n$ | `trailingDegree_mul` | Proved for polynomials |
+| Repeat | `WittCarryAtlas.order_pow_ge` | Lower bound $m$ gives order at least $km$ for power $k$ | `order_mul_ge` | Proved for polynomials |
+| Repeat | `WittCarryAtlas.coeff_mul_of_order_ge` | Under bounds $m,n$, $(fg)_{m+n}=f_mg_n$ | `coeff_mul`, `le_order_iff` | Proved for polynomials |
+| Units | `WittCarryAtlas.Ternary.add_teichmuller_two` | Any commutative ring, any $y,t$, factored coordinate 2 formula above | `integral_two`, `add_one_coord`, `WittVector.map_surjective` | Proved for Witt vectors |
+| Units | `WittCarryAtlas.Ternary.B_append_sign` | Every $z,b$, unit formula above without order bounds | `add_teichmuller_two`, `difference_coords`, `coeff_add_verschiebung_iterate` | Proved for Witt words |
+| Units | `WittCarryAtlas.Ternary.B_sibling_from_units` | Every $z$, $B(z1)-B(z2)=x^8-x^4-x^2j^2$ | `B_append_sign`, characteristic 3 | Proved independently for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.K` | $K(z)=B(z)-A(z)^3$ | `Witt.A`, `Witt.B` | Definition |
+| Repeat | `WittCarryAtlas.Ternary.A_repeat_sign` | Every $z,b$, exact $W$ above | `U_append_sign`, `B_append_sign` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.repeat_prefix` | $o(x)=m>0$, $o(j)\ge3m$, $i\le6m$ give $W_i=u_i-(x^2K)_i-b(j^2)_i$ | `A_repeat_sign`, `order_pow_ge`, `order_mul_ge` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.repeat_order_of_K_lt` | H and $o(K)<4m$ give $o(W)=2m+o(K)$ | `repeat_below`, `HasOrder.mul` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.B_of_K_ge` | $o(x)=m>0$, $o(K)\ge4m$ imply $e=3m$ and $(j^2)_{6m}=1$ | `HasOrder.coeff_sq`, `le_order_iff` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.repeat_at_six` | L gives $o(W)\ge6m$, $W_{6m}=c-k-b$ | `repeat_prefix`, `B_of_K_ge`, `coeff_mul_of_order_ge` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.repeat_gt_iff` | H gives $o(W)>6m$ iff $o(K)\ge4m$ and $b=c-k$ | `repeat_order_of_K_lt`, `repeat_at_six` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Ternary.repeat_sign_cases` | L gives both orders $6m$ if $c=k$, otherwise unique strict rise | `repeat_gt_iff`, `repeat_at_six` | Proved for Witt words |
+| Symmetry | `WittCarryAtlas.Ternary.repeat_gt_iff_of_symmetry` | L and $c=-k$ give $o(W)>6m$ iff $b=k$ | `repeat_gt_iff`, `B_of_K_ge` | Conditional on symmetry, proved |
+| Symmetry | `WittCarryAtlas.Ternary.differenceRow_append_zero` | Every $s$, $r(s0)=\mathrm{shift}_1(r(s))+[A(s)]$ | `shift_difference`, `input_append_zero` | Proved for Witt words |
+| Symmetry | `WittCarryAtlas.Ternary.auxC_append_zero` | Every $s$, exact correction to $D$ above | `differenceRow_append_zero`, `add_teichmuller_two`, `B_append_zero` | Proved for Witt words |
+| Symmetry | `WittCarryAtlas.Ternary.auxC_zero_precision` | $d(s)=m>0$, $e(s)\ge2m$, $o(g)\ge3m$ imply $o(C(s0)-D)\ge10m$ | `auxC_append_zero`, `order_mul_ge`, `order_sub_ge` | Proved for Witt words |
+| Symmetry | `WittCarryAtlas.Ternary.symmetry_from_predecessor` | P₀ gives L at $s0$, $k=-h_{2m}$ and $c=h_{2m}$ | `auxC_zero_precision`, `B_append_zero`, `add_pow_char`, `zero_product_bounds` | Conditional on predecessor estimates, proved |
+| Symmetry | `WittCarryAtlas.Ternary.repeat_after_zero_iff` | P₀ gives $d(s0bb)>6m$ iff $b=-h_{2m}$ | `symmetry_from_predecessor`, `repeat_gt_iff_of_symmetry` | Conditional on predecessor estimates, proved |
+| Repeat | `WittCarryAtlas.Examples.predecessor_111` | $(d,e)(111)=(6,15)$ | `table11100_ok`, `check_sound`, `first_of_prefix` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Examples.bounds_1110` | $(d,e)(1110)=(6,18)$, $o(K)>24$, $o(C)>36$ | `table11100_ok`, `auxC_coeff`, `above_of_prefix`, `mul_prefix` | Proved for Witt words |
+| Repeat | `WittCarryAtlas.Examples.neither_1110` | Either sign gives $d(1110bb)=36$ and $A(1110bb)_{36}=-b$ | `bounds_1110`, `repeat_sign_cases`, `repeat_at_six` | Proved for Witt words |
 
 ## Verification
 
@@ -668,10 +852,12 @@ mathlib and the original word orientation. No new package is required.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1950 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 121 public theorems and 17 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1955 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 146 public theorems and 18 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
+| `python3 exploration/symmetry.py --jobs 4 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
+| `python3 exploration/block_identity.py` with SymPy | Both symbolic checks passed through weight 21, separate from the Lean proofs. |
 
 ## Exact signatures
 
@@ -1214,4 +1400,142 @@ WittCarryAtlas.Examples.B_split_10220 :
   WittCarryAtlas.HasOrder
       (WittCarryAtlas.Witt.B ([1, 0, 2, 2, 0] ++ [1]) - WittCarryAtlas.Witt.B ([1, 0, 2, 2, 0] ++ [2])) 48 ∧
     (WittCarryAtlas.Witt.B ([1, 0, 2, 2, 0] ++ [1]) - WittCarryAtlas.Witt.B ([1, 0, 2, 2, 0] ++ [2])).coeff 48 = -1
+
+WittCarryAtlas.le_order_iff.{u_1} {F : Type u_1} [Field F] {f : Polynomial F} {m : ℕ} :
+  ↑m ≤ f.trailingDegree ↔ ∀ i < m, f.coeff i = 0
+
+WittCarryAtlas.order_add_ge.{u_1} {F : Type u_1} [Field F] {f g : Polynomial F} {m : ℕ} (hf : ↑m ≤ f.trailingDegree)
+  (hg : ↑m ≤ g.trailingDegree) : ↑m ≤ (f + g).trailingDegree
+
+WittCarryAtlas.order_sub_ge.{u_1} {F : Type u_1} [Field F] {f g : Polynomial F} {m : ℕ} (hf : ↑m ≤ f.trailingDegree)
+  (hg : ↑m ≤ g.trailingDegree) : ↑m ≤ (f - g).trailingDegree
+
+WittCarryAtlas.order_mul_ge.{u_1} {F : Type u_1} [Field F] {f g : Polynomial F} {m n : ℕ} (hf : ↑m ≤ f.trailingDegree)
+  (hg : ↑n ≤ g.trailingDegree) : ↑(m + n) ≤ (f * g).trailingDegree
+
+WittCarryAtlas.order_pow_ge.{u_1} {F : Type u_1} [Field F] {f : Polynomial F} {m : ℕ} (hf : ↑m ≤ f.trailingDegree)
+  (k : ℕ) : ↑(k * m) ≤ (f ^ k).trailingDegree
+
+WittCarryAtlas.coeff_mul_of_order_ge.{u_1} {F : Type u_1} [Field F] {f g : Polynomial F} {m n : ℕ}
+  (hf : ↑m ≤ f.trailingDegree) (hg : ↑n ≤ g.trailingDegree) : (f * g).coeff (m + n) = f.coeff m * g.coeff n
+
+WittCarryAtlas.Ternary.add_teichmuller_two.{u_1} {R : Type u_1} [CommRing R] (y : WittVector 3 R) (b : R) :
+  have x := y.coeff 0;
+  have c := y.coeff 1;
+  have p := x * b * (x + b);
+  (y + (WittVector.teichmuller 3) b).coeff 2 = y.coeff 2 + p * (c * (c - p) - (x ^ 2 + x * b + b ^ 2) ^ 3)
+
+WittCarryAtlas.Ternary.B_append_sign (z : List (ZMod 3)) {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  WittCarryAtlas.Witt.B (z ++ [b]) =
+    WittCarryAtlas.Ternary.auxC z + Polynomial.C b * WittCarryAtlas.Witt.A z ^ 4 + WittCarryAtlas.Witt.A z ^ 5 -
+            WittCarryAtlas.Witt.A z ^ 7 -
+          Polynomial.C b * WittCarryAtlas.Witt.A z ^ 8 +
+        Polynomial.C b * WittCarryAtlas.Witt.A z ^ 2 * WittCarryAtlas.Witt.B z ^ 2 -
+      WittCarryAtlas.Witt.A z ^ 4 * WittCarryAtlas.Witt.B z
+
+WittCarryAtlas.Ternary.B_sibling_from_units (z : List (ZMod 3)) :
+  WittCarryAtlas.Witt.B (z ++ [1]) - WittCarryAtlas.Witt.B (z ++ [2]) =
+    WittCarryAtlas.Witt.A z ^ 8 - WittCarryAtlas.Witt.A z ^ 4 -
+      WittCarryAtlas.Witt.A z ^ 2 * WittCarryAtlas.Witt.B z ^ 2
+
+WittCarryAtlas.Ternary.K (z : List (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.A_repeat_sign (z : List (ZMod 3)) {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  WittCarryAtlas.Witt.A (z ++ [b, b]) =
+    WittCarryAtlas.Ternary.auxC z - WittCarryAtlas.Witt.A z ^ 2 * WittCarryAtlas.Ternary.K z -
+              Polynomial.C b * WittCarryAtlas.Witt.B z ^ 2 -
+            WittCarryAtlas.Witt.A z ^ 7 -
+          Polynomial.C b * WittCarryAtlas.Witt.A z ^ 8 +
+        Polynomial.C b * WittCarryAtlas.Witt.A z ^ 2 * WittCarryAtlas.Witt.B z ^ 2 -
+      WittCarryAtlas.Witt.A z ^ 4 * WittCarryAtlas.Witt.B z
+
+WittCarryAtlas.Ternary.repeat_prefix {z : List (ZMod 3)} {b : ZMod 3} {m : ℕ} (hb : WittCarryAtlas.Ternary.IsSign b)
+  (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m) (hj : ↑(3 * m) ≤ WittCarryAtlas.Witt.e z) {i : ℕ} (hi : i ≤ 6 * m) :
+  (WittCarryAtlas.Witt.A (z ++ [b, b])).coeff i =
+    (WittCarryAtlas.Ternary.auxC z).coeff i - (WittCarryAtlas.Witt.A z ^ 2 * WittCarryAtlas.Ternary.K z).coeff i -
+      b * (WittCarryAtlas.Witt.B z ^ 2).coeff i
+
+WittCarryAtlas.Ternary.repeat_order_of_K_lt {z : List (ZMod 3)} {b : ZMod 3} {m : ℕ}
+  (hb : WittCarryAtlas.Ternary.IsSign b) (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m)
+  (hj : ↑(3 * m) ≤ WittCarryAtlas.Witt.e z) (hu : ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC z).trailingDegree)
+  (hk : (WittCarryAtlas.Ternary.K z).trailingDegree < ↑(4 * m)) :
+  WittCarryAtlas.Witt.d (z ++ [b, b]) = ↑(2 * m) + (WittCarryAtlas.Ternary.K z).trailingDegree
+
+WittCarryAtlas.Ternary.B_of_K_ge {z : List (ZMod 3)} {m : ℕ} (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m)
+  (hk : ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K z).trailingDegree) :
+  WittCarryAtlas.Witt.e z = ↑(3 * m) ∧ (WittCarryAtlas.Witt.B z ^ 2).coeff (6 * m) = 1
+
+WittCarryAtlas.Ternary.repeat_at_six {z : List (ZMod 3)} {b : ZMod 3} {m : ℕ} (hb : WittCarryAtlas.Ternary.IsSign b)
+  (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m) (hu : ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC z).trailingDegree)
+  (hk : ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K z).trailingDegree) :
+  ↑(6 * m) ≤ WittCarryAtlas.Witt.d (z ++ [b, b]) ∧
+    (WittCarryAtlas.Witt.A (z ++ [b, b])).coeff (6 * m) =
+      (WittCarryAtlas.Ternary.auxC z).coeff (6 * m) - (WittCarryAtlas.Ternary.K z).coeff (4 * m) - b
+
+WittCarryAtlas.Ternary.repeat_gt_iff {z : List (ZMod 3)} {b : ZMod 3} {m : ℕ} (hb : WittCarryAtlas.Ternary.IsSign b)
+  (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m) (hj : ↑(3 * m) ≤ WittCarryAtlas.Witt.e z)
+  (hu : ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC z).trailingDegree) :
+  ↑(6 * m) < WittCarryAtlas.Witt.d (z ++ [b, b]) ↔
+    ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K z).trailingDegree ∧
+      b = (WittCarryAtlas.Ternary.auxC z).coeff (6 * m) - (WittCarryAtlas.Ternary.K z).coeff (4 * m)
+
+WittCarryAtlas.Ternary.repeat_sign_cases {z : List (ZMod 3)} {m : ℕ} (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m)
+  (hu : ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC z).trailingDegree)
+  (hk : ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K z).trailingDegree) :
+  if (WittCarryAtlas.Ternary.auxC z).coeff (6 * m) = (WittCarryAtlas.Ternary.K z).coeff (4 * m) then
+    ∀ (b : ZMod 3), WittCarryAtlas.Ternary.IsSign b → WittCarryAtlas.Witt.d (z ++ [b, b]) = ↑(6 * m)
+  else ∃! b, WittCarryAtlas.Ternary.IsSign b ∧ ↑(6 * m) < WittCarryAtlas.Witt.d (z ++ [b, b])
+
+WittCarryAtlas.Ternary.repeat_gt_iff_of_symmetry {z : List (ZMod 3)} {b : ZMod 3} {m : ℕ}
+  (hb : WittCarryAtlas.Ternary.IsSign b) (hm : 0 < m) (hx : WittCarryAtlas.Witt.d z = ↑m)
+  (hu : ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC z).trailingDegree)
+  (hk : ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K z).trailingDegree)
+  (hs : (WittCarryAtlas.Ternary.auxC z).coeff (6 * m) = -(WittCarryAtlas.Ternary.K z).coeff (4 * m)) :
+  ↑(6 * m) < WittCarryAtlas.Witt.d (z ++ [b, b]) ↔ b = (WittCarryAtlas.Ternary.K z).coeff (4 * m)
+
+WittCarryAtlas.Ternary.differenceRow_append_zero (s : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.differenceRow (s ++ [0]) =
+    (WittCarryAtlas.Ternary.differenceRow s).shift 1 + (WittVector.teichmuller 3) (WittCarryAtlas.Witt.A s)
+
+WittCarryAtlas.Ternary.auxC_append_zero (s : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.auxC (s ++ [0]) =
+    (WittCarryAtlas.Ternary.differenceRow s).coeff 3 +
+      WittCarryAtlas.Witt.A s * WittCarryAtlas.Witt.B s * (WittCarryAtlas.Witt.A s + WittCarryAtlas.Witt.B s) *
+        (WittCarryAtlas.Ternary.auxC s * WittCarryAtlas.Witt.B (s ++ [0]) -
+          (WittCarryAtlas.Witt.B s ^ 2 + WittCarryAtlas.Witt.B s * WittCarryAtlas.Witt.A s +
+              WittCarryAtlas.Witt.A s ^ 2) ^
+            3)
+
+WittCarryAtlas.Ternary.auxC_zero_precision {s : List (ZMod 3)} {m : ℕ} (hm : 0 < m) (ha : WittCarryAtlas.Witt.d s = ↑m)
+  (hb : ↑(2 * m) ≤ WittCarryAtlas.Witt.e s) (hc : ↑(3 * m) ≤ (WittCarryAtlas.Ternary.auxC s).trailingDegree) :
+  ↑(10 * m) ≤ (WittCarryAtlas.Ternary.auxC (s ++ [0]) - (WittCarryAtlas.Ternary.differenceRow s).coeff 3).trailingDegree
+
+WittCarryAtlas.Ternary.symmetry_from_predecessor {s : List (ZMod 3)} {m : ℕ} (hm : 0 < m)
+  (ha : WittCarryAtlas.Witt.d s = ↑m) (hb : ↑(2 * m) ≤ WittCarryAtlas.Witt.e s)
+  (hc : ↑(4 * m) < (WittCarryAtlas.Ternary.auxC s - WittCarryAtlas.Witt.A s ^ 3).trailingDegree)
+  (hd : ↑(6 * m) < ((WittCarryAtlas.Ternary.differenceRow s).coeff 3 - WittCarryAtlas.Witt.B s ^ 3).trailingDegree) :
+  WittCarryAtlas.Witt.d (s ++ [0]) = ↑m ∧
+    ↑(3 * m) ≤ WittCarryAtlas.Witt.e (s ++ [0]) ∧
+      ↑(6 * m) ≤ (WittCarryAtlas.Ternary.auxC (s ++ [0])).trailingDegree ∧
+        ↑(4 * m) ≤ (WittCarryAtlas.Ternary.K (s ++ [0])).trailingDegree ∧
+          (WittCarryAtlas.Ternary.K (s ++ [0])).coeff (4 * m) = -(WittCarryAtlas.Witt.B s).coeff (2 * m) ∧
+            (WittCarryAtlas.Ternary.auxC (s ++ [0])).coeff (6 * m) = (WittCarryAtlas.Witt.B s).coeff (2 * m)
+
+WittCarryAtlas.Ternary.repeat_after_zero_iff {s : List (ZMod 3)} {m : ℕ} {b : ZMod 3}
+  (hs : WittCarryAtlas.Ternary.IsSign b) (hm : 0 < m) (ha : WittCarryAtlas.Witt.d s = ↑m)
+  (hb : ↑(2 * m) ≤ WittCarryAtlas.Witt.e s)
+  (hc : ↑(4 * m) < (WittCarryAtlas.Ternary.auxC s - WittCarryAtlas.Witt.A s ^ 3).trailingDegree)
+  (hd : ↑(6 * m) < ((WittCarryAtlas.Ternary.differenceRow s).coeff 3 - WittCarryAtlas.Witt.B s ^ 3).trailingDegree) :
+  ↑(6 * m) < WittCarryAtlas.Witt.d (s ++ [0, b, b]) ↔ b = -(WittCarryAtlas.Witt.B s).coeff (2 * m)
+
+WittCarryAtlas.Examples.predecessor_111 : WittCarryAtlas.Witt.d [1, 1, 1] = 6 ∧ WittCarryAtlas.Witt.e [1, 1, 1] = 15
+
+WittCarryAtlas.Examples.bounds_1110 :
+  WittCarryAtlas.Witt.d [1, 1, 1, 0] = 6 ∧
+    WittCarryAtlas.Witt.e [1, 1, 1, 0] = 18 ∧
+      24 < (WittCarryAtlas.Ternary.K [1, 1, 1, 0]).trailingDegree ∧
+        36 < (WittCarryAtlas.Ternary.auxC [1, 1, 1, 0]).trailingDegree
+
+WittCarryAtlas.Examples.neither_1110 {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  WittCarryAtlas.Witt.d ([1, 1, 1, 0] ++ [b, b]) = 36 ∧ (WittCarryAtlas.Witt.A ([1, 1, 1, 0] ++ [b, b])).coeff 36 = -b
 ```
