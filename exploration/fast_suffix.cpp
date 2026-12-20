@@ -109,6 +109,7 @@ Rows compute(std::string word, int cap, int count) {
     return result;
 }
 
+#ifndef WITT_SUFFIX_NO_MAIN
 int main() {
     std::string w;
     int cap,count;
@@ -123,3 +124,4 @@ int main() {
         std::cout<<std::endl;
     }
 }
+#endif

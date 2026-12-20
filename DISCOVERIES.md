@@ -233,3 +233,9 @@ index. In particular the powers $27,81,243,\ldots$ occur as **second
 scalar exponents**. Whether a given power occurs as the first order
 $d(w)$ of a normalized Witt word remains a separate question. The next
 step is 05.3, where substitution and interaction of runs must be justified.
+
+## When a power occurs inside a carry
+
+**Finite evidence and a conditional reduction.** The [internal power experiment](exploration/internal-powers.md) tested 797,161 normalized ternary words through interior length 12. All 2,657,205 tracked second terms of the even scalar rows arrived after the first response. The coefficients themselves can survive, vanish or change sign. The existing graph gives displacement for arbitrary lengths when the substituted source degree is at most 243.
+
+Two short growth inequalities would explain the displacement for every exponent. The [three-digit boundary calculation](exploration/power-boundary.md) gives a proposed proof that the family $2(02)^j111$ has first order $9\cdot 2^{j+1}-3$, exactly three below its local bound. The inequalities and the unrestricted missing-power conjecture remain open.

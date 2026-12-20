@@ -10,6 +10,8 @@ The ternary discrepancy studies follow the [third](exploration/descending.md), [
 
 [05.2](lean/STATUS.md#milestone-052-results) proves the [first two surviving scalar terms](exploration/scalar-bounds.md) for both signs and every positive index. The exceptional row $r=2$ skips degree 9. Passing from these scalar estimates to the response order of a word still requires the run induction.
 
+The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.
