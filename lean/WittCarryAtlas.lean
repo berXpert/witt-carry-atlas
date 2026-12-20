@@ -116,3 +116,4 @@ import WittCarryAtlas.Ternary.ScaleNine
 import WittCarryAtlas.Examples.MinimumScale
 import WittCarryAtlas.Ternary.ScaleSpectrum
 import WittCarryAtlas.Examples.ScaleClassification
+import WittCarryAtlas.Ternary.SecondExclusions

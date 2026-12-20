@@ -1129,3 +1129,4 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.unique_factors72
 #print axioms WittCarryAtlas.Examples.unique_reduced72
 #print axioms WittCarryAtlas.Examples.scale_spectrum72
+#print axioms WittCarryAtlas.Ternary.second_allowed

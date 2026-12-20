@@ -127,6 +127,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.2b | 04b–c, 07d, 08.1d, 08.2a | [Four signed witnesses](WittCarryAtlas/Examples/ScalePairs.lean) | Proved |
 | 08.2c | 07c, 08.2a–b | [One zero](WittCarryAtlas/Ternary/ScaleSingle.lean), [sources](WittCarryAtlas/Ternary/ScaleSource.lean), [factor nine](WittCarryAtlas/Ternary/ScaleNine.lean), [minimum](WittCarryAtlas/Examples/MinimumScale.lean) | Safe laws and unconditional minimum |
 | 08.2d | 08.2a–c | [Safe spectrum](WittCarryAtlas/Ternary/ScaleSpectrum.lean), [uniqueness](WittCarryAtlas/Examples/ScaleClassification.lean) | Exact safe classification and unconditional finite corollaries |
+| 08.3a | 08.1d | [Small exclusions](WittCarryAtlas/Ternary/SecondExclusions.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2553,14 +2554,24 @@ In the last line $6\mid D$, so $n\equiv 2m\pmod{18}$. The spectrum statement als
 | ScaleClassification | `WittCarryAtlas.Examples.unique_reduced72` | Dividing both orders by their gcd gives two factors prime to three iff (d,e)=(63,72) in the stated range. | `unique_factors72`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right` | Proved |
 | ScaleClassification | `WittCarryAtlas.Examples.scale_spectrum72` | The spectrum characterization holds without word safety when 6m ≤ 72 and 3 does not divide m. | `safe_scale_spectrum`, `safe_below72` | Proved |
 
+## Milestone 08.3 results
+
+### 08.3a · Small exclusions
+
+The kernel checks all 490 second labels of the existing degree-15 table. Coverage gives the necessary condition on every genuine word. The label 16 means strictly above 15, and no first label or reachability of unused vertices is needed.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| SecondExclusions | `WittCarryAtlas.Ternary.second_allowed` | Every second order is even and at least four, or at least fifteen. | `Rows.coverage15`, `Covers.word`, `Rows.block_iff` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2055 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 874 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2056 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 875 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6998,4 +7009,8 @@ WittCarryAtlas.Examples.unique_reduced72 {w : List (ZMod 3)}
 WittCarryAtlas.Examples.scale_spectrum72 {m n : ℕ} (hn : ¬3 ∣ m) (hc : 6 * m ≤ 72) :
   (4 * m < n ∧ n < 6 * m ∧ ∃ w, WittCarryAtlas.Ternary.depth w = n ∧ WittCarryAtlas.Ternary.secondDepth w = 6 * m) ↔
     WittCarryAtlas.Ternary.scaleSource m n
+
+WittCarryAtlas.Ternary.second_allowed (w : List (ZMod 3)) :
+  4 ≤ WittCarryAtlas.Ternary.secondDepth w ∧ 2 ∣ WittCarryAtlas.Ternary.secondDepth w ∨
+    15 ≤ WittCarryAtlas.Ternary.secondDepth w
 ```
