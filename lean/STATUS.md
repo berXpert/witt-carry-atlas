@@ -49,6 +49,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.3b | List and natural number arithmetic | [Maximal runs, weights and signed multipliers](WittCarryAtlas/Ternary/Runs.lean) | Proved for ternary lists |
 | 05.3c | 05.3a–b, 05.2c | [Signed run law](WittCarryAtlas/Ternary/RunLaw.lean) and cancellation equivalences | Proved for genuine ternary Witt words |
 | 05.3 extension | 05.3c, 04f, 05.2c | [Internal powers](WittCarryAtlas/Ternary/InternalPower.lean) | Source bounds proved, displacement under $2d<3W$ |
+| 05.4a | 05.3a–c | [Quantitative costs and starting windows](WittCarryAtlas/Ternary/RunGaps.lean) | Proved for ternary words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1377,14 +1378,46 @@ The quantitative run gap is reserved for 05.4. No 05.3 targets remain.
 | Displacement | `WittCarryAtlas.Ternary.internal_power_displaced` | Suffix length 2s+1 and 2d < 3W | `internal_power_bound` | Proved under displayed bound |
 | Displacement | `WittCarryAtlas.Ternary.initial_power_displaced` | Length 2s and 2d < 3W | `initial_power_bound` | Proved under displayed bound |
 
+## Milestone 05.4 results
+
+### 05.4a · Quantitative comparisons and the start of a run
+
+[Run boundary, steps 1–2](../exploration/run-boundary.md#derivation-from-the-normalized-ghosts).
+Cutoffs N are inclusive, with strict integer tests on N. The earlier
+H_split gives the equality cases, including zero lengths. At a zero,
+the shifted higher ghost can be kept explicitly even for the exceptional
+pair. Row zero uses the linear term of the zero scalar directly.
+All comparisons of rationals remain additive.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Costs | `WittCarryAtlas.Ternary.posEven` | Positive even length | `Nat` | Proved for naturals |
+| Costs | `WittCarryAtlas.Ternary.H_split_cost` | Positive split other than odd/odd costs 4/3 | `H_odd`, `H_even` | Proved for naturals |
+| Costs | `WittCarryAtlas.Ternary.H_step_cost` | One extra position costs at least 3/2 | `H_odd`, `H_even` | Proved for naturals |
+| Costs | `WittCarryAtlas.Ternary.H_gap_pair` | Positive even/even costs 9/8 | `H_even`, `H_odd` | Proved for naturals |
+| Costs | `WittCarryAtlas.Ternary.H_gap_other` | All other gaps cost at least 3/2, including empty lengths | `H_step_cost`, `H_even`, `H_odd` | Proved for naturals |
+| Costs | `WittCarryAtlas.Ternary.H_pow_cost` | Positive j, ratio of 3^j to H(j) at least 3/2 | `H_split`, `H_lt_pow` | Proved for naturals |
+| Precision | `WittCarryAtlas.Ternary.Through` | Represent rational coefficients through N by a field polynomial | `negligible` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.Through.transfer` | Transfer across additive agreement | `AgreeThrough` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.Through.sub` | Subtract at shared precision | `Through` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.Through.change` | Replace the field polynomial through N | `Through` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.through_int` | Integer lift compared to reduction | `reducePoly` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.Through.head` | Read actual A through N | `wordGhost_zero`, `negligible_int` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Ternary.AtWeight.below` | Zero through any strictly smaller cutoff | `AtWeight` | Proved for polynomials |
+| Start | `WittCarryAtlas.Ternary.ghost_after_zero` | Positive j below 3W·H(j)/2, retain shifted row | `H_pow_cost`, `wordGhost_append`, `AgreeThrough.comp_zeroLift` | Proved for Witt words |
+| Start | `WittCarryAtlas.Ternary.ghost_shift_gap` | Shifted row vanishes in that range outside pairs | `wordGhost_at`, `H_gap_other` | Proved for Witt words |
+| Start | `WittCarryAtlas.Ternary.ghost_empty_gap` | Empty prefix, positive j below 3H(j)/2 | `wordGhost_empty`, `H_step_cost` | Proved for Witt words |
+| Start | `WittCarryAtlas.Ternary.ghost_start_odd` | Empty or zero-ending, j odd, below 3W·H(j)/2 | `ghost_after_zero`, `ghost_shift_gap`, `ghost_empty_gap` | Proved for Witt words |
+| Start | `WittCarryAtlas.Ternary.A_trailing_zero` | Any prefix, unchanged below 3W/2 | `ghost_shift_gap`, `scalarD_zero_digit`, `Through.head` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1979 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 331 public theorems and 51 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1980 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 347 public theorems and 53 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2863,4 +2896,65 @@ WittCarryAtlas.Ternary.internal_power_displaced (v u : List (ZMod 3)) (s : ℕ) 
 
 WittCarryAtlas.Ternary.initial_power_displaced (w : List (ZMod 3)) (s : ℕ) (hw : w.length = 2 * s)
   (h : 2 * WittCarryAtlas.Witt.d w < ↑(3 * WittCarryAtlas.Ternary.W w)) : WittCarryAtlas.Witt.d w < ↑(3 * 3 ^ s)
+
+WittCarryAtlas.Ternary.posEven (n : ℕ) : Prop
+
+WittCarryAtlas.Ternary.H_split_cost (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (h : ¬(a % 2 = 1 ∧ b % 2 = 1)) :
+  3 * (WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b) = 4 * WittCarryAtlas.Ternary.H (a + b)
+
+WittCarryAtlas.Ternary.H_step_cost (a : ℕ) : 3 * WittCarryAtlas.Ternary.H a ≤ 2 * WittCarryAtlas.Ternary.H (a + 1)
+
+WittCarryAtlas.Ternary.H_gap_pair {a b : ℕ} (ha : WittCarryAtlas.Ternary.posEven a)
+  (hb : WittCarryAtlas.Ternary.posEven b) :
+  8 * WittCarryAtlas.Ternary.H (a + b + 1) = 9 * (WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b)
+
+WittCarryAtlas.Ternary.H_gap_other (a b : ℕ)
+  (h : ¬(WittCarryAtlas.Ternary.posEven a ∧ WittCarryAtlas.Ternary.posEven b)) :
+  3 * (WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b) ≤ 2 * WittCarryAtlas.Ternary.H (a + b + 1)
+
+WittCarryAtlas.Ternary.H_pow_cost (j : ℕ) (hj : 0 < j) : 3 * WittCarryAtlas.Ternary.H j ≤ 2 * 3 ^ j
+
+WittCarryAtlas.Ternary.Through (N : ℕ) (f : Polynomial ℚ) (g : Polynomial (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.Through.transfer {N : ℕ} {f g : Polynomial ℚ} {x : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Through N f x) (e : WittCarryAtlas.Witt.AgreeThrough 3 N g f) :
+  WittCarryAtlas.Ternary.Through N g x
+
+WittCarryAtlas.Ternary.Through.sub {N : ℕ} {f g : Polynomial ℚ} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Through N f x) (k : WittCarryAtlas.Ternary.Through N g y) :
+  WittCarryAtlas.Ternary.Through N (f - g) (x - y)
+
+WittCarryAtlas.Ternary.Through.change {N : ℕ} {f : Polynomial ℚ} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Through N f x) (e : ∀ i ≤ N, x.coeff i = y.coeff i) : WittCarryAtlas.Ternary.Through N f y
+
+WittCarryAtlas.Ternary.through_int (u : Polynomial ℤ) (N : ℕ) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Witt.rational u) ((WittCarryAtlas.Witt.reducePoly 3) u)
+
+WittCarryAtlas.Ternary.Through.head {N : ℕ} {x : Polynomial (ZMod 3)} {w : List (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w 0) x) (i : ℕ) :
+  i ≤ N → (WittCarryAtlas.Witt.A w).coeff i = x.coeff i
+
+WittCarryAtlas.Ternary.AtWeight.below {N : ℕ} {f : Polynomial ℚ} {n : ℕ} {a : ZMod 3}
+  (h : WittCarryAtlas.Ternary.AtWeight f n a) (hn : N < n) : WittCarryAtlas.Ternary.Through N f 0
+
+WittCarryAtlas.Ternary.ghost_after_zero {N : ℕ} (w : List (ZMod 3)) {j : ℕ} (hj : 0 < j)
+  (hN : 2 * N < 3 * (WittCarryAtlas.Ternary.W w * WittCarryAtlas.Ternary.H j)) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N (WittCarryAtlas.Ternary.wordGhost (w ++ [0]) j)
+    (WittCarryAtlas.Ternary.wordGhost w (j + 1))
+
+WittCarryAtlas.Ternary.ghost_shift_gap {N : ℕ} (w : List (ZMod 3)) (j : ℕ)
+  (hp :
+    ¬(WittCarryAtlas.Ternary.posEven (WittCarryAtlas.Ternary.activeRun w).length ∧ WittCarryAtlas.Ternary.posEven j))
+  (hN : 2 * N < 3 * (WittCarryAtlas.Ternary.W w * WittCarryAtlas.Ternary.H j)) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w (j + 1)) 0
+
+WittCarryAtlas.Ternary.ghost_empty_gap {N j : ℕ} (hj : 0 < j) (hN : 2 * N < 3 * WittCarryAtlas.Ternary.H j) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost [] j) 0
+
+WittCarryAtlas.Ternary.ghost_start_odd {N : ℕ} (v : List (ZMod 3)) (hv : WittCarryAtlas.Ternary.activeRun v = [])
+  {j : ℕ} (hj : j % 2 = 1) (hN : 2 * N < 3 * (WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H j)) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost v j) 0
+
+WittCarryAtlas.Ternary.A_trailing_zero {N : ℕ} (w : List (ZMod 3)) (hN : 2 * N < 3 * WittCarryAtlas.Ternary.W w)
+  (i : ℕ) : i ≤ N → (WittCarryAtlas.Witt.A (w ++ [0])).coeff i = (WittCarryAtlas.Witt.A w).coeff i
 ```

@@ -50,3 +50,4 @@ import WittCarryAtlas.Ternary.RunPhase
 import WittCarryAtlas.Ternary.RunLaw
 import WittCarryAtlas.Ternary.InternalPower
 import WittCarryAtlas.Examples.RunLaw
+import WittCarryAtlas.Ternary.RunGaps
