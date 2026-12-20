@@ -107,6 +107,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 07d | 06.1, 07a–c | [First exception](WittCarryAtlas/Ternary/FirstException.lean) | Shape, suffix bounds and parameterized cutoff |
 | 07e | 06.2, 07a–d | [Safe tie spectrum](WittCarryAtlas/Ternary/TieSpectrum.lean) | Explicit witnesses, length bound and converse |
 | 08.1a | 07d | [Coverage and test](WittCarryAtlas/Ternary/FiniteCutoff.lean) | Any relational certificate |
+| 08.1b | 05.3, 06, 08.1a | [Packing](WittCarryAtlas/Ternary/PackedRows.lean), [finite rows](WittCarryAtlas/Ternary/FiniteRows.lean) | Proved |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2353,14 +2354,48 @@ For an even bound P with $P-2\le K$, test every vertex whose first label is posi
 | FiniteCutoff | `WittCarryAtlas.Ternary.Covers.lower` | Even bound and sufficient K exclude all smaller exceptional parents | `firstExceptional.shape`, `Screens` | Proved |
 | FiniteCutoff | `WittCarryAtlas.Ternary.Covers.six` | Conditional on graph coverage and finite test, e ≤ 9P | `Covers.lower`, `six_through` | Proved |
 
+### 08.1b · Scaled rows
+
+For `0 < L` and `K < H L`, store rows `0 ≤ j < L` and degrees `0 ≤ i ≤ K`. The scale `S = 3^L` clears every denominator through the last correction `F_L`. This is larger than the pilot scale. A digit `r` represents the rational coefficient modulo the additive subgroup `3 ℤ_(3)` by `r/S`. Congruence of integer representatives after scaling is modulo `3S`. Only row zero is decoded by division by `S`. Lift stability permits ordinary ternary digits, including 2 for −1.
+
+Two different radix encodings serve different purposes. A state is the whole row-major array in base `3S`. To compute a power of exponent `n`, evaluate the truncated nonnegative lift plus the digit in base `(2(K+2))^n + 1`. The sum of all coefficients of its power is strictly smaller than that base. Digit extraction gives exact coefficients, and induction on multiplication shows that discarded input degrees cannot affect them. The indeterminate remains formal. The `1022 → 10220` regression uses kernel reduction with overflow sentinel 13.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| PackedRows | `WittCarryAtlas.Ternary.Rows.digit` | Base-R digit at position i. | `Nat.div` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.pack` | Low positions first, length n. | `Nat.pow` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.digit_pack` | Exact decoding at i < n for digits below R. | `pack` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.powerDigit` | Extract an exact power coefficient by evaluation. | `pack`, `digit` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.Window` | Integral lift has zero constant and agrees with digits below 3 through K. | `Polynomial.coeff` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.powerDigit_eq` | For a window and b < 3, all powers agree through K. | `digit_pack`, `coeff_mul` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.scale` | Common denominator 3^L. | `Nat.pow` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.scaledF` | Zero constant, scaled positive coefficients. | `powerDigit` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.scaledF_eq` | For a window, j ≤ L and b < 3, division by S recovers the genuine carry coefficient through K. | `powerDigit_eq`, `carryF` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.modulus` | 3S. | `scale` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.slot` | Decode one retained array cell. | `modulus`, `digit` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.encode` | Reduce signed entries then store all rows. | `pack`, `modulus` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.Sim` | Cell-by-cell additive agreement with normalized difference ghosts. | `wordGhost`, `slot`, `negligible` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.head` | Divide the row-zero digit by S. | `slot` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.Sim.head_eq` | For positive L the output is the canonical A coefficient through K. | `wordGhost_zero`, `coeff_zeroLift` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.discard` | All rows j ≥ L agree with zero through K when K < H L. | `wordGhost_at`, `H_step`, `AtWeight.below` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.delta` | Difference of successive scaled F terms. | `scaledF` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.initial` | Difference of corrections at 0 and 1 with argument X. | `delta`, `encode` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.step` | Shift, zero-fill and subtract the scaled correction. | `slot`, `head`, `delta`, `encode` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.initial_sim` | Empty-word simulation for all K and L. | `wordGhost_empty`, `scalarD_comp`, `scaledF_eq` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.Sim.step` | Closed under each genuine digit when 0 < L and K < H L. | `wordGhost_append`, `carryF_congr`, `discard`, `Sim.head_eq`, `scaledF_eq` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.firstIndex` | First true position or window length. | `Nat.succ` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.labels` | Detect nonzero head and disagreement with zero child. | `head`, `firstIndex` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.Sim.labels` | Simulations of a word and its zero child give the capped pair for positive L. | `Sim.head_eq`, `U_append_zero`, `depth_first`, `second_first` | Proved |
+| FiniteRows | `WittCarryAtlas.Ternary.Rows.return_from_overflow` | Degree 12, L = 5. Capped labels (13,12) then (12,13). | `initial`, `step`, `labels` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2041 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 798 public theorems and 176 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2043 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 807 public theorems and 192 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6344,4 +6379,72 @@ WittCarryAtlas.Ternary.Covers.six {w : List (ZMod 3)} {K size : ℕ} {label : �
   (hc : WittCarryAtlas.Ternary.Covers K size label next) (ht : WittCarryAtlas.Ternary.Screens K size bound label next)
   (hb : 2 ∣ bound) (hk : bound - 2 ≤ K) (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
   (he : WittCarryAtlas.Ternary.secondDepth w ≤ 9 * bound) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Rows.digit (R a i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.pack (R : ℕ) (f : ℕ → ℕ) : ℕ → ℕ
+
+WittCarryAtlas.Ternary.Rows.digit_pack {i n R : ℕ} {f : ℕ → ℕ} (hi : i < n) (hf : ∀ k < n, f k < R) :
+  WittCarryAtlas.Ternary.Rows.digit R (WittCarryAtlas.Ternary.Rows.pack R f n) i = f i
+
+WittCarryAtlas.Ternary.Rows.powerDigit (K n b : ℕ) (u : ℕ → ℕ) (i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.Window (K : ℕ) (u : ℕ → ℕ) (p : Polynomial ℤ) : Prop
+
+WittCarryAtlas.Ternary.Rows.powerDigit_eq {K i b : ℕ} {u : ℕ → ℕ} {p : Polynomial ℤ}
+  (hu : WittCarryAtlas.Ternary.Rows.Window K u p) (hb : b < 3) (hi : i ≤ K) (n : ℕ) :
+  ↑(WittCarryAtlas.Ternary.Rows.powerDigit K n b u i) = ((Polynomial.C ↑b + p) ^ n).coeff i
+
+WittCarryAtlas.Ternary.Rows.scale (L : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.scaledF (K L j b : ℕ) (u : ℕ → ℕ) (i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.scaledF_eq {K L i j b : ℕ} {u : ℕ → ℕ} {p : Polynomial ℤ}
+  (hu : WittCarryAtlas.Ternary.Rows.Window K u p) (hb : b < 3) (hj : j ≤ L) (hi : i ≤ K) :
+  ↑(WittCarryAtlas.Ternary.Rows.scaledF K L j b u i) / ↑(WittCarryAtlas.Ternary.Rows.scale L) =
+    (WittCarryAtlas.Witt.carryF 3 j (Polynomial.C ↑b) p).coeff i
+
+WittCarryAtlas.Ternary.Rows.modulus (L : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.slot (K L s j i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.encode (K L : ℕ) (f : ℕ → ℕ → ℤ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.Sim (K L : ℕ) (w : List (ZMod 3)) (s : ℕ) : Prop
+
+WittCarryAtlas.Ternary.Rows.head (K L s i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.Sim.head_eq {K L i : ℕ} {w : List (ZMod 3)} {s : ℕ}
+  (h : WittCarryAtlas.Ternary.Rows.Sim K L w s) (hl : 0 < L) (hi : i ≤ K) :
+  WittCarryAtlas.Ternary.Rows.head K L s i = ((WittCarryAtlas.Witt.A w).coeff i).val
+
+WittCarryAtlas.Ternary.Rows.discard {K L j : ℕ} (hk : K < WittCarryAtlas.Ternary.H L) (hj : L ≤ j) (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.AgreeThrough 3 K (WittCarryAtlas.Ternary.wordGhost w j) 0
+
+WittCarryAtlas.Ternary.Rows.delta (K L j b : ℕ) (u : ℕ → ℕ) (i : ℕ) : ℤ
+
+WittCarryAtlas.Ternary.Rows.initial (K L : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.step (K L s b : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.initial_sim (K L : ℕ) :
+  WittCarryAtlas.Ternary.Rows.Sim K L [] (WittCarryAtlas.Ternary.Rows.initial K L)
+
+WittCarryAtlas.Ternary.Rows.Sim.step {K L : ℕ} {w : List (ZMod 3)} {s : ℕ}
+  (hs : WittCarryAtlas.Ternary.Rows.Sim K L w s) (hl : 0 < L) (hk : K < WittCarryAtlas.Ternary.H L) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.Rows.Sim K L (w ++ [b]) (WittCarryAtlas.Ternary.Rows.step K L s b.val)
+
+WittCarryAtlas.Ternary.Rows.firstIndex (f : ℕ → Bool) : ℕ → ℕ
+
+WittCarryAtlas.Ternary.Rows.labels (K L s z : ℕ) : ℕ × ℕ
+
+WittCarryAtlas.Ternary.Rows.Sim.labels {K L : ℕ} {w : List (ZMod 3)} {s z : ℕ}
+  (hs : WittCarryAtlas.Ternary.Rows.Sim K L w s) (hz : WittCarryAtlas.Ternary.Rows.Sim K L (w ++ [0]) z) (hl : 0 < L) :
+  WittCarryAtlas.Ternary.Rows.labels K L s z = WittCarryAtlas.Ternary.cappedPair K w
+
+WittCarryAtlas.Ternary.Rows.return_from_overflow :
+  have go := WittCarryAtlas.Ternary.Rows.step 12 5;
+  have s := go (go (go (go (WittCarryAtlas.Ternary.Rows.initial 12 5) 1) 0) 2) 2;
+  have z := go s 0;
+  WittCarryAtlas.Ternary.Rows.labels 12 5 s z = (13, 12) ∧ WittCarryAtlas.Ternary.Rows.labels 12 5 z (go z 0) = (12, 13)
 ```
