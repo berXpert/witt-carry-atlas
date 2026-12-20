@@ -1,11 +1,18 @@
 # Verification status
 
-**[06.2 is proved](#milestone-062-results)** for genuine ternary words.
+**[06.3 is proved](#milestone-063-results).** Signed zero-gap transitions,
+the repeated orders and both trapped return maps are verified. The
+[exceptional-step tests](WittCarryAtlas/Ternary/TwoZeros.lean) are
+equivalences on unit-ending stems. The occurrence question and the stronger
+07 induction remain open. For any prefix the last-digit recurrence starts
+at length two. The certified counterexample at length one is 10110.
+
+[06.2](#milestone-062-results) is proved for genuine ternary words.
 Consecutive cancellations are impossible at every tie, including a possible
 tie ending in zero. In R, which holds after any unit, the next tie along
 units occurs exactly two steps after declining or four after cancelling.
 The count starts at a tied R word and samples the last digit at odd lengths.
-It converges to one third. Zero-gap transitions remain separate.
+It converges to one third. The gap results below use this unit-run analysis.
 
 [06.1 is proved](#milestone-061-results) for normalized ternary Witt words.
 The [strict power gap](#strict-power-gap) gives $6d>7W$ whenever $d=3^k$ with $k\ge1$.
@@ -88,6 +95,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.3a | 06.1–2 | [Traps](WittCarryAtlas/Ternary/TrapRuns.lean), [openings](WittCarryAtlas/Ternary/GapOpen.lean) | Signed, arbitrary positive gap |
 | 06.3b | 06.3a | [Two zeros](WittCarryAtlas/Ternary/TwoZeros.lean) | Equivalent tests, no exclusion |
 | 06.3c | 04e, 06.1, 06.3a | [Rows](WittCarryAtlas/Ternary/TrapRows.lean), [coefficients](WittCarryAtlas/Ternary/GapCoefficients.lean), [returns](WittCarryAtlas/Ternary/GapReturns.lean) | Exact for trapped stems |
+| 06.3d | 04c, 06.2, 06.3a–b | [Suffix counts](WittCarryAtlas/Ternary/SuffixCounts.lean), [defect](WittCarryAtlas/Ternary/FirstDefect.lean), [populations](WittCarryAtlas/Ternary/GapCounts.lean) | Arbitrary prefixes, threshold tests on unit-ending stems |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1680,7 +1688,7 @@ The ghost comparison keeps the full split responses below relative 3/2 (odd) or 
 | Step | `WittCarryAtlas.Ternary.tracks` | Simultaneous bounds for both errors and discrepancies | `Van`, `errE`, `errJ` | Proved |
 | Step | `WittCarryAtlas.Ternary.tracks_step` | Propagation from the two response windows | `tracks`, `mix`, `ternary_square` | Proved |
 | Start | `WittCarryAtlas.Ternary.ghost_one_B` | First ghost to actual second coordinate | `Through` | Proved |
-| Start | `WittCarryAtlas.Ternary.ghost_two_C` | Second ghost to actual third coordinate | `Through` | Proved |
+| Start | `WittCarryAtlas.Ternary.ghost_two_C` | Second ghost to actual third coordinate | `ghost_two_C_of_van`, `van_A` | Proved |
 | Start | `WittCarryAtlas.Ternary.incoming` | Left crossing contribution | `H` | Proved |
 | Start | `WittCarryAtlas.Ternary.left_sizes` | Positive even length | `H` | Proved |
 | Start | `WittCarryAtlas.Ternary.head_unit_of_pos` | Head of nonempty unit list | `List` | Proved |
@@ -2135,14 +2143,63 @@ From a trap, one zero gives $(d,3d)$ and longer gaps preserve d. Every positive 
 | GapReturns | `WittCarryAtlas.Ternary.trapped.long_return` | Long return to (10d,18d) | `stateR.enter`, `trapped.long_repeat`, `trapped.gap_pair` | Proved |
 | GapReturns | `WittCarryAtlas.Ternary.trapped.double_return` | Two short returns scale by 108 | `trapped.short_return` | Proved |
 
+### 06.3d · Suffix populations and the first-step defect
+
+For any ternary prefix let $J_n$ count unit-only length-n continuations cancelling on their final digit. `suffixSum` counts actual strings, retaining each choice even at coincident orders. For **any** $a>0$ the counts of tied and strictly high endpoints $t_a,h_a$ give
+$$
+J_{2s+1+a}=t_aT_s+h_aH_s,\quad 3T_s=2\cdot4^s+(-2)^s,\quad 3H_s=2\cdot4^s-2(-2)^s.
+$$
+Thus $J_{a+1}=t_a$, $J_{a+3}=2t_a+4h_a$, $J_{a+5}=12t_a+8h_a$, and $J_{n+4}=2J_{n+2}+8J_n$ for $n\ge2$.
+
+For **every** prefix v the integer defect $J_5-2J_3-8J_1$ equals eight times the number of its unit children strictly below 3/2 minus eight times the tie indicator of v. At v = w0 from R it is zero without a rise and $16-8J_1$ on a rise. In the latter case $J_{2s+3}=4H_s$. The sign detects any rise, including smaller ones than the 07 threshold. At 10110 Lean certifies $(J_1,J_3,J_5)=(0,0,16)$ using the 04c witness.
+
+At w00 from R the ordinary, boundary and strict cases give $2T_s,T_s,2H_s$ at length $2s+2$. The probes $(J_2,J_4)$ are $(2,4),(1,2),(0,8)$, and the limiting fractions are $1/3,1/6,1/3$ respectively. Exact rational errors and convergence are verified. `probe_totals` recovers strict and equality counts for any finite set of unit-ending stems by additive identities without truncated subtraction. This branch uses no enhanced trap-row estimates.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| SuffixCounts | `WittCarryAtlas.Ternary.suffixSum` | Endpoint sum on all length-n unit strings | `unitWords` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.suffixSum_head` | Split by first digit | `sum_unitWords` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.last_head` | Positive remainder, split J by first digit | `suffixSum_head`, `lastCount_succ` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.last_one` | Length one equals tie indicator | `lastCount_odd`, `tieCount_zero` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.stateR.odd_below` | Below two in R, no odd final jumps | `stateR.middle`, `stateR.lastCount_even`, `last_head` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.tieSeq` | Tied reference population at 1 | `tieCount` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.highSeq` | High reference population at 111 | `tieCount` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.tieSeq_eq` | Exact T formula over integers | `stateR.tie_closed`, `stateC.opening` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.highSeq_eq` | Exact H formula over integers | `stateR.high_closed`, `stateR.cancel_pair` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.highBit` | Indicator of e > 2d | `depth`, `secondDepth` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.stateR.odd_split` | All odd counts from R | `stateR.odd_below`, `tieSeq_eq`, `highSeq_eq` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.last_mix` | Any prefix and positive split length a | `suffixSum_head`, `last_head`, `stateR.odd_split` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.seq_initial` | Exact initial T and H triples | `tieSeq_eq`, `highSeq_eq` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.last_initial` | Three endpoint identities for a > 0 | `last_mix`, `seq_initial` | Proved |
+| SuffixCounts | `WittCarryAtlas.Ternary.last_recurrence` | Every prefix, n ≥ 2 | `last_initial` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.odd_tie` | T sequence in R at a tie | `stateR.odd_split` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.odd_high` | H sequence in R above a tie | `stateR.odd_split` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.even_split` | Even final counts in all R categories | `last_head`, `stateR.lastCount_even`, `stateR.odd_below` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.firstDefect` | Signed defect at n = 1 | `lastCount` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.no_rise_counts` | No rise, J1 = 0 and J5 = 2J3 at w0 | `stateR.first_zero`, `stateE.boundary`, `stateR.even_split` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.rise_counts` | Rise, J(2s+3) = 4H(s) at w0 | `stateR.rise_open`, `stateR.even_split` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.first_defect` | Exact signed defect at w0 | `stateR.no_rise_counts`, `stateR.rise_counts` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.stateR.defect_positive` | Positive iff the zero raises d | `stateR.first_defect`, `last_one` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.lowBit` | Indicator below 3/2 | `depth`, `secondDepth` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.first_defect_all` | All prefixes, local defect identity | `stateR.even_split`, `last_head`, `seq_initial` | Proved |
+| FirstDefect | `WittCarryAtlas.Ternary.defect_10110` | Certified n = 1 failure | `Examples.witness_1011`, `Examples.witness_10110`, `stateR.rise_counts` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.stateR.two_population` | Even counts after two zeros in all cases | `stateR.two_ordinary`, `stateR.two_boundary`, `stateR.two_strict`, `stateR.odd_split` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.stateR.two_probes` | Paired counts at lengths 2 and 4 | `stateR.two_population`, `seq_initial` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.exceptional_count` | On unit-ending stems J2 at w00 below two detects exception | `exceptional_iff`, `stateR.two_probes` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.probe_totals` | Sum identities on finite sets of unit-ending stems | `stateR.two_probes`, `Finset.sum_filter` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.gapRate` | 1/6 on equality and 1/3 otherwise | `depth` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.gapError` | Alternating multiplier 1/6, 1/12 or −1/3 | `depth` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.stateR.two_fraction` | Exact fraction at length 2s+2 | `stateR.two_population`, `card_unitWords`, `tieSeq_eq`, `highSeq_eq` | Proved |
+| GapCounts | `WittCarryAtlas.Ternary.stateR.two_limit` | Limit for every positive rational tolerance | `stateR.two_fraction`, `pow_unbounded_of_one_lt` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2032 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 701 public theorems and 152 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2035 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 727 public theorems and 160 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2161,6 +2218,8 @@ From a trap, one zero gives $(d,3d)$ and longer gaps preserve d. Every positive 
 | `python3 exploration/tripling.py` | Both signs, indices 0–14, all 841,434 scalar checks passed. The first weight excluded by the open interval in the arithmetic scan occurs at (14,22). |
 | `python3 verify.py` from `ternary/cancellation/` | 1,456 nonzero extensions passed. The computed transition table remains independent evidence. |
 | [Count check](../exploration/06-2.md#counting-ties) with the GMP suffix executable | All 1,897 pairs across five prefixes passed the depth and tie checks. Independent finite evidence. |
+| [Gap checks](../exploration/06-3.md#reproduce-from-the-repository-root) | Both Python scripts passed. The C++ scan reproduced the tracked results byte for byte, including 29,040 repeated-digit checks. Apple Clang used a local standard-header shim for GNU `bits/stdc++.h`. |
+| `python3 exploration/gap_counts.py` with GMP tree and suffix executable | All 1,636 recurrence checks from n = 2, 7,376 suffix checks and 6,560 independent two-zero comparisons passed. The 14 failures at n = 1 matched the defect law. No exceptional witness was found in this finite sample. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -5595,4 +5654,153 @@ WittCarryAtlas.Ternary.trapped.double_return {w : List (ZMod 3)} {b c u v : ZMod
   WittCarryAtlas.Ternary.trapped z ∧
     WittCarryAtlas.Ternary.depth z = 108 * WittCarryAtlas.Ternary.depth w ∧
       WittCarryAtlas.Ternary.secondDepth z = 108 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.suffixSum (w : List (ZMod 3)) (n : ℕ) (f : List (ZMod 3) → ℕ) : ℕ
+
+WittCarryAtlas.Ternary.suffixSum_head (w : List (ZMod 3)) (n : ℕ) (f : List (ZMod 3) → ℕ) :
+  WittCarryAtlas.Ternary.suffixSum w (n + 1) f =
+    WittCarryAtlas.Ternary.suffixSum (w ++ [1]) n f + WittCarryAtlas.Ternary.suffixSum (w ++ [-1]) n f
+
+WittCarryAtlas.Ternary.last_head (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (n + 2) =
+    WittCarryAtlas.Ternary.lastCount (w ++ [1]) (n + 1) + WittCarryAtlas.Ternary.lastCount (w ++ [-1]) (n + 1)
+
+WittCarryAtlas.Ternary.last_one (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.lastCount w 1 = WittCarryAtlas.Ternary.tieBit w
+
+WittCarryAtlas.Ternary.stateR.odd_below {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1) = 0
+
+WittCarryAtlas.Ternary.tieSeq (s : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.highSeq (s : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.tieSeq_eq (s : ℕ) : 3 * ↑(WittCarryAtlas.Ternary.tieSeq s) = 2 * 4 ^ s + (-2) ^ s
+
+WittCarryAtlas.Ternary.highSeq_eq (s : ℕ) : 3 * ↑(WittCarryAtlas.Ternary.highSeq s) = 2 * 4 ^ s - 2 * (-2) ^ s
+
+WittCarryAtlas.Ternary.highBit (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.stateR.odd_split {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1) =
+    WittCarryAtlas.Ternary.tieBit w * WittCarryAtlas.Ternary.tieSeq s +
+      WittCarryAtlas.Ternary.highBit w * WittCarryAtlas.Ternary.highSeq s
+
+WittCarryAtlas.Ternary.last_mix (w : List (ZMod 3)) (s a : ℕ) (ha : 0 < a) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1 + a) =
+    WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.tieBit * WittCarryAtlas.Ternary.tieSeq s +
+      WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.highBit * WittCarryAtlas.Ternary.highSeq s
+
+WittCarryAtlas.Ternary.seq_initial :
+  WittCarryAtlas.Ternary.tieSeq 0 = 1 ∧
+    WittCarryAtlas.Ternary.tieSeq 1 = 2 ∧
+      WittCarryAtlas.Ternary.tieSeq 2 = 12 ∧
+        WittCarryAtlas.Ternary.highSeq 0 = 0 ∧
+          WittCarryAtlas.Ternary.highSeq 1 = 4 ∧ WittCarryAtlas.Ternary.highSeq 2 = 8
+
+WittCarryAtlas.Ternary.last_initial (w : List (ZMod 3)) (a : ℕ) (ha : 0 < a) :
+  WittCarryAtlas.Ternary.lastCount w (a + 1) = WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.tieBit ∧
+    WittCarryAtlas.Ternary.lastCount w (a + 3) =
+        2 * WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.tieBit +
+          4 * WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.highBit ∧
+      WittCarryAtlas.Ternary.lastCount w (a + 5) =
+        12 * WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.tieBit +
+          8 * WittCarryAtlas.Ternary.suffixSum w a WittCarryAtlas.Ternary.highBit
+
+WittCarryAtlas.Ternary.last_recurrence (w : List (ZMod 3)) (n : ℕ) (hn : 2 ≤ n) :
+  WittCarryAtlas.Ternary.lastCount w (n + 4) =
+    2 * WittCarryAtlas.Ternary.lastCount w (n + 2) + 8 * WittCarryAtlas.Ternary.lastCount w n
+
+WittCarryAtlas.Ternary.stateR.odd_tie {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1) = WittCarryAtlas.Ternary.tieSeq s
+
+WittCarryAtlas.Ternary.stateR.odd_high {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1) = WittCarryAtlas.Ternary.highSeq s
+
+WittCarryAtlas.Ternary.stateR.even_split {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 2) =
+    if 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w then
+      2 * WittCarryAtlas.Ternary.highSeq s
+    else
+      if 2 * WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.depth w then
+        2 * WittCarryAtlas.Ternary.tieSeq s
+      else 0
+
+WittCarryAtlas.Ternary.firstDefect (w : List (ZMod 3)) : ℤ
+
+WittCarryAtlas.Ternary.stateR.no_rise_counts {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hx : WittCarryAtlas.Ternary.depth (w ++ [0]) ≤ WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.lastCount (w ++ [0]) 1 = 0 ∧
+    WittCarryAtlas.Ternary.lastCount (w ++ [0]) 5 = 2 * WittCarryAtlas.Ternary.lastCount (w ++ [0]) 3
+
+WittCarryAtlas.Ternary.stateR.rise_counts {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hx : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0])) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount (w ++ [0]) (2 * s + 3) = 4 * WittCarryAtlas.Ternary.highSeq s
+
+WittCarryAtlas.Ternary.stateR.first_defect {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  WittCarryAtlas.Ternary.firstDefect (w ++ [0]) =
+    if WittCarryAtlas.Ternary.depth (w ++ [0]) ≤ WittCarryAtlas.Ternary.depth w then 0
+    else 16 - 8 * ↑(WittCarryAtlas.Ternary.lastCount (w ++ [0]) 1)
+
+WittCarryAtlas.Ternary.stateR.defect_positive {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  0 < WittCarryAtlas.Ternary.firstDefect (w ++ [0]) ↔
+    WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0])
+
+WittCarryAtlas.Ternary.lowBit (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.first_defect_all (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.firstDefect w =
+    8 * (↑(WittCarryAtlas.Ternary.suffixSum w 1 WittCarryAtlas.Ternary.lowBit) - ↑(WittCarryAtlas.Ternary.tieBit w))
+
+WittCarryAtlas.Ternary.defect_10110 :
+  have z := [1, 0, 1, 1, 0];
+  WittCarryAtlas.Ternary.lastCount z 1 = 0 ∧
+    WittCarryAtlas.Ternary.lastCount z 3 = 0 ∧
+      WittCarryAtlas.Ternary.lastCount z 5 = 16 ∧ WittCarryAtlas.Ternary.firstDefect z = 16
+
+WittCarryAtlas.Ternary.stateR.two_population {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) (2 * s + 2) =
+    if 2 * WittCarryAtlas.Ternary.depth (w ++ [0]) < 3 * WittCarryAtlas.Ternary.depth w then
+      2 * WittCarryAtlas.Ternary.tieSeq s
+    else
+      if 2 * WittCarryAtlas.Ternary.depth (w ++ [0]) = 3 * WittCarryAtlas.Ternary.depth w then
+        WittCarryAtlas.Ternary.tieSeq s
+      else 2 * WittCarryAtlas.Ternary.highSeq s
+
+WittCarryAtlas.Ternary.stateR.two_probes {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  (WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) 2,
+      WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) 4) =
+    if 2 * WittCarryAtlas.Ternary.depth (w ++ [0]) < 3 * WittCarryAtlas.Ternary.depth w then (2, 4)
+    else if 2 * WittCarryAtlas.Ternary.depth (w ++ [0]) = 3 * WittCarryAtlas.Ternary.depth w then (1, 2) else (0, 8)
+
+WittCarryAtlas.Ternary.exceptional_count {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w) :
+  WittCarryAtlas.Ternary.exceptionalStep w ↔ WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) 2 < 2
+
+WittCarryAtlas.Ternary.probe_totals (S : Finset (List (ZMod 3))) (hs : ∀ w ∈ S, WittCarryAtlas.Ternary.unitEnd w) :
+  have A := ∑ w ∈ S, WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) 2;
+  have B := ∑ w ∈ S, WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) 4;
+  have P := {w ∈ S | 3 * WittCarryAtlas.Ternary.depth w < 2 * WittCarryAtlas.Ternary.depth (w ++ [0])}.card;
+  have Q := {w ∈ S | 2 * WittCarryAtlas.Ternary.depth (w ++ [0]) = 3 * WittCarryAtlas.Ternary.depth w}.card;
+  B = 2 * A + 8 * P ∧ 2 * S.card = A + 2 * P + Q
+
+WittCarryAtlas.Ternary.gapRate (w : List (ZMod 3)) : ℚ
+
+WittCarryAtlas.Ternary.gapError (w : List (ZMod 3)) : ℚ
+
+WittCarryAtlas.Ternary.stateR.two_fraction {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) (s : ℕ) :
+  ↑(WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) (2 * s + 2)) /
+      ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 2)).card =
+    WittCarryAtlas.Ternary.gapRate w + WittCarryAtlas.Ternary.gapError w * (-1 / 2) ^ s
+
+WittCarryAtlas.Ternary.stateR.two_limit {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) {ε : ℚ}
+  (hε : 0 < ε) :
+  ∃ N,
+    ∀ s ≥ N,
+      |↑(WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros w) (2 * s + 2)) /
+              ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 2)).card -
+            WittCarryAtlas.Ternary.gapRate w| <
+        ε
 ```

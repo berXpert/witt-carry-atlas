@@ -39,6 +39,9 @@ Milestone 06.2 excludes consecutive cancellations for every word.
 In R it proves the signed table, exact first returns along units and
 the even-length depth law from a tie or above. From a tied R start,
 the last-digit cancellation fraction at odd lengths tends to one third.
+Milestone 06.3 proves the signed gap transitions and exact trapped returns.
+It characterizes the exceptional step without assuming its absence and
+proves the arbitrary-prefix count recurrence from length two onward.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

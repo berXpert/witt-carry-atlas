@@ -93,3 +93,6 @@ import WittCarryAtlas.Ternary.TwoZeros
 import WittCarryAtlas.Ternary.TrapRows
 import WittCarryAtlas.Ternary.GapCoefficients
 import WittCarryAtlas.Ternary.GapReturns
+import WittCarryAtlas.Ternary.SuffixCounts
+import WittCarryAtlas.Ternary.FirstDefect
+import WittCarryAtlas.Ternary.GapCounts

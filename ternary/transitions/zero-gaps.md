@@ -1,6 +1,6 @@
 # Zero gaps in ternary Witt addition
 
-The [06.1 and 06.2 results](../../lean/STATUS.md#milestone-062-results) establish the state induction and one-unit trapped map. The remaining gap formulas are proposed for [06.3](../../exploration/06-3.md). See also the [two-zero test and counts](../../exploration/gap-counts.md).
+The [06.1 and 06.2 results](../../lean/STATUS.md#milestone-062-results) establish the state induction and one-unit trapped map. [06.3](../../lean/STATUS.md#milestone-063-results) verifies the signed openings, three row cutoffs, exact orders and return maps. See also the [two-zero test and counts](../../exploration/gap-counts.md).
 
 ## One zero gives the shortest escape
 

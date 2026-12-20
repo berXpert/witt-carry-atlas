@@ -2,7 +2,7 @@
 
 [06.3 handoff](06-3.md) · [Direct check](gap_counts.py) · [Zero-gap manuscript](../ternary/transitions/zero-gaps.md) · [Exceptional step in 07](../ternary/divisibility/witt-divisibility.md#result)
 
-**Paper results for review.** The calculations below use the [verified 06.1 and 06.2 results](../lean/STATUS.md#milestone-062-results). The new conclusions have not been formalized. No exclusion of exceptional steps is assumed.
+**[Verified in Lean](../lean/STATUS.md#milestone-063-results).** The proofs include both exceptional cases as implications. No exclusion is assumed. The [general defect identity](../lean/WittCarryAtlas/Ternary/FirstDefect.lean) also applies to arbitrary prefixes.
 
 ## A test using only first orders
 
@@ -60,7 +60,7 @@ For $w$ ending in a unit define
 $$
  D=J_5(w0)-2J_3(w0)-8J_1(w0).
 $$
-The proposed sharp rule is
+The verified sharp rule is
 $$
  D=\begin{cases}
  0 & d(w0)\le d(w),\\

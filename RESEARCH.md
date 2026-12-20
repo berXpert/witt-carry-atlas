@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–06.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–06.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -22,7 +22,7 @@ The [index construction](exploration/opposed-indices.md) realizes both families 
 
 The [overlap calculation](exploration/power-overlap.md) and [third contribution](exploration/third-term.md) trace cancellations in selected parts of the word response. These follow-ups are independent of the 06.2 proofs.
 
-The [06.3 handoff](exploration/06-3.md) connects the zero-gap manuscript to a proposed [two-zero test and counting recurrence](exploration/gap-counts.md). These calculations allow exceptional steps. Their occurrence remains open.
+[06.3](lean/STATUS.md#milestone-063-results) verifies the [signed gap laws](ternary/transitions/zero-gaps.md), trapped return maps, [two-zero tests and counts](exploration/gap-counts.md). The arbitrary-prefix recurrence starts at length two. The first-step defect detects any first-zero rise after a unit. The two-zero test detects the higher exceptional threshold. Whether an exceptional step occurs remains open.
 
 ## 1. From families to carry rules
 

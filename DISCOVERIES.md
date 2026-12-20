@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.2 handoff](exploration/06-2.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.3 handoff](exploration/06-3.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -24,8 +24,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 05.5 | The narrow interval consists exactly of long opposed words. Both ratio families occur at every positive index. All orders there are even. | [Comparison](lean/WittCarryAtlas/Ternary/OpposedOrders.lean) · [Classification](lean/WittCarryAtlas/Ternary/OpposedRatio.lean) · [Construction](lean/WittCarryAtlas/Ternary/OpposedIndices.lean) |
 | 06.1 | Exact first scalar tripling discrepancies, lift transport and unconditional carry states for every prefix. | [Scalars](lean/WittCarryAtlas/Ternary/ScalarTripling.lean) · [Rows](lean/WittCarryAtlas/Ternary/RowAgreement.lean) · [Induction](lean/WittCarryAtlas/Ternary/CarryZeros.lean) |
 | 06.2 | No adjacent cancellations at any tie. Exact signed returns, repeating blocks and counts inside unit runs. | [Transitions](lean/WittCarryAtlas/Ternary/RunTransitions.lean) · [Separation](lean/WittCarryAtlas/Ternary/NoConsecutive.lean) · [Returns](lean/WittCarryAtlas/Ternary/TieReturns.lean) · [Pairs](lean/WittCarryAtlas/Ternary/RunPairs.lean) · [Counts](lean/WittCarryAtlas/Ternary/TieCounts.lean) |
+| 06.3 | Exact signed trapped returns, two-zero detectors and suffix counts from arbitrary prefixes. | [Rows](lean/WittCarryAtlas/Ternary/TrapRows.lean) · [Returns](lean/WittCarryAtlas/Ternary/GapReturns.lean) · [Test](lean/WittCarryAtlas/Ternary/TwoZeros.lean) · [Counts](lean/WittCarryAtlas/Ternary/GapCounts.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 639 public theorems and 139 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 727 public theorems and 160 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -374,7 +375,7 @@ The three even blocks supply a common even factor in the order and weight. This 
 
 **[Unconditional row induction](lean/STATUS.md#milestone-061-results).** All four states propagate under zero and either unit. The normalized bounds include the first odd comparison at index zero in the special O case. If $2x=3h$, reading a unit aligns odd rows at $6h$. The new first order may exceed $4h$. In that case the even rows all vanish through normalized degree $4h$. No ceiling on an exceptional rise is assumed.
 
-On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions follow in 06.2. The zero-gap laws and stronger induction before the first exceptional zero remain separate.
+On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions follow in 06.2. The zero-gap laws are verified in 06.3. The stronger induction before the first exceptional zero remains separate.
 
 **Independent computations.** [Tripling checks](exploration/tripling.py) passed for 841,434 signed coefficients through lower index 14. [Spacing checks](ternary/cancellation/verify.py) covered 1,456 nonzero extensions. Neither calculation supplies proof assumptions.
 
@@ -406,6 +407,28 @@ Every tied predecessor has exactly one cancelling digit. For a tied R start the 
 
 ## After one and two zeros
 
-**[06.3 proposal](exploration/06-3.md), outside Lean.** For a unit-ending stem $w$, set $t=d(w0)$. The [two-zero test](exploration/gap-counts.md) predicts that the smaller of $d(w0011)$ and $d(w0022)$ is above, equal to or below $4t$ exactly when $2t$ is below, equal to or above $3d(w)$. All 6,560 stems through length eight gave the ordinary case, including 118 first-zero rises. The exceptional cases remain open.
+**[Proved in 06.3](lean/STATUS.md#milestone-063-results).** Let $w$ end in a unit and set $d=d(w)$, $e=e(w)$ and $t=d(w0)$. A trap has $3d<2e<4d$. Each unit swaps the leading signs and takes the pair to $(e,3d)$. Each pair of units restores the signs and triples both orders.
 
-For any ternary prefix let $J_n$ count length-$n$ unit continuations that cancel on their last digit. Splitting off one or two units in the 06.2 population formulas gives the proposed recurrence $J_{n+4}=2J_{n+2}+8J_n$ for $n\ge2$. All 1,636 available checks in the depth-12 tree passed. Starting at one fails for 10110, where the counts at lengths 1, 3, 5 are 0, 0, 16. The [script](exploration/gap_counts.py) detected 14 such failures, all following a first-zero rise.
+**Exact escape and return.** From a trap every positive gap followed by a unit $b$ yields $(2d,4d)$ with trigger $b$. Repeating $b$ gives $(3e,6d)$ after one zero and $(5d,6d)$ after two or more. The leading signs of A come from the original B and A respectively. At $3e=5d$ the two responses agree through $5d$ exactly when those signs match, even for different choices of the repeated unit. Appending another zero and any unit gives the trapped pairs $(6e,18d)$ and $(10d,18d)$ respectively. Two short returns multiply both orders by 108.
+
+The [coefficient proof](lean/WittCarryAtlas/Ternary/GapCoefficients.lean) uses the exact auxiliary-coordinate identity and the repeat formula from 04e. The comparison through $3e-2d$ can stop before $3d$, so a separate aligned mark proves the first term of $B(w0)$. A useful stronger bound holds for **any C state**. One further zero gives second order above $4d$ and auxiliary order above $8d$.
+
+**Detecting the 07 threshold.** Write $v=w00$, $x=d(v)$, $y=e(v)$ and $m=\min(d(v11),d(v22))$. The [two-zero theorem](lean/WittCarryAtlas/Ternary/TwoZeros.lean) and [counts](lean/WittCarryAtlas/Ternary/GapCounts.lean) give the following complete comparison. Here $J_n$ counts length-$n$ unit extensions cancelling on the last digit.
+
+| Condition | At v | Repeats | $(J_2(v),J_4(v))$ | $J_{2s+2}(v)$ | Limiting fraction |
+|---|---|---|---|---|---|
+| $2t<3d$ | $y>2x$ | $m>4t$ | (2,4) | $2T_s$ | $1/3$ |
+| $2t=3d$ | $y=2x$ | Trigger gives $4t$, other repeat exceeds it | (1,2) | $T_s$ | $1/6$ |
+| $2t>3d$ | $y<2x$ | Both give $6d<4t$ | (0,8) | $2H_s$ | $1/3$ |
+
+The sequences $T_s,H_s$ are the tied and strictly high counts from 06.2. A rise forces $d=e$. Thus a failure of either repeat to cancel is equivalent to the exact exceptional-step predicate, also equivalent to $J_2(v)<2$. A finite family can recover the strict count S and boundary count Q from the probe totals A and B via $B=2A+8S$ and $2N=A+2S+Q$. The occurrence of exceptional steps remains open.
+
+**Arbitrary prefixes.** For any positive split length $a$, count tied endpoints $t_a$ and strictly high endpoints $h_a$ after $a$ units. Then $J_{2s+1+a}=t_aT_s+h_aH_s$. In particular $J_{n+4}=2J_{n+2}+8J_n$ for all $n\ge2$.
+
+**A local formula for the defect.** For any prefix $z$, let $L$ count its unit children with ratio below $3/2$. The [general defect theorem](lean/WittCarryAtlas/Ternary/FirstDefect.lean) gives
+$$
+J_5(z)-2J_3(z)-8J_1(z)=8(L-\mathbf 1_{\text{tie at }z}).
+$$
+At $z=w0$ the defect is zero without a rise. On a rise it is $16-8J_1(z)$ and the whole odd tail satisfies $J_{2s+3}(z)=4H_s$. The sign detects any rise. For 10110 the counts are $(0,0,16)$ at lengths 1, 3, 5. The depth rose from 12 to 13, below the exceptional threshold 18. This is a kernel-checked counterexample to starting the recurrence at one.
+
+**Independent finite evidence.** The depth-12 scan reproduced all 29,040 trapped repeat checks. The [count script](exploration/gap_counts.py) passed 1,636 recurrence checks from length two, with 14 failures among 3,280 tests at length one. All 14 matched the first-zero rise law. All 6,560 two-zero probes were ordinary despite 118 first-zero rises. The boundary and strict formulas are implications proved without a witness.
