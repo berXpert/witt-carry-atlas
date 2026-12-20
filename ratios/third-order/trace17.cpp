@@ -1,0 +1,73 @@
+// GNU C++17 with GMP. Compute two successive Witt responses over F_3 via ghost equations.
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <gmpxx.h>
+using namespace std;
+using U=uint64_t;
+using L=__uint128_t;
+using Poly=vector<U>;
+int K;
+Poly cube(const Poly& a,U mod){
+  int n=a.size();
+  // lanes of 128 bits suffice for (K+1)*(mod-1)^2
+  assert(mod< (U(1)<<54) && K<(1<<19));
+  vector<L> raw(n);
+  for(int j=0;j<n;j++)raw[j]=a[j];
+  mpz_class A,B;
+  mpz_import(A.get_mpz_t(),n,-1,sizeof(L),0,0,raw.data());
+  auto unpack=[&](int length){
+    mpz_fdiv_r_2exp(B.get_mpz_t(),B.get_mpz_t(),128ULL*length);
+    raw.assign(length,0);
+    size_t len=0;
+    mpz_export(raw.data(),&len,-1,sizeof(L),0,0,B.get_mpz_t());
+    for(auto &x:raw)x%=mod;
+  };
+  B=A*A;unpack(min(K+1,2*n-1));
+  mpz_import(B.get_mpz_t(),raw.size(),-1,sizeof(L),0,0,raw.data());
+  B*=A;unpack(min(K+1,3*n-2));
+  return Poly(raw.begin(),raw.end());
+}
+pair<int,int> run(string w,int bound){
+  K=bound;
+  const int N=w.size()+2;
+  assert(N<=32);
+  vector<U> q(N+2,1);
+  for(int i=1;i<=N+1;i++)q[i]=q[i-1]*3;
+  w+="00";vector<Poly> powers={{1,1}};
+  Poly a;
+  for(int i=1;i<=N;i++){
+    Poly sums(K+1);
+    for(int j=0;j<i;j++){
+      // Each prior power is needed to precision 3^(i-j+1). A cube gains one digit.
+      auto &p=powers[j];p=cube(p,q[i-j+1]);
+      for(int h=1;h<(int)p.size();h++)sums[h]+=p[h]*q[j];
+    }
+    Poly v(K+1);v[0]=w[i-1]-'0';
+    for(int h=1;h<=K;h++){
+      U z=q[i+1]+(q[i]==U(h))-sums[h]%q[i+1];
+      assert(z%q[i]==0);v[h]=(z/q[i])%3;
+    }
+    while(v.size()>1 && !v.back())v.pop_back();
+    if(i==N-1)a=v;
+    if(i==N){
+      a.resize(K+1);v.resize(K+1);
+      int d=1,e=1;
+      while(d<=K&&!a[d])d++;
+      while(e<=K&&a[e]==v[e])e++;
+      assert(d<=K&&e<=K);return {d,e};
+    }
+    int x=1;while(x<=K&&!v[x])x++;cout<<i-1<<" "<<x<<" "<<(x<=K?v[x]:0)<<endl;
+    powers.push_back(move(v));
+  }
+  abort();
+}
+int main() {
+    const string w="120101011010110101101";
+    // Prefix lengths 0..22, followed by e for w1.
+    auto [d,e] = run(w+"1",66096);
+    assert(d==31104 && e==66096 && 8*e==17*d);
+    cout<<"change "<<e<<endl;
+}

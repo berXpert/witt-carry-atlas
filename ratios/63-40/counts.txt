@@ -1,0 +1,23 @@
+denominator through 40 seeds 1 total 15 {'exact': 2, 'outside closure': 11, 'limit only': 2}
+denominator through 40 seeds 2 total 15 {'exact': 3, 'outside closure': 11, 'limit only': 1}
+denominator through 40 seeds 3 total 15 {'exact': 4, 'outside closure': 11}
+denominator through 40 seeds 5 total 15 {'exact': 4, 'outside closure': 11}
+denominator through 40 seeds 7 total 15 {'exact': 4, 'outside closure': 11}
+denominator through 100 seeds 1 total 95 {'exact': 2, 'outside closure': 84, 'limit only': 9}
+denominator through 100 seeds 2 total 95 {'exact': 9, 'outside closure': 84, 'limit only': 2}
+denominator through 100 seeds 3 total 95 {'exact': 11, 'outside closure': 84}
+denominator through 100 seeds 5 total 95 {'exact': 11, 'outside closure': 84}
+denominator through 100 seeds 7 total 95 {'exact': 11, 'outside closure': 84}
+denominator through 500 seeds 1 total 2391 {'exact': 14, 'outside closure': 2320, 'limit only': 57}
+denominator through 500 seeds 2 total 2391 {'exact': 44, 'outside closure': 2320, 'limit only': 27}
+denominator through 500 seeds 3 total 2391 {'exact': 64, 'outside closure': 2320, 'limit only': 7}
+denominator through 500 seeds 5 total 2391 {'exact': 69, 'outside closure': 2320, 'limit only': 2}
+denominator through 500 seeds 7 total 2391 {'exact': 71, 'outside closure': 2320}
+Limit only within the final system 1016/647
+Limit only within the final system 1032/647
+Limit only within the final system 1544/969
+denominator through 1000 seeds 1 total 9542 {'exact': 32, 'outside closure': 9395, 'limit only': 115}
+denominator through 1000 seeds 2 total 9542 {'exact': 97, 'outside closure': 9395, 'limit only': 50}
+denominator through 1000 seeds 3 total 9542 {'exact': 134, 'outside closure': 9395, 'limit only': 13}
+denominator through 1000 seeds 5 total 9542 {'exact': 141, 'outside closure': 9395, 'limit only': 6}
+denominator through 1000 seeds 7 total 9542 {'exact': 144, 'outside closure': 9395, 'limit only': 3}

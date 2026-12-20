@@ -1,0 +1,30 @@
+# Research map
+
+Each study keeps its notes, scripts and data together so its original commands still work. The studies record successive stages of the investigation. Earlier conjectures and questions sometimes have answers in later studies. The [main table](README.md#findings-and-evidence) gives the current status.
+
+## 1. From families to carry rules
+
+1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.
+2. [Binary branches](foundations/binary-witt-notes.md), [doubling at larger primes](foundations/witt-response-proof.md) and [the effect of zeros](foundations/zero-gaps/README.md) compare primes.
+3. [Orders through 243](ternary/orders/README.md) and the [run law](ternary/orders/run-law.md) explain how long words can be studied with a finite cutoff.
+4. [Cancellation spacing](ternary/cancellation/cancellation.md) and [zero gaps](ternary/transitions/zero-gaps.md) describe how different continuations change the carry. Open [the zero-gap explorer](ternary/transitions/zero-gap-explorer.html) locally in a browser.
+
+## 2. From a repeating block to rational ratios
+
+| Stage | Notes and experiments |
+|---|---|
+| The two orientations $r$ and $3/r$ | [Ratio pairs](ratios/pairs/ratio-pairs.md) · [Local explorer](ratios/pairs/ratio-pairs.html) |
+| Accumulation points | [27/16](ratios/27-16/accumulation-27-16.md) · [243/128](ratios/243-128/ratio-243-128.md) · [Crossing 2](ratios/crossing-two/crossing.md) |
+| Exact and limiting values | [153/80 and 17/8](ratios/seventeen/exact-witt-17.md) · [Third-order accumulation](ratios/third-order/third-order.md) |
+| Geometry of restricted block systems | [Cantor sets](ratios/cantor/cantor-gaps.md) · [Density](ratios/density/witt-density.md) |
+| Individual rational targets | [63/40](ratios/63-40/exact-63-40.md) · [The 647 family](ratios/647/witt-647.md) |
+| Extending the range | [The 9/8 pattern](ratios/nine-eighths/nine-eighths.md) · [Crossing 3](ratios/crossing-three/crossing-three.md) · [Dyadic ratios](ratios/dyadic/dyadic-witt.md) |
+| General construction | [Rational ratios](ratios/rational/rational-witt.md) · [Constructor](ratios/rational/witt.py) · [Certificate verifier](ratios/rational/verify_certificate.py) |
+
+The Cantor-set calculation describes a restricted choice of repeated blocks. Density concerns the closure of a larger family. Exact attainment asks for an actual finite word. These three questions have different quantifiers.
+
+## 3. Recovering the scale
+
+The [pair classification](ternary/pairs/witt-pair-classification.md) returns to the integers before reduction. The [first-order table](ternary/pairs/first-orders.csv) records possible and missing values through 287. The [prior calculations](ternary/pairs/prior/) preserve the separate case studies behind the exclusion of 729. Numbers in those archive names can refer to starting weights.
+
+The [divisibility study](ternary/divisibility/witt-divisibility.md) uses the pair graph and an additional symbolic calculation. The [next questions](OPEN-QUESTIONS.md) describe what remains to be shown.

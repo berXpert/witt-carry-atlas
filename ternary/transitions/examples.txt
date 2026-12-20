@@ -1,0 +1,19 @@
+1101 (10, 18) 9/5
+ gap 1 both repeated choices (54, 60)
+ gap 2 both repeated choices (50, 60)
+ gap 3 both repeated choices (50, 60)
+ gap 4 both repeated choices (50, 60)
+ gap 5 both repeated choices (50, 60)
+11011 (18, 30) 5/3
+ gap 1 both repeated choices (90, 108)
+ gap 2 both repeated choices (90, 108)
+ gap 3 both repeated choices (90, 108)
+11021 (18, 30) 5/3
+ gap 1 both repeated choices (90, 108)
+ gap 2 both repeated choices (90, 108)
+ gap 3 both repeated choices (90, 108)
+1212011 (54, 84) 14/9
+ gap 1 both repeated choices (252, 324)
+ gap 2 both repeated choices (270, 324)
+ gap 3 both repeated choices (270, 324)
+All checks passed.

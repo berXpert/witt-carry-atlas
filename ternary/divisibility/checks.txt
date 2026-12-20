@@ -1,0 +1,20 @@
+graph size 1954
+equal orders [12, 24, 36, 48, 60, 72, 96, 108, 120, 144, 156, 168, 180, 192, 216, 240]
+equal vertices, overflow vertices 68 3
+one gap [(16, 32), (18, 36), (18, 42), (18, 45), (20, 30), (20, 36), (20, 40)] longer gaps [(20, 24), (20, 30), (20, 36), (20, 40)]
+maximum known rise (1.3020833333333333, 96, 125)
+possible ties with p<=100 [2, 4, 6, 8, 10, 12, 16, 18, 20, 24, 26, 28, 30, 32, 36, 40, 48, 50, 52, 54, 56, 58, 60, 64, 66, 72, 76, 78, 80, 84, 90, 96, 100]
+first possible unresolved h 252
+All weighted identities verified.
+Low-index difference orders verified.
+Both lower-weight expansions verified.
+1 2 4
+11 5 6
+12 4 6
+111 6 15
+101 4 8
+1011 12 12
+10110 13 36
+101100 13 36
+101101 26 36
+1011001 26 52

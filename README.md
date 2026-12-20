@@ -1,0 +1,62 @@
+# Witt Carry Atlas
+
+Which powers of $t$ can appear first when a carry reaches the last coordinate of a Witt vector? The atlas collects experiments, proposed proofs and reproducible calculations for binary, ternary and larger prime bases.
+
+[Research map](RESEARCH.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md)
+
+## Try the first example
+
+**Start with 8/7.** The ternary word `10220011` gives the pair $(d,e)=(63,72)$. Its ratio is $72/63=8/7$. But no word gives $(7,8)$. Reducing a fraction hides an arithmetic restriction. What determines the scale at which the pair first appears?
+
+```sh
+git clone https://github.com/berXpert/witt-carry-atlas.git
+cd witt-carry-atlas
+python3 check.py
+(cd ternary/pairs && python3 query.py 7,8 63,72 w=10220011)
+```
+
+The quick checks and query use only the Python 3.10+ standard library. The query reads a precomputed graph and should return
+
+```text
+7,8 Impossible
+63,72 Attained by 10220011
+w=10220011 ('63', '72')
+```
+
+## The experiment
+
+Add the Teichmüller vector $[t]=(t,0,\ldots)$ to $(1,w,0)$ using ordinary $p$-typical Witt addition over $\mathbb F_p[t]$. Keep $t$ formal. Read the interior word $w$ from low to high coordinate index and keep leading zeros. Write $U(w)$ for the final coordinate of the sum. The two orders measure different changes.
+
+| Quantity | What it measures |
+|---|---|
+| $d(w)=\operatorname{ord}_t U(w)$ | The first nonzero power of $t$ in the response |
+| $e(w)=\operatorname{ord}_t(U(w0)-U(w))$ | The first power affected by appending a zero |
+| $r(w)=e(w)/d(w)$ | The ratio of those two orders |
+
+For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-A$, the next response is $B-bA^2$. If $e=2d$, one choice cancels the leading term. The next surviving coefficient can send two words with the same pair in different directions.
+
+| Word | $d$ | $e$ | What changed |
+|---|---:|---:|---|
+| `101` | 4 | 8 | The two terms tie |
+| `1011` | 12 | 12 | A nonzero digit cancels the leading term |
+| `10110` | 13 | 36 | A zero raises the first order again |
+| `101101` | 26 | 36 | The square supplies the first order |
+
+## Findings and evidence
+
+The mathematical arguments are research drafts. The table distinguishes general arguments, finite calculations and remaining questions. The proofs have not been independently reviewed or formalized.
+
+| Question | Current result | Evidence |
+|---|---|---|
+| How do primes differ? | For $p\ge5$, $d=2^k$ for $k$ nonzero interior digits. Binary and ternary carries behave differently. | [General argument](foundations/witt-response-proof.md) · [Binary experiments](foundations/binary-witt-notes.md) |
+| When do terms cancel? | The run lengths and signs determine whether the predicted leading term survives. | [Run law](ternary/orders/run-law.md) · [Carry analysis](ternary/cancellation/cancellation.md) |
+| Are powers of three missing? | The calculations exclude $3,9,27,81,243,729$ as first orders at every word length. The general statement remains open. | [Classification and exclusions](ternary/pairs/witt-pair-classification.md) |
+| Which ratios can occur? | A proposed construction produces every rational $r\ge1$ when trailing zeros are allowed. | [Argument and finite certificate](ratios/rational/rational-witt.md) |
+| Which pairs can occur? | 903 pairs in $1\le d,e\le243$, representing 328 distinct ratios. | [Table with witnesses](ternary/pairs/attainable-pairs.csv) |
+| Does $e<2d$ force $6\mid e$? | A proposed computer-assisted proof covers $e\le756$ for arbitrary word length. The unrestricted implication remains open. | [Divisibility argument](ternary/divisibility/witt-divisibility.md) |
+
+## Explore the atlas
+
+The chart shows the unreduced order pairs. Each point represents at least one ternary word. The [witness table](ternary/pairs/attainable-pairs.csv) gives a word for each point. Open the [zero-gap explorer](ternary/transitions/zero-gap-explorer.html) or the [ratio-pair explorer](ratios/pairs/ratio-pairs.html) in a browser from your local copy to explore the transitions.
+
+![Ternary carry order pairs through 243](ternary/pairs/witt-pairs.png)

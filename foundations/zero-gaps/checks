@@ -1,0 +1,30 @@
+p 2 h 1 prefixes 2
+prime 2 interior 11 d 2 T first (6, 1) orders for 0 and 1 2 6
+p 2 h 2 prefixes 4
+p 3 h 1 prefixes 3
+prime 3 interior 11 d 5 T first (6, 2) orders for 0 and 1 5 6
+p 3 h 2 prefixes 9
+p 5 h 1 prefixes 5
+prime 5 interior 11 d 4 T first (10, 3) orders for 0 and 1 4 8
+p 5 h 2 prefixes 25
+p 5 h 3 prefixes 125
+p 5 h 4 prefixes 625
+p 7 h 1 prefixes 7
+prime 7 interior 11 d 4 T first (14, 4) orders for 0 and 1 4 8
+p 7 h 2 prefixes 49
+p 7 h 3 prefixes 343
+p 7 h 4 prefixes 2401
+p 11 h 1 prefixes 11
+prime 11 interior 11 d 4 T first (22, 6) orders for 0 and 1 4 8
+p 11 h 2 prefixes 121
+p 11 h 3 prefixes 1331
+p 13 h 1 prefixes 13
+prime 13 interior 11 d 4 T first (26, 7) orders for 0 and 1 4 8
+p 13 h 2 prefixes 169
+p 13 h 3 prefixes 2197
+p 17 h 1 prefixes 17
+prime 17 interior 11 d 4 T first (34, 9) orders for 0 and 1 4 8
+p 17 h 2 prefixes 289
+p 19 h 1 prefixes 19
+prime 19 interior 11 d 4 T first (38, 10) orders for 0 and 1 4 8
+p 19 h 2 prefixes 361
