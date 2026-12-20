@@ -1083,3 +1083,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Rows.screens15
 #print axioms WittCarryAtlas.Ternary.Rows.exceptional24
 #print axioms WittCarryAtlas.Ternary.Rows.six72
+#print axioms WittCarryAtlas.Ternary.Through.expand_low
+#print axioms WittCarryAtlas.Ternary.Safe.shift_aux
+#print axioms WittCarryAtlas.Ternary.Safe.zero_Q
+#print axioms WittCarryAtlas.Ternary.Safe.Q_lower
+#print axioms WittCarryAtlas.Ternary.Safe.zero_again
+#print axioms WittCarryAtlas.Ternary.Safe.zero_limit
+#print axioms WittCarryAtlas.Ternary.Safe.double_depth
+#print axioms WittCarryAtlas.Ternary.Safe.double_aux
+#print axioms WittCarryAtlas.Ternary.Safe.double_K
+#print axioms WittCarryAtlas.Ternary.repeat_with_square
+#print axioms WittCarryAtlas.Ternary.Safe.double_window
+#print axioms WittCarryAtlas.Ternary.Van.depth_le
+#print axioms WittCarryAtlas.Ternary.repeat_second
+#print axioms WittCarryAtlas.Ternary.Safe.double_repeat

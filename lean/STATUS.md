@@ -116,6 +116,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.1b | 05.3, 06, 08.1a | [Packing](WittCarryAtlas/Ternary/PackedRows.lean), [finite rows](WittCarryAtlas/Ternary/FiniteRows.lean) | Proved |
 | 08.1c | 08.1a–b | [Checker](WittCarryAtlas/Ternary/RowChecker.lean), [degree five](WittCarryAtlas/Ternary/SmallCoverage.lean) | Proved |
 | 08.1d | 08.1b–c | [Degree 13](WittCarryAtlas/Ternary/Coverage13.lean), [degree 15](WittCarryAtlas/Ternary/Coverage15.lean) | Proved |
+| 08.2a | 04e, 06.3, 07b | [Shift and two zeros](WittCarryAtlas/Ternary/GapScale.lean) | Proved with explicit safety |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2454,14 +2455,37 @@ For the evaluation radix R of 08.1b the optimized checker now reduces modulo `R^
 | Coverage15 | `WittCarryAtlas.Ternary.Rows.exceptional24` | First exceptional depth at least 24. | `Covers.lower`, `coverage15`, `screens15` | Proved |
 | Coverage15 | `WittCarryAtlas.Ternary.Rows.six72` | For e < 2d and e ≤ 72, six divides e. | `Covers.six`, `coverage15`, `screens15` | Proved |
 
+## Milestone 08.2 results
+
+### 08.2a · Auxiliary shift and double zero
+
+Write $D=d(v)$, $m=d(v0)$, $Z=v00$. When $v0$ is safe, $2m<3D$ and $d(Z)=m$. For each unit c, $e(Zcc)=6m$ with sign $-c$. If $3D<4m$, the first order is $2m+3D$ with the A sign of v. At and above the threshold it is at least $6m$. The proof gives a polynomial comparison with $A(Z)^2 A(v)^3$ strictly below $\min(6m,2m+3D+1)$. It retains the square of B until its actual lower bound suffices. All precision statements use formal polynomials and permit the compared difference to be zero.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| GapScale | `WittCarryAtlas.Ternary.Through.expand_low` | Transport integral representatives through n/3 to the expanded row through n. | `coeff_expand`, `expand_cube` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.shift_aux` | C(w0) agrees with B(w)³ through n under the four strict bounds. | `Safe.five_rows`, `Through.expand_low`, `ghost_B_below`, `ghost_two_C_of_van`, `zero_cost_low`, `wordGhost_append` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.zero_Q` | Safe non-unit ending gives 4d < 3Q. | `Safe.zero_class` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.Q_lower` | Safe words have min(d,e) ≤ Q. | `Safe.zero_Q`, `unitEnd.scales` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.zero_again` | A second zero preserves safety. | `safe_zero`, `no_unit_zero` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.zero_limit` | Safe v0 gives 2m < 3D. | `exceptional_iff`, `zeroClass.advance` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.double_depth` | A second zero preserves m after safe v0. | `zeroClass.advance` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.double_aux` | C(Z) vanishes below 6m. | `Safe.shift_aux`, `Safe.zero_Q`, `Safe.high_zero` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.double_K` | K(Z) agrees with −A(v)³ below 4m through 3D. | `Safe.shift_aux`, `Safe.Q_lower`, `B_append_zero` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.repeat_with_square` | For e > 2d, keep the B² term below 6d. | `A_repeat_sign` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.double_window` | Repeated response agrees with A(Z)² A(v)³ over the stated window. | `Safe.double_K`, `Safe.double_aux`, `repeat_with_square` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Van.depth_le` | A vanishing bound gives the same lower bound on depth. | `d_eq_natTrailingDegree` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.repeat_second` | Above double, a repeat exceeding 4d gives second order 6d and sign −b. | `depth_high`, `cancelsAt_iff`, `stateR.reset` | Proved |
+| GapScale | `WittCarryAtlas.Ternary.Safe.double_repeat` | Both signed conclusions for safe v0 and either unit. | `Safe.double_window`, `repeat_second`, `First.congr` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2047 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 829 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2048 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 843 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6638,4 +6662,74 @@ WittCarryAtlas.Ternary.Rows.exceptional24 {w : List (ZMod 3)} (hf : WittCarryAtl
 WittCarryAtlas.Ternary.Rows.six72 {w : List (ZMod 3)}
   (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
   (he : WittCarryAtlas.Ternary.secondDepth w ≤ 72) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Through.expand_low {n : ℕ} {f : Polynomial ℚ} {x : Polynomial (ZMod 3)}
+  (ht : WittCarryAtlas.Ternary.Through (n / 3) f x) :
+  WittCarryAtlas.Ternary.Through n ((Polynomial.expand ℚ 3) f) (x ^ 3)
+
+WittCarryAtlas.Ternary.Safe.shift_aux {w : List (ZMod 3)} {n : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hq : 2 * n < 9 * WittCarryAtlas.Ternary.Q w) (hd : n < 9 * WittCarryAtlas.Ternary.depth w)
+  (ha : n < 9 * WittCarryAtlas.Ternary.depth (w ++ [0])) (hb : n < 3 * WittCarryAtlas.Ternary.secondDepth (w ++ [0])) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.auxC (w ++ [0]) - WittCarryAtlas.Witt.B w ^ 3) (n + 1)
+
+WittCarryAtlas.Ternary.Safe.zero_Q {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hn : ¬WittCarryAtlas.Ternary.unitEnd w) : 4 * WittCarryAtlas.Ternary.depth w < 3 * WittCarryAtlas.Ternary.Q w
+
+WittCarryAtlas.Ternary.Safe.Q_lower {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w) ≤ WittCarryAtlas.Ternary.Q w
+
+WittCarryAtlas.Ternary.Safe.zero_again {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) :
+  WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ternary.twoZeros w)
+
+WittCarryAtlas.Ternary.Safe.zero_limit {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) :
+  2 * WittCarryAtlas.Ternary.depth (w ++ [0]) < 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Safe.double_depth {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.depth (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.double_aux {w : List (ZMod 3)} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0]))
+  (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.auxC (WittCarryAtlas.Ternary.twoZeros w)) (6 * m)
+
+WittCarryAtlas.Ternary.Safe.double_K {w : List (ZMod 3)} {m D : ℕ} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0]))
+  (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m) (hd : WittCarryAtlas.Ternary.depth w = D) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.K (WittCarryAtlas.Ternary.twoZeros w) + WittCarryAtlas.Witt.A w ^ 3)
+    (min (4 * m) (3 * D + 1))
+
+WittCarryAtlas.Ternary.repeat_with_square {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0)
+  (he : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (w ++ [b, b]) -
+      (WittCarryAtlas.Ternary.auxC w - WittCarryAtlas.Witt.A w ^ 2 * WittCarryAtlas.Ternary.K w -
+        Polynomial.C b * WittCarryAtlas.Witt.B w ^ 2))
+    (6 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Safe.double_window {w : List (ZMod 3)} {b : ZMod 3} {m D : ℕ}
+  (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hd : WittCarryAtlas.Ternary.depth w = D) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.twoZeros w ++ [b, b]) -
+      WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.twoZeros w) ^ 2 * WittCarryAtlas.Witt.A w ^ 3)
+    (min (6 * m) (2 * m + 3 * D + 1))
+
+WittCarryAtlas.Ternary.Van.depth_le {w : List (ZMod 3)} {i : ℕ}
+  (h : WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w) i) : i ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.repeat_second {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0)
+  (he : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hd : 4 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [b, b])) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b, b]) = 6 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondSign (w ++ [b, b]) = -b
+
+WittCarryAtlas.Ternary.Safe.double_repeat {w : List (ZMod 3)} {b : ZMod 3} {m D : ℕ}
+  (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hd : WittCarryAtlas.Ternary.depth w = D) (hb : b ≠ 0) :
+  have z := WittCarryAtlas.Ternary.twoZeros w ++ [b, b];
+  WittCarryAtlas.Ternary.secondDepth z = 6 * m ∧
+    WittCarryAtlas.Ternary.secondSign z = -b ∧
+      (3 * D < 4 * m →
+          WittCarryAtlas.Ternary.depth z = 2 * m + 3 * D ∧
+            WittCarryAtlas.Ternary.lowSign z = WittCarryAtlas.Ternary.lowSign w) ∧
+        (4 * m ≤ 3 * D → 6 * m ≤ WittCarryAtlas.Ternary.depth z)
 ```
