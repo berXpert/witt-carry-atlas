@@ -66,3 +66,22 @@ The separate predecessor check reconstructs four difference coordinates.
 No graph label or symmetry assumption filters the exhaustive sample.
 The script reports the first failures and raises an error on unresolved
 precision. See [the scope of the tests](lean/STATUS.md#milestone-04e-results).
+
+## Fourth coordinate and consecutive zeros
+
+Run the following with assertions enabled from the repository root.
+
+~~~sh
+python3 exploration/block_identity.py
+python3 exploration/fourth_coordinate.py --jobs 4
+python3 exploration/zero_tail.py --jobs 4
+~~~
+
+The SymPy check compares the separate expansions for both signs before
+checking the difference through weight 27. The two integer-ghost checks
+use the 960 selected rows of `exploration/descending.csv`. They test
+[the fourth coordinate](exploration/fourth-coordinate.md) and
+[the first four zeros](exploration/silver-ratio.md), respectively.
+The shared `difference_row` uses precision $3^k$ for $k$ supplied
+coordinates to retain a digit after division by $3^{k-1}$. These finite
+checks leave the all-word input inequalities open.

@@ -48,6 +48,7 @@ def check(b):
     assert truncate(G, 6, True) == -b * x**6
     W = truncate(W, 7, True)
     G = truncate(G, 9, True)
+    assert G == v - j*x**6 + b*x**8 - b*x**6
     # Choose integral lifts for W and G after the indicated reductions.
     # The other powers are divided, so use exact rational coefficients.
     C = l - delta(b, 3, x, 21) - delta(b, 2, X, 10) - G**3 / 3
@@ -55,6 +56,16 @@ def check(b):
     predicted = l - u**3 + x**12 * (j**3 - v + x**9)
     assert actual == predicted.expand(), (b, actual, predicted)
     print(f"b={b:+d} through weight 21 verified: {actual}")
+
+    # Fourth coordinate D through weight 27. The sixth input h enters
+    # additively. Compute D-h, then subtract G^3. Since the cube is
+    # undivided, only G through weight 9 contributes modulo three.
+    assert truncate(W, 4, True) == 0 and truncate(C, 14, True) == 0
+    D_minus_h = truncate(-delta(b, 4, x, 27) - delta(b, 3, X, 13), 27, True)
+    assert D_minus_h == -j**3*x**18 + x**27 + b*x**24 - b*x**18
+    gap = truncate(D_minus_h - G**3, 27, True)
+    assert gap == x**27 - v**3, (b, gap)
+    print(f"b={b:+d} through weight 27 verified: D - G^3 - h = {gap}")
 
 
 if __name__ == "__main__":
