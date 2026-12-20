@@ -342,3 +342,9 @@ words. Of 1,404 opposed cases, 224 landed strictly inside the interval.
 All 9,841 polynomial windows through length eight and all 1,404 opposed
 windows passed. The samples overlap. No graph or growth estimate enters
 the proof.
+
+## What survives after the two contributions cancel?
+
+**Research argument awaiting verification.** The [middle-run calculation](exploration/opposed.md) predicts $19/16$ for an opposed word with a two-digit cancelled run. Longer cancelled runs give $37/32-1/(16f3^j)$ for $f=1$ or $2$ and $j\ge1$. Two repeated blocks approach the limit. Under the preceding reduction this would exclude a power of three throughout $9W/8<d<7W/6$.
+
+**Independent checks.** All 1,404 opposed words through length twelve matched in order and initial sign. The [224 words in the open interval](exploration/opposed-224.csv) split 116, 104 and 4 across three ratios. An additional length-twenty example agreed at degree 53,944. No Lean results were changed.
