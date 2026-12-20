@@ -44,6 +44,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.2a | 05.1b | [Exact scalar formulas](WittCarryAtlas/Ternary/Scalar.lean) | Proved for ternary signs and zero |
 | 05.2b | 05.1c, 05.2a | [Local arithmetic](WittCarryAtlas/Witt/LocalRationals.lean), product precision and exceptional coefficients | Proved for rationals and ternary scalar polynomials |
 | 05.2c | 05.2b | [Run-law cutoffs and sharp two-term windows](WittCarryAtlas/Ternary/ScalarBounds.lean) | Proved for ternary scalar polynomials |
+| 05.3a | 05.1b–c, 05.2a | [Integral substitution](WittCarryAtlas/Witt/Substitution.lean) and [normalized word update](WittCarryAtlas/Ternary/WordRows.lean) | Proved for all primes with ternary specialization |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1229,14 +1230,42 @@ All unit statements below assume $b=\pm1$. There are no outstanding 05.2 obligat
 | Sharp | `WittCarryAtlas.Ternary.scalarD_odd_survivors` | Unit, $s\ge0$, $k\le5q$, survives iff $k=4q$ or $5q$ | `scalarD_odd_sharp`, `sharp_iff` | Proved for scalar polynomials |
 | Sharp | `WittCarryAtlas.Ternary.scalarD_two_survivors` | Unit, $k\le10$, survives at index two iff $k=6$ or $10$ | `scalarD_two_sharp`, `sharp_iff` | Proved for scalar polynomials |
 
+## Milestone 05.3 results
+
+### 05.3a · Precision and genuine word rows
+
+[Substitution](../exploration/05-3.md#053a--precision-after-substitution)
+uses inclusive bounds. For $M<(N+1)m$ the uncontrolled tail vanishes
+exactly, even for the zero input. Equality would fail for $Z^{N+1}$ versus
+zero at $X^m$. The coefficient lift preserves every zero. Only the
+divided differences use invariance under lift changes. The word update
+works at every index and cutoff, with no assumption on response orders.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Substitution | `WittCarryAtlas.Witt.zeroLift` | Canonical integer representative over any prime field | `Polynomial.monomial` | Proved for polynomials |
+| Substitution | `WittCarryAtlas.Witt.coeff_zeroLift` | All coefficients equal the natural representatives | `zeroLift` | Proved for polynomials |
+| Substitution | `WittCarryAtlas.Witt.reduce_zeroLift` | Right inverse of reduction | `coeff_zeroLift` | Proved for polynomials |
+| Substitution | `WittCarryAtlas.Witt.AgreeThrough.comp` | Integral input zero below m, M < (N+1)m | `order_pow_ge`, `negligible_mul_integralAt` | Proved for polynomials |
+| Substitution | `WittCarryAtlas.Witt.AgreeThrough.comp_zeroLift` | Same cutoff from reduced order ≥ m | `AgreeThrough.comp`, `coeff_zeroLift` | Proved for polynomials |
+| Substitution | `WittCarryAtlas.Witt.carryF_comp` | Exact rational substitution at any integral polynomial | `carryF` | Proved for polynomials |
+| Word update | `WittCarryAtlas.Ternary.digitLift` | Balanced integer representative | `ZMod` | Proved for ternary digits |
+| Word update | `WittCarryAtlas.Ternary.cast_digitLift` | Reduction recovers digit | `digitLift` | Proved for ternary digits |
+| Word update | `WittCarryAtlas.Ternary.digitLift_sign` | Nonzero digits lift to ±1 | `digitLift` | Proved for ternary digits |
+| Word update | `WittCarryAtlas.Ternary.scalarD_comp` | Exact difference after substitution | `carryF_comp` | Proved for ternary digits |
+| Word update | `WittCarryAtlas.Ternary.wordGhost` | Normalized difference row on lifted word | `integralSuffix`, `normalized` | Proved for Witt words |
+| Word update | `WittCarryAtlas.Ternary.wordGhost_zero` | Agreement at all cutoffs with lifted A | `reduce_integralSuffix`, `LiftEq.agree` | Proved for Witt words |
+| Word update | `WittCarryAtlas.Ternary.wordGhost_empty` | Zero-digit minus unit scalar | `normalized_empty` | Proved for Witt words |
+| Word update | `WittCarryAtlas.Ternary.wordGhost_append` | Subtract substituted scalar at any row and cutoff | `normalized_append`, `carryF_congr`, `scalarD_comp` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1971 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 267 public theorems and 37 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1973 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 278 public theorems and 40 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2452,4 +2481,53 @@ WittCarryAtlas.Ternary.scalarD_odd_survivors {b : ℤ} (hb : b = 1 ∨ b = -1) (
 
 WittCarryAtlas.Ternary.scalarD_two_survivors {b : ℤ} (hb : b = 1 ∨ b = -1) {k : ℕ} (hk : k ≤ 10) :
   (WittCarryAtlas.Ternary.scalarD 2 b).coeff k ∉ WittCarryAtlas.Witt.negligible 3 ↔ k = 6 ∨ k = 10
+
+WittCarryAtlas.Witt.zeroLift {p : ℕ} [Fact (Nat.Prime p)] (f : Polynomial (ZMod p)) : Polynomial ℤ
+
+WittCarryAtlas.Witt.coeff_zeroLift {p : ℕ} [Fact (Nat.Prime p)] (f : Polynomial (ZMod p)) (i : ℕ) :
+  (WittCarryAtlas.Witt.zeroLift f).coeff i = ↑(f.coeff i).val
+
+WittCarryAtlas.Witt.reduce_zeroLift {p : ℕ} [Fact (Nat.Prime p)] (f : Polynomial (ZMod p)) :
+  (WittCarryAtlas.Witt.reducePoly p) (WittCarryAtlas.Witt.zeroLift f) = f
+
+WittCarryAtlas.Witt.AgreeThrough.comp {p : ℕ} [Fact (Nat.Prime p)] {N M m : ℕ} {f g : Polynomial ℚ} {u : Polynomial ℤ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (hu : ∀ i < m, u.coeff i = 0) (hM : M < (N + 1) * m) :
+  WittCarryAtlas.Witt.AgreeThrough p M (f.comp (WittCarryAtlas.Witt.rational u))
+    (g.comp (WittCarryAtlas.Witt.rational u))
+
+WittCarryAtlas.Witt.AgreeThrough.comp_zeroLift {p : ℕ} [Fact (Nat.Prime p)] {N M m : ℕ} {f g : Polynomial ℚ}
+  {u : Polynomial (ZMod p)} (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (hu : ↑m ≤ u.trailingDegree)
+  (hM : M < (N + 1) * m) :
+  WittCarryAtlas.Witt.AgreeThrough p M (f.comp (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift u)))
+    (g.comp (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift u)))
+
+WittCarryAtlas.Witt.carryF_comp (p j : ℕ) (b : ℤ) (u : Polynomial ℤ) :
+  (WittCarryAtlas.Witt.carryF p j (Polynomial.C b) Polynomial.X).comp (WittCarryAtlas.Witt.rational u) =
+    WittCarryAtlas.Witt.carryF p j (Polynomial.C b) u
+
+WittCarryAtlas.Ternary.digitLift (b : ZMod 3) : ℤ
+
+WittCarryAtlas.Ternary.cast_digitLift (b : ZMod 3) : ↑(WittCarryAtlas.Ternary.digitLift b) = b
+
+WittCarryAtlas.Ternary.digitLift_sign {b : ZMod 3} (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.digitLift b = 1 ∨ WittCarryAtlas.Ternary.digitLift b = -1
+
+WittCarryAtlas.Ternary.wordGhost (w : List (ZMod 3)) (j : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.scalarD_comp (j : ℕ) (b : ℤ) (u : Polynomial ℤ) :
+  (WittCarryAtlas.Ternary.scalarD j b).comp (WittCarryAtlas.Witt.rational u) =
+    WittCarryAtlas.Witt.carryF 3 (j + 1) (Polynomial.C b) u - WittCarryAtlas.Witt.carryF 3 j (Polynomial.C b) u
+
+WittCarryAtlas.Ternary.wordGhost_zero (w : List (ZMod 3)) (N : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N (WittCarryAtlas.Ternary.wordGhost w 0)
+    (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift (WittCarryAtlas.Witt.A w)))
+
+WittCarryAtlas.Ternary.wordGhost_empty (j : ℕ) :
+  WittCarryAtlas.Ternary.wordGhost [] j = WittCarryAtlas.Ternary.scalarD j 0 - WittCarryAtlas.Ternary.scalarD j 1
+
+WittCarryAtlas.Ternary.wordGhost_append (w : List (ZMod 3)) (b : ZMod 3) (j N : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N (WittCarryAtlas.Ternary.wordGhost (w ++ [b]) j)
+    (WittCarryAtlas.Ternary.wordGhost w (j + 1) -
+      (WittCarryAtlas.Ternary.scalarD j (WittCarryAtlas.Ternary.digitLift b)).comp
+        (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift (WittCarryAtlas.Witt.A w))))
 ```

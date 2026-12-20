@@ -352,3 +352,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.scalarD_even_survivors
 #print axioms WittCarryAtlas.Ternary.scalarD_odd_survivors
 #print axioms WittCarryAtlas.Ternary.scalarD_two_survivors
+#print axioms WittCarryAtlas.Witt.zeroLift
+#print axioms WittCarryAtlas.Witt.coeff_zeroLift
+#print axioms WittCarryAtlas.Witt.reduce_zeroLift
+#print axioms WittCarryAtlas.Witt.AgreeThrough.comp
+#print axioms WittCarryAtlas.Witt.AgreeThrough.comp_zeroLift
+#print axioms WittCarryAtlas.Witt.carryF_comp
+#print axioms WittCarryAtlas.Ternary.digitLift
+#print axioms WittCarryAtlas.Ternary.cast_digitLift
+#print axioms WittCarryAtlas.Ternary.digitLift_sign
+#print axioms WittCarryAtlas.Ternary.wordGhost
+#print axioms WittCarryAtlas.Ternary.scalarD_comp
+#print axioms WittCarryAtlas.Ternary.wordGhost_zero
+#print axioms WittCarryAtlas.Ternary.wordGhost_empty
+#print axioms WittCarryAtlas.Ternary.wordGhost_append
