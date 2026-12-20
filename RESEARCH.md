@@ -2,6 +2,10 @@
 
 Each study keeps its notes, scripts and data together so its original commands still work. The studies record successive stages of the investigation. Earlier conjectures and questions sometimes have answers in later studies. The [main table](README.md#findings-and-evidence) gives the current status.
 
+## What formal verification added
+
+The [discovery log](DISCOVERIES.md) connects milestones 01–04c to the [exact Lean statements](lean/STATUS.md). For the mathematics, start with [the two sibling branches](exploration/siblings.md). For the next experiment, see [the discrepancy from a cube](exploration/descending.md). The [04d handover](exploration/HANDOVER.md) separates the next witness proofs from the open research.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

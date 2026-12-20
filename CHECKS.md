@@ -28,3 +28,23 @@ With SymPy installed, run the weighted polynomial checks.
 ## Rebuild larger results
 
 Use a disposable working copy for rebuilds, since some scripts regenerate tables or binaries. The [pair study](ternary/pairs/README.md) documents the longer C++ runs. The [divisibility study](ternary/divisibility/witt-divisibility.md) has its own graph rebuild. The [rational construction](ratios/rational/rational-witt.md) explains the additional GMP and SymPy requirements. Run each script from the directory containing it. The older case studies are preserved as their original archives under [prior](ternary/pairs/prior/).
+
+## Research checkpoint 04c
+
+The [Lean build instructions](lean/README.md#build-and-audit) and [audit record](lean/STATUS.md#verification) are separate from these experiments. From the repository root with assertions enabled, run
+
+~~~sh
+python3 lean/tools/zero_search.py
+python3 exploration/next_pair.py
+python3 exploration/block_identity.py
+python3 exploration/descending.py --jobs 4
+~~~
+
+The first command reproduces the baseline of 349 words. The second checks the proposed 04d witnesses using integer ghosts. The third needs SymPy and tests the weighted identity for both signs. The last uses only the standard library, checks the incoming graph paths, and computes the discrepancy and the input conditions for 960 selected words. Set the worker count to match the available machine. To compare the full table without overwriting the published data, run
+
+~~~sh
+out=$(mktemp)
+python3 exploration/descending.py --jobs 4 --csv "$out" && cmp "$out" exploration/descending.csv
+~~~
+
+See [sample construction and limitations](exploration/descending.md#how-we-selected-and-checked-the-words) before interpreting the output. These scripts do not rebuild the graph or check Lean proofs.

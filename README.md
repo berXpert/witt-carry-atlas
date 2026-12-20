@@ -2,7 +2,7 @@
 
 Which powers of $t$ can appear first when a carry reaches the last coordinate of a Witt vector? The atlas collects experiments, proposed proofs and reproducible calculations for binary, ternary and larger prime bases.
 
-[Research map](RESEARCH.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md)
+[Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md)
 
 ## Try the first example
 
@@ -40,7 +40,13 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 | `101` | 4 | 8 | The two terms tie |
 | `1011` | 12 | 12 | A nonzero digit cancels the leading term |
 | `10110` | 13 | 36 | A zero raises the first order again |
-| `101101` | 26 | 36 | The square supplies the first order |
+| `101101` | 26 | 36 | The square supplies the first order (computed example, next Lean target) |
+
+## Why 12 and 13 trade places
+
+Appending zero sends **1011** from $(12,12)$ to $(13,36)$, while **1022** goes from $(13,12)$ to $(12,37)$. The same product starts at degree 37 in both calculations. A third carry coordinate starts at 36 in one branch and 39 in the other. That difference decides which term survives first.
+
+[Follow both verified branches](exploration/siblings.md) · [Explore the next conjecture on 960 words](exploration/descending.md) · [Handover for 04d](exploration/HANDOVER.md)
 
 ## Findings and evidence
 
