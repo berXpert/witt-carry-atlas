@@ -82,3 +82,4 @@ import WittCarryAtlas.Ternary.RowFamilies
 import WittCarryAtlas.Ternary.RowUpdates
 import WittCarryAtlas.Ternary.CarryStates
 import WittCarryAtlas.Ternary.CarryZeros
+import WittCarryAtlas.Ternary.RunTransitions

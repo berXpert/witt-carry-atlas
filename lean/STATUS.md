@@ -74,6 +74,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.1a | 05.1, 05.2 | [Sharp tripling](WittCarryAtlas/Ternary/ScalarTripling.lean) | Proved for scalar polynomials |
 | 06.1b | 05.1–05.3, 05.5b, 06.1a | [Row agreement](WittCarryAtlas/Ternary/RowAgreement.lean) and [updates](WittCarryAtlas/Ternary/RowUpdates.lean) | Proved for genuine ternary rows |
 | 06.1c | 06.1b | [States and unit steps](WittCarryAtlas/Ternary/CarryStates.lean), [zeros and induction](WittCarryAtlas/Ternary/CarryZeros.lean) | Unconditional on every ternary prefix |
+| 06.2a | 03, 06.1 | [Signed table](WittCarryAtlas/Ternary/RunTransitions.lean) | Proved in R |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1916,14 +1917,43 @@ The additional `stateE.zero_windows` comparison on entry to O starts at even ind
 | CarryZeros | `WittCarryAtlas.Ternary.stateR.invariants` | Full R comparisons with genuine d,e and normalized windows | `aligned.second_eq`, `above.second_gt`, `above.depth_lt` | Proved for Witt words |
 | CarryZeros | `WittCarryAtlas.Ternary.stateE.zero_windows` | Entry to O from E when h < d | `windows.shift` | Proved for Witt words |
 
+## Milestone 06.2 results
+
+### 06.2a · Signed unit transitions
+
+Here d and e denote the finite positive natural orders `depth` and `secondDepth`. A unit is a nonzero ternary digit. For every word, cancellation means a unit with d′ > 2d. This happens exactly at e = 2d for the digit B[2d]. In R the five rows split at 2e = 3d and e = 2d. Below the lower threshold the child has d′ = e and e′ > 2d′. Throughout 3d ≤ 2e the stronger signed reset gives e′ = 3d and B′[3d] = A[d]. It follows from row one before subtraction and the strict cost 4d of the correction. After any unit, `after_unit` supplies R.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| RunTransitions | `WittCarryAtlas.Ternary.tied` | e = 2d | `depth`, `secondDepth` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.trigger` | B[2d], used as a digit at ties | `B`, `depth` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.lowSign` | A[d] | `A`, `depth` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.cancelsAt` | Unit and d′ > 2d | `depth` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.tied.trigger_ne` | At a tie B[2d] is nonzero | `B_ne_zero` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.depth_off_tie` | Unit off tie gives min(e,2d) | `d_append_sign_of_ne` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.cancelsAt_iff` | Tie and digit equals trigger, both directions | `depth_off_tie`, `d_append_sign_gt_iff` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.depth_decline` | Other unit gives 2d with sign minus trigger | `d_append_other_sign`, `HasOrder.coeff_sq` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.depth_high` | Above double gives 2d with sign minus digit | `first_of_square_lt` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.unit_depth_ge` | All units give at least min(e,2d) | `depth_off_tie`, `depth_decline`, `cancelsAt_iff` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.depth_below` | e < 2d gives d′ = e | `depth_off_tie` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.reset` | 3d ≤ 2e gives signed second order 3d | `stateR.invariants`, `unit_depth_ge`, `unit_odd_cost`, `row_one_iff` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.below_three_halves` | Low goes above double | `stateR.invariants`, `depth_below`, `odd_update` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.three_halves` | Boundary goes to tie with old A sign | `stateR.reset`, `depth_below` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.middle` | Open middle interval stays inside | `stateR.reset`, `depth_below` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.at_tie` | Cancel goes low, decline to lower boundary | `stateR.reset`, `cancelsAt_iff`, `depth_decline` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.above_double` | High goes to lower boundary with sign minus digit | `stateR.reset`, `depth_high` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.unitTable` | Six implications including common reset | `tied`, `trigger`, `lowSign` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.stateR.table` | Complete signed table in R | `stateR.reset`, `stateR.below_three_halves`, `stateR.three_halves`, `stateR.middle`, `stateR.at_tie`, `stateR.above_double` | Proved |
+| RunTransitions | `WittCarryAtlas.Ternary.run_table` | Table after any unit | `after_unit`, `stateR.table` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2012 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 592 public theorems and 127 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2013 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 607 public theorems and 132 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4739,4 +4769,90 @@ WittCarryAtlas.Ternary.stateR.invariants {w : List (ZMod 3)} (hr : WittCarryAtla
 
 WittCarryAtlas.Ternary.stateE.zero_windows {w : List (ZMod 3)} {h : ℕ} (hs : WittCarryAtlas.Ternary.stateE w h)
   (hx : h < WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.windows (w ++ [0]) 1 (24 * h) (48 * h)
+
+WittCarryAtlas.Ternary.tied (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.trigger (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.lowSign (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.cancelsAt (w : List (ZMod 3)) (b : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.tied.trigger_ne {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.tied w) :
+  WittCarryAtlas.Ternary.trigger w ≠ 0
+
+WittCarryAtlas.Ternary.depth_off_tie {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0)
+  (ht : ¬WittCarryAtlas.Ternary.tied w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) =
+    min (WittCarryAtlas.Ternary.secondDepth w) (2 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.cancelsAt_iff {w : List (ZMod 3)} {b : ZMod 3} :
+  WittCarryAtlas.Ternary.cancelsAt w b ↔ WittCarryAtlas.Ternary.tied w ∧ b = WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.depth_decline {w : List (ZMod 3)} {b : ZMod 3} (ht : WittCarryAtlas.Ternary.tied w) (hb : b ≠ 0)
+  (hn : b ≠ WittCarryAtlas.Ternary.trigger w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (w ++ [b]) = -WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.depth_high {w : List (ZMod 3)} {b : ZMod 3}
+  (hu : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (w ++ [b]) = -b
+
+WittCarryAtlas.Ternary.unit_depth_ge {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0) :
+  min (WittCarryAtlas.Ternary.secondDepth w) (2 * WittCarryAtlas.Ternary.depth w) ≤
+    WittCarryAtlas.Ternary.depth (w ++ [b])
+
+WittCarryAtlas.Ternary.depth_below {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateR.reset {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w) (hb : b ≠ 0)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+    (WittCarryAtlas.Witt.B (w ++ [b])).coeff (3 * WittCarryAtlas.Ternary.depth w) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.stateR.below_three_halves {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) (hy : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = WittCarryAtlas.Ternary.secondDepth w ∧
+    2 * WittCarryAtlas.Ternary.depth (w ++ [b]) < WittCarryAtlas.Ternary.secondDepth (w ++ [b])
+
+WittCarryAtlas.Ternary.stateR.three_halves {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) (hy : 2 * WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = WittCarryAtlas.Ternary.secondDepth w ∧
+    WittCarryAtlas.Ternary.tied (w ++ [b]) ∧
+      WittCarryAtlas.Ternary.trigger (w ++ [b]) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.stateR.middle {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) (hl : 3 * WittCarryAtlas.Ternary.depth w < 2 * WittCarryAtlas.Ternary.secondDepth w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = WittCarryAtlas.Ternary.secondDepth w ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      3 * WittCarryAtlas.Ternary.depth (w ++ [b]) < 2 * WittCarryAtlas.Ternary.secondDepth (w ++ [b]) ∧
+        WittCarryAtlas.Ternary.secondDepth (w ++ [b]) < 2 * WittCarryAtlas.Ternary.depth (w ++ [b])
+
+WittCarryAtlas.Ternary.stateR.at_tie {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) (ht : WittCarryAtlas.Ternary.tied w) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+    if b = WittCarryAtlas.Ternary.trigger w then
+      2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+        2 * WittCarryAtlas.Ternary.secondDepth (w ++ [b]) < 3 * WittCarryAtlas.Ternary.depth (w ++ [b])
+    else
+      WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+        2 * WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+          WittCarryAtlas.Ternary.lowSign (w ++ [b]) = -WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.stateR.above_double {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) (hu : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    2 * WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+      WittCarryAtlas.Ternary.lowSign (w ++ [b]) = -b
+
+WittCarryAtlas.Ternary.unitTable (w : List (ZMod 3)) (b : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.stateR.table {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.unitTable w b
+
+WittCarryAtlas.Ternary.run_table {a b : ZMod 3} (w : List (ZMod 3)) (ha : a ≠ 0) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.unitTable (w ++ [a]) b
 ```
