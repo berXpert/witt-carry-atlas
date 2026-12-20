@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [04d handover](exploration/HANDOVER.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.1 handoff](exploration/05-1.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -168,3 +168,9 @@ was positive in 478 cases and negative in 482. Four appended zeros gave
 first step only. Iterating it would contradict $d_2=e$. Further gaps
 need the higher-coordinate estimates in that note. The all-word
 estimates and the comparison at $27m$ remain open.
+
+## After 04f · Higher rows and the next proof target
+
+**Finite evidence.** The [fifth-coordinate study](exploration/fifth-coordinate.md) found $o(E-C^3)=9e$ in 1,040 descending words, including 80 additional words from the overflow portion of the length-ten graph. The two proposed earlier degrees $11e/2$ and $13e/2$ vanished throughout this sample. A symbolic calculation explains the result under explicit conditions on seven input coordinates. The sixth-coordinate observation uses a smaller sample of 214 words.
+
+**Argument on paper.** The [integral top-degree proof for the whole row](exploration/residuals.md) gives a candidate generalization of 04f. It would guarantee that these discrepancies eventually respond. It gives no formula for the position of their first term. The same note derives a denominator-free ghost update for [milestone 05.1](exploration/05-1.md).

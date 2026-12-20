@@ -4,7 +4,9 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–04c to the [exact Lean statements](lean/STATUS.md). For the mathematics, start with [the two sibling branches](exploration/siblings.md). For the next experiment, see [the discrepancy from a cube](exploration/descending.md). The [04d handover](exploration/HANDOVER.md) separates the next witness proofs from the open research.
+The [discovery log](DISCOVERIES.md) connects milestones 01–04f to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). The [05.1 handoff](exploration/05-1.md) proposes a formal bridge between the [difference row and the normalized residuals](exploration/residuals.md).
+
+The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md) and [fifth](exploration/fifth-coordinate.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
 ## 1. From families to carry rules
 

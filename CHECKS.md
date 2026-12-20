@@ -85,3 +85,15 @@ use the 960 selected rows of `exploration/descending.csv`. They test
 The shared `difference_row` uses precision $3^k$ for $k$ supplied
 coordinates to retain a digit after division by $3^{k-1}$. These finite
 checks leave the all-word input inequalities open.
+
+## Fifth coordinate and integral residuals
+
+With SymPy installed, run the following at the repository root.
+
+~~~sh
+python3 exploration/block_identity.py
+python3 exploration/fifth_coordinate.py --limit 20
+python3 exploration/row_checks.py
+~~~
+
+The symbolic test now reaches weight 54. The [full sample instructions](exploration/fifth-coordinate.md#reproduce-the-checks) cover 960 recorded words, 80 additional descents and a separate 214-word probe. The [small integral checks](exploration/residuals.md#small-full-degree-checks) compare complete polynomials for primes 2, 3 and 5. They are independent of the Lean audit.

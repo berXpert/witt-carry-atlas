@@ -46,7 +46,11 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 
 Appending zero sends **1011** from $(12,12)$ to $(13,36)$, while **1022** goes from $(13,12)$ to $(12,37)$. The same product starts at degree 37 in both calculations. A third carry coordinate starts at 36 in one branch and 39 in the other. That difference decides which term survives first.
 
-[Follow both verified branches](exploration/siblings.md) · [Explore the next conjecture on 960 words](exploration/descending.md) · [Handover for 04d](exploration/HANDOVER.md)
+[Follow both verified branches](exploration/siblings.md) · [Compare the higher coordinates](exploration/fifth-coordinate.md) · [Handoff for 05.1](exploration/05-1.md)
+
+## What survives every cancellation?
+
+For every prime and every normalized word, [Lean proves](lean/STATUS.md#milestone-04f-results) that $A$ and $B$ have finite positive orders. At readout index $n=|w|+1$, their highest terms are $-X^{p^n-1}$ and $-X^{p^{n+1}-1}$. The next [research note](exploration/residuals.md) extends the argument on paper to the whole difference row and derives an update for any digit.
 
 ## Findings and evidence
 

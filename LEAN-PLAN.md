@@ -94,13 +94,13 @@ Use [the one-digit calculation](exploration/descending.md#derivation-and-precisi
 
 ### 04f · Nonvanishing and finiteness
 
-Run after 04e and before 05. The mathematical dependencies are the normalized experiment and integral ghost identities. See the [proof and Codex assignment](exploration/nonvanishing.md). For $n=|w|+1$, target the top terms $-X^{p^n-1}$ for $A$ and $-X^{p^{n+1}-1}$ for $B$, and prove finite positive orders for genuine words. Preserve the general extended-order API.
+[Verified for every prime in 04f](lean/STATUS.md#milestone-04f-results). The mathematical dependencies are the normalized experiment and integral ghost identities. See the [proof and Codex assignment](exploration/nonvanishing.md). For $n=|w|+1$, target the top terms $-X^{p^n-1}$ for $A$ and $-X^{p^{n+1}-1}$ for $B$, and prove finite positive orders for genuine words. Preserve the general extended-order API.
 
 ### 05 · Carry rows and the run law
 
 Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancellation.md. Use separate requests for each item.
 
-1. Prove the integral lift and normalized residual identities. Formalize the coefficient comparison precisely. Rational coefficients modulo the additive subgroup 3ℤ localized at 3 do not form a quotient ring for unrestricted multiplication.
+1. Prove the integral lift and normalized residual identities. See the [05.1 handoff](exploration/05-1.md) and [proposed exact recurrences](exploration/residuals.md). Formalize the coefficient comparison precisely. Rational coefficients modulo the additive subgroup 3ℤ localized at 3 do not form a quotient ring for unrestricted multiplication.
 2. Prove the scalar coefficient bounds used by the run law, including the special exponents where the bound needs extra cancellation.
 3. Define maximal nonzero runs and the weight W, including the empty word and words with boundary zeros. Prove d ≥ W and then the exact leading-term criterion.
 4. Prove the 9/8 bound and its strict variant under the manuscript's hypotheses. Deduce the necessary digit-count restriction for d = 3^k. Check small k separately. Do not claim that the restriction alone excludes every power.

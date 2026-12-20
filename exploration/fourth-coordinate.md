@@ -1,6 +1,6 @@
 # Why the second zero can recover the original scale
 
-[First zero and the silver ratio](silver-ratio.md) · [The earlier cube comparison](descending.md) · [Symbolic test](block_identity.py) · [Word test](fourth_coordinate.py)
+[First zero and the silver ratio](silver-ratio.md) · [The earlier cube comparison](descending.md) · [Fifth coordinate](fifth-coordinate.md) · [Symbolic test](block_identity.py) · [Word test](fourth_coordinate.py)
 
 **Status.** This is a conditional argument on paper using the zero shift and factored second-coordinate identity [proved in 04e](../lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) (`differenceRow_append_zero` and `auxC_append_zero`). The fourth-coordinate results below have no Lean proof yet. They can wait until after [04f](nonvanishing.md).
 
