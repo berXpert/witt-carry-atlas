@@ -87,3 +87,5 @@ import WittCarryAtlas.Ternary.NoConsecutive
 import WittCarryAtlas.Ternary.TieReturns
 import WittCarryAtlas.Ternary.RunPairs
 import WittCarryAtlas.Ternary.TieCounts
+import WittCarryAtlas.Ternary.TrapRuns
+import WittCarryAtlas.Ternary.GapOpen

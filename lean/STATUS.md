@@ -85,6 +85,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.2b | 06.1, 06.2a | [Separation](WittCarryAtlas/Ternary/NoConsecutive.lean) | Unconditional |
 | 06.2c | 06.2b | [First returns](WittCarryAtlas/Ternary/TieReturns.lean) | Proved in R |
 | 06.2d | 06.2c | [Unit pairs](WittCarryAtlas/Ternary/RunPairs.lean) and [populations](WittCarryAtlas/Ternary/TieCounts.lean) | Exact in R for e ≥ 2d, odd-step fraction from ties |
+| 06.3a | 06.1–2 | [Traps](WittCarryAtlas/Ternary/TrapRuns.lean), [openings](WittCarryAtlas/Ternary/GapOpen.lean) | Signed, arbitrary positive gap |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2026,14 +2027,66 @@ and convergence for every positive rational tolerance. The sample counts for $s=
 | TieCounts | `WittCarryAtlas.Ternary.stateR.odd_fraction` | Exact rational fraction for odd lengths from a tied R start | `stateR.tie_closed`, `lastCount_odd`, `card_unitWords` | Proved |
 | TieCounts | `WittCarryAtlas.Ternary.stateR.odd_limit` | Convergence to one third for every positive rational tolerance | `stateR.odd_fraction`, `pow_unbounded_of_one_lt` | Proved |
 
+## Milestone 06.3 results
+
+### 06.3a · Traps and signed openings
+
+A trap includes the nonzero ending. Each unit swaps the two leading signs and takes (d,e) to (e,3d). Two units restore the signs and triple both orders. A gap of length n uses the actual zero append n times. The recursive cases `stateC.zero`, `stateE.zero` and `stateO.zero` together with `after_zero_strong` retain the extra windows on entry to O. Each step uses A+B, even at equal orders. No upper bound on a rise is required.
+
+C reopens with trigger b. In E at 3h = 4x the signed coefficient is a+b, where a is the even mark. At the first gap this is the old B sign plus b. Matching signs give trigger −b and opposite signs raise the second order. In O at 2x = 3h the child B sign is b even when the opening cancels.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TrapRuns | `WittCarryAtlas.Ternary.unitEnd` | A last unit exists | `List.append` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.inBand` | 3d < 2e and e < 2d | `depth`, `secondDepth` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.trapped` | Unit ending in the open interval | `unitEnd`, `inBand` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.secondSign` | First B coefficient | `secondDepth` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.unitEnd.regular` | Unit ending gives R | `after_unit` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.second_first` | First term of B | `B_ne_zero` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.First.depth_sign` | Read off A order and sign | `First.order` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.First.second_sign` | Read off B order and sign | `First.order` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.zero_unequal` | Unequal orders give their minimum | `d_append_zero_of_ne` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.zero_rise` | Rise requires d = e | `zero_unequal` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.stateR.band_step` | Signed map for R in the interval | `stateR.middle`, `stateR.reset`, `U_append_sign` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.trapped.even_run` | Any 2n units scale by 3^n and preserve signs | `stateR.band_step`, `mem_unitWords_succ` | Proved |
+| TrapRuns | `WittCarryAtlas.Ternary.trapped.odd_run` | Any 2n+1 units scale the swapped pair | `trapped.even_run`, `stateR.band_step` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.gap` | Recursive zero continuation | `List.append` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.gap_eq` | Agrees with n literal zeros | `gap` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.gapState` | C or E or O with extra windows | `stateC`, `stateE`, `stateO`, `windows` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.after_zero_strong` | Carry the entry window from E | `carry_cases`, `stateE.zero_windows` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.gap_state` | All positive gaps | `after_zero_strong` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateC.persist` | Further zeros preserve C and depth | `stateC.zero` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.marks.B_sign` | Transfer signed mark below 3d | `row_one_iff` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.above.second_strict` | Transfer strict bound below 3d | `above.B_zero` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.opens` | Opening doubles depth and gives trigger b | `trigger`, `tied` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.opens.repeat` | Repeated opening cancels | `cancelsAt_iff` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateC.high` | C is above a tie | `above.second_gt` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateC.opening` | C gives repeated trigger | `unit_odd_cost`, `depth_high` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateO.second` | O has second order 3h | `aligned.second_eq` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateO.opening` | 2x < 3h gives repeated trigger | `stateO.second`, `unit_odd_cost` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateO.boundary` | 2x = 3h gives e′ = 4x with sign b and a tie on decline | `unit_odd_cost`, `depth_decline` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateO.strict` | 2x > 3h gives d′ = 3h and e′ > 6h | `stateO.second`, `odd_update` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateE.small` | x ≤ h gives e > 2x | `above.second_gt` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateE.large` | x > h gives e > 2h | `above.second_strict` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateE.opening` | 4x < 3h gives repeated trigger | `stateE.small`, `unit_odd_cost` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateE.left` | 3h < 4x gives e′ = 3h including rises | `stateE.small`, `stateE.large`, `odd_update` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateE.boundary` | Signed 4x = 3h test | `update.test`, `marks.B_sign` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.low_zero` | E inherits the B mark | `stateR.zero`, `stateR.invariants`, `zero_even_cost` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.four_thirds` | Trigger −b on match, high on mismatch | `stateE.boundary`, `stateR.low_zero` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.enter` | 1 < e/d < 4/3 enters a trap after zero and unit | `stateE.left`, `zero_unequal` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.first_zero` | Split by actual rise | `stateR.zero`, `zero_rise` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.short_open` | Above 4/3 reopens with b | `stateE.opening`, `stateC.opening` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.short_equal` | e ≤ d without rise gives (2e,3e) | `stateE.left`, `U_append_zero` | Proved |
+| GapOpen | `WittCarryAtlas.Ternary.stateR.rise_open` | A rise gives a low child | `stateR.first_zero`, `stateE.left` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2026 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 639 public theorems and 139 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2028 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 673 public theorems and 146 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -5102,4 +5155,180 @@ WittCarryAtlas.Ternary.stateR.odd_limit {w : List (ZMod 3)} (hr : WittCarryAtlas
       |↑(WittCarryAtlas.Ternary.lastCount w (2 * s + 1)) / ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 1)).card -
             1 / 3| <
         ε
+
+WittCarryAtlas.Ternary.unitEnd (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.inBand (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.trapped (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.secondSign (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.unitEnd.regular {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w) :
+  WittCarryAtlas.Ternary.stateR w
+
+WittCarryAtlas.Ternary.second_first (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B w) (WittCarryAtlas.Ternary.secondDepth w)
+    (WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.First.depth_sign {w : List (ZMod 3)} {n : ℕ} {z : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w) n z) :
+  WittCarryAtlas.Ternary.depth w = n ∧ WittCarryAtlas.Ternary.lowSign w = z
+
+WittCarryAtlas.Ternary.First.second_sign {w : List (ZMod 3)} {n : ℕ} {z : ZMod 3}
+  (hf : WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B w) n z) :
+  WittCarryAtlas.Ternary.secondDepth w = n ∧ WittCarryAtlas.Ternary.secondSign w = z
+
+WittCarryAtlas.Ternary.zero_unequal {w : List (ZMod 3)}
+  (hne : WittCarryAtlas.Ternary.depth w ≠ WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [0]) = min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.zero_rise {w : List (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0])) :
+  WittCarryAtlas.Ternary.depth w = WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateR.band_step {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.inBand w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.trapped (w ++ [b]) ∧
+    WittCarryAtlas.Ternary.depth (w ++ [b]) = WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.lowSign (w ++ [b]) = WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Ternary.secondSign (w ++ [b]) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.trapped.even_run {w : List (ZMod 3)} {n : ℕ} (ht : WittCarryAtlas.Ternary.trapped w)
+  {l : List (ZMod 3)} (hl : l.length = 2 * n) (hz : 0 ∉ l) :
+  WittCarryAtlas.Ternary.trapped (w ++ l) ∧
+    WittCarryAtlas.Ternary.depth (w ++ l) = 3 ^ n * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ l) = 3 ^ n * WittCarryAtlas.Ternary.secondDepth w ∧
+        WittCarryAtlas.Ternary.lowSign (w ++ l) = WittCarryAtlas.Ternary.lowSign w ∧
+          WittCarryAtlas.Ternary.secondSign (w ++ l) = WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ternary.trapped.odd_run {w : List (ZMod 3)} {n : ℕ} (ht : WittCarryAtlas.Ternary.trapped w)
+  {l : List (ZMod 3)} (hl : l.length = 2 * n + 1) (hz : 0 ∉ l) :
+  WittCarryAtlas.Ternary.trapped (w ++ l) ∧
+    WittCarryAtlas.Ternary.depth (w ++ l) = 3 ^ n * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ l) = 3 ^ n * (3 * WittCarryAtlas.Ternary.depth w) ∧
+        WittCarryAtlas.Ternary.lowSign (w ++ l) = WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Ternary.secondSign (w ++ l) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.gap (w : List (ZMod 3)) : ℕ → List (ZMod 3)
+
+WittCarryAtlas.Ternary.gap_eq (w : List (ZMod 3)) (n : ℕ) : WittCarryAtlas.Ternary.gap w n = w ++ List.replicate n 0
+
+WittCarryAtlas.Ternary.gapState (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.after_zero_strong (w : List (ZMod 3)) : WittCarryAtlas.Ternary.gapState (w ++ [0])
+
+WittCarryAtlas.Ternary.gap_state (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.gapState (WittCarryAtlas.Ternary.gap w (n + 1))
+
+WittCarryAtlas.Ternary.stateC.persist {w : List (ZMod 3)} (hc : WittCarryAtlas.Ternary.stateC w) (n : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap w n) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.stateC (WittCarryAtlas.Ternary.gap w n)
+
+WittCarryAtlas.Ternary.marks.B_sign {w : List (ZMod 3)} {a : ZMod 3} {h : ℕ}
+  (hm : WittCarryAtlas.Ternary.marks (WittCarryAtlas.Ternary.oddRows w) 0 h a) (ha : a ≠ 0)
+  (hl : h < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.secondDepth w = h ∧ WittCarryAtlas.Ternary.secondSign w = a
+
+WittCarryAtlas.Ternary.above.second_strict {w : List (ZMod 3)} {h : ℕ}
+  (ho : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 (3 * h))
+  (hl : h < 3 * WittCarryAtlas.Ternary.depth w) : h < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.opens (w : List (ZMod 3)) (b : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.opens.repeat {w : List (ZMod 3)} {b : ZMod 3} (ho : WittCarryAtlas.Ternary.opens w b) :
+  WittCarryAtlas.Ternary.cancelsAt (w ++ [b]) b
+
+WittCarryAtlas.Ternary.stateC.high {w : List (ZMod 3)} (hc : WittCarryAtlas.Ternary.stateC w) :
+  2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateC.opening {w : List (ZMod 3)} {b : ZMod 3} (hc : WittCarryAtlas.Ternary.stateC w)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.opens w b
+
+WittCarryAtlas.Ternary.stateO.second {w : List (ZMod 3)} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h) :
+  WittCarryAtlas.Ternary.secondDepth w = 3 * h
+
+WittCarryAtlas.Ternary.stateO.opening {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h)
+  (hb : b ≠ 0) (hl : 2 * WittCarryAtlas.Ternary.depth w < 3 * h) : WittCarryAtlas.Ternary.opens w b
+
+WittCarryAtlas.Ternary.stateO.boundary {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h)
+  (hb : b ≠ 0) (he : 2 * WittCarryAtlas.Ternary.depth w = 3 * h) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 4 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondSign (w ++ [b]) = b ∧
+      (b ≠ WittCarryAtlas.Ternary.trigger w → WittCarryAtlas.Ternary.opens w b)
+
+WittCarryAtlas.Ternary.stateO.strict {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h)
+  (hb : b ≠ 0) (hh : 3 * h < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = 3 * h ∧ 6 * h < WittCarryAtlas.Ternary.secondDepth (w ++ [b])
+
+WittCarryAtlas.Ternary.stateE.small {w : List (ZMod 3)} {h : ℕ} (he : WittCarryAtlas.Ternary.stateE w h)
+  (hx : WittCarryAtlas.Ternary.depth w ≤ h) : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateE.large {w : List (ZMod 3)} {h : ℕ} (he : WittCarryAtlas.Ternary.stateE w h)
+  (hx : h < WittCarryAtlas.Ternary.depth w) : 2 * h < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateE.opening {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (he : WittCarryAtlas.Ternary.stateE w h)
+  (hb : b ≠ 0) (hl : 4 * WittCarryAtlas.Ternary.depth w < 3 * h) : WittCarryAtlas.Ternary.opens w b
+
+WittCarryAtlas.Ternary.stateE.left {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (he : WittCarryAtlas.Ternary.stateE w h)
+  (hb : b ≠ 0) (hl : 3 * h < 4 * WittCarryAtlas.Ternary.depth w) :
+  2 * h < 3 * WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+    h < WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * h ∧
+        (WittCarryAtlas.Ternary.depth w ≤ h →
+            WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w) ∧
+          (h < WittCarryAtlas.Ternary.depth w → 2 * h < WittCarryAtlas.Ternary.depth (w ++ [b]))
+
+WittCarryAtlas.Ternary.stateE.boundary {w : List (ZMod 3)} {a b : ZMod 3} {h : ℕ}
+  (he : WittCarryAtlas.Ternary.stateE w h) (hb : b ≠ 0) (hx : 3 * h = 4 * WittCarryAtlas.Ternary.depth w)
+  (hm : WittCarryAtlas.Ternary.marks (WittCarryAtlas.Ternary.evenRows w) 1 h a) (ha : a ≠ 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    (WittCarryAtlas.Witt.B (w ++ [b])).coeff (4 * WittCarryAtlas.Ternary.depth w) = a + b ∧
+      if b = a then WittCarryAtlas.Ternary.tied (w ++ [b]) ∧ WittCarryAtlas.Ternary.trigger (w ++ [b]) = -b
+      else 2 * WittCarryAtlas.Ternary.depth (w ++ [b]) < WittCarryAtlas.Ternary.secondDepth (w ++ [b])
+
+WittCarryAtlas.Ternary.stateR.low_zero {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.stateE (w ++ [0]) (WittCarryAtlas.Ternary.secondDepth w) ∧
+    WittCarryAtlas.Ternary.marks (WittCarryAtlas.Ternary.evenRows (w ++ [0])) 1 (WittCarryAtlas.Ternary.secondDepth w)
+      (WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.stateR.four_thirds {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hx : 3 * WittCarryAtlas.Ternary.secondDepth w = 4 * WittCarryAtlas.Ternary.depth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    if b = WittCarryAtlas.Ternary.secondSign w then
+      WittCarryAtlas.Ternary.tied (w ++ [0] ++ [b]) ∧ WittCarryAtlas.Ternary.trigger (w ++ [0] ++ [b]) = -b
+    else 2 * WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b]) < WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b])
+
+WittCarryAtlas.Ternary.stateR.enter {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hu : 3 * WittCarryAtlas.Ternary.secondDepth w < 4 * WittCarryAtlas.Ternary.depth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.trapped (w ++ [0] ++ [b]) ∧
+    WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b]) = 3 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateR.first_zero {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  WittCarryAtlas.Ternary.depth (w ++ [0]) ≤ WittCarryAtlas.Ternary.depth w ∧
+      (WittCarryAtlas.Ternary.stateC (w ++ [0]) ∨
+        WittCarryAtlas.Ternary.stateE (w ++ [0]) (WittCarryAtlas.Ternary.secondDepth w) ∧
+          WittCarryAtlas.Ternary.depth (w ++ [0]) ≤ WittCarryAtlas.Ternary.secondDepth w) ∨
+    WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0]) ∧
+      WittCarryAtlas.Ternary.depth w = WittCarryAtlas.Ternary.secondDepth w ∧
+        WittCarryAtlas.Ternary.stateE (w ++ [0]) (WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.stateR.short_open {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 4 * WittCarryAtlas.Ternary.depth w < 3 * WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.opens (w ++ [0]) b
+
+WittCarryAtlas.Ternary.stateR.short_equal {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : WittCarryAtlas.Ternary.secondDepth w ≤ WittCarryAtlas.Ternary.depth w)
+  (hx : WittCarryAtlas.Ternary.depth (w ++ [0]) ≤ WittCarryAtlas.Ternary.depth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b]) = 2 * WittCarryAtlas.Ternary.secondDepth w ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b]) = 3 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateR.rise_open {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hx : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0])) (hb : b ≠ 0) :
+  2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b]) ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w
 ```
