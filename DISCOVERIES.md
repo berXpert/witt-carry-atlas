@@ -367,3 +367,9 @@ The three even blocks supply a common even factor in the order and weight. This 
 **Arithmetic consequence for review.** Combining the gap, boundary and narrow-interval theorems yields $6d>7W$ for a hypothetical order $3^k$ with $k\ge1$. The [06.1 handoff](exploration/06-1.md) identifies the first extra weight excluded by the open interval.
 
 **Paper calculation, outside Lean.** For unit digits, the [first scalar tripling discrepancies](exploration/tripling.md) occur at $9,21,27$ times successive powers of nine, with representatives $-1/3,-1,-1$. Grouping the multiples of three in the binomial products removes the linear term, leaving a calculation with pairs of denominators. The [independent check](exploration/tripling.py) covers 841,434 signed coefficients through lower index 14. These are scalar differences, distinct from the first response order of a genuine Witt word.
+
+## Two cancellations across digit positions
+
+**Paper derivation and finite checks, outside Lean.** At a single digit the second even-row power comes from the tripling discrepancy at index two. The [overlap calculation](exploration/power-overlap.md) isolates distinct contributions from the initial digit and the first interior unit that cancel at $M$ and $5M/3$, leaving $+1$ at $2M$. For the first example these degrees are 243, 405 and 486.
+
+**Full prefix check.** For ten-digit words beginning with `01`, the complete prefix contributes zero at 729. All three final coefficients occur among the 6,561 completions. The [reproduction script](exploration/power_overlap.py) checks the signed prefix contributions independently of the full ghost calculation. The general missing-power question remains open.
