@@ -2,9 +2,9 @@
 
 [08.1 assignment](08-1.md) · [Full rows](coverage08.py) · [16-state example](coverage05.json) · [Projected audit](overflow08.py) · [Insertion calculation](insertion.md)
 
-Milestone 07 is [verified](../lean/STATUS.md#milestone-07-results). The computations here are independent experiments and proposals for 08. A state is read after the interior word, with the initial digit 1 understood. The cutoff K is inclusive. A stored label K+1 means **strictly above K**.
+Milestone 07 is [verified](../lean/STATUS.md#milestone-07-results). The [Lean certificates](#lean-certificates) verify three cutoffs. The Python runs and projected calculations remain independent research. A state is read after the interior word, with the initial digit 1 understood. The cutoff K is inclusive. A stored label K+1 means **strictly above K**.
 
-## The implication to certify
+## The certified implication
 
 By [firstExceptional.shape](../lean/WittCarryAtlas/Ternary/FirstException.lean), a first exceptional stem is a word $vb$ with $b$ a unit, $v$ ending in a unit, and
 $$
@@ -46,6 +46,12 @@ At K=5 the two unit children of the root have the same labels $(2,4)$ but differ
 
 At K=5 no unit extension of depth 2 reaches 6. At K=13 the branch with $(p,3p)=(4,12)$ has next depth 13, below 18. At K=15 both elevated unit-child depths from 6 are at most 15. The pilot tests are conservative. Their first unresolved p is **not** a witness to an exception.
 
+## Lean certificates
+
+[08.1](../lean/STATUS.md#milestone-081-results) verifies the rows at K = 5, 13 and 15, all listed edges and labels, and the first-order tests at P = 4, 6 and 8. The [generator](../lean/tools/coverage_table.py) changes the pilot scale to $S=3^L$ by multiplying each entry by the scale ratio. This clears all denominators up to $F_L$ directly. The Lean model uses 2 in place of −1 by lift stability and computes each power by exact natural evaluation with a proven digit bound. It reduces after each cube to keep the low digits. See [PackedRows](../lean/WittCarryAtlas/Ternary/PackedRows.lean) and [FiniteRows](../lean/WittCarryAtlas/Ternary/FiniteRows.lean).
+
+The [checker](../lean/WittCarryAtlas/Ternary/RowChecker.lean) accepts the arrays only after recomputing them in the kernel from the initial condition and all three edges at every vertex. Its proof works on a graph with unused vertices. It makes no claim about minimality or attainment. The [degree-five tests](../lean/WittCarryAtlas/Ternary/SmallCoverage.lean) deliberately redirect an edge to index 16 whose default state matches the correct all-zero target. Even that case fails the index check.
+
 ## The target 756 using only first orders
 
 [overflow08.py](overflow08.py) re-minimizes the [existing order graph](../ternary/orders/automaton.txt) after clipping its labels. It reads no second orders. For $P=84$ test $p=2,4,\ldots,82$. At K=240, even $3p>K$ is handled by comparing to the clipped label. A backward traversal from the remaining stem states finds only the endings `01011` and `02022`. It excludes any shorter root path and follows zero predecessors to closure, including vertices that also admit unit arrivals. The calculation retains p with the stem.
@@ -75,6 +81,7 @@ Under the [restricted insertion estimate](insertion.md#the-overflow-cases), the 
 
 ~~~sh
 python3 exploration/coverage08.py --extended
+python3 lean/tools/coverage_table.py --check
 g++ -O3 -std=c++17 exploration/fast_suffix.cpp -lgmp -o /tmp/witt08
 python3 exploration/overflow08.py --ghost /tmp/witt08
 ~~~

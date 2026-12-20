@@ -132,12 +132,12 @@ Existence of an exceptional step and the unrestricted missing-power conjecture r
 
 ### 08 · Certified finite computations
 
-Begin with [08.1](exploration/08-1.md) and the [16-state pilot](exploration/finite-coverage.md). Its first target is unconditional divisibility through 36 from a certified first-order test. The larger projected graph and the [insertion conjecture](exploration/insertion.md) remain separate research questions.
+[08.1 verified](lean/STATUS.md#milestone-081-results), including both extensions from the [handoff](exploration/08-1.md). The [full-row checker](lean/WittCarryAtlas/Ternary/RowChecker.lean) certifies the [16-state pilot](exploration/finite-coverage.md) and the 319- and 490-state tables. For arbitrary ternary words with $e<2d$, these give $6\mid e$ through 36, 54 and 72 respectively. The larger projected graph and the [insertion conjecture](exploration/insertion.md) remain separate research questions.
 
-Start after 02–03 and the lift lemmas. Read ternary/pairs/witt-pair-classification.md §§4–5 and ternary/divisibility/graph-method.md.
+For the remaining paired and overflow targets, read ternary/pairs/witt-pair-classification.md §§4–5 and ternary/divisibility/graph-method.md.
 
-1. Prove a truncation theorem and a sound executable checker on tiny cutoffs. Separate exact degrees from overflow. Check a witness by recomputing its trajectory. Begin at a small cutoff before scaling.
-2. Prove that the certified states include the initial state, have correct labels and are closed under every digit, including loops. Supply evidence connecting abstract states to actual carry states. A minimized graph on its own might omit that evidence. If needed, design a richer certificate and a separate generator.
+1. **08.1a–b complete.** Relational coverage, inclusive overflow, the first-order screen, scaled difference rows and genuine Witt simulation. The checker retains every coefficient through K and discards rows only once $H_{\rm run}(L)>K$.
+2. **08.1c–d complete.** Check the root, both labels and full-state closure under all three digits, including loops. A new graph, especially a minimized one, still needs its own coverage evidence.
 3. Prove the witness (63,72) for 10220011. Separately prove the minimal scale for ratio 8/7 by excluding all smaller scales. Then attempt the full paired classification through 243. Track all-length statements separately from enumerations at fixed length.
 4. Combine 07 with verified finite inputs and the extra polynomial identities for the overflow paths in ternary/divisibility/witt-divisibility.md §3. Use the verified inclusive theorem six_through at H = 252 to target e < 2d and e ≤ 756 implies 6 divides e. Treat the exclusion of 729 as a separate result requiring the prior case analyses.
 

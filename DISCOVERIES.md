@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [07 handoff](exploration/07.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.1 handoff](exploration/08-1.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -26,8 +26,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 06.2 | No adjacent cancellations at any tie. Exact signed returns, repeating blocks and counts inside unit runs. | [Transitions](lean/WittCarryAtlas/Ternary/RunTransitions.lean) · [Separation](lean/WittCarryAtlas/Ternary/NoConsecutive.lean) · [Returns](lean/WittCarryAtlas/Ternary/TieReturns.lean) · [Pairs](lean/WittCarryAtlas/Ternary/RunPairs.lean) · [Counts](lean/WittCarryAtlas/Ternary/TieCounts.lean) |
 | 06.3 | Exact signed trapped returns, two-zero detectors and suffix counts from arbitrary prefixes. | [Rows](lean/WittCarryAtlas/Ternary/TrapRows.lean) · [Returns](lean/WittCarryAtlas/Ternary/GapReturns.lean) · [Test](lean/WittCarryAtlas/Ternary/TwoZeros.lean) · [Counts](lean/WittCarryAtlas/Ternary/GapCounts.lean) |
 | 07 | Exact safe tie spectrum, divisibility before a first exceptional edge and persistent bounds after it. | [Scales](lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) · [Windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean) · [Divisibility](lean/WittCarryAtlas/Ternary/SixDivides.lean) · [First exception](lean/WittCarryAtlas/Ternary/FirstException.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/TieSpectrum.lean) |
+| 08.1 | First exceptional depth at least 24. For all words with $e<2d$, six divides e through 72. | [Cutoff](lean/WittCarryAtlas/Ternary/FiniteCutoff.lean) · [Simulation](lean/WittCarryAtlas/Ternary/FiniteRows.lean) · [Checker](lean/WittCarryAtlas/Ternary/RowChecker.lean) · [Largest certificate](lean/WittCarryAtlas/Ternary/Coverage15.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 792 public theorems and 172 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 829 public theorems and 206 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -455,8 +456,12 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 
 **Independent checks.** The [window scan](exploration/five_windows.cpp) covered 29,524 words with clipping at degree 729. All 19,682 unit-ending index-zero comparisons fit. Disagreements at the excluded endpoints at indices 0, 1 and 2 show why the inequalities are strict. The [witness script](exploration/tie_spectrum.py) counted 76,496 low cases through length 11, constructed 29,524 witnesses and checked 10,742 distinct declining continuations directly. The finite graph has 29 such second orders through 243. Replacing three times a tie depth by six times an attainable first order would miss 18, 54 and 162 in that graph. These finite calculations do not decide the unrestricted missing-power question.
 
-## After 07 · Testing the first exception with first orders alone
+## 08.1 · Testing the first exception with first orders alone
 
-**Proposed for 08.1.** The [finite coverage study](exploration/finite-coverage.md) reduces the cutoff test to the three first orders at $v,vb,vb0$. The [16-state table](exploration/coverage05.json) would give divisibility through 36 after simulation and checker soundness are verified. The 490-state pilot would reach 72. At degree 12 the first label overflows at 1022 and returns to 12 at 10220. A projected graph at 240 leaves three unresolved stem cases for the target 756. The large graph and the block bounds still need certification.
+**[Verified for arbitrary lengths](lean/STATUS.md#milestone-081-results).** At every first exceptional stem $vb$, the three first orders at $v,vb,vb0$ have the form $p,3p,t$ with p positive even and $2t\ge9p$. A graph can exclude this pattern using just first labels. A clipped middle value is still a candidate. If the last value also overflows, the comparison remains unresolved. The [degree-five](lean/WittCarryAtlas/Ternary/SmallCoverage.lean), [degree-13](lean/WittCarryAtlas/Ternary/Coverage13.lean) and [degree-15](lean/WittCarryAtlas/Ternary/Coverage15.lean) proofs certify lower bounds 12, 18 and 24 on first exceptional depths. By 07, $e<2d$ implies $6\mid e$ through 36, 54 and 72 respectively, including equality at each cutoff. This leaves existence of exceptions and unrestricted divisibility open.
+
+**How much must be stored?** [Run weight](lean/WittCarryAtlas/Ternary/RunLaw.lean) makes every row from L onward negligible through K when $H_{\rm run}(L)>K$. The implementation uses the larger scale $3^L$ to clear all remaining denominators directly. In a separate radix, a power's value at 1 bounds every nonnegative coefficient. This allows exact [digit extraction](lean/WittCarryAtlas/Ternary/PackedRows.lean) with modular reduction after each cube. Full-array comparisons catch a redirected edge between equal-label siblings. The degree-12 regression checks the return from overflow at `1022 → 10220`. A first-label overflow cannot justify dropping the rest of the array.
+
+**Independent observations.** In the degree-15 [pilot](exploration/finite-coverage.md), six unit edges from depth 4 reached 12 and every one continued to 13 on zero. From depth 6 the observed unit-child depths were 12, 14 and 15. These counts describe the table. The proof needs only the edge inequalities. The projected graph at 240 leaves three unresolved stem cases for 756. Its coverage and the required block bounds still need certification.
 
 **Exploration.** For an empty or zero-ending Z, write $m=d(Z)$ and $t=d(Zbb0)$ for a unit b. The [insertion conjecture](exploration/insertion.md) predicts $d(Zb0bb0)=\min(3t,8m+t)$. The sign should reverse only at $t=4m$. All 6,562 signed examples through prefix length eight agreed, including 104 ties. The unrestricted prefix version fails at Z = 12, b = 2. Neither observation enters the Lean proof count.

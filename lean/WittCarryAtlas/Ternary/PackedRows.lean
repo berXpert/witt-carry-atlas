@@ -113,9 +113,36 @@ theorem powerDigit_eq (hu : Window K u p) (hb : b < 3) (hi : i ≤ K) (n : ℕ) 
 
 def scale (L : ℕ) := 3^L
 
+/-- Keep just the low positions after each cube, even if higher terms
+of the exact power would be millions of bits long. -/
+def cubeMod (m a : ℕ) : ℕ → ℕ
+  | 0 => a % m
+  | j+1 => (cubeMod m a j)^3 % m
+
+theorem cubeMod_eq (m a j : ℕ) : cubeMod m a j = a^(3^j) % m := by
+  induction j with
+  | zero => simp [cubeMod]
+  | succ j ih =>
+    rw [cubeMod,ih,pow_succ 3 j,pow_mul,← Nat.pow_mod]
+
+private theorem digit_mod (hi : i ≤ K) (R a : ℕ) :
+    digit R (a % R^(K+1)) i = digit R a i := by
+  unfold digit
+  rw [← Nat.mod_mul_right_div_self,← pow_succ,Nat.mod_mod_of_dvd _
+    (Nat.pow_dvd_pow R (Nat.succ_le_succ hi)),pow_succ,Nat.mod_mul_right_div_self]
+
+def lowPower (K j b : ℕ) (u : ℕ → ℕ) (i : ℕ) :=
+  let R := (2*(K+2))^(3^j) + 1
+  digit R (cubeMod (R^(K+1)) (b + pack R u (K+1)) j) i
+
+theorem lowPower_eq (hi : i ≤ K) (j b : ℕ) (u : ℕ → ℕ) :
+    lowPower K j b u i = powerDigit K (3^j) b u i := by
+  dsimp only [lowPower,powerDigit]
+  rw [cubeMod_eq,digit_mod hi]
+
 /-- Compute the scaled numerator before any reduction. -/
 def scaledF (K L j b : ℕ) (u : ℕ → ℕ) (i : ℕ) :=
-  if i = 0 then 0 else powerDigit K (3^j) b u i * 3^(L-j)
+  if i = 0 then 0 else lowPower K j b u i * 3^(L-j)
 
 theorem scaledF_eq (hu : Window K u p) (hb : b < 3) (hj : j ≤ L) (hi : i ≤ K) :
     (scaledF K L j b u i : ℚ) / scale L =
@@ -127,7 +154,7 @@ theorem scaledF_eq (hu : Window K u p) (hb : b < 3) (hj : j ≤ L) (hi : i ≤ K
     have hp := hu.1
     rw [coeff_zero_eq_eval_zero] at hp
     simp [scaledF,coeff_zero_eq_eval_zero,hp]
-  rw [scaledF,if_neg hz,coeff_C,if_neg hz,sub_zero,← powerDigit_eq hu hb hi]
+  rw [scaledF,if_neg hz,lowPower_eq hi,coeff_C,if_neg hz,sub_zero,← powerDigit_eq hu hb hi]
   push_cast
   unfold scale
   push_cast

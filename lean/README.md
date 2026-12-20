@@ -44,8 +44,9 @@ It characterizes the exceptional step without assuming its absence and
 proves the arbitrary-prefix count recurrence from length two onward.
 Milestone 07 proves the analytic divisibility reduction with five strict
 row comparisons. On safe words the second orders below twice the first
-are exactly three times the safe unit-ending tie depths. The numerical
-cutoff still requires an independent finite certificate.
+are exactly three times the safe unit-ending tie depths. Milestone 08.1 checks full arrays at degrees 5, 13 and 15.
+For every word with $e<2d$ and $e\le72$, `Ternary.Rows.six72` proves
+$6\mid e$. The target 756 remains open.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -65,6 +66,8 @@ lake env lean Audit.lean
 cd ..
 python3 check.py
 python3 exploration/tripling.py
+python3 exploration/coverage08.py --extended
+python3 lean/tools/coverage_table.py --check
 (cd ternary/cancellation && python3 verify.py)
 ```
 
@@ -86,6 +89,7 @@ open Polynomial WittCarryAtlas
 
 #check HasOrder.lt_sub_iff
 #check Ternary.unique_cancelling_sign
+#check Ternary.Rows.six72
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
 #check Witt.response_top

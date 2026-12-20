@@ -1,4 +1,5 @@
 """Emit untrusted full row witnesses. Run from the repository root with Python 3."""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -39,5 +40,17 @@ def emit(k):
 
 
 if __name__ == '__main__':
-    for arg in sys.argv[1:] or ['5']:
-        print(emit(int(arg)))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='compare with committed literals')
+    parser.add_argument('degrees', nargs='*', type=int)
+    args = parser.parse_args()
+    for degree in args.degrees or ([5, 13, 15] if args.check else [5]):
+        data = emit(degree)
+        if args.check:
+            module = 'SmallCoverage' if degree == 5 else f'Coverage{degree}'
+            source = ROOT / 'lean/WittCarryAtlas/Ternary' / f'{module}.lean'
+            if data not in source.read_text():
+                raise ValueError(f'witnesses differ in {module}')
+            print(f'K={degree}: row literals match {module}')
+        else:
+            print(data)

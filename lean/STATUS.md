@@ -1,11 +1,17 @@
 # Verification status
 
+**[Milestone 08.1 is proved](#milestone-081-results).** For every genuine ternary
+word with $e<2d$ and $e\le72$, [`Rows.six72`](WittCarryAtlas/Ternary/Coverage15.lean)
+proves $6\mid e$. The first exceptional depth, if one occurs, is at
+least 24. Independent smaller certificates give cutoffs 36 and 54.
+The proposed bound through 756 remains open.
+
 **[Milestone 07 is proved](#milestone-07-results).** A safe word has no completed
 exceptional edge. Every safe word with $e<2d$ satisfies $6\mid e$ and has a
 safe unit-ending tie witness of depth $e/3$ no longer than the word itself.
 The global result requires the no-exception hypothesis. The parameterized cutoff
-requires a lower bound on first exceptional depths. Neither the numerical graph
-certificate nor unrestricted exclusion of exceptions or powers is claimed here.
+requires a lower bound on first exceptional depths. Unrestricted exclusion of
+exceptions or powers remains open.
 
 [06.3](#milestone-063-results) is proved. Signed zero-gap transitions,
 the repeated orders and both trapped return maps are verified. The
@@ -109,7 +115,8 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.1a | 07d | [Coverage and test](WittCarryAtlas/Ternary/FiniteCutoff.lean) | Any relational certificate |
 | 08.1b | 05.3, 06, 08.1a | [Packing](WittCarryAtlas/Ternary/PackedRows.lean), [finite rows](WittCarryAtlas/Ternary/FiniteRows.lean) | Proved |
 | 08.1c | 08.1a–b | [Checker](WittCarryAtlas/Ternary/RowChecker.lean), [degree five](WittCarryAtlas/Ternary/SmallCoverage.lean) | Proved |
-| 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
+| 08.1d | 08.1b–c | [Degree 13](WittCarryAtlas/Ternary/Coverage13.lean), [degree 15](WittCarryAtlas/Ternary/Coverage15.lean) | Proved |
+| 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
 
@@ -2416,14 +2423,45 @@ The [generator](tools/coverage_table.py) compares the degree-five graph with [th
 | SmallCoverage | `WittCarryAtlas.Ternary.Rows.six36` | For e < 2d and e ≤ 36, six divides e. | `Covers.six`, `coverage5`, `screens5` | Proved |
 | SmallCoverage | `WittCarryAtlas.Ternary.Rows.rejected5` | All four corrupted tables fail. | `check`, `table5` | Proved |
 
+### 08.1d · Two larger certificates
+
+| K | L | S | Vertices | Edges | P | First exceptional depth ≥ | Inclusive e cutoff if e < 2d |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 3 | 27 | 16 | 48 | 4 | 12 | 36 |
+| 13 | 5 | 243 | 319 | 957 | 6 | 18 | 54 |
+| 15 | 5 | 243 | 490 | 1,470 | 8 | 24 | 72 |
+
+These lower bounds do not assert existence of an exceptional step. Each certificate stands on its own. `Rows.six72` applies to every ternary word satisfying the two inequalities, even if an exceptional edge occurs. There is no word length bound, safety premise, conjectural insertion step or assumption about the projected or paired graphs. These certificates give coverage only. They do not certify minimality, occurrence of all vertices or the target 756.
+
+For the evaluation radix R of 08.1b the optimized checker now reduces modulo `R^(K+1)` after each cube. `lowPower_eq` proves preservation through K. The two larger certificates use blocks of at most 16 vertices with no restriction on cross-block edges. A local Lean profiler sample on vertices 0–11 at K = 15 took 11.4 seconds in type checking with full powers and 3.25 seconds with modular cubes (tactic execution 2.16 ms for the latter). These are sample timings, independent of the mathematical argument.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| PackedRows | `WittCarryAtlas.Ternary.Rows.cubeMod` | Repeated cubing with modular reduction. | `Nat.pow` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.cubeMod_eq` | Exact power of exponent 3^j modulo m. | `Nat.pow_mod` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.lowPower` | Low digits computed with repeated modular cubes. | `cubeMod`, `digit` | Proved |
+| PackedRows | `WittCarryAtlas.Ternary.Rows.lowPower_eq` | Identical to exact power extraction through K. | `cubeMod_eq`, `Nat.mod_mod_of_dvd` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.table13` | Degree 13, 319 full entries. | `Vertex` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.verified13` | All arrays, edges and labels checked with L = 5. | `block_join`, `check`, `table13` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.coverage13` | All genuine words covered at K = 13. | `check_sound`, `verified13` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.screens13` | Unit edges pass for P = 6. | `screen_sound` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.exceptional18` | First exceptional depth at least 18. | `Covers.lower`, `coverage13`, `screens13` | Proved |
+| Coverage13 | `WittCarryAtlas.Ternary.Rows.six54` | For e < 2d and e ≤ 54, six divides e. | `Covers.six`, `coverage13`, `screens13` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.table15` | Degree 15, 490 full entries. | `Vertex` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.verified15` | All arrays, edges and labels checked with L = 5. | `block_join`, `check`, `table15` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.coverage15` | All genuine words covered at K = 15. | `check_sound`, `verified15` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.screens15` | Unit edges pass for P = 8. | `screen_sound` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.exceptional24` | First exceptional depth at least 24. | `Covers.lower`, `coverage15`, `screens15` | Proved |
+| Coverage15 | `WittCarryAtlas.Ternary.Rows.six72` | For e < 2d and e ≤ 72, six divides e. | `Covers.six`, `coverage15`, `screens15` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2045 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 817 public theorems and 202 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2047 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 829 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2447,6 +2485,8 @@ The [generator](tools/coverage_table.py) compares the degree-five graph with [th
 | [Five comparisons](../exploration/five_windows.cpp) | 29,524 words tested through length nine. All 19,682 index-zero windows fit. Higher windows were clipped at 729 where needed. Endpoint discrepancies occurred at indices 0–2. |
 | [Witness checks](../exploration/tie_spectrum.py) | 76,496 low cases through length 11, 29,524 tie constructions and 10,742 distinct direct decline checks passed. The 3,802 two-step graph comparisons are independent evidence only. |
 | [Growth checks](../exploration/growth_checks.py) | 797,148 three-step checks and scalar comparisons through index 10 passed. Both scripts reused the depth-12 GMP tree from 06.3. The graph calculations treat overflow separately. |
+| `python3 exploration/coverage08.py --extended` | All six pilot tables passed product and independent ghost checks through K = 27, including both K = 12 returns. Only K = 5, 13 and 15 have full Lean graph certificates. |
+| `python3 lean/tools/coverage_table.py --check` | All three regenerated arrays match the Lean literals. The generator is outside the proof dependencies. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -6549,4 +6589,53 @@ WittCarryAtlas.Ternary.Rows.rejected5 :
               (WittCarryAtlas.Ternary.Rows.changeAt✝ 0
                 (1, 4, 1, 3, 3, WittCarryAtlas.Ternary.Rows.state WittCarryAtlas.Ternary.Rows.table5 0)) =
             false
+
+WittCarryAtlas.Ternary.Rows.cubeMod (m a : ℕ) : ℕ → ℕ
+
+WittCarryAtlas.Ternary.Rows.cubeMod_eq (m a j : ℕ) : WittCarryAtlas.Ternary.Rows.cubeMod m a j = a ^ 3 ^ j % m
+
+WittCarryAtlas.Ternary.Rows.lowPower (K j b : ℕ) (u : ℕ → ℕ) (i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.lowPower_eq {K i : ℕ} (hi : i ≤ K) (j b : ℕ) (u : ℕ → ℕ) :
+  WittCarryAtlas.Ternary.Rows.lowPower K j b u i = WittCarryAtlas.Ternary.Rows.powerDigit K (3 ^ j) b u i
+
+WittCarryAtlas.Ternary.Rows.table13 (i : ℕ) : WittCarryAtlas.Ternary.Rows.Vertex
+
+WittCarryAtlas.Ternary.Rows.verified13 :
+  WittCarryAtlas.Ternary.Rows.check 13 5 319 WittCarryAtlas.Ternary.Rows.table13 = true
+
+WittCarryAtlas.Ternary.Rows.coverage13 :
+  WittCarryAtlas.Ternary.Covers 13 319 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table13)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table13)
+
+WittCarryAtlas.Ternary.Rows.screens13 :
+  WittCarryAtlas.Ternary.Screens 13 319 6 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table13)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table13)
+
+WittCarryAtlas.Ternary.Rows.exceptional18 {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  18 ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Rows.six54 {w : List (ZMod 3)}
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 54) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Rows.table15 (i : ℕ) : WittCarryAtlas.Ternary.Rows.Vertex
+
+WittCarryAtlas.Ternary.Rows.verified15 :
+  WittCarryAtlas.Ternary.Rows.check 15 5 490 WittCarryAtlas.Ternary.Rows.table15 = true
+
+WittCarryAtlas.Ternary.Rows.coverage15 :
+  WittCarryAtlas.Ternary.Covers 15 490 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table15)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table15)
+
+WittCarryAtlas.Ternary.Rows.screens15 :
+  WittCarryAtlas.Ternary.Screens 15 490 8 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table15)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table15)
+
+WittCarryAtlas.Ternary.Rows.exceptional24 {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  24 ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Rows.six72 {w : List (ZMod 3)}
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 72) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
 ```
