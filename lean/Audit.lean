@@ -647,3 +647,4 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.returning_readout
 #print axioms WittCarryAtlas.Ternary.all_survivors
 #print axioms WittCarryAtlas.Ternary.all_ratios
+#print axioms WittCarryAtlas.Ternary.power_strict_gap

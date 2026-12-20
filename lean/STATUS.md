@@ -63,6 +63,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.5b | 05.1–05.5a | [Wider windows](WittCarryAtlas/Ternary/OpposedWindows.lean), [center orders](WittCarryAtlas/Ternary/OpposedOrders.lean) | Proved on genuine words |
 | 05.5c | 05.4, 05.5b | [Right neighbor](WittCarryAtlas/Ternary/OpposedRight.lean), [ratio classification](WittCarryAtlas/Ternary/OpposedRatio.lean) | Proved on genuine words |
 | 05.5d | 05.5a, 05.5c | [Returning blocks](WittCarryAtlas/Ternary/OpposedLoops.lean), [index construction](WittCarryAtlas/Ternary/OpposedIndices.lean) | Both families at every positive index |
+| 05.5 corollary | 05.4–05.5 | [Strict power gap](WittCarryAtlas/Ternary/PowerGap.lean) | Proved |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1738,14 +1739,22 @@ The seeds in reading order are `111111`, `111121` and `1111111211`. Lean checks 
 | Indices | `WittCarryAtlas.Ternary.all_survivors` | Both families, every positive index, label +1 | `returning_all`, `returning_readout`, `selected_unique`, `selected_exists` | Proved |
 | Indices | `WittCarryAtlas.Ternary.all_ratios` | Every index and family on actual words, including sign | `all_survivors`, `flanked`, `long_ratio` | Proved |
 
+### Strict power gap
+
+A first order equal to a positive power of three forces `7W < 6d`. Parity rules out the weight and lower boundary. The open interval is excluded by 05.5. Equality at the upper boundary would force seven to divide a power of three. No global power exclusion follows.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| 06.1 handoff | `WittCarryAtlas.Ternary.power_strict_gap` | Every ternary word with d = 3^k and k ≥ 1 | `weight_count`, `run_law`, `d_gap`, `boundary_divisibility`, `narrow_no_power` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2001 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 495 public theorems and 104 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2002 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 496 public theorems and 104 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4142,4 +4151,7 @@ WittCarryAtlas.Ternary.all_ratios {j r : ℕ} (hj : 0 < j) (hr : r = 1 ∨ r = 2
     WittCarryAtlas.Ternary.narrow w ∧
       WittCarryAtlas.Ternary.familyRatio w r j ∧
         (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Witt.A w).natTrailingDegree = if r = 1 then -1 else 1
+
+WittCarryAtlas.Ternary.power_strict_gap (w : List (ZMod 3)) (k : ℕ) (hk : 1 ≤ k)
+  (hd : WittCarryAtlas.Witt.d w = ↑(3 ^ k)) : ↑(7 * WittCarryAtlas.Ternary.W w) < 6 * WittCarryAtlas.Witt.d w
 ```

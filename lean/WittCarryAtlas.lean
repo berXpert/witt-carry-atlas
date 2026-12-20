@@ -71,3 +71,4 @@ import WittCarryAtlas.Ternary.OpposedRatio
 import WittCarryAtlas.Ternary.OpposedLoops
 import WittCarryAtlas.Ternary.OpposedBases
 import WittCarryAtlas.Ternary.OpposedIndices
+import WittCarryAtlas.Ternary.PowerGap
