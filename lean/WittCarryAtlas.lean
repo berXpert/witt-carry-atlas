@@ -96,3 +96,4 @@ import WittCarryAtlas.Ternary.GapReturns
 import WittCarryAtlas.Ternary.SuffixCounts
 import WittCarryAtlas.Ternary.FirstDefect
 import WittCarryAtlas.Ternary.GapCounts
+import WittCarryAtlas.Ternary.DivisibilityScales

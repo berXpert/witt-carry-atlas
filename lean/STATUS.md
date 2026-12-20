@@ -96,6 +96,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.3b | 06.3a | [Two zeros](WittCarryAtlas/Ternary/TwoZeros.lean) | Equivalent tests, no exclusion |
 | 06.3c | 04e, 06.1, 06.3a | [Rows](WittCarryAtlas/Ternary/TrapRows.lean), [coefficients](WittCarryAtlas/Ternary/GapCoefficients.lean), [returns](WittCarryAtlas/Ternary/GapReturns.lean) | Exact for trapped stems |
 | 06.3d | 04c, 06.2, 06.3a–b | [Suffix counts](WittCarryAtlas/Ternary/SuffixCounts.lean), [defect](WittCarryAtlas/Ternary/FirstDefect.lean), [populations](WittCarryAtlas/Ternary/GapCounts.lean) | Arbitrary prefixes, threshold tests on unit-ending stems |
+| 07a | 06.1–3 | [Safety and scales](WittCarryAtlas/Ternary/DivisibilityScales.lean) | Safe inputs, zero bounds include the exceptional edge |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2192,14 +2193,47 @@ At w00 from R the ordinary, boundary and strict cases give $2T_s,T_s,2H_s$ at le
 | GapCounts | `WittCarryAtlas.Ternary.stateR.two_fraction` | Exact fraction at length 2s+2 | `stateR.two_population`, `card_unitWords`, `tieSeq_eq`, `highSeq_eq` | Proved |
 | GapCounts | `WittCarryAtlas.Ternary.stateR.two_limit` | Limit for every positive rational tolerance | `stateR.two_fraction`, `pow_unbounded_of_one_lt` | Proved |
 
+## Milestone 07 results
+
+### 07a · Safe prefixes and scale transitions
+
+`Safe w` excludes a prefix p0 with `exceptionalStep p`. A first exceptional stem itself is safe. The end digit determines the scales. For the empty word they are (4,2). At a unit ending they are $(\min(3d,2e),\min(2d,e))$. At v0 they are $(\min(4d(v0),3e(v)),2\min(d(v),e(v)))$.
+
+A safe word either ends in a unit or has refined C, E or O data. In E and O we have $2d<3h$. The E alternative records a unit-ending predecessor of second order h. Every unit takes $(P,Q)$ to $(3Q,P)$, while a zero gives at most these values componentwise, even on the first exceptional edge. Both scales are even on safe words. At a risen E state the induction only needs $e>2h$ and the next unit depth above $2h$.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe` | No completed exceptional edge | `exceptionalStep` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.safe_nil` | Empty word safe | `Safe` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.prefix` | Safety passes to any prefix | `Safe` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.safe_snoc` | Safety on appending a single digit | `Safe`, `List.append_singleton_inj` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.unit` | Any unit preserves safety | `safe_snoc` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.safe_zero` | A zero additionally requires a nonexceptional stem | `safe_snoc` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.no_unit_zero` | A zero ending excludes a unit ending | `unitEnd` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.P` | First scale, by final digit | `depth`, `secondDepth` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Q` | Second scale, by final digit | `depth`, `secondDepth` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.unit_scales` | Both formulas on appending a unit | `P`, `Q` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.unitEnd.scales` | Both formulas on a unit-ending input | `unit_scales` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.zero_scales` | Both formulas on appending zero | `P`, `Q` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.zeroClass` | Refined C, E with provenance, or O | `stateC`, `stateE`, `stateO`, `P`, `Q` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.zeroClass.start` | Initial C and scales | `stateC.initial`, `initial_depth` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.zeroClass.advance` | From refined data e > d, zero preserves depth and resets scales | `stateC.zero`, `stateE.zero`, `stateE.large`, `stateO.zero` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.unitEnd.zero_class` | Entry from a nonexceptional unit ending | `stateR.zero`, `exceptional_iff`, `zero_unequal` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.cases` | Unit ending or refined data for every safe word | `unitEnd.zero_class`, `zeroClass.advance` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.zero_class` | Safe word without a unit ending | `Safe.cases` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_bounds` | P ≤ 4d and Q ≤ 2d | `Safe.cases`, `unitEnd.scales` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_unit` | Exact unit update on safe inputs | `Safe.cases`, `stateR.reset`, `stateE.left`, `stateE.boundary`, `stateO.opening` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_zero` | Zero upper bounds from safe inputs | `Safe.cases`, `zeroClass.advance`, `zero_rise` | Proved |
+| DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_even` | Both scales divisible by two | `Safe.scale_unit`, `Safe.scale_zero`, `zero_scales` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2035 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 727 public theorems and 160 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2036 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 745 public theorems and 164 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -5803,4 +5837,81 @@ WittCarryAtlas.Ternary.stateR.two_limit {w : List (ZMod 3)} (hr : WittCarryAtlas
               ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 2)).card -
             WittCarryAtlas.Ternary.gapRate w| <
         ε
+
+WittCarryAtlas.Ternary.Safe (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.safe_nil : WittCarryAtlas.Ternary.Safe []
+
+WittCarryAtlas.Ternary.Safe.prefix {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Safe (w ++ l)) :
+  WittCarryAtlas.Ternary.Safe w
+
+WittCarryAtlas.Ternary.safe_snoc {w : List (ZMod 3)} {b : ZMod 3} :
+  WittCarryAtlas.Ternary.Safe (w ++ [b]) ↔
+    WittCarryAtlas.Ternary.Safe w ∧ (b = 0 → ¬WittCarryAtlas.Ternary.exceptionalStep w)
+
+WittCarryAtlas.Ternary.Safe.unit {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Safe w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.Safe (w ++ [b])
+
+WittCarryAtlas.Ternary.safe_zero {w : List (ZMod 3)} :
+  WittCarryAtlas.Ternary.Safe (w ++ [0]) ↔ WittCarryAtlas.Ternary.Safe w ∧ ¬WittCarryAtlas.Ternary.exceptionalStep w
+
+WittCarryAtlas.Ternary.no_unit_zero (w : List (ZMod 3)) : ¬WittCarryAtlas.Ternary.unitEnd (w ++ [0])
+
+WittCarryAtlas.Ternary.P (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.Q (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.unit_scales {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.P (w ++ [b]) =
+      min (3 * WittCarryAtlas.Ternary.depth (w ++ [b])) (2 * WittCarryAtlas.Ternary.secondDepth (w ++ [b])) ∧
+    WittCarryAtlas.Ternary.Q (w ++ [b]) =
+      min (2 * WittCarryAtlas.Ternary.depth (w ++ [b])) (WittCarryAtlas.Ternary.secondDepth (w ++ [b]))
+
+WittCarryAtlas.Ternary.unitEnd.scales {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w) :
+  WittCarryAtlas.Ternary.P w = min (3 * WittCarryAtlas.Ternary.depth w) (2 * WittCarryAtlas.Ternary.secondDepth w) ∧
+    WittCarryAtlas.Ternary.Q w = min (2 * WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.zero_scales (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.P (w ++ [0]) =
+      min (4 * WittCarryAtlas.Ternary.depth (w ++ [0])) (3 * WittCarryAtlas.Ternary.secondDepth w) ∧
+    WittCarryAtlas.Ternary.Q (w ++ [0]) =
+      2 * min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.zeroClass (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.zeroClass.start : WittCarryAtlas.Ternary.zeroClass []
+
+WittCarryAtlas.Ternary.zeroClass.advance {w : List (ZMod 3)} (hz : WittCarryAtlas.Ternary.zeroClass w) :
+  WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w ∧
+    WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.P (w ++ [0]) = 4 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.Q (w ++ [0]) = 2 * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.zeroClass (w ++ [0])
+
+WittCarryAtlas.Ternary.unitEnd.zero_class {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hn : ¬WittCarryAtlas.Ternary.exceptionalStep w) : WittCarryAtlas.Ternary.zeroClass (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.cases {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.unitEnd w ∨ WittCarryAtlas.Ternary.zeroClass w
+
+WittCarryAtlas.Ternary.Safe.zero_class {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hn : ¬WittCarryAtlas.Ternary.unitEnd w) : WittCarryAtlas.Ternary.zeroClass w
+
+WittCarryAtlas.Ternary.Safe.scale_bounds {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.P w ≤ 4 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.Q w ≤ 2 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Safe.scale_unit {w : List (ZMod 3)} {b : ZMod 3} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.P (w ++ [b]) = 3 * WittCarryAtlas.Ternary.Q w ∧
+    WittCarryAtlas.Ternary.Q (w ++ [b]) = WittCarryAtlas.Ternary.P w
+
+WittCarryAtlas.Ternary.Safe.scale_zero {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.P (w ++ [0]) ≤ 3 * WittCarryAtlas.Ternary.Q w ∧
+    WittCarryAtlas.Ternary.Q (w ++ [0]) ≤ WittCarryAtlas.Ternary.P w ∧
+      WittCarryAtlas.Ternary.P (w ++ [0]) ≤ 4 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.Q (w ++ [0]) ≤ 2 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Safe.scale_even {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  2 ∣ WittCarryAtlas.Ternary.P w ∧ 2 ∣ WittCarryAtlas.Ternary.Q w
 ```
