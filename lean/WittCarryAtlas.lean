@@ -90,3 +90,6 @@ import WittCarryAtlas.Ternary.TieCounts
 import WittCarryAtlas.Ternary.TrapRuns
 import WittCarryAtlas.Ternary.GapOpen
 import WittCarryAtlas.Ternary.TwoZeros
+import WittCarryAtlas.Ternary.TrapRows
+import WittCarryAtlas.Ternary.GapCoefficients
+import WittCarryAtlas.Ternary.GapReturns

@@ -52,10 +52,10 @@ theorem ghost_one_B_of_van (w : List 𝔽) {N m : ℕ} (hv : Van (A w) m) (hn : 
 theorem ghost_one_B (w : List 𝔽) {N : ℕ} (hn : N < 3*W w) :
     Through N (wordGhost w 1) (B w) := ghost_one_B_of_van w (van_A _) hn
 
-theorem ghost_two_C (w : List 𝔽) {N m : ℕ} (hb : Van (B w) m)
-    (hn : N < 9*W w) (hm : N < 3*m) : Through N (wordGhost w 2) (auxC w) := by
-  have hh : Van (reducePoly 3 ((lifted w).coeff 0)) (W w) := by
-    rw [lifted_coeff, (differenceRow_head w).1]; exact van_A _
+theorem ghost_two_C_of_van (w : List 𝔽) {N m n : ℕ} (ha : Van (A w) n) (hb : Van (B w) m)
+    (hn : N < 9*n) (hm : N < 3*m) : Through N (wordGhost w 2) (auxC w) := by
+  have hh : Van (reducePoly 3 ((lifted w).coeff 0)) n := by
+    rw [lifted_coeff, (differenceRow_head w).1]; exact ha
   have ht : Van (reducePoly 3 (((lifted w).shift 1).coeff 0)) m := by
     rw [shift_coeff, Nat.add_zero, lifted_coeff, (differenceRow_head w).2]; exact hb
   have he := (shifted (r := (lifted w).shift 1) (j := 0) ht hm).trans
@@ -64,6 +64,10 @@ theorem ghost_two_C (w : List 𝔽) {N m : ℕ} (hb : Van (B w) m)
   have hg := (through_int _ _).transfer he.symm
   rw [lifted_coeff] at hg
   exact hg
+
+theorem ghost_two_C (w : List 𝔽) {N m : ℕ} (hb : Van (B w) m)
+    (hn : N < 9*W w) (hm : N < 3*m) : Through N (wordGhost w 2) (auxC w) :=
+  ghost_two_C_of_van w (van_A w) hb hn hm
 
 def incoming (l : List (List 𝔽)) (S : List 𝔽) :=
   C (-S.headD 0) * A (baseWord l)^H (S.length+3)
