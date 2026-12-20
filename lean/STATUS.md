@@ -55,6 +55,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.4b | 05.4a, 05.2c, 04f | [Polynomial windows](WittCarryAtlas/Ternary/RunWindows.lean) and [gap](WittCarryAtlas/Ternary/RunBlocks.lean) | Proved for normalized ternary words |
 | 05.4c | 05.4b, 05.3c | [Digit restriction and exclusion of order three](WittCarryAtlas/Ternary/RunPowers.lean) | Proved for normalized ternary words |
 | 05.4d | 05.4b–c, 05.3c | [Signed endpoint](WittCarryAtlas/Ternary/Boundary.lean) and [digit classification](WittCarryAtlas/Ternary/BoundaryDigits.lean) | Proved, including open-interval necessity |
+| 05.5a | Polynomial arithmetic, 05.3b encoding | [Formal transfer](WittCarryAtlas/Ternary/OpposedTransfer.lean) | Proved independently of Witt comparison |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1541,14 +1542,51 @@ spacing arguments remain separate.
 | Digits | `WittCarryAtlas.Ternary.boundary_digits_iff` | Equality iff closed digit test passes | `boundary_iff`, `first_cancel_test` | Proved for Witt words |
 | Digits | `WittCarryAtlas.Ternary.narrow_interval` | Strictly between thresholds implies opposed configuration | `block_window`, `boundary_iff`, `d_gap`, `blockSign_eq` | Proved for Witt words |
 
+## Milestone 05.5 results
+
+### 05.5a · Formal labels
+
+[Linear transfer](../exploration/opposed-indices.md#a-linear-description-that-also-proves-nonvanishing).
+The first digits are $a,b$. The list of subsequent pairs is newest first.
+`middle` restores reading order and $k=1+\text{length}(l)$.
+`transferState` returns $(E,V)$ for labels $(u,t)$. Use $(1,0)$ and
+$(0,1)$ to read the two polynomials. The transformed label determinant
+is $a\det M$. Undoing the last shear bounds the second entries if both
+first polynomials vanish. This contradicts the exact determinant degree
+even **without** assuming final balance zero. Nothing here presumes the
+word interpretation.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Transfer | `WittCarryAtlas.Ternary.endDigit` | Most recent even digit | `List` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.balance` | First digit minus accumulated even digits | `List` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.middle` | Reading-order center from pairs | `List` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.validSteps` | Both entries nonzero in every pair | `List` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.increment` | Coefficient of z in the V update | `Polynomial.C` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transferState` | Two-polynomial state for arbitrary scalar labels | `increment`, `balance`, `endDigit` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.stepMatrix` | One linear update | `Matrix` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer` | Ordered product of step matrices | `stepMatrix` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.middle_spec` | Length, head, units and even-position sum | `middle`, `evenSum_append` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.middle_mu` | Multiplier agrees with balance | `middle_spec` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer_linear` | Nonzero first digit, arbitrary labels and pairs | `transfer`, `transferState` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer_det` | Determinant product recursion | `Matrix.det_mul`, `stepMatrix` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer_det_degree` | Unit digits, exact degree and nonzero determinant | `transfer_det` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer_bounds` | Degree at most pair count and both constants zero | `transferState` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.label_det` | Transformed determinant for both label initializations | `transfer_linear` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.label_nonzero` | Nonempty pair list and all units suffice | `label_det`, `transfer_bounds`, `transfer_det_degree` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.selected` | First nonzero coefficient, U before T | `Polynomial.coeff` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.selected_unique` | Unique index, family and coefficient | `selected` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.selected_exists` | Unit digits and at least one step, index between one and pair count | `label_nonzero`, `transfer_bounds` | Proved for formal labels |
+| Transfer | `WittCarryAtlas.Ternary.transfer_four` | Four-digit regressions 1212 and 1222 | `transferState` | Proved for formal labels |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1986 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 388 public theorems and 68 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1987 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 399 public theorems and 77 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3308,4 +3346,81 @@ WittCarryAtlas.Ternary.narrow_interval (w : List (ZMod 3))
   (hl : ↑(9 * WittCarryAtlas.Ternary.W w) < 8 * WittCarryAtlas.Witt.d w)
   (hu : 6 * WittCarryAtlas.Witt.d w < ↑(7 * WittCarryAtlas.Ternary.W w)) :
   WittCarryAtlas.Ternary.opposed (WittCarryAtlas.Ternary.blocks w)
+
+WittCarryAtlas.Ternary.endDigit (b : ZMod 3) : List (ZMod 3 × ZMod 3) → ZMod 3
+
+WittCarryAtlas.Ternary.balance (a b : ZMod 3) : List (ZMod 3 × ZMod 3) → ZMod 3
+
+WittCarryAtlas.Ternary.middle (a b : ZMod 3) : List (ZMod 3 × ZMod 3) → List (ZMod 3)
+
+WittCarryAtlas.Ternary.validSteps (l : List (ZMod 3 × ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.increment (a b h m u t : ZMod 3) (e v : Polynomial (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.transferState (a b u t : ZMod 3) :
+  List (ZMod 3 × ZMod 3) → Polynomial (ZMod 3) × Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.stepMatrix (a b h c m : ZMod 3) : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.transfer (a b : ZMod 3) : List (ZMod 3 × ZMod 3) → Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.middle_spec (a b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  (WittCarryAtlas.Ternary.middle a b l).length = 2 * l.length + 2 ∧
+    (WittCarryAtlas.Ternary.middle a b l).headD 0 = a ∧
+      (0 ∉ WittCarryAtlas.Ternary.middle a b l ↔ a ≠ 0 ∧ b ≠ 0 ∧ WittCarryAtlas.Ternary.validSteps l) ∧
+        a - WittCarryAtlas.Ternary.evenSum (WittCarryAtlas.Ternary.middle a b l) = WittCarryAtlas.Ternary.balance a b l
+
+WittCarryAtlas.Ternary.middle_mu (a b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  WittCarryAtlas.Ternary.mu (WittCarryAtlas.Ternary.middle a b l) = WittCarryAtlas.Ternary.balance a b l
+
+WittCarryAtlas.Ternary.transfer_linear {a : ZMod 3} (ha : a ≠ 0) (b u t : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  have p := WittCarryAtlas.Ternary.transferState a b u t l;
+  have M := WittCarryAtlas.Ternary.transfer a b l;
+  have x := Polynomial.C (t - (a - b) * u);
+  have y := Polynomial.C (-(a * u));
+  p.1 + Polynomial.C t - Polynomial.C (WittCarryAtlas.Ternary.balance a b l * u) = M 0 0 * x + M 0 1 * y ∧
+    p.2 - Polynomial.C (a * u) = M 1 0 * x + M 1 1 * y
+
+WittCarryAtlas.Ternary.transfer_det (a b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) (h c : ZMod 3) :
+  (WittCarryAtlas.Ternary.transfer a b ((h, c) :: l)).det =
+    (1 - Polynomial.C (a * WittCarryAtlas.Ternary.endDigit b l) * Polynomial.X) *
+      (WittCarryAtlas.Ternary.transfer a b l).det
+
+WittCarryAtlas.Ternary.transfer_det_degree {a b : ZMod 3} {l : List (ZMod 3 × ZMod 3)} (ha : a ≠ 0) (hb : b ≠ 0)
+  (hv : WittCarryAtlas.Ternary.validSteps l) :
+  (WittCarryAtlas.Ternary.transfer a b l).det ≠ 0 ∧ (WittCarryAtlas.Ternary.transfer a b l).det.natDegree = l.length
+
+WittCarryAtlas.Ternary.transfer_bounds (a b u t : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  have p := WittCarryAtlas.Ternary.transferState a b u t l;
+  p.1.natDegree ≤ l.length ∧ p.2.natDegree ≤ l.length ∧ p.1.coeff 0 = 0 ∧ p.2.coeff 0 = 0
+
+WittCarryAtlas.Ternary.label_det {a : ZMod 3} (ha : a ≠ 0) (b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  have p := WittCarryAtlas.Ternary.transferState a b 1 0 l;
+  have q := WittCarryAtlas.Ternary.transferState a b 0 1 l;
+  (p.1 - Polynomial.C (WittCarryAtlas.Ternary.balance a b l)) * q.2 - (q.1 + 1) * (p.2 - Polynomial.C a) =
+    Polynomial.C a * (WittCarryAtlas.Ternary.transfer a b l).det
+
+WittCarryAtlas.Ternary.label_nonzero {a b : ZMod 3} {l : List (ZMod 3 × ZMod 3)} (ha : a ≠ 0) (hb : b ≠ 0)
+  (hv : WittCarryAtlas.Ternary.validSteps l) (hn : l ≠ []) :
+  (WittCarryAtlas.Ternary.transferState a b 1 0 l).1 ≠ 0 ∨ (WittCarryAtlas.Ternary.transferState a b 0 1 l).1 ≠ 0
+
+WittCarryAtlas.Ternary.selected (g f : Polynomial (ZMod 3)) (j family : ℕ) (x : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.selected_unique {g f : Polynomial (ZMod 3)} {j k r s : ℕ} {x y : ZMod 3}
+  (h : WittCarryAtlas.Ternary.selected g f j r x) (h' : WittCarryAtlas.Ternary.selected g f k s y) :
+  j = k ∧ r = s ∧ x = y
+
+WittCarryAtlas.Ternary.selected_exists {a b : ZMod 3} {l : List (ZMod 3 × ZMod 3)} (ha : a ≠ 0) (hb : b ≠ 0)
+  (hv : WittCarryAtlas.Ternary.validSteps l) (hn : l ≠ []) :
+  ∃ j r x,
+    1 ≤ j ∧
+      j ≤ l.length ∧
+        WittCarryAtlas.Ternary.selected (WittCarryAtlas.Ternary.transferState a b 1 0 l).1
+          (WittCarryAtlas.Ternary.transferState a b 0 1 l).1 j r x
+
+WittCarryAtlas.Ternary.transfer_four :
+  (WittCarryAtlas.Ternary.transferState 1 (-1) 1 0 [(1, -1)]).1 = Polynomial.X ∧
+    (WittCarryAtlas.Ternary.transferState 1 (-1) 0 1 [(1, -1)]).1 = -Polynomial.X ∧
+      (WittCarryAtlas.Ternary.transferState 1 (-1) 1 0 [(-1, -1)]).1 = 0 ∧
+        (WittCarryAtlas.Ternary.transferState 1 (-1) 0 1 [(-1, -1)]).1 = Polynomial.X
 ```

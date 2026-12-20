@@ -57,3 +57,4 @@ import WittCarryAtlas.Ternary.RunPowers
 import WittCarryAtlas.Ternary.Boundary
 import WittCarryAtlas.Ternary.BoundaryDigits
 import WittCarryAtlas.Examples.Boundary
+import WittCarryAtlas.Ternary.OpposedTransfer
