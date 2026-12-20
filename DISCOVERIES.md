@@ -293,3 +293,7 @@ Two short growth inequalities would explain the displacement for every exponent.
 **Paper argument awaiting review.** The [two-scale calculation](exploration/growth.md) gives the unit update $(P,Q)\mapsto(3Q,P)$ before the first exceptional zero. It connects the two-digit inequality to the strict zero-rise bound in both directions and derives both from the conjectured three-digit bound. This also explains why the ratio pairs $r,3/r$ arise. The unrestricted inequalities remain open.
 
 **Finite extension.** The [gap check](exploration/growth-checks.md) gives $2d(wabc)\le9Q(w)-6$ for arbitrary length at $Q(w)\le108$, extending displacement of the selected internal powers through substituted degree 486. In the separate twelve-digit sweep 130 triples had a gap of exactly three. None of these growth findings has been added to the Lean theorem count.
+
+## The exact 9/8 boundary after 05.3
+
+**Research argument awaiting verification.** The [signed boundary calculation](exploration/run-boundary.md) keeps the contribution of two even runs separated by one zero. It gives a digit test for equality, which would force $18\mid d$. In the twelve-digit stream 79,772 of 797,161 words landed at that boundary. For `12011012` the two contributions reinforce at 72. For `12011021` they cancel and the first order is 76. The [05.4 handoff](exploration/05-4.md) separates the planned gap and digit-count theorems from these extensions.
