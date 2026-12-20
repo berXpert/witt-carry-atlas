@@ -72,3 +72,7 @@ import WittCarryAtlas.Ternary.OpposedLoops
 import WittCarryAtlas.Ternary.OpposedBases
 import WittCarryAtlas.Ternary.OpposedIndices
 import WittCarryAtlas.Ternary.PowerGap
+import WittCarryAtlas.Ternary.TriplingProduct
+import WittCarryAtlas.Ternary.TriplingStrip
+import WittCarryAtlas.Ternary.TriplingEndpoints
+import WittCarryAtlas.Ternary.ScalarTripling

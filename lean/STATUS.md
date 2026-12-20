@@ -64,6 +64,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.5c | 05.4, 05.5b | [Right neighbor](WittCarryAtlas/Ternary/OpposedRight.lean), [ratio classification](WittCarryAtlas/Ternary/OpposedRatio.lean) | Proved on genuine words |
 | 05.5d | 05.5a, 05.5c | [Returning blocks](WittCarryAtlas/Ternary/OpposedLoops.lean), [index construction](WittCarryAtlas/Ternary/OpposedIndices.lean) | Both families at every positive index |
 | 05.5 corollary | 05.4–05.5 | [Strict power gap](WittCarryAtlas/Ternary/PowerGap.lean) | Proved |
+| 06.1a | 05.1, 05.2 | [Sharp tripling](WittCarryAtlas/Ternary/ScalarTripling.lean) | Proved for scalar polynomials |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1747,14 +1748,46 @@ A first order equal to a positive power of three forces `7W < 6d`. Parity rules 
 |---|---|---|---|---|
 | 06.1 handoff | `WittCarryAtlas.Ternary.power_strict_gap` | Every ternary word with d = 3^k and k ≥ 1 | `weight_count`, `run_law`, `d_gap`, `boundary_divisibility`, `narrow_no_power` | Proved for Witt words |
 
+## Milestone 06.1 results
+
+### 06.1a · The exact scalar discrepancy
+
+For both unit signs the polynomial `triplingDelta j b` is $D_{j+2}(b,X)-D_j(b,X^3)$. Its first coefficient outside $3\mathbb Z_{(3)}$ occurs at $(9,21,27)\cdot9^m$ for $j=3m,3m+1,3m+2$ respectively. The representatives are $-1/3,-1,-1$. All are scalar comparisons, before the subtraction in the word update. `tripling_zero_digit` treats the distinct zero-digit monomials.
+
+A shorter proof of the [proposed table](../exploration/tripling.md) isolates the factors at B and 2B for $3^j=DB$, B a power of three and $3\mid D$. For $k\le3B$ the remaining product has a common first-order expansion with error divisible locally by $9D^2$. At $k=2B$, reflection $i\mapsto2B-i$ makes the ordinary linear sum negligible. This covers the skipped $18q$ in the middle class with $B=3q$. At $j=0,1$ the multiples of three are checked directly using `Nat.choose_eq_fast_choose` and kernel evaluation. No finite check substitutes for induction. The strict parity bounds and inclusive spacing bound follow from the exact endpoints.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TriplingProduct | `WittCarryAtlas.Ternary.productDelta` | Second divided difference before division by k | `scalarProduct` | Proved for scalar products |
+| TriplingProduct | `WittCarryAtlas.Ternary.productDelta_bound` | Power B, k ≤ 3B, D divisible by three | `split_product`, `reflect_sum`, `product_jet` | Proved for scalar products |
+| TriplingStrip | `WittCarryAtlas.Ternary.triplingDelta` | Upper difference minus expanded lower difference | `scalarD`, `Polynomial.expand` | Proved for scalars |
+| TriplingStrip | `WittCarryAtlas.Ternary.tripling_multiple` | Positive k ≤ 3^j, either sign | `scalarD_coeff_product`, `prod_precision` | Proved for scalars |
+| TriplingStrip | `WittCarryAtlas.Ternary.tripling_off` | Off multiples of three through 9·3^j | `scalarD_ordinary` | Proved for scalars |
+| TriplingEndpoints | `WittCarryAtlas.Ternary.productDelta_power` | D² = cB through k = 3B | `productDelta_bound`, `pow_div_negligible` | Proved for scalar products |
+| TriplingEndpoints | `WittCarryAtlas.Ternary.productDelta_middle` | B = 3D² through k = 7D² | `productDelta_bound`, `pow_div_negligible` | Proved for scalar products |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_zero` | j = 3m, representative −1/3 | `tripling_multiple`, `tripling_off`, `productDelta_power`, `scalarD_coeff_choose` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_one` | j = 3m+1, representative −1 | `tripling_multiple`, `tripling_off`, `productDelta_middle`, `scalarD_coeff_choose` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_two` | j = 3m+2, representative −1 | `tripling_multiple`, `tripling_off`, `productDelta_power` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.triplingLimit` | First failure by three-step recursion | `Nat` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_limits` | Three closed forms | `triplingLimit` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_sharp` | Agreement to the signed monomial and non-negligible endpoint | `tripling_zero`, `tripling_one`, `tripling_two`, `negligible_int` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_spacing_bound` | j ≥ 3, strict bound on first failure | `triplingLimit` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_parity_bound` | Both parity ranges, including k = 0 | `triplingLimit` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.scalar_tripling` | Every smaller cutoff, both signs | `tripling_sharp` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.scalar_spacing` | Inclusive spacing cutoff | `scalar_tripling`, `tripling_spacing_bound` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.scalar_initial_two` | Through degree 12 | `scalar_tripling` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.scalar_parity` | Strict even and odd divisibility windows | `scalar_tripling`, `tripling_parity_bound` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_zero_digit` | Zero digit through first failure, exact rational coefficient | `scalarD_zero_digit` | Proved for scalars |
+| ScalarTripling | `WittCarryAtlas.Ternary.tripling_zero_digit_sharp` | Non-negligible zero-digit endpoint | `tripling_zero_digit`, `negligible_int` | Proved for scalars |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2002 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 496 public theorems and 104 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2006 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 514 public theorems and 107 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4154,4 +4187,89 @@ WittCarryAtlas.Ternary.all_ratios {j r : ℕ} (hj : 0 < j) (hr : r = 1 ∨ r = 2
 
 WittCarryAtlas.Ternary.power_strict_gap (w : List (ZMod 3)) (k : ℕ) (hk : 1 ≤ k)
   (hd : WittCarryAtlas.Witt.d w = ↑(3 ^ k)) : ↑(7 * WittCarryAtlas.Ternary.W w) < 6 * WittCarryAtlas.Witt.d w
+
+WittCarryAtlas.Ternary.productDelta (N k : ℕ) : ℚ
+
+WittCarryAtlas.Ternary.productDelta_bound {B D k : ℕ} (hB : ∃ a, B = 3 ^ a) (hk : k ≤ 3 * B) (hD : 3 ∣ D) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt 3,
+    WittCarryAtlas.Ternary.productDelta (D * B) k =
+      ↑D ^ 2 * ((if 2 * B < k then 8 else 0) + (if B < k ∧ k < 2 * B then 3 else 9) * z)
+
+WittCarryAtlas.Ternary.triplingDelta (j : ℕ) (b : ℤ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.tripling_multiple {k j : ℕ} {b : ℤ} (hb : b = 1 ∨ b = -1) (hk : 0 < k) (hle : k ≤ 3 ^ j) :
+  (WittCarryAtlas.Ternary.triplingDelta j b).coeff (3 * k) -
+      (-↑b) ^ (k - 1) * (WittCarryAtlas.Ternary.productDelta (3 ^ j) k / ↑k) ∈
+    WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.tripling_off {k j : ℕ} {b : ℤ} (hb : b = 1 ∨ b = -1) (hn : ¬3 ∣ k) (hk : k ≤ 9 * 3 ^ j) :
+  (WittCarryAtlas.Ternary.triplingDelta j b).coeff k ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.productDelta_power {B D k c : ℕ} (hB : ∃ a, B = 3 ^ a) (hk : 0 < k) (ht : k ≤ 3 * B) (hD : 3 ∣ D)
+  (he : D ^ 2 = c * B) :
+  (WittCarryAtlas.Ternary.productDelta (D * B) k / ↑k - if k = 3 * B then 8 * ↑c / 3 else 0) ∈
+    WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.productDelta_middle {D k : ℕ} (hD : 3 ∣ D) (hd : ∃ t, D = 3 ^ t) (hk : 0 < k)
+  (ht : k ≤ 7 * D ^ 2) :
+  (WittCarryAtlas.Ternary.productDelta (D * (3 * D ^ 2)) k / ↑k - if k = 7 * D ^ 2 then 8 / 7 else 0) ∈
+    WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.tripling_zero {b : ℤ} (hb : b = 1 ∨ b = -1) (m : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (9 * 9 ^ m) (WittCarryAtlas.Ternary.triplingDelta (3 * m) b)
+    (Polynomial.C (-1 / 3) * Polynomial.X ^ (9 * 9 ^ m))
+
+WittCarryAtlas.Ternary.tripling_one {b : ℤ} (hb : b = 1 ∨ b = -1) (m : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (21 * 9 ^ m) (WittCarryAtlas.Ternary.triplingDelta (3 * m + 1) b)
+    (Polynomial.C (-1) * Polynomial.X ^ (21 * 9 ^ m))
+
+WittCarryAtlas.Ternary.tripling_two {b : ℤ} (hb : b = 1 ∨ b = -1) (m : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (27 * 9 ^ m) (WittCarryAtlas.Ternary.triplingDelta (3 * m + 2) b)
+    (Polynomial.C (-1) * Polynomial.X ^ (27 * 9 ^ m))
+
+WittCarryAtlas.Ternary.triplingLimit : ℕ → ℕ
+
+WittCarryAtlas.Ternary.tripling_limits (m : ℕ) :
+  WittCarryAtlas.Ternary.triplingLimit (3 * m) = 9 * 9 ^ m ∧
+    WittCarryAtlas.Ternary.triplingLimit (3 * m + 1) = 21 * 9 ^ m ∧
+      WittCarryAtlas.Ternary.triplingLimit (3 * m + 2) = 27 * 9 ^ m
+
+WittCarryAtlas.Ternary.tripling_sharp {b : ℤ} (hb : b = 1 ∨ b = -1) (j : ℕ) :
+  have c := if j % 3 = 0 then -1 / 3 else -1;
+  WittCarryAtlas.Witt.AgreeThrough 3 (WittCarryAtlas.Ternary.triplingLimit j) (WittCarryAtlas.Ternary.triplingDelta j b)
+      (Polynomial.C c * Polynomial.X ^ WittCarryAtlas.Ternary.triplingLimit j) ∧
+    (WittCarryAtlas.Ternary.triplingDelta j b).coeff (WittCarryAtlas.Ternary.triplingLimit j) ∉
+      WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.tripling_spacing_bound {j : ℕ} (hj : 3 ≤ j) :
+  3 * 2 ^ (j + 1) < WittCarryAtlas.Ternary.triplingLimit j
+
+WittCarryAtlas.Ternary.tripling_parity_bound (k : ℕ) :
+  9 * 3 ^ k ≤ WittCarryAtlas.Ternary.triplingLimit (2 * k) ∧
+    18 * 3 ^ k ≤ WittCarryAtlas.Ternary.triplingLimit (2 * k + 1)
+
+WittCarryAtlas.Ternary.scalar_tripling {j : ℕ} {b : ℤ} (hb : b = 1 ∨ b = -1) {N : ℕ}
+  (h : N < WittCarryAtlas.Ternary.triplingLimit j) :
+  WittCarryAtlas.Witt.AgreeThrough 3 N (WittCarryAtlas.Ternary.scalarD (j + 2) b)
+    ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD j b))
+
+WittCarryAtlas.Ternary.scalar_spacing {j : ℕ} {b : ℤ} (hb : b = 1 ∨ b = -1) (hj : 3 ≤ j) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (3 * 2 ^ (j + 1)) (WittCarryAtlas.Ternary.scalarD (j + 2) b)
+    ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD j b))
+
+WittCarryAtlas.Ternary.scalar_initial_two {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  WittCarryAtlas.Witt.AgreeThrough 3 12 (WittCarryAtlas.Ternary.scalarD 4 b)
+    ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD 2 b))
+
+WittCarryAtlas.Ternary.scalar_parity {b : ℤ} (hb : b = 1 ∨ b = -1) (k : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (9 * 3 ^ k - 1) (WittCarryAtlas.Ternary.scalarD (2 * k + 2) b)
+      ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD (2 * k) b)) ∧
+    WittCarryAtlas.Witt.AgreeThrough 3 (18 * 3 ^ k - 1) (WittCarryAtlas.Ternary.scalarD (2 * k + 1 + 2) b)
+      ((Polynomial.expand ℚ 3) (WittCarryAtlas.Ternary.scalarD (2 * k + 1) b))
+
+WittCarryAtlas.Ternary.tripling_zero_digit (j : ℕ) {i : ℕ} (hi : i ≤ 3 ^ (j + 1)) :
+  (WittCarryAtlas.Ternary.triplingDelta j 0).coeff i = if i = 3 ^ (j + 1) then (3 ^ j)⁻¹ else 0
+
+WittCarryAtlas.Ternary.tripling_zero_digit_sharp (j : ℕ) :
+  (WittCarryAtlas.Ternary.triplingDelta j 0).coeff (3 ^ (j + 1)) ∉ WittCarryAtlas.Witt.negligible 3
 ```
