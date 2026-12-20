@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.4 handoff](exploration/05-4.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.5 handoff](exploration/05-5.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -21,8 +21,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 05.2 | Both ternary scalar cutoffs and the exact second surviving exponents hold for either sign, including the exception at $r=2$. | [Boundary](lean/WittCarryAtlas/Ternary/ScalarCoefficients.lean) · [Sharp bounds](lean/WittCarryAtlas/Ternary/ScalarBounds.lean) |
 | 05.3 | The signed run coefficient and both cancellation equivalences hold for every normalized ternary word. The induction controls every normalized difference ghost. | [Run law](lean/WittCarryAtlas/Ternary/RunLaw.lean) · [Internal powers](lean/WittCarryAtlas/Ternary/InternalPower.lean) |
 | 05.4 | Strict rise implies $8d\ge9W$. The exact signed digit test classifies equality. Positive powers of three require at most $2k-2$ nonzero digits for exponent $k$. | [Gap](lean/WittCarryAtlas/Ternary/RunBlocks.lean) · [Powers](lean/WittCarryAtlas/Ternary/RunPowers.lean) · [Boundary](lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) |
+| 05.5 | The narrow interval consists exactly of long opposed words. Both ratio families occur at every positive index. All orders there are even. | [Comparison](lean/WittCarryAtlas/Ternary/OpposedOrders.lean) · [Classification](lean/WittCarryAtlas/Ternary/OpposedRatio.lean) · [Construction](lean/WittCarryAtlas/Ternary/OpposedIndices.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 388 public theorems and 68 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 495 public theorems and 104 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -326,17 +327,17 @@ digit of the cancelled run. A second cancellation can give equality
 only when it forms an eligible pair with the first. A third precludes it.
 Every word strictly between $9W/8$ and $7W/6$ must have exactly one
 cancellation and the two opposing contributions. The converse fails
-in the independent computation for `12011021`.
+for `12011021`, whose cancelled center has only two digits.
 
 | Word | W | Endpoint residue | Lean conclusion | Computed d |
 |---|---:|---:|---|---:|
 | `11011` | 16 | −1 | $d=18$ | 18 |
 | `11012` | 16 | −1 | $d=18$ | 18 |
 | `12011012` | 64 | +1 | $d=72$ | 72 |
-| `12011021` | 64 | 0 | $d>72$ | 76 |
+| `12011021` | 64 | 0 | $d=76$ | 76 |
 
 **Independent checks.** The [regressions](lean/WittCarryAtlas/Examples/Boundary.lean)
-establish the Lean column. Integer ghost calculations give the final column.
+establish the endpoint tests. [`order_12011021`](lean/WittCarryAtlas/Ternary/OpposedRatio.lean) gives the exact last order and sign +1. Integer ghost calculations give the final column.
 The new twelve-digit sweep reproduced 79,772 equality cases in 797,161
 words. Of 1,404 opposed cases, 224 landed strictly inside the interval.
 All 9,841 polynomial windows through length eight and all 1,404 opposed
@@ -345,10 +346,18 @@ the proof.
 
 ## What survives after the two contributions cancel?
 
-**Research argument awaiting verification.** The [middle-run calculation](exploration/opposed.md) predicts $19/16$ for an opposed word with a two-digit cancelled run. Longer cancelled runs give $37/32-1/(16f3^j)$ for $f=1$ or $2$ and $j\ge1$. Two repeated blocks approach the limit. Under the preceding reduction this would exclude a power of three throughout $9W/8<d<7W/6$.
+**Proved in [05.5a–c](lean/STATUS.md#milestone-055-results).** The [middle-run calculation](exploration/opposed.md) gives $19/16$ for an opposed word with a two-digit cancelled run. Opposition with a cancelled run of length at least four is equivalent to $9W/8<d<7W/6$. In this interval
+$$
+\frac dW=\frac{37}{32}-\frac{1}{16 f\,3^j},\qquad f\in\{1,2\},\quad j\ge1.
+$$
+The three even blocks supply a common even factor in the order and weight. This excludes every power of three in the open interval. The unrestricted exclusion remains open.
 
-**Independent checks.** All 1,404 opposed words through length twelve matched in order and initial sign. The [224 words in the open interval](exploration/opposed-224.csv) split 116, 104 and 4 across three ratios. An additional length-twenty example agreed at degree 53,944. No Lean results were changed.
+**What the comparison needs.** The [determinant proof](lean/WittCarryAtlas/Ternary/OpposedTransfer.lean) works even before imposing final balance zero. The word interpretation uses the cancellation and surrounding survival conditions. [`center_first`](lean/WittCarryAtlas/Ternary/OpposedOrders.lean) separates the incoming power from the first correction. The short case must retain degree $7P/2$ in the second response after the left separator, for left weight $P$. The raised input yields a [strict $59/48$ window](lean/WittCarryAtlas/Ternary/OpposedRight.lean), enough to retain the short result at $19/16$. The subsequent crossing bound is $81/64$.
+
+**Independent checks.** All 1,404 opposed words through length twelve matched in order and initial sign. The [224 words in the open interval](exploration/opposed-224.csv) split 116, 104 and 4 across three ratios. An additional length-twenty example agreed at degree 53,944.
 
 ## Where indices four and five appear
 
-**Paper result for the recurrence.** The [index search and construction](exploration/opposed-indices.md) give both choices of $f$ at every positive index $j$. The shortest middle runs for indices four and five have 20 and 24 digits, respectively, in the finite search. A linear change of state removes the two inhomogeneous terms. Returning blocks and matrix commutators then construct any desired index. The [proposed 05.5 assignment](exploration/05-5.md) targets the missing comparison with genuine Witt responses. The large first orders predicted by the short representatives have not been expanded directly.
+**Proved in [05.5d](lean/WittCarryAtlas/Ternary/OpposedIndices.lean).** The [returning blocks](exploration/opposed-indices.md) and matrix commutators realize both choices of $f$ at every positive $j$. Lean proves the needed congruences by exhibiting polynomial matrix remainders. Forward powers supply inverses to finite precision. Inserting the resulting center in `12 0 C 0 21` gives an actual Witt word with first coefficient $-1$ for $f=1$ and $+1$ for $f=2$.
+
+**Finite search.** The shortest centers reported at indices four and five have 20 and 24 digits, respectively. The general construction proves existence. It gives no minimality guarantee and does not require expanding millions of Witt coefficients.

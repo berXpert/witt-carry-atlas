@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–05.4 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–05.5 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -12,9 +12,9 @@ The ternary discrepancy studies follow the [third](exploration/descending.md), [
 
 The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below. The [growth argument](exploration/growth.md) relates exact tripling to the exceptional zero question. The [new calculation](exploration/growth-checks.md) tests the three-degree gap at arbitrary length through scale 108.
 
-The [opposed contributions study](exploration/opposed.md) explains the 224 words between $9W/8$ and $7W/6$ and proposes two sequences approaching $37/32$ in the ratio $d/W$.
+[05.5](lean/STATUS.md#milestone-055-results) proves the [opposed contributions criterion](exploration/opposed.md) on genuine words. In $9W/8<d<7W/6$ every d is even and $d/W=37/32-1/(16f3^j)$ with $f=1,2$ and $j\ge1$.
 
-The [index construction](exploration/opposed-indices.md) gives both families at every positive index in the formal recurrence. The [proposed 05.5 assignment](exploration/05-5.md) separates this algebra from the comparison with actual Witt words.
+The [index construction](exploration/opposed-indices.md) realizes both families at every positive index. The [handoff](exploration/05-5.md) records how the formal labels and the genuine word coefficients were related.
 
 ## 1. From families to carry rules
 

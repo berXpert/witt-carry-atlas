@@ -28,6 +28,10 @@ ghost index. Tracked internal powers are displaced when $2d<3W$.
 Milestone 05.4 proves the quantitative gap, the exact signed boundary
 test and the nonzero digit restriction for powers of three. It also
 proves a necessary condition for $9W/8<d<7W/6$.
+Milestone 05.5 proves the converse with a cancelled center of length
+at least four, the signed first term and both exact ratio families.
+Every positive index occurs in each family on genuine words. Every
+order in the open interval is even.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -40,6 +44,7 @@ Lake command fetches the locked packages and the requested mathlib cache.
 cd lean
 lake exe cache get Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Finite.Basic \
   Mathlib.RingTheory.WittVector.Domain Mathlib.RingTheory.WittVector.InitTail \
+  Mathlib.LinearAlgebra.Matrix.CharP Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Tactic.FinCases \
   Mathlib.RingTheory.WittVector.Teichmuller Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination
 lake build
 lake env lean Audit.lean
@@ -112,6 +117,12 @@ open Polynomial WittCarryAtlas
 #check Ternary.repeat_gt_iff
 #check Ternary.symmetry_from_predecessor
 #check Examples.neither_1110
+#check Ternary.selected_exists
+#check Ternary.center_first
+#check Ternary.opposed_ratio
+#check Ternary.narrow_iff
+#check Ternary.narrow_no_power
+#check Ternary.all_ratios
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩

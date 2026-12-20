@@ -1,6 +1,10 @@
 # Verification status
 
-**[05.4 is proved](#milestone-054-results)** for normalized ternary Witt words.
+**[05.5 is proved](#milestone-055-results)** for normalized ternary Witt words.
+The interval $9W/8<d<7W/6$ is equivalent to opposition with a cancelled
+center of length at least four. Every order there is even. The possible
+ratios are exactly $37/32-1/(16f3^j)$ for $f\in\{1,2\}$ and $j\ge1$.
+[05.4](#milestone-054-results) gives the preceding boundary results.
 Strict rise forces $8d\ge9W$. Equality is classified by digits and forces
 $18\mid d$. A putative order $3^k$ for $k\ge1$ requires $k\ge2$ and
 at most $2k-2$ nonzero digits. [05.3](#milestone-053-results)
@@ -58,6 +62,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.5a | Polynomial arithmetic, 05.3b encoding | [Formal transfer](WittCarryAtlas/Ternary/OpposedTransfer.lean) | Proved independently of Witt comparison |
 | 05.5b | 05.1–05.5a | [Wider windows](WittCarryAtlas/Ternary/OpposedWindows.lean), [center orders](WittCarryAtlas/Ternary/OpposedOrders.lean) | Proved on genuine words |
 | 05.5c | 05.4, 05.5b | [Right neighbor](WittCarryAtlas/Ternary/OpposedRight.lean), [ratio classification](WittCarryAtlas/Ternary/OpposedRatio.lean) | Proved on genuine words |
+| 05.5d | 05.5a, 05.5c | [Returning blocks](WittCarryAtlas/Ternary/OpposedLoops.lean), [index construction](WittCarryAtlas/Ternary/OpposedIndices.lean) | Both families at every positive index |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1509,7 +1514,7 @@ $9W/8<d<7W/6$. There is exactly one cancellation with both neighbors
 eligible and $\mu(R)=b(S)$. No converse is asserted.
 [Kernel regressions](WittCarryAtlas/Examples/Boundary.lean) check `11011`,
 `11012`, `12011012` and `12011021`. Only the last has zero endpoint
-coefficient, giving $d>72$. Its exact order 76 is experimental here.
+coefficient, giving $d>72$. The [05.5 proof](#milestone-055-results) gives order 76 and sign +1.
 
 All requested and optional 05.4 results are complete. The unrestricted
 exclusion of powers of three, the growth conjectures and the later
@@ -1672,13 +1677,13 @@ The ghost comparison keeps the full split responses below relative 3/2 (odd) or 
 
 The original 05.4 window statements remain available. The common even-split proof now also takes an input order bound m with `3m ≤ 4W`. Its two cutoffs are `4N < 5WH` and `6N < (4W+3m)H`. After cancellation and for input weight at least four, rounding m up from `9W/8` gives the strict `59/48` window. The late crossing cutoff is `81/64`. The incoming powers agree **through** the degree `19W/16` of the short result.
 
-`opposed_ratio` uses a valid block decomposition closed by a final zero. The left side through S survives, S and R are positive even, the intervening center is balanced, `mu R = a` equals its head, and all subsequent blocks survive. For the survivor (r,j,x) of 05.5b and `q=3^digs.length`, there is a positive even k with `W=32qk` and `d=(27q+correctionSize)k`. The low coefficient through R is a for a short center, `-a·head(S)·x` for r=1, or `a·x` for r=2. Each later nonempty run replaces this by its multiplier. Empty runs preserve it. The closing zero can be removed.
+`opposed_ratio` uses a valid block decomposition closed by a final zero. The left side through S survives, S and R are positive even, the intervening center is balanced, `mu R = a` equals the center’s first digit, and all subsequent blocks survive. For the survivor (r,j,x) of 05.5b and `q=3^digs.length`, there is a positive even k with `W=32qk` and `d=(27q+correctionSize)k`. The low coefficient through R is a for a short center, `-a·head(S)·x` for r=1, or `a·x` for r=2. Each later nonempty run replaces this by its multiplier. Empty runs preserve it. The closing zero can be removed.
 
 `opposed_cases` classifies each witness separately, avoiding any uniqueness assumption. Short centers give `16d=19W`. Longer centers give `32·3^j d=(37·3^j−2/r)W` with `r∈{1,2}` and `1≤j≤digs.length`, strictly inside the interval. `narrow_iff` and `narrow_no_power` apply to **all** ternary words, including empty and all-zero words. Natural-number equations use the finite trailing degree identified with d in 04f.
 
 | Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
 |---|---|---|---|---|
-| RunWindows | `WittCarryAtlas.Ternary.ghost_even_window_gain` | Even totals with an additional input order bound | `ghost_odd_window`, `square_frobenius_window` | Proved |
+| RunWindows | `WittCarryAtlas.Ternary.ghost_even_window_gain` | Even totals with an additional input order bound | `ghost_odd_window`, `square_gain` | Proved |
 | RunBlocks | `WittCarryAtlas.Ternary.ghost_crossing_wide` | Incoming row below relative 3/2 | `ghost_after_zero`, `ghost_odd_window`, `ghost_shift_gap` | Proved |
 | Right | `WittCarryAtlas.Ternary.cancelled_bound` | Cancelled valid blocks, rounded lower bound | `blockSign_eq`, `d_gap` | Proved |
 | Right | `WittCarryAtlas.Ternary.raised_window` | Cancelled valid prefix of weight ≥4, nonempty unit block | `ghost_even_window_gain`, `ghost_crossing_wide` | Proved |
@@ -1710,14 +1715,37 @@ The original 05.4 window statements remain available. The common even-split proo
 | Ratio | `WittCarryAtlas.Ternary.flanked` | Unit balanced center between 12 and 21 | `opposed_ratio` | Proved |
 | Ratio | `WittCarryAtlas.Ternary.order_12011021` | First term at 76 with coefficient +1 | `flanked` | Proved |
 
+### 05.5d · Construction of every index
+
+`near j P Q` retains a polynomial matrix witness to `P−Q = X^j R`. This implements congruence entrywise without choosing representatives in a quotient ring. Starting at (balance, last digit) = (0,1), returning blocks are closed under multiplication in the stored pair order. At precision n the forward power `P^(3^n−1)` supplies the required inverse whenever P agrees with the identity modulo X. This uniform choice favors a short proof over short words. The computational checker uses fewer repetitions.
+
+The seeds in reading order are `111111`, `111121` and `1111111211`. Lean checks each full transfer with an explicit polynomial remainder. Balanced splits of j and the three matrix brackets give `returning_all`. The readout from H or K, with initial digits `11`, selects the desired family with label coefficient +1. `all_ratios` then uses `flanked` and `long_ratio` on genuine words with outer runs `12` and `21`. Its witnesses have low coefficient −1 for r=1 and +1 for r=2. Together with `narrow_classification` this proves both inclusions for the set of ratios. Minimal lengths and the general exclusion of powers outside this interval remain separate.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Loops | `WittCarryAtlas.Ternary.returning` | Transfer of a unit list returning to (0,1) | `balance`, `endDigit`, `transfer` | Proved |
+| Loops | `WittCarryAtlas.Ternary.returning.mul` | Concatenation in stored order | `returning` | Proved |
+| Loops | `WittCarryAtlas.Ternary.returning.pow` | Forward repetition including zero copies | `returning.mul` | Proved |
+| Loops | `WittCarryAtlas.Ternary.near` | Polynomial matrix congruence with remainder | `Matrix` | Proved |
+| Loops | `WittCarryAtlas.Ternary.returning.inverse` | Identity modulo X, arbitrary requested precision | `returning.pow`, `add_pow_char_pow_of_commute` | Proved |
+| Loops | `WittCarryAtlas.Ternary.realizes` | A prescribed first matrix term | `returning`, `near` | Proved |
+| Loops | `WittCarryAtlas.Ternary.returning_bracket` | Two positive indices add under the commutator | `returning.inverse`, `returning.mul` | Proved |
+| Bases | `WittCarryAtlas.Ternary.loopH` | Diagonal seed coefficient | `Matrix` | Proved |
+| Bases | `WittCarryAtlas.Ternary.loopK` | Skew seed coefficient | `Matrix` | Proved |
+| Bases | `WittCarryAtlas.Ternary.loopJ` | Symmetric seed coefficient | `Matrix` | Proved |
+| Bases | `WittCarryAtlas.Ternary.returning_all` | Three returning matrices for each positive index | `stepMatrix`, `returning_bracket` | Proved |
+| Indices | `WittCarryAtlas.Ternary.returning_readout` | Balanced center starting with 11, through the specified index | `transfer_linear`, `coeff_X_pow_mul'` | Proved |
+| Indices | `WittCarryAtlas.Ternary.all_survivors` | Both families, every positive index, label +1 | `returning_all`, `returning_readout`, `selected_unique`, `selected_exists` | Proved |
+| Indices | `WittCarryAtlas.Ternary.all_ratios` | Every index and family on actual words, including sign | `all_survivors`, `flanked`, `long_ratio` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1997 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 487 public theorems and 98 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2001 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 495 public theorems and 104 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -1731,6 +1759,8 @@ The original 05.4 window statements remain available. The common even-split proo
 | `python3 exploration/internal_powers.py` and `power_boundary.py` with GMP for the latter | 1,448 augmented graph states, both local checks, the boundary family through j=9 and both continuation sets passed. Finite evidence only. |
 | `python3 exploration/run_boundary.py` | All 1,093 default windows passed. With `--stream` from `power_tree 12 7` and `--window-depth 8`, 797,161 orders, 9,841 short windows and 1,404 opposed windows passed. The window samples overlap. |
 | `python3 exploration/growth_checks.py` with the same stream | Scalar tests through index 10 and 797,148 three-step checks passed. Graph tests reported overflow separately. These finite checks supply no proof assumptions. |
+| `python3 exploration/opposed_indices.py --limit 20` | All three matrix constructions through index 20, full recurrence through index 5 and four short representatives passed. |
+| [Opposed checks](../exploration/opposed.md#verification-and-scope) with GMP, `--depth 12 --centers 4 --extra --large --formal 9` | All 1,404 opposed words matched in degree and sign. The 224 interval rows reproduced the tracked CSV byte for byte. The extra and large cases passed. The recurrence sweep reached center length 18. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -4061,4 +4091,55 @@ WittCarryAtlas.Ternary.ghost_crossing_wide {R : List (ZMod 3)} {l : List (List (
     2 * N < 3 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length)) :
   WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l) R.length)
     (WittCarryAtlas.Ternary.crossing R l)
+
+WittCarryAtlas.Ternary.returning (P : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.returning.mul {P Q : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))}
+  (hp : WittCarryAtlas.Ternary.returning P) (hq : WittCarryAtlas.Ternary.returning Q) :
+  WittCarryAtlas.Ternary.returning (P * Q)
+
+WittCarryAtlas.Ternary.returning.pow {P : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))}
+  (hp : WittCarryAtlas.Ternary.returning P) (n : ℕ) : WittCarryAtlas.Ternary.returning (P ^ n)
+
+WittCarryAtlas.Ternary.near (j : ℕ) (P Q : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.returning.inverse {P : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))}
+  (hp : WittCarryAtlas.Ternary.returning P) (h : WittCarryAtlas.Ternary.near 1 P 1) (j : ℕ) :
+  ∃ Q, WittCarryAtlas.Ternary.returning Q ∧ WittCarryAtlas.Ternary.near 1 Q 1 ∧ WittCarryAtlas.Ternary.near j (P * Q) 1
+
+WittCarryAtlas.Ternary.realizes (j : ℕ) (L : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.returning_bracket {A B : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))} {s t : ℕ} (hs : 0 < s)
+  (ht : 0 < t) (ha : WittCarryAtlas.Ternary.realizes s A) (hb : WittCarryAtlas.Ternary.realizes t B) :
+  WittCarryAtlas.Ternary.realizes (s + t) (A * B - B * A)
+
+WittCarryAtlas.Ternary.loopH : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.loopK : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.loopJ : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.returning_all (j : ℕ) (hj : 0 < j) :
+  WittCarryAtlas.Ternary.realizes j WittCarryAtlas.Ternary.loopH ∧
+    WittCarryAtlas.Ternary.realizes j WittCarryAtlas.Ternary.loopK ∧
+      WittCarryAtlas.Ternary.realizes j WittCarryAtlas.Ternary.loopJ
+
+WittCarryAtlas.Ternary.returning_readout {j : ℕ} {l : List (ZMod 3 × ZMod 3)}
+  {L : Matrix (Fin 2) (Fin 2) (Polynomial (ZMod 3))} (hc : WittCarryAtlas.Ternary.balance 1 1 l = 0)
+  (h : WittCarryAtlas.Ternary.near (j + 1) (WittCarryAtlas.Ternary.transfer 1 1 l) (1 + Polynomial.X ^ j • L)) (i : ℕ)
+  (hi : i ≤ j) :
+  ((WittCarryAtlas.Ternary.transferState 1 1 1 0 l).1.coeff i = if i = j then -(L 0 1).coeff 0 else 0) ∧
+    (WittCarryAtlas.Ternary.transferState 1 1 0 1 l).1.coeff i = if i = j then (L 0 0).coeff 0 else 0
+
+WittCarryAtlas.Ternary.all_survivors {j r : ℕ} (hj : 0 < j) (hr : r = 1 ∨ r = 2) :
+  ∃ l,
+    WittCarryAtlas.Ternary.validSteps l ∧
+      WittCarryAtlas.Ternary.balance 1 1 l = 0 ∧
+        WittCarryAtlas.Ternary.endDigit 1 l = 1 ∧ l ≠ [] ∧ WittCarryAtlas.Ternary.survivor 1 1 l r j 1
+
+WittCarryAtlas.Ternary.all_ratios {j r : ℕ} (hj : 0 < j) (hr : r = 1 ∨ r = 2) :
+  ∃ w,
+    WittCarryAtlas.Ternary.narrow w ∧
+      WittCarryAtlas.Ternary.familyRatio w r j ∧
+        (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Witt.A w).natTrailingDegree = if r = 1 then -1 else 1
 ```

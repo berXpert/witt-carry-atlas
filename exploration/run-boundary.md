@@ -94,7 +94,7 @@ The [checker](run_boundary.py) implements the table and the signed fold separate
 
 Of the 1,404 opposed cases, 224 landed strictly between the bounds. For instance `001201212021` has $W=192$ and $216<218<224$. The polynomial comparison was checked through length eight (9,841 words) and separately on the opposed cases in the larger stream. The samples overlap.
 
-The [follow-up](opposed.md) derives the next degree for all 1,404 opposed cases and proposes an arbitrary-length criterion.
+The [follow-up](opposed.md) derives the next degree for all 1,404 opposed cases and proves the [arbitrary-length criterion](../lean/STATUS.md#milestone-055-results).
 
 From the repository root, with assertions enabled, run
 

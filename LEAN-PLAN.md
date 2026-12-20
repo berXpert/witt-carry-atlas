@@ -104,6 +104,7 @@ Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancel
 2. [05.2 verified](lean/STATUS.md#milestone-052-results), including the [required scalar cutoffs](exploration/05-2.md), odd cancellation and [sharp second exponents](exploration/scalar-bounds.md).
 3. [05.3 verified](lean/STATUS.md#milestone-053-results). The [handoff](exploration/05-3.md) covers substitution, maximal runs, the signed coefficient at W and the exact cancellation criterion. The proof also covers all normalized difference ghosts and the optional displacement test under $2d<3W$.
 4. [05.4 verified](lean/STATUS.md#milestone-054-results). The [handoff](exploration/05-4.md) and [signed boundary classification](exploration/run-boundary.md) are complete, including the stronger polynomial windows, the narrow-interval necessity and the exclusion of order three. The digit-count restriction alone does not exclude every power.
+5. [05.5 verified](lean/STATUS.md#milestone-055-results). The [opposed-word comparison](exploration/opposed.md) and [all-index construction](exploration/opposed-indices.md) identify the exact ratios inside $9W/8<d<7W/6$ and exclude powers of three there. See the [handoff](exploration/05-5.md).
 
 ### 06 · Cancellation spacing and zeros
 

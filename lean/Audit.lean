@@ -633,3 +633,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.order_12011021
 #print axioms WittCarryAtlas.Ternary.ghost_even_window_gain
 #print axioms WittCarryAtlas.Ternary.ghost_crossing_wide
+#print axioms WittCarryAtlas.Ternary.returning
+#print axioms WittCarryAtlas.Ternary.returning.mul
+#print axioms WittCarryAtlas.Ternary.returning.pow
+#print axioms WittCarryAtlas.Ternary.near
+#print axioms WittCarryAtlas.Ternary.returning.inverse
+#print axioms WittCarryAtlas.Ternary.realizes
+#print axioms WittCarryAtlas.Ternary.returning_bracket
+#print axioms WittCarryAtlas.Ternary.loopH
+#print axioms WittCarryAtlas.Ternary.loopK
+#print axioms WittCarryAtlas.Ternary.loopJ
+#print axioms WittCarryAtlas.Ternary.returning_all
+#print axioms WittCarryAtlas.Ternary.returning_readout
+#print axioms WittCarryAtlas.Ternary.all_survivors
+#print axioms WittCarryAtlas.Ternary.all_ratios

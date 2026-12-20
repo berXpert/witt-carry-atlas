@@ -2,7 +2,7 @@
 
 [Previous calculation](run-boundary.md) · [All 224 words](opposed-224.csv) · [Checker](opposed.py) · [Lean status](../lean/STATUS.md)
 
-**Research argument, pending review and formalization.** This builds on the polynomial windows in the previous calculation. The [05.4 Lean theorem](../lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) now proves the reduction to opposed contributions. The refined converse and formulas below await formalization. See the [05.5 handoff](05-5.md). Ratios here are $d/W$, distinct from the earlier $e/d$ families.
+**Verified in [05.5](../lean/STATUS.md#milestone-055-results).** The [05.4 reduction](../lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) and [05.5 comparison](../lean/WittCarryAtlas/Ternary/OpposedRatio.lean) prove the refined converse, orders and signs on genuine ternary Witt words. The ratios here are $d/W$. The earlier ratio families concern $e/d$.
 
 ## What distinguishes the 224 words?
 
@@ -28,16 +28,16 @@ The last three rows make up the 224. Of these, 176 have middle length four and 4
 
 For middle length four the first two and last digits are forced up to exchanging the two signs. When the third digit agrees with the first, the ratio is $109/96$. Otherwise it is $55/48$.
 
-## Proposed general result
+## General result
 
 For $k=1$ the ratio is $19/16$. For $k\ge2$ it is
 $$
 \boxed{\displaystyle \frac dW=\frac{37}{32}-\frac{1}{16 f\,3^j}},
 \qquad f\in\{1,2\},\quad 1\le j\le k-1 .
 $$
-The calculation below selects exactly one pair from the middle digits. The displayed list is a necessary set of possibilities. The [index construction](opposed-indices.md) realizes every index in the polynomial recurrence. Its word interpretation still needs the comparison below.
+The calculation below selects exactly one pair from the middle digits. The [index construction](opposed-indices.md) realizes both families at every positive index on genuine words as the center varies.
 
-Together with the preceding reduction, this would give the word-level criterion
+Together with the preceding reduction, this gives the word-level criterion
 $$
 9W/8<d<7W/6\quad\Longleftrightarrow\quad
 \text{opposed, with }|C|\ge4.
@@ -46,7 +46,7 @@ It leaves no orders in $(9W/8,109W/96)$ or $[37W/32,7W/6)$. Two explicit sequenc
 
 ### Consequence for powers of three
 
-Three even runs supply $64\cdot3^{k-1}\mid W$. For $k\ge2$ the numerator over $32\cdot3^j$ is $37\cdot3^j-2/f$. Thus $d$ is even. In fact it has a prime factor at least five. For $f=1$ the numerator is odd, bigger than one and coprime to three. For $f=2$ it is 6 or 4 modulo 8, bigger than four and coprime to three. For $k=1$ the factor 19 survives. In particular the open interval above cannot supply a power of three. The earlier argument at the endpoint $9W/8$ gives $18\mid d$. Larger cancellation jumps remain open.
+Three even runs supply $64\cdot3^{k-1}\mid W$. For $k\ge2$ the numerator over $32\cdot3^j$ is $37\cdot3^j-2/f$. Thus $d$ is even. A further paper consequence, beyond the formal parity result, is that it has a prime factor at least five. For $f=1$ the numerator is odd, bigger than one and coprime to three. For $f=2$ it is 6 or 4 modulo 8, bigger than four and coprime to three. For $k=1$ the factor 19 survives. In particular the open interval above cannot supply a power of three. The earlier argument at the endpoint $9W/8$ gives $18\mid d$. Larger cancellation jumps remain open.
 
 ## Computing the two indices
 

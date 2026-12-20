@@ -2,7 +2,7 @@
 
 [Derivation of the recurrence](opposed.md) · [Constructive checker](opposed_indices.py) · [Short witnesses](index_search.cpp) · [05.5 handoff](05-5.md)
 
-**Paper result about a polynomial recurrence over $\mathbb F_3$.** The construction realizes every $j\ge1$ for both $f=1,2$. Its interpretation as an exact first order of a genuine Witt word still depends on the proposed comparison in [opposed.md](opposed.md). Milestone 05.4 proves that the open interval requires opposing contributions. It does not identify the next coefficient after they cancel.
+**Verified in [05.5d](../lean/WittCarryAtlas/Ternary/OpposedIndices.lean).** For both $f=1,2$ the construction realizes every $j\ge1$ in the recurrence and on genuine Witt words via the [word comparison](opposed.md). The shorter representatives below come from finite search.
 
 ## Why 4 and 5 were absent
 
@@ -68,7 +68,7 @@ Every inverse needed here can be produced by finitely many copies of a forward b
 
 **Readout.** Taking $L=K$ yields $E_k=z^j U$ through degree $j$. Taking $L=H$ yields $E_k=z^j T$ through the same degree. Both lower coefficients vanish in all smaller degrees, so both families occur at every positive index.
 
-Consequently, if the proposed word comparison is proved, the set of ratios $d/W$ strictly between $9/8$ and $7/6$ will be exactly
+Consequently the set of ratios $d/W$ strictly between $9/8$ and $7/6$ is exactly
 $$
  \left\{\frac{37}{32}-\frac{1}{16 f\,3^j}:j\ge1,\ f\in\{1,2\}\right\}.
 $$
