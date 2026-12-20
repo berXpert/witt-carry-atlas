@@ -28,6 +28,8 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 
 [08.1](lean/STATUS.md#milestone-081-results) certifies the [full rows and first-order test](exploration/finite-coverage.md) through degrees 5, 13 and 15. Every first exceptional stem has depth at least 24. This proves divisibility by six for $e<2d$ through $e=72$ inclusive. The [signed insertion experiment](exploration/insertion.md) studies why the longer zero continuation can sometimes be predicted from a shorter one.
 
+The [08.2 handoff](exploration/08-2.md) proposes a [minimum-scale argument for 8/7](exploration/scale-nine.md) from the existing certified cutoff. The [insertion-boundary study](exploration/insertion-boundary.md) independently explores the degree-$16m$ coefficient and a period of three. Both are research notes pending review.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

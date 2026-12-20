@@ -138,7 +138,7 @@ For the remaining paired and overflow targets, read ternary/pairs/witt-pair-clas
 
 1. **08.1a–b complete.** Relational coverage, inclusive overflow, the first-order screen, scaled difference rows and genuine Witt simulation. The checker retains every coefficient through K and discards rows only once $H_{\rm run}(L)>K$.
 2. **08.1c–d complete.** Check the root, both labels and full-state closure under all three digits, including loops. A new graph, especially a minimized one, still needs its own coverage evidence.
-3. Prove the witness (63,72) for 10220011. Separately prove the minimal scale for ratio 8/7 by excluding all smaller scales. Then attempt the full paired classification through 243. Track all-length statements separately from enumerations at fixed length.
+3. **[08.2 proposed](exploration/08-2.md).** Prove the witness (63,72) for 10220011 and the minimum scale for ratio 8/7 using the [two-zero calculation and multiplier argument](exploration/scale-nine.md). Then attempt the full paired classification through 243. Track all-length statements separately from enumerations at fixed length.
 4. Combine 07 with verified finite inputs and the extra polynomial identities for the overflow paths in ternary/divisibility/witt-divisibility.md §3. Use the verified inclusive theorem six_through at H = 252 to target e < 2d and e ≤ 756 implies 6 divides e. Treat the exclusion of 729 as a separate result requiring the prior case analyses.
 
 ### 09 · Other primes
