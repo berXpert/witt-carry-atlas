@@ -98,6 +98,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.3d | 04c, 06.2, 06.3a–b | [Suffix counts](WittCarryAtlas/Ternary/SuffixCounts.lean), [defect](WittCarryAtlas/Ternary/FirstDefect.lean), [populations](WittCarryAtlas/Ternary/GapCounts.lean) | Arbitrary prefixes, threshold tests on unit-ending stems |
 | 07a | 06.1–3 | [Safety and scales](WittCarryAtlas/Ternary/DivisibilityScales.lean) | Safe inputs, zero bounds include the exceptional edge |
 | 07b | 06.1, 07a | [Five comparisons](WittCarryAtlas/Ternary/DivisibilityWindows.lean) | Safe inputs, including the next edge |
+| 07c | 07a–b, 06.3b/d | [Source and divisibility](WittCarryAtlas/Ternary/SixDivides.lean) | Safe words, global corollaries conditional |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2247,14 +2248,34 @@ For **every safe unit-ending** w, writing $m=\min(d,e)$, its first positive row 
 | DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.high_zero` | Safe zero ending has e > 2d | `Safe.high`, `no_unit_zero` | Proved |
 | DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.low_end` | A safe input at or below a tie ends in a unit | `Safe.high` | Proved |
 
+### 07c · The two-digit identity and divisibility
+
+Every safe w with $e<2d$ ends in a unit and has length at least two. Writing $w=uab$, Lean proves $e(w)=Q(w)=3Q(u)$ without excluding $a=0$. In that case u itself ends in a unit with $e(u)<2d(u)$ and the new second order is exactly $3e(u)$. Consequently $6\mid e(w)$. Also $3d\le2e$ at a safe unit ending implies even d by parity of P.
+
+`six_of_no_exception` requires that no exceptional step exists. Equivalent global hypotheses ask for cancellation on both repeats after two zeros, or $J_2(v00)=2$ at every unit-ending v. No proof of these hypotheses is used.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| SixDivides | `WittCarryAtlas.Ternary.Safe.even_depth` | Safe unit ending with 3d ≤ 2e has even d | `Safe.scale_even`, `unitEnd.scales` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.Safe.low_Q` | Below twice depth Q = e | `Safe.low_end`, `unitEnd.scales` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.Safe.low_zero_unit` | Low output after zero and unit triples an earlier low e | `Safe.high_zero`, `Safe.scale_unit`, `zero_scales` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.Safe.two_source` | Low safe uab gives e = 3Q(u) | `Safe.low_zero_unit`, `Safe.scale_unit` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.Safe.low_source` | Every safe low word has two final digits and a safe source | `Safe.two_source`, `stateC.opening` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.Safe.six` | e < 2d implies 6 divides e for safe words | `Safe.low_source`, `Safe.scale_even` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.safe_of_no_exception` | All words safe under global exclusion | `Safe` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.six_of_no_exception` | Global divisibility assuming no exceptional steps | `safe_of_no_exception`, `Safe.six` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.no_exception_count_iff` | Global exclusion iff all unit-ending stems give count two | `exceptional_count`, `stateR.two_probes` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.six_of_repeats` | Conditional on universal repeat cancellations | `six_of_no_exception`, `no_exception_iff` | Proved |
+| SixDivides | `WittCarryAtlas.Ternary.six_of_counts` | Conditional on universal count test | `six_of_no_exception`, `no_exception_count_iff` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2037 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 755 public theorems and 165 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2038 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 766 public theorems and 165 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -5972,4 +5993,63 @@ WittCarryAtlas.Ternary.Safe.high_zero {w : List (ZMod 3)} (hs : WittCarryAtlas.T
 
 WittCarryAtlas.Ternary.Safe.low_end {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
   (hl : WittCarryAtlas.Ternary.secondDepth w ≤ 2 * WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.unitEnd w
+
+WittCarryAtlas.Ternary.Safe.even_depth {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hh : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  2 ∣ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Safe.low_Q {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.Q w = WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Safe.low_zero_unit {w : List (ZMod 3)} {b : ZMod 3}
+  (hs : WittCarryAtlas.Ternary.Safe (w ++ [0] ++ [b])) (hb : b ≠ 0)
+  (hl : WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b]) < 2 * WittCarryAtlas.Ternary.depth (w ++ [0] ++ [b])) :
+  WittCarryAtlas.Ternary.unitEnd w ∧
+    WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ [0] ++ [b]) = 3 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Safe.two_source {w : List (ZMod 3)} {a b : ZMod 3}
+  (hs : WittCarryAtlas.Ternary.Safe (w ++ [a] ++ [b]))
+  (hl : WittCarryAtlas.Ternary.secondDepth (w ++ [a] ++ [b]) < 2 * WittCarryAtlas.Ternary.depth (w ++ [a] ++ [b])) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [a] ++ [b]) = 3 * WittCarryAtlas.Ternary.Q w
+
+WittCarryAtlas.Ternary.Safe.low_source {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  ∃ p a b,
+    w = p ++ [a] ++ [b] ∧
+      WittCarryAtlas.Ternary.Safe p ∧ b ≠ 0 ∧ WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.Q p
+
+WittCarryAtlas.Ternary.Safe.six {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.safe_of_no_exception (hn : ∀ (v : List (ZMod 3)), ¬WittCarryAtlas.Ternary.exceptionalStep v)
+  (w : List (ZMod 3)) : WittCarryAtlas.Ternary.Safe w
+
+WittCarryAtlas.Ternary.six_of_no_exception {w : List (ZMod 3)}
+  (hn : ∀ (v : List (ZMod 3)), ¬WittCarryAtlas.Ternary.exceptionalStep v)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.no_exception_count_iff :
+  (∀ (v : List (ZMod 3)), ¬WittCarryAtlas.Ternary.exceptionalStep v) ↔
+    ∀ (v : List (ZMod 3)),
+      WittCarryAtlas.Ternary.unitEnd v → WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros v) 2 = 2
+
+WittCarryAtlas.Ternary.six_of_repeats {w : List (ZMod 3)}
+  (hr :
+    ∀ (v : List (ZMod 3)),
+      WittCarryAtlas.Ternary.unitEnd v →
+        ∀ (b : ZMod 3), b ≠ 0 → WittCarryAtlas.Ternary.cancelsAt (WittCarryAtlas.Ternary.twoZeros v ++ [b]) b)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.six_of_counts {w : List (ZMod 3)}
+  (hc :
+    ∀ (v : List (ZMod 3)),
+      WittCarryAtlas.Ternary.unitEnd v → WittCarryAtlas.Ternary.lastCount (WittCarryAtlas.Ternary.twoZeros v) 2 = 2)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  6 ∣ WittCarryAtlas.Ternary.secondDepth w
 ```

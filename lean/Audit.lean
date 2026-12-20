@@ -968,3 +968,14 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Safe.high
 #print axioms WittCarryAtlas.Ternary.Safe.high_zero
 #print axioms WittCarryAtlas.Ternary.Safe.low_end
+#print axioms WittCarryAtlas.Ternary.Safe.even_depth
+#print axioms WittCarryAtlas.Ternary.Safe.low_Q
+#print axioms WittCarryAtlas.Ternary.Safe.low_zero_unit
+#print axioms WittCarryAtlas.Ternary.Safe.two_source
+#print axioms WittCarryAtlas.Ternary.Safe.low_source
+#print axioms WittCarryAtlas.Ternary.Safe.six
+#print axioms WittCarryAtlas.Ternary.safe_of_no_exception
+#print axioms WittCarryAtlas.Ternary.six_of_no_exception
+#print axioms WittCarryAtlas.Ternary.no_exception_count_iff
+#print axioms WittCarryAtlas.Ternary.six_of_repeats
+#print axioms WittCarryAtlas.Ternary.six_of_counts

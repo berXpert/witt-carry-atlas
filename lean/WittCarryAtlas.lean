@@ -98,3 +98,4 @@ import WittCarryAtlas.Ternary.FirstDefect
 import WittCarryAtlas.Ternary.GapCounts
 import WittCarryAtlas.Ternary.DivisibilityScales
 import WittCarryAtlas.Ternary.DivisibilityWindows
+import WittCarryAtlas.Ternary.SixDivides
