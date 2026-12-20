@@ -787,3 +787,11 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.unitTable
 #print axioms WittCarryAtlas.Ternary.stateR.table
 #print axioms WittCarryAtlas.Ternary.run_table
+#print axioms WittCarryAtlas.Ternary.stateC.not_tied
+#print axioms WittCarryAtlas.Ternary.stateE.tied_second
+#print axioms WittCarryAtlas.Ternary.stateO.tied_second
+#print axioms WittCarryAtlas.Ternary.tied.unit_second
+#print axioms WittCarryAtlas.Ternary.cancellation_bound
+#print axioms WittCarryAtlas.Ternary.no_consecutive
+#print axioms WittCarryAtlas.Ternary.stateR.two_depth
+#print axioms WittCarryAtlas.Ternary.run_tie_reset

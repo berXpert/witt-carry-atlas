@@ -75,6 +75,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.1b | 05.1–05.3, 05.5b, 06.1a | [Row agreement](WittCarryAtlas/Ternary/RowAgreement.lean) and [updates](WittCarryAtlas/Ternary/RowUpdates.lean) | Proved for genuine ternary rows |
 | 06.1c | 06.1b | [States and unit steps](WittCarryAtlas/Ternary/CarryStates.lean), [zeros and induction](WittCarryAtlas/Ternary/CarryZeros.lean) | Unconditional on every ternary prefix |
 | 06.2a | 03, 06.1 | [Signed table](WittCarryAtlas/Ternary/RunTransitions.lean) | Proved in R |
+| 06.2b | 06.1, 06.2a | [Separation](WittCarryAtlas/Ternary/NoConsecutive.lean) | Unconditional |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1946,14 +1947,29 @@ Here d and e denote the finite positive natural orders `depth` and `secondDepth`
 | RunTransitions | `WittCarryAtlas.Ternary.stateR.table` | Complete signed table in R | `stateR.reset`, `stateR.below_three_halves`, `stateR.three_halves`, `stateR.middle`, `stateR.at_tie`, `stateR.above_double` | Proved |
 | RunTransitions | `WittCarryAtlas.Ternary.run_table` | Table after any unit | `after_unit`, `stateR.table` | Proved |
 
+### 06.2b · Arbitrary ties
+
+No final-digit restriction is needed for separation. At any tie both unit children have a common second order k ≤ 4d. C excludes a tie, E forces h < d and k = 3h, O forces 2d = 3h and k = 4d, and R gives k = 3d. These are implications within the state predicates, without a claim of reachability for the exceptional cases. On cancellation 4d < 2d′, excluding another cancellation immediately. The exact reset to 3d over the next two units is proved under R and 2d ≤ e, hence in particular for ties ending in a unit.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| NoConsecutive | `WittCarryAtlas.Ternary.stateC.not_tied` | C excludes a tie | `above.second_gt` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.stateE.tied_second` | Tie in E gives h < d and e′ = 3h | `above.second_gt`, `odd_update`, `aligned.second_eq` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.stateO.tied_second` | Tie in O gives 2d = 3h and e′ = 4d | `aligned.second_eq`, `stateO.special` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.tied.unit_second` | Both units at every tie share e′ ≤ 4d | `carry_cases`, `stateR.at_tie`, `stateC.not_tied`, `stateE.tied_second`, `stateO.tied_second` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.cancellation_bound` | Cancellation gives e′ ≤ 4d < 2d′ | `tied.unit_second`, `cancelsAt_iff` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.no_consecutive` | Any cancellation excludes one at the next digit | `cancellation_bound`, `cancelsAt_iff` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.stateR.two_depth` | In R with 2d ≤ e any two units give e′ = d″ = 3d and e′ < 2d′ | `stateR.reset`, `unit_depth_ge`, `depth_below` | Proved |
+| NoConsecutive | `WittCarryAtlas.Ternary.run_tie_reset` | Tie ending in a unit gives e′ = d″ = 3d | `after_unit`, `stateR.two_depth` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2013 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 607 public theorems and 132 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2014 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 615 public theorems and 132 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4855,4 +4871,37 @@ WittCarryAtlas.Ternary.stateR.table {w : List (ZMod 3)} {b : ZMod 3} (hr : WittC
 
 WittCarryAtlas.Ternary.run_table {a b : ZMod 3} (w : List (ZMod 3)) (ha : a ≠ 0) (hb : b ≠ 0) :
   WittCarryAtlas.Ternary.unitTable (w ++ [a]) b
+
+WittCarryAtlas.Ternary.stateC.not_tied {w : List (ZMod 3)} (hc : WittCarryAtlas.Ternary.stateC w) :
+  ¬WittCarryAtlas.Ternary.tied w
+
+WittCarryAtlas.Ternary.stateE.tied_second {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ}
+  (he : WittCarryAtlas.Ternary.stateE w h) (ht : WittCarryAtlas.Ternary.tied w) (hb : b ≠ 0) :
+  h < WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * h
+
+WittCarryAtlas.Ternary.stateO.tied_second {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ}
+  (ho : WittCarryAtlas.Ternary.stateO w h) (ht : WittCarryAtlas.Ternary.tied w) (hb : b ≠ 0) :
+  2 * WittCarryAtlas.Ternary.depth w = 3 * h ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 4 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.tied.unit_second {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.tied w) :
+  ∃ k ≤ 4 * WittCarryAtlas.Ternary.depth w, ∀ (b : ZMod 3), b ≠ 0 → WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = k
+
+WittCarryAtlas.Ternary.cancellation_bound {w : List (ZMod 3)} {b : ZMod 3} (hc : WittCarryAtlas.Ternary.cancelsAt w b) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b]) ≤ 4 * WittCarryAtlas.Ternary.depth w ∧
+    4 * WittCarryAtlas.Ternary.depth w < 2 * WittCarryAtlas.Ternary.depth (w ++ [b])
+
+WittCarryAtlas.Ternary.no_consecutive {w : List (ZMod 3)} {b : ZMod 3} (hc : WittCarryAtlas.Ternary.cancelsAt w b)
+  (c : ZMod 3) : ¬WittCarryAtlas.Ternary.cancelsAt (w ++ [b]) c
+
+WittCarryAtlas.Ternary.stateR.two_depth {w : List (ZMod 3)} {b c : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [b]) < 2 * WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+      WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.run_tie_reset {w : List (ZMod 3)} {a b c : ZMod 3} (ha : a ≠ 0)
+  (ht : WittCarryAtlas.Ternary.tied (w ++ [a])) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [a] ++ [b]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [a]) ∧
+    WittCarryAtlas.Ternary.depth (w ++ [a] ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [a])
 ```
