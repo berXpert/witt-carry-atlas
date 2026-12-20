@@ -84,3 +84,4 @@ import WittCarryAtlas.Ternary.CarryStates
 import WittCarryAtlas.Ternary.CarryZeros
 import WittCarryAtlas.Ternary.RunTransitions
 import WittCarryAtlas.Ternary.NoConsecutive
+import WittCarryAtlas.Ternary.TieReturns

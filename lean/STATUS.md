@@ -76,6 +76,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.1c | 06.1b | [States and unit steps](WittCarryAtlas/Ternary/CarryStates.lean), [zeros and induction](WittCarryAtlas/Ternary/CarryZeros.lean) | Unconditional on every ternary prefix |
 | 06.2a | 03, 06.1 | [Signed table](WittCarryAtlas/Ternary/RunTransitions.lean) | Proved in R |
 | 06.2b | 06.1, 06.2a | [Separation](WittCarryAtlas/Ternary/NoConsecutive.lean) | Unconditional |
+| 06.2c | 06.2b | [First returns](WittCarryAtlas/Ternary/TieReturns.lean) | Proved in R |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1962,14 +1963,28 @@ No final-digit restriction is needed for separation. At any tie both unit childr
 | NoConsecutive | `WittCarryAtlas.Ternary.stateR.two_depth` | In R with 2d ≤ e any two units give e′ = d″ = 3d and e′ < 2d′ | `stateR.reset`, `unit_depth_ge`, `depth_below` | Proved |
 | NoConsecutive | `WittCarryAtlas.Ternary.run_tie_reset` | Tie ending in a unit gives e′ = d″ = 3d | `after_unit`, `stateR.two_depth` | Proved |
 
+### 06.2c · First returns and repeated cancellations
+
+From a tied R word with trigger t, declining returns after exactly two units at 3d with trigger −t. Cancelling returns after exactly four at 9d with trigger minus the third digit. All positive proper prefix lengths are excluded. The explicit block [t,1,−t,1] can therefore be repeated n times, with exactly n jumps in 4n digits and the original trigger restored. This construction needs no assumption about third terms.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TieReturns | `WittCarryAtlas.Ternary.firstReturn` | Nonempty, tied at end and no earlier positive tie | `tied`, `List.take` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.stateR.decline_return` | Tie in R, decline then any unit, return at 2 | `stateR.at_tie`, `stateR.two_depth`, `stateR.three_halves` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.stateR.high_return` | High in R, return at 2 with minus first digit | `stateR.above_double`, `stateR.two_depth`, `stateR.three_halves` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.stateR.cancel_pair` | Cancellation in R followed by any unit goes high at 3d | `stateR.at_tie`, `stateR.two_depth`, `stateR.below_three_halves` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.stateR.cancel_return` | Cancellation in R, three more units, return at 4 | `stateR.cancel_pair`, `stateR.high_return`, `after_unit` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.cancelCount` | Total order jumps on a continuation | `cancelsAt` | Proved |
+| TieReturns | `WittCarryAtlas.Ternary.stateR.repeat_cancel` | From a tied R word, n blocks give n jumps and order 9^n d | `stateR.cancel_return`, `cancelCount`, `cancelsAt_iff` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2014 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 615 public theorems and 132 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2015 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 620 public theorems and 134 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -4904,4 +4919,43 @@ WittCarryAtlas.Ternary.run_tie_reset {w : List (ZMod 3)} {a b c : ZMod 3} (ha : 
   (ht : WittCarryAtlas.Ternary.tied (w ++ [a])) (hb : b ≠ 0) (hc : c ≠ 0) :
   WittCarryAtlas.Ternary.secondDepth (w ++ [a] ++ [b]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [a]) ∧
     WittCarryAtlas.Ternary.depth (w ++ [a] ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth (w ++ [a])
+
+WittCarryAtlas.Ternary.firstReturn (w l : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.stateR.decline_return {w : List (ZMod 3)} {b c : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) (hb : b ≠ 0) (hc : c ≠ 0) (hn : b ≠ WittCarryAtlas.Ternary.trigger w) :
+  WittCarryAtlas.Ternary.firstReturn w [b, c] ∧
+    WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.trigger (w ++ [b] ++ [c]) = -WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.stateR.high_return {w : List (ZMod 3)} {b c : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.firstReturn w [b, c] ∧
+    WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.trigger (w ++ [b] ++ [c]) = -b
+
+WittCarryAtlas.Ternary.stateR.cancel_pair {w : List (ZMod 3)} {b c : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hx : WittCarryAtlas.Ternary.cancelsAt w b) (hc : c ≠ 0) :
+  ¬WittCarryAtlas.Ternary.tied (w ++ [b]) ∧
+    WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      2 * WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) < WittCarryAtlas.Ternary.secondDepth (w ++ [b] ++ [c])
+
+WittCarryAtlas.Ternary.stateR.cancel_return {w : List (ZMod 3)} {b c u v : ZMod 3}
+  (hr : WittCarryAtlas.Ternary.stateR w) (hx : WittCarryAtlas.Ternary.cancelsAt w b) (hc : c ≠ 0) (hu : u ≠ 0)
+  (hv : v ≠ 0) :
+  WittCarryAtlas.Ternary.firstReturn w [b, c, u, v] ∧
+    WittCarryAtlas.Ternary.depth (w ++ [b, c, u, v]) = 9 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.trigger (w ++ [b, c, u, v]) = -u
+
+WittCarryAtlas.Ternary.cancelCount (w : List (ZMod 3)) : List (ZMod 3) → ℕ
+
+WittCarryAtlas.Ternary.stateR.repeat_cancel {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) (n : ℕ) :
+  have l := (List.replicate n [WittCarryAtlas.Ternary.trigger w, 1, -WittCarryAtlas.Ternary.trigger w, 1]).flatten;
+  l.length = 4 * n ∧
+    0 ∉ l ∧
+      WittCarryAtlas.Ternary.cancelCount w l = n ∧
+        WittCarryAtlas.Ternary.tied (w ++ l) ∧
+          WittCarryAtlas.Ternary.depth (w ++ l) = 9 ^ n * WittCarryAtlas.Ternary.depth w ∧
+            WittCarryAtlas.Ternary.trigger (w ++ l) = WittCarryAtlas.Ternary.trigger w
 ```

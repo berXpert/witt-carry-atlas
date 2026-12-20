@@ -795,3 +795,10 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.no_consecutive
 #print axioms WittCarryAtlas.Ternary.stateR.two_depth
 #print axioms WittCarryAtlas.Ternary.run_tie_reset
+#print axioms WittCarryAtlas.Ternary.firstReturn
+#print axioms WittCarryAtlas.Ternary.stateR.decline_return
+#print axioms WittCarryAtlas.Ternary.stateR.high_return
+#print axioms WittCarryAtlas.Ternary.stateR.cancel_pair
+#print axioms WittCarryAtlas.Ternary.stateR.cancel_return
+#print axioms WittCarryAtlas.Ternary.cancelCount
+#print axioms WittCarryAtlas.Ternary.stateR.repeat_cancel
