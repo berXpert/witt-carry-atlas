@@ -45,6 +45,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.2b | 05.1c, 05.2a | [Local arithmetic](WittCarryAtlas/Witt/LocalRationals.lean), product precision and exceptional coefficients | Proved for rationals and ternary scalar polynomials |
 | 05.2c | 05.2b | [Run-law cutoffs and sharp two-term windows](WittCarryAtlas/Ternary/ScalarBounds.lean) | Proved for ternary scalar polynomials |
 | 05.3a | 05.1b–c, 05.2a | [Integral substitution](WittCarryAtlas/Witt/Substitution.lean) and [normalized word update](WittCarryAtlas/Ternary/WordRows.lean) | Proved for all primes with ternary specialization |
+| 05.3b | List and natural number arithmetic | [Maximal runs, weights and signed multipliers](WittCarryAtlas/Ternary/Runs.lean) | Proved for ternary lists |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1258,14 +1259,62 @@ works at every index and cutoff, with no assumption on response orders.
 | Word update | `WittCarryAtlas.Ternary.wordGhost_empty` | Zero-digit minus unit scalar | `normalized_empty` | Proved for Witt words |
 | Word update | `WittCarryAtlas.Ternary.wordGhost_append` | Subtract substituted scalar at any row and cutoff | `normalized_append`, `carryF_congr`, `scalarD_comp` | Proved for Witt words |
 
+### 05.3b · Maximal runs
+
+[Weight and sign](../exploration/05-3.md#053b--weight-and-sign) use
+a left-to-right scan. The closed runs are stored in reading order, and
+the active suffix is extended until a zero closes it. At the end only
+a nonempty suffix is added. Splitting a positive run at an interior
+position preserves weight exactly for two odd pieces. Crossing a zero
+always costs strictly more, even at the ends. No quantitative gap is used.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Weight | `WittCarryAtlas.Ternary.H` | Run factor with H(0)=1 | `Nat` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_odd` | Length 2s+1 gives twice 3^s | `H` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_even` | Length 2s+2 gives four times 3^s | `H` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_pos` | Every length | `H` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_split` | Submultiplicative with equality for empty parts or two odd parts | `H_even`, `H_odd` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_step` | Strict increase at every step | `H_even`, `H_odd` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_gap` | Strict across one zero, both lengths arbitrary | `H_step`, `H_even`, `H_odd` | Proved for naturals |
+| Weight | `WittCarryAtlas.Ternary.H_lt_pow` | H(j) below 3^j for j positive | `H_split` | Proved for naturals |
+| Runs | `WittCarryAtlas.Ternary.closedRuns` | Runs already closed by zeros | `List.foldl` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.activeRun` | Pending nonzero suffix | `List.foldl` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runs` | All maximal runs | `closedRuns`, `activeRun` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.scan_zero` | Close at a zero | `runs` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.scan_unit` | Extend on a nonzero digit | `activeRun`, `closedRuns` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.activeRun_units` | Active suffix contains no zero | `scan_unit`, `scan_zero` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.scan_run` | Append any zero-free list | `scan_unit` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runs_units` | Every recorded run is nonempty and zero-free | `activeRun_units`, `scan_zero`, `scan_unit` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.closedWeight` | Product over closed runs | `closedRuns`, `H` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W` | Include the active suffix | `closedWeight`, `H` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_prod` | Full product formula | `runs`, `W` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.closedWeight_pos` | Positive even with no closed runs | `H_pos` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_pos` | Positive on all words | `closedWeight_pos`, `H_pos` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_zero` | Trailing zero preserves weight | `scan_zero`, `W_prod` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_run` | Multiply by H at a run boundary | `scan_run` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_suffix` | Arbitrary suffix bound, strict if suffix contains zero | `H_gap`, `H_split`, `scan_zero`, `scan_unit` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_le_H` | Global length bound and strictness with zeros | `W_suffix` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.evenSum` | Sum at one-based even indices | `List.reverseRec` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.evenSum_append` | Update by position parity | `evenSum` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.mu` | Odd negative first digit, even first minus even positions | `evenSum` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runs_zero` | Trailing zero preserves run list | `scan_zero` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.activeRun_eq_nil_iff` | Boundary iff empty or ending in zero | `scan_zero`, `scan_unit` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runs_run` | Append nonempty zero-free list at a boundary | `scan_run` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runs_all_zero` | No runs, including length zero | `runs_zero` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.W_all_zero` | Weight one, including length zero | `runs_all_zero`, `W_prod` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runSign` | Start at −1, square and multiply per run | `mu` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runSign_append` | Signed fold update | `runSign` | Proved for ternary lists |
+| Runs | `WittCarryAtlas.Ternary.runSign_sq` | Product of squared multipliers | `runSign_append` | Proved for ternary lists |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1973 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 278 public theorems and 40 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1974 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 305 public theorems and 49 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2530,4 +2579,99 @@ WittCarryAtlas.Ternary.wordGhost_append (w : List (ZMod 3)) (b : ZMod 3) (j N : 
     (WittCarryAtlas.Ternary.wordGhost w (j + 1) -
       (WittCarryAtlas.Ternary.scalarD j (WittCarryAtlas.Ternary.digitLift b)).comp
         (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.zeroLift (WittCarryAtlas.Witt.A w))))
+
+WittCarryAtlas.Ternary.H : ℕ → ℕ
+
+WittCarryAtlas.Ternary.H_odd (s : ℕ) : WittCarryAtlas.Ternary.H (2 * s + 1) = 2 * 3 ^ s
+
+WittCarryAtlas.Ternary.H_even (s : ℕ) : WittCarryAtlas.Ternary.H (2 * s + 2) = 4 * 3 ^ s
+
+WittCarryAtlas.Ternary.H_pos (n : ℕ) : 0 < WittCarryAtlas.Ternary.H n
+
+WittCarryAtlas.Ternary.H_split (a b : ℕ) :
+  WittCarryAtlas.Ternary.H (a + b) ≤ WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b ∧
+    (WittCarryAtlas.Ternary.H (a + b) = WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b ↔
+      a = 0 ∨ b = 0 ∨ a % 2 = 1 ∧ b % 2 = 1)
+
+WittCarryAtlas.Ternary.H_step (a : ℕ) : WittCarryAtlas.Ternary.H a < WittCarryAtlas.Ternary.H (a + 1)
+
+WittCarryAtlas.Ternary.H_gap (a b : ℕ) :
+  WittCarryAtlas.Ternary.H a * WittCarryAtlas.Ternary.H b < WittCarryAtlas.Ternary.H (a + b + 1)
+
+WittCarryAtlas.Ternary.H_lt_pow (j : ℕ) (hj : 0 < j) : WittCarryAtlas.Ternary.H j < 3 ^ j
+
+WittCarryAtlas.Ternary.closedRuns (w : List (ZMod 3)) : List (List (ZMod 3))
+
+WittCarryAtlas.Ternary.activeRun (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.runs (w : List (ZMod 3)) : List (List (ZMod 3))
+
+WittCarryAtlas.Ternary.scan_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.closedRuns (w ++ [0]) = WittCarryAtlas.Ternary.runs w ∧
+    WittCarryAtlas.Ternary.activeRun (w ++ [0]) = []
+
+WittCarryAtlas.Ternary.scan_unit (w : List (ZMod 3)) {b : ZMod 3} (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.closedRuns (w ++ [b]) = WittCarryAtlas.Ternary.closedRuns w ∧
+    WittCarryAtlas.Ternary.activeRun (w ++ [b]) = WittCarryAtlas.Ternary.activeRun w ++ [b]
+
+WittCarryAtlas.Ternary.activeRun_units (w : List (ZMod 3)) : 0 ∉ WittCarryAtlas.Ternary.activeRun w
+
+WittCarryAtlas.Ternary.scan_run (v R : List (ZMod 3)) (hR : 0 ∉ R) :
+  WittCarryAtlas.Ternary.closedRuns (v ++ R) = WittCarryAtlas.Ternary.closedRuns v ∧
+    WittCarryAtlas.Ternary.activeRun (v ++ R) = WittCarryAtlas.Ternary.activeRun v ++ R
+
+WittCarryAtlas.Ternary.runs_units (w R : List (ZMod 3)) : R ∈ WittCarryAtlas.Ternary.runs w → R ≠ [] ∧ 0 ∉ R
+
+WittCarryAtlas.Ternary.closedWeight (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.W (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.W_prod (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.W w =
+    (List.map (fun R => WittCarryAtlas.Ternary.H R.length) (WittCarryAtlas.Ternary.runs w)).prod
+
+WittCarryAtlas.Ternary.closedWeight_pos (w : List (ZMod 3)) : 0 < WittCarryAtlas.Ternary.closedWeight w
+
+WittCarryAtlas.Ternary.W_pos (w : List (ZMod 3)) : 0 < WittCarryAtlas.Ternary.W w
+
+WittCarryAtlas.Ternary.W_zero (w : List (ZMod 3)) : WittCarryAtlas.Ternary.W (w ++ [0]) = WittCarryAtlas.Ternary.W w
+
+WittCarryAtlas.Ternary.W_run (v R : List (ZMod 3)) (hv : WittCarryAtlas.Ternary.activeRun v = []) (hR : 0 ∉ R) :
+  WittCarryAtlas.Ternary.W (v ++ R) = WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H R.length
+
+WittCarryAtlas.Ternary.W_suffix (v u : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.W (v ++ u) ≤ WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H u.length ∧
+    (0 ∈ u → WittCarryAtlas.Ternary.W (v ++ u) < WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H u.length)
+
+WittCarryAtlas.Ternary.W_le_H (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.W w ≤ WittCarryAtlas.Ternary.H w.length ∧
+    (0 ∈ w → WittCarryAtlas.Ternary.W w < WittCarryAtlas.Ternary.H w.length)
+
+WittCarryAtlas.Ternary.evenSum (R : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.evenSum_append (R : List (ZMod 3)) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.evenSum (R ++ [b]) = WittCarryAtlas.Ternary.evenSum R + if R.length % 2 = 1 then b else 0
+
+WittCarryAtlas.Ternary.mu (R : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.runs_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.runs (w ++ [0]) = WittCarryAtlas.Ternary.runs w
+
+WittCarryAtlas.Ternary.activeRun_eq_nil_iff (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.activeRun w = [] ↔ w = [] ∨ ∃ v, w = v ++ [0]
+
+WittCarryAtlas.Ternary.runs_run (v R : List (ZMod 3)) (hv : WittCarryAtlas.Ternary.activeRun v = []) (hne : R ≠ [])
+  (hR : 0 ∉ R) : WittCarryAtlas.Ternary.runs (v ++ R) = WittCarryAtlas.Ternary.runs v ++ [R]
+
+WittCarryAtlas.Ternary.runs_all_zero (n : ℕ) : WittCarryAtlas.Ternary.runs (List.replicate n 0) = []
+
+WittCarryAtlas.Ternary.W_all_zero (n : ℕ) : WittCarryAtlas.Ternary.W (List.replicate n 0) = 1
+
+WittCarryAtlas.Ternary.runSign (rs : List (List (ZMod 3))) : ZMod 3
+
+WittCarryAtlas.Ternary.runSign_append (rs : List (List (ZMod 3))) (R : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.runSign (rs ++ [R]) = WittCarryAtlas.Ternary.mu R * WittCarryAtlas.Ternary.runSign rs ^ 2
+
+WittCarryAtlas.Ternary.runSign_sq (rs : List (List (ZMod 3))) :
+  WittCarryAtlas.Ternary.runSign rs ^ 2 = (List.map (fun R => WittCarryAtlas.Ternary.mu R ^ 2) rs).prod
 ```

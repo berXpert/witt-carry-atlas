@@ -44,3 +44,4 @@ import WittCarryAtlas.Ternary.ScalarCoefficients
 import WittCarryAtlas.Ternary.ScalarBounds
 import WittCarryAtlas.Witt.Substitution
 import WittCarryAtlas.Ternary.WordRows
+import WittCarryAtlas.Ternary.Runs
