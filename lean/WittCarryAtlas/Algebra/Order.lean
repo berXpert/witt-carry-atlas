@@ -48,6 +48,13 @@ theorem HasOrder.mul (hf : HasOrder f m) (hg : HasOrder g n) :
   unfold HasOrder at *
   rw [trailingDegree_mul, hf, hg, ENat.coe_add]
 
+theorem HasOrder.coeff_mul (hf : HasOrder f m) (hg : HasOrder g n) :
+    (f * g).coeff (m + n) = f.coeff m * g.coeff n := by
+  rw [← natTrailingDegree_eq_of_trailingDegree_eq_some hf,
+    ← natTrailingDegree_eq_of_trailingDegree_eq_some hg,
+    coeff_mul_natTrailingDegree_add_natTrailingDegree]
+  rfl
+
 theorem HasOrder.sq (hf : HasOrder f m) : HasOrder (f ^ 2) (2 * m) := by
   rw [pow_two, two_mul]
   exact hf.mul hf
@@ -61,7 +68,7 @@ theorem HasOrder.coeff_sq (hf : HasOrder f m) :
 /-- Only the first two coefficients can contribute just above the square's order. -/
 theorem HasOrder.coeff_sq_succ (hf : HasOrder f m) :
     (f ^ 2).coeff (2 * m + 1) = 2 * f.coeff m * f.coeff (m + 1) := by
-  rw [pow_two, coeff_mul,
+  rw [pow_two, Polynomial.coeff_mul,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun i j => f.coeff i * f.coeff j]
   have hs : ({m, m + 1} : Finset ℕ) ⊆ Finset.range (2 * m + 1 + 1) := by
     intro i hi

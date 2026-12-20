@@ -8,6 +8,9 @@ Milestone 04a verifies the orders and first coefficients for `1`, `11` and `12`.
 Milestone 04b compares both parents `101` and `102` and their four nonzero
 children. It proves an identity for the difference between any two repeated
 continuations `w11` and `w22`.
+Milestone 04c completes the finite positive separation law and verifies both
+zero children `10110` and `10220`. A difference-row identity characterizes
+the remaining conjecture for words with $d>e$.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -57,6 +60,11 @@ open Polynomial WittCarryAtlas
 #check Ternary.repeated_difference_order
 #check Examples.first_split
 #check Examples.witness_1022
+#check Ternary.repeated_separation
+#check Ternary.B_append_zero
+#check Ternary.zero_iff_aux_gt
+#check Examples.witness_10110
+#check Examples.witness_10220
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -78,6 +86,8 @@ proof for 5 without adding any global instances.
 - [Recurrence](WittCarryAtlas/Ternary/Recurrence.lean) derives the nonzero-digit recurrence over 𝔽₃[X].
 - [Children](WittCarryAtlas/Ternary/Children.lean) proves the minimum rule and classifies finite ties by comparing both child orders.
 - [Siblings](WittCarryAtlas/Ternary/Siblings.lean) compares opposite digits at two successive Witt coordinates and derives the exact difference between repeated continuations.
+- [Difference](WittCarryAtlas/Ternary/Difference.lean) constructs the auxiliary coordinate from the Witt difference of the terminal suffix and its Verschiebung.
+- [ZeroPrediction](WittCarryAtlas/Ternary/ZeroPrediction.lean) proves the exact criterion for the proposed second order and sign when $d>e$.
 - [ZeroBranch](WittCarryAtlas/Witt/ZeroBranch.lean) proves the order rules for appending zero at any prime.
 
 The [umbrella module](WittCarryAtlas.lean) imports these modules and the modules below. [Audit.lean](Audit.lean)
@@ -91,7 +101,11 @@ extracts orders and first coefficients. [SmallWords](WittCarryAtlas/Examples/Sma
 contains the first three witnesses. [BranchCertificates](WittCarryAtlas/Examples/BranchCertificates.lean)
 checks the common prefix, both parents and one second response per parent.
 [PairedBranches](WittCarryAtlas/Examples/PairedBranches.lean) derives all four
-child witnesses and the first differing coefficient. Building the library
+child witnesses and the first differing coefficient.
+[The auxiliary checker](WittCarryAtlas/Certificates/Difference.lean) reads three
+coordinates from one table. [ZeroCertificates](WittCarryAtlas/Examples/ZeroCertificates.lean)
+certifies the two auxiliary orders used by [ZeroContinuations](WittCarryAtlas/Examples/ZeroContinuations.lean).
+Building the library
 requires no Python generation step.
 
 From `lean/`, regenerate the candidate tables on standard output with
@@ -101,6 +115,8 @@ python3 tools/ghost_table.py 1 11 12 --cutoff 6
 python3 tools/ghost_table.py 10 --cutoff 7
 python3 tools/ghost_table.py 101 102 --cutoff 13
 python3 tools/ghost_table.py 1011 1022 --cutoff 12
+python3 tools/ghost_table.py 10110 --cutoff 36
+python3 tools/ghost_table.py 10220 --cutoff 39
 ```
 
 The [generator](tools/ghost_table.py) preserves leading zeros and lifts digit
@@ -124,3 +140,11 @@ lake env lean .lake/Probe.lean
 
 This checks the table through degree 36. Claiming a particular order
 also requires the coefficient tests in `first_of_prefix`.
+
+## Independent search for zero-branch counterexamples
+
+From `lean/`, run `python3 tools/zero_search.py` with assertions enabled.
+The script uses the stored graph at 243 to select words and recomputes the
+terminal responses with [ghost.py](../ternary/pairs/ghost.py), raising the
+cutoff to resolve overflow. This experiment is separate from the Lean
+library and the standard quick checks.

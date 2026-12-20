@@ -1,9 +1,10 @@
 # Verification status
 
-**Milestones 01–03, 04a and 04b are complete.** Lean verifies
-[the first witnesses](#milestone-04a-results) and [both parents and all four
-nonzero children](#milestone-04b-results), including the first difference
-between the two cancelling branches. For every ternary word and either sign,
+**04c.1 and 04c.2 are proved.** [04c.3](#milestone-04c-results) establishes
+the difference-row identity and the necessary and sufficient bound on $C$.
+The bound for all reachable words with $d>e$ remains open. Earlier
+milestones 01–04b are complete, including the first difference between
+the two cancelling branches. For every ternary word and either sign,
 Lean proves $U(wb)=B(w)-bA(w)^2$ from genuine Witt addition. At a finite tie
 exactly one sign raises the order. The two milestone 01
 examples remain polynomial examples, with no claim of realization by a word.
@@ -21,7 +22,10 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 04a | 01–03 | [Orders, first coefficients and cancellation for `1`, `11`, `12`](WittCarryAtlas/Examples/SmallWords.lean) | Proved for Witt words |
 | 04b.1 | 03b, 04a checker | [Parents `101` and `102`](WittCarryAtlas/Examples/BranchCertificates.lean) and their cancelling digits | Proved for Witt words |
 | 04b.2 | 02–03, 04a checker, 04b.1 | [Sibling identities](WittCarryAtlas/Ternary/Siblings.lean), [children and first difference](WittCarryAtlas/Examples/PairedBranches.lean) | Proved for Witt words |
-| 04c and following | 03c, 04a checker, 04b.2 | Continue the path `10110` → `101101` | Open |
+| 04c.1 | 04b.2 | [Full finite separation law](WittCarryAtlas/Ternary/Siblings.lean) for positive first order | Proved for Witt words |
+| 04c.2 | 03c, 04b.2, 04c.3 identities and checker | [Zero continuations `10110` and `10220`](WittCarryAtlas/Examples/ZeroContinuations.lean) | Proved for Witt words |
+| 04c.3 | 01–03, 04a checker | [Difference coordinates](WittCarryAtlas/Ternary/Difference.lean) and [zero criterion](WittCarryAtlas/Ternary/ZeroPrediction.lean) | Equivalence proved, universal auxiliary bound open |
+| 04d | 03b, 04c.2, 04a checker | Complete the planned path at `101101` | Open |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -34,6 +38,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 - **Carry** refers to [the divisibility note, §1](../ternary/divisibility/witt-divisibility.md#1-a-carry-estimate-with-a-larger-range-of-agreement), specifically the formula for the next response.
 - **Witnesses** refers to [the proof plan](../LEAN-PLAN.md), milestone 04 items 1 and 3, and the [independent Python examples](../ternary/divisibility/examples.py).
 - **Paired branches** refers to [the pair classification, section 2](../ternary/pairs/witt-pair-classification.md#2-what-reducing-the-fraction-loses), milestone 04 items 2–3 of [the plan](../LEAN-PLAN.md) and the 04b extension to both signs. The exact identities below are additional derivations.
+- **Zero continuations** refers to milestone 04 items 2–3 in [the plan](../LEAN-PLAN.md), the [carry rows](../ternary/cancellation/cancellation.md#carry-rows-for-the-general-proof), and the 04c question about $d>e$.
 
 Write $o(f)$ for `f.trailingDegree` and $f_i$ for `f.coeff i`. The
 parameter $t$ is `Polynomial.X`. In the notes, “leading” at the origin
@@ -287,9 +292,8 @@ A finite order requires a nonzero coefficient within the checked range.
   the check at six and preserved the check at five. An empty table also failed.
 - **Larger certificates.** A [local test](README.md#checking-a-coefficient-prefix) of
   `120102` through coordinate 8 and degree 36 passed in about 14 seconds,
-  including Lean startup. This measures a single table check. The remaining two
-  words on the planned path both have a proposed cutoff of 36. Increase
-  the cutoff if the prefix vanishes.
+  including Lean startup. This measures a single table check. For `101101` start
+  at cutoff 36 and increase it if the prefix vanishes.
 - **08.** The triangle stores $(m+1)(m+2)(N+1)/2$ integer entries.
   Exact integer sizes grow, and the current nested convolution recomputes
   square coefficients. For larger cutoffs, first cache and check square
@@ -376,7 +380,7 @@ $a=x_0$, $c=x_1$ and $\Delta_2=(x+[1])_2-(x+[-1])_2$.
 
 | Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
 |---|---|---|---|---|
-| Paired branches | `WittCarryAtlas.Certificates.square_prefix` | Integer prefix equal to $f$ modulo 3 through $N$ gives $(f^2)_k$ by convolution for $k≤N$ | `coeff_mul`, `total_eq`, `Int.cast_sum` | Proved for polynomials |
+| Paired branches | `WittCarryAtlas.Certificates.square_prefix` | Integer prefix equal to $f$ modulo 3 through $N$ gives $(f^2)_k$ by convolution for $k≤N$ | `mul_prefix`, `pow_two` | Proved for polynomials |
 | Paired branches | `WittCarryAtlas.Ternary.second_difference` | Any commutative ring of characteristic 3 and Witt vector $x$, $\Delta_2=a^8-a^4+a^2-a^2(c-a)^2$ | `integral_difference`, `WittVector.map_surjective`, `MvPolynomial.counit` | Proved for Witt vectors |
 | Paired branches | `WittCarryAtlas.Ternary.A_sibling_sum` | Every $w$, $A(w1)+A(w2)=-B$ | `U_append_sign`, characteristic 3 | Proved for Witt words |
 | Paired branches | `WittCarryAtlas.Ternary.A_sibling_difference` | Every $w$, $A(w1)-A(w2)=A^2$ | `U_append_sign`, characteristic 3 | Proved for Witt words |
@@ -410,11 +414,160 @@ $a=x_0$, $c=x_1$ and $\Delta_2=(x+[1])_2-(x+[-1])_2$.
   and `1021` need no additional tables. The [generator](tools/ghost_table.py)
   reproduced all five tables exactly. The independent Python response
   calculation agreed on all six witnesses. Neither computation enters the proofs.
-- **04c** should address `10110`. The opposite coefficients at degree
-  12 of `1011` already imply a strict rise on appending zero by 03c.
-  Certifying degree 13 of the sum and the second response through degree
-  36 remains open. Then continue to `101101`. No graph closure or general
-  bound on cancellation depth follows from these witnesses.
+- [Milestone 04c](#milestone-04c-results) uses these first coefficients
+  to compare both zero continuations. No general bound on cancellation
+  depth follows from these witnesses.
+
+## Milestone 04c results
+
+### 04c.1 · Unconditional separation law
+
+For any ternary word with finite $d=n>0$ and finite $e=m$ (even $m=0$
+is allowed), put $D=A(w11)-A(w22)$ and $k=\min(8n,2m)$.
+[`repeated_separation`](WittCarryAtlas/Ternary/Siblings.lean) proves the full table.
+
+| Condition | $o(D)$ | $D_k$ |
+|---|---:|---:|
+| $m<4n$ | $2m$ | $+1$ |
+| $m=4n$ | $8n=2m$ | $-1$ |
+| $m>4n$ | $8n$ | $+1$ |
+
+In $D=A^8+B^2-A^2B^2$ the mixed term has order $2n+2m>k$.
+Both pure powers begin with coefficient $1$ because nonzero squares
+in $\mathbb F_3$ equal $1$. At equality they add to $2=-1$ and the
+order stays finite. The polynomial identity itself still applies at infinity.
+
+### 04c.2 · Unconditional zero witnesses
+
+[ZeroContinuations](WittCarryAtlas/Examples/ZeroContinuations.lean) proves
+both rows using the milestone 03 zero rule and the auxiliary identity below.
+The columns $C$ and $P=AB(A+B)$ refer to the parent. Primes refer to the child.
+
+| Parent | $(d,e)$ | $(A_d,B_e)$ | $(o(C),C_{o(C)})$ | $o(P)$ | Child | $(d',e')$ | $(A'_{d'},B'_{e'})$ |
+|---|---|---|---|---:|---|---|---|
+| `1011` | $(12,12)$ | $(+1,-1)$ | $(36,+1)$ | 37 | `10110` | $(13,36)$ | $(-1,+1)$ |
+| `1022` | $(13,12)$ | $(-1,+1)$ | $(39,-1)$ | 37 | `10220` | $(12,37)$ | $(+1,+1)$ |
+
+- For `1011`, $A+B$ cancels at 12. Its checked coefficient at 13 is
+  $-1$. Thus $P$ starts at $12+12+13=37$, so $C$ supplies the term at 36.
+- For `1022`, $B_{12}=1$ survives in $A+B$. Now $P$ starts at
+  $13+12+12=37$ with coefficient $-1$. The negative product supplies
+  the term at 37 because $C$ starts two degrees later.
+
+[Two certificates](WittCarryAtlas/Examples/ZeroCertificates.lean) check
+coordinates through index 7 and degrees 36 and 39, respectively. The
+[auxiliary checker](WittCarryAtlas/Certificates/Difference.lean) uses
+the three readouts $u,v,z$ of one sum to compute $C=z-v+u(v-u)v$ by
+truncated convolution. The bounds on $C$ for these words are proved
+from the checked tables without assuming the proposed transition.
+
+### 04c.3 · The difference row and the remaining conjecture
+
+**Unconditional identity.** For the terminal suffix
+$y=\operatorname{shift}_{|w|+1}(\operatorname{input}(w)+[X])$ define the
+[Witt difference row](WittCarryAtlas/Ternary/Difference.lean)
+$r=y-V(y)$, where $V$ denotes Verschiebung. Put $C=r_2$ (`auxC` in Lean).
+The first two coordinates are $r_0=A$ and $r_1=B$. Adding $V(y)$ back
+gives $y_1=A+B$ and the exact identity
+$$
+ B(w0)=y_2-y_1=C-AB(A+B).
+$$
+This construction uses Witt subtraction. In particular $C$ includes the
+carry that would be lost by simply subtracting adjacent coordinates.
+
+**Connection to residuals.** Write $g_j$ for the ghost components.
+Lean proves $g_{j+1}(r)=g_{j+1}(y)-3g_j(y)$ and
+$$
+ g_2(y)-3g_1(y)=r_0^9+3r_1^3+9r_2.
+$$
+Over integral lifts this gives the difference of the normalized ghosts
+after division by nine in characteristic zero. Thus the second normalized
+difference includes two divided powers in addition to the coordinate $C$.
+No division takes place in the characteristic-three ring.
+
+**Conditional transition and unconditional equivalence.** Take finite
+$n=d>m=e$ and $q=n+2m$. Then $d'=m$ and $A'_m=B_m$ unconditionally.
+Also $o(P)=q$ and $P_q=A_n B_m^2=A_n$. The
+[zero transition theorems](WittCarryAtlas/Ternary/ZeroPrediction.lean)
+prove
+$$
+ (d'=m\ \land\ e'=q\ \land\ B'_q=-A_n)
+ \quad\Longleftrightarrow\quad o(C)>q.
+$$
+The forward implication uses cancellation in $C=B'+P$. The reverse
+implication allows $C=0$. At $d=\infty$ one has $d'=e$ and $B'=C$,
+so $e'=\infty$ would require $C=0$. No first coefficient of $A$ exists
+in this case. The two finite-order predictions do not presume a global
+nonvanishing theorem.
+
+**What remains open.** No general proof of $o(C)>q$ for reachable words
+with finite $d>e$ is known here. Lean proves that *any* triple $(a,b,c)$
+can be the first three coordinates of $y-V(y)$ for an unrestricted Witt
+vector. For instance take $a=X^2$, $b=X$, $c=ab(a+b)$. Then $d=2>1=e$
+and $y_2-y_1=0$ instead of order 4. This refutes the unrestricted vector
+version only. There is no claim that this suffix is reachable by the word
+experiment. A proof for words must use a restriction on reachable suffixes.
+
+One concrete next target for the residual approach is to show, for an
+integral lift of the word sum, that the coefficients through $q$ of
+$g_2(y)-3g_1(y)-r_0^9-3r_1^3$ are divisible by 27. This is the integral
+form of the missing bound since the expression equals $9r_2$.
+The comparison to the research notes and this proposed proof strategy
+are mathematical explanations. The general divisibility assertion remains open.
+
+### Independent computational observations
+
+[The search](tools/zero_search.py) uses `pairs243.txt` to select candidates,
+then recomputes the three responses with the independent integer ghost
+recursion. It increases precision if the parent order overflows. The run
+found no failure of the order or sign predictions.
+
+| Candidate set | Child in range | Child overflow only | Parent $d$ overflow | Total |
+|---|---:|---:|---:|---:|
+| Shortest representative per selected state | 20 | 41 | 3 | 64 |
+| Selected paths through length 9 | 208 | 104 | 0 | 312 |
+
+The first two columns recover the 61 representatives whose two parent
+orders are in range. The other three have a capped first order of 244.
+All overflow predictions were checked at sufficient precision on the
+selected representatives, including the sign. The sets overlap, giving
+349 distinct words and a largest predicted degree of 730. The graph
+selection and these tests supply finite evidence only. They do not certify
+all words sharing a graph state. The independent generator reproduced
+both Lean tables exactly.
+
+### Proof dependencies
+
+The source label **Zero continuations** includes the 04c extensions to the
+witness path and conjecture. In the table, $r=y-V(y)$, $P=AB(A+B)$,
+$n=d$ and $m=e$ are finite wherever natural number indices are used.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Zero continuations | `WittCarryAtlas.HasOrder.coeff_mul` | Over any field, orders $n,m$ give $(fg)_{n+m}=f_n g_m$ | `coeff_mul_natTrailingDegree_add_natTrailingDegree` | Proved for polynomials |
+| Zero continuations | `WittCarryAtlas.Certificates.mul_prefix` | Two correct integer prefixes modulo 3 through $N$ give product coefficients through $N$ | `coeff_mul`, `total_eq`, `Int.cast_sum` | Proved for polynomials |
+| Paired branches | `WittCarryAtlas.Ternary.repeated_separation` | $n>0$, $m$ finite, $o(D)=\min(8n,2m)$ with coefficient $-1$ iff $m=4n$, otherwise $1$ | `repeated_difference_order`, `repeated_difference`, `HasOrder.coeff_sq` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.add_one_coord` | Any commutative ring, $(x+y)_1=x_1+y_1-x_0y_0(x_0+y_0)$ for 3-typical vectors | `coeff_add_of_zero_below`, `response_congr`, `teichmuller_carry` | Proved for Witt vectors |
+| Zero continuations | `WittCarryAtlas.Ternary.difference_ghost` | Any commutative ring, $g_{j+1}(r)=g_{j+1}(y)-3g_j(y)$ for every $j$ | `ghostComponent_verschiebung` | Proved for Witt vectors |
+| Zero continuations | `WittCarryAtlas.Ternary.difference_ghost_two` | Any commutative ring, $g_2(y)-3g_1(y)=r_0^9+3r_1^3+9r_2$ | `difference_ghost`, `aeval_wittPolynomial` | Proved for Witt vectors |
+| Zero continuations | `WittCarryAtlas.Ternary.difference_coords` | Any commutative ring, $r_0=y_0$, $r_1=y_1-y_0$, $y_2-y_1=r_2-y_0(y_1-y_0)y_1$ | `add_one_coord`, `coeff_add_verschiebung_iterate` | Proved for Witt vectors |
+| Zero continuations | `WittCarryAtlas.Ternary.prescribe_difference` | For any $a,b,c$ in a commutative ring there exists $y$ with $(r_0,r_1,r_2)=(a,b,c)$ | `difference_coords`, `WittVector.mk` | Proved for unrestricted Witt vectors |
+| Zero continuations | `WittCarryAtlas.Ternary.differenceRow` | Every ternary word, $r=y-V(y)$ for its terminal suffix | `input`, `shift`, `verschiebung` | Definition |
+| Zero continuations | `WittCarryAtlas.Ternary.auxC` | Every ternary word, $C=r_2$ | `differenceRow` | Definition |
+| Zero continuations | `WittCarryAtlas.Ternary.differenceRow_head` | Every ternary word, $(r_0,r_1)=(A,B)$ | `difference_coords`, `U_eq_coeff`, `B_eq_sub_coeff` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.B_append_zero` | Every ternary word, $B(w0)=C-P$ | `difference_coords`, `B_eq_sub_coeff`, `U_append_zero` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_of_d_top` | $d=\infty$ implies $d'=e$ and $B'=C$ | `B_append_zero`, `trailingDegree_eq_top` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_first_of_gt` | $m<n$ implies $d'=m$, $A'_m=B_m$ | `d_append_zero_of_ne`, `U_append_zero` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_product` | $m<n$ implies $o(P)=n+2m$, $P_{n+2m}=A_n$ | `zero_first_of_gt`, `HasOrder.coeff_mul`, `ZMod.pow_card_sub_one_eq_one` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_of_aux_gt` | $m<n$, $o(C)>n+2m$ imply $(d',e',B'_{e'})=(m,n+2m,-A_n)$ | `zero_product`, `B_append_zero`, `order_sub_of_ne` | Conditional on auxiliary bound, proved |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_iff_aux_gt` | $m<n$ gives equivalence of the two predictions together with $o(C)>n+2m$ | `zero_of_aux_gt`, `zero_product`, `HasOrder.lt_sub_iff` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Ternary.zero_second_of_rise` | $d=e=n$, $d'>n$, $o(C)=3n$ imply $e'=3n$ with coefficient $C_{3n}$ | `B_append_zero`, `trailingDegree_mul`, `order_sub_of_ne` | Proved for Witt words under stated hypotheses |
+| Zero continuations | `WittCarryAtlas.Certificates.auxC_coeff` | Passing certificate for $w0$ through $N$ computes $C(w)_k$ for $k≤N$ | `check_sound`, `A_coeff`, `B_coeff`, `mul_prefix`, `B_append_zero` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Examples.next_10110` | $A(10110)_{13}=-1$ | `table10110_ok`, `A_coeff` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Examples.aux_1011` | $C(1011)$ has order 36 with coefficient $1$ | `table10110_ok`, `auxC_coeff`, `first_of_prefix` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Examples.aux_1022` | $C(1022)$ has order 39 with coefficient $-1$ | `table10220_ok`, `auxC_coeff`, `first_of_prefix` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Examples.witness_10110` | `10110` has $(d,e,A_d,B_e)=(13,36,-1,1)$ | `witness_1011`, `d_append_zero_gt_iff`, `next_10110`, `aux_1011`, `zero_second_of_rise` | Proved for Witt words |
+| Zero continuations | `WittCarryAtlas.Examples.witness_10220` | `10220` has $(d,e,A_d,B_e)=(12,37,1,1)$ | `witness_1022`, `zero_first_of_gt`, `aux_1022`, `zero_of_aux_gt` | Proved for Witt words |
 
 ## Verification
 
@@ -422,9 +575,10 @@ $a=x_0$, $c=x_1$ and $\Delta_2=(x+[1])_2-(x+[-1])_2$.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1943 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 88 public theorems and 15 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1948 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 110 public theorems and 17 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
+| `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 
 ## Exact signatures
 
@@ -796,4 +950,119 @@ WittCarryAtlas.Examples.witness_1021 :
   WittCarryAtlas.Witt.d [1, 0, 2, 1] = 8 ∧
     WittCarryAtlas.Witt.e [1, 0, 2, 1] = 12 ∧
       (WittCarryAtlas.Witt.A [1, 0, 2, 1]).coeff 8 = 1 ∧ (WittCarryAtlas.Witt.B [1, 0, 2, 1]).coeff 12 = 1
+
+WittCarryAtlas.HasOrder.coeff_mul.{u_1} {K : Type u_1} [Field K] {f g : Polynomial K} {m n : ℕ}
+  (hf : WittCarryAtlas.HasOrder f m) (hg : WittCarryAtlas.HasOrder g n) : (f * g).coeff (m + n) = f.coeff m * g.coeff n
+
+WittCarryAtlas.Certificates.mul_prefix {a b : ℕ → ℤ} {f g : Polynomial (ZMod 3)} {N : ℕ}
+  (ha : ∀ i ≤ N, f.coeff i = ↑(a i)) (hb : ∀ i ≤ N, g.coeff i = ↑(b i)) (k : ℕ) :
+  k ≤ N → (f * g).coeff k = ↑(WittCarryAtlas.Certificates.conv a b k)
+
+WittCarryAtlas.Ternary.repeated_separation {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hn : 0 < n) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2]))
+      (min (8 * n) (2 * m)) ∧
+    (WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2])).coeff (min (8 * n) (2 * m)) =
+      if m = 4 * n then -1 else 1
+
+WittCarryAtlas.Ternary.add_one_coord.{u_1} {R : Type u_1} [CommRing R] (x y : WittVector 3 R) :
+  (x + y).coeff 1 = x.coeff 1 + y.coeff 1 - x.coeff 0 * y.coeff 0 * (x.coeff 0 + y.coeff 0)
+
+WittCarryAtlas.Ternary.difference_ghost.{u_1} {R : Type u_1} [CommRing R] (y : WittVector 3 R) (j : ℕ) :
+  (WittVector.ghostComponent (j + 1)) (y - WittVector.verschiebung y) =
+    (WittVector.ghostComponent (j + 1)) y - 3 * (WittVector.ghostComponent j) y
+
+WittCarryAtlas.Ternary.difference_ghost_two.{u_1} {R : Type u_1} [CommRing R] (y : WittVector 3 R) :
+  have z := y - WittVector.verschiebung y;
+  (WittVector.ghostComponent 2) y - 3 * (WittVector.ghostComponent 1) y =
+    z.coeff 0 ^ 9 + 3 * z.coeff 1 ^ 3 + 9 * z.coeff 2
+
+WittCarryAtlas.Ternary.difference_coords.{u_1} {R : Type u_1} [CommRing R] (y : WittVector 3 R) :
+  (y - WittVector.verschiebung y).coeff 0 = y.coeff 0 ∧
+    (y - WittVector.verschiebung y).coeff 1 = y.coeff 1 - y.coeff 0 ∧
+      y.coeff 2 - y.coeff 1 = (y - WittVector.verschiebung y).coeff 2 - y.coeff 0 * (y.coeff 1 - y.coeff 0) * y.coeff 1
+
+WittCarryAtlas.Ternary.prescribe_difference.{u_1} {R : Type u_1} [CommRing R] (a b c : R) :
+  ∃ y,
+    (y - WittVector.verschiebung y).coeff 0 = a ∧
+      (y - WittVector.verschiebung y).coeff 1 = b ∧ (y - WittVector.verschiebung y).coeff 2 = c
+
+WittCarryAtlas.Ternary.differenceRow (w : List (ZMod 3)) : WittVector 3 (Polynomial (ZMod 3))
+
+WittCarryAtlas.Ternary.auxC (w : List (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.differenceRow_head (w : List (ZMod 3)) :
+  (WittCarryAtlas.Ternary.differenceRow w).coeff 0 = WittCarryAtlas.Witt.A w ∧
+    (WittCarryAtlas.Ternary.differenceRow w).coeff 1 = WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Ternary.B_append_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.B (w ++ [0]) =
+    WittCarryAtlas.Ternary.auxC w -
+      WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w * (WittCarryAtlas.Witt.A w + WittCarryAtlas.Witt.B w)
+
+WittCarryAtlas.Ternary.zero_of_d_top {w : List (ZMod 3)} (hd : WittCarryAtlas.Witt.d w = ⊤) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = WittCarryAtlas.Witt.e w ∧
+    WittCarryAtlas.Witt.B (w ++ [0]) = WittCarryAtlas.Ternary.auxC w
+
+WittCarryAtlas.Ternary.zero_first_of_gt {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hlt : m < n) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = ↑m ∧ (WittCarryAtlas.Witt.A (w ++ [0])).coeff m = (WittCarryAtlas.Witt.B w).coeff m
+
+WittCarryAtlas.Ternary.zero_product {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hlt : m < n) :
+  WittCarryAtlas.HasOrder
+      (WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w * (WittCarryAtlas.Witt.A w + WittCarryAtlas.Witt.B w))
+      (n + 2 * m) ∧
+    (WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w * (WittCarryAtlas.Witt.A w + WittCarryAtlas.Witt.B w)).coeff
+        (n + 2 * m) =
+      (WittCarryAtlas.Witt.A w).coeff n
+
+WittCarryAtlas.Ternary.zero_of_aux_gt {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hlt : m < n)
+  (hC : ↑(n + 2 * m) < (WittCarryAtlas.Ternary.auxC w).trailingDegree) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = ↑m ∧
+    WittCarryAtlas.Witt.e (w ++ [0]) = ↑(n + 2 * m) ∧
+      (WittCarryAtlas.Witt.B (w ++ [0])).coeff (n + 2 * m) = -(WittCarryAtlas.Witt.A w).coeff n
+
+WittCarryAtlas.Ternary.zero_iff_aux_gt {w : List (ZMod 3)} {n m : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑m) (hlt : m < n) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = ↑m ∧
+      WittCarryAtlas.Witt.e (w ++ [0]) = ↑(n + 2 * m) ∧
+        (WittCarryAtlas.Witt.B (w ++ [0])).coeff (n + 2 * m) = -(WittCarryAtlas.Witt.A w).coeff n ↔
+    ↑(n + 2 * m) < (WittCarryAtlas.Ternary.auxC w).trailingDegree
+
+WittCarryAtlas.Ternary.zero_second_of_rise {w : List (ZMod 3)} {n : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑n) (hr : ↑n < WittCarryAtlas.Witt.d (w ++ [0]))
+  (hc : WittCarryAtlas.HasOrder (WittCarryAtlas.Ternary.auxC w) (3 * n)) :
+  WittCarryAtlas.Witt.e (w ++ [0]) = ↑(3 * n) ∧
+    (WittCarryAtlas.Witt.B (w ++ [0])).coeff (3 * n) = (WittCarryAtlas.Ternary.auxC w).coeff (3 * n)
+
+WittCarryAtlas.Certificates.auxC_coeff {w : List ℤ} {t : WittCarryAtlas.Certificates.Table} {N : ℕ}
+  (h : WittCarryAtlas.Certificates.check (w ++ [0]) t ((w ++ [0]).length + 2) N = true) :
+  have u := WittCarryAtlas.Certificates.entry t (w.length + 1) 0;
+  have v := WittCarryAtlas.Certificates.entry t (w.length + 2) 0;
+  have z := WittCarryAtlas.Certificates.entry t (w.length + 3) 0;
+  ∀ k ≤ N,
+    (WittCarryAtlas.Ternary.auxC (WittCarryAtlas.Certificates.word w)).coeff k =
+      ↑(z k - v k + WittCarryAtlas.Certificates.conv (WittCarryAtlas.Certificates.conv u fun i => v i - u i) v k)
+
+WittCarryAtlas.Examples.next_10110 : (WittCarryAtlas.Witt.A [1, 0, 1, 1, 0]).coeff 13 = -1
+
+WittCarryAtlas.Examples.aux_1011 :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Ternary.auxC [1, 0, 1, 1]) 36 ∧
+    (WittCarryAtlas.Ternary.auxC [1, 0, 1, 1]).coeff 36 = 1
+
+WittCarryAtlas.Examples.aux_1022 :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Ternary.auxC [1, 0, 2, 2]) 39 ∧
+    (WittCarryAtlas.Ternary.auxC [1, 0, 2, 2]).coeff 39 = -1
+
+WittCarryAtlas.Examples.witness_10110 :
+  WittCarryAtlas.Witt.d [1, 0, 1, 1, 0] = 13 ∧
+    WittCarryAtlas.Witt.e [1, 0, 1, 1, 0] = 36 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 1, 1, 0]).coeff 13 = -1 ∧ (WittCarryAtlas.Witt.B [1, 0, 1, 1, 0]).coeff 36 = 1
+
+WittCarryAtlas.Examples.witness_10220 :
+  WittCarryAtlas.Witt.d [1, 0, 2, 2, 0] = 12 ∧
+    WittCarryAtlas.Witt.e [1, 0, 2, 2, 0] = 37 ∧
+      (WittCarryAtlas.Witt.A [1, 0, 2, 2, 0]).coeff 12 = 1 ∧ (WittCarryAtlas.Witt.B [1, 0, 2, 2, 0]).coeff 37 = 1
 ```

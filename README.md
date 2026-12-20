@@ -44,7 +44,7 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 
 ## Findings and evidence
 
-The mathematical arguments are research drafts. The table distinguishes general arguments, finite calculations and remaining questions. The [Lean verification status](lean/STATUS.md) covers the Witt experiment, the ternary recurrence derived from Witt addition, the unique cancelling digit at a finite tie and the zero-branch order rules. Lean also verifies [the orders and first coefficients for `1`, `11` and `12`](lean/STATUS.md#milestone-04a-results) and [why the cancelling branches `1011` and `1022` first differ at degree 12](lean/STATUS.md#milestone-04b-results). The longer-range spacing and divisibility arguments remain to be formalized.
+The mathematical arguments are research drafts. The table distinguishes general arguments, finite calculations and remaining questions. The [Lean verification status](lean/STATUS.md) covers the Witt experiment, the ternary recurrence derived from Witt addition, the unique cancelling digit at a finite tie and the zero-branch order rules. Lean also verifies [the orders and first coefficients for `1`, `11` and `12`](lean/STATUS.md#milestone-04a-results) and [why the cancelling branches `1011` and `1022` first differ at degree 12](lean/STATUS.md#milestone-04b-results). The [zero continuations of both branches](lean/STATUS.md#milestone-04c-results) are verified. The proposed general second-order rule for $d>e$ remains conditional. The longer-range spacing and divisibility arguments remain to be formalized.
 
 | Question | Current result | Evidence |
 |---|---|---|

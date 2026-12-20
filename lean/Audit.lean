@@ -119,3 +119,35 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.witness_1022
 #print axioms WittCarryAtlas.Examples.witness_1012
 #print axioms WittCarryAtlas.Examples.witness_1021
+
+#print axioms WittCarryAtlas.HasOrder.coeff_mul
+
+#print axioms WittCarryAtlas.Certificates.mul_prefix
+
+#print axioms WittCarryAtlas.Ternary.repeated_separation
+
+#print axioms WittCarryAtlas.Ternary.add_one_coord
+#print axioms WittCarryAtlas.Ternary.difference_ghost
+#print axioms WittCarryAtlas.Ternary.difference_ghost_two
+#print axioms WittCarryAtlas.Ternary.difference_coords
+#print axioms WittCarryAtlas.Ternary.prescribe_difference
+#print axioms WittCarryAtlas.Ternary.differenceRow
+#print axioms WittCarryAtlas.Ternary.auxC
+#print axioms WittCarryAtlas.Ternary.differenceRow_head
+#print axioms WittCarryAtlas.Ternary.B_append_zero
+
+#print axioms WittCarryAtlas.Ternary.zero_of_d_top
+#print axioms WittCarryAtlas.Ternary.zero_first_of_gt
+#print axioms WittCarryAtlas.Ternary.zero_product
+#print axioms WittCarryAtlas.Ternary.zero_of_aux_gt
+#print axioms WittCarryAtlas.Ternary.zero_iff_aux_gt
+#print axioms WittCarryAtlas.Ternary.zero_second_of_rise
+
+#print axioms WittCarryAtlas.Certificates.auxC_coeff
+
+#print axioms WittCarryAtlas.Examples.next_10110
+#print axioms WittCarryAtlas.Examples.aux_1011
+#print axioms WittCarryAtlas.Examples.aux_1022
+
+#print axioms WittCarryAtlas.Examples.witness_10110
+#print axioms WittCarryAtlas.Examples.witness_10220

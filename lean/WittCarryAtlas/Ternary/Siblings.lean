@@ -156,4 +156,38 @@ theorem repeated_difference_order (hd : d w = n) (he : e w = m)
   rw [coeff_sub, repeated_difference_coeff hd he (by omega) (by omega)]
   exact (hasOrder_iff.mp hB.sq).1 i hi
 
+/-- For positive first order and finite second order, the mixed term is
+strictly later than the minimum. At equality both pure powers contribute
+one, giving minus one in characteristic three. -/
+theorem repeated_separation (hd : d w = n) (he : e w = m) (hn : 0 < n) :
+    HasOrder (A (w ++ [1, 1]) - A (w ++ [2, 2])) (min (8 * n) (2 * m)) ∧
+      (A (w ++ [1, 1]) - A (w ++ [2, 2])).coeff (min (8 * n) (2 * m)) =
+        if m = 4 * n then -1 else 1 := by
+  by_cases hlt : m < 4 * n
+  · rw [min_eq_right (by omega : 2 * m ≤ 8 * n), if_neg hlt.ne]
+    exact repeated_difference_order hd he hlt
+  rw [min_eq_left (by omega : 8 * n ≤ 2 * m), repeated_difference, sub_mul, one_mul]
+  have h4 := order_four hd
+  have h8 := h4.sq
+  have hc8 := h4.coeff_sq
+  rw [← pow_mul, ← mul_assoc] at h8 hc8
+  norm_num only [Nat.reduceMul] at h8 hc8
+  have hB := (e_eq_iff w m).mp he
+  have hp := ((d_eq_iff w n).mp hd).sq.mul hB.sq
+  have hc : (A w ^ 8 + (B w ^ 2 - A w ^ 2 * B w ^ 2)).coeff (8 * n) =
+      if m = 4 * n then -1 else 1 := by
+    rw [coeff_add, coeff_sub, (hasOrder_iff.mp hp).1 _ (by omega), sub_zero,
+      hc8, ZMod.pow_card_sub_one_eq_one h4.coeff_ne_zero]
+    split
+    · next h =>
+        rw [show 8 * n = 2 * m by omega, hB.coeff_sq,
+          ZMod.pow_card_sub_one_eq_one hB.coeff_ne_zero]
+        decide
+    · rw [(hasOrder_iff.mp hB.sq).1 _ (by omega), add_zero]
+  refine ⟨hasOrder_iff.mpr ⟨?_, ne_of_eq_of_ne hc (by split <;> decide)⟩, hc⟩
+  intro i hi
+  rw [coeff_add, coeff_sub, (hasOrder_iff.mp h8).1 _ hi,
+    (hasOrder_iff.mp hB.sq).1 _ (by omega), (hasOrder_iff.mp hp).1 _ (by omega),
+    sub_zero, add_zero]
+
 end WittCarryAtlas.Ternary
