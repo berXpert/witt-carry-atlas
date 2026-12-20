@@ -10,7 +10,7 @@ The ternary discrepancy studies follow the [third](exploration/descending.md), [
 
 [05.2](lean/STATUS.md#milestone-052-results) proves the [first two surviving scalar terms](exploration/scalar-bounds.md) for both signs and every positive index. The exceptional row $r=2$ skips degree 9. [05.3](lean/STATUS.md#milestone-053-results) proves the signed coefficient at the run weight for every normalized ternary word. An even run cancels exactly when its first digit equals the sum at even positions. Any such run forces strict rise. The quantitative gap remains open in Lean.
 
-The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below.
+The [internal power experiment](exploration/internal-powers.md) traces the second even-row terms into actual words and proposes two local growth bounds. A [family ending in 111](exploration/power-boundary.md) approaches the three-digit bound from below. The [growth argument](exploration/growth.md) relates exact tripling to the exceptional zero question. The [new calculation](exploration/growth-checks.md) tests the three-degree gap at arbitrary length through scale 108.
 
 ## 1. From families to carry rules
 

@@ -108,6 +108,7 @@ void walk(const State&a,int i,int r){
         }
     }
 }
+#ifndef WITT_GROWTH_DRIVER
 int main(){
     init();init_req();trie.emplace_back();
     string t;int n=0;
@@ -128,3 +129,4 @@ int main(){
     for(auto [key,s]:witness)cerr<<"witness "<<key.first<<" "<<key.second<<" "<<s<<endl;
     cerr<<"done "<<nodes<<" "<<checks<<endl;
 }
+#endif

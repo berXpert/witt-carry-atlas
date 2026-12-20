@@ -12,6 +12,10 @@ Let a word $w$ end in a nonzero digit and have $d(w)=e(w)=h$. Is $d(w0)<3h/2$ al
 
 A stronger candidate bound is $d(w0)<4h/3$. The family with values $13,29,61,125,\ldots$ approaches this boundary from below. One family does not establish a universal bound.
 
+## Does the three-digit gap always reach at least three?
+
+Use the incoming scale $Q$ in the [growth study](exploration/growth.md). Is $2d(wabc)\le9Q(w)-6$ for every prefix and triple? The [calculation](exploration/growth-checks.md) reaches $Q\le108$ at arbitrary length. Even the weaker strict inequality $2d(wabc)<9Q(w)$ would imply the zero-rise bound by the first-exception argument. A useful separate question asks whether $d<e$ at every word ending in at least three nonzero digits.
+
 ## Must every second order below the square threshold be divisible by six?
 
 The current argument covers $e\le756$ with no length restriction. For a putative counterexample, record the entire word and the first exceptional zero along its path. Preserve both orders before and after every digit.
