@@ -58,3 +58,9 @@ import WittCarryAtlas.Ternary.Boundary
 import WittCarryAtlas.Ternary.BoundaryDigits
 import WittCarryAtlas.Examples.Boundary
 import WittCarryAtlas.Ternary.OpposedTransfer
+import WittCarryAtlas.Ternary.OpposedPrecision
+import WittCarryAtlas.Ternary.OpposedWindows
+import WittCarryAtlas.Ternary.OpposedLabels
+import WittCarryAtlas.Ternary.OpposedStep
+import WittCarryAtlas.Ternary.OpposedStart
+import WittCarryAtlas.Ternary.OpposedOrders

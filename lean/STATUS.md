@@ -56,6 +56,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.4c | 05.4b, 05.3c | [Digit restriction and exclusion of order three](WittCarryAtlas/Ternary/RunPowers.lean) | Proved for normalized ternary words |
 | 05.4d | 05.4b–c, 05.3c | [Signed endpoint](WittCarryAtlas/Ternary/Boundary.lean) and [digit classification](WittCarryAtlas/Ternary/BoundaryDigits.lean) | Proved, including open-interval necessity |
 | 05.5a | Polynomial arithmetic, 05.3b encoding | [Formal transfer](WittCarryAtlas/Ternary/OpposedTransfer.lean) | Proved independently of Witt comparison |
+| 05.5b | 05.1–05.5a | [Wider windows](WittCarryAtlas/Ternary/OpposedWindows.lean), [center orders](WittCarryAtlas/Ternary/OpposedOrders.lean) | Proved on genuine words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1579,14 +1580,101 @@ word interpretation.
 | Transfer | `WittCarryAtlas.Ternary.selected_exists` | Unit digits and at least one step, index between one and pair count | `label_nonzero`, `transfer_bounds` | Proved for formal labels |
 | Transfer | `WittCarryAtlas.Ternary.transfer_four` | Four-digit regressions 1212 and 1222 | `transferState` | Proved for formal labels |
 
+### 05.5b · From labels to Witt coefficients
+
+Use reading order `baseWord l ++ S ++ [0] ++ middle a b digs ++ [0]`. Blocks are stored newest first. Let `P = 2p` be the weight through S, `q = 3^digs.length`, `Y = A(baseWord (S::l))` and `Z = incoming l S`. For a nonempty even unit S with surviving left context and S, and a cancelled unit center, `center_first` computes the first term after subtracting `Z^q`. For a single pair the order is `11p` with sign `-head S`. Otherwise the selected label (r,j,x) gives degree `(10q - (2/r)·3^(digs.length-j))p` and sign x for r=1 or `-x·head S` for r=2.
+
+The ghost comparison keeps the full split responses below relative 3/2 (odd) or 5/4 (even). Reduction precedes Frobenius. The comparison tracks `Y²J` on the same scale as the even error D. Evaluation strips the constant labels before descending to the next scale, so the two strictly ordered possible degrees at each index cannot be affected by later indices. The short case separately retains the term at 7P/2 in the second response. `Van` allows infinite order and `First` asserts an actual nonzero coefficient.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Precision | `WittCarryAtlas.Ternary.Van` | Lower bound including infinite order | `trailingDegree` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First` | Lower bound and nonzero coefficient | `Van` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.cut` | Weaken precision | `Van` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.zero` | Zero at every precision | `Van` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.add` | Sum | `order_add_ge` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.sub` | Difference | `order_sub_ge` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.mul` | Product | `order_mul_ge` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.pow` | Power | `order_pow_ge` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.left` | Left multiple | `Van.mul` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.right` | Right multiple | `Van.mul` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.eq` | Agreement below cutoff | `Van` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.of_eq` | Recover precision from agreement | `Van` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.trans` | Compose agreements | `Van.add` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.cube` | Triple precision | `Van.pow` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.frob` | Iterated cubing | `Van.pow` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Van.squares` | Square with common lower bound | `Van.mul` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First.order` | Exact finite order | `First` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First.mul` | Multiply first terms | `First` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First.pow` | Power of first term | `First.mul` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First.scale` | Nonzero field multiplier | `First` | Proved |
+| Precision | `WittCarryAtlas.Ternary.First.congr` | Transport through higher error | `Van.eq` | Proved |
+| Precision | `WittCarryAtlas.Ternary.van_A` | Arbitrary word | `run_law` | Proved |
+| Precision | `WittCarryAtlas.Ternary.van_zero_append` | Zero append below relative 3/2 | `run_law` | Proved |
+| Precision | `WittCarryAtlas.Ternary.cube_const` | Constant polynomial | `ZMod` | Proved |
+| Precision | `WittCarryAtlas.Ternary.pow_const` | Iterated cube | `cube_const` | Proved |
+| Precision | `WittCarryAtlas.Ternary.unit_sq` | Ternary unit | `ZMod` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Through.weaken` | Inclusive weakening | `Through` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Through.start` | Zeroth ghost | `Through` | Proved |
+| Precision | `WittCarryAtlas.Ternary.Through.unique` | Two reductions of one row | `Through` | Proved |
+| Windows | `WittCarryAtlas.Ternary.width` | Quarter units by parity | `Nat` | Proved |
+| Windows | `WittCarryAtlas.Ternary.scalarHead` | Signed first scalar term | `H` | Proved |
+| Windows | `WittCarryAtlas.Ternary.delta` | Scalar row correction | `scalarD` | Proved |
+| Windows | `WittCarryAtlas.Ternary.scalar_head_window` | Unit digit, parity-dependent cutoff | `scalarHead` | Proved |
+| Windows | `WittCarryAtlas.Ternary.width_split` | Width at internal split | `width` | Proved |
+| Windows | `WittCarryAtlas.Ternary.H_shift` | Positive length advances by two | `H` | Proved |
+| Windows | `WittCarryAtlas.Ternary.CubeLink` | Coupled ghost reductions | `Through` | Proved |
+| Windows | `WittCarryAtlas.Ternary.link_append` | Extend coupled reductions by a digit | `scalar_head_window` | Proved |
+| Windows | `WittCarryAtlas.Ternary.link_start` | Initial coupled reductions at separator | `CubeLink` | Proved |
+| Windows | `WittCarryAtlas.Ternary.link_run` | Coupled reductions across a unit run | `link_start`, `link_append`, `width_split` | Proved |
+| Windows | `WittCarryAtlas.Ternary.ghost_two` | Second ghost at widened cutoff | `link_run` | Proved |
+| Windows | `WittCarryAtlas.Ternary.append_two_window` | Full two-digit response in the window | `ghost_two`, `scalar_head_window` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize` | Polynomial substitution by index | `divX` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_zero` | Empty labels | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_const` | Scalar pair | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_add` | Additivity | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_scale` | Field linearity | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_sub` | Subtraction | `realize_add` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_shift` | Variable shift | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_cube` | Cube with bounded degrees | `realize` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_bound` | Lower bound on realized terms | `Van` | Proved |
+| Labels | `WittCarryAtlas.Ternary.realize_first` | Interleaving with unit first coefficients | `selected`, `First.congr` | Proved |
+| Step | `WittCarryAtlas.Ternary.ternary_square` | Characteristic three | `Polynomial` | Proved |
+| Step | `WittCarryAtlas.Ternary.errE` | Even remainder after incoming and principal terms | `Polynomial` | Proved |
+| Step | `WittCarryAtlas.Ternary.errJ` | Odd remainder | `Polynomial` | Proved |
+| Step | `WittCarryAtlas.Ternary.mix` | Linear part of the new even error | `Polynomial` | Proved |
+| Step | `WittCarryAtlas.Ternary.labelsE` | Even label realization | `transferState`, `realize` | Proved |
+| Step | `WittCarryAtlas.Ternary.labelsV` | Scaled odd label realization | `transferState`, `realize` | Proved |
+| Step | `WittCarryAtlas.Ternary.labels_step` | Realized two-digit update | `realize_cube`, `realize_shift` | Proved |
+| Step | `WittCarryAtlas.Ternary.tracks` | Simultaneous bounds for both errors and discrepancies | `Van`, `errE`, `errJ` | Proved |
+| Step | `WittCarryAtlas.Ternary.tracks_step` | Propagation from the two response windows | `tracks`, `mix`, `ternary_square` | Proved |
+| Start | `WittCarryAtlas.Ternary.ghost_one_B` | First ghost to actual second coordinate | `Through` | Proved |
+| Start | `WittCarryAtlas.Ternary.ghost_two_C` | Second ghost to actual third coordinate | `Through` | Proved |
+| Start | `WittCarryAtlas.Ternary.incoming` | Left crossing contribution | `H` | Proved |
+| Start | `WittCarryAtlas.Ternary.left_sizes` | Positive even length | `H` | Proved |
+| Start | `WittCarryAtlas.Ternary.head_unit_of_pos` | Head of nonempty unit list | `List` | Proved |
+| Start | `WittCarryAtlas.Ternary.field_frob` | Ternary field | `ZMod` | Proved |
+| Start | `WittCarryAtlas.Ternary.even_power_first` | Even power of a first term | `unit_sq`, `First.pow` | Proved |
+| Start | `WittCarryAtlas.Ternary.left_terms` | Leading B and incoming under survival | `incoming`, `ghost_one_B` | Proved |
+| Start | `WittCarryAtlas.Ternary.first_pair_window` | Retain second scalar correction | `Through` | Proved |
+| Start | `WittCarryAtlas.Ternary.first_pair_error` | Initial errors and short correction | `left_terms`, `first_pair_window`, `ghost_two_C` | Proved |
+| Orders | `WittCarryAtlas.Ternary.middle_drop` | Odd prefix of center | `middle` | Proved |
+| Orders | `WittCarryAtlas.Ternary.middle_weight` | Even center appended at boundary | `H_even`, `W_run` | Proved |
+| Orders | `WittCarryAtlas.Ternary.middle_tracks` | Genuine word induction | `first_pair_error`, `tracks_step`, `labels_step`, `append_two_window` | Proved |
+| Orders | `WittCarryAtlas.Ternary.survivor` | Short convention or selected pair | `selected` | Proved |
+| Orders | `WittCarryAtlas.Ternary.correctionSize` | Correction degree in half weights | `Nat` | Proved |
+| Orders | `WittCarryAtlas.Ternary.survivor_exists` | Units suffice | `selected_exists` | Proved |
+| Orders | `WittCarryAtlas.Ternary.survivor_size` | Strict lower and upper bounds | `survivor` | Proved |
+| Orders | `WittCarryAtlas.Ternary.center_first` | Cancelled center with surviving left side | `middle_tracks`, `realize_first`, `first_pair_error`, `van_zero_append` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1987 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 399 public theorems and 77 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1993 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 461 public theorems and 93 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3423,4 +3511,341 @@ WittCarryAtlas.Ternary.transfer_four :
     (WittCarryAtlas.Ternary.transferState 1 (-1) 0 1 [(1, -1)]).1 = -Polynomial.X ∧
       (WittCarryAtlas.Ternary.transferState 1 (-1) 1 0 [(-1, -1)]).1 = 0 ∧
         (WittCarryAtlas.Ternary.transferState 1 (-1) 0 1 [(-1, -1)]).1 = Polynomial.X
+
+WittCarryAtlas.Ternary.Van (x : Polynomial (ZMod 3)) (n : ℕ) : Prop
+
+WittCarryAtlas.Ternary.First (x : Polynomial (ZMod 3)) (n : ℕ) (a : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.Van.cut {x : Polynomial (ZMod 3)} {n m : ℕ} (h : WittCarryAtlas.Ternary.Van x n) (he : m ≤ n) :
+  WittCarryAtlas.Ternary.Van x m
+
+WittCarryAtlas.Ternary.Van.zero (n : ℕ) : WittCarryAtlas.Ternary.Van 0 n
+
+WittCarryAtlas.Ternary.Van.add {x y : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van x n)
+  (g : WittCarryAtlas.Ternary.Van y n) : WittCarryAtlas.Ternary.Van (x + y) n
+
+WittCarryAtlas.Ternary.Van.sub {x y : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van x n)
+  (g : WittCarryAtlas.Ternary.Van y n) : WittCarryAtlas.Ternary.Van (x - y) n
+
+WittCarryAtlas.Ternary.Van.mul {x y : Polynomial (ZMod 3)} {n m : ℕ} (h : WittCarryAtlas.Ternary.Van x n)
+  (g : WittCarryAtlas.Ternary.Van y m) : WittCarryAtlas.Ternary.Van (x * y) (n + m)
+
+WittCarryAtlas.Ternary.Van.pow {x : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van x n) (k : ℕ) :
+  WittCarryAtlas.Ternary.Van (x ^ k) (k * n)
+
+WittCarryAtlas.Ternary.Van.left {x : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van x n)
+  (y : Polynomial (ZMod 3)) : WittCarryAtlas.Ternary.Van (y * x) n
+
+WittCarryAtlas.Ternary.Van.right {x : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van x n)
+  (y : Polynomial (ZMod 3)) : WittCarryAtlas.Ternary.Van (x * y) n
+
+WittCarryAtlas.Ternary.Van.eq {x y : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van (x - y) n) (i : ℕ)
+  (hi : i < n) : x.coeff i = y.coeff i
+
+WittCarryAtlas.Ternary.Van.of_eq {x y : Polynomial (ZMod 3)} {n : ℕ} (h : ∀ i < n, x.coeff i = y.coeff i) :
+  WittCarryAtlas.Ternary.Van (x - y) n
+
+WittCarryAtlas.Ternary.Van.trans {x y z : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van (x - y) n)
+  (g : WittCarryAtlas.Ternary.Van (y - z) n) : WittCarryAtlas.Ternary.Van (x - z) n
+
+WittCarryAtlas.Ternary.Van.cube {x y : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van (x - y) n) :
+  WittCarryAtlas.Ternary.Van (x ^ 3 - y ^ 3) (3 * n)
+
+WittCarryAtlas.Ternary.Van.frob {x y : Polynomial (ZMod 3)} {n : ℕ} (h : WittCarryAtlas.Ternary.Van (x - y) n) (k : ℕ) :
+  WittCarryAtlas.Ternary.Van (x ^ 3 ^ k - y ^ 3 ^ k) (3 ^ k * n)
+
+WittCarryAtlas.Ternary.Van.squares {x y : Polynomial (ZMod 3)} {n m : ℕ} (h : WittCarryAtlas.Ternary.Van (x - y) n)
+  (hx : WittCarryAtlas.Ternary.Van x m) (hy : WittCarryAtlas.Ternary.Van y m) :
+  WittCarryAtlas.Ternary.Van (x ^ 2 - y ^ 2) (n + m)
+
+WittCarryAtlas.Ternary.First.order {x : Polynomial (ZMod 3)} {n : ℕ} {a : ZMod 3}
+  (h : WittCarryAtlas.Ternary.First x n a) : WittCarryAtlas.HasOrder x n
+
+WittCarryAtlas.Ternary.First.mul {x y : Polynomial (ZMod 3)} {n m : ℕ} {a b : ZMod 3}
+  (h : WittCarryAtlas.Ternary.First x n a) (g : WittCarryAtlas.Ternary.First y m b) :
+  WittCarryAtlas.Ternary.First (x * y) (n + m) (a * b)
+
+WittCarryAtlas.Ternary.First.pow {x : Polynomial (ZMod 3)} {n : ℕ} {a : ZMod 3} (h : WittCarryAtlas.Ternary.First x n a)
+  (k : ℕ) : WittCarryAtlas.Ternary.First (x ^ k) (k * n) (a ^ k)
+
+WittCarryAtlas.Ternary.First.scale {x : Polynomial (ZMod 3)} {n : ℕ} {a b : ZMod 3}
+  (h : WittCarryAtlas.Ternary.First x n a) (hb : b ≠ 0) : WittCarryAtlas.Ternary.First (Polynomial.C b * x) n (b * a)
+
+WittCarryAtlas.Ternary.First.congr {x y : Polynomial (ZMod 3)} {n m : ℕ} {a : ZMod 3}
+  (h : WittCarryAtlas.Ternary.First x n a) (he : WittCarryAtlas.Ternary.Van (y - x) m) (hm : n < m) :
+  WittCarryAtlas.Ternary.First y n a
+
+WittCarryAtlas.Ternary.van_A (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Ternary.W w)
+
+WittCarryAtlas.Ternary.van_zero_append {k : ℕ} (w : List (ZMod 3)) (hk : 2 * k ≤ 3 * WittCarryAtlas.Ternary.W w) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A (w ++ [0]) - WittCarryAtlas.Witt.A w) k
+
+WittCarryAtlas.Ternary.cube_const (a : ZMod 3) : Polynomial.C a ^ 3 = Polynomial.C a
+
+WittCarryAtlas.Ternary.pow_const (a : ZMod 3) (n : ℕ) : Polynomial.C a ^ 3 ^ n = Polynomial.C a
+
+WittCarryAtlas.Ternary.unit_sq {a : ZMod 3} (h : a ≠ 0) : a ^ 2 = 1
+
+WittCarryAtlas.Ternary.Through.weaken {x : Polynomial (ZMod 3)} {n m : ℕ} {f : Polynomial ℚ}
+  (h : WittCarryAtlas.Ternary.Through n f x) (hm : m ≤ n) : WittCarryAtlas.Ternary.Through m f x
+
+WittCarryAtlas.Ternary.Through.start (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.Through n (WittCarryAtlas.Ternary.wordGhost w 0) (WittCarryAtlas.Witt.A w)
+
+WittCarryAtlas.Ternary.Through.unique {x y : Polynomial (ZMod 3)} {n : ℕ} {f : Polynomial ℚ}
+  (h : WittCarryAtlas.Ternary.Through n f x) (g : WittCarryAtlas.Ternary.Through n f y) :
+  WittCarryAtlas.Ternary.Van (x - y) (n + 1)
+
+WittCarryAtlas.Ternary.width (n : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.scalarHead (b : ZMod 3) (j : ℕ) (x : Polynomial (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.delta (w : List (ZMod 3)) (b : ZMod 3) (j : ℕ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.scalar_head_window {N j : ℕ} {b : ZMod 3} {w : List (ZMod 3)} (hb : b ≠ 0)
+  (hN :
+    4 * N < WittCarryAtlas.Ternary.width (j + 1) * (WittCarryAtlas.Ternary.W w * WittCarryAtlas.Ternary.H (j + 1))) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.delta w b j)
+    (WittCarryAtlas.Ternary.scalarHead b j (WittCarryAtlas.Witt.A w))
+
+WittCarryAtlas.Ternary.width_split (r s : ℕ) (hs : 0 < s) :
+  WittCarryAtlas.Ternary.width (r + s) * WittCarryAtlas.Ternary.H (r + s) ≤
+    WittCarryAtlas.Ternary.width s * (WittCarryAtlas.Ternary.H r * WittCarryAtlas.Ternary.H s)
+
+WittCarryAtlas.Ternary.H_shift {n : ℕ} (hn : 0 < n) : WittCarryAtlas.Ternary.H (n + 2) = 3 * WittCarryAtlas.Ternary.H n
+
+WittCarryAtlas.Ternary.CubeLink (N : ℕ) (f g : Polynomial ℚ) : Prop
+
+WittCarryAtlas.Ternary.link_append {N j : ℕ} {b : ZMod 3} {w : List (ZMod 3)} (hb : b ≠ 0)
+  (hN :
+    4 * N <
+      3 * (WittCarryAtlas.Ternary.width (j + 1) * (WittCarryAtlas.Ternary.W w * WittCarryAtlas.Ternary.H (j + 1))))
+  (h :
+    WittCarryAtlas.Ternary.CubeLink N (WittCarryAtlas.Ternary.wordGhost w (j + 1))
+      (WittCarryAtlas.Ternary.wordGhost w (j + 1 + 2))) :
+  WittCarryAtlas.Ternary.CubeLink N (WittCarryAtlas.Ternary.wordGhost (w ++ [b]) j)
+    (WittCarryAtlas.Ternary.wordGhost (w ++ [b]) (j + 2))
+
+WittCarryAtlas.Ternary.link_start {N j : ℕ} (l : List (List (ZMod 3))) (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (hj : 0 < j)
+  (hN :
+    4 * N <
+      3 *
+        (WittCarryAtlas.Ternary.width j *
+          (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H j))) :
+  WittCarryAtlas.Ternary.CubeLink N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l) j)
+    (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l) (j + 2))
+
+WittCarryAtlas.Ternary.link_run {N j : ℕ} {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (R : List (ZMod 3)) (hu : 0 ∉ R) (hp : 0 < R.length + j)
+  (hN :
+    4 * N <
+      3 *
+        (WittCarryAtlas.Ternary.width (R.length + j) *
+          (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H (R.length + j)))) :
+  WittCarryAtlas.Ternary.CubeLink N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l ++ R) j)
+    (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l ++ R) (j + 2))
+
+WittCarryAtlas.Ternary.ghost_two {N : ℕ} {l : List (List (ZMod 3))} (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (R : List (ZMod 3)) (hu : 0 ∉ R) (hr : 0 < R.length)
+  (hN :
+    4 * N <
+      3 * (WittCarryAtlas.Ternary.width R.length * WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ R))) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l ++ R) 2)
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l ++ R) ^ 3)
+
+WittCarryAtlas.Ternary.append_two_window {N : ℕ} {b : ZMod 3} {l : List (List (ZMod 3))}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (R : List (ZMod 3)) (hu : 0 ∉ R) (hr : 0 < R.length) {c : ZMod 3}
+  (hb : b ≠ 0) (hc : c ≠ 0)
+  (hN :
+    4 * N <
+      3 * (WittCarryAtlas.Ternary.width R.length * WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ R))) :
+  have w := WittCarryAtlas.Ternary.baseWord l ++ R;
+  ∀ i ≤ N,
+    (WittCarryAtlas.Witt.A (w ++ [b, c])).coeff i =
+      (WittCarryAtlas.Witt.A w ^ 3 + Polynomial.C b * WittCarryAtlas.Witt.A w ^ 4 -
+            Polynomial.C c * WittCarryAtlas.Witt.A (w ++ [b]) ^ 2).coeff
+        i
+
+WittCarryAtlas.Ternary.realize (Y Z : Polynomial (ZMod 3)) :
+  ℕ → Polynomial (ZMod 3) → Polynomial (ZMod 3) → Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.realize_zero (Y Z : Polynomial (ZMod 3)) (n : ℕ) : WittCarryAtlas.Ternary.realize Y Z n 0 0 = 0
+
+WittCarryAtlas.Ternary.realize_const (Y Z : Polynomial (ZMod 3)) (n : ℕ) (u t : ZMod 3) :
+  WittCarryAtlas.Ternary.realize Y Z n (Polynomial.C u) (Polynomial.C t) =
+    Polynomial.C u * Y ^ (4 * 3 ^ n) + Polynomial.C t * Z ^ 3 ^ n
+
+WittCarryAtlas.Ternary.realize_add (Y Z : Polynomial (ZMod 3)) (n : ℕ) (g f p q : Polynomial (ZMod 3)) :
+  WittCarryAtlas.Ternary.realize Y Z n (g + p) (f + q) =
+    WittCarryAtlas.Ternary.realize Y Z n g f + WittCarryAtlas.Ternary.realize Y Z n p q
+
+WittCarryAtlas.Ternary.realize_scale (Y Z : Polynomial (ZMod 3)) (n : ℕ) (b : ZMod 3) (g f : Polynomial (ZMod 3)) :
+  WittCarryAtlas.Ternary.realize Y Z n (Polynomial.C b * g) (Polynomial.C b * f) =
+    Polynomial.C b * WittCarryAtlas.Ternary.realize Y Z n g f
+
+WittCarryAtlas.Ternary.realize_sub (Y Z : Polynomial (ZMod 3)) (n : ℕ) (g f p q : Polynomial (ZMod 3)) :
+  WittCarryAtlas.Ternary.realize Y Z n (g - p) (f - q) =
+    WittCarryAtlas.Ternary.realize Y Z n g f - WittCarryAtlas.Ternary.realize Y Z n p q
+
+WittCarryAtlas.Ternary.realize_shift (Y Z : Polynomial (ZMod 3)) (n : ℕ) (g f : Polynomial (ZMod 3)) :
+  WittCarryAtlas.Ternary.realize Y Z (n + 1) (Polynomial.X * g) (Polynomial.X * f) =
+    Y ^ (10 * 3 ^ n) * WittCarryAtlas.Ternary.realize Y Z n g f
+
+WittCarryAtlas.Ternary.realize_cube {g f : Polynomial (ZMod 3)} {n : ℕ} (Y Z : Polynomial (ZMod 3))
+  (hg : g.natDegree ≤ n) (hf : f.natDegree ≤ n) :
+  WittCarryAtlas.Ternary.realize Y Z (n + 1) g f = WittCarryAtlas.Ternary.realize Y Z n g f ^ 3
+
+WittCarryAtlas.Ternary.realize_bound {Y Z : Polynomial (ZMod 3)} {m : ℕ} (hy : WittCarryAtlas.Ternary.Van Y (2 * m))
+  (hz : WittCarryAtlas.Ternary.Van Z (9 * m)) (n : ℕ) (g f : Polynomial (ZMod 3)) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.realize Y Z n g f) (8 * 3 ^ n * m)
+
+WittCarryAtlas.Ternary.realize_first {Y Z g f : Polynomial (ZMod 3)} {n j r m : ℕ} {a y z : ZMod 3}
+  (hy : WittCarryAtlas.Ternary.First Y (2 * m) y) (hz : WittCarryAtlas.Ternary.First Z (9 * m) z) (hm : 0 < m)
+  (hs : WittCarryAtlas.Ternary.selected g f j r a) (hj : j ≤ n) :
+  ∃ d,
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.realize Y Z n g f) d (if r = 1 then a else a * z) ∧
+      d + (if r = 1 then 2 else 1) * 3 ^ (n - j) * m = 10 * 3 ^ n * m
+
+WittCarryAtlas.Ternary.ternary_square (x y : Polynomial (ZMod 3)) : (x + y) ^ 2 = x ^ 2 - x * y + y ^ 2
+
+WittCarryAtlas.Ternary.errE (u y z : Polynomial (ZMod 3)) (m : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.errJ (o y : Polynomial (ZMod 3)) (a : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.mix (a b h m : ZMod 3) (y z D V : Polynomial (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.labelsE (Y Z : Polynomial (ZMod 3)) (a b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.labelsV (Y Z : Polynomial (ZMod 3)) (a b : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.labels_step (Y Z : Polynomial (ZMod 3)) (a b h c : ZMod 3) (l : List (ZMod 3 × ZMod 3)) :
+  have y := Y ^ 3 ^ l.length;
+  have z := Z ^ 3 ^ l.length;
+  WittCarryAtlas.Ternary.labelsV Y Z a b ((h, c) :: l) =
+      WittCarryAtlas.Ternary.labelsV Y Z a b l ^ 3 +
+        y ^ 10 *
+          WittCarryAtlas.Ternary.mix a (WittCarryAtlas.Ternary.endDigit b l) h (WittCarryAtlas.Ternary.balance a b l) y
+            z (WittCarryAtlas.Ternary.labelsE Y Z a b l) (WittCarryAtlas.Ternary.labelsV Y Z a b l) ∧
+    WittCarryAtlas.Ternary.labelsE Y Z a b ((h, c) :: l) =
+      WittCarryAtlas.Ternary.labelsE Y Z a b l ^ 3 -
+        Polynomial.C (a * c) * WittCarryAtlas.Ternary.labelsV Y Z a b ((h, c) :: l)
+
+WittCarryAtlas.Ternary.tracks (a m : ZMod 3) (p : ℕ) (y z o u E V : Polynomial (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.tracks_step {a b c h m : ZMod 3} {u o u' o' y z : Polynomial (ZMod 3)} {p : ℕ} (ha : a ≠ 0)
+  (hy : WittCarryAtlas.Ternary.Van y (2 * p)) (hz : WittCarryAtlas.Ternary.Van z (9 * p))
+  (ho : WittCarryAtlas.Ternary.Van (o' - (o ^ 3 + Polynomial.C b * o ^ 4 - Polynomial.C h * u ^ 2)) (18 * p))
+  (he : WittCarryAtlas.Ternary.Van (u' - (u ^ 3 - Polynomial.C c * o' ^ 2)) (30 * p)) {E V : Polynomial (ZMod 3)}
+  (ht : WittCarryAtlas.Ternary.tracks a m p y z o u E V) :
+  have V' := V ^ 3 + y ^ 10 * WittCarryAtlas.Ternary.mix a b h m y z E V;
+  WittCarryAtlas.Ternary.tracks a (m - c) (3 * p) (y ^ 3) (z ^ 3) o' u' (E ^ 3 - Polynomial.C (a * c) * V') V'
+
+WittCarryAtlas.Ternary.ghost_one_B (w : List (ZMod 3)) {N : ℕ} (hn : N < 3 * WittCarryAtlas.Ternary.W w) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w 1) (WittCarryAtlas.Witt.B w)
+
+WittCarryAtlas.Ternary.ghost_two_C (w : List (ZMod 3)) {N m : ℕ}
+  (hb : WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B w) m) (hn : N < 9 * WittCarryAtlas.Ternary.W w)
+  (hm : N < 3 * m) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost w 2) (WittCarryAtlas.Ternary.auxC w)
+
+WittCarryAtlas.Ternary.incoming (l : List (List (ZMod 3))) (S : List (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.left_sizes {S : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.posEven S.length) :
+  2 * WittCarryAtlas.Ternary.H (S.length + 1) = 3 * WittCarryAtlas.Ternary.H S.length ∧
+    2 * WittCarryAtlas.Ternary.H (S.length + 3) = 9 * WittCarryAtlas.Ternary.H S.length
+
+WittCarryAtlas.Ternary.head_unit_of_pos {S : List (ZMod 3)} (hu : 0 ∉ S) (hp : 0 < S.length) : S.headD 0 ≠ 0
+
+WittCarryAtlas.Ternary.field_frob (a : ZMod 3) (n : ℕ) : a ^ 3 ^ n = a
+
+WittCarryAtlas.Ternary.even_power_first {p : ℕ} {x : Polynomial (ZMod 3)} {y : ZMod 3}
+  (hx : WittCarryAtlas.Ternary.First x p y) {n : ℕ} (hn : 0 < n) :
+  WittCarryAtlas.Ternary.First (x ^ WittCarryAtlas.Ternary.H n) (WittCarryAtlas.Ternary.H n * p) 1
+
+WittCarryAtlas.Ternary.left_terms {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S) (hs : WittCarryAtlas.Ternary.posEven S.length)
+  (hx : WittCarryAtlas.Ternary.blockSign l ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) :
+  have w := WittCarryAtlas.Ternary.baseWord l ++ S;
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B w) (3 * p) (-S.headD 0) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.incoming l S) (9 * p) (-S.headD 0) ∧
+      WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.auxC w - WittCarryAtlas.Witt.A w ^ 3) (7 * p + 1)
+
+WittCarryAtlas.Ternary.first_pair_window {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p : ℕ} {a b : ZMod 3}
+  (hu : 0 ∉ S) (hs : WittCarryAtlas.Ternary.posEven S.length)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (ha : a ≠ 0) (hb : b ≠ 0) :
+  have v := WittCarryAtlas.Ternary.baseWord (S :: l);
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (v ++ [a, b]) -
+      (WittCarryAtlas.Ternary.incoming l S + Polynomial.C a * WittCarryAtlas.Witt.A v ^ 4 +
+          WittCarryAtlas.Witt.A v ^ 5 -
+        Polynomial.C b * WittCarryAtlas.Witt.A (v ++ [a]) ^ 2))
+    (12 * p)
+
+WittCarryAtlas.Ternary.first_pair_error {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p : ℕ} {a b : ZMod 3}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S) (hs : WittCarryAtlas.Ternary.posEven S.length)
+  (hx : WittCarryAtlas.Ternary.blockSign l ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (ha : a ≠ 0) (hb : b ≠ 0) :
+  have w := WittCarryAtlas.Ternary.baseWord l ++ S;
+  have v := WittCarryAtlas.Ternary.baseWord (S :: l);
+  have y := WittCarryAtlas.Witt.A v;
+  have z := WittCarryAtlas.Ternary.incoming l S;
+  have o := WittCarryAtlas.Witt.A (v ++ [a]);
+  have u := WittCarryAtlas.Witt.A (v ++ [a, b]);
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.errJ o y a) (6 * p) ∧
+    WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.errE u y z (a - b)) (10 * p) ∧
+      (a = b →
+        WittCarryAtlas.Ternary.Van (u - z - y ^ 3 * WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w) (11 * p + 1))
+
+WittCarryAtlas.Ternary.middle_drop (a b : ZMod 3) (digs : List (ZMod 3 × ZMod 3)) :
+  (WittCarryAtlas.Ternary.middle a b digs).dropLast ++ [WittCarryAtlas.Ternary.endDigit b digs] =
+    WittCarryAtlas.Ternary.middle a b digs
+
+WittCarryAtlas.Ternary.middle_weight {a b : ZMod 3} {digs : List (ZMod 3 × ZMod 3)} (v : List (ZMod 3))
+  (hv : WittCarryAtlas.Ternary.activeRun v = []) (hu : 0 ∉ WittCarryAtlas.Ternary.middle a b digs) :
+  WittCarryAtlas.Ternary.W (v ++ WittCarryAtlas.Ternary.middle a b digs) =
+    WittCarryAtlas.Ternary.W v * (4 * 3 ^ digs.length)
+
+WittCarryAtlas.Ternary.middle_tracks {a b : ZMod 3} {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p : ℕ}
+  {digs : List (ZMod 3 × ZMod 3)} (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S)
+  (hs : WittCarryAtlas.Ternary.posEven S.length) (hx : WittCarryAtlas.Ternary.blockSign l ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (ha : a ≠ 0) (hb : b ≠ 0)
+  (hd : WittCarryAtlas.Ternary.validSteps digs) :
+  have v := WittCarryAtlas.Ternary.baseWord (S :: l);
+  have y := WittCarryAtlas.Witt.A v;
+  have z := WittCarryAtlas.Ternary.incoming l S;
+  have q := 3 ^ digs.length;
+  WittCarryAtlas.Ternary.tracks a (WittCarryAtlas.Ternary.balance a b digs) (q * p) (y ^ q) (z ^ q)
+    (WittCarryAtlas.Witt.A (v ++ (WittCarryAtlas.Ternary.middle a b digs).dropLast))
+    (WittCarryAtlas.Witt.A (v ++ WittCarryAtlas.Ternary.middle a b digs)) (WittCarryAtlas.Ternary.labelsE y z a b digs)
+    (WittCarryAtlas.Ternary.labelsV y z a b digs)
+
+WittCarryAtlas.Ternary.survivor (a b : ZMod 3) (digs : List (ZMod 3 × ZMod 3)) (r j : ℕ) (x : ZMod 3) : Prop
+
+WittCarryAtlas.Ternary.correctionSize (n r j : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.survivor_exists {a b : ZMod 3} {digs : List (ZMod 3 × ZMod 3)} (ha : a ≠ 0) (hb : b ≠ 0)
+  (hd : WittCarryAtlas.Ternary.validSteps digs) : ∃ r j x, WittCarryAtlas.Ternary.survivor a b digs r j x
+
+WittCarryAtlas.Ternary.survivor_size {a b x : ZMod 3} {j r : ℕ} {digs : List (ZMod 3 × ZMod 3)}
+  (h : WittCarryAtlas.Ternary.survivor a b digs r j x) :
+  9 * 3 ^ digs.length < WittCarryAtlas.Ternary.correctionSize digs.length r j ∧
+    WittCarryAtlas.Ternary.correctionSize digs.length r j ≤ 11 * 3 ^ digs.length ∧
+      (digs ≠ [] → WittCarryAtlas.Ternary.correctionSize digs.length r j < 10 * 3 ^ digs.length)
+
+WittCarryAtlas.Ternary.center_first {a b x : ZMod 3} {l : List (List (ZMod 3))} {S : List (ZMod 3)} {p j r : ℕ}
+  {digs : List (ZMod 3 × ZMod 3)} (hv : WittCarryAtlas.Ternary.validBlocks l) (hu : 0 ∉ S)
+  (hs : WittCarryAtlas.Ternary.posEven S.length) (hx : WittCarryAtlas.Ternary.blockSign l ≠ 0)
+  (ht : WittCarryAtlas.Ternary.blockSign (S :: l) ≠ 0)
+  (hw : WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l ++ S) = 2 * p) (ha : a ≠ 0) (hb : b ≠ 0)
+  (hd : WittCarryAtlas.Ternary.validSteps digs) (hc : WittCarryAtlas.Ternary.balance a b digs = 0)
+  (h : WittCarryAtlas.Ternary.survivor a b digs r j x) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (WittCarryAtlas.Ternary.middle a b digs :: S :: l)) -
+      WittCarryAtlas.Ternary.incoming l S ^ 3 ^ digs.length)
+    (WittCarryAtlas.Ternary.correctionSize digs.length r j * p) (if r = 1 then x else x * -S.headD 0)
 ```
