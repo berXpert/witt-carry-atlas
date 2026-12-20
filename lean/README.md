@@ -3,6 +3,7 @@
 Milestone 01 covers order at the origin and cancellation in formal polynomials.
 Milestone 02 defines the experiment using mathlib Witt addition and verifies
 the first ternary response.
+Milestone 03 proves the recurrence and the order rules for actual words.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -43,6 +44,9 @@ open Polynomial WittCarryAtlas
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
 #check Ternary.U_nil
+#check Ternary.U_append_sign
+#check Ternary.unique_cancelling_digit
+#check Witt.d_append_zero_gt_iff
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -59,7 +63,11 @@ proof for 5 without adding any global instances.
 - [Examples](WittCarryAtlas/Examples/Sign.lean) checks a one-degree rise and complete cancellation.
 - [Response](WittCarryAtlas/Witt/Response.lean) proves coordinate independence and change of coefficient ring for every prime and commutative ring.
 - [Experiment](WittCarryAtlas/Witt/Experiment.lean) defines `Witt.U`, `Witt.A`, `Witt.B`, `Witt.d` and `Witt.e` on lists of field digits. The first list element is coordinate 1. The readout is coordinate `w.length + 1`.
-- [Empty](WittCarryAtlas/Ternary/Empty.lean) proves the ternary base case by computing over ℤ[X] and mapping the identity to the desired coefficient ring.
+- [Empty](WittCarryAtlas/Ternary/Empty.lean) proves the first ternary carry over integral polynomials, maps it to any commutative ring and specializes it to the empty word.
+- [Append](WittCarryAtlas/Witt/Append.lean) reduces appending a digit to adding two Teichmüller vectors at any prime.
+- [Recurrence](WittCarryAtlas/Ternary/Recurrence.lean) derives the nonzero-digit recurrence over 𝔽₃[X].
+- [Children](WittCarryAtlas/Ternary/Children.lean) proves the minimum rule and classifies finite ties by comparing both child orders.
+- [ZeroBranch](WittCarryAtlas/Witt/ZeroBranch.lean) proves the order rules for appending zero at any prime.
 
-The [umbrella module](WittCarryAtlas.lean) imports all six modules. [Audit.lean](Audit.lean)
+The [umbrella module](WittCarryAtlas.lean) imports all ten modules. [Audit.lean](Audit.lean)
 runs separately so normal imports do not print axiom reports.

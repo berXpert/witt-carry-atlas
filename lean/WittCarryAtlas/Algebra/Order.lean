@@ -71,6 +71,18 @@ theorem HasOrder.sub_of_ne (hf : HasOrder f m) (hg : HasOrder g n) (hne : m ≠ 
     · simpa only [min_eq_left h.le, coeff_sub, lg m h, sub_zero] using cf
     · simpa only [min_eq_right h.le, coeff_sub, lf n h, zero_sub, neg_ne_zero] using cg
 
+/-- The unequal-order rule also covers exactly one polynomial being zero. -/
+theorem order_sub_of_ne (hne : f.trailingDegree ≠ g.trailingDegree) :
+    (f - g).trailingDegree = min f.trailingDegree g.trailingDegree := by
+  by_cases hf : f = 0
+  · simp [hf]
+  by_cases hg : g = 0
+  · simp [hg]
+  have hm := trailingDegree_eq_natTrailingDegree hf
+  have hn := trailingDegree_eq_natTrailingDegree hg
+  rw [hm, hn] at hne ⊢
+  exact HasOrder.sub_of_ne hm hn (fun h => hne (congrArg Nat.cast h))
+
 theorem HasOrder.sub_of_coeff_ne (hf : HasOrder f m) (hg : HasOrder g m)
     (hne : f.coeff m ≠ g.coeff m) : HasOrder (f - g) m := by
   apply hasOrder_iff.mpr

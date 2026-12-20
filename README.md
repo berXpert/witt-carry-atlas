@@ -44,7 +44,7 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 
 ## Findings and evidence
 
-The mathematical arguments are research drafts. The table distinguishes general arguments, finite calculations and remaining questions. The [Lean verification status](lean/STATUS.md) covers polynomial order and cancellation, the Witt word encoding, coordinate independence and the empty ternary response. Deriving the nonzero-digit recurrence from Witt addition remains open in Lean.
+The mathematical arguments are research drafts. The table distinguishes general arguments, finite calculations and remaining questions. The [Lean verification status](lean/STATUS.md) covers the Witt experiment, the ternary recurrence derived from Witt addition, the unique cancelling digit at a finite tie and the zero-branch order rules. The longer-range spacing and divisibility arguments remain to be formalized.
 
 | Question | Current result | Evidence |
 |---|---|---|

@@ -51,3 +51,23 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.response_one
 #print axioms WittCarryAtlas.Ternary.U_nil
 #print axioms WittCarryAtlas.Ternary.d_nil
+
+#print axioms WittCarryAtlas.Witt.coeff_add_verschiebung_iterate
+#print axioms WittCarryAtlas.Witt.input_append_digit
+#print axioms WittCarryAtlas.Witt.U_append_zero
+#print axioms WittCarryAtlas.Witt.U_append_digit
+#print axioms WittCarryAtlas.Ternary.teichmuller_carry
+#print axioms WittCarryAtlas.Ternary.U_append_sign
+
+#print axioms WittCarryAtlas.order_sub_of_ne
+#print axioms WittCarryAtlas.Ternary.d_append_sign_of_ne
+#print axioms WittCarryAtlas.Ternary.d_append_sign_eq_top_iff
+#print axioms WittCarryAtlas.Ternary.d_append_sign_gt_iff
+#print axioms WittCarryAtlas.Ternary.d_append_other_sign
+#print axioms WittCarryAtlas.Ternary.unique_cancelling_digit
+#print axioms WittCarryAtlas.Ternary.children_ne_iff_finite_tie
+
+#print axioms WittCarryAtlas.Witt.d_append_zero_eq_top_iff
+#print axioms WittCarryAtlas.Witt.d_append_zero_of_ne
+#print axioms WittCarryAtlas.Witt.d_append_zero_gt_iff
+#print axioms WittCarryAtlas.Witt.d_append_zero_of_coeff_ne

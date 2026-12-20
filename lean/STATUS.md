@@ -1,7 +1,8 @@
 # Verification status
 
-**Milestones 01 and 02 are complete.** The ternary empty word has response
-$-X-X^2$ and first order 1 under genuine Witt addition. The two milestone 01
+**Milestones 01–03 are complete.** For every ternary word and either sign,
+Lean proves $U(wb)=B(w)-bA(w)^2$ from genuine Witt addition. At a finite tie
+exactly one sign raises the order. The two milestone 01
 examples remain polynomial examples, with no claim of realization by a word.
 All proved results have only the displayed hypotheses and no unresolved dependencies.
 
@@ -11,7 +12,10 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 02a | mathlib Witt vectors | [Response](WittCarryAtlas/Witt/Response.lean), locality and change of ring | Proved for every prime and commutative ring |
 | 02b | 01, 02a | [Word encoding and orders](WittCarryAtlas/Witt/Experiment.lean) | Proved for Witt words over every prime field |
 | 02c | 01, 02a, 02b | [Empty ternary response](WittCarryAtlas/Ternary/Empty.lean) and its order | Proved for the empty Witt word |
-| 03 | 01, 02a, 02b | Derive the child recurrence and apply the polynomial theorems | Open |
+| 03a | 02a–02c, 01 sign definition | [Append a digit](WittCarryAtlas/Witt/Append.lean) and [derive the recurrence](WittCarryAtlas/Ternary/Recurrence.lean) | Proved for Witt words |
+| 03b | 01, 03a | [Classify the two nonzero children](WittCarryAtlas/Ternary/Children.lean) | Proved for ternary Witt words |
+| 03c | 01, 03a zero continuation | [Zero branch](WittCarryAtlas/Witt/ZeroBranch.lean) | Proved for Witt words at every prime |
+| 04 | 02, 03 | Verify the small witness words by exact expansion or certified truncation | Open |
 
 ## Scope and interpretation
 
@@ -20,6 +24,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 - **Examples** refers to [the proof plan](../LEAN-PLAN.md), milestone 01, item 3.
 - **Setup** refers to [the run law, Setup](../ternary/orders/run-law.md#setup) and [the response definition](../foundations/witt-response-proof.md#result).
 - **Lift** refers to [the response proof, §1](../foundations/witt-response-proof.md#1-make-the-carry-polynomial-precise) and the empty-word target in [the proof plan](../LEAN-PLAN.md), milestone 02.
+- **Carry** refers to [the divisibility note, §1](../ternary/divisibility/witt-divisibility.md#1-a-carry-estimate-with-a-larger-range-of-agreement), specifically the formula for the next response.
 
 Write $o(f)$ for `f.trailingDegree` and $f_i$ for `f.coeff i`. The
 parameter $t$ is `Polynomial.X`. In the notes, “leading” at the origin
@@ -33,10 +38,11 @@ The checked example $A=t^2$, $B=t^4$, $b=1$ shows why finite input
 orders alone cannot guarantee a finite new order. No milestone 01 claim
 required a correction.
 
-**Open for Witt words.** Milestone 03 still needs $U(wb)=B(w)-bA(w)^2$
-for $p=3$ and $b=±1$, with finite orders established wherever needed.
-No general nonvanishing result, spacing law or [open conjecture](../OPEN-QUESTIONS.md)
-is claimed.
+**Scope of the order rules.** The unequal-order rules include infinity.
+At a finite tie the strict rise can be to infinity. These results do not
+require or prove that all word responses are nonzero. The top-term argument
+in Classification, the spacing laws and the [open conjectures](../OPEN-QUESTIONS.md)
+remain outside this verification.
 
 ## Milestone 01 results
 
@@ -86,7 +92,7 @@ leaves only the prefix, even when the terminal digit is nonzero.
 |---|---|---|---|---|
 | Setup | `WittCarryAtlas.Witt.response` | $u_n(x,t)$ for any commutative $R$, $x∈W_p(R)$, $t∈R$, $n∈ℕ$ | Witt addition, `teichmuller` | Definition |
 | Lift | `WittCarryAtlas.Witt.map_response` | Any ring homomorphism $f:R→S$ takes $u_n(x,t)$ to $u_n(W_p(f)x,f(t))$ | `WittVector.map_coeff`, `map_teichmuller` | Proved for Witt vectors |
-| Setup | `WittCarryAtlas.Witt.coeff_add_of_zero_below` | If $y_i=0$ for $i<n$, then $(x+y)_n=x_n+y_n$ | `eq_iterate_verschiebung`, `iterate_map_add`, `coeff_add_of_disjoint`, `add_coeff_zero` | Proved for Witt vectors |
+| Setup | `WittCarryAtlas.Witt.coeff_add_of_zero_below` | If $y_i=0$ for $i<n$, then $(x+y)_n=x_n+y_n$ | `eq_iterate_verschiebung`, `coeff_add_verschiebung_iterate`, `add_coeff_zero` | Proved for Witt vectors |
 | Setup | `WittCarryAtlas.Witt.response_congr` | Agreement at every $i<n$ gives equal responses at $n$ for fixed $t$ | `response_init`, `coeff_add_of_zero_below` | Proved for Witt vectors |
 | Setup | `WittCarryAtlas.Witt.add_teichmuller_coeff_congr` | Agreement at every $i≤n$ gives equal raw sums at $n$ for fixed $t$ | `response_congr` | Proved for Witt vectors |
 
@@ -114,19 +120,20 @@ cannot distinguish $w$ from $w0$. Their readout positions differ by one.
 | Experiment | `WittCarryAtlas.Witt.U_eq_coeff` | $U(w)=s_{L+1}$ | `input_padding`, `response` | Proved for Witt words |
 | Experiment | `WittCarryAtlas.Witt.B_eq_sub_coeff` | $B(w)=s_{L+2}-s_{L+1}$ from one sum | `input_append_zero`, `U_eq_coeff` | Proved for Witt words |
 | Setup | `WittCarryAtlas.Witt.response_append` | For any suffix $v$, $u_{L+1}(\mathrm{input}(wv),X)=U(w)$ | `response_congr`, `List.getElem?_append_left` | Proved for Witt words |
-| Lift | `WittCarryAtlas.Ternary.response_one` | $p=3$, any commutative $R$, $t∈R ⇒ u_1(1,t)=-t-t^2$ | `integral_response`, `map_response` | Proved for Witt vectors |
+| Lift | `WittCarryAtlas.Ternary.response_one` | $p=3$, any commutative $R$, $t∈R ⇒ u_1(1,t)=-t-t^2$ | `teichmuller_carry` at $a=1$ | Proved for Witt vectors |
 | Lift | `WittCarryAtlas.Ternary.U_nil` | $p=3 ⇒ U([])=-X-X^2$ in $𝔽_3[X]$ | `input_nil`, `response_one` | Proved for Witt words |
 | Lift | `WittCarryAtlas.Ternary.d_nil` | $p=3 ⇒ d([])=1$ | `U_nil`, `HasOrder.sub_of_ne`, `trailingDegree_X_pow` | Proved for Witt words |
 
 ### Integral calculation and future comparisons
 
-In `integral_response`, let $s=1+[X]$ over $ℤ[X]$. Applying
-`ghostComponent 1` to the sum and expanding `wittPolynomial_one` gives
-$3s_1+(1+X)^3=1+X^3$. Cancel the nonzero factor 3 in the integral
-domain $ℤ[X]$. The result is $s_1=-X-X^2$. Then `map_response` transports
-the identity along the ring homomorphism $ℤ[X]→R$ sending $X$ to $t$.
-For the atlas, $R=𝔽_3[X]$ and $t=X$ remains formal. This argument needs
-neither a division in characteristic three nor injectivity of a ghost map.
+Milestone 03 generalizes the empty-word calculation to two inputs.
+For $s=[a]+[b]$, `integral_carry` expands `ghostComponent 1` to get
+$3s_1+(a+b)^3=a^3+b^3$ and cancels 3 in a characteristic-zero integral
+domain. Applying this to variables in `MvPolynomial R ℤ` and using
+`map_response` along `MvPolynomial.counit R` gives $s_1=-a^2b-ab^2$
+in any commutative ring $R$. Taking $a=1$ and $b=X$ in $𝔽_3[X]$
+recovers $-X-X^2$. This uses neither division in characteristic three
+nor injectivity of a ghost map.
 
 No alternate recurrence is used. Any future proposed response $F_p(w)$ must
 satisfy $F_p(w)=U(w)$ for every prime and word in its claimed domain.
@@ -135,14 +142,69 @@ $F_p(x,t,n)=u_n(x,t)$ under its stated input hypotheses. A recurrence
 using integral lifts also needs integrality and independence of lift
 where applicable. Those comparisons remain open for the experimental code.
 
+## Milestone 03 results
+
+### 03a · Appending a digit
+
+Let $N$ be the old terminal index, $V$ Verschiebung, and $x$ the padded
+input. Appending $b$ adds $V^N[C(b)]$ to $x$ since the coordinate supports
+are disjoint. Reassociate the Witt sum so that the digit is added after
+the perturbation. Dropping the first $N$ coordinates of $x+[X]$ gives
+a vector starting at $A(w)$. By locality, the change one coordinate
+later depends only on that first entry. Thus the entire correction to
+$U(w0)$ is coordinate one of $[A(w)]+[C(b)]$. In the ternary case this
+is $-bA^2-b^2A$. For either sign, $b^2=1$ cancels the linear term of
+$U(w0)=A+B$. This derives the recurrence directly from Witt addition
+without requiring any agreement theorem for higher ghost residuals.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Setup | `WittCarryAtlas.Witt.coeff_add_verschiebung_iterate` | Any prime and commutative ring, $(x+V^n y)_{n+k}=(\mathrm{shift}_n(x)+y)_k$ | `init_add_tail`, `eq_iterate_verschiebung`, `iterate_map_add`, `coeff_add_of_disjoint` | Proved for Witt vectors |
+| Experiment | `WittCarryAtlas.Witt.input_append_digit` | Any prime and digit, $x(wb)=x(w)+V^N[C(b)]$ | `input_padding`, `coeff_add_of_disjoint`, `iterate_verschiebung_coeff` | Proved for Witt words |
+| Carry | `WittCarryAtlas.Witt.U_append_zero` | Any prime, $U(w0)=A+B$ | Definition of `B` | Proved for Witt words |
+| Carry | `WittCarryAtlas.Witt.U_append_digit` | Any prime and digit, $U(wb)=U(w0)+u_1([A],C(b))$ | `input_append_digit`, `coeff_add_verschiebung_iterate`, `response_congr`, `U_eq_coeff` | Proved for Witt words |
+| Lift | `WittCarryAtlas.Ternary.teichmuller_carry` | $p=3$, any commutative ring, $u_1([a],b)=-a^2b-ab^2$ | `integral_carry`, `map_response`, `MvPolynomial.counit` | Proved for Witt vectors |
+| Classification | `WittCarryAtlas.Ternary.U_append_sign` | $p=3$, $b=±1 ⇒ U(wb)=B-bA^2$, no order hypotheses | `U_append_digit`, `U_append_zero`, `teichmuller_carry`, `sq_eq_one_iff` | Proved for Witt words |
+
+### 03b · Nonzero children
+
+Here $p=3$, $b$ is either sign, and $d,e$ are the orders of the parent.
+A **finite tie** means $d=n$ and $e=2n$ for a natural number $n$. Using
+$e=2d$ alone in extended orders would also include $d=e=∞$, where both
+terms vanish and the children have identical responses. This is a logical
+edge case, with no claim that such a parent occurs. For a finite tie,
+the comparison of child orders remains valid even if one child is zero.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Classification | `WittCarryAtlas.order_sub_of_ne` | Any field, $o(f)≠o(g) ⇒ o(f-g)=\min(o(f),o(g))$, including infinity | `HasOrder.sub_of_ne`, `trailingDegree_eq_natTrailingDegree` | Proved for polynomials |
+| Classification | `WittCarryAtlas.Ternary.d_append_sign_of_ne` | $e≠2d ⇒ d(wb)=\min(e,2d)$ | `U_append_sign`, `order_sub_of_ne`, `trailingDegree_mul` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Ternary.d_append_sign_eq_top_iff` | $d(wb)=∞$ iff $B=bA^2$ | `U_append_sign`, `trailingDegree_eq_top` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Ternary.d_append_sign_gt_iff` | At a finite tie, $d(wb)>2n$ iff $b=B_{2n}$ | `U_append_sign`, `order_gt_iff` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Ternary.d_append_other_sign` | At a finite tie, $b≠B_{2n} ⇒ d(wb)=2n$ | `U_append_sign`, `order_of_other_sign` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Ternary.unique_cancelling_digit` | At a finite tie, exactly one sign gives $d(wb)>2n$ | `unique_cancelling_sign`, `cancels_iff`, `d_append_sign_gt_iff` | Proved for Witt words |
+| Classification | `WittCarryAtlas.Ternary.children_ne_iff_finite_tie` | For every word, the two sign orders differ iff the parent has a finite tie | `d_append_sign_of_ne`, `U_append_sign`, `tie_iff_orders_ne` | Proved for Witt words |
+
+### 03c · Zero child
+
+All four rules hold for every prime. At equal finite orders the criterion
+is necessary and sufficient. It supplies no upper bound on the rise.
+
+| Source | Lean declaration | Hypotheses and conclusion | Key dependencies | Status |
+|---|---|---|---|---|
+| Carry | `WittCarryAtlas.Witt.d_append_zero_eq_top_iff` | $d(w0)=∞$ iff $A=-B$ | `U_append_zero`, `trailingDegree_eq_top` | Proved for Witt words |
+| Carry | `WittCarryAtlas.Witt.d_append_zero_of_ne` | $d≠e ⇒ d(w0)=\min(d,e)$ | `U_append_zero`, `order_sub_of_ne`, `trailingDegree_neg` | Proved for Witt words |
+| Carry | `WittCarryAtlas.Witt.d_append_zero_gt_iff` | For $d=e=n∈ℕ$, $d(w0)>n$ iff $A_n=-B_n$ | `U_append_zero`, `HasOrder.lt_sub_iff`, `coeff_neg` | Proved for Witt words |
+| Carry | `WittCarryAtlas.Witt.d_append_zero_of_coeff_ne` | $d=e=n∈ℕ$, $A_n≠-B_n ⇒ d(w0)=n$ | `U_append_zero`, `HasOrder.sub_of_coeff_ne`, `coeff_neg` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1933 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 35 public theorems and eight of the nine definitions report exactly `propext`, `Classical.choice`, `Quot.sound`. `HasOrder` reports only `propext` and `Quot.sound`. |
+| `lake build` in `lean/` | Build completed successfully (1937 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 52 public theorems and eight of the nine definitions report exactly `propext`, `Classical.choice`, `Quot.sound`. `HasOrder` reports only `propext` and `Quot.sound`. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 
 ## Exact signatures
@@ -287,4 +349,68 @@ WittCarryAtlas.Ternary.response_one.{u_1} {R : Type u_1} [CommRing R] (t : R) :
 WittCarryAtlas.Ternary.U_nil : WittCarryAtlas.Witt.U [] = -Polynomial.X - Polynomial.X ^ 2
 
 WittCarryAtlas.Ternary.d_nil : WittCarryAtlas.Witt.d [] = 1
+
+WittCarryAtlas.Witt.coeff_add_verschiebung_iterate.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R]
+  (x y : WittVector p R) (n k : ℕ) : (x + (⇑WittVector.verschiebung)^[n] y).coeff (n + k) = (x.shift n + y).coeff k
+
+WittCarryAtlas.Witt.input_append_digit {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (b : ZMod p) :
+  WittCarryAtlas.Witt.input (w ++ [b]) =
+    WittCarryAtlas.Witt.input w +
+      (⇑WittVector.verschiebung)^[w.length + 1] ((WittVector.teichmuller p) (Polynomial.C b))
+
+WittCarryAtlas.Witt.U_append_zero {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.U (w ++ [0]) = WittCarryAtlas.Witt.A w + WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Witt.U_append_digit {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (b : ZMod p) :
+  WittCarryAtlas.Witt.U (w ++ [b]) =
+    WittCarryAtlas.Witt.U (w ++ [0]) +
+      WittCarryAtlas.Witt.response ((WittVector.teichmuller p) (WittCarryAtlas.Witt.A w)) (Polynomial.C b) 1
+
+WittCarryAtlas.Ternary.teichmuller_carry.{u_1} {R : Type u_1} [CommRing R] (a b : R) :
+  WittCarryAtlas.Witt.response ((WittVector.teichmuller 3) a) b 1 = -(a ^ 2 * b) - a * b ^ 2
+
+WittCarryAtlas.Ternary.U_append_sign (w : List (ZMod 3)) {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b) :
+  WittCarryAtlas.Witt.U (w ++ [b]) = WittCarryAtlas.Witt.B w - Polynomial.C b * WittCarryAtlas.Witt.A w ^ 2
+
+WittCarryAtlas.order_sub_of_ne.{u_1} {K : Type u_1} [Field K] {f g : Polynomial K}
+  (hne : f.trailingDegree ≠ g.trailingDegree) : (f - g).trailingDegree = min f.trailingDegree g.trailingDegree
+
+WittCarryAtlas.Ternary.d_append_sign_of_ne {w : List (ZMod 3)} {b : ZMod 3} (hb : WittCarryAtlas.Ternary.IsSign b)
+  (hne : WittCarryAtlas.Witt.e w ≠ 2 * WittCarryAtlas.Witt.d w) :
+  WittCarryAtlas.Witt.d (w ++ [b]) = min (WittCarryAtlas.Witt.e w) (2 * WittCarryAtlas.Witt.d w)
+
+WittCarryAtlas.Ternary.d_append_sign_eq_top_iff {b : ZMod 3} (w : List (ZMod 3))
+  (hb : WittCarryAtlas.Ternary.IsSign b) :
+  WittCarryAtlas.Witt.d (w ++ [b]) = ⊤ ↔ WittCarryAtlas.Witt.B w = Polynomial.C b * WittCarryAtlas.Witt.A w ^ 2
+
+WittCarryAtlas.Ternary.d_append_sign_gt_iff {w : List (ZMod 3)} {b : ZMod 3} {n : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑(2 * n)) (hb : WittCarryAtlas.Ternary.IsSign b) :
+  ↑(2 * n) < WittCarryAtlas.Witt.d (w ++ [b]) ↔ b = (WittCarryAtlas.Witt.B w).coeff (2 * n)
+
+WittCarryAtlas.Ternary.d_append_other_sign {w : List (ZMod 3)} {b : ZMod 3} {n : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑(2 * n)) (hb : WittCarryAtlas.Ternary.IsSign b)
+  (hne : b ≠ (WittCarryAtlas.Witt.B w).coeff (2 * n)) : WittCarryAtlas.Witt.d (w ++ [b]) = ↑(2 * n)
+
+WittCarryAtlas.Ternary.unique_cancelling_digit {w : List (ZMod 3)} {n : ℕ} (hd : WittCarryAtlas.Witt.d w = ↑n)
+  (he : WittCarryAtlas.Witt.e w = ↑(2 * n)) :
+  ∃! b, WittCarryAtlas.Ternary.IsSign b ∧ ↑(2 * n) < WittCarryAtlas.Witt.d (w ++ [b])
+
+WittCarryAtlas.Ternary.children_ne_iff_finite_tie (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.d (w ++ [1]) ≠ WittCarryAtlas.Witt.d (w ++ [-1]) ↔
+    ∃ n, WittCarryAtlas.Witt.d w = ↑n ∧ WittCarryAtlas.Witt.e w = ↑(2 * n)
+
+WittCarryAtlas.Witt.d_append_zero_eq_top_iff {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = ⊤ ↔ WittCarryAtlas.Witt.A w = -WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Witt.d_append_zero_of_ne {p : ℕ} [Fact (Nat.Prime p)] {w : List (ZMod p)}
+  (hne : WittCarryAtlas.Witt.d w ≠ WittCarryAtlas.Witt.e w) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = min (WittCarryAtlas.Witt.d w) (WittCarryAtlas.Witt.e w)
+
+WittCarryAtlas.Witt.d_append_zero_gt_iff {p : ℕ} [Fact (Nat.Prime p)] {w : List (ZMod p)} {n : ℕ}
+  (hd : WittCarryAtlas.Witt.d w = ↑n) (he : WittCarryAtlas.Witt.e w = ↑n) :
+  ↑n < WittCarryAtlas.Witt.d (w ++ [0]) ↔ (WittCarryAtlas.Witt.A w).coeff n = -(WittCarryAtlas.Witt.B w).coeff n
+
+WittCarryAtlas.Witt.d_append_zero_of_coeff_ne {p : ℕ} [Fact (Nat.Prime p)] {w : List (ZMod p)} {n : ℕ}
+  (hd : WittCarryAtlas.Witt.d w = ↑n) (he : WittCarryAtlas.Witt.e w = ↑n)
+  (hne : (WittCarryAtlas.Witt.A w).coeff n ≠ -(WittCarryAtlas.Witt.B w).coeff n) : WittCarryAtlas.Witt.d (w ++ [0]) = ↑n
 ```

@@ -4,3 +4,7 @@ import WittCarryAtlas.Examples.Sign
 import WittCarryAtlas.Witt.Response
 import WittCarryAtlas.Witt.Experiment
 import WittCarryAtlas.Ternary.Empty
+import WittCarryAtlas.Witt.Append
+import WittCarryAtlas.Ternary.Recurrence
+import WittCarryAtlas.Ternary.Children
+import WittCarryAtlas.Witt.ZeroBranch

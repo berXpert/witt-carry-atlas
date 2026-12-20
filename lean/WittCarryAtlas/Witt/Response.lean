@@ -30,30 +30,36 @@ private theorem tail_zero_below (x : WittVector p R) (n : ℕ) :
   simp [tail, select, not_le.mpr hi]
 
 /-- The prefix and the shifted vector have disjoint supports. -/
-private theorem coeff_init_add_shift (x y : WittVector p R) (n : ℕ) :
-    (init n x + verschiebung^[n] y).coeff n = y.coeff 0 := by
+private theorem coeff_init_add_shift (x y : WittVector p R) (n k : ℕ) :
+    (init n x + verschiebung^[n] y).coeff (n + k) = y.coeff k := by
   rw [coeff_add_of_disjoint]
-  · have h := iterate_verschiebung_coeff y n 0
-    rw [zero_add] at h
-    simp [init, select, h]
+  · rw [show (init n x).coeff (n + k) = 0 by simp [init, select], zero_add, Nat.add_comm]
+    exact iterate_verschiebung_coeff y n k
   · intro i
     by_cases hi : i < n
     · exact Or.inr (iterate_verschiebung_coeff_eq_zero y hi)
     · left
       simp [init, select, hi]
 
+/-- A shifted addend acts on the suffix starting at its shift index. -/
+theorem coeff_add_verschiebung_iterate (x y : WittVector p R) (n k : ℕ) :
+    (x + verschiebung^[n] y).coeff (n + k) = (x.shift n + y).coeff k := by
+  have hs : (tail n x).shift n = x.shift n := by
+    ext i
+    simp [shift_coeff, tail, select]
+  calc
+    (x + verschiebung^[n] y).coeff (n + k) =
+        (init n x + verschiebung^[n] ((tail n x).shift n + y)).coeff (n + k) := by
+      rw [iterate_map_add, ← eq_iterate_verschiebung (tail_zero_below x n),
+        ← add_assoc, init_add_tail]
+    _ = _ := by rw [coeff_init_add_shift, hs]
+
 /-- An addend with zero coordinates below `n` creates no carry into `n`. -/
 theorem coeff_add_of_zero_below (x y : WittVector p R) {n : ℕ}
     (hy : ∀ i < n, y.coeff i = 0) :
     (x + y).coeff n = x.coeff n + y.coeff n := by
-  calc
-    (x + y).coeff n =
-        (init n x + verschiebung^[n] ((tail n x).shift n + y.shift n)).coeff n := by
-      rw [iterate_map_add, ← eq_iterate_verschiebung (tail_zero_below x n),
-        ← eq_iterate_verschiebung hy, ← add_assoc, init_add_tail]
-    _ = x.coeff n + y.coeff n := by
-      rw [coeff_init_add_shift, add_coeff_zero, shift_coeff, shift_coeff]
-      simp [tail, select]
+  have h := coeff_add_verschiebung_iterate x (y.shift n) n 0
+  rwa [← eq_iterate_verschiebung hy, add_coeff_zero, shift_coeff, shift_coeff, Nat.add_zero] at h
 
 private theorem response_init (x : WittVector p R) (t : R) (n : ℕ) :
     response x t n = (init n x + teichmuller p t).coeff n := by
