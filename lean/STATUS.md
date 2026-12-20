@@ -118,6 +118,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.1d | 08.1b–c | [Degree 13](WittCarryAtlas/Ternary/Coverage13.lean), [degree 15](WittCarryAtlas/Ternary/Coverage15.lean) | Proved |
 | 08.2a | 04e, 06.3, 07b | [Shift and two zeros](WittCarryAtlas/Ternary/GapScale.lean) | Proved with explicit safety |
 | 08.2b | 04b–c, 07d, 08.1d, 08.2a | [Four signed witnesses](WittCarryAtlas/Examples/ScalePairs.lean) | Proved |
+| 08.2c | 07c, 08.2a–b | [One zero](WittCarryAtlas/Ternary/ScaleSingle.lean), [sources](WittCarryAtlas/Ternary/ScaleSource.lean), [factor nine](WittCarryAtlas/Ternary/ScaleNine.lean), [minimum](WittCarryAtlas/Examples/MinimumScale.lean) | Safe laws and unconditional minimum |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2491,14 +2492,46 @@ The [degree-15 certificate](WittCarryAtlas/Ternary/Coverage15.lean) and persiste
 | ScalePairs | `WittCarryAtlas.Examples.witness_10110011` | Orders (62,78), leading signs (+1,−1). | `witness_1011`, `witness_10110`, `safe_below72`, `Safe.double_repeat` | Proved |
 | ScalePairs | `WittCarryAtlas.Examples.witness_10110022` | Orders (62,78), leading signs (+1,+1). | `witness_1011`, `witness_10110`, `safe_below72`, `Safe.double_repeat` | Proved |
 
+### 08.2c · One zero, the multiplier and the minimum
+
+For safe unit-ending r let $Z=r0$, $m=d(Z)$ and $h=e(r)$ with $4m<3h$. Then $d(r)=m$, so the unequal orders already give safety at Z. The first response at $Zcc$ agrees with $B(r)^3+A(Z)^3 A(r)B(r)$ below $6m$. This yields the signed response for $h<2m$ and a lower bound otherwise.
+
+A shorter parent argument uses the exact scale updates. At a final unit in the strict band with $e=6m$, the parent has $P=6m$. For a unit-ending parent of depth above $2m$, its second depth would be $3m$, forcing the child down to $3m$. Thus the parent has depth $2m$ and the final digit cancels. At the source two positions earlier $P=4m$ and $Q=2m$. A unit ending there would force $e=2m<2d$, impossible by `Safe.six` if $3\nmid m$. The other possibility of a zero penultimate digit is excluded by `Safe.low_zero_unit`. These arguments only require $4m<d$ at the final word. The upper bound $d<6m$ selects the exact first-order branches.
+
+For safe words in $2e<3d<3e$, if $3\mid d$ then $18\mid d$ or $18\mid e$. For $(d,e)=k(x,y)$ with $3\nmid x,y$ this forces $9\mid k$, even without assuming x and y relatively prime. Both implications extend to arbitrary words through $e=72$ by strict safety below 72 and arithmetic at equality. For $(7k,8k)$ every smaller positive k is excluded, and 9 is attained. This proves a global minimum without asserting global divisibility of k.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ScaleSingle | `WittCarryAtlas.Ternary.single_depth` | If d(r0)=m and 4m < 3e(r), then d(r)=m, without safety. | `zero_min`, `zero_unequal` | Proved |
+| ScaleSingle | `WittCarryAtlas.Ternary.Safe.zero_of_ne` | Unequal orders make the next zero safe from a safe stem. | `safe_zero` | Proved |
+| ScaleSingle | `WittCarryAtlas.Ternary.Safe.single_K` | K(r0) agrees with −A(r)B(r)A(r0) below 4m under the one-zero hypotheses. | `Safe.five_rows`, `rowAgree.aux_cube`, `B_append_zero` | Proved |
+| ScaleSingle | `WittCarryAtlas.Ternary.Safe.single_window` | The stated two-term window through degrees below 6m. | `Safe.single_K`, `Safe.shift_aux`, `repeat_window` | Proved |
+| ScaleSingle | `WittCarryAtlas.Ternary.Safe.single_repeat` | Second order 6m with sign −b. First order 3h with B sign if h < 2m, at least 6m otherwise. | `Safe.single_window`, `repeat_second` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.Safe.band_cancel` | With unit parent and final unit, e=6m and d>4m force cancellation at parent depth 2m. | `Safe.low_Q`, `Safe.scale_unit`, `depth_off_tie` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.Safe.band_parent` | For safe words with e=6m, d>4m and 3 not dividing m, recover a non-unit-ending source of depth m and P=4m. | `Safe.low_source`, `Safe.low_zero_unit`, `Safe.band_cancel`, `Safe.six` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.scaleSource` | Three alternatives on safe sources for m and candidate first order n. | `Safe`, `depth`, `secondDepth` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.Safe.scale_source` | Every eligible safe pair in the open interval has one of the three sources. | `Safe.band_parent`, `Safe.single_repeat`, `Safe.double_repeat`, `cancelsAt_iff` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.Safe.rise_six` | A strict rise into a safe zero implies six divides the preceding depth. | `zero_unequal`, `Safe.six` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.scaleSource.residues` | 18 divides n, or n=5m, or n<5m with n congruent to 2m modulo 18. | `Safe.rise_six`, `Safe.six` | Proved |
+| ScaleSource | `WittCarryAtlas.Ternary.Safe.band_residue` | When e=6m, 4m<d<6m, and 3 does not divide m, either 18 divides d or d is congruent to 2m modulo 3. | `Safe.scale_source`, `scaleSource.residues` | Proved |
+| ScaleNine | `WittCarryAtlas.Ternary.Safe.band_eighteen` | Safe strict band and 3 dividing d imply 18 divides d or e. | `Safe.six`, `Safe.band_residue` | Proved |
+| ScaleNine | `WittCarryAtlas.Ternary.nine_of_factor` | Cancel a factor prime to three from divisibility by nine. | `Nat.Coprime.pow_left` | Proved |
+| ScaleNine | `WittCarryAtlas.Ternary.Safe.band_nine` | Strict band, safety and both factors prime to three force nine in the multiplier. | `Safe.band_eighteen`, `nine_of_factor` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.band_eighteen72` | Eighteen alternative through e=72 without safety. | `Safe.band_eighteen`, `safe_below72` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.band_nine72` | Multiplier rule through e=72 without safety. | `Safe.band_nine`, `safe_below72`, `nine_of_factor` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.scale_seven_eight` | Every (7k,8k) has k ≥ 9. | `band_nine72`, `depth_pos` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.ratio_eight_seven` | 7e=8d implies a representation (7k,8k) with k ≥ 9. | `scale_seven_eight` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.minimum_seven_eight` | Least attainable multiplier is 9. | `scale_seven_eight`, `witness_10220011` | Proved |
+| MinimumScale | `WittCarryAtlas.Examples.minimum_ratio_depth` | Least first order at 7e=8d is 63. | `minimum_seven_eight`, `ratio_eight_seven` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2049 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 848 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2053 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 868 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6772,4 +6805,114 @@ WittCarryAtlas.Examples.witness_10110022 :
   WittCarryAtlas.Ternary.depth z = 62 ∧
     WittCarryAtlas.Ternary.secondDepth z = 78 ∧
       WittCarryAtlas.Ternary.lowSign z = 1 ∧ WittCarryAtlas.Ternary.secondSign z = 1
+
+WittCarryAtlas.Ternary.single_depth {w : List (ZMod 3)} {m : ℕ} (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hh : 4 * m < 3 * WittCarryAtlas.Ternary.secondDepth w) : WittCarryAtlas.Ternary.depth w = m
+
+WittCarryAtlas.Ternary.Safe.zero_of_ne {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hne : WittCarryAtlas.Ternary.depth w ≠ WittCarryAtlas.Ternary.secondDepth w) : WittCarryAtlas.Ternary.Safe (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.single_K {w : List (ZMod 3)} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hh : 4 * m < 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.K (w ++ [0]) +
+      WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w * WittCarryAtlas.Witt.A (w ++ [0]))
+    (4 * m)
+
+WittCarryAtlas.Ternary.Safe.single_window {w : List (ZMod 3)} {b : ZMod 3} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hh : 4 * m < 3 * WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (w ++ [0] ++ [b, b]) -
+      (WittCarryAtlas.Witt.B w ^ 3 +
+        WittCarryAtlas.Witt.A (w ++ [0]) ^ 3 * WittCarryAtlas.Witt.A w * WittCarryAtlas.Witt.B w))
+    (6 * m)
+
+WittCarryAtlas.Ternary.Safe.single_repeat {w : List (ZMod 3)} {b : ZMod 3} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) (hm : WittCarryAtlas.Ternary.depth (w ++ [0]) = m)
+  (hh : 4 * m < 3 * WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) :
+  have z := w ++ [0] ++ [b, b];
+  WittCarryAtlas.Ternary.secondDepth z = 6 * m ∧
+    WittCarryAtlas.Ternary.secondSign z = -b ∧
+      (WittCarryAtlas.Ternary.secondDepth w < 2 * m →
+          WittCarryAtlas.Ternary.depth z = 3 * WittCarryAtlas.Ternary.secondDepth w ∧
+            WittCarryAtlas.Ternary.lowSign z = WittCarryAtlas.Ternary.secondSign w) ∧
+        (2 * m ≤ WittCarryAtlas.Ternary.secondDepth w → 6 * m ≤ WittCarryAtlas.Ternary.depth z)
+
+WittCarryAtlas.Ternary.Safe.band_cancel {w : List (ZMod 3)} {b : ZMod 3} {m : ℕ}
+  (hs : WittCarryAtlas.Ternary.Safe (w ++ [b])) (hw : WittCarryAtlas.Ternary.unitEnd w) (hb : b ≠ 0)
+  (he : WittCarryAtlas.Ternary.secondDepth (w ++ [b]) = 6 * m) (hl : 4 * m < WittCarryAtlas.Ternary.depth (w ++ [b])) :
+  WittCarryAtlas.Ternary.depth w = 2 * m ∧ WittCarryAtlas.Ternary.tied w ∧ b = WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.Safe.band_parent {w : List (ZMod 3)} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (he : WittCarryAtlas.Ternary.secondDepth w = 6 * m) (hl : 4 * m < WittCarryAtlas.Ternary.depth w) (hn : ¬3 ∣ m) :
+  ∃ z a b,
+    w = z ++ [a] ++ [b] ∧
+      WittCarryAtlas.Ternary.Safe z ∧
+        ¬WittCarryAtlas.Ternary.unitEnd z ∧
+          WittCarryAtlas.Ternary.depth z = m ∧
+            WittCarryAtlas.Ternary.P z = 4 * m ∧ a ≠ 0 ∧ b ≠ 0 ∧ b = WittCarryAtlas.Ternary.trigger (z ++ [a])
+
+WittCarryAtlas.Ternary.scaleSource (m n : ℕ) : Prop
+
+WittCarryAtlas.Ternary.Safe.scale_source {w : List (ZMod 3)} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (he : WittCarryAtlas.Ternary.secondDepth w = 6 * m) (hl : 4 * m < WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < 6 * m) (hn : ¬3 ∣ m) :
+  WittCarryAtlas.Ternary.scaleSource m (WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Safe.rise_six {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0]))
+  (hr : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.depth (w ++ [0])) : 6 ∣ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.scaleSource.residues {n m : ℕ} (hx : WittCarryAtlas.Ternary.scaleSource m n) :
+  18 ∣ n ∨ n = 5 * m ∨ n < 5 * m ∧ n % 18 = 2 * m % 18
+
+WittCarryAtlas.Ternary.Safe.band_residue {w : List (ZMod 3)} {m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (he : WittCarryAtlas.Ternary.secondDepth w = 6 * m) (hl : 4 * m < WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < 6 * m) (hn : ¬3 ∣ m) :
+  18 ∣ WittCarryAtlas.Ternary.depth w ∨ WittCarryAtlas.Ternary.depth w % 3 = 2 * m % 3
+
+WittCarryAtlas.Ternary.Safe.band_eighteen {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hd : 3 ∣ WittCarryAtlas.Ternary.depth w) :
+  18 ∣ WittCarryAtlas.Ternary.depth w ∨ 18 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.nine_of_factor {k x : ℕ} (hx : ¬3 ∣ x) (h : 9 ∣ k * x) : 9 ∣ k
+
+WittCarryAtlas.Ternary.Safe.band_nine {w : List (ZMod 3)} {k x y : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hd : WittCarryAtlas.Ternary.depth w = k * x) (he : WittCarryAtlas.Ternary.secondDepth w = k * y) (hx : ¬3 ∣ x)
+  (hy : ¬3 ∣ y) : 9 ∣ k
+
+WittCarryAtlas.Examples.band_eighteen72 {w : List (ZMod 3)}
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 72) (hd : 3 ∣ WittCarryAtlas.Ternary.depth w) :
+  18 ∣ WittCarryAtlas.Ternary.depth w ∨ 18 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Examples.band_nine72 {w : List (ZMod 3)} {k x y : ℕ}
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hc : WittCarryAtlas.Ternary.secondDepth w ≤ 72) (hd : WittCarryAtlas.Ternary.depth w = k * x)
+  (he : WittCarryAtlas.Ternary.secondDepth w = k * y) (hx : ¬3 ∣ x) (hy : ¬3 ∣ y) : 9 ∣ k
+
+WittCarryAtlas.Examples.scale_seven_eight {w : List (ZMod 3)} {k : ℕ} (hd : WittCarryAtlas.Ternary.depth w = 7 * k)
+  (he : WittCarryAtlas.Ternary.secondDepth w = 8 * k) : 9 ≤ k
+
+WittCarryAtlas.Examples.ratio_eight_seven {w : List (ZMod 3)}
+  (hr : 7 * WittCarryAtlas.Ternary.secondDepth w = 8 * WittCarryAtlas.Ternary.depth w) :
+  ∃ k, 9 ≤ k ∧ WittCarryAtlas.Ternary.depth w = 7 * k ∧ WittCarryAtlas.Ternary.secondDepth w = 8 * k
+
+WittCarryAtlas.Examples.minimum_seven_eight :
+  IsLeast {k | ∃ w, WittCarryAtlas.Ternary.depth w = 7 * k ∧ WittCarryAtlas.Ternary.secondDepth w = 8 * k} 9
+
+WittCarryAtlas.Examples.minimum_ratio_depth :
+  IsLeast
+    {d |
+      ∃ w,
+        7 * WittCarryAtlas.Ternary.secondDepth w = 8 * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.depth w = d}
+    63
 ```

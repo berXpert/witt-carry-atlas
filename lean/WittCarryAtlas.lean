@@ -110,3 +110,7 @@ import WittCarryAtlas.Ternary.Coverage13
 import WittCarryAtlas.Ternary.Coverage15
 import WittCarryAtlas.Ternary.GapScale
 import WittCarryAtlas.Examples.ScalePairs
+import WittCarryAtlas.Ternary.ScaleSingle
+import WittCarryAtlas.Ternary.ScaleSource
+import WittCarryAtlas.Ternary.ScaleNine
+import WittCarryAtlas.Examples.MinimumScale
