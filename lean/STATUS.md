@@ -1,6 +1,13 @@
 # Verification status
 
-**[05.5 is proved](#milestone-055-results)** for normalized ternary Witt words.
+**[06.1 is proved](#milestone-061-results)** for normalized ternary Witt words.
+The [strict power gap](#strict-power-gap) gives $6d>7W$ whenever $d=3^k$ with $k\ge1$.
+The sharp scalar tripling comparison, its transport through integral lifts
+and all four unconditional carry states are verified. The stronger
+pre-exception induction remains open. No exceptional zero is ruled out
+by assumption.
+
+[05.5](#milestone-055-results) classifies opposed contributions.
 The interval $9W/8<d<7W/6$ is equivalent to opposition with a cancelled
 center of length at least four. Every order there is even. The possible
 ratios are exactly $37/32-1/(16f3^j)$ for $f\in\{1,2\}$ and $j\ge1$.
@@ -66,6 +73,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.5 corollary | 05.4–05.5 | [Strict power gap](WittCarryAtlas/Ternary/PowerGap.lean) | Proved |
 | 06.1a | 05.1, 05.2 | [Sharp tripling](WittCarryAtlas/Ternary/ScalarTripling.lean) | Proved for scalar polynomials |
 | 06.1b | 05.1–05.3, 05.5b, 06.1a | [Row agreement](WittCarryAtlas/Ternary/RowAgreement.lean) and [updates](WittCarryAtlas/Ternary/RowUpdates.lean) | Proved for genuine ternary rows |
+| 06.1c | 06.1b | [States and unit steps](WittCarryAtlas/Ternary/CarryStates.lean), [zeros and induction](WittCarryAtlas/Ternary/CarryZeros.lean) | Unconditional on every ternary prefix |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1856,14 +1864,66 @@ For parity index k, `marks f s h a` tests the coefficient at $h3^k$ with lower v
 | RowUpdates | `WittCarryAtlas.Ternary.initial_odd` | Strictly above 8/3 | `wordGhost_empty`, `scalar_unit_at` | Proved for Witt rows |
 | RowUpdates | `WittCarryAtlas.Ternary.initial_depth` | Empty word | `d_all_zero` | Proved for Witt rows |
 
+### 06.1c · Unconditional spacing invariants
+
+The [spacing manuscript](../ternary/cancellation/cancellation.md#four-cases-that-cover-all-words) is implemented with separate transitions for every state. Write x for `depth w` and y for `secondDepth w`. The tests of the first odd row at $3x/2$ and $2x$ use B via `row_one_iff`. No equality of its order with e is needed above that range. In the table, X and Y are normalized even and odd families. A value denotes alignment with one common unit residue. A strict inequality holds at every indicated index, including for zero rows. The window tuple is `(s,r,u)` with the convention of 06.1b.
+
+| State | X | Y | Windows |
+|---|---|---|---|
+| R | x if $3x\le 2y$, otherwise $>2y/3$ | y if $y\le2x$, otherwise $>2x$ | $(2,3\min(3x,2y),12\min(y,2x))$ |
+| C | $>4x/3$ for positive indices | $>8x/3$ | $(1,12x,24x)$ |
+| E | h for positive indices | $>2h$ | $(1,12h,24h)$ |
+| O | $>2h$ for positive indices, $x>h$ | $3h$ | $(2,18h,48h)$ |
+
+E and O have positive integer h. In O at $2x=3h$ the additional odd comparison is inclusive through normalized degree $4h$ **from index zero**. After either unit, odd alignment is at $6h$. Even alignment holds at the new first order if it is at most $4h$. Above that threshold the conclusion is only strict vanishing through $4h$ across the family. The proof uses the actual row-zero order without any upper bound.
+
+The additional `stateE.zero_windows` comparison on entry to O starts at even index one with parameters $(1,24h,48h)$. This yields the inclusive normalized even cutoff $8h/3$ there, without requiring the special equality. It follows from `windows.shift` at digit zero.
+
+`carry_cases` covers every word and `carry_prefix` every prefix. `after_unit` gives R. `after_zero` gives C, E or O. The alternatives need not be disjoint. No hypothesis concerning exceptional zeros, end-digit histories, growth estimates or finite graphs enters this induction. The run transition table and spacing consequences belong to 06.2, zero-gap laws to 06.3 and the stronger pre-exception invariants to 07.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| CarryStates | `WittCarryAtlas.Ternary.stateR` | Three ranges including both equalities | `aligned`, `above`, `windows` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateC` | Strict initial bounds | `above`, `windows` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateE` | Positive even alignment with unrestricted first order | `aligned`, `above`, `windows` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateO` | High positive evens and special odd comparison | `aligned`, `above`, `windows`, `wideOdd` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.carryState` | Union of the four cases | `stateR`, `stateC`, `stateE`, `stateO` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateC.initial` | Empty word | `initial_depth`, `initial_even`, `initial_odd`, `windows.initial` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateR.low` | First odd order below 3x/2 | `stateR` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateR.mid` | Closed range from 3x/2 to 2x | `stateR`, `aligned.depth_eq` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateR.high` | Above 2x | `stateR`, `aligned.depth_eq` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.even_aligned` | Even correction, both unit digits | `unit_even_cost` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.odd_aligned` | Odd correction, both unit digits | `unit_odd_cost` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.cost_dominates` | Both corrections earlier than shifted families | `even_update`, `odd_update`, `stateR.mid` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateC.unit` | Unit from C | `cost_dominates`, `windows.shift` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateR.unit` | Unit from R, including cancellation | `update.tie`, `update.left`, `update.right`, `windows.shift` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateE.unit` | Unit from E with no restriction on x versus h | `update.tie`, `update.high`, `windows.shift` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateO.special` | Unit at 2x = 3h with possible high first order | `wideOdd.unit`, `row_zero_iff`, `update.tie` | Proved for Witt rows |
+| CarryStates | `WittCarryAtlas.Ternary.stateO.unit` | Unit from O in all three comparisons | `stateO.special`, `cost_dominates`, `windows.shift` | Proved for Witt rows |
+| CarryZeros | `WittCarryAtlas.Ternary.secondDepth` | Finite second order | `natTrailingDegree` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.aligned.second_eq` | First odd alignment below 3d reads e | `aligned.B_first`, `e_eq_natTrailingDegree` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.above.second_gt` | High odd family gives strict e > 2d | `above.B_zero`, `B_ne_zero` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateC.zero` | Zero preserves depth and C | `zero_depth_eq`, `windows.shift` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateR.zero` | Below 3d/2 gives E at e, otherwise C at unchanged depth | `aligned.second_eq`, `above.second_gt`, `zero_even_cost`, `zero_odd_cost` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateE.zero` | C if x ≤ h, otherwise O including the special comparison | `zero_depth_gt`, `zero_depth_eq`, `windows.to_wideOdd` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateO.zero` | C if x ≤ 2h, otherwise E at 3h | `zero_even_cost`, `zero_odd_cost`, `windows.shift` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.carryState.unit` | Both unit signs from the disjunction | `stateR.unit`, `stateC.unit`, `stateE.unit`, `stateO.unit` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.carryState.zero` | Zero from the disjunction | `stateR.zero`, `stateC.zero`, `stateE.zero`, `stateO.zero` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.carry_cases` | Every ternary word | `stateC.initial`, `carryState.unit`, `carryState.zero` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.after_unit` | Every prefix and either unit | `carry_cases`, `carryState.unit` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.after_zero` | Every prefix, no exceptional-zero restriction | `carry_cases`, `carryState.zero` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.carry_prefix` | Every natural prefix length | `carry_cases` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateR.invariants` | Full R comparisons with genuine d,e and normalized windows | `aligned.second_eq`, `above.second_gt`, `above.depth_lt` | Proved for Witt words |
+| CarryZeros | `WittCarryAtlas.Ternary.stateE.zero_windows` | Entry to O from E when h < d | `windows.shift` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2010 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 566 public theorems and 121 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2012 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 592 public theorems and 127 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -1879,6 +1939,8 @@ For parity index k, `marks f s h a` tests the coefficient at $h3^k$ with lower v
 | `python3 exploration/growth_checks.py` with the same stream | Scalar tests through index 10 and 797,148 three-step checks passed. Graph tests reported overflow separately. These finite checks supply no proof assumptions. |
 | `python3 exploration/opposed_indices.py --limit 20` | All three matrix constructions through index 20, full recurrence through index 5 and four short representatives passed. |
 | [Opposed checks](../exploration/opposed.md#verification-and-scope) with GMP, `--depth 12 --centers 4 --extra --large --formal 9` | All 1,404 opposed words matched in degree and sign. The 224 interval rows reproduced the tracked CSV byte for byte. The extra and large cases passed. The recurrence sweep reached center length 18. |
+| `python3 exploration/tripling.py` | Both signs, indices 0–14, all 841,434 scalar checks passed. The first weight excluded by the open interval in the arithmetic scan occurs at (14,22). |
+| `python3 verify.py` from `ternary/cancellation/` | 1,456 nonzero extensions passed. The computed transition table remains independent evidence. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -4556,4 +4618,125 @@ WittCarryAtlas.Ternary.initial_even : WittCarryAtlas.Ternary.above (WittCarryAtl
 WittCarryAtlas.Ternary.initial_odd : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows []) 0 8
 
 WittCarryAtlas.Ternary.initial_depth : WittCarryAtlas.Ternary.depth [] = 1
+
+WittCarryAtlas.Ternary.stateR (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.stateC (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.stateE (w : List (ZMod 3)) (h : ℕ) : Prop
+
+WittCarryAtlas.Ternary.stateO (w : List (ZMod 3)) (h : ℕ) : Prop
+
+WittCarryAtlas.Ternary.carryState (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.stateC.initial : WittCarryAtlas.Ternary.stateC []
+
+WittCarryAtlas.Ternary.stateR.low {w : List (ZMod 3)} {n : ℕ} (hn : 0 < n)
+  (he : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows w) 0 (2 * n))
+  (ho : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 n)
+  (hw : WittCarryAtlas.Ternary.windows w 2 (6 * n) (12 * n)) : WittCarryAtlas.Ternary.stateR w
+
+WittCarryAtlas.Ternary.stateR.mid {w : List (ZMod 3)} {n m : ℕ}
+  (he : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenRows w) 0 m)
+  (ho : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 n) (hl : 3 * m ≤ 2 * n) (hu : n ≤ 2 * m)
+  (hw : WittCarryAtlas.Ternary.windows w 2 (9 * m) (12 * n)) : WittCarryAtlas.Ternary.stateR w
+
+WittCarryAtlas.Ternary.stateR.high {w : List (ZMod 3)} {m : ℕ}
+  (he : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenRows w) 0 m)
+  (ho : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 (6 * m))
+  (hw : WittCarryAtlas.Ternary.windows w 2 (9 * m) (24 * m)) : WittCarryAtlas.Ternary.stateR w
+
+WittCarryAtlas.Ternary.even_aligned {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenCost w b) 0 (2 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.odd_aligned {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddCost w b) 0 (4 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.cost_dominates {w : List (ZMod 3)} {b : ZMod 3} (hb : b ≠ 0)
+  (he : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows w) 1 (4 * WittCarryAtlas.Ternary.depth w))
+  (ho : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 (6 * WittCarryAtlas.Ternary.depth w))
+  (hw :
+    WittCarryAtlas.Ternary.windows (w ++ [b]) 2 (9 * (2 * WittCarryAtlas.Ternary.depth w))
+      (12 * (4 * WittCarryAtlas.Ternary.depth w))) :
+  WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.stateC.unit {w : List (ZMod 3)} {b : ZMod 3} (hc : WittCarryAtlas.Ternary.stateC w)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.stateR.unit {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.stateE.unit {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (he : WittCarryAtlas.Ternary.stateE w h)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.stateO.special {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h)
+  (hb : b ≠ 0) (hx : 2 * WittCarryAtlas.Ternary.depth w = 3 * h) :
+  WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows (w ++ [b])) 0 (6 * h) ∧
+    3 * h ≤ WittCarryAtlas.Ternary.depth (w ++ [b]) ∧
+      if WittCarryAtlas.Ternary.depth (w ++ [b]) ≤ 4 * h then
+        WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenRows (w ++ [b])) 0
+          (WittCarryAtlas.Ternary.depth (w ++ [b]))
+      else WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows (w ++ [b])) 0 (12 * h)
+
+WittCarryAtlas.Ternary.stateO.unit {w : List (ZMod 3)} {b : ZMod 3} {h : ℕ} (ho : WittCarryAtlas.Ternary.stateO w h)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.secondDepth (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.aligned.second_eq {w : List (ZMod 3)} {h : ℕ}
+  (ho : WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 h)
+  (hh : h < 3 * WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.secondDepth w = h
+
+WittCarryAtlas.Ternary.above.second_gt {w : List (ZMod 3)}
+  (ho : WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 (6 * WittCarryAtlas.Ternary.depth w)) :
+  2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.stateC.zero {w : List (ZMod 3)} (hc : WittCarryAtlas.Ternary.stateC w) :
+  WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.stateC (w ++ [0])
+
+WittCarryAtlas.Ternary.stateR.zero {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  if 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w then
+    WittCarryAtlas.Ternary.stateE (w ++ [0]) (WittCarryAtlas.Ternary.secondDepth w)
+  else
+    WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.stateC (w ++ [0])
+
+WittCarryAtlas.Ternary.stateE.zero {w : List (ZMod 3)} {h : ℕ} (hs : WittCarryAtlas.Ternary.stateE w h) :
+  if WittCarryAtlas.Ternary.depth w ≤ h then
+    WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.stateC (w ++ [0])
+  else WittCarryAtlas.Ternary.stateO (w ++ [0]) h
+
+WittCarryAtlas.Ternary.stateO.zero {w : List (ZMod 3)} {h : ℕ} (hs : WittCarryAtlas.Ternary.stateO w h) :
+  if WittCarryAtlas.Ternary.depth w ≤ 2 * h then
+    WittCarryAtlas.Ternary.depth (w ++ [0]) = WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.stateC (w ++ [0])
+  else WittCarryAtlas.Ternary.stateE (w ++ [0]) (3 * h)
+
+WittCarryAtlas.Ternary.carryState.unit {w : List (ZMod 3)} {b : ZMod 3} (hs : WittCarryAtlas.Ternary.carryState w)
+  (hb : b ≠ 0) : WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.carryState.zero {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.carryState w) :
+  WittCarryAtlas.Ternary.stateC (w ++ [0]) ∨
+    (∃ h, WittCarryAtlas.Ternary.stateE (w ++ [0]) h) ∨ ∃ h, WittCarryAtlas.Ternary.stateO (w ++ [0]) h
+
+WittCarryAtlas.Ternary.carry_cases (w : List (ZMod 3)) : WittCarryAtlas.Ternary.carryState w
+
+WittCarryAtlas.Ternary.after_unit {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.stateR (w ++ [b])
+
+WittCarryAtlas.Ternary.after_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.stateC (w ++ [0]) ∨
+    (∃ h, WittCarryAtlas.Ternary.stateE (w ++ [0]) h) ∨ ∃ h, WittCarryAtlas.Ternary.stateO (w ++ [0]) h
+
+WittCarryAtlas.Ternary.carry_prefix (w : List (ZMod 3)) (n : ℕ) : WittCarryAtlas.Ternary.carryState (List.take n w)
+
+WittCarryAtlas.Ternary.stateR.invariants {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w) :
+  have x := WittCarryAtlas.Ternary.depth w;
+  have y := WittCarryAtlas.Ternary.secondDepth w;
+  (if 3 * x ≤ 2 * y then WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.evenRows w) 0 x
+    else WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows w) 0 (2 * y)) ∧
+    (if y ≤ 2 * x then WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 y
+      else WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.oddRows w) 0 (6 * x)) ∧
+      WittCarryAtlas.Ternary.windows w 2 (3 * min (3 * x) (2 * y)) (12 * min y (2 * x))
+
+WittCarryAtlas.Ternary.stateE.zero_windows {w : List (ZMod 3)} {h : ℕ} (hs : WittCarryAtlas.Ternary.stateE w h)
+  (hx : h < WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.windows (w ++ [0]) 1 (24 * h) (48 * h)
 ```

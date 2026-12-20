@@ -32,6 +32,9 @@ Milestone 05.5 proves the converse with a cancelled center of length
 at least four, the signed first term and both exact ratio families.
 Every positive index occurs in each family on genuine words. Every
 order in the open interval is even.
+Milestone 06.1 proves the strict power gap, all three scalar tripling
+endpoints and the unconditional R, C, E, O induction. It retains the
+special odd comparison from index zero and allows exceptional zeros.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -50,6 +53,8 @@ lake build
 lake env lean Audit.lean
 cd ..
 python3 check.py
+python3 exploration/tripling.py
+(cd ternary/cancellation && python3 verify.py)
 ```
 
 The cache step is optional. Without it, Lake can compile the dependencies
@@ -123,6 +128,11 @@ open Polynomial WittCarryAtlas
 #check Ternary.narrow_iff
 #check Ternary.narrow_no_power
 #check Ternary.all_ratios
+#check Ternary.power_strict_gap
+#check Ternary.tripling_sharp
+#check Ternary.lift_tripling
+#check Ternary.carry_prefix
+#check Ternary.stateR.invariants
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩

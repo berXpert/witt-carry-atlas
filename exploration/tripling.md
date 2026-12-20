@@ -2,11 +2,13 @@
 
 [06.1 handoff](06-1.md) · [Independent check](tripling.py) · [Spacing manuscript](../ternary/cancellation/cancellation.md#tripling-lemma) · [Divisibility manuscript](../ternary/divisibility/witt-divisibility.md#1-a-carry-estimate-with-a-larger-range-of-agreement)
 
-**Paper derivation awaiting review.** Let $b=\pm1$, $F_j(b,Z)=((b+Z)^{3^j}-b^{3^j})/3^j$ and $D_j=F_{j+1}-F_j$. Compare rational coefficients modulo $3\mathbb Z_{(3)}$. A first disagreement is the smallest degree with difference outside that additive subgroup. It may have negative valuation.
+**[Verified in 06.1a](../lean/WittCarryAtlas/Ternary/ScalarTripling.lean).** The proof of the table uses a [quadratic product estimate](../lean/WittCarryAtlas/Ternary/TriplingProduct.lean) and reflection at twice the distinguished denominator. [06.1b](../lean/STATUS.md#milestone-061-results) transports the strict agreements to genuine word inputs. The discussion of endpoint coefficients after substitution below is a separate paper observation.
+
+Let $b=\pm1$, $F_j(b,Z)=((b+Z)^{3^j}-b^{3^j})/3^j$ and $D_j=F_{j+1}-F_j$. Compare rational coefficients modulo $3\mathbb Z_{(3)}$. A first disagreement is the smallest degree with difference outside that additive subgroup. It may have negative valuation.
 
 ## Three rows repeat at nine times the degree
 
-Define $\Delta_j=D_{j+2}(b,Z)-D_j(b,Z^3)$. In the [earlier notation](growth.md) this is $\psi_{j+2}$. For $q=9^m$ the proposed exact first disagreements are
+Define $\Delta_j=D_{j+2}(b,Z)-D_j(b,Z^3)$. In the [earlier notation](growth.md) this is $\psi_{j+2}$. For $q=9^m$ the exact first disagreements are
 
 | Lower index $j$ | Degree $L_j$ | Representative |
 |---|---:|---:|

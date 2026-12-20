@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [05.5 handoff](exploration/05-5.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.1 handoff](exploration/06-1.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -22,8 +22,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 05.3 | The signed run coefficient and both cancellation equivalences hold for every normalized ternary word. The induction controls every normalized difference ghost. | [Run law](lean/WittCarryAtlas/Ternary/RunLaw.lean) · [Internal powers](lean/WittCarryAtlas/Ternary/InternalPower.lean) |
 | 05.4 | Strict rise implies $8d\ge9W$. The exact signed digit test classifies equality. Positive powers of three require at most $2k-2$ nonzero digits for exponent $k$. | [Gap](lean/WittCarryAtlas/Ternary/RunBlocks.lean) · [Powers](lean/WittCarryAtlas/Ternary/RunPowers.lean) · [Boundary](lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) |
 | 05.5 | The narrow interval consists exactly of long opposed words. Both ratio families occur at every positive index. All orders there are even. | [Comparison](lean/WittCarryAtlas/Ternary/OpposedOrders.lean) · [Classification](lean/WittCarryAtlas/Ternary/OpposedRatio.lean) · [Construction](lean/WittCarryAtlas/Ternary/OpposedIndices.lean) |
+| 06.1 | Exact first scalar tripling discrepancies, lift transport and unconditional carry states for every prefix. | [Scalars](lean/WittCarryAtlas/Ternary/ScalarTripling.lean) · [Rows](lean/WittCarryAtlas/Ternary/RowAgreement.lean) · [Induction](lean/WittCarryAtlas/Ternary/CarryZeros.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 495 public theorems and 104 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 592 public theorems and 127 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -364,6 +365,14 @@ The three even blocks supply a common even factor in the order and weight. This 
 
 ## From 05.5 to cancellation spacing
 
-**Arithmetic consequence for review.** Combining the gap, boundary and narrow-interval theorems yields $6d>7W$ for a hypothetical order $3^k$ with $k\ge1$. The [06.1 handoff](exploration/06-1.md) identifies the first extra weight excluded by the open interval.
+**[Proved as a 05.5 corollary](lean/WittCarryAtlas/Ternary/PowerGap.lean).** Combining the gap, boundary and narrow-interval theorems yields $6d>7W$ for a hypothetical order $3^k$ with $k\ge1$. The [06.1 handoff](exploration/06-1.md) identifies the first extra weight excluded by the open interval.
 
-**Paper calculation, outside Lean.** For unit digits, the [first scalar tripling discrepancies](exploration/tripling.md) occur at $9,21,27$ times successive powers of nine, with representatives $-1/3,-1,-1$. Grouping the multiples of three in the binomial products removes the linear term, leaving a calculation with pairs of denominators. The [independent check](exploration/tripling.py) covers 841,434 signed coefficients through lower index 14. These are scalar differences, distinct from the first response order of a genuine Witt word.
+**[Sharp scalar theorem](lean/WittCarryAtlas/Ternary/ScalarTripling.lean).** For $j=3m,3m+1,3m+2$, respectively, the [first scalar tripling discrepancies](exploration/tripling.md) occur at $9,21,27$ times $9^m$ for both unit digits. The representatives are $-1/3,-1,-1$ modulo $3\mathbb Z_{(3)}$. The first row illustrates why discarding negative valuations would change the answer. At digit zero the first degree is $3^{j+1}$ with coefficient $1/3^j$. The update subtracts these scalar terms.
+
+**Why the middle case skips $18q$.** The [product estimate](lean/WittCarryAtlas/Ternary/TriplingProduct.lean) works directly with the factors at B and 2B, where $3^j=DB$, $3\mid D$ and B is a power of three. The other factors admit a uniform linear expansion with a controlled remainder. At $k=2B$, pairing $i$ with $2B-i$ gives an extra factor of three in their linear sum. In the middle class $B=3q$, so the term at degree $3k=18q$ disappears. This proof avoids enumerating triples of denominators. The two smallest indices use direct kernel checks at the multiples of three.
+
+**[Unconditional row induction](lean/STATUS.md#milestone-061-results).** All four states propagate under zero and either unit. The normalized bounds include the first odd comparison at index zero in the special O case. If $2x=3h$, reading a unit aligns odd rows at $6h$. The new first order may exceed $4h$. In that case the even rows all vanish through normalized degree $4h$. No ceiling on an exceptional rise is assumed.
+
+On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions, zero-gap laws and the stronger induction before the first exceptional zero remain separate.
+
+**Independent computations.** [Tripling checks](exploration/tripling.py) passed for 841,434 signed coefficients through lower index 14. [Spacing checks](ternary/cancellation/verify.py) covered 1,456 nonzero extensions. Neither calculation supplies proof assumptions.

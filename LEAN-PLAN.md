@@ -110,7 +110,7 @@ Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancel
 
 Requires the actual carry recurrence and the relevant bounds from 05. Read ternary/cancellation/cancellation.md, ternary/transitions/zero-gaps.md and ternary/divisibility/witt-divisibility.md together. Compare the two sets of row invariants and their ranges before choosing a common abstraction.
 
-1. Prove the row agreement lemmas and the invariant cases with their exact strict and weak inequalities. Make each transition a reusable theorem.
+1. [06.1 verified](lean/STATUS.md#milestone-061-results). The [handoff](exploration/06-1.md) covers the strict power gap, [exact scalar tripling](exploration/tripling.md), normalized row agreement and all unconditional state transitions. The pre-exception induction remains in 07.
 2. Prove the nonzero-run transition table, the exclusion of consecutive unit cancellations, and the tie spacing with its end-digit restrictions.
 3. Prove the zero-gap transition rules and then the trapped-pair map (d,e) ↦ (e,3d) under the stated hypotheses. Avoid extending a nonzero-ending rule to arbitrary words.
 

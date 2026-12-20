@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–05.5 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–06.1 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -16,7 +16,7 @@ The [internal power experiment](exploration/internal-powers.md) traces the secon
 
 The [index construction](exploration/opposed-indices.md) realizes both families at every positive index. The [handoff](exploration/05-5.md) records how the formal labels and the genuine word coefficients were related.
 
-The [06.1 handoff](exploration/06-1.md) connects cancellation spacing to a proposed [exact scalar tripling comparison](exploration/tripling.md). The new calculation is outside the Lean audit.
+[06.1](lean/STATUS.md#milestone-061-results) proves the [exact scalar tripling comparison](exploration/tripling.md) and the unconditional R, C, E, O induction on genuine ternary words. It gives $6d>7W$ if $d=3^k$ with $k\ge1$. The [handoff](exploration/06-1.md) distinguishes the spacing and divisibility windows. The exceptional-zero question remains open.
 
 ## 1. From families to carry rules
 

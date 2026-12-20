@@ -1,6 +1,6 @@
 # Ternary Witt carries and the spacing of cancellations
 
-This is a proposed proof and a reproducible calculation. It has not been externally reviewed or checked in a proof assistant. The calculation is independent evidence. The proof has no order or word-length cutoff.
+[Milestone 06.1](../../lean/STATUS.md#milestone-061-results) verifies the scalar tripling lemma, carry rows and four-state induction below for arbitrary ternary words. The spacing conclusions and classification table remain proposed results for 06.2. The reproducible calculations are independent evidence.
 
 ## The result
 
@@ -168,4 +168,3 @@ g++ -std=c++17 -O3 scan.cpp -o scan
 ~~~
 
 The C++ calculation visits all 797,161 words of lengths 0 through 12. It tests the 577,409 words with $d\le243$, so degree $3d$ is available. All 181,328 ties had second positive row order $3d$. Since the correction to row 1 on a unit begins at $4d$, this checks the stronger reset in that sample. It does not prove all ties have that reset. The code uses degrees through 729, multiplying rows by 729 modulo 2187. Normalized binomial coefficients have denominator dividing their degree, so the scale suffices. The product formula stabilizes from index 13 since $3^{13}/i$ is divisible by $3^7$ for $1\le i\le729$, even before scaling the normalized coefficient. Thus rows from index 13 onward can be set to zero in this truncation. The calculation keeps all branches even when a first row vanishes through the cutoff.
-
