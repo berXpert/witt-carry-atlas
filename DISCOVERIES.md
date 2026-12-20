@@ -361,3 +361,9 @@ The three even blocks supply a common even factor in the order and weight. This 
 **Proved in [05.5d](lean/WittCarryAtlas/Ternary/OpposedIndices.lean).** The [returning blocks](exploration/opposed-indices.md) and matrix commutators realize both choices of $f$ at every positive $j$. Lean proves the needed congruences by exhibiting polynomial matrix remainders. Forward powers supply inverses to finite precision. Inserting the resulting center in `12 0 C 0 21` gives an actual Witt word with first coefficient $-1$ for $f=1$ and $+1$ for $f=2$.
 
 **Finite search.** The shortest centers reported at indices four and five have 20 and 24 digits, respectively. The general construction proves existence. It gives no minimality guarantee and does not require expanding millions of Witt coefficients.
+
+## From 05.5 to cancellation spacing
+
+**Arithmetic consequence for review.** Combining the gap, boundary and narrow-interval theorems yields $6d>7W$ for a hypothetical order $3^k$ with $k\ge1$. The [06.1 handoff](exploration/06-1.md) identifies the first extra weight excluded by the open interval.
+
+**Paper calculation, outside Lean.** For unit digits, the [first scalar tripling discrepancies](exploration/tripling.md) occur at $9,21,27$ times successive powers of nine, with representatives $-1/3,-1,-1$. Grouping the multiples of three in the binomial products removes the linear term, leaving a calculation with pairs of denominators. The [independent check](exploration/tripling.py) covers 841,434 signed coefficients through lower index 14. These are scalar differences, distinct from the first response order of a genuine Witt word.

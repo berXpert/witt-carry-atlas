@@ -16,6 +16,8 @@ The [internal power experiment](exploration/internal-powers.md) traces the secon
 
 The [index construction](exploration/opposed-indices.md) realizes both families at every positive index. The [handoff](exploration/05-5.md) records how the formal labels and the genuine word coefficients were related.
 
+The [06.1 handoff](exploration/06-1.md) connects cancellation spacing to a proposed [exact scalar tripling comparison](exploration/tripling.md). The new calculation is outside the Lean audit.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.
