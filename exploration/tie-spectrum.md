@@ -2,7 +2,7 @@
 
 [Milestone 07 handoff](07.md) · [Earlier argument](../ternary/divisibility/witt-divisibility.md) · [Scale definitions](growth.md) · [Witness code](tie_spectrum.py) · [Window audit](five_windows.cpp)
 
-**Proposed proof for independent review, outside Lean.** Call a word safe if no prefix has the form $v0$ with [exceptionalStep](../lean/WittCarryAtlas/Ternary/TwoZeros.lean) at $v$. This includes the stem immediately before a first exceptional zero. A unit is 1 or 2. All depths are positive finite integers by 04f.
+**[Verified in Lean](../lean/STATUS.md#milestone-07-results).** The proofs use the five strict comparisons below. The [finite checks](#checks-and-scope) remain independent. Call a word safe if no prefix has the form $v0$ with [exceptionalStep](../lean/WittCarryAtlas/Ternary/TwoZeros.lean) at $v$. This includes the stem immediately before a first exceptional zero. A unit is 1 or 2. All depths are positive finite integers by 04f.
 
 ## The proposed equality of sets
 
@@ -61,7 +61,7 @@ Write $a_j$ for wordGhost. Use the actual [rowAgree](../lean/WittCarryAtlas/Tern
 | 3 | $27Q$ | All safe words |
 | 4 | $27P$ | All safe words |
 
-The old bound $B_5=81Q$ is free. The second component of [windows](../lean/WittCarryAtlas/Ternary/RowWindows.lean) at $k=2$ gives the actual inclusive cutoff $48Q$ in R, $96x$ in C, $96h$ in E, and $192h$ in O. These suffice since $Q=2x$ in C, $Q\le2h$ in E and $Q=2x<3h$ in O. Thus there is no new infinite family to maintain.
+The old bound $B_5=81Q$ is free. The second component of [windows](../lean/WittCarryAtlas/Ternary/RowWindows.lean) at $k=2$ gives the actual inclusive cutoff $48Q$ in R, $96x$ in C, $96h$ in E, and $192h$ in O. These suffice since $Q=2x$ in C, $Q\le2h$ in E and $Q=2x<3h$ in O. In fact the same estimates give the common inclusive cutoff $48Q$ in all four cases. Thus there is no new infinite family to maintain.
 
 For the induction, $B'_j\le B_{j+1}$ by the scale updates. Apply rowAgree.shift. On a unit, $P'\le6x$ and $Q'\le4x$. The five strict cutoffs for $N$ are bounded by $(9,18,27,54,81)x$ respectively, within the 06.1 tripling estimates. On zero omit index zero and use $P'\le4x$, $Q'\le2x$ to obtain $(9,18,27,54)x$ for indices 1–4. The zero-digit limits there are $(9,27,81,243)x$. The empty word uses rowAgree.initial at indices 1–4 with the same bounds for $x=1$.
 
@@ -105,7 +105,7 @@ In the fourth line the state at $z$ is C, ordinary O, or E with $x\le h$. Thus $
 
 At the first exceptional zero of stem depth $h$, the child has $2d'\ge3h$. Its first positive ghost has order at least $3h$ by §2. The E data give the same absolute bound on every higher row. Positive even indices start at $3^k h$ for $k\ge1$, and the odd family for $k\ge1$ is strictly above $2h\cdot3^k$.
 
-This absolute bound persists. Each positive row shifts a positive row, and its cost starts no earlier than $2d'$ for either digit type. Below $3h$ the first positive row agrees with B since $3d'>3h$. The exact append formulas keep $2d''\ge3h$ and hence preserve the induction. Thus every subsequent second order is at least $3h$. This leaves the all-length finite cutoff calculation to milestone 08.
+This absolute bound persists. Each positive row shifts a positive row, and its cost starts no earlier than $2d'$ for either digit type. Below $3h$ the first positive row agrees with B since $3d'>3h$. The exact append formulas keep $2d''\ge3h$ and hence preserve the induction. Thus every subsequent second order is at least $3h$. The entry floor is attained at row 2 with the old B sign. Since $6\mid h$, a failure requires $3h<e$ strictly. The numerical cutoff calculation remains in milestone 08.
 
 ## Checks and scope
 

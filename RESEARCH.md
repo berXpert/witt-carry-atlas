@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–06.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–07 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -24,7 +24,7 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 
 [06.3](lean/STATUS.md#milestone-063-results) verifies the [signed gap laws](ternary/transitions/zero-gaps.md), trapped return maps, [two-zero tests and counts](exploration/gap-counts.md). The arbitrary-prefix recurrence starts at length two. The first-step defect detects any first-zero rise after a unit. The two-zero test detects the higher exceptional threshold. Whether an exceptional step occurs remains open.
 
-The [07 handoff](exploration/07.md) proposes a [five-comparison proof and tie-witness construction](exploration/tie-spectrum.md) for the divisibility reduction. Its stronger claim concerns words before the first exceptional zero. The new argument awaits formal review.
+[07](lean/STATUS.md#milestone-07-results) proves the [five-comparison argument and tie-witness construction](exploration/tie-spectrum.md). Before crossing a first exceptional zero, every second order below twice the first is exactly three times a safe unit-ending tie depth. The [first-exception theorem](lean/WittCarryAtlas/Ternary/FirstException.lean) bounds all subsequent second orders from below. The numerical bound in the divisibility manuscript still needs separate certification.
 
 ## 1. From families to carry rules
 

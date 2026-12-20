@@ -1,10 +1,16 @@
 # Verification status
 
-**[06.3 is proved](#milestone-063-results).** Signed zero-gap transitions,
+**[Milestone 07 is proved](#milestone-07-results).** A safe word has no completed
+exceptional edge. Every safe word with $e<2d$ satisfies $6\mid e$ and has a
+safe unit-ending tie witness of depth $e/3$ no longer than the word itself.
+The global result requires the no-exception hypothesis. The parameterized cutoff
+requires a lower bound on first exceptional depths. Neither the numerical graph
+certificate nor unrestricted exclusion of exceptions or powers is claimed here.
+
+[06.3](#milestone-063-results) is proved. Signed zero-gap transitions,
 the repeated orders and both trapped return maps are verified. The
 [exceptional-step tests](WittCarryAtlas/Ternary/TwoZeros.lean) are
-equivalences on unit-ending stems. The occurrence question and the stronger
-07 induction remain open. For any prefix the last-digit recurrence starts
+equivalences on unit-ending stems. The occurrence question remains open. For any prefix the last-digit recurrence starts
 at length two. The certified counterexample at length one is 10110.
 
 [06.2](#milestone-062-results) is proved for genuine ternary words.
@@ -17,9 +23,8 @@ It converges to one third. The gap results below use this unit-run analysis.
 [06.1 is proved](#milestone-061-results) for normalized ternary Witt words.
 The [strict power gap](#strict-power-gap) gives $6d>7W$ whenever $d=3^k$ with $k\ge1$.
 The sharp scalar tripling comparison, its transport through integral lifts
-and all four unconditional carry states are verified. The stronger
-pre-exception induction remains open. No exceptional zero is ruled out
-by assumption.
+and all four unconditional carry states are verified. The [five comparisons](WittCarryAtlas/Ternary/DivisibilityWindows.lean)
+now give the additional estimate needed for the analytic reduction.
 
 [05.5](#milestone-055-results) classifies opposed contributions.
 The interval $9W/8<d<7W/6$ is equivalent to opposition with a cancelled
@@ -100,6 +105,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 07b | 06.1, 07a | [Five comparisons](WittCarryAtlas/Ternary/DivisibilityWindows.lean) | Safe inputs, including the next edge |
 | 07c | 07a–b, 06.3b/d | [Source and divisibility](WittCarryAtlas/Ternary/SixDivides.lean) | Safe words, global corollaries conditional |
 | 07d | 06.1, 07a–c | [First exception](WittCarryAtlas/Ternary/FirstException.lean) | Shape, suffix bounds and parameterized cutoff |
+| 07e | 06.2, 07a–d | [Safe tie spectrum](WittCarryAtlas/Ternary/TieSpectrum.lean) | Explicit witnesses, length bound and converse |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2296,14 +2302,43 @@ For $z=w0l$ and arbitrary l, $2d(z)\ge3h$ and every positive row vanishes below 
 | FirstException | `WittCarryAtlas.Ternary.six_through` | e < 2d and e ≤ 3H under a lower bound H on all first exceptions | `exception_of_failure` | Proved |
 | FirstException | `WittCarryAtlas.Ternary.six_below` | Strict-cutoff corollary | `six_through` | Proved |
 
+### 07e · Safe tie witnesses
+
+`safeTie` includes safety, a nonzero final digit and $e=2d$. `tieWitness z` constructs a word by the following finite recursion, using only genuine orders and signs. The empty input gives 1. At a unit ending with $e\ge2d$, or a final zero without a rise, append 01. At a low unit ending drop two digits, recurse and triple. At a risen final zero double the preceding tied grandparent and triple that result. Doubling appends 01, tripling appends the negative trigger followed by 1.
+
+For safe z the result is a safe tie of depth $Q(z)$ and length at most $|z|+2$. The allowance is sharp at z = 1, where $Q=4$ requires three digits. For a safe word w with $e<2d$, apply the construction to the source two digits earlier. This gives a safe tie of depth $p=e/3$ and length at most $|w|$. Declining that tie realizes $(2p,3p)$ with length at most $|w|+1$. In particular the equality
+$$
+\{e(w):w\text{ safe},\ e(w)<2d(w)\}
+=\{3d(z):z\text{ a safe unit-ending tie}\}
+$$
+is a Lean theorem about sets of natural numbers. Removing safety in the final corollary requires the explicit hypothesis of no exceptional steps.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TieSpectrum | `WittCarryAtlas.Ternary.safeTie` | Safe unit-ending tie | `Safe`, `unitEnd`, `tied` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.doubleWord` | Append 01 | `List.append` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.declineWord` | Append the negative trigger | `trigger` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.tripleWord` | Decline then append 1 | `declineWord` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.Safe.double` | Append 01 to any safe word at or above a tie | `Safe.zero_class`, `stateR.short_open`, `stateO.opening`, `stateC.opening` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.safeTie.double` | Double a safe tie depth | `Safe.double` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.safeTie.decline` | Decline to (2p,3p) with one extra digit | `depth_decline`, `stateR.two_depth`, `Safe.unit` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.safeTie.triple` | Triple a safe tie depth in two units | `stateR.decline_return`, `safeTie.decline` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.tieWitness` | Explicit word by recursion with length budget | `doubleWord`, `tripleWord`, `Q` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.Safe.witness` | Safe tie of depth Q with at most two extra digits | `Safe.double`, `Safe.equal_parent`, `Safe.two_source`, `safeTie.triple` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.Safe.low_witness` | Tie of depth e/3 no longer than the safe low word | `Safe.low_source`, `Safe.witness` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.tie_spectrum` | Exact equality of the two safe spectra | `Safe.low_witness`, `safeTie.decline` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.Safe.declining_pair` | Realize the specific pair with at most one extra digit | `Safe.low_witness`, `safeTie.decline` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.tie_spectrum_of_no_exception` | Unrestricted sets conditional on no exceptions | `tie_spectrum`, `safe_of_no_exception` | Proved |
+| TieSpectrum | `WittCarryAtlas.Ternary.witness_length_sharp` | Q of 1 is 4 and the shortest safe tie witness has length three | `Safe.witness`, `Safe.even_depth`, `stateR.at_tie` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2039 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 782 public theorems and 167 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2040 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 792 public theorems and 172 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2324,6 +2359,9 @@ For $z=w0l$ and arbitrary l, $2d(z)\ge3h$ and every positive row vanishes below 
 | [Count check](../exploration/06-2.md#counting-ties) with the GMP suffix executable | All 1,897 pairs across five prefixes passed the depth and tie checks. Independent finite evidence. |
 | [Gap checks](../exploration/06-3.md#reproduce-from-the-repository-root) | Both Python scripts passed. The C++ scan reproduced the tracked results byte for byte, including 29,040 repeated-digit checks. Apple Clang used a local standard-header shim for GNU `bits/stdc++.h`. |
 | `python3 exploration/gap_counts.py` with GMP tree and suffix executable | All 1,636 recurrence checks from n = 2, 7,376 suffix checks and 6,560 independent two-zero comparisons passed. The 14 failures at n = 1 matched the defect law. No exceptional witness was found in this finite sample. |
+| [Five comparisons](../exploration/five_windows.cpp) | 29,524 words tested through length nine. All 19,682 index-zero windows fit. Higher windows were clipped at 729 where needed. Endpoint discrepancies occurred at indices 0–2. |
+| [Witness checks](../exploration/tie_spectrum.py) | 76,496 low cases through length 11, 29,524 tie constructions and 10,742 distinct direct decline checks passed. The 3,802 two-step graph comparisons are independent evidence only. |
+| [Growth checks](../exploration/growth_checks.py) | 797,148 three-step checks and scalar comparisons through index 10 passed. Both scripts reused the depth-12 GMP tree from 06.3. The graph calculations treat overflow separately. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -6168,4 +6206,85 @@ WittCarryAtlas.Ternary.six_below {w : List (ZMod 3)} {h : ℕ}
   (hh : ∀ (v : List (ZMod 3)), WittCarryAtlas.Ternary.firstExceptional v → h ≤ WittCarryAtlas.Ternary.depth v)
   (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
   (he : WittCarryAtlas.Ternary.secondDepth w < 3 * h) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.safeTie (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.doubleWord (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.declineWord (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.tripleWord (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.Safe.double {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.safeTie (WittCarryAtlas.Ternary.doubleWord w) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.doubleWord w) = 2 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.safeTie.double {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.safeTie w) :
+  WittCarryAtlas.Ternary.safeTie (WittCarryAtlas.Ternary.doubleWord w) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.doubleWord w) = 2 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.safeTie.decline {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.safeTie w) :
+  WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ternary.declineWord w) ∧
+    WittCarryAtlas.Ternary.unitEnd (WittCarryAtlas.Ternary.declineWord w) ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.declineWord w) = 2 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.declineWord w) = 3 * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.declineWord w) <
+              2 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.declineWord w) ∧
+            (WittCarryAtlas.Ternary.declineWord w).length = w.length + 1
+
+WittCarryAtlas.Ternary.safeTie.triple {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.safeTie w) :
+  WittCarryAtlas.Ternary.safeTie (WittCarryAtlas.Ternary.tripleWord w) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.tripleWord w) = 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.tieWitness (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.Safe.witness {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.safeTie (WittCarryAtlas.Ternary.tieWitness w) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.tieWitness w) = WittCarryAtlas.Ternary.Q w ∧
+      (WittCarryAtlas.Ternary.tieWitness w).length ≤ w.length + 2
+
+WittCarryAtlas.Ternary.Safe.low_witness {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  ∃ z,
+    WittCarryAtlas.Ternary.safeTie z ∧
+      WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.depth z ∧ z.length ≤ w.length
+
+WittCarryAtlas.Ternary.tie_spectrum :
+  {m |
+      ∃ w,
+        WittCarryAtlas.Ternary.Safe w ∧
+          WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w ∧
+            WittCarryAtlas.Ternary.secondDepth w = m} =
+    {m | ∃ w, WittCarryAtlas.Ternary.safeTie w ∧ 3 * WittCarryAtlas.Ternary.depth w = m}
+
+WittCarryAtlas.Ternary.Safe.declining_pair {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  ∃ z,
+    WittCarryAtlas.Ternary.safeTie z ∧
+      z.length ≤ w.length ∧
+        WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ternary.declineWord z) ∧
+          WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.declineWord z) = 2 * WittCarryAtlas.Ternary.depth z ∧
+            WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.declineWord z) =
+                3 * WittCarryAtlas.Ternary.depth z ∧
+              WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.declineWord z) =
+                  WittCarryAtlas.Ternary.secondDepth w ∧
+                (WittCarryAtlas.Ternary.declineWord z).length ≤ w.length + 1
+
+WittCarryAtlas.Ternary.tie_spectrum_of_no_exception :
+  (∀ (v : List (ZMod 3)), ¬WittCarryAtlas.Ternary.exceptionalStep v) →
+    {m |
+        ∃ w,
+          WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w ∧
+            WittCarryAtlas.Ternary.secondDepth w = m} =
+      {m |
+        ∃ w, WittCarryAtlas.Ternary.unitEnd w ∧ WittCarryAtlas.Ternary.tied w ∧ 3 * WittCarryAtlas.Ternary.depth w = m}
+
+WittCarryAtlas.Ternary.witness_length_sharp :
+  WittCarryAtlas.Ternary.Safe [1] ∧
+    WittCarryAtlas.Ternary.Q [1] = 4 ∧
+      (WittCarryAtlas.Ternary.tieWitness [1]).length = 3 ∧
+        ∀ (z : List (ZMod 3)),
+          WittCarryAtlas.Ternary.safeTie z →
+            WittCarryAtlas.Ternary.depth z = WittCarryAtlas.Ternary.Q [1] → 3 ≤ z.length
 ```

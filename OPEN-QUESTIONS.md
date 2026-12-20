@@ -18,7 +18,7 @@ Use the incoming scale $Q$ in the [growth study](exploration/growth.md). Is $2d(
 
 ## Must every second order below the square threshold be divisible by six?
 
-The current argument covers $e\le756$ with no length restriction. For a putative counterexample, record the entire word and the first exceptional zero along its path. Preserve both orders before and after every digit.
+[Lean proves](lean/STATUS.md#milestone-07-results) the implication for safe words. A failure would have to follow a first exceptional zero whose stem depth h satisfies $3h<e$. The proposed computer-assisted argument through $e=756$ still needs its finite certificate. For a putative counterexample, record the entire word and the first exceptional zero along its path. Preserve both orders before and after every digit.
 
 ## Which first orders are forbidden?
 

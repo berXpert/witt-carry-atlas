@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.3 handoff](exploration/06-3.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [07 handoff](exploration/07.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -25,8 +25,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 06.1 | Exact first scalar tripling discrepancies, lift transport and unconditional carry states for every prefix. | [Scalars](lean/WittCarryAtlas/Ternary/ScalarTripling.lean) · [Rows](lean/WittCarryAtlas/Ternary/RowAgreement.lean) · [Induction](lean/WittCarryAtlas/Ternary/CarryZeros.lean) |
 | 06.2 | No adjacent cancellations at any tie. Exact signed returns, repeating blocks and counts inside unit runs. | [Transitions](lean/WittCarryAtlas/Ternary/RunTransitions.lean) · [Separation](lean/WittCarryAtlas/Ternary/NoConsecutive.lean) · [Returns](lean/WittCarryAtlas/Ternary/TieReturns.lean) · [Pairs](lean/WittCarryAtlas/Ternary/RunPairs.lean) · [Counts](lean/WittCarryAtlas/Ternary/TieCounts.lean) |
 | 06.3 | Exact signed trapped returns, two-zero detectors and suffix counts from arbitrary prefixes. | [Rows](lean/WittCarryAtlas/Ternary/TrapRows.lean) · [Returns](lean/WittCarryAtlas/Ternary/GapReturns.lean) · [Test](lean/WittCarryAtlas/Ternary/TwoZeros.lean) · [Counts](lean/WittCarryAtlas/Ternary/GapCounts.lean) |
+| 07 | Exact safe tie spectrum, divisibility before a first exceptional edge and persistent bounds after it. | [Scales](lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) · [Windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean) · [Divisibility](lean/WittCarryAtlas/Ternary/SixDivides.lean) · [First exception](lean/WittCarryAtlas/Ternary/FirstException.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/TieSpectrum.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 727 public theorems and 160 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 792 public theorems and 172 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -295,7 +296,7 @@ Two short growth inequalities would explain the displacement for every exponent.
 
 ## Growth over two and three digits
 
-**Paper argument awaiting review.** The [two-scale calculation](exploration/growth.md) gives the unit update $(P,Q)\mapsto(3Q,P)$ before the first exceptional zero. It connects the two-digit inequality to the strict zero-rise bound in both directions and derives both from the conjectured three-digit bound. This also explains why the ratio pairs $r,3/r$ arise. The unrestricted inequalities remain open.
+**Scale update verified in 07.** The [Lean proof](lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) gives the unit update $(P,Q)\mapsto(3Q,P)$ before the first exceptional zero. The separate [growth argument](exploration/growth.md) connects the two-digit inequality to the strict zero-rise bound in both directions and derives both from the conjectured three-digit bound. This also explains why the ratio pairs $r,3/r$ arise. The unrestricted inequalities remain open.
 
 **Finite extension.** The [gap check](exploration/growth-checks.md) gives $2d(wabc)\le9Q(w)-6$ for arbitrary length at $Q(w)\le108$, extending displacement of the selected internal powers through substituted degree 486. In the separate twelve-digit sweep 130 triples had a gap of exactly three. None of these growth findings has been added to the Lean theorem count.
 
@@ -375,7 +376,7 @@ The three even blocks supply a common even factor in the order and weight. This 
 
 **[Unconditional row induction](lean/STATUS.md#milestone-061-results).** All four states propagate under zero and either unit. The normalized bounds include the first odd comparison at index zero in the special O case. If $2x=3h$, reading a unit aligns odd rows at $6h$. The new first order may exceed $4h$. In that case the even rows all vanish through normalized degree $4h$. No ceiling on an exceptional rise is assumed.
 
-On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions follow in 06.2. The zero-gap laws are verified in 06.3. The stronger induction before the first exceptional zero remains separate.
+On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions follow in 06.2. The zero-gap laws are verified in 06.3. The analytic reduction in 07 uses five comparisons instead of the full family induction.
 
 **Independent computations.** [Tripling checks](exploration/tripling.py) passed for 841,434 signed coefficients through lower index 14. [Spacing checks](ternary/cancellation/verify.py) covered 1,456 nonzero extensions. Neither calculation supplies proof assumptions.
 
@@ -433,8 +434,23 @@ At $z=w0$ the defect is zero without a rise. On a rise it is $16-8J_1(z)$ and th
 
 **Independent finite evidence.** The depth-12 scan reproduced all 29,040 trapped repeat checks. The [count script](exploration/gap_counts.py) passed 1,636 recurrence checks from length two, with 14 failures among 3,280 tests at length one. All 14 matched the first-zero rise law. All 6,560 two-zero probes were ordinary despite 118 first-zero rises. The boundary and strict formulas are implications proved without a witness.
 
-## A tie behind every small second order?
+## The safe tie spectrum
 
-**[Milestone 07 proposal](exploration/07.md), outside Lean.** A safe word has no prefix that has already crossed an exceptional zero. On safe words with $e<2d$, the [proposed two-digit rule](exploration/tie-spectrum.md) gives $e(uab)=3Q(u)$. The proposed construction realizes $Q(u)$ as an even depth at a safe unit-ending tie. Conversely, declining at such a tie of depth $p$ gives the pair $(2p,3p)$ by 06.2. This would identify the entire set of second orders below twice the first order on safe words. Removing safety requires further work.
+**[Verified in 07](lean/STATUS.md#milestone-07-results).** A word is safe when none of its prefixes has already crossed an exceptional zero. In particular, the first exceptional stem is safe. A unit-ending tie is a word ending in a nonzero digit with $e=2d$. Lean proves
+$$
+\{e(w)\mid w\text{ safe},\ e(w)<2d(w)\}
+=\{3d(z)\mid z\text{ a safe unit-ending tie}\}.
+$$
+Every value on the left is divisible by six. Removing safety requires an additional argument. The global corollaries explicitly assume no exceptional steps, or equivalently the universal repeat or counting tests from 06.3.
 
-**Checks.** The [witness script](exploration/tie_spectrum.py) found 76,496 cases through length 11 and verified 10,742 distinct declining continuations by integer ghosts. The graph through 243 has 29 such second orders and exactly 29 unit-ending tie depths through 81. The [window check](exploration/five_windows.cpp) tested 29,524 words through length nine, clipping higher comparisons at degree 729 and reporting all clipping counts.
+**Why five comparisons work.** The [two scales](exploration/tie-spectrum.md#1-propagate-two-integers-first) are even. A unit sends $(P,Q)$ to $(3Q,P)$, and even an exceptional zero gives at most those values. The existing row-5 comparison is available through degree $48Q$ inclusive. This closes the induction for indices 0 to 4. At a safe unit-ending stem the comparison at index 0 gives
+$$
+e(w0)\ge3\min(d(w),e(w)).
+$$
+This estimate includes the first exceptional zero. At a newly risen E state the scale argument only requires $e>2h$. The stronger conclusion $e>2d$ for safe zero endings follows later from the comparison at the preceding stem.
+
+**An explicit witness.** For safe $w=uab$ with $e<2d$, $e(w)=3Q(u)$. When $a=0$, u itself is unit-ending with $e(u)<2d(u)$ and the new second order is exactly $3e(u)$. The [construction](lean/WittCarryAtlas/Ternary/TieSpectrum.lean) realizes $Q(u)$ at a safe tie of length at most $|u|+2=|w|$. The allowance of two is sharp for general scale witnesses. For $u=1$, the scale is 4 and a shortest tie has length three. Conversely, declining at a tie of depth p gives $(2p,3p)$ in one more digit. For example the independent script takes 101101 with pair (26,36) to the tie 100121 with pair (12,24), then to 1001211 with pair (24,36).
+
+**First exceptions and the cutoff.** Even $e'\le d'$ at a safe unit extension forces cancellation from a unit-ending tie of even depth p. At a first exceptional stem $h=d=e=3p$. The zero child has every positive row vanishing below absolute degree $3h$, with row 2 attaining this bound with the old B sign. Every suffix preserves $2d\ge3h$ and $e\ge3h$. A divisibility failure must therefore satisfy $e>3h$ strictly. If all first exceptional depths are at least H, the cutoff $e\le3H$ is inclusive for **any** H. The numerical choice 252 and its cutoff 756 await separate certification.
+
+**Independent checks.** The [window scan](exploration/five_windows.cpp) covered 29,524 words with clipping at degree 729. All 19,682 unit-ending index-zero comparisons fit. Disagreements at the excluded endpoints at indices 0, 1 and 2 show why the inequalities are strict. The [witness script](exploration/tie_spectrum.py) counted 76,496 low cases through length 11, constructed 29,524 witnesses and checked 10,742 distinct declining continuations directly. The finite graph has 29 such second orders through 243. Replacing three times a tie depth by six times an attainable first order would miss 18, 54 and 162 in that graph. These finite calculations do not decide the unrestricted missing-power question.

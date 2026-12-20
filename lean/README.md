@@ -42,6 +42,10 @@ the last-digit cancellation fraction at odd lengths tends to one third.
 Milestone 06.3 proves the signed gap transitions and exact trapped returns.
 It characterizes the exceptional step without assuming its absence and
 proves the arbitrary-prefix count recurrence from length two onward.
+Milestone 07 proves the analytic divisibility reduction with five strict
+row comparisons. On safe words the second orders below twice the first
+are exactly three times the safe unit-ending tie depths. The numerical
+cutoff still requires an independent finite certificate.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
