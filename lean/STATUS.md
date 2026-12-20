@@ -50,6 +50,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.3c | 05.3a–b, 05.2c | [Signed run law](WittCarryAtlas/Ternary/RunLaw.lean) and cancellation equivalences | Proved for genuine ternary Witt words |
 | 05.3 extension | 05.3c, 04f, 05.2c | [Internal powers](WittCarryAtlas/Ternary/InternalPower.lean) | Source bounds proved, displacement under $2d<3W$ |
 | 05.4a | 05.3a–c | [Quantitative costs and starting windows](WittCarryAtlas/Ternary/RunGaps.lean) | Proved for ternary words |
+| 05.4b | 05.4a, 05.2c, 04f | [Polynomial windows](WittCarryAtlas/Ternary/RunWindows.lean) and [gap](WittCarryAtlas/Ternary/RunBlocks.lean) | Proved for normalized ternary words |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1410,14 +1411,58 @@ All comparisons of rationals remain additive.
 | Start | `WittCarryAtlas.Ternary.ghost_start_odd` | Empty or zero-ending, j odd, below 3W·H(j)/2 | `ghost_after_zero`, `ghost_shift_gap`, `ghost_empty_gap` | Proved for Witt words |
 | Start | `WittCarryAtlas.Ternary.A_trailing_zero` | Any prefix, unchanged below 3W/2 | `ghost_shift_gap`, `scalarD_zero_digit`, `Through.head` | Proved for Witt words |
 
+### 05.4b · Polynomial windows and order gap
+
+[Steps 3–5](../exploration/run-boundary.md#derivation-from-the-normalized-ghosts)
+hold with the proposed strict windows. For a nonempty pending run of
+length $L$, index $j$, prefix $v$ at a run boundary and $T=W(v)H(L+j)$,
+the odd total formula holds below $4T/3$. The even formula holds
+below $7T/6$ including for unfinished runs. It retains the incoming
+ghost explicitly. The power comparison uses the difference of squares
+and Frobenius on actual field polynomials.
+
+`blocks` stores the newest block first, with digits in reading order.
+Empty blocks record leading, repeated and trailing zeros. Thus adjacent
+positive even blocks mean exactly one separating zero. `baseWord` adds
+a closing zero, which the proved window allows us to remove.
+For a nonempty last run the extra summand is zero except at a pair,
+where it is $-b(S)A(u)^{H(|S|+|R|+1)}$ with $S$ the preceding run
+and $u$ the prefix before it. When $d>W$ this gives $8d\ge9W$.
+Without a pair we obtain $6d\ge7W$, hence $8d>9W$. No growth or
+reachability assumptions enter.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Windows | `WittCarryAtlas.Ternary.ghost_odd_window` | Nonempty pending run at a boundary, odd total and 3N < 4T | `ghost_start_odd`, `H_split_cost`, `scalarD_even_window` | Proved for Witt words |
+| Windows | `WittCarryAtlas.Ternary.square_frobenius_window` | Field polynomials of order ≥ m matching below 4m/3, exponent twice 3^s | `order_mul_ge`, `sub_pow_char_pow` | Proved for Witt words |
+| Windows | `WittCarryAtlas.Ternary.ghost_even_window` | Even total, 6N < 7T, incoming ghost represented by E | `ghost_odd_window`, `square_frobenius_window`, `scalarD_odd_window` | Proved for Witt words |
+| Windows | `WittCarryAtlas.Ternary.A_run_window` | Final nonempty run, incoming E zero for odd length | `ghost_even_window`, `ghost_odd_window`, `Through.head` | Proved for Witt words |
+| Blocks | `WittCarryAtlas.Ternary.blocks` | Split at every zero, newest first | `List.foldl` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.validBlocks` | Every block zero-free | `List` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.baseWord` | Reassemble with closing zero | `List` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.blocks_spec` | Valid split recovers original plus zero | `blocks`, `baseWord` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.base_boundary` | Closing zero empties active run | `scan_zero` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.base_weight` | Multiply by H, including empty block | `W_zero`, `W_run` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.paired` | Positive even block following positive even block | `posEven` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.hasPair` | Existence of such adjacency | `paired` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.crossing` | Extra polynomial from previous run | `paired`, `baseWord` | Proved for ternary lists |
+| Blocks | `WittCarryAtlas.Ternary.pair_weight` | Valid preceding blocks, eligible pair gives exact scaled weight | `H_gap_pair`, `base_weight` | Proved for ternary lists |
+| Gap | `WittCarryAtlas.Ternary.ghost_crossing` | Incoming ghost below 7/6 for nonempty new block | `ghost_after_zero`, `ghost_shift_gap`, `ghost_odd_window`, `pair_weight` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.block_window` | Actual polynomial window through closing zero | `ghost_crossing`, `A_run_window`, `A_trailing_zero` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.base_coeff` | Signed update for any nonempty zero-free block | `coeff_W_run`, `coeff_W_zero` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.crossing_below` | Crossing vanishes strictly below 9/8 | `run_law`, `pair_weight` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.A_gap` | Strict rise, coefficient vanishing for either cutoff | `block_window`, `base_coeff`, `crossing_below` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.d_gap` | Strict rise implies 8d ≥ 9W | `A_gap`, `A_ne_zero` | Proved for Witt words |
+| Gap | `WittCarryAtlas.Ternary.d_gap_no_pair` | Strict rise without pair implies 6d ≥ 7W and 8d > 9W | `A_gap`, `W_pos` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1980 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 347 public theorems and 53 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1982 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 362 public theorems and 59 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2957,4 +3002,109 @@ WittCarryAtlas.Ternary.ghost_start_odd {N : ℕ} (v : List (ZMod 3)) (hv : WittC
 
 WittCarryAtlas.Ternary.A_trailing_zero {N : ℕ} (w : List (ZMod 3)) (hN : 2 * N < 3 * WittCarryAtlas.Ternary.W w)
   (i : ℕ) : i ≤ N → (WittCarryAtlas.Witt.A (w ++ [0])).coeff i = (WittCarryAtlas.Witt.A w).coeff i
+
+WittCarryAtlas.Ternary.ghost_odd_window {N j : ℕ} {v : List (ZMod 3)} (hv : WittCarryAtlas.Ternary.activeRun v = [])
+  (R : List (ZMod 3)) (hr : R ≠ []) (hu : 0 ∉ R) (hj : (R.length + j) % 2 = 1)
+  (hN : 3 * N < 4 * (WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H (R.length + j))) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (v ++ R) j)
+    (Polynomial.C (-R.headD 0) * WittCarryAtlas.Witt.A v ^ WittCarryAtlas.Ternary.H (R.length + j))
+
+WittCarryAtlas.Ternary.square_frobenius_window {N : ℕ} {x y : Polynomial (ZMod 3)} {m : ℕ} (hx : ↑m ≤ x.trailingDegree)
+  (hy : ↑m ≤ y.trailingDegree) (he : ∀ (i : ℕ), 3 * i < 4 * m → x.coeff i = y.coeff i) (s : ℕ)
+  (hN : 6 * N < 7 * (m * (2 * 3 ^ s))) (i : ℕ) : i ≤ N → (x ^ (2 * 3 ^ s)).coeff i = (y ^ (2 * 3 ^ s)).coeff i
+
+WittCarryAtlas.Ternary.ghost_even_window {N j : ℕ} {v : List (ZMod 3)} (hv : WittCarryAtlas.Ternary.activeRun v = [])
+  (R : List (ZMod 3)) (hr : R ≠ []) (hu : 0 ∉ R) (hj : (R.length + j) % 2 = 0)
+  (hN : 6 * N < 7 * (WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H (R.length + j))) {E : Polynomial (ZMod 3)}
+  (he : WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost v (R.length + j)) E) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (v ++ R) j)
+    (E +
+      Polynomial.C (R.headD 0 - WittCarryAtlas.Ternary.evenSum R) *
+        WittCarryAtlas.Witt.A v ^ WittCarryAtlas.Ternary.H (R.length + j))
+
+WittCarryAtlas.Ternary.A_run_window {N : ℕ} {v : List (ZMod 3)} (hv : WittCarryAtlas.Ternary.activeRun v = [])
+  (R : List (ZMod 3)) (hr : R ≠ []) (hu : 0 ∉ R)
+  (hN : 6 * N < 7 * (WittCarryAtlas.Ternary.W v * WittCarryAtlas.Ternary.H R.length)) {E : Polynomial (ZMod 3)}
+  (he : WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost v R.length) E)
+  (ho : R.length % 2 = 1 → E = 0) (i : ℕ) :
+  i ≤ N →
+    (WittCarryAtlas.Witt.A (v ++ R)).coeff i =
+      (E +
+            Polynomial.C (WittCarryAtlas.Ternary.mu R) *
+              WittCarryAtlas.Witt.A v ^ WittCarryAtlas.Ternary.H R.length).coeff
+        i
+
+WittCarryAtlas.Ternary.blocks (w : List (ZMod 3)) : List (List (ZMod 3))
+
+WittCarryAtlas.Ternary.validBlocks (l : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.baseWord : List (List (ZMod 3)) → List (ZMod 3)
+
+WittCarryAtlas.Ternary.blocks_spec (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.validBlocks (WittCarryAtlas.Ternary.blocks w) ∧
+    WittCarryAtlas.Ternary.baseWord (WittCarryAtlas.Ternary.blocks w) = w ++ [0] ∧ WittCarryAtlas.Ternary.blocks w ≠ []
+
+WittCarryAtlas.Ternary.base_boundary (l : List (List (ZMod 3))) :
+  WittCarryAtlas.Ternary.activeRun (WittCarryAtlas.Ternary.baseWord l) = []
+
+WittCarryAtlas.Ternary.base_weight {R : List (ZMod 3)} (l : List (List (ZMod 3))) (hu : 0 ∉ R) :
+  WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord (R :: l)) =
+    WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length
+
+WittCarryAtlas.Ternary.paired (R : List (ZMod 3)) (l : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.hasPair : List (List (ZMod 3)) → Prop
+
+WittCarryAtlas.Ternary.crossing (R : List (ZMod 3)) (l : List (List (ZMod 3))) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.pair_weight {R : List (ZMod 3)} {l : List (List (ZMod 3))}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hp : WittCarryAtlas.Ternary.paired R l) :
+  8 *
+      (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l.tail) *
+        WittCarryAtlas.Ternary.H ((l.headD []).length + R.length + 1)) =
+    9 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length)
+
+WittCarryAtlas.Ternary.ghost_crossing {R : List (ZMod 3)} {l : List (List (ZMod 3))} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hr : R ≠ [])
+  (hN :
+    6 * N < 7 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length)) :
+  WittCarryAtlas.Ternary.Through N (WittCarryAtlas.Ternary.wordGhost (WittCarryAtlas.Ternary.baseWord l) R.length)
+    (WittCarryAtlas.Ternary.crossing R l)
+
+WittCarryAtlas.Ternary.block_window {R : List (ZMod 3)} {l : List (List (ZMod 3))} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l) (hr : R ≠ []) (hu : 0 ∉ R)
+  (hN : 6 * N < 7 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length))
+  (i : ℕ) :
+  i ≤ N →
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (R :: l))).coeff i =
+      (WittCarryAtlas.Ternary.crossing R l +
+            Polynomial.C (WittCarryAtlas.Ternary.mu R) *
+              WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l) ^ WittCarryAtlas.Ternary.H R.length).coeff
+        i
+
+WittCarryAtlas.Ternary.base_coeff {R : List (ZMod 3)} {l : List (List (ZMod 3))} (hr : R ≠ []) (hu : 0 ∉ R) :
+  (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord (R :: l))).coeff
+      (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord (R :: l))) =
+    WittCarryAtlas.Ternary.mu R *
+      (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.baseWord l)).coeff
+          (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l)) ^
+        2
+
+WittCarryAtlas.Ternary.crossing_below {R : List (ZMod 3)} {l : List (List (ZMod 3))} {N : ℕ}
+  (hv : WittCarryAtlas.Ternary.validBlocks l)
+  (h : 8 * N < 9 * (WittCarryAtlas.Ternary.W (WittCarryAtlas.Ternary.baseWord l) * WittCarryAtlas.Ternary.H R.length)) :
+  (WittCarryAtlas.Ternary.crossing R l).coeff N = 0
+
+WittCarryAtlas.Ternary.A_gap (w : List (ZMod 3)) {a b : ℕ}
+  (h : a = 8 ∧ b = 9 ∨ a = 6 ∧ b = 7 ∧ ¬WittCarryAtlas.Ternary.hasPair (WittCarryAtlas.Ternary.blocks w))
+  (hc : ↑(WittCarryAtlas.Ternary.W w) < WittCarryAtlas.Witt.d w) (i : ℕ) :
+  a * i < b * WittCarryAtlas.Ternary.W w → (WittCarryAtlas.Witt.A w).coeff i = 0
+
+WittCarryAtlas.Ternary.d_gap (w : List (ZMod 3)) (hc : ↑(WittCarryAtlas.Ternary.W w) < WittCarryAtlas.Witt.d w) :
+  ↑(9 * WittCarryAtlas.Ternary.W w) ≤ 8 * WittCarryAtlas.Witt.d w
+
+WittCarryAtlas.Ternary.d_gap_no_pair (w : List (ZMod 3)) (hc : ↑(WittCarryAtlas.Ternary.W w) < WittCarryAtlas.Witt.d w)
+  (hp : ¬WittCarryAtlas.Ternary.hasPair (WittCarryAtlas.Ternary.blocks w)) :
+  ↑(7 * WittCarryAtlas.Ternary.W w) ≤ 6 * WittCarryAtlas.Witt.d w ∧
+    ↑(9 * WittCarryAtlas.Ternary.W w) < 8 * WittCarryAtlas.Witt.d w
 ```
