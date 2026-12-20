@@ -6,7 +6,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 The [discovery log](DISCOVERIES.md) connects milestones 01–04f to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). The [05.1 handoff](exploration/05-1.md) proposes a formal bridge between the [difference row and the normalized residuals](exploration/residuals.md).
 
-The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md) and [fifth](exploration/fifth-coordinate.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
+The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
 ## 1. From families to carry rules
 

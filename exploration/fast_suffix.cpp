@@ -13,28 +13,43 @@ using Wide = __uint128_t;
 using Row = std::vector<U>;
 using Rows = std::vector<Row>;
 
-Row product(const Row& a, const Row& b, U mod) {
-    // Nonnegative convolution packed in base 2^128. Even the largest
-    // permitted coefficient is below 2^16 * 3^62 < 2^128.
-    const size_t n = a.size();
-    std::vector<Wide> buf(n);
+// Pack with enough bits to prevent carries between convolution coefficients.
+// Remove initial zero coefficients before multiplying. A power whose
+// first possible degree is beyond the cutoff contributes nothing.
+template <class Slot>
+Row packed(const Row& a, const Row& b, U mod, size_t i, size_t j) {
+    const size_t n=a.size()-i-j;
+    std::vector<Slot> buf(n);
     mpz_t x, y;
     mpz_inits(x, y, nullptr);
-    for (size_t i=0; i<n; ++i) buf[i]=a[i];
-    mpz_import(x, n, -1, sizeof(Wide), 0, 0, buf.data());
-    if (&a == &b) mpz_mul(x,x,x);
+    for (size_t k=0; k<n; ++k) buf[k]=a[i+k];
+    mpz_import(x,n,-1,sizeof(Slot),0,0,buf.data());
+    if (&a==&b) mpz_mul(x,x,x);
     else {
-        for (size_t i=0; i<n; ++i) buf[i]=b[i];
-        mpz_import(y, n, -1, sizeof(Wide), 0, 0, buf.data());
+        for (size_t k=0; k<n; ++k) buf[k]=b[j+k];
+        mpz_import(y,n,-1,sizeof(Slot),0,0,buf.data());
         mpz_mul(x,x,y);
     }
-    mpz_fdiv_r_2exp(x,x,128*n);
+    mpz_fdiv_r_2exp(x,x,8*sizeof(Slot)*n);
     size_t used=0;
-    mpz_export(buf.data(), &used, -1, sizeof(Wide), 0, 0, x);
+    mpz_export(buf.data(),&used,-1,sizeof(Slot),0,0,x);
     mpz_clears(x,y,nullptr);
-    Row out(n);
-    for (size_t i=0; i<used; ++i) out[i]=buf[i]%mod;
+    Row out(a.size());
+    for (size_t k=0; k<used; ++k) out[i+j+k]=buf[k]%mod;
     return out;
+}
+
+Row product(const Row& a, const Row& b, U mod) {
+    size_t i=0, j=0, n=a.size();
+    while(i<n && !a[i]) ++i;
+    while(j<n && !b[j]) ++j;
+    if (i+j>=n) return Row(n);
+    // Inputs are reduced modulo mod or a smaller power of three.
+    // The limit on word length guarantees 2^16 * 3^62 < 2^128.
+    Wide bound=Wide(n-i-j)*mod*mod;
+    if (bound <= (Wide(1)<<32)) return packed<uint32_t>(a,b,mod,i,j);
+    if (bound <= (Wide(1)<<64)) return packed<uint64_t>(a,b,mod,i,j);
+    return packed<Wide>(a,b,mod,i,j);
 }
 
 void advance(Rows& powers, U mod) {
