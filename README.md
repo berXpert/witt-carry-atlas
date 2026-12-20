@@ -6,7 +6,7 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 ## Try the first example
 
-**Start with 8/7.** The ternary word `10220011` gives the pair $(d,e)=(63,72)$. Its ratio is $72/63=8/7$. But no word gives $(7,8)$. Reducing a fraction hides an arithmetic restriction. What determines the scale at which the pair first appears?
+**Start with 8/7.** The ternary word `10220011` gives the pair $(d,e)=(63,72)$. Its ratio is $72/63=8/7$. [Lean proves](lean/STATUS.md#milestone-082-results) that 9 is the smallest possible multiplier of $(7,8)$ across words of every length. What determines the scale at which the pair first appears?
 
 ```sh
 git clone https://github.com/berXpert/witt-carry-atlas.git

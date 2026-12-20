@@ -47,6 +47,9 @@ row comparisons. On safe words the second orders below twice the first
 are exactly three times the safe unit-ending tie depths. Milestone 08.1 checks full arrays at degrees 5, 13 and 15.
 For every word with $e<2d$ and $e\le72$, `Ternary.Rows.six72` proves
 $6\mid e$. The target 756 remains open.
+Milestone 08.2 proves [the minimum multiplier of 9 for 8/7](WittCarryAtlas/Examples/MinimumScale.lean),
+four signed witnesses and the exact safe spectrum in the stated range.
+The all-word multiplier rule uses the 08.1 cutoff only at the final stage.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -68,6 +71,7 @@ python3 check.py
 python3 exploration/tripling.py
 python3 exploration/coverage08.py --extended
 python3 lean/tools/coverage_table.py --check
+python3 exploration/scale_nine.py
 (cd ternary/cancellation && python3 verify.py)
 ```
 
@@ -90,6 +94,10 @@ open Polynomial WittCarryAtlas
 #check HasOrder.lt_sub_iff
 #check Ternary.unique_cancelling_sign
 #check Ternary.Rows.six72
+#check Ternary.Safe.band_nine
+#check Ternary.safe_scale_spectrum
+#check Examples.minimum_seven_eight
+#check Examples.unique_reduced72
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
 #check Witt.response_top

@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.1 handoff](exploration/08-1.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.2 handoff](exploration/08-2.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -27,8 +27,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 06.3 | Exact signed trapped returns, two-zero detectors and suffix counts from arbitrary prefixes. | [Rows](lean/WittCarryAtlas/Ternary/TrapRows.lean) · [Returns](lean/WittCarryAtlas/Ternary/GapReturns.lean) · [Test](lean/WittCarryAtlas/Ternary/TwoZeros.lean) · [Counts](lean/WittCarryAtlas/Ternary/GapCounts.lean) |
 | 07 | Exact safe tie spectrum, divisibility before a first exceptional edge and persistent bounds after it. | [Scales](lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) · [Windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean) · [Divisibility](lean/WittCarryAtlas/Ternary/SixDivides.lean) · [First exception](lean/WittCarryAtlas/Ternary/FirstException.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/TieSpectrum.lean) |
 | 08.1 | First exceptional depth at least 24. For all words with $e<2d$, six divides e through 72. | [Cutoff](lean/WittCarryAtlas/Ternary/FiniteCutoff.lean) · [Simulation](lean/WittCarryAtlas/Ternary/FiniteRows.lean) · [Checker](lean/WittCarryAtlas/Ternary/RowChecker.lean) · [Largest certificate](lean/WittCarryAtlas/Ternary/Coverage15.lean) |
+| 08.2 | The first scale of 8/7 is 9. The safe strict band has a multiplier law and an exact three-source spectrum for $3\nmid m$. | [Witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean) · [Minimum](lean/WittCarryAtlas/Examples/MinimumScale.lean) · [Spectrum](lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 829 public theorems and 206 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 874 public theorems and 207 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -466,8 +467,21 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 
 **Exploration.** For an empty or zero-ending Z, write $m=d(Z)$ and $t=d(Zbb0)$ for a unit b. The [insertion conjecture](exploration/insertion.md) predicts $d(Zb0bb0)=\min(3t,8m+t)$. The sign should reverse only at $t=4m$. All 6,562 signed examples through prefix length eight agreed, including 104 ties. The unrestricted prefix version fails at Z = 12, b = 2. Neither observation enters the Lean proof count.
 
-## After 08.1 · The minimum scale of 8/7
+## 08.2 · The minimum scale of 8/7
 
-**Research proposal for [08.2](exploration/08-2.md).** The [two-zero calculation](exploration/scale-nine.md) turns the earlier exchange of 12 and 13 into the pair $(63,72)$ on 10220011 and 10220022, and $(62,78)$ on 10110011 and 10110022. In the strict range $2e<3d<3e$, the proposed safe-word theorem forces a multiplier divisible by nine when neither reduced entry is divisible by three. Combining it with the existing certified cutoff would settle the global minimum for 8/7 without a larger graph. The four witnesses were independently checked by integer ghosts. The argument awaits Lean verification.
+**[Global minimum](lean/WittCarryAtlas/Examples/MinimumScale.lean).** For every genuine ternary word, $7e=8d$ implies $(d,e)=(7k,8k)$ with $k\ge9$. Two words attain equality. In the strict range $2e<3d<3e$ through $e=72$, the [only order pair](lean/WittCarryAtlas/Examples/ScaleClassification.lean) with both reduced entries prime to three is $(63,72)$. The smaller scales all have $e<72$, so persistence and the degree-15 certificate force safety there. At $e=72$ the factor of nine follows from arithmetic alone.
 
-**Separate insertion research.** The [boundary calculation](exploration/insertion-boundary.md) studies the coefficient at degree $16m$ and a period-three Laurent coefficient. All 59,050 signed insertions through prefix length ten agreed with the original first-term prediction. Neither the insertion conjecture nor the large minimized graph is required by the proposed 08.2 argument.
+**[Signed witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean).** For safe $v0$, put $D=d(v)$ and $m=d(v0)$. If $3D<4m$, repeating either unit c after two zeros gives first order $2m+3D$ with the old A sign and second order $6m$ with sign $-c$. Exchanging 12 and 13 in D and m changes the first order by one and the second by six.
+
+| Words in order | Pair | A sign | B signs in order |
+|---|---|---:|---|
+| 10220011, 10220022 | (63,72) | −1 | −1, +1 |
+| 10110011, 10110022 | (62,78) | +1 | −1, +1 |
+
+**[Safe-word theorem](lean/WittCarryAtlas/Ternary/ScaleNine.lean).** In the strict band, $3\mid d$ forces $18\mid d$ or $18\mid e$. Thus $9\mid k$ whenever $(d,e)=k(x,y)$ and both factors are prime to three. This works even if x and y share factors. The [source proof](lean/WittCarryAtlas/Ternary/ScaleSource.lean) uses the two scale updates to force a parent tie directly. It does not require a new graph. Divisibility of every multiplier by nine beyond the verified band cutoff remains conditional on safety.
+
+**[Exact safe spectrum](lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean).** For $e=6m$, $3\nmid m$ and $4m<d<6m$, the three sources in the [classification](exploration/scale-nine.md#5-exact-description-of-this-range) are disjoint and exhaustive. A one-zero source gives a multiple of 18. An unchanged depth followed by two zeros gives $5m$. A strict rise gives $d<5m$ and $d\equiv2m\pmod{18}$. Every construction permits both second signs even without the restriction on m.
+
+**Independent experiment.** [Integral ghosts and graph checks](exploration/scale_nine.py) reproduced all four signed witnesses. The experimental graph through degree 243 gave 730 one-zero comparisons, 2,224 double-zero comparisons and 33 eligible pairs, split 11, 17 and 5. These counts do not establish coverage of that graph.
+
+**Separate insertion research.** The [boundary calculation](exploration/insertion-boundary.md) studies the coefficient at degree $16m$ and a period-three Laurent coefficient. All 59,050 signed insertions through prefix length ten agreed with the original first-term prediction. Neither the insertion conjecture nor the large minimized graph is required by the 08.2 proofs.

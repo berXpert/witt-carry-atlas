@@ -30,4 +30,4 @@ Does $d(w)\ne3^k$ for every $k\ge1$? The first unresolved power in this collecti
 
 ## What fixes the minimum scale of a rational ratio?
 
-For coprime $a\ge b>0$, define $S(a,b)=\{s\ge1:(d,e)=(sb,sa)\text{ occurs}\}$. The ratio construction gives a candidate scale, which can be far larger than the minimum. For $8/7$, the first scale is 9. Can we characterize the minimum or the whole set without enumerating a graph through each requested bound?
+For coprime $a\ge b>0$, define $S(a,b)=\{s\ge1:(d,e)=(sb,sa)\text{ occurs}\}$. The ratio construction gives a candidate scale, which can be far larger than the minimum. For $8/7$, [Lean proves the first scale is 9](lean/WittCarryAtlas/Examples/MinimumScale.lean). Can we characterize the minimum or the whole set without enumerating a graph through each requested bound?

@@ -1123,3 +1123,9 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Examples.ratio_eight_seven
 #print axioms WittCarryAtlas.Examples.minimum_seven_eight
 #print axioms WittCarryAtlas.Examples.minimum_ratio_depth
+#print axioms WittCarryAtlas.Ternary.scaleSource.realize
+#print axioms WittCarryAtlas.Ternary.safe_scale_spectrum
+#print axioms WittCarryAtlas.Ternary.scaleSource.classify
+#print axioms WittCarryAtlas.Examples.unique_factors72
+#print axioms WittCarryAtlas.Examples.unique_reduced72
+#print axioms WittCarryAtlas.Examples.scale_spectrum72

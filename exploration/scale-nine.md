@@ -1,10 +1,10 @@
-# Why the first 8/7 pair should be (63,72)
+# Why the first 8/7 pair is (63,72)
 
 [08.2 assignment](08-2.md) · [Independent checks](scale_nine.py) · [08.1 status](../lean/STATUS.md#milestone-081-results) · [Original data](../ternary/pairs/witt-pair-classification.md)
 
-**Research proof on paper, pending independent review and formalization.** The proof uses verified inputs through 08.1. It uses neither the insertion conjecture nor the large minimized graph. The calculation concerns the pair of orders before reducing the fraction $e/d$.
+**[Verified in 08.2](../lean/STATUS.md#milestone-082-results).** The proof uses the degree-15 certificate for the finite cutoff, independently of insertion and the large minimized graph. Throughout this note the reduced entries $(a,b)$ refer to $(d,e)=k(a,b)$, so the ratio is $b/a$.
 
-## The proposal
+## The multiplier theorem
 
 For a [safe word](../lean/WittCarryAtlas/Ternary/DivisibilityScales.lean) in the strict range $2e<3d<3e$, write $e=6m$ using [Safe.six](../lean/WittCarryAtlas/Ternary/SixDivides.lean). If $3\nmid m$, then
 $$
@@ -16,7 +16,7 @@ This multiplier rule is **unconditional through $e=72$** given the argument belo
 
 In particular any pair $(7k,8k)$ with $1\le k\le8$ would have $e\le64$ and force $9\mid k$. Equivalently, [Rows.six72](../lean/WittCarryAtlas/Ternary/Coverage15.lean) first leaves only $(21,24)$ and $(42,48)$. Both have $3\mid d$ but $18\nmid d$ and $3\nmid m$. The witnesses below then give a global minimum of 9 for arbitrary word lengths.
 
-**Stronger finite consequence.** In this strict range through $e=72$, the only reduced pair with both entries prime to 3 is $(7,8)$, and its only realization there is $(63,72)$. To see this, write $(d,e)=k(a,b)$ in lowest terms. Then $b\le8$. If b is odd, $6\mid e$ forces $18\mid k$ and $b\le4$, leaving no eligible odd b. The even denominators prime to three are 2, 4 and 8. Only $a=7,b=8$ satisfies the strict inequalities and the prime-to-three condition.
+**Stronger finite consequence.** In this strict range through $e=72$, the only reduced pair with both entries prime to 3 is $(7,8)$, and its only realization there is $(63,72)$. To see this, write $(d,e)=k(a,b)$ in lowest terms. Then $b\le8$. If b is odd, $6\mid e$ forces $18\mid k$ and $b\le4$, leaving no eligible odd b. The even values of b prime to three are 2, 4 and 8. Only $a=7,b=8$ satisfies the strict inequalities and the prime-to-three condition.
 
 ## The double zero explains both witnesses
 
@@ -91,7 +91,9 @@ Let w be safe, $e(w)=6m$, $4m<d(w)<6m$ and $3\nmid m$. Use [Safe.low_source](../
 4. If Z is empty, $m=1$ and the only integer in the open interval is 5. The same applies to $Z=0$. Otherwise write $Z=r0$. From $P(Z)=\min(4m,3e(r))$ we get $3e(r)>4m$, where equality is excluded by $3\nmid m$. The first digit a opens a tie with trigger a. For a unit-ending r use [stateR.short_open](../lean/WittCarryAtlas/Ternary/GapOpen.lean). When r ends in zero use `stateC.opening` or `stateO.opening` from `zeroClass.advance`. Equivalently, sections 2 and 3 give $d(Zaa)>4m$, and uniqueness of the cancelling digit gives $b=a$ directly.
 5. With r unit-ending, section 3 forces $d(w)=3h$ with $h<2m=2d(r)$. By safety $6\mid h$, hence $18\mid d(w)$. With $Z=v00$, section 2 forces $d(w)=2m+3D$, proving the other residue. This finishes the multiplier argument.
 
-## 5. Optional exact description of this range
+**Shorter verified reduction.** [ScaleSource](../lean/WittCarryAtlas/Ternary/ScaleSource.lean) obtains steps 2–3 directly from the scale update. The unit-ending parent has $P=6m$, so its depth is at least $2m$. A strictly larger depth would force its second order to be $3m$ and its child's first order to be $3m$, contradicting $d(w)>4m$. At depth $2m$ the child must cancel. Now $P(Z)=4m$ and $Q(Z)=2m$ exclude a unit-ending Z directly by the formula for these two scales and `Safe.six`. This part also works for $d(w)\ge6m$.
+
+## 5. Exact description of this range
 
 For $3\nmid m$, the attainable **safe** first orders at $e=6m$ in $(4m,6m)$ are the union of the following three sets.
 
@@ -102,6 +104,8 @@ For $3\nmid m$, the attainable **safe** first orders at $e=6m$ in $(4m,6m)$ are 
 | A rise $D=d(v)<d(v0)=m$ with $v0$ safe | $2m+3D$ |
 
 In the two-zero case $D>m$ would give $e(v)=m<2D$ and hence $6\mid m$, impossible. If $D=m$ equality $e(v)=m$ is excluded in the same way. Conversely append $0cc$ in the first line, $00cc$ in the second and $0cc$ to the already risen word $v0$ in the third. The newly appended zeros are safe since their parents either have unequal orders or end in zero. The base $m=1$ uses the empty v in line two. The three sets are disjoint by residue and by comparison with $5m$. In line three $6\mid D$ by `Safe.six`, giving the stronger residue $d\equiv2m\pmod{18}$ on that branch.
+
+The [constructive converse](../lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean) gives either choice of second sign even when $3\mid m$. Exhaustiveness and disjointness retain $3\nmid m$. [ScaleClassification](../lean/WittCarryAtlas/Examples/ScaleClassification.lean) removes safety for the eligible spectrum through $6m\le72$ because equality would require $m=12$. The separate uniqueness theorem tests the reduced entries by dividing by their actual gcd.
 
 ## Reproduction and scope
 

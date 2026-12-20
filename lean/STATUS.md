@@ -1,5 +1,12 @@
 # Verification status
 
+**[Milestone 08.2 is proved](#milestone-082-results).** The global minimum
+multiplier of $(7,8)$ is 9. The [minimum theorem](WittCarryAtlas/Examples/MinimumScale.lean)
+covers words of arbitrary length. In $2e<3d<3e$ the multiplier of two
+factors prime to three is divisible by nine on safe words, and for all
+words through $e=72$. The [three-source spectrum](WittCarryAtlas/Ternary/ScaleSpectrum.lean)
+is exact on safe words when $e=6m$ and $3\nmid m$.
+
 **[Milestone 08.1 is proved](#milestone-081-results).** For every genuine ternary
 word with $e<2d$ and $e\le72$, [`Rows.six72`](WittCarryAtlas/Ternary/Coverage15.lean)
 proves $6\mid e$. The first exceptional depth, if one occurs, is at
@@ -119,6 +126,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.2a | 04e, 06.3, 07b | [Shift and two zeros](WittCarryAtlas/Ternary/GapScale.lean) | Proved with explicit safety |
 | 08.2b | 04b–c, 07d, 08.1d, 08.2a | [Four signed witnesses](WittCarryAtlas/Examples/ScalePairs.lean) | Proved |
 | 08.2c | 07c, 08.2a–b | [One zero](WittCarryAtlas/Ternary/ScaleSingle.lean), [sources](WittCarryAtlas/Ternary/ScaleSource.lean), [factor nine](WittCarryAtlas/Ternary/ScaleNine.lean), [minimum](WittCarryAtlas/Examples/MinimumScale.lean) | Safe laws and unconditional minimum |
+| 08.2d | 08.2a–c | [Safe spectrum](WittCarryAtlas/Ternary/ScaleSpectrum.lean), [uniqueness](WittCarryAtlas/Examples/ScaleClassification.lean) | Exact safe classification and unconditional finite corollaries |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2524,14 +2532,35 @@ For safe words in $2e<3d<3e$, if $3\mid d$ then $18\mid d$ or $18\mid e$. For $(
 | MinimumScale | `WittCarryAtlas.Examples.minimum_seven_eight` | Least attainable multiplier is 9. | `scale_seven_eight`, `witness_10220011` | Proved |
 | MinimumScale | `WittCarryAtlas.Examples.minimum_ratio_depth` | Least first order at 7e=8d is 63. | `minimum_seven_eight`, `ratio_eight_seven` | Proved |
 
+### 08.2d · Exact safe spectrum and finite uniqueness
+
+For $3\nmid m$, the safe pairs $(n,6m)$ with $4m<n<6m$ are characterized by the following three mutually exclusive sources. Existence is equivalent to membership in their union. Each construction permits either sign of the second response, and the forward constructions themselves require no restriction modulo three.
+
+| Source | Output n | Recognition within the spectrum |
+|---|---:|---|
+| Safe r of depth m with $4m<3e(r)<6m$ | $3e(r)$ | $18\mid n$ |
+| Safe v of depth m with $m<e(v)$ | $5m$ | $n=5m$ |
+| Safe $v0$ of depth m with $D=d(v)<m$ | $2m+3D$ | $18\nmid n$ and $n<5m$ |
+
+In the last line $6\mid D$, so $n\equiv 2m\pmod{18}$. The spectrum statement also holds for arbitrary words at $6m\le72$ with $3\nmid m$, since equality would imply $m=12$. Independently, in the entire strict band through 72 the only order pair with both reduced entries prime to three is $(63,72)$. Several words can realize that unique pair. The independent script uses a larger experimental graph. Neither that graph nor insertion is a proof input.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ScaleSpectrum | `WittCarryAtlas.Ternary.scaleSource.realize` | Any source yields a safe word in the strict band with second sign −b for each unit b. | `Safe.single_repeat`, `Safe.double_repeat`, `Safe.zero_again`, `Safe.zero_of_ne` | Proved |
+| ScaleSpectrum | `WittCarryAtlas.Ternary.safe_scale_spectrum` | Exact safe spectrum iff one of three sources exists, for 3 not dividing m. | `Safe.scale_source`, `scaleSource.realize` | Proved |
+| ScaleSpectrum | `WittCarryAtlas.Ternary.scaleSource.classify` | Each of the three sources is recognized by the stated output tests. | `Safe.six`, `Safe.rise_six` | Proved |
+| ScaleClassification | `WittCarryAtlas.Examples.unique_factors72` | Strict band through 72 and both factors prime to three imply (k,x,y)=(9,7,8) and (d,e)=(63,72). | `band_nine72`, `Rows.six72` | Proved |
+| ScaleClassification | `WittCarryAtlas.Examples.unique_reduced72` | Dividing both orders by their gcd gives two factors prime to three iff (d,e)=(63,72) in the stated range. | `unique_factors72`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right` | Proved |
+| ScaleClassification | `WittCarryAtlas.Examples.scale_spectrum72` | The spectrum characterization holds without word safety when 6m ≤ 72 and 3 does not divide m. | `safe_scale_spectrum`, `safe_below72` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2053 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 868 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2055 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 874 public theorems and 207 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2557,6 +2586,7 @@ For safe words in $2e<3d<3e$, if $3\mid d$ then $18\mid d$ or $18\mid e$. For $(
 | [Growth checks](../exploration/growth_checks.py) | 797,148 three-step checks and scalar comparisons through index 10 passed. Both scripts reused the depth-12 GMP tree from 06.3. The graph calculations treat overflow separately. |
 | `python3 exploration/coverage08.py --extended` | All six pilot tables passed product and independent ghost checks through K = 27, including both K = 12 returns. Only K = 5, 13 and 15 have full Lean graph certificates. |
 | `python3 lean/tools/coverage_table.py --check` | All three regenerated arrays match the Lean literals. The generator is outside the proof dependencies. |
+| `python3 exploration/scale_nine.py` | The four signed integer-ghost checks, 730 one-zero and 2,224 two-zero comparisons passed. The experimental spectrum through 243 split into 11, 17 and 5 distinct pairs. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -6915,4 +6945,57 @@ WittCarryAtlas.Examples.minimum_ratio_depth :
         7 * WittCarryAtlas.Ternary.secondDepth w = 8 * WittCarryAtlas.Ternary.depth w ∧
           WittCarryAtlas.Ternary.depth w = d}
     63
+
+WittCarryAtlas.Ternary.scaleSource.realize {b : ZMod 3} {n m : ℕ} (hx : WittCarryAtlas.Ternary.scaleSource m n)
+  (hb : b ≠ 0) :
+  4 * m < n ∧
+    n < 6 * m ∧
+      ∃ w,
+        WittCarryAtlas.Ternary.Safe w ∧
+          WittCarryAtlas.Ternary.depth w = n ∧
+            WittCarryAtlas.Ternary.secondDepth w = 6 * m ∧ WittCarryAtlas.Ternary.secondSign w = -b
+
+WittCarryAtlas.Ternary.safe_scale_spectrum {n m : ℕ} (hn : ¬3 ∣ m) :
+  (4 * m < n ∧
+      n < 6 * m ∧
+        ∃ w,
+          WittCarryAtlas.Ternary.Safe w ∧
+            WittCarryAtlas.Ternary.depth w = n ∧ WittCarryAtlas.Ternary.secondDepth w = 6 * m) ↔
+    WittCarryAtlas.Ternary.scaleSource m n
+
+WittCarryAtlas.Ternary.scaleSource.classify {n m : ℕ} (hx : WittCarryAtlas.Ternary.scaleSource m n) (hn : ¬3 ∣ m) :
+  ((∃ r,
+        WittCarryAtlas.Ternary.Safe r ∧
+          WittCarryAtlas.Ternary.depth r = m ∧
+            4 * m < 3 * WittCarryAtlas.Ternary.secondDepth r ∧
+              WittCarryAtlas.Ternary.secondDepth r < 2 * m ∧ n = 3 * WittCarryAtlas.Ternary.secondDepth r) ↔
+      18 ∣ n) ∧
+    ((∃ v,
+          WittCarryAtlas.Ternary.Safe v ∧
+            WittCarryAtlas.Ternary.depth v = m ∧ m < WittCarryAtlas.Ternary.secondDepth v ∧ n = 5 * m) ↔
+        n = 5 * m) ∧
+      ((∃ v,
+          WittCarryAtlas.Ternary.Safe (v ++ [0]) ∧
+            WittCarryAtlas.Ternary.depth (v ++ [0]) = m ∧
+              WittCarryAtlas.Ternary.depth v < m ∧ n = 2 * m + 3 * WittCarryAtlas.Ternary.depth v) ↔
+        ¬18 ∣ n ∧ n < 5 * m)
+
+WittCarryAtlas.Examples.unique_factors72 {w : List (ZMod 3)} {k x y : ℕ}
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hc : WittCarryAtlas.Ternary.secondDepth w ≤ 72) (hd : WittCarryAtlas.Ternary.depth w = k * x)
+  (he : WittCarryAtlas.Ternary.secondDepth w = k * y) (hx : ¬3 ∣ x) (hy : ¬3 ∣ y) :
+  k = 9 ∧ x = 7 ∧ y = 8 ∧ WittCarryAtlas.Ternary.depth w = 63 ∧ WittCarryAtlas.Ternary.secondDepth w = 72
+
+WittCarryAtlas.Examples.unique_reduced72 {w : List (ZMod 3)}
+  (hl : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w)
+  (hu : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hc : WittCarryAtlas.Ternary.secondDepth w ≤ 72) :
+  have k := (WittCarryAtlas.Ternary.depth w).gcd (WittCarryAtlas.Ternary.secondDepth w);
+  ¬3 ∣ WittCarryAtlas.Ternary.depth w / k ∧ ¬3 ∣ WittCarryAtlas.Ternary.secondDepth w / k ↔
+    WittCarryAtlas.Ternary.depth w = 63 ∧ WittCarryAtlas.Ternary.secondDepth w = 72
+
+WittCarryAtlas.Examples.scale_spectrum72 {m n : ℕ} (hn : ¬3 ∣ m) (hc : 6 * m ≤ 72) :
+  (4 * m < n ∧ n < 6 * m ∧ ∃ w, WittCarryAtlas.Ternary.depth w = n ∧ WittCarryAtlas.Ternary.secondDepth w = 6 * m) ↔
+    WittCarryAtlas.Ternary.scaleSource m n
 ```

@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.1 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -28,7 +28,7 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 
 [08.1](lean/STATUS.md#milestone-081-results) certifies the [full rows and first-order test](exploration/finite-coverage.md) through degrees 5, 13 and 15. Every first exceptional stem has depth at least 24. This proves divisibility by six for $e<2d$ through $e=72$ inclusive. The [signed insertion experiment](exploration/insertion.md) studies why the longer zero continuation can sometimes be predicted from a shorter one.
 
-The [08.2 handoff](exploration/08-2.md) proposes a [minimum-scale argument for 8/7](exploration/scale-nine.md) from the existing certified cutoff. The [insertion-boundary study](exploration/insertion-boundary.md) independently explores the degree-$16m$ coefficient and a period of three. Both are research notes pending review.
+[08.2](lean/STATUS.md#milestone-082-results) proves the [minimum scale of 9 for 8/7](exploration/scale-nine.md) and the exact three-source description of the eligible safe spectrum. The [insertion-boundary study](exploration/insertion-boundary.md) independently explores the degree-$16m$ coefficient and a period of three. Its predictions remain experimental.
 
 ## 1. From families to carry rules
 
