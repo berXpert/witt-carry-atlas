@@ -1,8 +1,10 @@
 # Verification status
 
-**[05.1 is proved for all primes](#milestone-051-results).** Residuals
-of integral lifts, lift stability and the highest terms of the whole difference
-row are verified. The higher-coordinate order predictions remain open.
+**[05.2 is proved](#milestone-052-results)**, including the first two
+surviving scalar coefficients for every positive ternary index and both
+signs. The passage to whole runs remains open. [05.1](#milestone-051-results)
+proves the residual identities, lift stability and highest terms of the
+whole difference row at every prime. The higher-coordinate order predictions remain open.
 [04f](#milestone-04f-results) covers the original pair. Every normalized
 word has nonzero $A,B$ and finite positive orders. [04e.1 and 04e.2](#milestone-04e-results) are proved. In 04e.3 Lean
 proves the coefficient symmetry from explicit predecessor conditions.
@@ -39,6 +41,9 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 05.1b | 05.1a, 04c difference coordinates for ternary projection | Exact normalized ghost and carry rows for actual lifts | Proved for all primes, explicit ternary projection |
 | 05.1c | 05.1b, mathlib prime divisibility | Changes of representatives and additive comparisons | Proved for all primes |
 | 05.1 extension | 04f, 05.1a | Highest terms and finite positive orders of all difference coordinates and two-step discrepancies | Proved for all primes |
+| 05.2a | 05.1b | [Exact scalar formulas](WittCarryAtlas/Ternary/Scalar.lean) | Proved for ternary signs and zero |
+| 05.2b | 05.1c, 05.2a | [Local arithmetic](WittCarryAtlas/Witt/LocalRationals.lean), product precision and exceptional coefficients | Proved for rationals and ternary scalar polynomials |
+| 05.2c | 05.2b | [Run-law cutoffs and sharp two-term windows](WittCarryAtlas/Ternary/ScalarBounds.lean) | Proved for ternary scalar polynomials |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -783,8 +788,8 @@ choose $(x,j,u)=(X,X^3,X^6)$. Then $K=0$, $k=0$ and $c=1$.
 This is a counterexample for unrestricted suffixes only.
 
 **Dependency for later work.** A route via the [residual estimates](../ternary/divisibility/witt-divisibility.md#2-induction-before-an-exceptional-step)
-uses the lift comparison proved in 05.1 and still needs the scalar bounds of 05.2,
-plus a reachability and row agreement argument. At such a predecessor,
+can use the lift comparison proved in 05.1 and the scalar bounds of 05.2.
+It still needs a reachability and row agreement argument. At such a predecessor,
 the precise targets for the normalized ghost rows $\alpha_i$ are agreement of
 $\alpha_2$ with $\alpha_0(X^3)$ through $4m$ and of $\alpha_3$ with
 $\alpha_1(X^3)$ through $6m$. With lifts preserving low zeros, $h^3/3$
@@ -1100,14 +1105,138 @@ No additional proof obligations remain in 05.1.
 | Top | `WittCarryAtlas.Witt.wordRow_bounds` | $r_j\ne0$, $1\le o(r_j)\le N_j$ | `wordRow_top`, `wordRow_coeff_zero` | Proved for Witt words |
 | Top | `WittCarryAtlas.Witt.discrepancy_bounds` | $D_j\ne0$, $1\le o(D_j)\le N_{j+2}$ | `discrepancy_top`, `discrepancy_coeff_zero` | Proved for Witt words |
 
+## Milestone 05.2 results
+
+**Verified for ternary scalar polynomials.** Write $Z$ for the formal
+`Polynomial.X`, $b\in\{1,-1\}\subset\mathbb Z$, $N=3^r$ and
+$D_r=F_{r+1}(b,Z)-F_r(b,Z)$ with `Witt.carryF` from 05.1.
+All congruences are coefficientwise in $\mathbb Q[Z]$, with differences
+in $3\mathbb Z_{(3)}$. The [carry update](#milestone-051-results)
+**subtracts** $D_r$. The signs here are those of $D_r$ itself.
+
+### 05.2a · Exact formulas
+
+[Scalar](WittCarryAtlas/Ternary/Scalar.lean) proves for all $k\ge1$
+$$
+[Z^k]D_r=\frac{b^{k-1}}k
+\left(\binom{3N-1}{k-1}-\binom{N-1}{k-1}\right)
+=\frac{(-b)^{k-1}}k\left(P_{3N}(k)-P_N(k)\right),
+\quad P_M(k)=\prod_{1\le j<k}(1-M/j).
+$$
+For $k=1$ the products are empty. For $k>M>0$ the corresponding
+product vanishes. No negative powers or bounds on $k$ are required.
+For either sign, $D_0=bZ^2+Z^3/3$ exactly. For the zero digit,
+$D_r=Z^{3N}/(3N)-Z^N/N$ exactly. The linear term vanishes for unit
+digits. At $b=0,r=0$ it is $-Z$.
+
+### 05.2b · Precision before division
+
+[LocalRationals](WittCarryAtlas/Witt/LocalRationals.lean) gives the subring
+of rationals integral at any prime $p$. Only locally integral multipliers
+are used to preserve negligible differences. For $p^s\nmid k$ the
+ratio $p^s/k$ is itself negligible. Product precision is expressed by
+explicit witnesses $1+d z$ with $z$ locally integral.
+
+[ScalarPrecision](WittCarryAtlas/Ternary/ScalarPrecision.lean) takes
+$q=3^s$ and $N=qL$ with $L=q$ or $3q$. Up to $k=3L$ the product
+difference is a multiple of $q$ in $\mathbb Z_{(3)}$, enough when $q\nmid k$.
+Through $2L$, isolating $j=L$ gives precision $3q$. The remaining
+boundary $k=3q$ consumes an extra power of three. Reflection pairs
+$j$ with $3q-j$ and leaves only $q,2q$ relevant modulo $9q$.
+[ScalarCoefficients](WittCarryAtlas/Ternary/ScalarCoefficients.lean)
+therefore gives a single boundary formula when $N=tq^2$,
+$$
+[Z^{3q}]D_r\equiv -t+4t^2q/3.
+$$
+At $t=3$ this is negligible even for $s=0$. At $t=1$ it gives $-1$
+for $s\ge2$ and $3$ for $s=1$. The exceptional coefficient at $r=2$
+is exactly $173586$, divisible by three. The next is $312455b$.
+
+### 05.2c · Required windows and sharp endpoints
+
+[ScalarBounds](WittCarryAtlas/Ternary/ScalarBounds.lean) proves
+`Witt.AgreeThrough` with inclusive cutoffs. The single-term window
+extends to $3q-1$ on even rows and $5q-1$ on odd rows. Restricting
+these via `AgreeThrough.mono` gives the two required estimates.
+
+| Index | Required through | First term | Second term | Sharp comparison through |
+|---|---:|---|---|---:|
+| $r=2s+1$, $s\ge0$ | $\lfloor9q/2\rfloor$ | $-bZ^{4q}$ | $-Z^{5q}$ | $5q$ |
+| $r=2s$, $s\ge2$ | $\lfloor5q/2\rfloor$ | $bZ^{2q}$ | $-Z^{3q}$ | $3q$ |
+| $r=2$ | $7$ | $bZ^6$ | $-bZ^{10}$ | $10$ |
+
+Each sharp comparison is with the sum of the displayed terms.
+Three additional equivalences characterize exactly the coefficients
+outside `negligible 3` through the second exponent. This is a scalar
+statement. Applying it to a word requires controlling substitution,
+terms beyond the cutoff and cancellation with other row contributions.
+No assertion about attainable first orders or higher discrepancies is
+used or proved. The run induction and gap estimates remain separate.
+
+### Declaration map
+
+**Formula** refers to [the coefficient calculation](../exploration/scalar-bounds.md#avoid-negative-exponents).
+**Local** and **Products** refer to [ordinary indices](../exploration/scalar-bounds.md#ordinary-indices)
+and 05.1c. **Boundary** and **Sharp** refer to [the two endpoints](../exploration/scalar-bounds.md#even-rows)
+and [odd rows](../exploration/scalar-bounds.md#odd-rows).
+**Run** refers to [the manuscript estimate](../ternary/orders/run-law.md#the-coefficient-estimate).
+All unit statements below assume $b=\pm1$. There are no outstanding 05.2 obligations.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Local | `WittCarryAtlas.Witt.integralAt` | Prime $p$, subring of rationals with denominators prime to $p$ | `Subring`, `Nat.Prime.dvd_mul` | Defined and audited |
+| Local | `WittCarryAtlas.Witt.integralAt_inv` | $p\nmid d$ implies $1/d$ is locally integral | `integralAt` | Proved for rationals |
+| Local | `WittCarryAtlas.Witt.negligible_iff_multiple` | Negligible iff $p$ times a locally integral rational | `negligible`, `integralAt` | Proved for rationals |
+| Local | `WittCarryAtlas.Witt.negligible_mul_integralAt` | Multiplying by a locally integral rational preserves negligibility | `negligible_iff_multiple` | Proved for rationals |
+| Local | `WittCarryAtlas.Witt.pow_div_negligible` | $p^s\nmid k$ implies $p^s/k$ negligible | `integralAt_inv`, `negligible_iff_multiple` | Proved for rationals |
+| Local | `WittCarryAtlas.Witt.prod_precision` | Locally integral $d$, factors in $1+d\mathbb Z_{(p)}$ give a product there | `Finset.induction_on`, `integralAt` | Proved for rationals |
+| Formula | `WittCarryAtlas.Ternary.scalarD` | Ternary scalar correction for any integer digit | `carryF` | Defined and audited |
+| Formula | `WittCarryAtlas.Ternary.scalarProduct` | Rational product $P_N(k)$ | `Finset.Ico` | Defined and audited |
+| Formula | `WittCarryAtlas.Ternary.scalarD_zero_digit` | Exact two divided powers for zero at every index | `carryF_const` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_constant` | Constant coefficient zero for every integer digit | `carryF_const` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_initial` | Exact $bZ^2+Z^3/3$ for either sign | `carryF_const` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarProduct_eq` | Positive $N,k$, product equals signed shifted binomial | `choose_step`, `prod_Ico_succ_top` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarProduct_one` | $P_N(1)=1$ for every $N$ | `scalarProduct` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarProduct_zero` | $k>N>0$ implies $P_N(k)=0$ | `scalarProduct_eq` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.carryF_coeff_sign` | Unit, $k\ge1$, normalized coefficient of $F_r$ | `normalize_choose`, `coeff_X_add_C_pow` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_coeff_choose` | Unit, $k\ge1$, shifted binomial difference above | `carryF_coeff_sign` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_coeff_product` | Unit, $k\ge1$, product difference above | `scalarD_coeff_choose`, `scalarProduct_eq` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_above` | Unit, $k>3N$ implies coefficient zero | `scalarD_coeff_product`, `scalarProduct_zero` | Proved for scalar polynomials |
+| Formula | `WittCarryAtlas.Ternary.scalarD_linear` | Unit, linear coefficient zero at every index | `scalarD_coeff_choose` | Proved for scalar polynomials |
+| Products | `WittCarryAtlas.Ternary.scalarProduct_basic` | $L$ power of three, $k\le3L$, $P_{aqL}(k)\equiv1$ modulo $q$ | `ratio_mem`, `prod_precision` | Proved for rationals |
+| Products | `WittCarryAtlas.Ternary.scalarProduct_single` | $L$ power of three, $k\le2L$, only $j=L$ matters modulo $3q$ | `prod_except`, `pow_div_negligible` | Proved for rationals |
+| Products | `WittCarryAtlas.Ternary.scalarProduct_pair` | $q=3^s$, $P_{aq^2}(3q)$ agrees with the pair $q,2q$ modulo $9q$ | `reflected`, `prod_except` | Proved for rationals |
+| Products | `WittCarryAtlas.Ternary.scalarD_ordinary` | Unit, $N=qL$, both powers of three, $0<k\le3L$, $q\nmid k$ implies negligible | `scalarProduct_basic`, `pow_div_negligible` | Proved for scalar polynomials |
+| Products | `WittCarryAtlas.Ternary.scalarD_multiple` | Unit, $N=qL$, $L$ power of three, $3\nmid c$, $cq\le2L$, contribution only if $L<cq$ | `scalarProduct_single`, `integralAt_inv` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_boundary` | Unit, $N=tq^2$, $q=3^s$, coefficient at $3q$ as above | `scalarProduct_pair`, `scalarD_coeff_product` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_odd_three` | Unit, odd index, degree $3q$ negligible including $s=0$ | `scalarD_boundary` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_even_three` | Unit, even index, $s\ge2$, degree $3q$ gives $-1$ | `scalarD_boundary` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_two_nine` | Unit, index two, degree nine negligible | `scalarD_boundary` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_two_exact` | Unit, index two, exact coefficients at nine and ten | `scalarD_coeff_choose`, `Nat.choose_eq_factorial_div_factorial` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_two_ten` | Unit, index two, degree ten gives $-b$ | `scalarD_two_exact` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_early` | Under the multiple hypotheses, $cq\le L$ implies negligible | `scalarD_multiple` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_even_two` | Unit, even index, degree $2q$ gives $b$ | `scalarD_multiple` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_odd_four` | Unit, odd index, degree $4q$ gives $-b$ | `scalarD_multiple` | Proved for scalar polynomials |
+| Boundary | `WittCarryAtlas.Ternary.scalarD_odd_five` | Unit, odd index, degree $5q$ gives $-1$ | `scalarD_multiple` | Proved for scalar polynomials |
+| Run | `WittCarryAtlas.Ternary.scalarD_even_window` | Unit, $s\ge0$, single term through $3q-1$ | `scalarD_ordinary`, `scalarD_early`, `scalarD_even_two` | Proved for scalar polynomials |
+| Run | `WittCarryAtlas.Ternary.scalarD_odd_window` | Unit, $s\ge0$, single term through $5q-1$ | `scalarD_ordinary`, `scalarD_early`, `scalarD_odd_three`, `scalarD_odd_four` | Proved for scalar polynomials |
+| Run | `WittCarryAtlas.Ternary.scalarD_even` | Unit, $s\ge1$, $bZ^{2q}$ through $\lfloor5q/2\rfloor$ | `scalarD_even_window`, `AgreeThrough.mono` | Proved for scalar polynomials |
+| Run | `WittCarryAtlas.Ternary.scalarD_odd` | Unit, $s\ge0$, $-bZ^{4q}$ through $\lfloor9q/2\rfloor$ | `scalarD_odd_window`, `AgreeThrough.mono` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_even_sharp` | Unit, $s\ge2$, both even terms through $3q$ | `scalarD_even_window`, `scalarD_even_three` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_odd_sharp` | Unit, $s\ge0$, both odd terms through $5q$ | `scalarD_odd_window`, `scalarD_odd_five` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_two_sharp` | Unit, both index-two terms through 10 | `scalarD_even_window`, `scalarD_two_nine`, `scalarD_two_ten` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_even_survivors` | Unit, $s\ge2$, $k\le3q$, survives iff $k=2q$ or $3q$ | `scalarD_even_sharp`, `sharp_iff` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_odd_survivors` | Unit, $s\ge0$, $k\le5q$, survives iff $k=4q$ or $5q$ | `scalarD_odd_sharp`, `sharp_iff` | Proved for scalar polynomials |
+| Sharp | `WittCarryAtlas.Ternary.scalarD_two_survivors` | Unit, $k\le10$, survives at index two iff $k=6$ or $10$ | `scalarD_two_sharp`, `sharp_iff` | Proved for scalar polynomials |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1966 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 226 public theorems and 34 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1971 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 267 public theorems and 37 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -1115,6 +1244,8 @@ No additional proof obligations remain in 05.1.
 | `python3 exploration/row_checks.py` | Full-degree checks at primes 2, 3 and 5 passed for 216 coordinates, 32 discrepancies and 203 digit updates. |
 | [Fifth-coordinate tests](../exploration/fifth-coordinate.md#reproduce-the-checks) | Python reference on 20 words, GMP comparisons, 960 selected and 80 extra descents, and 214 sixth-coordinate probes passed. Finite evidence only. |
 | [Research checks](../CHECKS.md#fourth-coordinate-and-consecutive-zeros) | All 960 fourth-coordinate and four-zero tests passed. Regenerating `descending.csv` reproduced every byte. |
+| `python3 exploration/scalar_bounds.py` | Both signs, indices 1–15, 52,476 coefficients through the second survivors passed. |
+| [Higher discrepancy checks](../exploration/six-seven.md#reproduction) | `scalar_windows.py` and `six_seven.py --limit 4` passed. The full eight-worker GMP rerun reproduced `six_seven.csv` byte for byte for all 1,040 words. Finite evidence only. |
 
 ## Exact signatures
 
@@ -2170,4 +2301,155 @@ WittCarryAtlas.Witt.discrepancy_bounds {p : ℕ} [hp : Fact (Nat.Prime p)] (w : 
   WittCarryAtlas.Witt.discrepancy w j ≠ 0 ∧
     1 ≤ (WittCarryAtlas.Witt.discrepancy w j).trailingDegree ∧
       (WittCarryAtlas.Witt.discrepancy w j).trailingDegree ≤ ↑(p ^ (w.length + 1 + (j + 2)) - 1)
+
+WittCarryAtlas.Witt.integralAt (p : ℕ) [h : Fact (Nat.Prime p)] : Subring ℚ
+
+WittCarryAtlas.Witt.integralAt_inv {p : ℕ} [h : Fact (Nat.Prime p)] {d : ℕ} (hd : ¬p ∣ d) :
+  (↑d)⁻¹ ∈ WittCarryAtlas.Witt.integralAt p
+
+WittCarryAtlas.Witt.negligible_iff_multiple {p : ℕ} [h : Fact (Nat.Prime p)] {x : ℚ} :
+  x ∈ WittCarryAtlas.Witt.negligible p ↔ ∃ y ∈ WittCarryAtlas.Witt.integralAt p, x = ↑p * y
+
+WittCarryAtlas.Witt.negligible_mul_integralAt {p : ℕ} [h : Fact (Nat.Prime p)] {x y : ℚ}
+  (hx : x ∈ WittCarryAtlas.Witt.negligible p) (hy : y ∈ WittCarryAtlas.Witt.integralAt p) :
+  x * y ∈ WittCarryAtlas.Witt.negligible p
+
+WittCarryAtlas.Witt.pow_div_negligible {p : ℕ} [h : Fact (Nat.Prime p)] {s k : ℕ} (hk : ¬p ^ s ∣ k) :
+  ↑(p ^ s) / ↑k ∈ WittCarryAtlas.Witt.negligible p
+
+WittCarryAtlas.Witt.prod_precision.{u_1} {p : ℕ} [h : Fact (Nat.Prime p)] {ι : Type u_1} (s : Finset ι) {d : ℚ}
+  (hd : d ∈ WittCarryAtlas.Witt.integralAt p) (f : ι → ℚ)
+  (hf : ∀ i ∈ s, ∃ z ∈ WittCarryAtlas.Witt.integralAt p, f i = 1 + d * z) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt p, ∏ i ∈ s, f i = 1 + d * z
+
+WittCarryAtlas.Ternary.scalarD (r : ℕ) (b : ℤ) : Polynomial ℚ
+
+WittCarryAtlas.Ternary.scalarProduct (N k : ℕ) : ℚ
+
+WittCarryAtlas.Ternary.scalarD_zero_digit (r : ℕ) :
+  WittCarryAtlas.Ternary.scalarD r 0 =
+    Polynomial.C (3 ^ (r + 1))⁻¹ * Polynomial.X ^ 3 ^ (r + 1) - Polynomial.C (3 ^ r)⁻¹ * Polynomial.X ^ 3 ^ r
+
+WittCarryAtlas.Ternary.scalarD_constant (r : ℕ) (b : ℤ) : (WittCarryAtlas.Ternary.scalarD r b).coeff 0 = 0
+
+WittCarryAtlas.Ternary.scalarD_initial {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  WittCarryAtlas.Ternary.scalarD 0 b = Polynomial.C ↑b * Polynomial.X ^ 2 + Polynomial.C (1 / 3) * Polynomial.X ^ 3
+
+WittCarryAtlas.Ternary.scalarProduct_eq {N k : ℕ} (hN : 0 < N) (hk : 0 < k) :
+  WittCarryAtlas.Ternary.scalarProduct N k = (-1) ^ (k - 1) * ↑((N - 1).choose (k - 1))
+
+WittCarryAtlas.Ternary.scalarProduct_one (N : ℕ) : WittCarryAtlas.Ternary.scalarProduct N 1 = 1
+
+WittCarryAtlas.Ternary.scalarProduct_zero {N k : ℕ} (hN : 0 < N) (hk : N < k) :
+  WittCarryAtlas.Ternary.scalarProduct N k = 0
+
+WittCarryAtlas.Ternary.carryF_coeff_sign {b : ℤ} (hb : b = 1 ∨ b = -1) (r : ℕ) {k : ℕ} (hk : 0 < k) :
+  (WittCarryAtlas.Witt.carryF 3 r (Polynomial.C b) Polynomial.X).coeff k =
+    ↑b ^ (k - 1) / ↑k * ↑((3 ^ r - 1).choose (k - 1))
+
+WittCarryAtlas.Ternary.scalarD_coeff_choose {b : ℤ} (hb : b = 1 ∨ b = -1) (r : ℕ) {k : ℕ} (hk : 0 < k) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff k =
+    ↑b ^ (k - 1) / ↑k * (↑((3 ^ (r + 1) - 1).choose (k - 1)) - ↑((3 ^ r - 1).choose (k - 1)))
+
+WittCarryAtlas.Ternary.scalarD_coeff_product {b : ℤ} (hb : b = 1 ∨ b = -1) (r : ℕ) {k : ℕ} (hk : 0 < k) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff k =
+    (-↑b) ^ (k - 1) / ↑k *
+      (WittCarryAtlas.Ternary.scalarProduct (3 ^ (r + 1)) k - WittCarryAtlas.Ternary.scalarProduct (3 ^ r) k)
+
+WittCarryAtlas.Ternary.scalarD_above {b : ℤ} (hb : b = 1 ∨ b = -1) {r k : ℕ} (h : 3 ^ (r + 1) < k) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff k = 0
+
+WittCarryAtlas.Ternary.scalarD_linear {b : ℤ} (hb : b = 1 ∨ b = -1) (r : ℕ) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff 1 = 0
+
+WittCarryAtlas.Ternary.scalarProduct_basic {L k : ℕ} (hL : ∃ t, L = 3 ^ t) (hk : k ≤ 3 * L) (a q : ℕ) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt 3, WittCarryAtlas.Ternary.scalarProduct (a * q * L) k = 1 + ↑q * z
+
+WittCarryAtlas.Ternary.scalarProduct_single {L k : ℕ} (hL : ∃ t, L = 3 ^ t) (hk : k ≤ 2 * L) (a q : ℕ) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt 3,
+    WittCarryAtlas.Ternary.scalarProduct (a * q * L) k = (if L < k then 1 - ↑a * ↑q else 1) + 3 * ↑q * z
+
+WittCarryAtlas.Ternary.scalarProduct_pair {q : ℕ} (hq : ∃ s, q = 3 ^ s) (a : ℕ) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt 3,
+    WittCarryAtlas.Ternary.scalarProduct (a * q * q) (3 * q) = (1 - ↑a * ↑q) * (1 - ↑a * ↑q / 2) + 9 * ↑q * z
+
+WittCarryAtlas.Ternary.scalarD_ordinary {b : ℤ} {r q L k : ℕ} (hb : b = 1 ∨ b = -1) (hq : ∃ s, q = 3 ^ s)
+  (hL : ∃ t, L = 3 ^ t) (hn : 3 ^ r = q * L) (hk : 0 < k) (hlt : k ≤ 3 * L) (hnd : ¬q ∣ k) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff k ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_multiple {b : ℤ} {r q L : ℕ} (hb : b = 1 ∨ b = -1) (hq : 0 < q) (hL : ∃ t, L = 3 ^ t)
+  (hn : 3 ^ r = q * L) {c : ℕ} (hc : ¬3 ∣ c) (hlt : c * q ≤ 2 * L) :
+  ((WittCarryAtlas.Ternary.scalarD r b).coeff (c * q) - if L < c * q then (-↑b) ^ (c * q - 1) * -2 / ↑c else 0) ∈
+    WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_boundary {b : ℤ} {r q : ℕ} (hb : b = 1 ∨ b = -1) (hq : ∃ s, q = 3 ^ s) {t : ℕ}
+  (hn : 3 ^ r = t * q * q) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff (3 * q) - (-↑t + 4 * ↑t ^ 2 * ↑q / 3) ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_odd_three {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b).coeff (3 * 3 ^ s) ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_even_three {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) (hs : 2 ≤ s) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s) b).coeff (3 * 3 ^ s) - -1 ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_two_nine {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  (WittCarryAtlas.Ternary.scalarD 2 b).coeff 9 ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_two_exact {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  (WittCarryAtlas.Ternary.scalarD 2 b).coeff 9 = 173586 ∧ (WittCarryAtlas.Ternary.scalarD 2 b).coeff 10 = 312455 * ↑b
+
+WittCarryAtlas.Ternary.scalarD_two_ten {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  (WittCarryAtlas.Ternary.scalarD 2 b).coeff 10 - -↑b ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_early {b : ℤ} {r q L : ℕ} (hb : b = 1 ∨ b = -1) (hq : 0 < q) (hL : ∃ t, L = 3 ^ t)
+  (hn : 3 ^ r = q * L) {c : ℕ} (hc : ¬3 ∣ c) (hlt : c * q ≤ L) :
+  (WittCarryAtlas.Ternary.scalarD r b).coeff (c * q) ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_even_two {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s) b).coeff (2 * 3 ^ s) - ↑b ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_odd_four {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b).coeff (4 * 3 ^ s) - -↑b ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_odd_five {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b).coeff (5 * 3 ^ s) - -1 ∈ WittCarryAtlas.Witt.negligible 3
+
+WittCarryAtlas.Ternary.scalarD_even_window {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (3 * 3 ^ s - 1) (WittCarryAtlas.Ternary.scalarD (2 * s) b)
+    (Polynomial.C ↑b * Polynomial.X ^ (2 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_odd_window {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (5 * 3 ^ s - 1) (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b)
+    (Polynomial.C (-↑b) * Polynomial.X ^ (4 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_even {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) (hs : 1 ≤ s) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (5 * 3 ^ s / 2) (WittCarryAtlas.Ternary.scalarD (2 * s) b)
+    (Polynomial.C ↑b * Polynomial.X ^ (2 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_odd {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (9 * 3 ^ s / 2) (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b)
+    (Polynomial.C (-↑b) * Polynomial.X ^ (4 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_even_sharp {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) (hs : 2 ≤ s) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (3 * 3 ^ s) (WittCarryAtlas.Ternary.scalarD (2 * s) b)
+    (Polynomial.C ↑b * Polynomial.X ^ (2 * 3 ^ s) + Polynomial.C (-1) * Polynomial.X ^ (3 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_odd_sharp {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) :
+  WittCarryAtlas.Witt.AgreeThrough 3 (5 * 3 ^ s) (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b)
+    (Polynomial.C (-↑b) * Polynomial.X ^ (4 * 3 ^ s) + Polynomial.C (-1) * Polynomial.X ^ (5 * 3 ^ s))
+
+WittCarryAtlas.Ternary.scalarD_two_sharp {b : ℤ} (hb : b = 1 ∨ b = -1) :
+  WittCarryAtlas.Witt.AgreeThrough 3 10 (WittCarryAtlas.Ternary.scalarD 2 b)
+    (Polynomial.C ↑b * Polynomial.X ^ 6 + Polynomial.C (-↑b) * Polynomial.X ^ 10)
+
+WittCarryAtlas.Ternary.scalarD_even_survivors {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) (hs : 2 ≤ s) {k : ℕ}
+  (hk : k ≤ 3 * 3 ^ s) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s) b).coeff k ∉ WittCarryAtlas.Witt.negligible 3 ↔ k = 2 * 3 ^ s ∨ k = 3 * 3 ^ s
+
+WittCarryAtlas.Ternary.scalarD_odd_survivors {b : ℤ} (hb : b = 1 ∨ b = -1) (s : ℕ) {k : ℕ} (hk : k ≤ 5 * 3 ^ s) :
+  (WittCarryAtlas.Ternary.scalarD (2 * s + 1) b).coeff k ∉ WittCarryAtlas.Witt.negligible 3 ↔
+    k = 4 * 3 ^ s ∨ k = 5 * 3 ^ s
+
+WittCarryAtlas.Ternary.scalarD_two_survivors {b : ℤ} (hb : b = 1 ∨ b = -1) {k : ℕ} (hk : k ≤ 10) :
+  (WittCarryAtlas.Ternary.scalarD 2 b).coeff k ∉ WittCarryAtlas.Witt.negligible 3 ↔ k = 6 ∨ k = 10
 ```

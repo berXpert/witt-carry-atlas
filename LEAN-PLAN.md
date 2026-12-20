@@ -101,7 +101,7 @@ Use [the one-digit calculation](exploration/descending.md#derivation-and-precisi
 Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancellation.md. Use separate requests for each item.
 
 1. [05.1 verified for every prime](lean/STATUS.md#milestone-051-results), including coefficient comparison and the full-row extension. See the [05.1 handoff](exploration/05-1.md) and [exact recurrences](exploration/residuals.md). Rational coefficients modulo the additive subgroup 3ℤ localized at 3 do not form a quotient ring for unrestricted multiplication.
-2. Prove the scalar coefficient bounds used by the run law, including the special exponents where the bound needs extra cancellation. See the [05.2 handoff](exploration/05-2.md) for the required cutoffs and [optional sharp endpoints](exploration/scalar-bounds.md).
+2. [05.2 verified](lean/STATUS.md#milestone-052-results), including the [required scalar cutoffs](exploration/05-2.md), odd cancellation and [sharp second exponents](exploration/scalar-bounds.md).
 3. Define maximal nonzero runs and the weight W, including the empty word and words with boundary zeros. Prove d ≥ W and then the exact leading-term criterion.
 4. Prove the 9/8 bound and its strict variant under the manuscript's hypotheses. Deduce the necessary digit-count restriction for d = 3^k. Check small k separately. Do not claim that the restriction alone excludes every power.
 

@@ -20,6 +20,8 @@ of both responses for every prime.
 Milestone 05.1 proves the normalized residual identities, stability under
 changes of integral lifts and finite positive orders for the entire
 difference row and its two-step discrepancies.
+Milestone 05.2 proves the ternary scalar bounds and the exact first
+two surviving degrees at every positive index for both signs.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -66,6 +68,13 @@ open Polynomial WittCarryAtlas
 #check Witt.carryRow_advance
 #check Witt.wordRow_top
 #check Witt.discrepancy_bounds
+#check Ternary.scalarD_coeff_product
+#check Ternary.scalarD_even
+#check Ternary.scalarD_odd
+#check Ternary.scalarD_boundary
+#check Ternary.scalarD_two_exact
+#check Ternary.scalarD_odd_sharp
+#check Ternary.scalarD_even_survivors
 #check Witt.d_bounds
 #check Witt.e_bounds
 #check Ternary.B_sibling_separation_word
@@ -140,6 +149,20 @@ runs separately so normal imports do not print axiom reports.
 
 Run `python3 exploration/row_checks.py` from the repository root with
 SymPy for the independent full-degree checks at primes 2, 3 and 5.
+
+## Scalar corrections
+
+[Scalar](WittCarryAtlas/Ternary/Scalar.lean) defines `Ternary.scalarD r b`
+as $F_{r+1}-F_r$ in the formal variable `Polynomial.X` for integral $b$.
+The normalized update subtracts this polynomial. For either integer
+sign, [ScalarBounds](WittCarryAtlas/Ternary/ScalarBounds.lean) provides
+the inclusive `AgreeThrough` estimates, their sharp two-term extensions
+and the corresponding exact survival criteria. The proofs use
+[local rational arithmetic](WittCarryAtlas/Witt/LocalRationals.lean),
+[precision of finite products](WittCarryAtlas/Ternary/ScalarPrecision.lean)
+and [exceptional coefficients](WittCarryAtlas/Ternary/ScalarCoefficients.lean).
+See [the scalar note](../exploration/scalar-bounds.md) for the independent
+Python checks and the distinction from word orders.
 
 ## Checking a coefficient prefix
 

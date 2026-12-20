@@ -37,3 +37,8 @@ import WittCarryAtlas.Witt.CarryRows
 import WittCarryAtlas.Ternary.Residual
 import WittCarryAtlas.Witt.RowDegree
 import WittCarryAtlas.Witt.RowNonvanishing
+import WittCarryAtlas.Witt.LocalRationals
+import WittCarryAtlas.Ternary.Scalar
+import WittCarryAtlas.Ternary.ScalarPrecision
+import WittCarryAtlas.Ternary.ScalarCoefficients
+import WittCarryAtlas.Ternary.ScalarBounds

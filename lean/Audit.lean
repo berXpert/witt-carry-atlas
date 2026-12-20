@@ -303,3 +303,52 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Witt.discrepancy_coeff_zero
 #print axioms WittCarryAtlas.Witt.wordRow_bounds
 #print axioms WittCarryAtlas.Witt.discrepancy_bounds
+
+#print axioms WittCarryAtlas.Witt.integralAt
+#print axioms WittCarryAtlas.Witt.integralAt_inv
+#print axioms WittCarryAtlas.Witt.negligible_iff_multiple
+#print axioms WittCarryAtlas.Witt.negligible_mul_integralAt
+#print axioms WittCarryAtlas.Witt.pow_div_negligible
+#print axioms WittCarryAtlas.Witt.prod_precision
+
+#print axioms WittCarryAtlas.Ternary.scalarD
+#print axioms WittCarryAtlas.Ternary.scalarProduct
+#print axioms WittCarryAtlas.Ternary.scalarD_zero_digit
+#print axioms WittCarryAtlas.Ternary.scalarD_constant
+#print axioms WittCarryAtlas.Ternary.scalarD_initial
+#print axioms WittCarryAtlas.Ternary.scalarProduct_eq
+#print axioms WittCarryAtlas.Ternary.scalarProduct_one
+#print axioms WittCarryAtlas.Ternary.scalarProduct_zero
+#print axioms WittCarryAtlas.Ternary.carryF_coeff_sign
+#print axioms WittCarryAtlas.Ternary.scalarD_coeff_choose
+#print axioms WittCarryAtlas.Ternary.scalarD_coeff_product
+#print axioms WittCarryAtlas.Ternary.scalarD_above
+#print axioms WittCarryAtlas.Ternary.scalarD_linear
+
+#print axioms WittCarryAtlas.Ternary.scalarProduct_basic
+#print axioms WittCarryAtlas.Ternary.scalarProduct_single
+#print axioms WittCarryAtlas.Ternary.scalarProduct_pair
+
+#print axioms WittCarryAtlas.Ternary.scalarD_ordinary
+#print axioms WittCarryAtlas.Ternary.scalarD_multiple
+#print axioms WittCarryAtlas.Ternary.scalarD_boundary
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_three
+#print axioms WittCarryAtlas.Ternary.scalarD_even_three
+#print axioms WittCarryAtlas.Ternary.scalarD_two_nine
+#print axioms WittCarryAtlas.Ternary.scalarD_two_exact
+#print axioms WittCarryAtlas.Ternary.scalarD_two_ten
+#print axioms WittCarryAtlas.Ternary.scalarD_early
+#print axioms WittCarryAtlas.Ternary.scalarD_even_two
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_four
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_five
+
+#print axioms WittCarryAtlas.Ternary.scalarD_even_window
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_window
+#print axioms WittCarryAtlas.Ternary.scalarD_even
+#print axioms WittCarryAtlas.Ternary.scalarD_odd
+#print axioms WittCarryAtlas.Ternary.scalarD_even_sharp
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_sharp
+#print axioms WittCarryAtlas.Ternary.scalarD_two_sharp
+#print axioms WittCarryAtlas.Ternary.scalarD_even_survivors
+#print axioms WittCarryAtlas.Ternary.scalarD_odd_survivors
+#print axioms WittCarryAtlas.Ternary.scalarD_two_survivors

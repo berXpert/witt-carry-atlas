@@ -2,7 +2,9 @@
 
 [05.2 assignment](05-2.md) · [Run-law manuscript](../ternary/orders/run-law.md#the-coefficient-estimate) · [Exact checks](scalar_bounds.py)
 
-**Proof on paper, pending Lean review.** The [05.1 recurrence](../lean/STATUS.md#milestone-051-results) subtracts the scalar correction $D_r=F_{r+1}-F_r$. This note studies $D_r$ itself, before the minus sign in the update. A scalar coefficient survives if it lies outside $3\mathbb Z_{(3)}$. It need not be an integer at arbitrary degrees. The comparisons below concern rational coefficients in the formal variable $Z$.
+**[Verified in Lean](../lean/STATUS.md#milestone-052-results).**
+The [sharp theorems](../lean/WittCarryAtlas/Ternary/ScalarBounds.lean)
+cover the entire table, including the exception at index two. The [05.1 recurrence](../lean/STATUS.md#milestone-051-results) subtracts the scalar correction $D_r=F_{r+1}-F_r$. This note studies $D_r$ itself, before the minus sign in the update. A scalar coefficient survives if it lies outside $3\mathbb Z_{(3)}$. It need not be an integer at arbitrary degrees. The comparisons below concern rational coefficients in the formal variable $Z$.
 
 For $b=1$ or $-1$, set
 $$
@@ -62,6 +64,28 @@ $$
 for both $M=3q^2$ and $M=9q^2$. The cancellation of the two linear contributions gives the additional power needed at this exponent, including $s=0$.
 
 At $k=4q$ and $5q$, the only denominator of valuation $s+1$ is $3q$. The product difference is $-2q$ modulo $3q$. Multiplication by $-b/(4q)$ gives $b/2\equiv-b$ at $4q$. At $5q$ the result is $-2/5\equiv-1$. This proves the table.
+
+## One boundary formula for both parities
+
+The [formal pairing argument](../lean/WittCarryAtlas/Ternary/ScalarPrecision.lean)
+uses $M=aq^2$ with any natural $a$. The difference between a reflected
+pair and 1 factors as
+$$
+ aq(aq-3)\frac qj\frac q{3q-j}.
+$$
+If $q\nmid j$ the last two factors each belong to $3\mathbb Z_{(3)}$.
+This gives precision $9q$ in the product without a case split on $s$.
+The only exceptional pair is $q,2q$. Taking $3^r=tq^2$, applying the
+product formula at $a=3t,t$ and dividing by $3q$ gives
+$$
+ [Z^{3q}]D_r\equiv -t+\frac{4t^2q}{3}\pmod{3\mathbb Z_{(3)}}.
+$$
+[`scalarD_boundary`](../lean/WittCarryAtlas/Ternary/ScalarCoefficients.lean)
+covers both choices $t=1,3$. The odd cancellation includes $q=1$.
+For $r=2$ the representative is $-1+4=3$. Lean also checks the
+**exact** rational coefficients $[Z^9]D_2=173586$ and
+$[Z^{10}]D_2=312455b$. The former is nonzero over the rationals and
+vanishes in the additive comparison.
 
 ## Checks and limits
 

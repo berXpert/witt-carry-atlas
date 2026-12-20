@@ -46,7 +46,7 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 
 Appending zero sends **1011** from $(12,12)$ to $(13,36)$, while **1022** goes from $(13,12)$ to $(12,37)$. The same product starts at degree 37 in both calculations. A third carry coordinate starts at 36 in one branch and 39 in the other. That difference decides which term survives first.
 
-[Follow both verified branches](exploration/siblings.md) · [Compare the higher coordinates](exploration/six-seven.md) · [Handoff for 05.2](exploration/05-2.md)
+[Follow both verified branches](exploration/siblings.md) · [Compare the higher coordinates](exploration/six-seven.md) · [Verified scalar bounds](exploration/scalar-bounds.md)
 
 ## What survives every cancellation?
 

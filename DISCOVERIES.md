@@ -18,8 +18,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 04e | The unit update determines whether either repeated sign raises the first order past $6m$. Two comparisons one step earlier imply a simpler sign rule. Their general reachability remains open. | [Unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) · [Predictor](lean/WittCarryAtlas/Ternary/RepeatPredictor.lean) · [Zero extension](lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) |
 | 04f | For every prime and word, $A,B$ are nonzero and have finite positive orders. Both highest coefficients are $-1$. | [Nonvanishing](lean/WittCarryAtlas/Witt/Nonvanishing.lean) · [Sibling corollaries](lean/WittCarryAtlas/Ternary/FiniteSiblings.lean) |
 | 05.1 | The normalized residuals are suffix ghosts on actual lifts. Every difference coordinate and two-step discrepancy has finite positive order. | [Residuals](exploration/residuals.md) · [Proof map](lean/STATUS.md#milestone-051-results) |
+| 05.2 | Both ternary scalar cutoffs and the exact second surviving exponents hold for either sign, including the exception at $r=2$. | [Boundary](lean/WittCarryAtlas/Ternary/ScalarCoefficients.lean) · [Sharp bounds](lean/WittCarryAtlas/Ternary/ScalarBounds.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 226 public theorems and 34 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 267 public theorems and 37 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -202,11 +203,33 @@ can be nonzero for independently chosen representatives. It is an
 integral multiple of $p$ for compatible lifts. Higher rational rows may
 have denominators divisible by $p$, so comparisons remain additive.
 
-The next dependency is the scalar coefficient estimates of 05.2.
 The run law, spacing argument and reachability estimates remain open in Lean.
 
 ## From verified residuals to scalar estimates
 
 **Finite evidence and conditional derivations.** The [sixth and seventh discrepancies](exploration/six-seven.md) were checked on 1,040 descending words. With $e=o(B)$ and $c=o(C)$ the sixth starts at $18e+3c$ with coefficient $-C_c$. The seventh starts at $81e/2$ with the same initial coefficient as the fourth discrepancy. The stronger sixth-coordinate formula passed through degree $30e$. The general hypotheses on reachable prefixes remain unresolved.
 
-**05.2 proposal.** The [scalar calculation](exploration/scalar-bounds.md) uses the verified normalization from 05.1. It predicts the first two surviving terms of $F_{r+1}-F_r$ for either ternary sign. The even row $r=2$ skips degree 9 and reaches degree 10. Later positive even rows have a second scalar exponent $3^{r/2+1}$. This is distinct from the question of which first orders occur at a word. Both signs passed the exact check through row 15. The [Lean assignment](exploration/05-2.md) prioritizes the bounds needed by the run law.
+**Verified in [05.2](lean/STATUS.md#milestone-052-results).** Let
+$D_r=F_{r+1}-F_r$, $b=\pm1$ and $q=3^s$. The following terms are
+representatives modulo $3\mathbb Z_{(3)}$. The recurrence subtracts
+$D_r$ when forming the next row.
+
+| Scalar index | First surviving term | Second surviving term |
+|---|---|---|
+| $2s+1$, $s\ge0$ | $-bZ^{4q}$ | $-Z^{5q}$ |
+| $2s$, $s\ge2$ | $bZ^{2q}$ | $-Z^{3q}$ |
+| $2$ | $bZ^6$ | $-bZ^{10}$ |
+
+A single [boundary identity](exploration/scalar-bounds.md#one-boundary-formula-for-both-parities)
+explains the exceptional cancellation. For $3^r=tq^2$ the coefficient
+at $3q$ is congruent to $-t+4t^2q/3$. With $t=3$ this vanishes at every
+odd index. With $t=1$ it is $-1$ modulo three for $s\ge2$. At $s=1$
+the quadratic contribution instead cancels the linear one. The exact
+coefficient at degree nine is $173586$, a multiple of three.
+
+The independent test passed on 52,476 positive-degree coefficients
+across both signs and indices 1–15. The theorems cover every positive
+index. In particular the powers $27,81,243,\ldots$ occur as **second
+scalar exponents**. Whether a given power occurs as the first order
+$d(w)$ of a normalized Witt word remains a separate question. The next
+step is 05.3, where substitution and interaction of runs must be justified.
