@@ -130,6 +130,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.3a | 08.1d | [Small exclusions](WittCarryAtlas/Ternary/SecondExclusions.lean) | Proved |
 | 08.3b | 05.1, 06.1, 06.3 | [Error rows and zero tails](WittCarryAtlas/Ternary/ZeroTail.lean) | Proved |
 | 08.3c | 05.2, 08.1b, 08.3b | [Odd orders](WittCarryAtlas/Ternary/OddSeconds.lean) | Proved |
+| 08.3d | 06.1, 08.3a–c | [Tail threshold](WittCarryAtlas/Ternary/ZeroBounds.lean), [exact spectrum](WittCarryAtlas/Examples/SecondSpectrum.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2609,14 +2610,48 @@ Three signed base cases use kernel reduction of the scaled row trajectory at K =
 | OddSeconds | `WittCarryAtlas.Ternary.odd_second_word` | For every odd n ≥ 15, explicit signed witness with (n−11)/2 zeros. | `odd_seconds` | Proved |
 | OddSeconds | `WittCarryAtlas.Ternary.second_power_three` | All powers of three from 27 occur as second orders. | `odd_second_word` | Proved |
 
+### 08.3d · Sharp two-zero tail and complete spectrum
+
+In state R with $3d\le2e$ the first zero gives $(3d,\alpha)$ for B. At two zeros the higher error rows vanish below $(2j+5)d$ for every $j\ge2$. At $j=2$ the coefficient at $9d$ is exactly $\alpha$. Thus the strict tail test relative to s holds **iff** $s<7d$, sharpening the proposed sufficient bound $s\le5d$. A unit-ending tie has second order $(2g+1)d$ and sign $(-1)^{g-1}\alpha$ after $g\ge1$ zeros.
+
+Starting with unit b and appending `0b` a times gives a unit-ending tie of depth $2^{a+1}$ with signs $(-b,b)$. Every even order at least four is attained with either prescribed second sign and first depth a power of two. The all-zero and doubling families together give exactly the spectrum
+$$
+(\exists w,\ e(w)=n)\ \longleftrightarrow\
+(4\le n\ \land\ 2\mid n)\ \lor\ 15\le n.
+$$
+Both the natural-depth and extended-order formulations hold for arbitrary finite ternary words. Universal nonvanishing already excludes infinite second order. No safety or insertion hypothesis occurs.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.even_mark` | The aligned even rows carry the A sign under 3d ≤ 2e. | `stateR.invariants`, `row_zero_iff` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.zero_signed` | Under 3d ≤ 2e, one zero gives second order 3d and A sign. | `stateR.even_mark`, `error_shift_low`, `error_first` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.third_mark` | At e ≤ 2d, E₃ has first degree 3e with B sign. | `stateR.invariants`, `marks.B_sign` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.third_late` | At 5d < 3e, E₃ is negligible through 5d. | `stateR.third_mark`, `stateR.invariants` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.higher_low` | Under 3d ≤ 2e, E at j+2 vanishes below (2j+5)d for j ≥ 2. | `stateR.invariants`, `stateR.even_mark`, `triple_gap` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_keeps` | Both zeros preserve d and its sign under 3d ≤ 2e. | `zero_keeps`, `stateR.zero_signed` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_transfer` | Transfer a mark through degree (2j+5)d at j ≥ 2 across two zeros. | `error_shift_low`, `stateR.zero_signed` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_late` | Strict tail test holds at every s < 7d. | `stateR.higher_low`, `stateR.two_transfer` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_sharp` | After two zeros E₂ has the A sign at 9d. | `stateR.even_mark`, `stateR.two_transfer` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_late_iff` | For R and 3d ≤ 2e, strict tail test iff s < 7d. | `stateR.two_late`, `stateR.two_sharp` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_mark` | Combine the E₃ mark through 5d with the signed linear correction. | `zeroChange_first`, `error_zero`, `stateR.zero_signed` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.stateR.two_above` | At 5d < 3e, the two-zero second order is 5d with sign −α. | `stateR.two_mark`, `stateR.third_late` | Proved |
+| ZeroBounds | `WittCarryAtlas.Ternary.tied.zero_family` | Exact signed second progression from a unit-ending tie for every positive gap. | `stateR.two_above`, `stateR.two_late`, `zeroTail.iterate` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.doublingTie` | Start with b and append 0b repeatedly. | `List.append` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.doubling_pair` | Unit-ending tie of depth 2^(a+1), signs −b and b. | `stateC.initial`, `stateR.zero`, `stateC.opening` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.even_progression` | Explicit repeated-zero realization of odd multiples from three of each doubling depth. | `doubling_pair`, `tied.zero_family` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.even_second_word` | Every even n ≥ 4 with either second sign and a power-of-two first depth. | `Nat.exists_eq_two_pow_mul_odd`, `doubling_pair`, `even_progression` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.second_spectrum` | Exact criterion for occurrence of natural second depth n. | `second_allowed`, `odd_second_word`, `even_second_word` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.second_spectrum_e` | Equivalent criterion using e and a finite target n. | `second_spectrum`, `e_eq_natTrailingDegree` | Proved |
+| SecondSpectrum | `WittCarryAtlas.Examples.missing_seconds` | Missing positive second orders exactly 1,2,3,5,7,9,11,13. | `second_spectrum` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2058 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 897 public theorems and 212 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2060 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 916 public theorems and 213 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -7170,4 +7205,101 @@ WittCarryAtlas.Ternary.odd_second_word {n : ℕ} (hn : 15 ≤ n) (ho : Odd n) :
 
 WittCarryAtlas.Ternary.second_power_three {j : ℕ} (hj : 3 ≤ j) :
   WittCarryAtlas.Ternary.secondDepth (List.replicate ((3 ^ j - 11) / 2) 0) = 3 ^ j
+
+WittCarryAtlas.Ternary.stateR.even_mark {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) (k : ℕ) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.evenRows w k) (WittCarryAtlas.Ternary.depth w * 3 ^ k)
+    (WittCarryAtlas.Ternary.lowSign w)
+
+WittCarryAtlas.Ternary.stateR.zero_signed {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.secondDepth (w ++ [0]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondSign (w ++ [0]) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.stateR.third_mark {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w ≤ 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w 3) (3 * WittCarryAtlas.Ternary.secondDepth w)
+    (WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.stateR.third_late {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : 5 * WittCarryAtlas.Ternary.depth w < 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w 3) (5 * WittCarryAtlas.Ternary.depth w) 0
+
+WittCarryAtlas.Ternary.stateR.higher_low {w : List (ZMod 3)} {j i : ℕ} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) (hj : 2 ≤ j)
+  (hi : i < (2 * j + 5) * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w (j + 2)) i 0
+
+WittCarryAtlas.Ternary.stateR.two_keeps {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.stateR.two_transfer {w : List (ZMod 3)} {a : ZMod 3} {j i : ℕ}
+  (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) (hj : 2 ≤ j)
+  (hi : i ≤ (2 * j + 5) * WittCarryAtlas.Ternary.depth w)
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w (j + 2)) i a) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow (WittCarryAtlas.Ternary.twoZeros w) j) i a
+
+WittCarryAtlas.Ternary.stateR.two_late {w : List (ZMod 3)} {s : ℕ} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w)
+  (hs : s < 7 * WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.lateRows (WittCarryAtlas.Ternary.twoZeros w) s
+
+WittCarryAtlas.Ternary.stateR.two_sharp {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow (WittCarryAtlas.Ternary.twoZeros w) 2)
+    (9 * WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.lowSign w)
+
+WittCarryAtlas.Ternary.stateR.two_late_iff {w : List (ZMod 3)} {s : ℕ} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.lateRows (WittCarryAtlas.Ternary.twoZeros w) s ↔ s < 7 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.stateR.two_mark {w : List (ZMod 3)} {a : ZMod 3} {i : ℕ} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hy : 3 * WittCarryAtlas.Ternary.depth w ≤ 2 * WittCarryAtlas.Ternary.secondDepth w)
+  (hi : i ≤ 5 * WittCarryAtlas.Ternary.depth w)
+  (ht : WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w 3) i a) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow (WittCarryAtlas.Ternary.twoZeros w) 1) i
+    (a - if i = 5 * WittCarryAtlas.Ternary.depth w then WittCarryAtlas.Ternary.lowSign w else 0)
+
+WittCarryAtlas.Ternary.stateR.two_above {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : 5 * WittCarryAtlas.Ternary.depth w < 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.twoZeros w) = 5 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.twoZeros w) = -WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.tied.zero_family {w : List (ZMod 3)} (ht : WittCarryAtlas.Ternary.tied w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) (g : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap w (g + 1)) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap w (g + 1)) =
+        (2 * (g + 1) + 1) * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.gap w (g + 1)) =
+        (-1) ^ g * WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Examples.doublingTie (b : ZMod 3) : ℕ → List (ZMod 3)
+
+WittCarryAtlas.Examples.doubling_pair {b : ZMod 3} (hb : b ≠ 0) (a : ℕ) :
+  have v := WittCarryAtlas.Examples.doublingTie b a;
+  WittCarryAtlas.Ternary.unitEnd v ∧
+    WittCarryAtlas.Ternary.tied v ∧
+      WittCarryAtlas.Ternary.depth v = 2 ^ (a + 1) ∧
+        WittCarryAtlas.Ternary.lowSign v = -b ∧ WittCarryAtlas.Ternary.secondSign v = b
+
+WittCarryAtlas.Examples.even_progression {b : ZMod 3} (hb : b ≠ 0) (a g : ℕ) :
+  have z := WittCarryAtlas.Ternary.gap (WittCarryAtlas.Examples.doublingTie b a) (g + 1);
+  WittCarryAtlas.Ternary.depth z = 2 ^ (a + 1) ∧
+    WittCarryAtlas.Ternary.secondDepth z = (2 * (g + 1) + 1) * 2 ^ (a + 1) ∧
+      WittCarryAtlas.Ternary.secondSign z = (-1) ^ g * -b
+
+WittCarryAtlas.Examples.even_second_word {b : ZMod 3} {n : ℕ} (hn : 4 ≤ n) (he : 2 ∣ n) (hb : b ≠ 0) :
+  ∃ w,
+    WittCarryAtlas.Ternary.secondDepth w = n ∧
+      WittCarryAtlas.Ternary.secondSign w = b ∧ ∃ a, WittCarryAtlas.Ternary.depth w = 2 ^ (a + 1)
+
+WittCarryAtlas.Examples.second_spectrum (n : ℕ) :
+  (∃ w, WittCarryAtlas.Ternary.secondDepth w = n) ↔ 4 ≤ n ∧ 2 ∣ n ∨ 15 ≤ n
+
+WittCarryAtlas.Examples.second_spectrum_e (n : ℕ) : (∃ w, WittCarryAtlas.Witt.e w = ↑n) ↔ 4 ≤ n ∧ 2 ∣ n ∨ 15 ≤ n
+
+WittCarryAtlas.Examples.missing_seconds {n : ℕ} (hn : 0 < n) :
+  (¬∃ w, WittCarryAtlas.Ternary.secondDepth w = n) ↔ n ∈ [1, 2, 3, 5, 7, 9, 11, 13]
 ```

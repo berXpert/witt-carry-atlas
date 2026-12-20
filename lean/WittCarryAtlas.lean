@@ -119,3 +119,5 @@ import WittCarryAtlas.Examples.ScaleClassification
 import WittCarryAtlas.Ternary.SecondExclusions
 import WittCarryAtlas.Ternary.ZeroTail
 import WittCarryAtlas.Ternary.OddSeconds
+import WittCarryAtlas.Ternary.ZeroBounds
+import WittCarryAtlas.Examples.SecondSpectrum
