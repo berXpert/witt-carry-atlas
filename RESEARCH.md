@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–04f to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). The [05.1 handoff](exploration/05-1.md) proposes a formal bridge between the [difference row and the normalized residuals](exploration/residuals.md).
+The [discovery log](DISCOVERIES.md) connects milestones 01–05.1 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md) and [fifth](exploration/fifth-coordinate.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 

@@ -213,3 +213,93 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Witt.e_ne_top
 #print axioms WittCarryAtlas.Ternary.B_sibling_separation_word
 #print axioms WittCarryAtlas.Ternary.repeated_separation_word
+
+#print axioms WittCarryAtlas.Witt.row
+#print axioms WittCarryAtlas.Witt.wordRow
+#print axioms WittCarryAtlas.Witt.advance
+#print axioms WittCarryAtlas.Witt.shift_add_digit
+#print axioms WittCarryAtlas.Witt.suffix_append
+#print axioms WittCarryAtlas.Witt.row_zero
+#print axioms WittCarryAtlas.Witt.row_advance
+#print axioms WittCarryAtlas.Witt.ghost_shift
+#print axioms WittCarryAtlas.Witt.ghost_row_advance
+
+#print axioms WittCarryAtlas.Witt.integralInput
+#print axioms WittCarryAtlas.Witt.integral_padding
+#print axioms WittCarryAtlas.Witt.integralSuffix
+#print axioms WittCarryAtlas.Witt.integralSuffix_append
+#print axioms WittCarryAtlas.Witt.reduce_integralInput
+#print axioms WittCarryAtlas.Witt.reduce_integralSuffix
+#print axioms WittCarryAtlas.Witt.reduce_wordRow
+
+#print axioms WittCarryAtlas.Witt.rational
+#print axioms WittCarryAtlas.Witt.scaled
+#print axioms WittCarryAtlas.Witt.carryF
+#print axioms WittCarryAtlas.Witt.residual
+#print axioms WittCarryAtlas.Witt.normalized
+#print axioms WittCarryAtlas.Witt.scaled_mul
+#print axioms WittCarryAtlas.Witt.scaled_sub
+#print axioms WittCarryAtlas.Witt.normalized_shift
+#print axioms WittCarryAtlas.Witt.normalized_advance
+#print axioms WittCarryAtlas.Witt.normalized_zero
+#print axioms WittCarryAtlas.Witt.normalized_row_succ
+#print axioms WittCarryAtlas.Witt.normalized_row_one
+#print axioms WittCarryAtlas.Witt.residual_eq_sub
+#print axioms WittCarryAtlas.Witt.residual_head
+#print axioms WittCarryAtlas.Witt.residual_eq_suffix
+#print axioms WittCarryAtlas.Witt.normalized_empty
+#print axioms WittCarryAtlas.Witt.normalized_append
+
+#print axioms WittCarryAtlas.Witt.negligible
+#print axioms WittCarryAtlas.Witt.AgreeThrough
+#print axioms WittCarryAtlas.Witt.AgreeThrough.refl
+#print axioms WittCarryAtlas.Witt.AgreeThrough.symm
+#print axioms WittCarryAtlas.Witt.AgreeThrough.trans
+#print axioms WittCarryAtlas.Witt.AgreeThrough.mono
+#print axioms WittCarryAtlas.Witt.AgreeThrough.add
+#print axioms WittCarryAtlas.Witt.AgreeThrough.sub
+#print axioms WittCarryAtlas.Witt.AgreeThrough.neg
+#print axioms WittCarryAtlas.Witt.AgreeThrough.sum
+#print axioms WittCarryAtlas.Witt.negligible_int
+#print axioms WittCarryAtlas.Witt.LiftEq
+#print axioms WittCarryAtlas.Witt.LiftEq.refl
+#print axioms WittCarryAtlas.Witt.LiftEq.symm
+#print axioms WittCarryAtlas.Witt.LiftEq.trans
+#print axioms WittCarryAtlas.Witt.LiftEq.add
+#print axioms WittCarryAtlas.Witt.LiftEq.sub
+#print axioms WittCarryAtlas.Witt.LiftEq.sum
+#print axioms WittCarryAtlas.Witt.LiftEq.agree
+
+#print axioms WittCarryAtlas.Witt.reducePoly
+#print axioms WittCarryAtlas.Witt.reduce_eq_iff
+#print axioms WittCarryAtlas.Witt.pow_lift_dvd
+#print axioms WittCarryAtlas.Witt.scaled_pow_congr
+#print axioms WittCarryAtlas.Witt.carryF_congr
+#print axioms WittCarryAtlas.Witt.residual_congr
+#print axioms WittCarryAtlas.Witt.residual_integral
+#print axioms WittCarryAtlas.Witt.normalized_congr
+
+#print axioms WittCarryAtlas.Witt.carryRow
+#print axioms WittCarryAtlas.Witt.response_at_zero
+#print axioms WittCarryAtlas.Witt.carryRow_eq
+#print axioms WittCarryAtlas.Witt.carryRow_congr
+#print axioms WittCarryAtlas.Witt.carryRow_error
+#print axioms WittCarryAtlas.Witt.carryRow_advance
+
+#print axioms WittCarryAtlas.Ternary.differenceRow_append
+#print axioms WittCarryAtlas.Ternary.normalized_advance_zero
+#print axioms WittCarryAtlas.Ternary.reduce_row
+#print axioms WittCarryAtlas.Ternary.U_from_row
+
+#print axioms WittCarryAtlas.Witt.row_gap
+#print axioms WittCarryAtlas.Witt.integralSuffix_top
+#print axioms WittCarryAtlas.Witt.integralRow_top
+
+#print axioms WittCarryAtlas.Witt.discrepancy
+#print axioms WittCarryAtlas.Witt.wordRow_gap
+#print axioms WittCarryAtlas.Witt.wordRow_top
+#print axioms WittCarryAtlas.Witt.wordRow_coeff_zero
+#print axioms WittCarryAtlas.Witt.discrepancy_top
+#print axioms WittCarryAtlas.Witt.discrepancy_coeff_zero
+#print axioms WittCarryAtlas.Witt.wordRow_bounds
+#print axioms WittCarryAtlas.Witt.discrepancy_bounds

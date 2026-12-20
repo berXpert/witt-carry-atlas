@@ -1,6 +1,9 @@
 # Verification status
 
-**[04f is proved for all primes](#milestone-04f-results).** Every normalized
+**[05.1 is proved for all primes](#milestone-051-results).** Residuals
+of integral lifts, lift stability and the highest terms of the whole difference
+row are verified. The higher-coordinate order predictions remain open.
+[04f](#milestone-04f-results) covers the original pair. Every normalized
 word has nonzero $A,B$ and finite positive orders. [04e.1 and 04e.2](#milestone-04e-results) are proved. In 04e.3 Lean
 proves the coefficient symmetry from explicit predecessor conditions.
 Its extension to all qualifying words remains open. The earlier
@@ -32,6 +35,10 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 04e.2 | 01, 04e.1, 04a checker for example | [Repeated-digit predictor](WittCarryAtlas/Ternary/RepeatPredictor.lean) and [neither sign at 1110](WittCarryAtlas/Examples/NeitherSign.lean) | Proved for Witt words |
 | 04e.3 | 04c.3 coordinates, 04e.1–2 | [Sufficient predecessor conditions](WittCarryAtlas/Ternary/ZeroSymmetry.lean) | Conditional proof complete, general reachability open |
 | 04f | 01, 02a–b, integral ghosts, 04c–d for corollaries | [Highest terms and finite bounds](WittCarryAtlas/Witt/Nonvanishing.lean), [sibling laws](WittCarryAtlas/Ternary/FiniteSiblings.lean) | Proved for every prime, sibling laws for ternary words |
+| 05.1a | 02, 03a | Suffix and difference-row updates and integral ghost recurrence | Proved for all primes |
+| 05.1b | 05.1a, 04c difference coordinates for ternary projection | Exact normalized ghost and carry rows for actual lifts | Proved for all primes, explicit ternary projection |
+| 05.1c | 05.1b, mathlib prime divisibility | Changes of representatives and additive comparisons | Proved for all primes |
+| 05.1 extension | 04f, 05.1a | Highest terms and finite positive orders of all difference coordinates and two-step discrepancies | Proved for all primes |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -161,8 +168,8 @@ For a recurrence defined on every coordinate the corresponding goal is
 $F_p(x,t,n)=u_n(x,t)$ under its stated input hypotheses. A recurrence
 using integral lifts also needs integrality and independence of lift
 where applicable. Milestone 04a proves such a comparison for exact integral
-prefix certificates. It does not verify the Python implementation or its
-modular reduction strategy.
+prefix certificates. Milestone 05.1 proves the general change of lifts
+for the manuscript expressions. The Python implementation itself remains outside Lean.
 
 ## Milestone 03 results
 
@@ -776,7 +783,7 @@ choose $(x,j,u)=(X,X^3,X^6)$. Then $K=0$, $k=0$ and $c=1$.
 This is a counterexample for unrestricted suffixes only.
 
 **Dependency for later work.** A route via the [residual estimates](../ternary/divisibility/witt-divisibility.md#2-induction-before-an-exceptional-step)
-needs the integral lift comparison and scalar bounds of milestone 05,
+uses the lift comparison proved in 05.1 and still needs the scalar bounds of 05.2,
 plus a reachability and row agreement argument. At such a predecessor,
 the precise targets for the normalized ghost rows $\alpha_i$ are agreement of
 $\alpha_2$ with $\alpha_0(X^3)$ through $4m$ and of $\alpha_3$ with
@@ -872,8 +879,8 @@ $M=p^{n+1}$. The padded input for $w0$ is unchanged. Its later readout
 has strictly larger degree, so the top term survives subtraction in $B$.
 Thus both orders lie in explicit finite intervals. This gives a stopping
 bound for coefficient searches. An all-zero prefix below the bound still
-gives only a lower bound. Auxiliary coordinates and polynomial differences
-retain the general extended-order interpretation.
+gives only a lower bound. The 05.1 extension below handles the higher
+coordinates and two-step discrepancies. General polynomials retain extended orders.
 
 In the table, **Top** refers to [the integral argument](../exploration/nonvanishing.md#integral-proof)
 and **Word** to [its consequences](../exploration/nonvanishing.md#consequences-for-a-word).
@@ -911,18 +918,202 @@ on higher coordinates at gap two. These deductions and the universal
 reachability questions are outside the Lean audit. No general-prime
 obligation remains for 04f.
 
+## Milestone 05.1 results
+
+**Verified at every prime.** The [assignment](../exploration/05-1.md)
+and [derivation](../exploration/residuals.md) use the same increasing
+coordinate order as 02. Write $S$ for dropping the first coordinate, $V$
+for Verschiebung, $[b]$ for Teichmüller and $g_j$ for ghost component $j$.
+All integer words below have an exact initial 1 followed by the listed
+integers and infinite zero padding. Digit lifts need not be canonical.
+
+### 05.1a · Appending any digit
+
+For any commutative coefficient ring let $y$ be any suffix, $A=y_0$,
+$r=y-Vy$, $y'=S(y+[b])$, $r'=y'-Vy'$ and $\Delta_j=(A+b)^{p^j}-b^{p^j}$.
+[Residual](WittCarryAtlas/Witt/Residual.lean) proves
+$$
+r'=Sr+S([A]+[b])+[A+b]-[b],\qquad
+p g_j(r')=g_{j+1}(r)-\Delta_{j+1}+p\Delta_j.
+$$
+Here $Sr$ means $S(r)$ and the shift drops exactly one coordinate.
+The decomposition $y=[A]+V(Sy)$ and injectivity of $V$ justify the shift
+calculation. No additivity of $S$ or ghost injectivity is required.
+[IntegralWord](WittCarryAtlas/Witt/IntegralWord.lean) transports the padded
+input, suffix and row to the existing field experiment by reduction.
+
+### 05.1b · Exact normalized residuals
+
+[Normalized](WittCarryAtlas/Witt/Normalized.lean) uses $\mathbb Q[X]$.
+Set $P_j(t)=t^{p^j}/p^j$, $F_j(b,t)=P_j(b+t)-P_j(b)$,
+$f_{b,j}=F_{j+1}-F_j$ and $\sigma_j(y)=g_j(y)/p^j$.
+For an integral Witt input $x$, let $Y=x+[X]$, $U_i=Y_i-x_i$. Then
+$$
+R_j=P_{n+j}(X)-\sum_{i<n}F_{n+j-i}(x_i,U_i)
+=\sigma_j(S^nY)-\sigma_j(S^nx).
+$$
+In particular $R_0=U_n$ with no padding assumption. With $n$ the word
+length plus one, $S^nx=0$ and $y=S^nY$. The [manuscript rows](WittCarryAtlas/Witt/CarryRows.lean)
+satisfy $a_0=R_0$, $a_{j+1}=R_{j+1}-R_j$, $a_j=\sigma_j(r)$ and
+$$
+a'_j=a_{j+1}-f_{b,j}(A),\qquad a_0=A,\qquad
+a_1=y_1-y_0+A^p/p.
+$$
+Initially $a_j=f_{0,j}(X)-f_{1,j}(X)$ for every $j\ge0$.
+At $p=3$ the [index-zero formula](WittCarryAtlas/Ternary/Residual.lean)
+is $B-bA^2+(1-b^2)A$, with $B=r_1$. It gives $A+B$ at zero and
+$B-bA^2$ at either sign, over the integral lifts and after reduction.
+
+### 05.1c · Representatives and precision
+
+[LiftAgreement](WittCarryAtlas/Witt/LiftAgreement.lean) defines agreement
+through **inclusive** degree $N$ by requiring each coefficient difference
+$q$ to satisfy $dq=pa$ for some $a\in\mathbb Z$, $d\in\mathbb N$ with
+$p\nmid d$. This is membership in the additive subgroup $p\mathbb Z_{(p)}$.
+The compared rational coefficients themselves can have any denominator.
+A negligible difference $p$ becomes $1$ upon multiplication by $1/p$.
+There is no unrestricted multiplication rule for classes.
+
+[LiftStability](WittCarryAtlas/Witt/LiftStability.lean) proves that
+$u\equiv v\bmod p$ in integral polynomials implies
+$p^{j+1}\mid u^{p^j}-v^{p^j}$. Compatible replacements thus change
+divided powers, $F_j$, $R_j$, $a_j$ and normalized ghosts by elements of
+$p\mathbb Z[X]$ (`LiftEq`), which give agreement at every cutoff.
+For the first residual this proves integrality and identifies the reduction.
+Higher normalized ghosts need not be integral.
+
+With the same arrays of representatives $x,u$ at cuts $n,n+1$, the
+exact error in the update is $R_0-u_n$ at $j=0$ and zero at $j>0$.
+For example, replacing just the genuine $u_n$ by $u_n+p$ gives error
+$-p$ at zero. This explains the need for a congruence when lifts vary.
+`carryRow_congr` handles changing the arrays independently.
+
+### Additional theorem · Highest terms of the entire row
+
+[RowDegree](WittCarryAtlas/Witt/RowDegree.lean) works over the integers.
+If every suffix coordinate has natural degree at most $p^{n+i}-1$, the
+difference $r_j-y_j$ has natural degree at most $p^{n+j}-p$. Above this
+bound only the diagonal ghost term survives. The proof cancels $p^j$
+over the integers. Applying 04f to the padded suffix and reducing gives
+[RowNonvanishing](WittCarryAtlas/Witt/RowNonvanishing.lean).
+
+For every normalized word set $n=\operatorname{length}(w)+1$, $N_j=p^{n+j}-1$ and $D_j=r_{j+2}-r_j^p$.
+Then $r_j$ and $D_j$ have highest terms $-X^{N_j}$ and $-X^{N_{j+2}}$,
+respectively. Their constant terms vanish. Both are nonzero with orders
+between 1 and their respective degrees. The result includes empty words
+and $p=2$. At $p=3$, `wordRow` is definitionally `Ternary.differenceRow`.
+It supplies finite ceilings for the higher discrepancies. The observed
+first terms, including [the fifth and sixth coordinates](../exploration/fifth-coordinate.md),
+remain separate from these results. The scalar estimates of
+05.2, reachability questions and the run law remain outside this proof.
+
+### Declaration map
+
+The source keys refer to [the arbitrary digit update](../exploration/residuals.md#an-integral-update-for-any-digit)
+(Update), [the original residuals](../exploration/residuals.md#connection-to-the-original-residuals)
+(Lift and Rows), [coefficient comparison](../ternary/cancellation/cancellation.md#carry-rows-for-the-general-proof)
+(Agreement) and [the all-coordinate proof](../exploration/residuals.md#all-coordinates-of-the-difference-row-have-a-fixed-highest-term)
+(Top). All results below are complete under their stated hypotheses.
+No additional proof obligations remain in 05.1.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Update | `WittCarryAtlas.Witt.row` | Difference $y-Vy$ | `verschiebung` | Defined and audited |
+| Update | `WittCarryAtlas.Witt.wordRow` | General prime, normalized difference row | `row`, `input`, `shift` | Defined and audited |
+| Update | `WittCarryAtlas.Witt.advance` | Append at current head, then shift | `teichmuller`, `shift` | Defined and audited |
+| Update | `WittCarryAtlas.Witt.shift_add_digit` | Any readout $n$, a digit shifted to $n$ updates its suffix | `coeff_add_verschiebung_iterate` | Proved for Witt vectors |
+| Update | `WittCarryAtlas.Witt.suffix_append` | Every field word and digit, $y'=S(y+[b])$ | `input_append_digit`, `shift_add_digit` | Proved for Witt vectors |
+| Update | `WittCarryAtlas.Witt.row_zero` | Any suffix, $r_0=y_0$ | `add_coeff_zero` | Proved for Witt vectors |
+| Update | `WittCarryAtlas.Witt.row_advance` | Any commutative ring, exact arbitrary digit vector formula above | `v_shift`, `verschiebung_injective`, `row_zero` | Proved for Witt vectors |
+| Update | `WittCarryAtlas.Witt.ghost_shift` | Any ring, $p g_j(Sy)=g_{j+1}(y)-y_0^{p^{j+1}}$ | `v_shift`, `ghostComponent_verschiebung` | Proved for Witt vectors |
+| Update | `WittCarryAtlas.Witt.ghost_row_advance` | Any commutative ring, denominator-free recurrence for all $j$ | `row_advance`, `ghost_shift` | Proved for Witt vectors |
+| Lift | `WittCarryAtlas.Witt.integralInput` | Exact 1, integer digits, zero padding | `WittVector.mk` | Defined and audited |
+| Lift | `WittCarryAtlas.Witt.integral_padding` | All coordinates at or past the readout vanish | `integralInput` | Proved for integral words |
+| Lift | `WittCarryAtlas.Witt.integralSuffix` | Shift the genuine integral sum to the readout | `integralInput`, `shift` | Defined and audited |
+| Lift | `WittCarryAtlas.Witt.integralSuffix_append` | Any integer digit, suffix update over the integers | `shift_add_digit`, `coeff_add_of_disjoint` | Proved for integral words |
+| Lift | `WittCarryAtlas.Witt.reduce_integralInput` | Reduction gives the field input for the reduced list | `integralInput`, `input` | Proved for integral words |
+| Lift | `WittCarryAtlas.Witt.reduce_integralSuffix` | Reduction commutes with the suffix construction | `reduce_integralInput`, `map_teichmuller` | Proved for integral words |
+| Lift | `WittCarryAtlas.Witt.reduce_wordRow` | Reduction of the difference gives the actual field row | `reduce_integralSuffix`, `map_verschiebung` | Proved for integral words |
+| Rows | `WittCarryAtlas.Witt.rational` | Inclusion of integer polynomials into rational polynomials | `mapRingHom` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.scaled` | Divide an integer polynomial by $p^j$ in rational coefficients | `rational` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.carryF` | Divided difference $F_j$ on integer polynomials | `scaled` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.residual` | Expression $R_j$ for arbitrary digit and response arrays | `carryF`, `scaled` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.normalized` | Normalized ghost $\sigma_j$ | `scaled`, `ghostComponent` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.scaled_mul` | An extra factor $p$ cancels one normalization step | `scaled` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.scaled_sub` | Normalization preserves subtraction | `scaled` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_shift` | $\sigma_j(Sy)=\sigma_{j+1}(y)-P_{j+1}(y_0)$ | `ghost_shift`, `scaled_mul`, `scaled_sub` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_advance` | Every integral suffix and digit, $a'_j=a_{j+1}-f_{b,j}(A)$ | `ghost_row_advance`, `scaled_mul` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_zero` | $\sigma_0(y)=y_0$ in rational polynomials | `ghostComponent_apply` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_row_succ` | $\sigma_{j+1}(r)=\sigma_{j+1}(y)-\sigma_j(y)$ | `ghostComponent_verschiebung`, `scaled_mul` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_row_one` | $\sigma_1(r)=y_1-y_0+P_1(y_0)$ | `normalized_shift`, `normalized_row_succ` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.residual_eq_sub` | Actual lifts, arbitrary cut, $R_j$ is a difference of suffix ghosts | `split_ghost`, `scaled_sub` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.residual_head` | Actual lifts, $R_0=U_n$ for any input | `residual_eq_sub`, `normalized_zero` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.residual_eq_suffix` | Integer word at readout $n$, $R_j=\sigma_j(y)$ | `residual_eq_sub`, `integral_padding` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_empty` | All initial rows $f_{0,j}(X)-f_{1,j}(X)$ | `normalized_advance`, `normalized_row_succ` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.normalized_append` | All integer word extensions, exact normalized update | `integralSuffix_append`, `normalized_advance` | Proved over integral lifts |
+| Agreement | `WittCarryAtlas.Witt.negligible` | Prime $p$, additive subgroup $p\mathbb Z_{(p)}$ | `AddSubgroup`, `Nat.Prime.dvd_mul` | Defined and audited |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough` | Inclusive cutoff $N$ for two rational polynomials | `negligible` | Defined and audited |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.refl` | Every polynomial agrees with itself | `zero_mem` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.symm` | Reverse comparison | `neg_mem` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.trans` | Compose comparisons at one cutoff | `add_mem` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.mono` | Restrict to $M\le N$ | `AgreeThrough` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.add` | Add two comparisons | `add_mem`, `coeff_add` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.sub` | Subtract two comparisons | `sub_mem`, `coeff_sub` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.neg` | Negate both operands | `AgreeThrough.sub` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.AgreeThrough.sum` | Sum comparisons over any finite index set | `sum_mem`, `finsetSum_coeff` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.negligible_int` | An integer is negligible iff its reduction vanishes | `ZMod.intCast_zmod_eq_zero_iff_dvd` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq` | Global difference belongs to $p\mathbb Z[X]$ | `rational` | Defined and audited |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.refl` | Zero difference | `LiftEq` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.symm` | Negate the witness | `LiftEq` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.trans` | Compose via addition of witnesses | `LiftEq` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.add` | Add two exact lift comparisons | `LiftEq` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.sub` | Subtract exact lift comparisons | `LiftEq` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.sum` | Finite sum of exact lift comparisons | `Finset.induction_on` | Proved for polynomials |
+| Agreement | `WittCarryAtlas.Witt.LiftEq.agree` | Every global comparison implies agreement through any $N$ | `negligible_int`, `coeff_map` | Proved for polynomials |
+| Lift | `WittCarryAtlas.Witt.reducePoly` | Coefficient reduction to the prime field | `mapRingHom` | Defined and audited |
+| Lift | `WittCarryAtlas.Witt.reduce_eq_iff` | Equal reductions iff $p$ divides the polynomial difference | `C_dvd_iff_dvd_coeff` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.pow_lift_dvd` | Any commutative ring, $p$ divides the difference implies $p^{j+1}$ divides the difference of $p^j$ powers | `Nat.Prime.dvd_add_pow_sub_pow_of_dvd` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.scaled_pow_congr` | Congruent lifts give globally equivalent divided powers | `pow_lift_dvd`, `reduce_eq_iff` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.carryF_congr` | Both arguments may vary by multiples of $p$ | `scaled_pow_congr`, `LiftEq.sub` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.residual_congr` | Compatible representatives below $n$, any $j$ | `carryF_congr`, `LiftEq.sum` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.residual_integral` | Correct lifts below $n$ give integral $R_0$ reducing to the actual response | `residual_congr`, `residual_head`, `map_response` | Proved for integral lifts |
+| Lift | `WittCarryAtlas.Witt.normalized_congr` | Compatible coordinates through $j$ give equivalent normalized ghosts at $j$ | `normalized_shift`, `scaled_pow_congr` | Proved for integral lifts |
+| Rows | `WittCarryAtlas.Witt.carryRow` | First residual and consecutive residual differences | `residual` | Defined and audited |
+| Rows | `WittCarryAtlas.Witt.response_at_zero` | Any commutative ring, $U_0=t$ | `add_coeff_zero` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.carryRow_eq` | Every integer word, $a_j=\sigma_j(r)$ | `residual_eq_suffix`, `normalized_row_succ`, `row_zero` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.carryRow_congr` | Independent compatible input and response lifts below $n$ | `residual_congr`, `LiftEq.sub` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.carryRow_error` | Arbitrary consistent arrays, exact correction only at $j=0$ | `extend_prefix`, `carryRow` | Proved over integral lifts |
+| Rows | `WittCarryAtlas.Witt.carryRow_advance` | Input lifts below $n$, response lifts through $n$, update modulo $p\mathbb Z[X]$ | `carryRow_error`, `residual_integral`, `reduce_eq_iff` | Proved over integral lifts |
+| Update | `WittCarryAtlas.Ternary.differenceRow_append` | Word and any digit, vector formula for the existing row | `suffix_append`, `row_advance`, `U_eq_coeff` | Proved for ternary Witt vectors |
+| Update | `WittCarryAtlas.Ternary.normalized_advance_zero` | Any integral suffix and polynomial digit, normalized index zero | `advance_head`, `normalized_zero` | Proved for ternary Witt vectors |
+| Update | `WittCarryAtlas.Ternary.reduce_row` | Integral row reduces to the original ternary differenceRow | `reduce_wordRow` | Proved for ternary Witt vectors |
+| Update | `WittCarryAtlas.Ternary.U_from_row` | Any ternary word and digit, $B-bA^2+(1-b^2)A$ | `advance_head`, `suffix_append`, `differenceRow_head` | Proved for ternary Witt vectors |
+| Top | `WittCarryAtlas.Witt.row_gap` | Any integral suffix with the displayed degree bounds, $\deg(r_j-y_j)\le p^{n+j}-p$ | `diagonal`, `v_bound` | Proved over integral lifts |
+| Top | `WittCarryAtlas.Witt.integralSuffix_top` | Integer word, $y_j$ ends in $-X^{N_j}$ | `integral_response_top`, `integral_padding` | Proved over integral lifts |
+| Top | `WittCarryAtlas.Witt.integralRow_top` | Integer word, $r_j$ ends in $-X^{N_j}$ | `row_gap`, `integralSuffix_top` | Proved over integral lifts |
+| Top | `WittCarryAtlas.Witt.discrepancy` | All primes, $D_j=r_{j+2}-r_j^p$ | `wordRow` | Defined and audited |
+| Top | `WittCarryAtlas.Witt.wordRow_gap` | Field word, $\deg(r_j-y_j)\le p^{n+j}-p$ | `row_gap`, `reduce_wordRow`, `reduce_integralSuffix` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.wordRow_top` | Field word, highest term $-X^{N_j}$ | `integralRow_top`, `reduce_wordRow` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.wordRow_coeff_zero` | Every difference coordinate vanishes at zero | `response_coeff_zero`, `input_padding`, `map_verschiebung` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.discrepancy_top` | Highest term of $D_j$ is $-X^{N_{j+2}}$ | `wordRow_top`, `natDegree_pow` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.discrepancy_coeff_zero` | $D_j(0)=0$ | `wordRow_coeff_zero` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.wordRow_bounds` | $r_j\ne0$, $1\le o(r_j)\le N_j$ | `wordRow_top`, `wordRow_coeff_zero` | Proved for Witt words |
+| Top | `WittCarryAtlas.Witt.discrepancy_bounds` | $D_j\ne0$, $1\le o(D_j)\le N_{j+2}$ | `discrepancy_top`, `discrepancy_coeff_zero` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (1957 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 161 public theorems and 18 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (1966 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 226 public theorems and 34 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
-| `python3 exploration/block_identity.py` with SymPy | Both signs passed through weights 21 and 27, including the separate expansions for $G$ and $D-H$. |
+| `python3 exploration/block_identity.py` with SymPy | Both signs passed through weights 21, 27 and 54. |
+| `python3 exploration/row_checks.py` | Full-degree checks at primes 2, 3 and 5 passed for 216 coordinates, 32 discrepancies and 203 digit updates. |
+| [Fifth-coordinate tests](../exploration/fifth-coordinate.md#reproduce-the-checks) | Python reference on 20 words, GMP comparisons, 960 selected and 80 extra descents, and 214 sixth-coordinate probes passed. Finite evidence only. |
 | [Research checks](../CHECKS.md#fourth-coordinate-and-consecutive-zeros) | All 960 fourth-coordinate and four-zero tests passed. Regenerating `descending.csv` reproduced every byte. |
 
 ## Exact signatures
@@ -1657,4 +1848,326 @@ WittCarryAtlas.Ternary.repeated_separation_word (w : List (ZMod 3)) :
   have k := min (8 * n) (2 * m);
   have f := WittCarryAtlas.Witt.A (w ++ [1, 1]) - WittCarryAtlas.Witt.A (w ++ [2, 2]);
   WittCarryAtlas.HasOrder f k ∧ f.coeff k = if m = 4 * n then -1 else 1
+
+WittCarryAtlas.Witt.row.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R) :
+  WittVector p R
+
+WittCarryAtlas.Witt.wordRow {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) : WittVector p (Polynomial (ZMod p))
+
+WittCarryAtlas.Witt.advance.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R)
+  (b : R) : WittVector p R
+
+WittCarryAtlas.Witt.shift_add_digit.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R)
+  (n : ℕ) (b : R) :
+  (y + (⇑WittVector.verschiebung)^[n] ((WittVector.teichmuller p) b)).shift (n + 1) =
+    WittCarryAtlas.Witt.advance (y.shift n) b
+
+WittCarryAtlas.Witt.suffix_append {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (b : ZMod p) :
+  (WittCarryAtlas.Witt.input (w ++ [b]) + (WittVector.teichmuller p) Polynomial.X).shift ((w ++ [b]).length + 1) =
+    WittCarryAtlas.Witt.advance
+      ((WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).shift (w.length + 1)) (Polynomial.C b)
+
+WittCarryAtlas.Witt.row_zero.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R) :
+  (WittCarryAtlas.Witt.row y).coeff 0 = y.coeff 0
+
+WittCarryAtlas.Witt.row_advance.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R)
+  (b : R) :
+  WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.advance y b) =
+    (WittCarryAtlas.Witt.row y).shift 1 +
+          ((WittVector.teichmuller p) (y.coeff 0) + (WittVector.teichmuller p) b).shift 1 +
+        (WittVector.teichmuller p) (y.coeff 0 + b) -
+      (WittVector.teichmuller p) b
+
+WittCarryAtlas.Witt.ghost_shift.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (y : WittVector p R)
+  (j : ℕ) :
+  ↑p * (WittVector.ghostComponent j) (y.shift 1) = (WittVector.ghostComponent (j + 1)) y - y.coeff 0 ^ p ^ (j + 1)
+
+WittCarryAtlas.Witt.ghost_row_advance.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R]
+  (y : WittVector p R) (b : R) (j : ℕ) :
+  ↑p * (WittVector.ghostComponent j) (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.advance y b)) =
+    (WittVector.ghostComponent (j + 1)) (WittCarryAtlas.Witt.row y) -
+        ((y.coeff 0 + b) ^ p ^ (j + 1) - b ^ p ^ (j + 1)) +
+      ↑p * ((y.coeff 0 + b) ^ p ^ j - b ^ p ^ j)
+
+WittCarryAtlas.Witt.integralInput (p : ℕ) (w : List ℤ) : WittVector p (Polynomial ℤ)
+
+WittCarryAtlas.Witt.integral_padding (p : ℕ) (w : List ℤ) {i : ℕ} (hi : w.length + 1 ≤ i) :
+  (WittCarryAtlas.Witt.integralInput p w).coeff i = 0
+
+WittCarryAtlas.Witt.integralSuffix (p : ℕ) [Fact (Nat.Prime p)] (w : List ℤ) : WittVector p (Polynomial ℤ)
+
+WittCarryAtlas.Witt.integralSuffix_append {p : ℕ} [Fact (Nat.Prime p)] (w : List ℤ) (b : ℤ) :
+  WittCarryAtlas.Witt.integralSuffix p (w ++ [b]) =
+    WittCarryAtlas.Witt.advance (WittCarryAtlas.Witt.integralSuffix p w) (Polynomial.C b)
+
+WittCarryAtlas.Witt.reduce_integralInput {p : ℕ} [Fact (Nat.Prime p)] (w : List ℤ) :
+  (WittVector.map (Polynomial.mapRingHom (Int.castRingHom (ZMod p)))) (WittCarryAtlas.Witt.integralInput p w) =
+    WittCarryAtlas.Witt.input (List.map (⇑(Int.castRingHom (ZMod p))) w)
+
+WittCarryAtlas.Witt.reduce_integralSuffix {p : ℕ} [Fact (Nat.Prime p)] (w : List ℤ) :
+  (WittVector.map (Polynomial.mapRingHom (Int.castRingHom (ZMod p)))) (WittCarryAtlas.Witt.integralSuffix p w) =
+    (WittCarryAtlas.Witt.input (List.map (⇑(Int.castRingHom (ZMod p))) w) +
+          (WittVector.teichmuller p) Polynomial.X).shift
+      (w.length + 1)
+
+WittCarryAtlas.Witt.reduce_wordRow {p : ℕ} [Fact (Nat.Prime p)] (v : List ℤ) :
+  (WittVector.map (Polynomial.mapRingHom (Int.castRingHom (ZMod p))))
+      (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p v)) =
+    WittCarryAtlas.Witt.wordRow (List.map (⇑(Int.castRingHom (ZMod p))) v)
+
+WittCarryAtlas.Witt.rational : Polynomial ℤ →+* Polynomial ℚ
+
+WittCarryAtlas.Witt.scaled (p j : ℕ) (f : Polynomial ℤ) : Polynomial ℚ
+
+WittCarryAtlas.Witt.carryF (p j : ℕ) (b z : Polynomial ℤ) : Polynomial ℚ
+
+WittCarryAtlas.Witt.residual (p n j : ℕ) (x u : ℕ → Polynomial ℤ) : Polynomial ℚ
+
+WittCarryAtlas.Witt.normalized {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) (j : ℕ) :
+  Polynomial ℚ
+
+WittCarryAtlas.Witt.scaled_mul {p : ℕ} [hp : Fact (Nat.Prime p)] (j : ℕ) (f : Polynomial ℤ) :
+  WittCarryAtlas.Witt.scaled p (j + 1) (↑p * f) = WittCarryAtlas.Witt.scaled p j f
+
+WittCarryAtlas.Witt.scaled_sub {p : ℕ} (j : ℕ) (f g : Polynomial ℤ) :
+  WittCarryAtlas.Witt.scaled p j (f - g) = WittCarryAtlas.Witt.scaled p j f - WittCarryAtlas.Witt.scaled p j g
+
+WittCarryAtlas.Witt.normalized_shift {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) (j : ℕ) :
+  WittCarryAtlas.Witt.normalized (y.shift 1) j =
+    WittCarryAtlas.Witt.normalized y (j + 1) - WittCarryAtlas.Witt.scaled p (j + 1) (y.coeff 0 ^ p ^ (j + 1))
+
+WittCarryAtlas.Witt.normalized_advance {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ))
+  (b : Polynomial ℤ) (j : ℕ) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.advance y b)) j =
+    WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row y) (j + 1) -
+        WittCarryAtlas.Witt.carryF p (j + 1) b (y.coeff 0) +
+      WittCarryAtlas.Witt.carryF p j b (y.coeff 0)
+
+WittCarryAtlas.Witt.normalized_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) :
+  WittCarryAtlas.Witt.normalized y 0 = WittCarryAtlas.Witt.rational (y.coeff 0)
+
+WittCarryAtlas.Witt.normalized_row_succ {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) (j : ℕ) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row y) (j + 1) =
+    WittCarryAtlas.Witt.normalized y (j + 1) - WittCarryAtlas.Witt.normalized y j
+
+WittCarryAtlas.Witt.normalized_row_one {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row y) 1 =
+    WittCarryAtlas.Witt.rational (y.coeff 1 - y.coeff 0) + WittCarryAtlas.Witt.scaled p 1 (y.coeff 0 ^ p)
+
+WittCarryAtlas.Witt.residual_eq_sub {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n j : ℕ) :
+  WittCarryAtlas.Witt.residual p n j x.coeff (WittCarryAtlas.Witt.response x Polynomial.X) =
+    WittCarryAtlas.Witt.normalized ((x + (WittVector.teichmuller p) Polynomial.X).shift n) j -
+      WittCarryAtlas.Witt.normalized (x.shift n) j
+
+WittCarryAtlas.Witt.residual_head {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n : ℕ) :
+  WittCarryAtlas.Witt.residual p n 0 x.coeff (WittCarryAtlas.Witt.response x Polynomial.X) =
+    WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.response x Polynomial.X n)
+
+WittCarryAtlas.Witt.residual_eq_suffix {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List ℤ) (j : ℕ) :
+  WittCarryAtlas.Witt.residual p (w.length + 1) j (WittCarryAtlas.Witt.integralInput p w).coeff
+      (WittCarryAtlas.Witt.response (WittCarryAtlas.Witt.integralInput p w) Polynomial.X) =
+    WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.integralSuffix p w) j
+
+WittCarryAtlas.Witt.normalized_empty {p : ℕ} [hp : Fact (Nat.Prime p)] (j : ℕ) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p [])) j =
+    WittCarryAtlas.Witt.carryF p (j + 1) 0 Polynomial.X - WittCarryAtlas.Witt.carryF p j 0 Polynomial.X -
+      (WittCarryAtlas.Witt.carryF p (j + 1) 1 Polynomial.X - WittCarryAtlas.Witt.carryF p j 1 Polynomial.X)
+
+WittCarryAtlas.Witt.normalized_append {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List ℤ) (b : ℤ) (j : ℕ) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p (w ++ [b]))) j =
+    WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p w)) (j + 1) -
+        WittCarryAtlas.Witt.carryF p (j + 1) (Polynomial.C b) ((WittCarryAtlas.Witt.integralSuffix p w).coeff 0) +
+      WittCarryAtlas.Witt.carryF p j (Polynomial.C b) ((WittCarryAtlas.Witt.integralSuffix p w).coeff 0)
+
+WittCarryAtlas.Witt.negligible (p : ℕ) [h : Fact (Nat.Prime p)] : AddSubgroup ℚ
+
+WittCarryAtlas.Witt.AgreeThrough (p N : ℕ) [Fact (Nat.Prime p)] (f g : Polynomial ℚ) : Prop
+
+WittCarryAtlas.Witt.AgreeThrough.refl (p N : ℕ) [Fact (Nat.Prime p)] (f : Polynomial ℚ) :
+  WittCarryAtlas.Witt.AgreeThrough p N f f
+
+WittCarryAtlas.Witt.AgreeThrough.symm {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {f g : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) : WittCarryAtlas.Witt.AgreeThrough p N g f
+
+WittCarryAtlas.Witt.AgreeThrough.trans {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {f g h : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (b : WittCarryAtlas.Witt.AgreeThrough p N g h) :
+  WittCarryAtlas.Witt.AgreeThrough p N f h
+
+WittCarryAtlas.Witt.AgreeThrough.mono {p : ℕ} [hp : Fact (Nat.Prime p)] {N M : ℕ} {f g : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (hm : M ≤ N) : WittCarryAtlas.Witt.AgreeThrough p M f g
+
+WittCarryAtlas.Witt.AgreeThrough.add {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {f g h k : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (b : WittCarryAtlas.Witt.AgreeThrough p N h k) :
+  WittCarryAtlas.Witt.AgreeThrough p N (f + h) (g + k)
+
+WittCarryAtlas.Witt.AgreeThrough.sub {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {f g h k : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) (b : WittCarryAtlas.Witt.AgreeThrough p N h k) :
+  WittCarryAtlas.Witt.AgreeThrough p N (f - h) (g - k)
+
+WittCarryAtlas.Witt.AgreeThrough.neg {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {f g : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.AgreeThrough p N f g) : WittCarryAtlas.Witt.AgreeThrough p N (-f) (-g)
+
+WittCarryAtlas.Witt.AgreeThrough.sum.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] {N : ℕ} {ι : Type u_1} (s : Finset ι)
+  {u v : ι → Polynomial ℚ} (a : ∀ i ∈ s, WittCarryAtlas.Witt.AgreeThrough p N (u i) (v i)) :
+  WittCarryAtlas.Witt.AgreeThrough p N (∑ i ∈ s, u i) (∑ i ∈ s, v i)
+
+WittCarryAtlas.Witt.negligible_int {p : ℕ} [hp : Fact (Nat.Prime p)] (a : ℤ) :
+  ↑a ∈ WittCarryAtlas.Witt.negligible p ↔ ↑a = 0
+
+WittCarryAtlas.Witt.LiftEq (p : ℕ) (f g : Polynomial ℚ) : Prop
+
+WittCarryAtlas.Witt.LiftEq.refl (p : ℕ) (f : Polynomial ℚ) : WittCarryAtlas.Witt.LiftEq p f f
+
+WittCarryAtlas.Witt.LiftEq.symm {p : ℕ} {f g : Polynomial ℚ} (a : WittCarryAtlas.Witt.LiftEq p f g) :
+  WittCarryAtlas.Witt.LiftEq p g f
+
+WittCarryAtlas.Witt.LiftEq.trans {p : ℕ} {f g h : Polynomial ℚ} (a : WittCarryAtlas.Witt.LiftEq p f g)
+  (b : WittCarryAtlas.Witt.LiftEq p g h) : WittCarryAtlas.Witt.LiftEq p f h
+
+WittCarryAtlas.Witt.LiftEq.add {p : ℕ} {f g h k : Polynomial ℚ} (a : WittCarryAtlas.Witt.LiftEq p f g)
+  (b : WittCarryAtlas.Witt.LiftEq p h k) : WittCarryAtlas.Witt.LiftEq p (f + h) (g + k)
+
+WittCarryAtlas.Witt.LiftEq.sub {p : ℕ} {f g h k : Polynomial ℚ} (a : WittCarryAtlas.Witt.LiftEq p f g)
+  (b : WittCarryAtlas.Witt.LiftEq p h k) : WittCarryAtlas.Witt.LiftEq p (f - h) (g - k)
+
+WittCarryAtlas.Witt.LiftEq.sum.{u_1} {p : ℕ} {ι : Type u_1} (s : Finset ι) {u v : ι → Polynomial ℚ}
+  (a : ∀ i ∈ s, WittCarryAtlas.Witt.LiftEq p (u i) (v i)) : WittCarryAtlas.Witt.LiftEq p (∑ i ∈ s, u i) (∑ i ∈ s, v i)
+
+WittCarryAtlas.Witt.LiftEq.agree {p : ℕ} [hp : Fact (Nat.Prime p)] {f g : Polynomial ℚ}
+  (a : WittCarryAtlas.Witt.LiftEq p f g) (N : ℕ) : WittCarryAtlas.Witt.AgreeThrough p N f g
+
+WittCarryAtlas.Witt.reducePoly (p : ℕ) : Polynomial ℤ →+* Polynomial (ZMod p)
+
+WittCarryAtlas.Witt.reduce_eq_iff {p : ℕ} {u v : Polynomial ℤ} :
+  (WittCarryAtlas.Witt.reducePoly p) u = (WittCarryAtlas.Witt.reducePoly p) v ↔ ↑p ∣ u - v
+
+WittCarryAtlas.Witt.pow_lift_dvd.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] {u v : R}
+  (h : ↑p ∣ u - v) (j : ℕ) : ↑p ^ (j + 1) ∣ u ^ p ^ j - v ^ p ^ j
+
+WittCarryAtlas.Witt.scaled_pow_congr {p : ℕ} [hp : Fact (Nat.Prime p)] {u v : Polynomial ℤ}
+  (h : (WittCarryAtlas.Witt.reducePoly p) u = (WittCarryAtlas.Witt.reducePoly p) v) (j : ℕ) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.scaled p j (u ^ p ^ j)) (WittCarryAtlas.Witt.scaled p j (v ^ p ^ j))
+
+WittCarryAtlas.Witt.carryF_congr {p : ℕ} [hp : Fact (Nat.Prime p)] {b c u v : Polynomial ℤ}
+  (hb : (WittCarryAtlas.Witt.reducePoly p) b = (WittCarryAtlas.Witt.reducePoly p) c)
+  (hu : (WittCarryAtlas.Witt.reducePoly p) u = (WittCarryAtlas.Witt.reducePoly p) v) (j : ℕ) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.carryF p j b u) (WittCarryAtlas.Witt.carryF p j c v)
+
+WittCarryAtlas.Witt.residual_congr {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {x u y v : ℕ → Polynomial ℤ}
+  (hx : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (x i) = (WittCarryAtlas.Witt.reducePoly p) (y i))
+  (hu : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (u i) = (WittCarryAtlas.Witt.reducePoly p) (v i)) (j : ℕ) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.residual p n j x u) (WittCarryAtlas.Witt.residual p n j y v)
+
+WittCarryAtlas.Witt.residual_integral {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) {n : ℕ}
+  {y v : ℕ → Polynomial ℤ}
+  (hx : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (y i) = (WittCarryAtlas.Witt.reducePoly p) (x.coeff i))
+  (hu :
+    ∀ i < n,
+      (WittCarryAtlas.Witt.reducePoly p) (v i) =
+        (WittCarryAtlas.Witt.reducePoly p) (WittCarryAtlas.Witt.response x Polynomial.X i)) :
+  ∃ f,
+    WittCarryAtlas.Witt.residual p n 0 y v = WittCarryAtlas.Witt.rational f ∧
+      (WittCarryAtlas.Witt.reducePoly p) f =
+        WittCarryAtlas.Witt.response ((WittVector.map (WittCarryAtlas.Witt.reducePoly p)) x) Polynomial.X n
+
+WittCarryAtlas.Witt.normalized_congr {p : ℕ} [hp : Fact (Nat.Prime p)] (x y : WittVector p (Polynomial ℤ)) (j : ℕ)
+  (h : ∀ i ≤ j, (WittCarryAtlas.Witt.reducePoly p) (x.coeff i) = (WittCarryAtlas.Witt.reducePoly p) (y.coeff i)) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.normalized x j) (WittCarryAtlas.Witt.normalized y j)
+
+WittCarryAtlas.Witt.carryRow (p n : ℕ) (x u : ℕ → Polynomial ℤ) : ℕ → Polynomial ℚ
+
+WittCarryAtlas.Witt.response_at_zero.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (x : WittVector p R)
+  (t : R) : WittCarryAtlas.Witt.response x t 0 = t
+
+WittCarryAtlas.Witt.carryRow_eq {p : ℕ} [Fact (Nat.Prime p)] (w : List ℤ) (j : ℕ) :
+  WittCarryAtlas.Witt.carryRow p (w.length + 1) (WittCarryAtlas.Witt.integralInput p w).coeff
+      (WittCarryAtlas.Witt.response (WittCarryAtlas.Witt.integralInput p w) Polynomial.X) j =
+    WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p w)) j
+
+WittCarryAtlas.Witt.carryRow_congr {p : ℕ} [Fact (Nat.Prime p)] {n : ℕ} {x u y v : ℕ → Polynomial ℤ}
+  (hx : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (x i) = (WittCarryAtlas.Witt.reducePoly p) (y i))
+  (hu : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (u i) = (WittCarryAtlas.Witt.reducePoly p) (v i)) (j : ℕ) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.carryRow p n x u j) (WittCarryAtlas.Witt.carryRow p n y v j)
+
+WittCarryAtlas.Witt.carryRow_error {p : ℕ} (n j : ℕ) (x u : ℕ → Polynomial ℤ) :
+  WittCarryAtlas.Witt.carryRow p (n + 1) x u j =
+    WittCarryAtlas.Witt.carryRow p n x u (j + 1) - WittCarryAtlas.Witt.carryF p (j + 1) (x n) (u n) +
+        WittCarryAtlas.Witt.carryF p j (x n) (u n) +
+      if j = 0 then WittCarryAtlas.Witt.residual p n 0 x u - WittCarryAtlas.Witt.rational (u n) else 0
+
+WittCarryAtlas.Witt.carryRow_advance {p : ℕ} [Fact (Nat.Prime p)] (a : WittVector p (Polynomial ℤ)) {n : ℕ}
+  (x u : ℕ → Polynomial ℤ)
+  (hx : ∀ i < n, (WittCarryAtlas.Witt.reducePoly p) (x i) = (WittCarryAtlas.Witt.reducePoly p) (a.coeff i))
+  (hu :
+    ∀ i ≤ n,
+      (WittCarryAtlas.Witt.reducePoly p) (u i) =
+        (WittCarryAtlas.Witt.reducePoly p) (WittCarryAtlas.Witt.response a Polynomial.X i))
+  (j : ℕ) :
+  WittCarryAtlas.Witt.LiftEq p (WittCarryAtlas.Witt.carryRow p (n + 1) x u j)
+    (WittCarryAtlas.Witt.carryRow p n x u (j + 1) - WittCarryAtlas.Witt.carryF p (j + 1) (x n) (u n) +
+      WittCarryAtlas.Witt.carryF p j (x n) (u n))
+
+WittCarryAtlas.Ternary.differenceRow_append (w : List (ZMod 3)) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.differenceRow (w ++ [b]) =
+    (WittCarryAtlas.Ternary.differenceRow w).shift 1 +
+          ((WittVector.teichmuller 3) (WittCarryAtlas.Witt.A w) + (WittVector.teichmuller 3) (Polynomial.C b)).shift 1 +
+        (WittVector.teichmuller 3) (WittCarryAtlas.Witt.A w + Polynomial.C b) -
+      (WittVector.teichmuller 3) (Polynomial.C b)
+
+WittCarryAtlas.Ternary.normalized_advance_zero (y : WittVector 3 (Polynomial ℤ)) (b : Polynomial ℤ) :
+  WittCarryAtlas.Witt.normalized (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.advance y b)) 0 =
+    WittCarryAtlas.Witt.rational ((WittCarryAtlas.Witt.row y).coeff 1 - b * y.coeff 0 ^ 2 + (1 - b ^ 2) * y.coeff 0)
+
+WittCarryAtlas.Ternary.reduce_row (w : List ℤ) :
+  (WittVector.map (WittCarryAtlas.Witt.reducePoly 3))
+      (WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix 3 w)) =
+    WittCarryAtlas.Ternary.differenceRow (List.map (⇑(Int.castRingHom (ZMod 3))) w)
+
+WittCarryAtlas.Ternary.U_from_row (w : List (ZMod 3)) (b : ZMod 3) :
+  WittCarryAtlas.Witt.U (w ++ [b]) =
+    WittCarryAtlas.Witt.B w - Polynomial.C b * WittCarryAtlas.Witt.A w ^ 2 +
+      (1 - Polynomial.C b ^ 2) * WittCarryAtlas.Witt.A w
+
+WittCarryAtlas.Witt.row_gap {p : ℕ} [hp : Fact (Nat.Prime p)] (y : WittVector p (Polynomial ℤ)) (n : ℕ)
+  (hd : ∀ (i : ℕ), (y.coeff i).natDegree ≤ p ^ (n + i) - 1) (j : ℕ) :
+  ((WittCarryAtlas.Witt.row y).coeff j - y.coeff j).natDegree ≤ p ^ (n + j) - p
+
+WittCarryAtlas.Witt.integralSuffix_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List ℤ) (j : ℕ) :
+  ((WittCarryAtlas.Witt.integralSuffix p w).coeff j).natDegree = p ^ (w.length + 1 + j) - 1 ∧
+    ((WittCarryAtlas.Witt.integralSuffix p w).coeff j).leadingCoeff = -1
+
+WittCarryAtlas.Witt.integralRow_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List ℤ) (j : ℕ) :
+  ((WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p w)).coeff j).natDegree = p ^ (w.length + 1 + j) - 1 ∧
+    ((WittCarryAtlas.Witt.row (WittCarryAtlas.Witt.integralSuffix p w)).coeff j).leadingCoeff = -1
+
+WittCarryAtlas.Witt.discrepancy {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) : Polynomial (ZMod p)
+
+WittCarryAtlas.Witt.wordRow_gap {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  ((WittCarryAtlas.Witt.wordRow w).coeff j -
+        (WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).coeff (w.length + 1 + j)).natDegree ≤
+    p ^ (w.length + 1 + j) - p
+
+WittCarryAtlas.Witt.wordRow_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  ((WittCarryAtlas.Witt.wordRow w).coeff j).natDegree = p ^ (w.length + 1 + j) - 1 ∧
+    ((WittCarryAtlas.Witt.wordRow w).coeff j).leadingCoeff = -1
+
+WittCarryAtlas.Witt.wordRow_coeff_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  ((WittCarryAtlas.Witt.wordRow w).coeff j).coeff 0 = 0
+
+WittCarryAtlas.Witt.discrepancy_top {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  (WittCarryAtlas.Witt.discrepancy w j).natDegree = p ^ (w.length + 1 + (j + 2)) - 1 ∧
+    (WittCarryAtlas.Witt.discrepancy w j).leadingCoeff = -1
+
+WittCarryAtlas.Witt.discrepancy_coeff_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  (WittCarryAtlas.Witt.discrepancy w j).coeff 0 = 0
+
+WittCarryAtlas.Witt.wordRow_bounds {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  (WittCarryAtlas.Witt.wordRow w).coeff j ≠ 0 ∧
+    1 ≤ ((WittCarryAtlas.Witt.wordRow w).coeff j).trailingDegree ∧
+      ((WittCarryAtlas.Witt.wordRow w).coeff j).trailingDegree ≤ ↑(p ^ (w.length + 1 + j) - 1)
+
+WittCarryAtlas.Witt.discrepancy_bounds {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (j : ℕ) :
+  WittCarryAtlas.Witt.discrepancy w j ≠ 0 ∧
+    1 ≤ (WittCarryAtlas.Witt.discrepancy w j).trailingDegree ∧
+      (WittCarryAtlas.Witt.discrepancy w j).trailingDegree ≤ ↑(p ^ (w.length + 1 + (j + 2)) - 1)
 ```

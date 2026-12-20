@@ -17,8 +17,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 04d | Both nonzero children of `10110` have $(26,36)$ and both of `10220` have $(24,36)$. The two sibling pairs first differ in their $B$ coefficients at degrees 52 and 48 respectively. | [Next pairs](lean/WittCarryAtlas/Examples/NextPairs.lean) · [Sharp separation](lean/WittCarryAtlas/Ternary/Siblings.lean) |
 | 04e | The unit update determines whether either repeated sign raises the first order past $6m$. Two comparisons one step earlier imply a simpler sign rule. Their general reachability remains open. | [Unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) · [Predictor](lean/WittCarryAtlas/Ternary/RepeatPredictor.lean) · [Zero extension](lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) |
 | 04f | For every prime and word, $A,B$ are nonzero and have finite positive orders. Both highest coefficients are $-1$. | [Nonvanishing](lean/WittCarryAtlas/Witt/Nonvanishing.lean) · [Sibling corollaries](lean/WittCarryAtlas/Ternary/FiniteSiblings.lean) |
+| 05.1 | The normalized residuals are suffix ghosts on actual lifts. Every difference coordinate and two-step discrepancy has finite positive order. | [Residuals](exploration/residuals.md) · [Proof map](lean/STATUS.md#milestone-051-results) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 161 public theorems and 18 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 226 public theorems and 34 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -124,8 +125,8 @@ perturbation even when the input coordinates are polynomials.
 
 Consequently a strict rise for a normalized child is always finite.
 Both ternary sibling separation formulas now take just the parent word.
-Infinite order remains possible for general polynomials and the proof
-gives no nonvanishing assertion for the higher difference coordinates.
+Infinite order remains possible for general polynomials and 05.1 extends nonvanishing
+to the higher difference coordinates of normalized words.
 
 ## Second zero and fourth coordinate
 
@@ -169,8 +170,37 @@ first step only. Iterating it would contradict $d_2=e$. Further gaps
 need the higher-coordinate estimates in that note. The all-word
 estimates and the comparison at $27m$ remain open.
 
-## After 04f · Higher rows and the next proof target
+## Higher coordinates · Finite evidence
 
 **Finite evidence.** The [fifth-coordinate study](exploration/fifth-coordinate.md) found $o(E-C^3)=9e$ in 1,040 descending words, including 80 additional words from the overflow portion of the length-ten graph. The two proposed earlier degrees $11e/2$ and $13e/2$ vanished throughout this sample. A symbolic calculation explains the result under explicit conditions on seven input coordinates. The sixth-coordinate observation uses a smaller sample of 214 words.
 
-**Argument on paper.** The [integral top-degree proof for the whole row](exploration/residuals.md) gives a candidate generalization of 04f. It would guarantee that these discrepancies eventually respond. It gives no formula for the position of their first term. The same note derives a denominator-free ghost update for [milestone 05.1](exploration/05-1.md).
+## 05.1 · Residuals and the entire difference row
+
+**Proved for every prime.** For a word with readout index $n$ and
+difference coordinates $r_j$, the [highest-term proof](lean/WittCarryAtlas/Witt/RowNonvanishing.lean)
+gives
+$$
+ \operatorname{top}(r_j)=-X^{p^{n+j}-1},\qquad
+ \operatorname{top}(r_{j+2}-r_j^p)=-X^{p^{n+j+2}-1}.
+$$
+Both polynomials have zero constant term. Thus even the discrepancies
+$C-A^3,D-B^3,E-C^3,F-D^3$ have finite positive orders on every
+normalized ternary word. A search that sees only zeros through a smaller
+degree has a lower bound and a finite ceiling. It still needs more
+coefficients to locate the first surviving term. The observations above
+about $9e$ and $18e+3o(C)$ are independent of this theorem.
+
+**Exact identities and a correction term.** For every appended digit,
+[the vector proof](lean/WittCarryAtlas/Witt/Residual.lean) uses
+Verschiebung to account for carries when shifting. On actual integral
+lifts the normalized ghosts obey $a'_j=a_{j+1}-F_{j+1}(b,A)+F_j(b,A)$.
+The [residual identification](exploration/residuals.md#exact-versus-independently-chosen-lifts)
+also handles inputs with nonzero digits beyond the cut by subtracting
+the input suffix ghost. With the same arrays at both cuts, the only
+possible error in this recurrence is $R_0-u_n$ at row zero. This error
+can be nonzero for independently chosen representatives. It is an
+integral multiple of $p$ for compatible lifts. Higher rational rows may
+have denominators divisible by $p$, so comparisons remain additive.
+
+The next dependency is the scalar coefficient estimates of 05.2.
+The run law, spacing argument and reachability estimates remain open in Lean.

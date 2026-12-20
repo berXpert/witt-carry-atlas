@@ -28,3 +28,12 @@ import WittCarryAtlas.Ternary.ZeroSymmetry
 import WittCarryAtlas.Examples.NeitherSign
 import WittCarryAtlas.Witt.Nonvanishing
 import WittCarryAtlas.Ternary.FiniteSiblings
+import WittCarryAtlas.Witt.Residual
+import WittCarryAtlas.Witt.IntegralWord
+import WittCarryAtlas.Witt.Normalized
+import WittCarryAtlas.Witt.LiftAgreement
+import WittCarryAtlas.Witt.LiftStability
+import WittCarryAtlas.Witt.CarryRows
+import WittCarryAtlas.Ternary.Residual
+import WittCarryAtlas.Witt.RowDegree
+import WittCarryAtlas.Witt.RowNonvanishing

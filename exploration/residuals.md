@@ -2,7 +2,7 @@
 
 [04f verification](../lean/STATUS.md#milestone-04f-results) · [05.1 handoff](05-1.md) · [Small integer checks](row_checks.py)
 
-**Status.** The [04f proof](../lean/WittCarryAtlas/Witt/Nonvanishing.lean) covers the two word responses $A,B$ at every prime. The extensions and identities below are arguments on paper for Lean review. The [04e zero update](../lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) is already formalized in the ternary case.
+**Status.** The [04f proof](../lean/WittCarryAtlas/Witt/Nonvanishing.lean) covers the two word responses $A,B$ at every prime. [Milestone 05.1](../lean/STATUS.md#milestone-051-results) verifies the extension to all coordinates, the arbitrary digit update and the normalized residuals at every prime. The low-degree discrepancy laws remain open. The [04e zero update](../lean/WittCarryAtlas/Ternary/ZeroSymmetry.lean) is already formalized in the ternary case.
 
 ## All coordinates of the difference row have a fixed highest term
 
@@ -59,6 +59,32 @@ R_j=\frac{X^{p^{n+j}}}{p^{n+j}}-
 $$
 
 Thus $a_0=R_0$ and $a_{j+1}=R_{j+1}-R_j$. A lift of a reduced response chosen coefficientwise may differ from the actual integral response. If $u-v\in p\mathbb Z[X]$, induction by the binomial theorem gives $u^{p^k}-v^{p^k}\in p^{k+1}\mathbb Z[X]$. Hence replacing compatible lifts changes each divided power by an element of $p\mathbb Z[X]$. This gives an additive comparison in $\mathbb Q[X]$ for these expressions. For the later coefficient estimates allow denominators prime to $p$, using coefficient differences in $p\mathbb Z_{(p)}$. Unrestricted multiplication of classes is invalid. For instance $p$ is negligible while $p\cdot(1/p)=1$ survives.
+
+## Exact versus independently chosen lifts
+
+The [formal proof](../lean/WittCarryAtlas/Witt/Normalized.lean) works even
+without zero padding. For $Y=x+[X]$, arbitrary cut $n$ and genuine
+responses it gives
+$$
+ R_j=\frac{g_j(S^nY)-g_j(S^nx)}{p^j}.
+$$
+The second ghost vanishes for the padded experiment. At $j=0$ this
+gives $R_0=U_n$ regardless of padding.
+
+For arbitrary arrays $x,u$ of integer polynomials used consistently at
+successive cuts, let $R_j,a_j$ denote the expressions at $n$ and use
+primes for the cut $n+1$. Splitting off the last summand gives
+$R'_j=R_{j+1}-F_{j+1}(x_n,u_n)$. Hence
+$$
+ a'_j-\left(a_{j+1}-F_{j+1}(x_n,u_n)+F_j(x_n,u_n)\right)
+ =\begin{cases}R_0-u_n&j=0,\\0&j>0.\end{cases}
+$$
+This is [`carryRow_error`](../lean/WittCarryAtlas/Witt/CarryRows.lean).
+It needs no agreement hypothesis. With correct representatives the error
+is in $p\mathbb Z[X]$. Independently changing either prefix preserves
+this congruence by `carryRow_congr`. The coefficientwise version
+[`AgreeThrough`](../lean/WittCarryAtlas/Witt/LiftAgreement.lean) compares
+rational differences in $p\mathbb Z_{(p)}$ up to an inclusive degree.
 
 ## Small full-degree checks
 

@@ -50,7 +50,7 @@ Appending zero sends **1011** from $(12,12)$ to $(13,36)$, while **1022** goes f
 
 ## What survives every cancellation?
 
-For every prime and every normalized word, [Lean proves](lean/STATUS.md#milestone-04f-results) that $A$ and $B$ have finite positive orders. At readout index $n=|w|+1$, their highest terms are $-X^{p^n-1}$ and $-X^{p^{n+1}-1}$. The next [research note](exploration/residuals.md) extends the argument on paper to the whole difference row and derives an update for any digit.
+For every prime and every normalized word, [Lean proves](lean/STATUS.md#milestone-04f-results) that $A$ and $B$ have finite positive orders. At readout index $n=|w|+1$, their highest terms are $-X^{p^n-1}$ and $-X^{p^{n+1}-1}$. [Milestone 05.1](lean/STATUS.md#milestone-051-results) extends nonvanishing to the whole difference row and its two-step discrepancies. It also verifies the [arbitrary digit update and normalized residuals](exploration/residuals.md).
 
 ## Findings and evidence
 

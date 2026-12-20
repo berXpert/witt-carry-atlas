@@ -17,6 +17,9 @@ Milestone 04e proves the second response after a unit, predicts cancellation
 on two equal units and gives sufficient conditions for a coefficient symmetry.
 Milestone 04f proves the exact highest terms and finite positive orders
 of both responses for every prime.
+Milestone 05.1 proves the normalized residual identities, stability under
+changes of integral lifts and finite positive orders for the entire
+difference row and its two-step discrepancies.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -57,6 +60,12 @@ open Polynomial WittCarryAtlas
 #check Witt.U ([0, 1] : List (ZMod 2))
 #check Witt.B_eq_sub_coeff
 #check Witt.response_top
+#check Witt.ghost_row_advance
+#check Witt.normalized_append
+#check Witt.carryRow_eq
+#check Witt.carryRow_advance
+#check Witt.wordRow_top
+#check Witt.discrepancy_bounds
 #check Witt.d_bounds
 #check Witt.e_bounds
 #check Ternary.B_sibling_separation_word
@@ -121,6 +130,16 @@ proof for 5 without adding any global instances.
 
 The [umbrella module](WittCarryAtlas.lean) imports these modules and the modules below. [Audit.lean](Audit.lean)
 runs separately so normal imports do not print axiom reports.
+
+## Working with residuals
+
+- [Residual](WittCarryAtlas/Witt/Residual.lean) defines `row`, `wordRow` and `advance` and proves the denominator-free update. [IntegralWord](WittCarryAtlas/Witt/IntegralWord.lean) connects genuine integral lifts to field words.
+- [Normalized](WittCarryAtlas/Witt/Normalized.lean) defines `carryF`, `residual` and `normalized` in rational polynomials. [CarryRows](WittCarryAtlas/Witt/CarryRows.lean) identifies the manuscript rows and gives the exact error when changing lifts. [Ternary projection](WittCarryAtlas/Ternary/Residual.lean) recovers the index-zero responses.
+- [LiftAgreement](WittCarryAtlas/Witt/LiftAgreement.lean) gives additive agreement through a degree. [LiftStability](WittCarryAtlas/Witt/LiftStability.lean) proves the stronger global comparison for compatible integral representatives. Apply `LiftEq.agree` to restrict it to a cutoff.
+- [RowDegree](WittCarryAtlas/Witt/RowDegree.lean) proves the integral degree bound. [RowNonvanishing](WittCarryAtlas/Witt/RowNonvanishing.lean) proves the highest terms and finite positive orders after reduction.
+
+Run `python3 exploration/row_checks.py` from the repository root with
+SymPy for the independent full-degree checks at primes 2, 3 and 5.
 
 ## Checking a coefficient prefix
 
