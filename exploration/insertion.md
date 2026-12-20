@@ -2,6 +2,8 @@
 
 [Finite coverage](finite-coverage.md) · [Signed tests](insertion08.py) · [Weighted calculation](insertion_polynomial.py) · [Earlier block proof](../ternary/divisibility/witt-divisibility.md#resolving-overflow-by-a-block-identity)
 
+[Follow-up study](insertion-boundary.md) · The calculation through degree $16m$ gives a proposed criterion on safe inputs, a reduction to three possible histories, and a period-three law for a Laurent coefficient. The unrestricted conjecture remains open.
+
 **Research conjecture.** Let Z be empty or end in zero, and let b be 1 or 2. Put
 $$
  x=A(Z),\quad Y=A(Zbb0),\quad T=A(Zb0bb0),\qquad m=o(x),\quad t=o(Y).
