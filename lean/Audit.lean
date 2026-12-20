@@ -1012,3 +1012,13 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Safe.declining_pair
 #print axioms WittCarryAtlas.Ternary.tie_spectrum_of_no_exception
 #print axioms WittCarryAtlas.Ternary.witness_length_sharp
+#print axioms WittCarryAtlas.Ternary.cappedPair
+#print axioms WittCarryAtlas.Ternary.overflow_iff
+#print axioms WittCarryAtlas.Ternary.exact_of_capped
+#print axioms WittCarryAtlas.Ternary.Covers
+#print axioms WittCarryAtlas.Ternary.simulation_covers
+#print axioms WittCarryAtlas.Ternary.Covers.word
+#print axioms WittCarryAtlas.Ternary.edgePass
+#print axioms WittCarryAtlas.Ternary.Screens
+#print axioms WittCarryAtlas.Ternary.Covers.lower
+#print axioms WittCarryAtlas.Ternary.Covers.six

@@ -106,6 +106,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 07c | 07a–b, 06.3b/d | [Source and divisibility](WittCarryAtlas/Ternary/SixDivides.lean) | Safe words, global corollaries conditional |
 | 07d | 06.1, 07a–c | [First exception](WittCarryAtlas/Ternary/FirstException.lean) | Shape, suffix bounds and parameterized cutoff |
 | 07e | 06.2, 07a–d | [Safe tie spectrum](WittCarryAtlas/Ternary/TieSpectrum.lean) | Explicit witnesses, length bound and converse |
+| 08.1a | 07d | [Coverage and test](WittCarryAtlas/Ternary/FiniteCutoff.lean) | Any relational certificate |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2331,14 +2332,35 @@ is a Lean theorem about sets of natural numbers. Removing safety in the final co
 | TieSpectrum | `WittCarryAtlas.Ternary.tie_spectrum_of_no_exception` | Unrestricted sets conditional on no exceptions | `tie_spectrum`, `safe_of_no_exception` | Proved |
 | TieSpectrum | `WittCarryAtlas.Ternary.witness_length_sharp` | Q of 1 is 4 and the shortest safe tie witness has length three | `Safe.witness`, `Safe.even_depth`, `stateR.at_tie` | Proved |
 
+## Milestone 08.1 results
+
+### 08.1a · Relational coverage and exclusion
+
+`Covers` relates arbitrary words to vertices numbered from zero. A representation predicate may associate many concrete states to each vertex. Root, labels, in-range indices and all three edges imply coverage for every finite word, with no acyclicity or uniqueness premise. This does not assert every vertex is attained. The two labels are orders clipped at K+1, which denotes strictly above K.
+
+For an even bound P with $P-2\le K$, test every vertex whose first label is positive even $p<P$. For both unit children with label $\min(3p,K+1)$ require their zero successor to have first label $t\le K$ with $2t<9p$. The test implies every first exceptional depth is at least $3P$, hence $6\mid e$ for $e<2d$ and $e\le9P$. The theorem also accepts the vacuous bound P = 0.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| FiniteCutoff | `WittCarryAtlas.Ternary.cappedPair` | Inclusive first and second labels | `depth`, `secondDepth` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.overflow_iff` | K+1 exactly when above K | `min` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.exact_of_capped` | In-range label is exact | `min` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.Covers` | Word-to-vertex simulation with bounded numbered vertices | `cappedPair` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.simulation_covers` | Root, concrete simulation, labels and three commuting edges imply coverage | `Covers` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.Covers.word` | Every word has a correctly labelled vertex | `Covers` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.edgePass` | Conservative test for one unit and its zero child | `min` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.Screens` | All vertices and both units checked | `edgePass` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.Covers.lower` | Even bound and sufficient K exclude all smaller exceptional parents | `firstExceptional.shape`, `Screens` | Proved |
+| FiniteCutoff | `WittCarryAtlas.Ternary.Covers.six` | Conditional on graph coverage and finite test, e ≤ 9P | `Covers.lower`, `six_through` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2040 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 792 public theorems and 172 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2041 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 798 public theorems and 176 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6287,4 +6309,39 @@ WittCarryAtlas.Ternary.witness_length_sharp :
         ∀ (z : List (ZMod 3)),
           WittCarryAtlas.Ternary.safeTie z →
             WittCarryAtlas.Ternary.depth z = WittCarryAtlas.Ternary.Q [1] → 3 ≤ z.length
+
+WittCarryAtlas.Ternary.cappedPair (K : ℕ) (w : List (ZMod 3)) : ℕ × ℕ
+
+WittCarryAtlas.Ternary.overflow_iff (K r : ℕ) : min r (K + 1) = K + 1 ↔ K < r
+
+WittCarryAtlas.Ternary.exact_of_capped {K r : ℕ} (h : min r (K + 1) ≤ K) : min r (K + 1) = r
+
+WittCarryAtlas.Ternary.Covers (K size : ℕ) (label : ℕ → ℕ × ℕ) (next : ℕ → ℕ → ℕ) : Prop
+
+WittCarryAtlas.Ternary.simulation_covers {K size : ℕ} {label : ℕ → ℕ × ℕ} {next : ℕ → ℕ → ℕ} {α : Type}
+  (sim : List (ZMod 3) → α → Prop) (rep : α → ℕ → Prop) (step : α → ℕ → α) (read : α → ℕ × ℕ)
+  (root : ∃ s, sim [] s ∧ rep s 0)
+  (update : ∀ (w : List (ZMod 3)) (s : α), sim w s → ∀ (b : ZMod 3), sim (w ++ [b]) (step s b.val))
+  (output : ∀ (w : List (ZMod 3)) (s : α), sim w s → read s = WittCarryAtlas.Ternary.cappedPair K w)
+  (vertices : ∀ (s : α) (i : ℕ), rep s i → i < size ∧ label i = read s)
+  (edges : ∀ (s : α) (i : ℕ), rep s i → ∀ b < 3, rep (step s b) (next i b)) :
+  WittCarryAtlas.Ternary.Covers K size label next
+
+WittCarryAtlas.Ternary.Covers.word {K size : ℕ} {label : ℕ → ℕ × ℕ} {next : ℕ → ℕ → ℕ}
+  (hc : WittCarryAtlas.Ternary.Covers K size label next) (w : List (ZMod 3)) :
+  ∃ i < size, label i = WittCarryAtlas.Ternary.cappedPair K w
+
+WittCarryAtlas.Ternary.edgePass (K bound p d t : ℕ) : Bool
+
+WittCarryAtlas.Ternary.Screens (K size bound : ℕ) (label : ℕ → ℕ × ℕ) (next : ℕ → ℕ → ℕ) : Prop
+
+WittCarryAtlas.Ternary.Covers.lower {w : List (ZMod 3)} {K size : ℕ} {label : ℕ → ℕ × ℕ} {next : ℕ → ℕ → ℕ} {bound : ℕ}
+  (hc : WittCarryAtlas.Ternary.Covers K size label next) (ht : WittCarryAtlas.Ternary.Screens K size bound label next)
+  (hb : 2 ∣ bound) (hk : bound - 2 ≤ K) (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  3 * bound ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Covers.six {w : List (ZMod 3)} {K size : ℕ} {label : ℕ → ℕ × ℕ} {next : ℕ → ℕ → ℕ} {bound : ℕ}
+  (hc : WittCarryAtlas.Ternary.Covers K size label next) (ht : WittCarryAtlas.Ternary.Screens K size bound label next)
+  (hb : 2 ∣ bound) (hk : bound - 2 ≤ K) (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 9 * bound) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
 ```

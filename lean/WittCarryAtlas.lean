@@ -101,3 +101,4 @@ import WittCarryAtlas.Ternary.DivisibilityWindows
 import WittCarryAtlas.Ternary.SixDivides
 import WittCarryAtlas.Ternary.FirstException
 import WittCarryAtlas.Ternary.TieSpectrum
+import WittCarryAtlas.Ternary.FiniteCutoff
