@@ -132,12 +132,14 @@ Existence of an exceptional step and the unrestricted missing-power conjecture r
 
 ### 08 · Certified finite computations
 
+Begin with [08.1](exploration/08-1.md) and the [16-state pilot](exploration/finite-coverage.md). Its first target is unconditional divisibility through 36 from a certified first-order test. The larger projected graph and the [insertion conjecture](exploration/insertion.md) remain separate research questions.
+
 Start after 02–03 and the lift lemmas. Read ternary/pairs/witt-pair-classification.md §§4–5 and ternary/divisibility/graph-method.md.
 
 1. Prove a truncation theorem and a sound executable checker on tiny cutoffs. Separate exact degrees from overflow. Check a witness by recomputing its trajectory. Begin at a small cutoff before scaling.
 2. Prove that the certified states include the initial state, have correct labels and are closed under every digit, including loops. Supply evidence connecting abstract states to actual carry states. A minimized graph on its own might omit that evidence. If needed, design a richer certificate and a separate generator.
 3. Prove the witness (63,72) for 10220011. Separately prove the minimal scale for ratio 8/7 by excluding all smaller scales. Then attempt the full paired classification through 243. Track all-length statements separately from enumerations at fixed length.
-4. Combine 07 with verified finite inputs and the extra polynomial identities for the overflow paths in ternary/divisibility/witt-divisibility.md §3. Target e < 2d and e < 756 implies 6 divides e. Include 756 by arithmetic. Treat the exclusion of 729 as a separate result requiring the prior case analyses.
+4. Combine 07 with verified finite inputs and the extra polynomial identities for the overflow paths in ternary/divisibility/witt-divisibility.md §3. Use the verified inclusive theorem six_through at H = 252 to target e < 2d and e ≤ 756 implies 6 divides e. Treat the exclusion of 729 as a separate result requiring the prior case analyses.
 
 ### 09 · Other primes
 

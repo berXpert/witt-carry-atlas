@@ -26,6 +26,8 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 
 [07](lean/STATUS.md#milestone-07-results) proves the [five-comparison argument and tie-witness construction](exploration/tie-spectrum.md). Before crossing a first exceptional zero, every second order below twice the first is exactly three times a safe unit-ending tie depth. The [first-exception theorem](lean/WittCarryAtlas/Ternary/FirstException.lean) bounds all subsequent second orders from below. The numerical bound in the divisibility manuscript still needs separate certification.
 
+The [08.1 handoff](exploration/08-1.md) proposes a [small coverage checker](exploration/finite-coverage.md) and a first-order route to the cutoff. The [signed insertion experiment](exploration/insertion.md) studies why the longer zero continuation can sometimes be predicted from a shorter one.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.
