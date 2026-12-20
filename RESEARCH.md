@@ -24,6 +24,8 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 
 [06.3](lean/STATUS.md#milestone-063-results) verifies the [signed gap laws](ternary/transitions/zero-gaps.md), trapped return maps, [two-zero tests and counts](exploration/gap-counts.md). The arbitrary-prefix recurrence starts at length two. The first-step defect detects any first-zero rise after a unit. The two-zero test detects the higher exceptional threshold. Whether an exceptional step occurs remains open.
 
+The [07 handoff](exploration/07.md) proposes a [five-comparison proof and tie-witness construction](exploration/tie-spectrum.md) for the divisibility reduction. Its stronger claim concerns words before the first exceptional zero. The new argument awaits formal review.
+
 ## 1. From families to carry rules
 
 1. [The original families](foundations/families/witt-families.md) describes the population exchange at 12 and 13 and the finite graph method.

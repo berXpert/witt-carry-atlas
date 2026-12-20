@@ -6,7 +6,7 @@ Read the interior word $w$ from low to high index, with $2=-1$. Write $U(w)$ for
 $$
 A=U(w),\quad B=U(w0)-U(w),\quad d=\operatorname{ord}_t A,\quad e=\operatorname{ord}_t B .
 $$
-Here is a proposed proof with a computational part. It has not been formally verified or independently reviewed.
+The [06.3 results](../../lean/STATUS.md#milestone-063-results) include exact tests for the exceptional step. The analytic reduction below is proposed for [07](../../exploration/07.md), with a [shorter proof route and tie witnesses](../../exploration/tie-spectrum.md). The finite certificate remains a separate task for 08.
 
 **Analytic reduction.** Call a step exceptional for this note if a word $w$ ending in a nonzero digit has
 $$

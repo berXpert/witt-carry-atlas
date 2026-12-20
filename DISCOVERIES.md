@@ -432,3 +432,9 @@ $$
 At $z=w0$ the defect is zero without a rise. On a rise it is $16-8J_1(z)$ and the whole odd tail satisfies $J_{2s+3}(z)=4H_s$. The sign detects any rise. For 10110 the counts are $(0,0,16)$ at lengths 1, 3, 5. The depth rose from 12 to 13, below the exceptional threshold 18. This is a kernel-checked counterexample to starting the recurrence at one.
 
 **Independent finite evidence.** The depth-12 scan reproduced all 29,040 trapped repeat checks. The [count script](exploration/gap_counts.py) passed 1,636 recurrence checks from length two, with 14 failures among 3,280 tests at length one. All 14 matched the first-zero rise law. All 6,560 two-zero probes were ordinary despite 118 first-zero rises. The boundary and strict formulas are implications proved without a witness.
+
+## A tie behind every small second order?
+
+**[Milestone 07 proposal](exploration/07.md), outside Lean.** A safe word has no prefix that has already crossed an exceptional zero. On safe words with $e<2d$, the [proposed two-digit rule](exploration/tie-spectrum.md) gives $e(uab)=3Q(u)$. The proposed construction realizes $Q(u)$ as an even depth at a safe unit-ending tie. Conversely, declining at such a tie of depth $p$ gives the pair $(2p,3p)$ by 06.2. This would identify the entire set of second orders below twice the first order on safe words. Removing safety requires further work.
+
+**Checks.** The [witness script](exploration/tie_spectrum.py) found 76,496 cases through length 11 and verified 10,742 distinct declining continuations by integer ghosts. The graph through 243 has 29 such second orders and exactly 29 unit-ending tie depths through 81. The [window check](exploration/five_windows.cpp) tested 29,524 words through length nine, clipping higher comparisons at degree 729 and reporting all clipping counts.

@@ -120,11 +120,13 @@ For a separate follow-up on descending words, see [the silver ratio and consecut
 
 ### 07 · The analytic divisibility reduction
 
-Requires the stronger row agreement and induction in ternary/divisibility/witt-divisibility.md §§1–2. Ordinary cancellation spacing alone is insufficient.
+Read the [07 handoff](exploration/07.md) and the [original argument](ternary/divisibility/witt-divisibility.md) §§1–2. The [proposed shorter route](exploration/tie-spectrum.md) reuses 06.3 and five extra comparisons.
 
-1. Define an exceptional step as appending zero to a unit-ending word with d=e=h and 2d(w0) ≥ 3h. Express “no exceptional step” over the relevant prefixes.
+1. Reuse exceptionalStep in TwoZeros.lean and define safety over the relevant prefixes.
 2. Prove the parity and divisibility invariants before the first such step, respecting the R, C, E and O cases. Prove that the first exceptional step has h = 3p for even p and that every subsequent second order is at least 3h. Here p denotes a prior order, not the Witt prime.
 3. Deduce the conditional global theorem assuming the exceptional step never occurs. Keep that hypothesis visible. Leave the unrestricted conjecture open.
+
+4. Additional target. Construct a unit-ending tie of depth $e/3$ for each safe word with $e<2d$, preserving safety and bounding the length. Prove the converse by declining the trigger.
 
 ### 08 · Certified finite computations
 
