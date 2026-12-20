@@ -1150,3 +1150,10 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.error_from_ghost
 #print axioms WittCarryAtlas.Ternary.error_shift_low
 #print axioms WittCarryAtlas.Ternary.gap_add
+#print axioms WittCarryAtlas.Ternary.zero_starts
+#print axioms WittCarryAtlas.Ternary.empty_error_low
+#print axioms WittCarryAtlas.Ternary.empty_error_bound
+#print axioms WittCarryAtlas.Ternary.two_zero_tail
+#print axioms WittCarryAtlas.Ternary.odd_seconds
+#print axioms WittCarryAtlas.Ternary.odd_second_word
+#print axioms WittCarryAtlas.Ternary.second_power_three

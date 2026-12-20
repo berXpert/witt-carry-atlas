@@ -129,6 +129,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.2d | 08.2a–c | [Safe spectrum](WittCarryAtlas/Ternary/ScaleSpectrum.lean), [uniqueness](WittCarryAtlas/Examples/ScaleClassification.lean) | Exact safe classification and unconditional finite corollaries |
 | 08.3a | 08.1d | [Small exclusions](WittCarryAtlas/Ternary/SecondExclusions.lean) | Proved |
 | 08.3b | 05.1, 06.1, 06.3 | [Error rows and zero tails](WittCarryAtlas/Ternary/ZeroTail.lean) | Proved |
+| 08.3c | 05.2, 08.1b, 08.3b | [Odd orders](WittCarryAtlas/Ternary/OddSeconds.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2594,14 +2595,28 @@ If $d<e$ and for all $j\ge2$ the row $E_j$ is negligible **through** $e+2(j-1)d$
 | ZeroTail | `WittCarryAtlas.Ternary.error_shift_low` | Transfer a higher error mark below the next correction. | `error_zero`, `zeroChange_first` | Proved |
 | ZeroTail | `WittCarryAtlas.Ternary.gap_add` | Split any zero run into consecutive runs. | `gap` | Proved |
 
+### 08.3c · All-zero words
+
+Three signed base cases use kernel reduction of the scaled row trajectory at K = 15, L = 5. Reading A from row zero and B from the change on the next zero gives $(e,\beta)=(4,-1),(10,-1),(15,1)$ on the empty word, 0 and 00. In each case $(d,\alpha)=(1,-1)$. The unbounded tail estimate at 00 uses the scalar bound $H(j+3)>15+2(j-1)$ for $j\ge2$ and both zero corrections. At $2+g$ zeros the second order is $15+2g$ with sign $(-1)^g$. In particular all $3^j$ with $j\ge3$ occur as second orders.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| OddSeconds | `WittCarryAtlas.Ternary.zero_starts` | Signed data for the empty, one-zero and two-zero words. | `Rows.initial_sim`, `Rows.Sim.step`, `Rows.Sim.labels`, `Rows.Sim.head_eq` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.empty_error_low` | Empty error negligible at i below both 3^j and H(j+1). | `error_from_ghost`, `scalarD_zero_digit`, `scalar_unit_at` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.empty_error_bound` | For j ≥ 2 the H(j+1) bound suffices. | `empty_error_low`, `H_step` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.two_zero_tail` | The word 00 satisfies the strict tail condition at every higher index. | `zero_starts`, `empty_error_bound`, `H_step_cost`, `error_shift_low` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.odd_seconds` | Signed pair (1,15+2g) at 2+g zeros. | `two_zero_tail`, `zeroTail.iterate` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.odd_second_word` | For every odd n ≥ 15, explicit signed witness with (n−11)/2 zeros. | `odd_seconds` | Proved |
+| OddSeconds | `WittCarryAtlas.Ternary.second_power_three` | All powers of three from 27 occur as second orders. | `odd_second_word` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2057 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 890 public theorems and 212 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2058 jobs). The final 08.2d incremental build took 8.16 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 897 public theorems and 212 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -7121,4 +7136,38 @@ WittCarryAtlas.Ternary.error_shift_low {w : List (ZMod 3)} {a : ZMod 3} {j i : �
 
 WittCarryAtlas.Ternary.gap_add (w : List (ZMod 3)) (n k : ℕ) :
   WittCarryAtlas.Ternary.gap w (n + k) = WittCarryAtlas.Ternary.gap (WittCarryAtlas.Ternary.gap w n) k
+
+WittCarryAtlas.Ternary.zero_starts :
+  (WittCarryAtlas.Ternary.depth [] = 1 ∧
+      WittCarryAtlas.Ternary.lowSign [] = -1 ∧
+        WittCarryAtlas.Ternary.secondDepth [] = 4 ∧ WittCarryAtlas.Ternary.secondSign [] = -1) ∧
+    (WittCarryAtlas.Ternary.depth [0] = 1 ∧
+        WittCarryAtlas.Ternary.lowSign [0] = -1 ∧
+          WittCarryAtlas.Ternary.secondDepth [0] = 10 ∧ WittCarryAtlas.Ternary.secondSign [0] = -1) ∧
+      WittCarryAtlas.Ternary.depth [0, 0] = 1 ∧
+        WittCarryAtlas.Ternary.lowSign [0, 0] = -1 ∧
+          WittCarryAtlas.Ternary.secondDepth [0, 0] = 15 ∧ WittCarryAtlas.Ternary.secondSign [0, 0] = 1
+
+WittCarryAtlas.Ternary.empty_error_low {j i : ℕ} (hH : i < WittCarryAtlas.Ternary.H (j + 1)) (hp : i < 3 ^ j) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow [] j) i 0
+
+WittCarryAtlas.Ternary.empty_error_bound {j i : ℕ} (hj : 2 ≤ j) (hi : i < WittCarryAtlas.Ternary.H (j + 1)) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow [] j) i 0
+
+WittCarryAtlas.Ternary.two_zero_tail : WittCarryAtlas.Ternary.zeroTail [0, 0]
+
+WittCarryAtlas.Ternary.odd_seconds (g : ℕ) :
+  have w := List.replicate (2 + g) 0;
+  WittCarryAtlas.Ternary.depth w = 1 ∧
+    WittCarryAtlas.Ternary.lowSign w = -1 ∧
+      WittCarryAtlas.Ternary.secondDepth w = 15 + 2 * g ∧ WittCarryAtlas.Ternary.secondSign w = (-1) ^ g
+
+WittCarryAtlas.Ternary.odd_second_word {n : ℕ} (hn : 15 ≤ n) (ho : Odd n) :
+  have w := List.replicate ((n - 11) / 2) 0;
+  WittCarryAtlas.Ternary.depth w = 1 ∧
+    WittCarryAtlas.Ternary.lowSign w = -1 ∧
+      WittCarryAtlas.Ternary.secondDepth w = n ∧ WittCarryAtlas.Ternary.secondSign w = (-1) ^ ((n - 15) / 2)
+
+WittCarryAtlas.Ternary.second_power_three {j : ℕ} (hj : 3 ≤ j) :
+  WittCarryAtlas.Ternary.secondDepth (List.replicate ((3 ^ j - 11) / 2) 0) = 3 ^ j
 ```
