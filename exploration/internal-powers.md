@@ -2,7 +2,7 @@
 
 [Scalar coefficients](scalar-bounds.md) · [Near-equality family](power-boundary.md) · [Checks](internal_powers.py) · [Research log](../DISCOVERIES.md)
 
-**Finding.** The internal coefficient sometimes cancels. In every case tested its degree was already too late to lead. The all-length calculation covers source degrees through 243. The unrestricted growth bound below is a conjecture. These are research results outside the Lean audit.
+**Finding.** The internal coefficient sometimes cancels. In every case tested its degree was already too late to lead. The all-length calculation covers source degrees through 243. The [growth follow-up](growth.md) relates the two bounds to a zero rise, and its [larger calculation](growth-checks.md) extends displacement through 486. The unrestricted growth bound below is a conjecture. These are research results outside the Lean audit.
 
 ## What was counted
 

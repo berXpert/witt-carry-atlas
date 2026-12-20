@@ -239,3 +239,9 @@ step is 05.3, where substitution and interaction of runs must be justified.
 **Finite evidence and a conditional reduction.** The [internal power experiment](exploration/internal-powers.md) tested 797,161 normalized ternary words through interior length 12. All 2,657,205 tracked second terms of the even scalar rows arrived after the first response. The coefficients themselves can survive, vanish or change sign. The existing graph gives displacement for arbitrary lengths when the substituted source degree is at most 243.
 
 Two short growth inequalities would explain the displacement for every exponent. The [three-digit boundary calculation](exploration/power-boundary.md) gives a proposed proof that the family $2(02)^j111$ has first order $9\cdot 2^{j+1}-3$, exactly three below its local bound. The inequalities and the unrestricted missing-power conjecture remain open.
+
+## Growth over two and three digits
+
+**Paper argument awaiting review.** The [two-scale calculation](exploration/growth.md) gives the unit update $(P,Q)\mapsto(3Q,P)$ before the first exceptional zero. It connects the two-digit inequality to the strict zero-rise bound in both directions and derives both from the conjectured three-digit bound. This also explains why the ratio pairs $r,3/r$ arise. The unrestricted inequalities remain open.
+
+**Finite extension.** The [gap check](exploration/growth-checks.md) gives $2d(wabc)\le9Q(w)-6$ for arbitrary length at $Q(w)\le108$, extending displacement of the selected internal powers through substituted degree 486. In the separate twelve-digit sweep 130 triples had a gap of exactly three. None of these growth findings has been added to the Lean theorem count.
