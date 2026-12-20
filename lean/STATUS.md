@@ -108,6 +108,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 07e | 06.2, 07a–d | [Safe tie spectrum](WittCarryAtlas/Ternary/TieSpectrum.lean) | Explicit witnesses, length bound and converse |
 | 08.1a | 07d | [Coverage and test](WittCarryAtlas/Ternary/FiniteCutoff.lean) | Any relational certificate |
 | 08.1b | 05.3, 06, 08.1a | [Packing](WittCarryAtlas/Ternary/PackedRows.lean), [finite rows](WittCarryAtlas/Ternary/FiniteRows.lean) | Proved |
+| 08.1c | 08.1a–b | [Checker](WittCarryAtlas/Ternary/RowChecker.lean), [degree five](WittCarryAtlas/Ternary/SmallCoverage.lean) | Proved |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2388,14 +2389,41 @@ Two different radix encodings serve different purposes. A state is the whole row
 | FiniteRows | `WittCarryAtlas.Ternary.Rows.Sim.labels` | Simulations of a word and its zero child give the capped pair for positive L. | `Sim.head_eq`, `U_append_zero`, `depth_first`, `second_first` | Proved |
 | FiniteRows | `WittCarryAtlas.Ternary.Rows.return_from_overflow` | Degree 12, L = 5. Capped labels (13,12) then (12,13). | `initial`, `step`, `labels` | Proved |
 
+### 08.1c · Full arrays through degree five
+
+The [generator](tools/coverage_table.py) compares the degree-five graph with [the handoff](../exploration/coverage05.json), recovers the array at every vertex and multiplies each pilot cell by the scale ratio. Only the literals are inputs to the proof. Lean checks the initial array, target ranges, equality of all three computed arrays per vertex and both labels. The separate first-order screen uses the same graph. All 16 vertices and 48 edges pass. Mutating a label, using index 16 for an edge to the all-zero state, breaking the loop at vertex 1 or redirecting the root's 1-edge to its equal-label 2-child fails. Thus the bound through 36 needs no hypothesis on exceptional steps, insertion or graph completeness.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| RowChecker | `WittCarryAtlas.Ternary.Rows.Vertex` | Two labels, three indices, packed array. | `Prod` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.Table` | Natural index to vertex, with a separately supplied size. | `Vertex` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.label` | Read both capped orders. | `Table` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.target` | Read target for a digit below 3. | `Table` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.state` | Read the whole array. | `Table` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.checkVertex` | Range checks, full recomputation and two labels. | `step`, `labels` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.screenVertex` | Check both nonzero extensions. | `edgePass` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.block` | Conjunction over a consecutive index interval. | `List.all` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.check` | Check nonempty table, root witness and every vertex. | `initial`, `block`, `checkVertex` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.block_iff` | Exact interval semantics of a block. | `List.all_eq_true` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.block_join` | Join adjacent verified blocks. | `block_iff` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.check_sound` | A successful check implies coverage for 0 < L and K < H L. | `simulation_covers`, `initial_sim`, `Sim.step`, `Sim.labels` | Proved |
+| RowChecker | `WittCarryAtlas.Ternary.Rows.screen_sound` | Successful full screen implies the abstract edge test. | `block_iff`, `Screens` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.table5` | Degree-five witnesses, 16 entries. | `Vertex` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.verified5` | Kernel checks all arrays, edges and labels, L = 3. | `check`, `table5` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.coverage5` | All genuine words covered at K = 5. | `check_sound`, `verified5` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.screens5` | Both unit edges pass for P = 4. | `screen_sound` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.exceptional12` | First exceptional depth at least 12. | `Covers.lower`, `coverage5`, `screens5` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.six36` | For e < 2d and e ≤ 36, six divides e. | `Covers.six`, `coverage5`, `screens5` | Proved |
+| SmallCoverage | `WittCarryAtlas.Ternary.Rows.rejected5` | All four corrupted tables fail. | `check`, `table5` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2043 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 807 public theorems and 192 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2045 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 817 public theorems and 202 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6447,4 +6475,78 @@ WittCarryAtlas.Ternary.Rows.return_from_overflow :
   have s := go (go (go (go (WittCarryAtlas.Ternary.Rows.initial 12 5) 1) 0) 2) 2;
   have z := go s 0;
   WittCarryAtlas.Ternary.Rows.labels 12 5 s z = (13, 12) ∧ WittCarryAtlas.Ternary.Rows.labels 12 5 z (go z 0) = (12, 13)
+
+WittCarryAtlas.Ternary.Rows.Vertex : Type
+
+WittCarryAtlas.Ternary.Rows.Table : Type
+
+WittCarryAtlas.Ternary.Rows.label (g : WittCarryAtlas.Ternary.Rows.Table) (i : ℕ) : ℕ × ℕ
+
+WittCarryAtlas.Ternary.Rows.target (g : WittCarryAtlas.Ternary.Rows.Table) (i b : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.state (g : WittCarryAtlas.Ternary.Rows.Table) (i : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.Rows.checkVertex (K L N : ℕ) (g : WittCarryAtlas.Ternary.Rows.Table) (i : ℕ) : Bool
+
+WittCarryAtlas.Ternary.Rows.screenVertex (K P : ℕ) (g : WittCarryAtlas.Ternary.Rows.Table) (i : ℕ) : Bool
+
+WittCarryAtlas.Ternary.Rows.block (f : ℕ → Bool) (start len : ℕ) : Bool
+
+WittCarryAtlas.Ternary.Rows.check (K L N : ℕ) (g : WittCarryAtlas.Ternary.Rows.Table) : Bool
+
+WittCarryAtlas.Ternary.Rows.block_iff {f : ℕ → Bool} {start len : ℕ} :
+  WittCarryAtlas.Ternary.Rows.block f start len = true ↔ ∀ (i : ℕ), start ≤ i → i < start + len → f i = true
+
+WittCarryAtlas.Ternary.Rows.block_join {f : ℕ → Bool} {start m n : ℕ}
+  (ha : WittCarryAtlas.Ternary.Rows.block f start m = true)
+  (hb : WittCarryAtlas.Ternary.Rows.block f (start + m) n = true) :
+  WittCarryAtlas.Ternary.Rows.block f start (m + n) = true
+
+WittCarryAtlas.Ternary.Rows.check_sound {g : WittCarryAtlas.Ternary.Rows.Table} {K L N : ℕ} (hl : 0 < L)
+  (hk : K < WittCarryAtlas.Ternary.H L) (hc : WittCarryAtlas.Ternary.Rows.check K L N g = true) :
+  WittCarryAtlas.Ternary.Covers K N (WittCarryAtlas.Ternary.Rows.label g) (WittCarryAtlas.Ternary.Rows.target g)
+
+WittCarryAtlas.Ternary.Rows.screen_sound {g : WittCarryAtlas.Ternary.Rows.Table} {K N P : ℕ}
+  (hs : WittCarryAtlas.Ternary.Rows.block (WittCarryAtlas.Ternary.Rows.screenVertex K P g) 0 N = true) :
+  WittCarryAtlas.Ternary.Screens K N P (WittCarryAtlas.Ternary.Rows.label g) (WittCarryAtlas.Ternary.Rows.target g)
+
+WittCarryAtlas.Ternary.Rows.table5 (i : ℕ) : WittCarryAtlas.Ternary.Rows.Vertex
+
+WittCarryAtlas.Ternary.Rows.verified5 :
+  WittCarryAtlas.Ternary.Rows.check 5 3 16 WittCarryAtlas.Ternary.Rows.table5 = true
+
+WittCarryAtlas.Ternary.Rows.coverage5 :
+  WittCarryAtlas.Ternary.Covers 5 16 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table5)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table5)
+
+WittCarryAtlas.Ternary.Rows.screens5 :
+  WittCarryAtlas.Ternary.Screens 5 16 4 (WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table5)
+    (WittCarryAtlas.Ternary.Rows.target WittCarryAtlas.Ternary.Rows.table5)
+
+WittCarryAtlas.Ternary.Rows.exceptional12 {w : List (ZMod 3)} (hf : WittCarryAtlas.Ternary.firstExceptional w) :
+  12 ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Rows.six36 {w : List (ZMod 3)}
+  (hl : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w)
+  (he : WittCarryAtlas.Ternary.secondDepth w ≤ 36) : 6 ∣ WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Rows.rejected5 :
+  WittCarryAtlas.Ternary.Rows.check 5 3 16
+        (WittCarryAtlas.Ternary.Rows.changeAt✝ 0
+          (1, 5, 1, 2, 3, WittCarryAtlas.Ternary.Rows.state WittCarryAtlas.Ternary.Rows.table5 0)) =
+      false ∧
+    WittCarryAtlas.Ternary.Rows.check 5 3 16
+          (WittCarryAtlas.Ternary.Rows.changeAt✝ 7
+            (5, 6, 7, 16, 15, WittCarryAtlas.Ternary.Rows.state WittCarryAtlas.Ternary.Rows.table5 7)) =
+        false ∧
+      WittCarryAtlas.Ternary.Rows.check 5 3 16
+            (WittCarryAtlas.Ternary.Rows.changeAt✝ 1
+              (1, 6, 0, 4, 5, WittCarryAtlas.Ternary.Rows.state WittCarryAtlas.Ternary.Rows.table5 1)) =
+          false ∧
+        WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table5 2 =
+            WittCarryAtlas.Ternary.Rows.label WittCarryAtlas.Ternary.Rows.table5 3 ∧
+          WittCarryAtlas.Ternary.Rows.check 5 3 16
+              (WittCarryAtlas.Ternary.Rows.changeAt✝ 0
+                (1, 4, 1, 3, 3, WittCarryAtlas.Ternary.Rows.state WittCarryAtlas.Ternary.Rows.table5 0)) =
+            false
 ```

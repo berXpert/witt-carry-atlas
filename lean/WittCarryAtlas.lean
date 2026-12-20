@@ -104,3 +104,5 @@ import WittCarryAtlas.Ternary.TieSpectrum
 import WittCarryAtlas.Ternary.FiniteCutoff
 import WittCarryAtlas.Ternary.PackedRows
 import WittCarryAtlas.Ternary.FiniteRows
+import WittCarryAtlas.Ternary.RowChecker
+import WittCarryAtlas.Ternary.SmallCoverage
