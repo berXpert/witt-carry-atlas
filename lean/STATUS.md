@@ -117,6 +117,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.1c | 08.1a–b | [Checker](WittCarryAtlas/Ternary/RowChecker.lean), [degree five](WittCarryAtlas/Ternary/SmallCoverage.lean) | Proved |
 | 08.1d | 08.1b–c | [Degree 13](WittCarryAtlas/Ternary/Coverage13.lean), [degree 15](WittCarryAtlas/Ternary/Coverage15.lean) | Proved |
 | 08.2a | 04e, 06.3, 07b | [Shift and two zeros](WittCarryAtlas/Ternary/GapScale.lean) | Proved with explicit safety |
+| 08.2b | 04b–c, 07d, 08.1d, 08.2a | [Four signed witnesses](WittCarryAtlas/Examples/ScalePairs.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2478,14 +2479,26 @@ Write $D=d(v)$, $m=d(v0)$, $Z=v00$. When $v0$ is safe, $2m<3D$ and $d(Z)=m$. For
 | GapScale | `WittCarryAtlas.Ternary.repeat_second` | Above double, a repeat exceeding 4d gives second order 6d and sign −b. | `depth_high`, `cancelsAt_iff`, `stateR.reset` | Proved |
 | GapScale | `WittCarryAtlas.Ternary.Safe.double_repeat` | Both signed conclusions for safe v0 and either unit. | `Safe.double_window`, `repeat_second`, `First.congr` | Proved |
 
+### 08.2b · Strict safety cutoff and signed pairs
+
+The [degree-15 certificate](WittCarryAtlas/Ternary/Coverage15.lean) and persistence give safety for $e<72$. This implication does not include equality. Only the earlier words 10220 and 10110 need the cutoff in the witness proof. Their second orders are 37 and 36. The final words may reach or exceed 72.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ScalePairs | `WittCarryAtlas.Examples.safe_below72` | A second order strictly below 72 implies safety. | `safe_or_first`, `Rows.exceptional24`, `firstExceptional.persistent` | Proved |
+| ScalePairs | `WittCarryAtlas.Examples.witness_10220011` | Orders (63,72), leading signs (−1,−1). | `witness_1022`, `witness_10220`, `safe_below72`, `Safe.double_repeat` | Proved |
+| ScalePairs | `WittCarryAtlas.Examples.witness_10220022` | Orders (63,72), leading signs (−1,+1). | `witness_1022`, `witness_10220`, `safe_below72`, `Safe.double_repeat` | Proved |
+| ScalePairs | `WittCarryAtlas.Examples.witness_10110011` | Orders (62,78), leading signs (+1,−1). | `witness_1011`, `witness_10110`, `safe_below72`, `Safe.double_repeat` | Proved |
+| ScalePairs | `WittCarryAtlas.Examples.witness_10110022` | Orders (62,78), leading signs (+1,+1). | `witness_1011`, `witness_10110`, `safe_below72`, `Safe.double_repeat` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2048 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 843 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2049 jobs). With dependencies cached, rebuilding the row engine and certificates took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 848 public theorems and 206 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -6732,4 +6745,31 @@ WittCarryAtlas.Ternary.Safe.double_repeat {w : List (ZMod 3)} {b : ZMod 3} {m D 
           WittCarryAtlas.Ternary.depth z = 2 * m + 3 * D ∧
             WittCarryAtlas.Ternary.lowSign z = WittCarryAtlas.Ternary.lowSign w) ∧
         (4 * m ≤ 3 * D → 6 * m ≤ WittCarryAtlas.Ternary.depth z)
+
+WittCarryAtlas.Examples.safe_below72 {w : List (ZMod 3)} (he : WittCarryAtlas.Ternary.secondDepth w < 72) :
+  WittCarryAtlas.Ternary.Safe w
+
+WittCarryAtlas.Examples.witness_10220011 :
+  have z := [1, 0, 2, 2, 0, 0, 1, 1];
+  WittCarryAtlas.Ternary.depth z = 63 ∧
+    WittCarryAtlas.Ternary.secondDepth z = 72 ∧
+      WittCarryAtlas.Ternary.lowSign z = -1 ∧ WittCarryAtlas.Ternary.secondSign z = -1
+
+WittCarryAtlas.Examples.witness_10220022 :
+  have z := [1, 0, 2, 2, 0, 0, 2, 2];
+  WittCarryAtlas.Ternary.depth z = 63 ∧
+    WittCarryAtlas.Ternary.secondDepth z = 72 ∧
+      WittCarryAtlas.Ternary.lowSign z = -1 ∧ WittCarryAtlas.Ternary.secondSign z = 1
+
+WittCarryAtlas.Examples.witness_10110011 :
+  have z := [1, 0, 1, 1, 0, 0, 1, 1];
+  WittCarryAtlas.Ternary.depth z = 62 ∧
+    WittCarryAtlas.Ternary.secondDepth z = 78 ∧
+      WittCarryAtlas.Ternary.lowSign z = 1 ∧ WittCarryAtlas.Ternary.secondSign z = -1
+
+WittCarryAtlas.Examples.witness_10110022 :
+  have z := [1, 0, 1, 1, 0, 0, 2, 2];
+  WittCarryAtlas.Ternary.depth z = 62 ∧
+    WittCarryAtlas.Ternary.secondDepth z = 78 ∧
+      WittCarryAtlas.Ternary.lowSign z = 1 ∧ WittCarryAtlas.Ternary.secondSign z = 1
 ```

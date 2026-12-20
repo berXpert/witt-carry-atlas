@@ -1097,3 +1097,8 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Van.depth_le
 #print axioms WittCarryAtlas.Ternary.repeat_second
 #print axioms WittCarryAtlas.Ternary.Safe.double_repeat
+#print axioms WittCarryAtlas.Examples.safe_below72
+#print axioms WittCarryAtlas.Examples.witness_10220011
+#print axioms WittCarryAtlas.Examples.witness_10220022
+#print axioms WittCarryAtlas.Examples.witness_10110011
+#print axioms WittCarryAtlas.Examples.witness_10110022
