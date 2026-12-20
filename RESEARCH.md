@@ -60,3 +60,5 @@ The [divisibility study](ternary/divisibility/witt-divisibility.md) uses the pai
 The [two-unit study](exploration/two-units.md) follows the first of the three possible histories at the insertion barrier. It derives a signed sibling split, isolates the additional term at openings and includes a reproducible search. These arguments await formal review.
 
 The [08.3 handoff](exploration/08-3.md) proposes classifying every second order with the existing degree-15 certificate and arbitrary zero runs. The signed crossing at $5/3$ identifies the stems of the 64 observed insertion survivors in that family.
+
+The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems through arbitrary nonzero pairs. It includes a proposed sharp $59/9$ limit for proper extensions, [all original responses](exploration/opposite_stems.csv) and [direct checks](exploration/opposite_stems.py). The general insertion barrier remains open.

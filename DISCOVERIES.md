@@ -493,3 +493,7 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 ## After 08.2 · A signed crossing at the second zero
 
 **[08.3 proposal](exploration/08-3.md), pending Lean verification.** The degree-15 certificate already contains the small labels needed for the complete second-order spectrum in the pair manuscript. A common zero-run induction would supply both infinite families. For unit-ending stems with $3e=5d$, the predicted coefficient of B after two zeros at degree $5d$ is the first sign of B minus that of A. Among 64 such stems through length seven the 32 with opposite signs give exactly the 64 earlier $5/3$ insertion survivors, two per stem. This finite count makes no claim about frequencies at greater lengths. The [independent check](exploration/second_orders.py) tested 7,400 signed continuations.
+
+## Opposite signs at 5/3 · A sharp limit for nonzero continuations
+
+**[Paper proof and finite seed checks](exploration/opposite-stems.md), pending review.** The 32 opposite-sign stems through length seven give 64 insertion branches, all below $8m$. The largest observed ratio is $355/54$ at `2111011`. Append any positive number of unit pairs to one of the stems before the tested suffix. The proposed bound then improves to $39k<t<118k/3$, with $m=6k$. A rational coefficient update prevents every low term from disappearing at once. At `11022` followed by `11` repeated $3^j$ times, the ratios approach $59/9$ from below. These results concern the specified stems and extensions. The universal barrier remains open.

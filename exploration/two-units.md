@@ -1,5 +1,7 @@
 # Two consecutive units and the 8m barrier
 
+[Follow-up on the 32 opposite-sign stems](opposite-stems.md)
+
 [Insertion reduction](insertion-boundary.md) · [Signed scan](two_units.py) · [Polynomial checks](two_units_identity.py) · [Growth question](growth.md)
 
 **Paper argument pending independent review and Lean verification.** The first of the three remaining histories admits an exact sibling separation law. One branch can still get past that separation. The results here do not establish the universal barrier.
