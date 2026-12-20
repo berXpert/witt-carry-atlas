@@ -97,6 +97,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.3c | 04e, 06.1, 06.3a | [Rows](WittCarryAtlas/Ternary/TrapRows.lean), [coefficients](WittCarryAtlas/Ternary/GapCoefficients.lean), [returns](WittCarryAtlas/Ternary/GapReturns.lean) | Exact for trapped stems |
 | 06.3d | 04c, 06.2, 06.3a–b | [Suffix counts](WittCarryAtlas/Ternary/SuffixCounts.lean), [defect](WittCarryAtlas/Ternary/FirstDefect.lean), [populations](WittCarryAtlas/Ternary/GapCounts.lean) | Arbitrary prefixes, threshold tests on unit-ending stems |
 | 07a | 06.1–3 | [Safety and scales](WittCarryAtlas/Ternary/DivisibilityScales.lean) | Safe inputs, zero bounds include the exceptional edge |
+| 07b | 06.1, 07a | [Five comparisons](WittCarryAtlas/Ternary/DivisibilityWindows.lean) | Safe inputs, including the next edge |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2226,14 +2227,34 @@ A safe word either ends in a unit or has refined C, E or O data. In E and O we h
 | DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_zero` | Zero upper bounds from safe inputs | `Safe.cases`, `zeroClass.advance`, `zero_rise` | Proved |
 | DivisibilityScales | `WittCarryAtlas.Ternary.Safe.scale_even` | Both scales divisible by two | `Safe.scale_unit`, `Safe.scale_zero`, `zero_scales` | Proved |
 
+### 07b · Five comparisons suffice
+
+`fiveRows` compares rows j+2 and j after expansion by three. At j = 0,…,4 require $2N<B_j$ with $B=(3P,9Q,9P,27Q,27P)$, requesting j = 0 only at a unit ending. The existing windows at odd index k = 2 give `rowAgree w 5 (48*Q w)`, stronger than the required strict bound $2N<81Q$. The shift uses the actual scalar limits. No closed endpoint is inferred from a strict bound. The induction also supplies the comparisons on the next edge without safety of the child.
+
+For **every safe unit-ending** w, writing $m=\min(d,e)$, its first positive row after zero vanishes below $3m$, and $e(w0)\ge3m$. Indeed $P\ge2m$, the expanded row zero starts at $3d$, and $d(w0)\ge m$ permits transfer to B. In particular $d=e=h$ gives $e(w0)\ge3h$ even on a first exceptional edge. Every safe word without a unit ending has $e>2d$.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.row_five` | Inclusive cutoff 48Q for rows 5 and 7 | `Safe.cases`, `stateR.invariants`, `windows` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.fiveRows` | Strict comparisons at indices 0 to 4 | `rowAgree`, `P`, `Q` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.five_rows` | Five comparisons along safe prefixes | `Safe.row_five`, `Safe.scale_unit`, `Safe.scale_zero`, `rowAgree.initial`, `rowAgree.shift` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.edge_rows` | Same comparisons one edge beyond a safe stem | `Safe.five_rows`, `rowAgree.shift` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.zero_min` | d after zero at least min(d,e) | `U_append_zero`, `Van.add` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.first_row_zero` | Safe unit-ending stem, after zero row one vanishes below 3 min(d,e) | `Safe.five_rows`, `AtWeight.expand_three`, `zero_cost_low` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.second_zero_min` | After that zero e′ ≥ 3 min(d,e) | `Safe.first_row_zero`, `zero_min`, `row_one_iff` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.equal_zero` | Equal d = e gives e′ ≥ 3d | `Safe.second_zero_min` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.high` | Safe word without unit ending has e > 2d | `Safe.zero_class`, `Safe.equal_zero`, `stateE.small`, `stateO.second` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.high_zero` | Safe zero ending has e > 2d | `Safe.high`, `no_unit_zero` | Proved |
+| DivisibilityWindows | `WittCarryAtlas.Ternary.Safe.low_end` | A safe input at or below a tie ends in a unit | `Safe.high` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2036 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 745 public theorems and 164 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2037 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 755 public theorems and 165 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -5914,4 +5935,41 @@ WittCarryAtlas.Ternary.Safe.scale_zero {w : List (ZMod 3)} (hs : WittCarryAtlas.
 
 WittCarryAtlas.Ternary.Safe.scale_even {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
   2 ∣ WittCarryAtlas.Ternary.P w ∧ 2 ∣ WittCarryAtlas.Ternary.Q w
+
+WittCarryAtlas.Ternary.Safe.row_five {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.rowAgree w 5 (48 * WittCarryAtlas.Ternary.Q w)
+
+WittCarryAtlas.Ternary.fiveRows (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.Safe.five_rows {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) :
+  WittCarryAtlas.Ternary.fiveRows w
+
+WittCarryAtlas.Ternary.Safe.edge_rows {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w) (b : ZMod 3) :
+  WittCarryAtlas.Ternary.fiveRows (w ++ [b])
+
+WittCarryAtlas.Ternary.zero_min (w : List (ZMod 3)) :
+  min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w) ≤ WittCarryAtlas.Ternary.depth (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.first_row_zero {w : List (ZMod 3)} {n : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hn : n < 3 * min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w)) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.wordGhost (w ++ [0]) 1) n 0
+
+WittCarryAtlas.Ternary.Safe.second_zero_min {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) :
+  3 * min (WittCarryAtlas.Ternary.depth w) (WittCarryAtlas.Ternary.secondDepth w) ≤
+    WittCarryAtlas.Ternary.secondDepth (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.equal_zero {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hw : WittCarryAtlas.Ternary.unitEnd w) (he : WittCarryAtlas.Ternary.depth w = WittCarryAtlas.Ternary.secondDepth w) :
+  3 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.high {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hn : ¬WittCarryAtlas.Ternary.unitEnd w) : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ternary.Safe.high_zero {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe (w ++ [0])) :
+  2 * WittCarryAtlas.Ternary.depth (w ++ [0]) < WittCarryAtlas.Ternary.secondDepth (w ++ [0])
+
+WittCarryAtlas.Ternary.Safe.low_end {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hl : WittCarryAtlas.Ternary.secondDepth w ≤ 2 * WittCarryAtlas.Ternary.depth w) : WittCarryAtlas.Ternary.unitEnd w
 ```

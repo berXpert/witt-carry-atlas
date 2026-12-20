@@ -957,3 +957,14 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Safe.scale_unit
 #print axioms WittCarryAtlas.Ternary.Safe.scale_zero
 #print axioms WittCarryAtlas.Ternary.Safe.scale_even
+#print axioms WittCarryAtlas.Ternary.Safe.row_five
+#print axioms WittCarryAtlas.Ternary.fiveRows
+#print axioms WittCarryAtlas.Ternary.Safe.five_rows
+#print axioms WittCarryAtlas.Ternary.Safe.edge_rows
+#print axioms WittCarryAtlas.Ternary.zero_min
+#print axioms WittCarryAtlas.Ternary.Safe.first_row_zero
+#print axioms WittCarryAtlas.Ternary.Safe.second_zero_min
+#print axioms WittCarryAtlas.Ternary.Safe.equal_zero
+#print axioms WittCarryAtlas.Ternary.Safe.high
+#print axioms WittCarryAtlas.Ternary.Safe.high_zero
+#print axioms WittCarryAtlas.Ternary.Safe.low_end
