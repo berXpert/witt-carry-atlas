@@ -22,6 +22,17 @@ theorem d_append_sign_of_ne (hb : IsSign b) (hne : e w ≠ 2 * d w) :
   rw [U_append_sign w hb, ← hs]
   exact order_sub_of_ne (by rwa [hs])
 
+/-- When the square comes first, both the order and the sign are fixed.
+The second response may vanish identically. -/
+theorem first_of_square_lt (hd : d w = n) (hlt : ↑(2 * n : ℕ) < e w) (hb : IsSign b) :
+    d (w ++ [b]) = ↑(2 * n : ℕ) ∧ (A (w ++ [b])).coeff (2 * n) = -b := by
+  have h : 2 * d w = ↑(2 * n : ℕ) := by rw [hd, Nat.cast_mul, Nat.cast_ofNat]
+  have ha := (d_eq_iff _ _).mp hd
+  constructor
+  · rw [d_append_sign_of_ne hb (by rw [h]; exact hlt.ne'), h, min_eq_right hlt.le]
+  · rw [A, U_append_sign w hb, coeff_sub, coeff_C_mul, lt_order_iff.mp hlt _ le_rfl,
+      ha.coeff_sq, ZMod.pow_card_sub_one_eq_one ha.coeff_ne_zero, mul_one, zero_sub]
+
 /-- Complete cancellation is distinct from a rise to a higher finite order. -/
 theorem d_append_sign_eq_top_iff (w : List (ZMod 3)) (hb : IsSign b) :
     d (w ++ [b]) = ⊤ ↔ B w = C b * A w ^ 2 := by

@@ -11,6 +11,8 @@ continuations `w11` and `w22`.
 Milestone 04c completes the finite positive separation law and verifies both
 zero children `10110` and `10220`. A difference-row identity characterizes
 the remaining conjecture for words with $d>e$.
+Milestone 04d verifies both nonzero children of each zero branch and
+determines the exact degree where their second responses first differ.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
@@ -65,6 +67,13 @@ open Polynomial WittCarryAtlas
 #check Ternary.zero_iff_aux_gt
 #check Examples.witness_10110
 #check Examples.witness_10220
+#check Ternary.first_of_square_lt
+#check Ternary.B_sibling_first
+#check Ternary.B_sibling_separation
+#check Examples.witness_101101
+#check Examples.witness_101102
+#check Examples.witness_102201
+#check Examples.witness_102202
 
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
@@ -105,8 +114,10 @@ child witnesses and the first differing coefficient.
 [The auxiliary checker](WittCarryAtlas/Certificates/Difference.lean) reads three
 coordinates from one table. [ZeroCertificates](WittCarryAtlas/Examples/ZeroCertificates.lean)
 certifies the two auxiliary orders used by [ZeroContinuations](WittCarryAtlas/Examples/ZeroContinuations.lean).
-Building the library
-requires no Python generation step.
+[NextCertificates](WittCarryAtlas/Examples/NextCertificates.lean) checks
+one second response per parent. [NextPairs](WittCarryAtlas/Examples/NextPairs.lean)
+transfers it to the sibling and proves the two separation degrees.
+Building the library requires no Python generation step.
 
 From `lean/`, regenerate the candidate tables on standard output with
 
@@ -117,6 +128,7 @@ python3 tools/ghost_table.py 101 102 --cutoff 13
 python3 tools/ghost_table.py 1011 1022 --cutoff 12
 python3 tools/ghost_table.py 10110 --cutoff 36
 python3 tools/ghost_table.py 10220 --cutoff 39
+python3 tools/ghost_table.py 101101 102201 --cutoff 36
 ```
 
 The [generator](tools/ghost_table.py) preserves leading zeros and lifts digit

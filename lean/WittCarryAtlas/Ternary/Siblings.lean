@@ -132,6 +132,53 @@ theorem B_sibling_coeff (hd : d w = n) (he : e w = m)
   rw [← sub_eq_zero, ← coeff_sub, B_sibling_difference, coeff_sub, coeff_sub, h8, hp,
     (hasOrder_iff.mp (order_four hd)).1 k ha, sub_zero, sub_zero]
 
+/-- Transfer the first nonzero coefficient of the second response from
+the digit 1 to the digit 2 when it lies inside the agreement range. -/
+theorem B_sibling_first {c : ZMod 3} (hd : d w = n) (he : e w = m)
+    (ha : k < 4 * n) (hab : k < 2 * n + 2 * m)
+    (h : e (w ++ [1]) = k ∧ (B (w ++ [1])).coeff k = c) :
+    e (w ++ [2]) = k ∧ (B (w ++ [2])).coeff k = c := by
+  have ho := (e_eq_iff _ _).mp h.1
+  have hc := B_sibling_coeff hd he ha hab
+  refine ⟨hasOrder_iff.mpr ⟨?_, hc ▸ ho.coeff_ne_zero⟩, hc.symm.trans h.2⟩
+  intro i hi
+  rw [← B_sibling_coeff hd he (hi.trans ha) (hi.trans hab)]
+  exact (hasOrder_iff.mp ho).1 i hi
+
+/-- The agreement bounds are sharp for positive finite first order.
+The two negative terms add to +1 at their common first degree. -/
+theorem B_sibling_separation (hd : d w = n) (he : e w = m) (hn : 0 < n) :
+    HasOrder (B (w ++ [1]) - B (w ++ [2])) (min (4 * n) (2 * n + 2 * m)) ∧
+      (B (w ++ [1]) - B (w ++ [2])).coeff (min (4 * n) (2 * n + 2 * m)) =
+        if n = m then 1 else -1 := by
+  have ha := ((d_eq_iff w n).mp hd).sq
+  have hb := ((e_eq_iff w m).mp he).sq
+  have h4 : (A w ^ 4).coeff (4 * n) = 1 := by
+    have h := ha.coeff_sq
+    rw [← pow_mul, ← mul_assoc, ZMod.pow_card_sub_one_eq_one ha.coeff_ne_zero] at h
+    exact h
+  have hp : (A w ^ 2 * B w ^ 2).coeff (2 * n + 2 * m) = 1 := by
+    rw [ha.coeff_mul hb, ((d_eq_iff w n).mp hd).coeff_sq, ((e_eq_iff w m).mp he).coeff_sq,
+      ZMod.pow_card_sub_one_eq_one ((d_eq_iff w n).mp hd).coeff_ne_zero,
+      ZMod.pow_card_sub_one_eq_one ((e_eq_iff w m).mp he).coeff_ne_zero, one_mul]
+  have h8 := (order_four hd).sq
+  rw [← pow_mul, ← mul_assoc] at h8
+  norm_num only [Nat.reduceMul] at h8
+  have hc : (B (w ++ [1]) - B (w ++ [2])).coeff (min (4 * n) (2 * n + 2 * m)) =
+      if n = m then 1 else -1 := by
+    rw [B_sibling_difference, coeff_sub, coeff_sub, (hasOrder_iff.mp h8).1 _ (by omega)]
+    rcases lt_trichotomy n m with h | h | h
+    · rw [min_eq_left (by omega : 4 * n ≤ 2 * n + 2 * m), h4,
+        (hasOrder_iff.mp (ha.mul hb)).1 _ (by omega), if_neg h.ne, sub_zero, zero_sub]
+    · rw [show 2 * n + 2 * m = 4 * n by omega] at hp ⊢
+      rw [min_self, h4, hp, if_pos h]
+      decide
+    · rw [min_eq_right (by omega : 2 * n + 2 * m ≤ 4 * n),
+        (hasOrder_iff.mp (order_four hd)).1 _ (by omega), hp, if_neg h.ne', sub_zero, zero_sub]
+  refine ⟨hasOrder_iff.mpr ⟨?_, ne_of_eq_of_ne hc (by split <;> decide)⟩, hc⟩
+  intro i hi
+  rw [coeff_sub, B_sibling_coeff hd he (lt_min_iff.mp hi).1 (lt_min_iff.mp hi).2, sub_self]
+
 /-- Through this range the difference between the repeated continuations
 is controlled solely by the common prefix's second response. -/
 theorem repeated_difference_coeff (hd : d w = n) (he : e w = m)

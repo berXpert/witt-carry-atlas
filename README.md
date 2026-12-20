@@ -40,7 +40,7 @@ For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-
 | `101` | 4 | 8 | The two terms tie |
 | `1011` | 12 | 12 | A nonzero digit cancels the leading term |
 | `10110` | 13 | 36 | A zero raises the first order again |
-| `101101` | 26 | 36 | The square supplies the first order (computed example, next Lean target) |
+| `101101` | 26 | 36 | The square supplies the first order ([verified in Lean](lean/STATUS.md#milestone-04d-results)) |
 
 ## Why 12 and 13 trade places
 

@@ -151,3 +151,18 @@ import WittCarryAtlas
 
 #print axioms WittCarryAtlas.Examples.witness_10110
 #print axioms WittCarryAtlas.Examples.witness_10220
+
+#print axioms WittCarryAtlas.Ternary.first_of_square_lt
+
+#print axioms WittCarryAtlas.Ternary.B_sibling_first
+#print axioms WittCarryAtlas.Ternary.B_sibling_separation
+
+#print axioms WittCarryAtlas.Examples.second_101101
+#print axioms WittCarryAtlas.Examples.second_102201
+
+#print axioms WittCarryAtlas.Examples.witness_101101
+#print axioms WittCarryAtlas.Examples.witness_101102
+#print axioms WittCarryAtlas.Examples.witness_102201
+#print axioms WittCarryAtlas.Examples.witness_102202
+#print axioms WittCarryAtlas.Examples.B_split_10110
+#print axioms WittCarryAtlas.Examples.B_split_10220
