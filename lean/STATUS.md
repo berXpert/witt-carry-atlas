@@ -1,6 +1,13 @@
 # Verification status
 
-**[06.1 is proved](#milestone-061-results)** for normalized ternary Witt words.
+**[06.2 is proved](#milestone-062-results)** for genuine ternary words.
+Consecutive cancellations are impossible at every tie, including a possible
+tie ending in zero. In R, which holds after any unit, the next tie along
+units occurs exactly two steps after declining or four after cancelling.
+The count starts at a tied R word and samples the last digit at odd lengths.
+It converges to one third. Zero-gap transitions remain separate.
+
+[06.1 is proved](#milestone-061-results) for normalized ternary Witt words.
 The [strict power gap](#strict-power-gap) gives $6d>7W$ whenever $d=3^k$ with $k\ge1$.
 The sharp scalar tripling comparison, its transport through integral lifts
 and all four unconditional carry states are verified. The stronger
@@ -77,6 +84,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 06.2a | 03, 06.1 | [Signed table](WittCarryAtlas/Ternary/RunTransitions.lean) | Proved in R |
 | 06.2b | 06.1, 06.2a | [Separation](WittCarryAtlas/Ternary/NoConsecutive.lean) | Unconditional |
 | 06.2c | 06.2b | [First returns](WittCarryAtlas/Ternary/TieReturns.lean) | Proved in R |
+| 06.2d | 06.2c | [Unit pairs](WittCarryAtlas/Ternary/RunPairs.lean) and [populations](WittCarryAtlas/Ternary/TieCounts.lean) | Exact in R for e ≥ 2d, odd-step fraction from ties |
 | 08 | Further certificate and transition proofs | Coverage, closure, overflow and minimal scales | Open |
 
 ## Scope and interpretation
@@ -1977,14 +1985,55 @@ From a tied R word with trigger t, declining returns after exactly two units at 
 | TieReturns | `WittCarryAtlas.Ternary.cancelCount` | Total order jumps on a continuation | `cancelsAt` | Proved |
 | TieReturns | `WittCarryAtlas.Ternary.stateR.repeat_cancel` | From a tied R word, n blocks give n jumps and order 9^n d | `stateR.cancel_return`, `cancelCount`, `cancelsAt_iff` | Proved |
 
+### 06.2d · Unit pairs and exact populations
+
+`unitWords n` is exactly the set of lists of length n over {1,−1}. Disjoint last digits and injective append give $2^n$ distinct lists even when endpoints have identical orders. From R with $e\ge 2d$, every pair multiplies depth by three and returns to this region. Its endpoint is tied iff the first unit did **not** cancel. Thus all $4^s$ endpoints at length $2s$ have depth $3^s d$. Any prime divisor other than three persists.
+
+Let $T_s$ count ties at length $2s$ and $L_n$ count length-n continuations cancelling on the last digit. Then $L_{2s+2}=0$ and $L_{2s+1}=T_s$. The latter identity needs no state hypothesis. Each tied endpoint contributes two tied pairs, each strictly higher endpoint four, giving
+$$
+ T_{s+1}+2T_s=4^{s+1},\qquad 3T_s=2\cdot4^s+(-2)^s(3T_0-2).
+$$
+The correction factor is 1 for a tied start and −2 for a strictly higher start. For a tied R start, Lean proves both
+$$
+ \frac{L_{2s+1}}{2\cdot4^s}=\frac13+\frac16\left(-\frac12\right)^s
+$$
+and convergence for every positive rational tolerance. The sample counts for $s=0,\ldots,5$ are 1, 2, 12, 40, 176 and 672. This is a last-digit frequency on odd-length **unit** extensions only. No zero-gap, pre-exception or third-discrepancy claim enters the proof.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| RunPairs | `WittCarryAtlas.Ternary.unitWords` | Binary strings of length n represented by signed lists | `Finset.image` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.mem_unitWords_succ` | Unique last position built by appending a unit | `unitWords`, `unit_sq` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.mem_unitWords` | Exact length with no zero iff membership | `mem_unitWords_succ` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.sum_unitWords` | Sum over the two disjoint last digits | `Finset.sum_union`, `Finset.sum_image`, `List.append_cancel_right` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.card_unitWords` | 2^n strings | `sum_unitWords` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.stateR.pair` | R with 2d ≤ e, depth triples and tie iff first unit did not cancel | `stateR.two_depth`, `stateR.cancel_pair`, `stateR.decline_return`, `stateR.high_return` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.stateR.even_units` | Every 2s units from this region preserve R and 2d ≤ e, depth scales by 3^s | `stateR.pair`, `after_unit`, `mem_unitWords` | Proved |
+| RunPairs | `WittCarryAtlas.Ternary.stateR.not_power_after_pairs` | Prime factor other than three rules out a power after any even unit extension in this region | `stateR.even_units`, `Nat.Prime.dvd_of_dvd_pow` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.tieBit` | Endpoint tie indicator | `tied` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.jumpBit` | Actual unit order jump indicator | `cancelsAt` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.tieCount` | Tied strings at length 2s | `tieBit`, `unitWords` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.lastCount` | Strings cancelling at last digit of length n | `jumpBit`, `unitWords` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.jump_sum` | Sum of both jump indicators equals tie indicator at any word | `cancelsAt_iff`, `tied.trigger_ne` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.lastCount_succ` | One cancelling choice per tied predecessor | `sum_unitWords`, `jump_sum` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.lastCount_odd` | Odd last count equals even tie count for all starts | `lastCount_succ` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.lastCount_even` | R with 2d ≤ e, no last cancellation at positive even length | `stateR.even_units`, `stateR.two_depth`, `sum_unitWords` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.four_choices` | Two tied pairs at a tie, four above it in R | `stateR.pair`, `jump_sum` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.tieCount_zero` | Initial tie indicator | `unitWords`, `tieCount` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.tie_recurrence` | R with 2d ≤ e, T(s+1) + 2T(s) = 4^(s+1) | `stateR.four_choices`, `stateR.even_units`, `sum_unitWords`, `card_unitWords` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.population` | Integer closed form with arbitrary initial indicator in the same region | `stateR.tie_recurrence`, `tieCount_zero` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.tie_closed` | Tied R start gives correction (−2)^s | `stateR.population` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.high_closed` | Strictly higher R start gives correction (−2)^(s+1) | `stateR.population` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.odd_fraction` | Exact rational fraction for odd lengths from a tied R start | `stateR.tie_closed`, `lastCount_odd`, `card_unitWords` | Proved |
+| TieCounts | `WittCarryAtlas.Ternary.stateR.odd_limit` | Convergence to one third for every positive rational tolerance | `stateR.odd_fraction`, `pow_unbounded_of_one_lt` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2015 jobs). |
-| `lake env lean Audit.lean` in `lean/` | All 620 public theorems and 134 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2026 jobs). |
+| `lake env lean Audit.lean` in `lean/` | All 639 public theorems and 139 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2002,6 +2051,7 @@ From a tied R word with trigger t, declining returns after exactly two units at 
 | [Opposed checks](../exploration/opposed.md#verification-and-scope) with GMP, `--depth 12 --centers 4 --extra --large --formal 9` | All 1,404 opposed words matched in degree and sign. The 224 interval rows reproduced the tracked CSV byte for byte. The extra and large cases passed. The recurrence sweep reached center length 18. |
 | `python3 exploration/tripling.py` | Both signs, indices 0–14, all 841,434 scalar checks passed. The first weight excluded by the open interval in the arithmetic scan occurs at (14,22). |
 | `python3 verify.py` from `ternary/cancellation/` | 1,456 nonzero extensions passed. The computed transition table remains independent evidence. |
+| [Count check](../exploration/06-2.md#counting-ties) with the GMP suffix executable | All 1,897 pairs across five prefixes passed the depth and tie checks. Independent finite evidence. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -4958,4 +5008,98 @@ WittCarryAtlas.Ternary.stateR.repeat_cancel {w : List (ZMod 3)} (hr : WittCarryA
         WittCarryAtlas.Ternary.tied (w ++ l) ∧
           WittCarryAtlas.Ternary.depth (w ++ l) = 9 ^ n * WittCarryAtlas.Ternary.depth w ∧
             WittCarryAtlas.Ternary.trigger (w ++ l) = WittCarryAtlas.Ternary.trigger w
+
+WittCarryAtlas.Ternary.unitWords : ℕ → Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.mem_unitWords_succ {n : ℕ} {l : List (ZMod 3)} :
+  l ∈ WittCarryAtlas.Ternary.unitWords (n + 1) ↔ ∃ p ∈ WittCarryAtlas.Ternary.unitWords n, ∃ b, b ≠ 0 ∧ l = p ++ [b]
+
+WittCarryAtlas.Ternary.mem_unitWords {n : ℕ} {l : List (ZMod 3)} :
+  l ∈ WittCarryAtlas.Ternary.unitWords n ↔ l.length = n ∧ 0 ∉ l
+
+WittCarryAtlas.Ternary.sum_unitWords (n : ℕ) (f : List (ZMod 3) → ℕ) :
+  ∑ l ∈ WittCarryAtlas.Ternary.unitWords (n + 1), f l =
+    ∑ l ∈ WittCarryAtlas.Ternary.unitWords n, (f (l ++ [1]) + f (l ++ [-1]))
+
+WittCarryAtlas.Ternary.card_unitWords (n : ℕ) : (WittCarryAtlas.Ternary.unitWords n).card = 2 ^ n
+
+WittCarryAtlas.Ternary.stateR.pair {w : List (ZMod 3)} {b c : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) = 3 * WittCarryAtlas.Ternary.depth w ∧
+    2 * WittCarryAtlas.Ternary.depth (w ++ [b] ++ [c]) ≤ WittCarryAtlas.Ternary.secondDepth (w ++ [b] ++ [c]) ∧
+      (WittCarryAtlas.Ternary.tied (w ++ [b] ++ [c]) ↔ ¬WittCarryAtlas.Ternary.cancelsAt w b)
+
+WittCarryAtlas.Ternary.stateR.even_units {w : List (ZMod 3)} {s : ℕ} {l : List (ZMod 3)}
+  (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (hl : l.length = 2 * s)
+  (hz : 0 ∉ l) :
+  WittCarryAtlas.Ternary.stateR (w ++ l) ∧
+    WittCarryAtlas.Ternary.depth (w ++ l) = 3 ^ s * WittCarryAtlas.Ternary.depth w ∧
+      2 * WittCarryAtlas.Ternary.depth (w ++ l) ≤ WittCarryAtlas.Ternary.secondDepth (w ++ l)
+
+WittCarryAtlas.Ternary.stateR.not_power_after_pairs {w : List (ZMod 3)} {s : ℕ} {l : List (ZMod 3)}
+  (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (hl : l.length = 2 * s) (hz : 0 ∉ l)
+  {p : ℕ} (hp : Nat.Prime p) (hn : p ≠ 3) (hd : p ∣ WittCarryAtlas.Ternary.depth w) (k : ℕ) :
+  WittCarryAtlas.Ternary.depth (w ++ l) ≠ 3 ^ k
+
+WittCarryAtlas.Ternary.tieBit (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.jumpBit (w : List (ZMod 3)) (b : ZMod 3) : ℕ
+
+WittCarryAtlas.Ternary.tieCount (w : List (ZMod 3)) (s : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.lastCount (w : List (ZMod 3)) (n : ℕ) : ℕ
+
+WittCarryAtlas.Ternary.jump_sum (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.jumpBit w 1 + WittCarryAtlas.Ternary.jumpBit w (-1) = WittCarryAtlas.Ternary.tieBit w
+
+WittCarryAtlas.Ternary.lastCount_succ (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (n + 1) =
+    ∑ l ∈ WittCarryAtlas.Ternary.unitWords n, WittCarryAtlas.Ternary.tieBit (w ++ l)
+
+WittCarryAtlas.Ternary.lastCount_odd (w : List (ZMod 3)) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 1) = WittCarryAtlas.Ternary.tieCount w s
+
+WittCarryAtlas.Ternary.stateR.lastCount_even {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (s : ℕ) :
+  WittCarryAtlas.Ternary.lastCount w (2 * s + 2) = 0
+
+WittCarryAtlas.Ternary.stateR.four_choices {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.tieBit (w ++ [1, 1]) + WittCarryAtlas.Ternary.tieBit (w ++ [1, -1]) +
+        (WittCarryAtlas.Ternary.tieBit (w ++ [-1, 1]) + WittCarryAtlas.Ternary.tieBit (w ++ [-1, -1])) +
+      2 * WittCarryAtlas.Ternary.tieBit w =
+    4
+
+WittCarryAtlas.Ternary.tieCount_zero (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.tieCount w 0 = WittCarryAtlas.Ternary.tieBit w
+
+WittCarryAtlas.Ternary.stateR.tie_recurrence {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (s : ℕ) :
+  WittCarryAtlas.Ternary.tieCount w (s + 1) + 2 * WittCarryAtlas.Ternary.tieCount w s = 4 ^ (s + 1)
+
+WittCarryAtlas.Ternary.stateR.population {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hh : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w) (s : ℕ) :
+  3 * ↑(WittCarryAtlas.Ternary.tieCount w s) = 2 * 4 ^ s + (-2) ^ s * (3 * ↑(WittCarryAtlas.Ternary.tieBit w) - 2)
+
+WittCarryAtlas.Ternary.stateR.tie_closed {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) (s : ℕ) : 3 * ↑(WittCarryAtlas.Ternary.tieCount w s) = 2 * 4 ^ s + (-2) ^ s
+
+WittCarryAtlas.Ternary.stateR.high_closed {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (hu : 2 * WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) (s : ℕ) :
+  3 * ↑(WittCarryAtlas.Ternary.tieCount w s) = 2 * 4 ^ s - 2 * (-2) ^ s
+
+WittCarryAtlas.Ternary.stateR.odd_fraction {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) (s : ℕ) :
+  ↑(WittCarryAtlas.Ternary.lastCount w (2 * s + 1)) / ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 1)).card =
+    1 / 3 + 1 / 6 * (-1 / 2) ^ s
+
+WittCarryAtlas.Ternary.stateR.odd_limit {w : List (ZMod 3)} (hr : WittCarryAtlas.Ternary.stateR w)
+  (ht : WittCarryAtlas.Ternary.tied w) {ε : ℚ} (hε : 0 < ε) :
+  ∃ N,
+    ∀ s ≥ N,
+      |↑(WittCarryAtlas.Ternary.lastCount w (2 * s + 1)) / ↑(WittCarryAtlas.Ternary.unitWords (2 * s + 1)).card -
+            1 / 3| <
+        ε
 ```

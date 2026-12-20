@@ -35,6 +35,10 @@ order in the open interval is even.
 Milestone 06.1 proves the strict power gap, all three scalar tripling
 endpoints and the unconditional R, C, E, O induction. It retains the
 special odd comparison from index zero and allows exceptional zeros.
+Milestone 06.2 excludes consecutive cancellations for every word.
+In R it proves the signed table, exact first returns along units and
+the even-length depth law from a tie or above. From a tied R start,
+the last-digit cancellation fraction at odd lengths tends to one third.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

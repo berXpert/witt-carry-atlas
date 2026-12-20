@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.1 handoff](exploration/06-1.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [06.2 handoff](exploration/06-2.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -23,8 +23,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 05.4 | Strict rise implies $8d\ge9W$. The exact signed digit test classifies equality. Positive powers of three require at most $2k-2$ nonzero digits for exponent $k$. | [Gap](lean/WittCarryAtlas/Ternary/RunBlocks.lean) · [Powers](lean/WittCarryAtlas/Ternary/RunPowers.lean) · [Boundary](lean/WittCarryAtlas/Ternary/BoundaryDigits.lean) |
 | 05.5 | The narrow interval consists exactly of long opposed words. Both ratio families occur at every positive index. All orders there are even. | [Comparison](lean/WittCarryAtlas/Ternary/OpposedOrders.lean) · [Classification](lean/WittCarryAtlas/Ternary/OpposedRatio.lean) · [Construction](lean/WittCarryAtlas/Ternary/OpposedIndices.lean) |
 | 06.1 | Exact first scalar tripling discrepancies, lift transport and unconditional carry states for every prefix. | [Scalars](lean/WittCarryAtlas/Ternary/ScalarTripling.lean) · [Rows](lean/WittCarryAtlas/Ternary/RowAgreement.lean) · [Induction](lean/WittCarryAtlas/Ternary/CarryZeros.lean) |
+| 06.2 | No adjacent cancellations at any tie. Exact signed returns, repeating blocks and counts inside unit runs. | [Transitions](lean/WittCarryAtlas/Ternary/RunTransitions.lean) · [Separation](lean/WittCarryAtlas/Ternary/NoConsecutive.lean) · [Returns](lean/WittCarryAtlas/Ternary/TieReturns.lean) · [Pairs](lean/WittCarryAtlas/Ternary/RunPairs.lean) · [Counts](lean/WittCarryAtlas/Ternary/TieCounts.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 592 public theorems and 127 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 639 public theorems and 139 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -373,7 +374,7 @@ The three even blocks supply a common even factor in the order and weight. This 
 
 **[Unconditional row induction](lean/STATUS.md#milestone-061-results).** All four states propagate under zero and either unit. The normalized bounds include the first odd comparison at index zero in the special O case. If $2x=3h$, reading a unit aligns odd rows at $6h$. The new first order may exceed $4h$. In that case the even rows all vanish through normalized degree $4h$. No ceiling on an exceptional rise is assumed.
 
-On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions, zero-gap laws and the stronger induction before the first exceptional zero remain separate.
+On entering O from E, `stateE.zero_windows` also gives the even comparison from index one through normalized degree $8h/3$ there. The [zero-gap argument](ternary/transitions/zero-gaps.md#lemma-for-the-higher-row-agreement) needs this earlier starting index. The spacing conclusions follow in 06.2. The zero-gap laws and stronger induction before the first exceptional zero remain separate.
 
 **Independent computations.** [Tripling checks](exploration/tripling.py) passed for 841,434 signed coefficients through lower index 14. [Spacing checks](ternary/cancellation/verify.py) covered 1,456 nonzero extensions. Neither calculation supplies proof assumptions.
 
@@ -387,4 +388,18 @@ On entering O from E, `stateE.zero_windows` also gives the even comparison from 
 
 ## Counting returns within a run
 
-**[06.2 proposal](exploration/06-2.md), conditional on the run transition table.** From a tied R prefix all $4^s$ unit extensions of length $2s$ should have first order $3^s d$. The predicted number tied there is $(2\cdot4^s+(-2)^s)/3$. The proportion cancelling on the next unit approaches one third with alternating error. The [direct check](exploration/tie_counts.py) covered 1,897 cases across five starting prefixes. The count excludes additional zero digits.
+**[Proved in 06.2](lean/STATUS.md#milestone-062-results).** At every tie the two unit children share their second order. In R this order is $3d$. C cannot be tied. In E a tie forces $h<d$ and the child second order is $3h$. In O a tie forces $2d=3h$ and the child second order is $4d$. In particular $e'\le4d<2d'$ after cancellation. These implications leave the reachability of exceptional zero-ending ties open.
+
+**Signed first returns.** R holds after any unit. In R throughout $3d\le2e$, either unit gives $e'=3d$ with the old leading sign of A. At a tie with trigger $t$, declining returns after exactly two units with trigger $-t$. Cancelling returns after exactly four with trigger minus the third unit. The block $[t,1,-t,1]$ therefore restores the trigger. Repeating it $n$ times gives exactly $n$ cancellations and depth $9^n d$.
+
+**Counting distinct strings.** In R with $e\ge2d$, every pair of units triples the depth and ends tied exactly when the first unit did not cancel. All $4^s$ extensions by $2s$ units have depth $3^s d$. With $T_s$ tied endpoints this gives $T_{s+1}+2T_s=4^{s+1}$. The general solution distinguishes the two possible starting categories.
+$$
+3T_s=2\cdot4^s+
+\begin{cases}
+(-2)^s & e=2d,\\
+(-2)^{s+1} & e>2d.
+\end{cases}
+$$
+Every tied predecessor has exactly one cancelling digit. For a tied R start the fraction cancelling on the last digit of a length $2s+1$ unit extension is $1/3+(-1/2)^s/6$. Lean also verifies convergence for every positive rational tolerance. At positive even lengths the fraction is zero. Allowing zeros or mixing lengths gives a different sampling question.
+
+**Independent checks.** The [direct ghost computation](exploration/tie_counts.py) passed all 1,897 cases across five stems. The overlap and third-term investigations supply no proof assumptions.

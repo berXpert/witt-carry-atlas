@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–06.1 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–06.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -18,7 +18,9 @@ The [index construction](exploration/opposed-indices.md) realizes both families 
 
 [06.1](lean/STATUS.md#milestone-061-results) proves the [exact scalar tripling comparison](exploration/tripling.md) and the unconditional R, C, E, O induction on genuine ternary words. It gives $6d>7W$ if $d=3^k$ with $k\ge1$. The [handoff](exploration/06-1.md) distinguishes the spacing and divisibility windows. The exceptional-zero question remains open.
 
-The [06.2 handoff](exploration/06-2.md) proposes an exact count of ties inside a nonzero run. The [overlap calculation](exploration/power-overlap.md) and [third contribution](exploration/third-term.md) trace cancellations in selected parts of the word response. These follow-ups are outside the 06.1 proof audit.
+[06.2](lean/STATUS.md#milestone-062-results) proves separation at every tie. From a tied R prefix it gives first returns after two or four nonzero digits and the [exact counts](exploration/06-2.md#counting-ties) on unit continuations. The last-digit cancellation frequency approaches one third on odd lengths and is zero on positive even lengths.
+
+The [overlap calculation](exploration/power-overlap.md) and [third contribution](exploration/third-term.md) trace cancellations in selected parts of the word response. These follow-ups are independent of the 06.2 proofs.
 
 ## 1. From families to carry rules
 

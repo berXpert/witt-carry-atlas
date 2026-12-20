@@ -1,6 +1,6 @@
 # Ternary Witt carries and the spacing of cancellations
 
-[Milestone 06.1](../../lean/STATUS.md#milestone-061-results) verifies the scalar tripling lemma, carry rows and four-state induction below for arbitrary ternary words. The spacing conclusions and classification table remain proposed results for 06.2. The reproducible calculations are independent evidence.
+[Milestone 06.1](../../lean/STATUS.md#milestone-061-results) verifies the scalar tripling lemma, carry rows and four-state induction below for arbitrary ternary words. [Milestone 06.2](../../lean/STATUS.md#milestone-062-results) proves unconditional separation and verifies the table, first returns and counts in R. Any nonzero final digit gives R. The reproducible calculations are independent evidence.
 
 ## The result
 
@@ -12,7 +12,7 @@ A **tie** means $e=2d$. At a tie the **cancelling digit** is $b=[t^{2d}]B$. Read
 
 1. After taking the cancelling digit, $e'<2d'$ for **every** interior word. Consecutive cancellations are impossible.
 2. If the tied word ends in a nonzero digit then $e'=3d$ for either nonzero choice. Either further nonzero digit gives order $3d$.
-3. Inside a run of nonzero digits, starting at any tie, the next tie is exactly four positions later if one cancels and two positions later if one declines. This counts digits appended to the original tied word. The intervening choices can be arbitrary nonzero digits.
+3. Starting at a tie in R (in particular, one ending in a nonzero digit) and continuing with nonzero digits, the next tie is exactly four positions later if one cancels and two positions later if one declines. This counts digits appended to the original tied word. The intervening choices can be arbitrary nonzero digits.
 
 For example, $1$ has $(d,e)=(2,4)$. Taking 1 gives $11$ with $(5,6)$, then $111$ has $d=6$ and $e>12$, $1111$ has $(12,18)$, and $11111$ has $(18,36)$. The next cancelling digit is 2. Taking 2 initially gives $12$ with $(4,6)$ and then $121$ with $(6,12)$. A zero can change the spacing. Starting at $1201$, the digit 1 raises the order from 8 to 18, and appending 02 gives another tie at $1201102$, of order 36. Cancelling with 1 gives 76.
 

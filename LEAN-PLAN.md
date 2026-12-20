@@ -111,7 +111,7 @@ Requires 02–03. Read ternary/orders/run-law.md and ternary/cancellation/cancel
 Requires the actual carry recurrence and the relevant bounds from 05. Read ternary/cancellation/cancellation.md, ternary/transitions/zero-gaps.md and ternary/divisibility/witt-divisibility.md together. Compare the two sets of row invariants and their ranges before choosing a common abstraction.
 
 1. [06.1 verified](lean/STATUS.md#milestone-061-results). The [handoff](exploration/06-1.md) covers the strict power gap, [exact scalar tripling](exploration/tripling.md), normalized row agreement and all unconditional state transitions. The pre-exception induction remains in 07.
-2. [06.2 handoff](exploration/06-2.md). Prove the nonzero-run transition table, the exclusion of consecutive unit cancellations, and the tie spacing with its end-digit restrictions. Then test the proposed two-step order and tie-count formulas.
+2. [06.2 verified](lean/STATUS.md#milestone-062-results). The [handoff](exploration/06-2.md) is complete. Separation holds at every tie. The signed transitions, two- and four-step first returns and exact unit counts use R, automatic after a nonzero final digit. The odd-step one-third formula starts at a tied R word.
 3. Prove the zero-gap transition rules and then the trapped-pair map (d,e) ↦ (e,3d) under the stated hypotheses. Avoid extending a nonzero-ending rule to arbitrary words.
 
 For a separate follow-up on descending words, see [the silver ratio and consecutive zeros](exploration/silver-ratio.md). Distinguish the arithmetic of a single predicted transition from the higher-coordinate estimates needed to continue a zero run.
