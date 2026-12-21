@@ -68,3 +68,5 @@ The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems
 The [two-series membership study](exploration/stem-rays.md) gives a length-nine counterexample, an exact [principal-part test](exploration/stem_rays.py), a corrected update and a proposed proof that unexpected weights persist. Its bounds apply to the prescribed unit-pair extensions of safe stems.
 
 The [entry classification](exploration/entry-sources.md) traces one- and two-unit entries at $5/3$ to their $10/9$ and $6/5$ sources. Eight six-digit blocks give a proposed infinite family whose unexpected weights halve at each return. The [entry checks](exploration/entry_sources.py) cover both polynomial windows and the repeated zero-series survivor.
+
+The [signed cancellation](exploration/signed-cancellation.md) at excess $8m/15$ occurs. An equal-sign $17/9$ input leads to an opposite-sign $5/3$ crossing where the expected term disappears for 81 more degrees. The [checked examples](exploration/signed_cancellation.csv) accompany a proposed reduction to $B^9-A^{17}$ and a family of weights tending to 4 from above.

@@ -537,3 +537,9 @@ Dropping the quadratic contribution $-a^9h^4$ gives a wrong coefficient at $47k/
 **Eight returns.** From `110101102`, any n of eight specified six-digit blocks produce depth $108\cdot18^n$ and excess $4\cdot9^n$ above five times that depth. Thus the first weights $1/(3\cdot2^n)$ tend to zero while the absolute excess grows. This is a proposed all-length result awaiting Lean verification.
 
 **[Expanded check](exploration/entry_sources.py).** Predecessors through length eleven generated 440 one-unit entries and 17,104 two-unit entries. The latter split into 3,622 outside the lists, 6,741 with constant nonzero P and 6,741 with both series zero. All 64 return-window comparisons passed. Direct ghosts verified two iterations of `101102` through depth 34,992.
+
+## The signed tie at 8m/15 occurs
+
+**[Integer ghost witnesses](exploration/signed-cancellation.md).** The words `10202111011` and `10202111021` both have ratio $17/9$. Appending `001222` gives sources of depth 3,240 with the same excess 1,728 and opposite signs of the comparison polynomial. After `022` the discrepancy begins at 63,504 and 63,585 respectively. For the latter crossing both complete insertion suffixes give first degree 460,161 with sign $-1$, below the barrier 559,872.
+
+**Paper reduction awaiting verification.** In this construction the tied contributions cancel exactly when the earlier $17/9$ signs agree. The order of $B^9-A^{17}$ at the earlier word then controls the delay through a strict window. Six-digit returns give a proposed infinite family with $\rho=4+1/(16\cdot2^n)$. The general insertion bound remains open.
