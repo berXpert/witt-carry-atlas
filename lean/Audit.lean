@@ -1390,3 +1390,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.At17.Q_window
 #print axioms WittCarryAtlas.Ternary.At17.Q_first
 #print axioms WittCarryAtlas.Ternary.At17.cancel_iff
+#print axioms WittCarryAtlas.Ternary.R
+#print axioms WittCarryAtlas.Ternary.excess17
+#print axioms WittCarryAtlas.Ternary.sign17
+#print axioms WittCarryAtlas.Ternary.At17.base_power
+#print axioms WittCarryAtlas.Ternary.At17.Q_cube
+#print axioms WittCarryAtlas.Ternary.At17.mixed
+#print axioms WittCarryAtlas.Ternary.At17.reduction
+#print axioms WittCarryAtlas.Ternary.R_ne_zero
+#print axioms WittCarryAtlas.Ternary.At17.R_edge
+#print axioms WittCarryAtlas.Ternary.At17.R_first
+#print axioms WittCarryAtlas.Ternary.First.read_R
+#print axioms WittCarryAtlas.Ternary.At17.positive_iff
+#print axioms WittCarryAtlas.Ternary.At17.survives
+#print axioms WittCarryAtlas.Ternary.At17.endpoint

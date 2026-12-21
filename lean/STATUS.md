@@ -161,6 +161,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.5d | 04a, 08.5a–c | [HalvingSeed](WittCarryAtlas/Ternary/HalvingSeed.lean) · [HalvingFamily](WittCarryAtlas/Ternary/HalvingFamily.lean) | Proved |
 | 08.5e | 08.5c–d | [HalvingCounts](WittCarryAtlas/Ternary/HalvingCounts.lean) | Proved |
 | 08.6a | 05.2, 06.1, 07, 08.5 | [CollisionAux](WittCarryAtlas/Ternary/CollisionAux.lean) · [CollisionMid](WittCarryAtlas/Ternary/CollisionMid.lean) · [CollisionSource](WittCarryAtlas/Ternary/CollisionSource.lean) · [SignedCollision](WittCarryAtlas/Ternary/SignedCollision.lean) | Proved |
+| 08.6b | 04f, 08.5b, 08.6a | [Reduction17](WittCarryAtlas/Ternary/Reduction17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3000,14 +3001,37 @@ The auxiliary proof shifts row 2 at $u0$ to row 4 and uses that the zero cost at
 | SignedCollision | `WittCarryAtlas.Ternary.At17.Q_first` | Exact order 98ℓ with sign bαη. | `At17.Q_window`, `At17.shift_first` | Proved |
 | SignedCollision | `WittCarryAtlas.Ternary.At17.cancel_iff` | Cancellation above degree 294ℓ iff the two input signs agree. | `At17.Q_first`, `TwoSource.survivor` | Proved |
 
+### 08.6b · Exact reduction and its strict endpoint
+
+Let $R=B(u)^9-A(u)^{17}$ and $r=o(R)-17\ell$. The highest degrees prove $R\ne0$ for every word. At 17/9 this gives a finite nonnegative r, positive exactly for equal signs. With $z=A(u00)$, below $297\ell$,
+$$D(w)=b(z^{243}R^3+z^{279}R).$$
+For $r<\ell$ the first degree is $294\ell+3r$, the coefficient is $b\alpha$ times the first coefficient of R, and $J=24\ell+3r$. For $r\ge\ell$ only the lower bound $297\ell$ follows.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Reduction17 | `WittCarryAtlas.Ternary.R` | The 17/9 comparison polynomial. | `A`, `B` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.excess17` | Natural excess above 17 times the depth. | `R` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.sign17` | First sign of R. | `R` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.base_power` | Replace the seventeenth power below 18ℓ. | `At17.move`, `Van.raise` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.Q_cube` | Cubed source discrepancy below 297ℓ. | `At17.Q_window`, `At17.shift_window` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.mixed` | Mixed term reduced to a multiple of source A below 297ℓ. | `At17.source_windows`, `At17.source_orders` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.reduction` | Full two-term discrepancy window. | `At17.base_power`, `At17.Q_cube`, `At17.mixed`, `TwoSource.repeat_disc` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.R_ne_zero` | Finite discrepancy by distinct highest degrees. | `A_top`, `B_top` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.R_edge` | Initial bound and coefficient at 17ℓ. | `depth_first`, `second_first` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.R_first` | Actual signed order in terms of excess. | `R_ne_zero`, `At17.R_edge` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.First.read_R` | Extract excess and sign from a signed order. | `First.order` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.positive_iff` | Positive excess iff input signs agree. | `At17.R_first`, `At17.R_edge` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.survives` | Exact order, sign and J under strict bound. | `At17.reduction`, `At17.R_first` | Proved |
+| Reduction17 | `WittCarryAtlas.Ternary.At17.endpoint` | Only the lower bound when the strict bound fails. | `At17.reduction`, `At17.R_first` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2078 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1076 public theorems and 266 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2079 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1087 public theorems and 269 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -8739,4 +8763,70 @@ WittCarryAtlas.Ternary.At17.cancel_iff {w : List (ZMod 3)} {b : ZMod 3} (hw : Wi
   ↑(294 * WittCarryAtlas.Ternary.depth w) <
       (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 w b)).trailingDegree ↔
     WittCarryAtlas.Ternary.lowSign w = WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ternary.R (w : List (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.excess17 (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.sign17 (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.At17.base_power {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) :
+  have z := WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.zz w);
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w ^ 17 - (z ^ 17 + z ^ 16 * WittCarryAtlas.Witt.B w))
+    (18 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.At17.Q_cube {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hb : b ≠ 0) :
+  have z := WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.zz w);
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.sourceDiff (WittCarryAtlas.Ternary.source17 w b) b ^ 3 -
+      Polynomial.C b * (z ^ 243 * WittCarryAtlas.Witt.B w ^ 27 + z ^ 279 * WittCarryAtlas.Witt.B w ^ 9))
+    (297 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.At17.mixed {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hb : b ≠ 0) :
+  have z := WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.zz w);
+  have p := WittCarryAtlas.Ternary.source17 w b;
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.B p ^ 12 * WittCarryAtlas.Ternary.zeroA p ^ 3 * WittCarryAtlas.Witt.A p *
+        WittCarryAtlas.Witt.B p +
+      Polynomial.C b * z ^ 279 * WittCarryAtlas.Witt.A p)
+    (297 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.At17.reduction {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hb : b ≠ 0) :
+  have z := WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.zz w);
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 w b) -
+      Polynomial.C b * (z ^ 243 * WittCarryAtlas.Ternary.R w ^ 3 + z ^ 279 * WittCarryAtlas.Ternary.R w))
+    (297 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.R_ne_zero (w : List (ZMod 3)) : WittCarryAtlas.Ternary.R w ≠ 0
+
+WittCarryAtlas.Ternary.At17.R_edge {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.R w) (17 * WittCarryAtlas.Ternary.depth w) ∧
+    (WittCarryAtlas.Ternary.R w).coeff (17 * WittCarryAtlas.Ternary.depth w) =
+      WittCarryAtlas.Ternary.secondSign w - WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ternary.At17.R_first {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.R w)
+    (17 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.excess17 w) (WittCarryAtlas.Ternary.sign17 w)
+
+WittCarryAtlas.Ternary.First.read_R {w : List (ZMod 3)} {a : ZMod 3} {k : ℕ}
+  (hf : WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.R w) (17 * WittCarryAtlas.Ternary.depth w + k) a) :
+  WittCarryAtlas.Ternary.excess17 w = k ∧ WittCarryAtlas.Ternary.sign17 w = a
+
+WittCarryAtlas.Ternary.At17.positive_iff {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) :
+  0 < WittCarryAtlas.Ternary.excess17 w ↔ WittCarryAtlas.Ternary.lowSign w = WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ternary.At17.survives {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hb : b ≠ 0)
+  (hr : WittCarryAtlas.Ternary.excess17 w < WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 w b))
+      (294 * WittCarryAtlas.Ternary.depth w + 3 * WittCarryAtlas.Ternary.excess17 w)
+      (b * WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.sign17 w) ∧
+    WittCarryAtlas.Ternary.J (WittCarryAtlas.Ternary.end17 w b) =
+      24 * WittCarryAtlas.Ternary.depth w + 3 * WittCarryAtlas.Ternary.excess17 w
+
+WittCarryAtlas.Ternary.At17.endpoint {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hb : b ≠ 0)
+  (hr : WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.excess17 w) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 w b))
+    (297 * WittCarryAtlas.Ternary.depth w)
 ```
