@@ -1,11 +1,17 @@
 # Verification status
 
+**[Milestone 10.2 is proved](#milestone-102-results).** Every rational x in (4,6]
+has a [finite legal program](WittCarryAtlas/Ratios/Reachability.lean).
+The [cycle-free proof](WittCarryAtlas/Ratios/Four.lean) uses unreduced
+denominators. A separate [bounded descent](WittCarryAtlas/Ratios/Termination.lean)
+proves termination with at most 10b+34 moves per odd-base segment at exponent zero.
+The interpretation by actual Witt words remains for 10.3.
+
 **[Milestone 10.1 is proved](#milestone-101-results), including the finishing rules.**
 The four [block maps](WittCarryAtlas/Ratios/Blocks.lean) apply to genuine
 ternary words. The endpoint 121 qualifies, while 1 gives a
 [certified counterexample](WittCarryAtlas/Ratios/Tails.lean) to using the order ratio alone.
 Iterating F₁ gives a [rational limit of 4/3](WittCarryAtlas/Ratios/Families.lean).
-The arithmetic descent and its finite covering argument remain open in Lean.
 
 **[Milestone 09.3 is proved](#milestone-09-results).** The binary sibling responses sum to their parent.
 Only `110` and `111` in coordinate order give order three.
@@ -219,6 +225,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2c | 10.2a–b and kernel reduction | [Intervals](WittCarryAtlas/Ratios/Intervals.lean), [Routes](WittCarryAtlas/Ratios/Routes.lean), [ExitSound](WittCarryAtlas/Ratios/ExitSound.lean), [ExitRows](WittCarryAtlas/Ratios/ExitRows.lean) | Proved |
 | 10.2d | 10.2c and lists | [PrefixTree](WittCarryAtlas/Ratios/PrefixTree.lean) | Proved |
 | 10.2e | 10.2a–d | [Itinerary](WittCarryAtlas/Ratios/Itinerary.lean), [Reachability](WittCarryAtlas/Ratios/Reachability.lean) | Proved |
+| 10.2e extension | 10.2a–d and the walk lemmas of 10.2e | [Budget](WittCarryAtlas/Ratios/Budget.lean), [RouteCost](WittCarryAtlas/Ratios/RouteCost.lean), [Phases](WittCarryAtlas/Ratios/Phases.lean), [LocalBound](WittCarryAtlas/Ratios/LocalBound.lean), [Termination](WittCarryAtlas/Ratios/Termination.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3733,14 +3740,56 @@ For every predicate P satisfying the three closure rules and every rational x wi
 | Reachability | `WittCarryAtlas.Ratios.Descent.Closed.central` | Universal arithmetic reachability on the central rational interval. | `Closed.all_bases`, `Rat.num_div_den` | Proved |
 | Reachability | `WittCarryAtlas.Ratios.Descent.program_exists` | A legal finite block program for every central rational. | `Closed.central`, `reachable_closed` | Proved |
 
+### 10.2e extension · Bounded local descent
+
+A successful path counts one move per switch or affine inverse. Starting at a positive odd base b with i = 0, the bound is **10b+34** moves to an endpoint or a smaller base. Each increasing phase costs at most 2b. Charges cover the class 8 phase and switch, the high phase and possible step out, the initial F phase, up to 16 itinerary moves, up to 16 exit moves and two phases to gain divisibility by four. At positive i a path of at most 1+2b·2^i moves reaches an endpoint or lowers i by one. An even base can instead be halved immediately. The recursive statement uses the well-founded lexicographic order on (b,i). Replay yields any closed predicate, independently of the maximal-counterexample theorem. This is a bound on successful paths. It excludes the cost of exploring alternatives and makes no running-time claim for the Python implementation.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Budget | `WittCarryAtlas.Ratios.Descent.Move` | One legal switch or affine inverse. | `Switch`, `forward` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.Within` | At most n moves until reaching a target predicate. | `Move` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.End` | The two explicit terminal values. | `Rat` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.Exit` | Endpoint or smaller positive base at some dyadic exponent. | `End`, `frac` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.done_in` | A terminal value needs no moves. | `Within` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.Within.step` | Prepend a move. | `Move` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.Within.mono` | A larger budget is valid. | `Within` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.Within.closure` | Replay a successful path under the closure rules. | `Closed` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.next_move` | A nonterminal point has a legal affine move. | `doubling` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.num_move` | Apply the move at the given denominator. | `num_step`, `inverse` | Proved |
+| Budget | `WittCarryAtlas.Ratios.Descent.increasing_phase` | A strictly increasing phase costs at most twice the denominator. | `frac_bounds` | Proved |
+| RouteCost | `WittCarryAtlas.Ratios.Descent.route_cost` | Route length plus the final switch bounds the cost after the first switch. | `next_value`, `inside_sound`, `exit_sound` | Proved |
+| RouteCost | `WittCarryAtlas.Ratios.Descent.certificate_cost` | At most 16 moves from any eligible pattern start to a smaller base. | `route_cost`, `residue_test` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.eight_cost` | The eight phase costs at most 2b+1. | `increasing_phase`, `next_move` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.four_cases` | Move into class 8 or choose one of two letters. | `eight_cost`, `num_move` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.high_cost` | Above 28/5 both remaining jumps increase the numerator. | `four_cases`, `increasing_phase` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.Band` | Central class 4 points up to 28/5. | `Central` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.Hard` | Band points without an exit in 16+4b moves. | `Band`, `Within` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.Hard.step` | Another band vertex is available. | `four_cases`, `high_cost` | Proved |
+| Phases | `WittCarryAtlas.Ratios.Descent.hard_walk` | Lack of a short exit supplies a walk retaining that obstruction. | `Hard.step` | Proved |
+| LocalBound | `WittCarryAtlas.Ratios.Descent.no_hard_E` | An E-start walk of 16 hard letters is impossible. | `coverage`, `Walk.locate`, `certificate_cost` | Proved |
+| LocalBound | `WittCarryAtlas.Ratios.Descent.four_cost` | Length bound 6b+32 at multiples of four. | `no_hard_E`, `hard_walk`, `increasing_phase` | Proved |
+| LocalBound | `WittCarryAtlas.Ratios.Descent.gain_cost` | Each of two divisibility improvements costs at most 2b+1. | `increasing_phase`, `next_move` | Proved |
+| LocalBound | `WittCarryAtlas.Ratios.Descent.odd_cost` | Odd-base cost at most 10b+34. | `gain_cost`, `four_cost` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.dyadic_cost` | One dyadic decrease at denominator 2b costs at most 4b+1 moves. | `increasing_phase`, `num_move` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.Within.map` | Change terminal target while preserving centrality. | `switch_pair` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.budget` | Local allowance per base and exponent. | `Int`, `Nat` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.Bounded` | Recursive bounded paths by lexicographic descent. | `Within`, `budget` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.bounded_descent` | Every supplied fraction in the interval satisfies the recursive budget. | `dyadic_cost`, `odd_cost`, `Within.map` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.Bounded.sound` | Bounded paths suffice for the closure theorem. | `Within.closure`, `Closed.special` | Proved |
+| Termination | `WittCarryAtlas.Ratios.Descent.local_budget` | The proposed 12b+64 bound follows. | `budget` | Proved |
+
+### Remaining interface for 10.3
+
+The affine bit false means F at index h+1 and true means E at index h with h > 0. A set reciprocal bit selects G or D at the same index. The switch guard on the original affine output enforces precisely the G threshold of 10.1. Interpret the empty list by 121, the final block by the list head and the preceding program by its tail. The remaining proof must identify the arithmetic coordinate with 3e/d, establish the word realization by induction and extend from the central interval using 10.1 endings and zero tails. No common-series, 3-adic, insertion or unrestricted safety statement enters the arithmetic proof.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2381 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1429 public theorems and 393 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2386 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1452 public theorems and 401 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3779,6 +3828,8 @@ For every predicate P satisfying the three closure rules and every rational x wi
 | `python3 -B foundations/binary_regression.py` at root | Archive comparisons for the low-order counts and branch balance passed through length 20. Independent packed ghosts through degree 96 reproduced the active histograms, sibling identity and order comparisons for 2,047 interiors through length 12. The degree-75 example leaves 11 active cases unresolved. |
 | [Rational checks](../ratios/rational/run.sh) and `python identities.py` in a disposable copy | The weighted identities, block comparisons, sample construction, certificate verifier and both GMP output comparisons passed. The finite exit certificate remains outside the formal dependency chain. |
 | [Additional block and tail checks](tools/ratio_cases.py) with the compiled [ghost solver](../ratios/rational/direct.cpp) | All 48 order pairs matched, including both endpoint behaviors and the exceptional tail 1101100. |
+| `python3 lean/tools/exit_rows.py --check` at root | The 52 literal rows agree with the CSV, including conversion of F indices to exponents. Rebuilding the independent Python certificate in a disposable copy also gave a byte-identical CSV. |
+| `python3 verify_certificate.py` and `python3 descent.py` in ratios/rational | The original exhaustive check and compact checker passed. The latter found 108 leaves and 215 nodes. Its 65,792 single-segment cases gave 33,024 even-base reductions, 1,032 endpoints, 31,431 class 8 exits and 305 pattern exits. These numerical tests supply no proof assumptions. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -11510,4 +11561,161 @@ WittCarryAtlas.Ratios.Descent.Closed.central {P : ℚ → Prop} {x : ℚ} (hp : 
 
 WittCarryAtlas.Ratios.Descent.program_exists {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Central x) :
   ∃ p, WittCarryAtlas.Ratios.Descent.Legal p x
+
+WittCarryAtlas.Ratios.Descent.Move (x y : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Within (G : ℚ → Prop) : ℕ → ℚ → Prop
+
+WittCarryAtlas.Ratios.Descent.End (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Exit (b : ℤ) (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.done_in {x : ℚ} {G : ℚ → Prop} (hg : G x) (n : ℕ) :
+  WittCarryAtlas.Ratios.Descent.Within G n x
+
+WittCarryAtlas.Ratios.Descent.Within.step {x y : ℚ} {G : ℚ → Prop} {n : ℕ}
+  (hy : WittCarryAtlas.Ratios.Descent.Within G n y) (hm : WittCarryAtlas.Ratios.Descent.Move x y) :
+  WittCarryAtlas.Ratios.Descent.Within G (n + 1) x
+
+WittCarryAtlas.Ratios.Descent.Within.mono {x : ℚ} {G : ℚ → Prop} {m n : ℕ}
+  (hx : WittCarryAtlas.Ratios.Descent.Within G n x) (hl : n ≤ m) : WittCarryAtlas.Ratios.Descent.Within G m x
+
+WittCarryAtlas.Ratios.Descent.Within.closure {P : ℚ → Prop} {x : ℚ} {G : ℚ → Prop} {n : ℕ}
+  (hx : WittCarryAtlas.Ratios.Descent.Within G n x) (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hg : ∀ (z : ℚ), G z → P z) : P x
+
+WittCarryAtlas.Ratios.Descent.next_move {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Central x)
+  (ht : ¬WittCarryAtlas.Ratios.Descent.End x) :
+  ∃ e h,
+    WittCarryAtlas.Ratios.Descent.allowed e h ∧
+      WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.back e h x) ∧
+        (0 < h → WittCarryAtlas.Ratios.Descent.Switch x)
+
+WittCarryAtlas.Ratios.Descent.num_move {h : ℕ} {e : Bool} {a b : ℤ} (hb : 0 < b)
+  (ha : WittCarryAtlas.Ratios.Descent.allowed e h)
+  (hc :
+    WittCarryAtlas.Ratios.Descent.Central
+      (WittCarryAtlas.Ratios.Descent.back e h (WittCarryAtlas.Ratios.Descent.frac a b))) :
+  WittCarryAtlas.Ratios.Descent.Central
+      (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.num e h a b) b) ∧
+    WittCarryAtlas.Ratios.Descent.Move (WittCarryAtlas.Ratios.Descent.frac a b)
+      (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.num e h a b) b)
+
+WittCarryAtlas.Ratios.Descent.increasing_phase {a b : ℤ} {G : ℚ → Prop} {n : ℕ} (hb : 0 < b) {Q : ℤ → Prop}
+  (step :
+    ∀ (z : ℤ),
+      Q z →
+        WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac z b) →
+          WittCarryAtlas.Ratios.Descent.Within G n (WittCarryAtlas.Ratios.Descent.frac z b) ∨
+            ∃ t,
+              z < t ∧
+                Q t ∧
+                  WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac t b) ∧
+                    WittCarryAtlas.Ratios.Descent.Move (WittCarryAtlas.Ratios.Descent.frac z b)
+                      (WittCarryAtlas.Ratios.Descent.frac t b))
+  (ha : Q a) (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within G (n + 2 * b.toNat) (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.route_cost {x : ℚ} {l u : WittCarryAtlas.Ratios.Descent.Point} {A B C H D : ℤ}
+  (sl : WittCarryAtlas.Ratios.Descent.startTest l = true) (su : WittCarryAtlas.Ratios.Descent.startTest u = true)
+  (hl : WittCarryAtlas.Ratios.Descent.val l ≤ x) (hu : x ≤ WittCarryAtlas.Ratios.Descent.val u)
+  (r : WittCarryAtlas.Ratios.Descent.Route) (ht : WittCarryAtlas.Ratios.Descent.testRoute l u C H D r A B = true)
+  (ha : 0 ≤ A) :
+  WittCarryAtlas.Ratios.Descent.Switch (WittCarryAtlas.Ratios.Descent.value C H x) ∧
+    (0 < ↑C + ↑H * x ∧ ↑C + ↑H * x < ↑D) ∧
+      ∀ (G : ℚ → Prop),
+        G (27 / WittCarryAtlas.Ratios.Descent.value C H x) →
+          WittCarryAtlas.Ratios.Descent.Within G (List.length r + 1) (WittCarryAtlas.Ratios.Descent.value A B x)
+
+WittCarryAtlas.Ratios.Descent.certificate_cost {a b C H D : ℤ} {w : List Bool} {r : WittCarryAtlas.Ratios.Descent.Route}
+  (hb : 0 < b) (ho : ¬2 ∣ b) (ha : a % 8 = 4) (ht : WittCarryAtlas.Ratios.Descent.valid (w, r, C, H, D) = true)
+  (hl : WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.lo w) ≤ WittCarryAtlas.Ratios.Descent.frac a b)
+  (hu :
+    WittCarryAtlas.Ratios.Descent.frac a b ≤ WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.hi w)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) 16
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.eight_cost {a b : ℤ} (hb : 0 < b) (ha : 8 ∣ a)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (1 + 2 * b.toNat)
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.four_cases {a b : ℤ} (hb : 0 < b) (ha : 4 ∣ a)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (2 + 2 * b.toNat)
+      (WittCarryAtlas.Ratios.Descent.frac a b) ∨
+    ∃ e,
+      4 ∣ WittCarryAtlas.Ratios.Descent.jump e a b ∧
+        WittCarryAtlas.Ratios.Descent.Central
+            (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.jump e a b) b) ∧
+          WittCarryAtlas.Ratios.Descent.Move (WittCarryAtlas.Ratios.Descent.frac a b)
+            (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.jump e a b) b)
+
+WittCarryAtlas.Ratios.Descent.high_cost {a b : ℤ} (hb : 0 < b) (ha : 4 ∣ a)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) (hh : 28 * b < 5 * a) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (2 + 4 * b.toNat)
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.Band (b a : ℤ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Hard (b a : ℤ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Hard.step {a b : ℤ} (ha : WittCarryAtlas.Ratios.Descent.Hard b a) (hb : 0 < b) :
+  ∃ e,
+    WittCarryAtlas.Ratios.Descent.Band b (WittCarryAtlas.Ratios.Descent.jump e a b) ∧
+      WittCarryAtlas.Ratios.Descent.Move (WittCarryAtlas.Ratios.Descent.frac a b)
+        (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.jump e a b) b)
+
+WittCarryAtlas.Ratios.Descent.hard_walk {a b : ℤ} (hb : 0 < b) (ha : WittCarryAtlas.Ratios.Descent.Band b a) (n : ℕ)
+  (hh :
+    ¬WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (16 + 4 * b.toNat + n)
+        (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  ∃ w, w.length = n ∧ WittCarryAtlas.Ratios.Descent.Walk (WittCarryAtlas.Ratios.Descent.Hard b) b a w
+
+WittCarryAtlas.Ratios.Descent.no_hard_E {a b : ℤ} (hb : 0 < b) (ho : ¬2 ∣ b) {tail : List Bool} (hl : tail.length = 15)
+  (hw : WittCarryAtlas.Ratios.Descent.Walk (WittCarryAtlas.Ratios.Descent.Hard b) b a (true :: tail)) : False
+
+WittCarryAtlas.Ratios.Descent.four_cost {a b : ℤ} (hb : 0 < b) (ho : ¬2 ∣ b) (ha : 4 ∣ a)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (32 + 6 * b.toNat)
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.gain_cost {a b t : ℤ} {n : ℕ} (hb : 0 < b) (ht : t = 1 ∨ t = 2)
+  (next :
+    ∀ (z : ℤ),
+      2 * t ∣ z →
+        WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac z b) →
+          WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) n
+            (WittCarryAtlas.Ratios.Descent.frac z b))
+  (ha : t ∣ a) (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (n + 1 + 2 * b.toNat)
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.odd_cost {a b : ℤ} (hb : 0 < b) (ho : ¬2 ∣ b)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  WittCarryAtlas.Ratios.Descent.Within (WittCarryAtlas.Ratios.Descent.Exit b) (34 + 10 * b.toNat)
+    (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.dyadic_cost {a b : ℤ} (hb : 0 < b)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a (b * 2))) :
+  WittCarryAtlas.Ratios.Descent.Within
+    (fun y => WittCarryAtlas.Ratios.Descent.End y ∨ ∃ z, y = WittCarryAtlas.Ratios.Descent.frac z b)
+    (1 + 2 * (b * 2).toNat) (WittCarryAtlas.Ratios.Descent.frac a (b * 2))
+
+WittCarryAtlas.Ratios.Descent.Within.map {x : ℚ} {G H : ℚ → Prop} {n : ℕ}
+  (hx : WittCarryAtlas.Ratios.Descent.Within G n x) (hc : WittCarryAtlas.Ratios.Descent.Central x)
+  (f : ∀ (y : ℚ), WittCarryAtlas.Ratios.Descent.Central y → G y → H y) : WittCarryAtlas.Ratios.Descent.Within H n x
+
+WittCarryAtlas.Ratios.Descent.budget (b : ℤ) (i : ℕ) : ℕ
+
+WittCarryAtlas.Ratios.Descent.Bounded (b : ℤ) (i : ℕ) (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.bounded_descent (b : ℤ) (i : ℕ) (a : ℤ) (hb : 0 < b)
+  (hx : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.frac a (b * 2 ^ i))) :
+  WittCarryAtlas.Ratios.Descent.Bounded b i (WittCarryAtlas.Ratios.Descent.frac a (b * 2 ^ i))
+
+WittCarryAtlas.Ratios.Descent.Bounded.sound {P : ℚ → Prop} (b : ℤ) (i : ℕ) (x : ℚ)
+  (ht : WittCarryAtlas.Ratios.Descent.Bounded b i x) (hp : WittCarryAtlas.Ratios.Descent.Closed P) : P x
+
+WittCarryAtlas.Ratios.Descent.local_budget (b : ℤ) : WittCarryAtlas.Ratios.Descent.budget b 0 ≤ 12 * b.toNat + 64
 ```

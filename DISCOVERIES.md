@@ -37,8 +37,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 09.2 | For $p\ge5$ the first order doubles at each unit. Every first coefficient occurs equally often at a fixed order above one among the nonzero field elements. | [Doubling](lean/WittCarryAtlas/Witt/DoublingLaw.lean) · [Counts](lean/WittCarryAtlas/Witt/Population.lean) |
 | 09.3 | Binary order three occurs only at the singleton interior. Order two has one free bit after the first one. | [Branches](lean/WittCarryAtlas/Binary/Branches.lean) · [Table](lean/WittCarryAtlas/Binary/CubicRows.lean) · [Counts](lean/WittCarryAtlas/Binary/Counts.lean) |
 | 10.1 | Four rational blocks restore the open domain. The seed needs a separate endpoint check. The zero-tail law has an exact signed exception. | [Blocks](lean/WittCarryAtlas/Ratios/Blocks.lean) · [Families](lean/WittCarryAtlas/Ratios/Families.lean) · [Tails](lean/WittCarryAtlas/Ratios/Tails.lean) |
+| 10.2 | Every central rational has a finite legal block program. A well-founded path proof gives a stronger odd-base budget. | [Reachability](lean/WittCarryAtlas/Ratios/Reachability.lean) · [Termination](lean/WittCarryAtlas/Ratios/Termination.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1372 public theorems and 352 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1452 public theorems and 401 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -623,7 +624,21 @@ $$
 $$
 holds for every $g\ge0$ exactly when $3n=5m$ implies unequal signs. In the excluded equal-sign case it already fails at two zeros. The [direct checks](lean/tools/ratio_cases.py) are independent of these proofs.
 
-The [descent and finite covering proof](ratios/rational/rational-witt.md) remain proposals for 10.2. The verified unreduced orders do not establish the subsequent common-series claims.
+The common-series claims below require further comparisons beyond these unreduced orders.
+
+## 10.2 · Four maxima and a bounded descent
+
+The [arithmetic theorem](lean/WittCarryAtlas/Ratios/Reachability.lean) applies to every predicate on the rationals containing 6, closed under the legal affine blocks, and closed under the switch $x\mapsto27/x$ on $(9/2,6)$. It holds throughout $(4,6]$. The [finite program specialization](lean/WittCarryAtlas/Ratios/Programs.lean) stores the last block at the head of a list. A switch toggles the reciprocal bit and preserves length.
+
+**Why the shorter proof works.** Keep the supplied denominator $b2^i$, including common factors. At a fixed denominator an inverse with exponent zero increases the numerator and preserves each divisibility class 1, 2, 4 and 8. A maximal failure must therefore take a positive-exponent step. This removes a dyadic factor when one is available. For odd b at exponent zero the [four maxima](lean/WittCarryAtlas/Ratios/Maxima.lean) exclude class 8 and force class 4 if any failure exists. Only $3x-8$ and $6x-28$ remain. The maximum in class 4 admits the latter, so all class 4 failures satisfy $x\le28/5$. This eliminates the orbit and coprimality arguments from the proof.
+
+**The finite computation.** For a pattern start $x=a/b$ the route between switches has value $A/x+B$. The [verifier](lean/WittCarryAtlas/Ratios/Routes.lean) checks centrality of each successor at both endpoints. Inversion then supplies the branch and gap inequalities. On the final interval $A+Bx$ is affine, so the endpoint inequalities give $0<Ab+Ba<Db$. For odd b and $a\equiv4\pmod8$ the full modular test is equivalent to $D\mid A+4B$ and $D\mid8B$. The 104 tests replace 4,096 residue instances. The final switch has denominator $(Ab+Ba)/D$ times a power of two, with a strictly smaller base.
+
+The [tree proof](lean/WittCarryAtlas/Ratios/PrefixTree.lean) checks 108 leaves and 215 nodes. It supplies an actual pattern occurrence for every length-16 E-start word. The [walk proof](lean/WittCarryAtlas/Ratios/Itinerary.lean) uses the numerator at the start of that occurrence, even when it comes after the maximum. The length-15 word `EFFFFEFEEFFEFFF` escapes this table. Sharpness is for unrestricted itineraries.
+
+**A second proof with local budgets.** Each strictly increasing phase takes at most $2b$ moves. The [odd-base bound](lean/WittCarryAtlas/Ratios/LocalBound.lean) is $10b+34$, improving $12b+64$ for the length of a successful path. Five phases account for $10b$, and the fixed allowance covers two divisibility gains, 16 itinerary letters and at most 16 exit moves. The high and class 8 phases, with their additional exit moves, fit inside the alternative bounds used during the itinerary. [Lexicographic descent](lean/WittCarryAtlas/Ratios/Termination.lean) handles larger dyadic exponents after a decrease in b. This does not measure the running time of the Python search.
+
+The independent [segment experiment](ratios/rational/descent.py) also passed on 65,792 inputs. The remaining realization step is to interpret legal programs at $x=3e/d$ on genuine Witt words and extend them to the other ratio ranges.
 
 ## 10 research · The first difference at period 18
 

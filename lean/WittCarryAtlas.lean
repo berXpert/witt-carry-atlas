@@ -197,3 +197,8 @@ import WittCarryAtlas.Ratios.ExitRows
 import WittCarryAtlas.Ratios.PrefixTree
 import WittCarryAtlas.Ratios.Itinerary
 import WittCarryAtlas.Ratios.Reachability
+import WittCarryAtlas.Ratios.Budget
+import WittCarryAtlas.Ratios.RouteCost
+import WittCarryAtlas.Ratios.Phases
+import WittCarryAtlas.Ratios.LocalBound
+import WittCarryAtlas.Ratios.Termination

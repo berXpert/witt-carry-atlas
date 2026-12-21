@@ -2,7 +2,7 @@
 
 **Constructive argument with a finite certificate · December 19, 2026**
 
-I obtain the following result using the carry lemmas in the accompanying notes. This is a proposed computer-assisted proof. It has not been independently reviewed or formalized.
+I obtain the following result using the carry lemmas in the accompanying notes. The full statement remains a proposal. The [block and finishing rules](../../lean/STATUS.md#milestone-101-results) and [abstract central reachability](../../lean/STATUS.md#milestone-102-results) have been proved in Lean. The latter uses the [cycle-free argument](descent.md) in place of the orbit argument below. Composing these results for all rational targets remains for 10.3.
 
 **Statement.** Use ordinary 3-typical Witt addition over $\mathbb F_3[t]$ with $t$ formal. Read an interior word $w$ from low to high coordinate index. Let $U(w)$ be the last coordinate of $(1,w,0)+[t]$, and set
 

@@ -97,6 +97,18 @@ c++ -std=c++17 -O3 ratios/rational/direct.cpp -lgmpxx -lgmp -o lean/.lake/ratio-
 python3 lean/tools/ratio_cases.py lean/.lake/ratio-direct
 ```
 
+Milestone 10.2 proves [abstract reachability](WittCarryAtlas/Ratios/Reachability.lean)
+and [termination with local budgets](WittCarryAtlas/Ratios/Termination.lean).
+The [exit checker](WittCarryAtlas/Ratios/Routes.lean) and
+[coverage tree](WittCarryAtlas/Ratios/PrefixTree.lean) use kernel reduction.
+The CSV renderer is outside the proof. To check the literal table against
+the CSV and run both independent verifiers from the repository root, use
+
+```sh
+python3 lean/tools/exit_rows.py --check
+(cd ratios/rational && python3 verify_certificate.py && python3 descent.py)
+```
+
 ## Build and audit
 
 With Git and Elan installed, run the following from the repository root.
