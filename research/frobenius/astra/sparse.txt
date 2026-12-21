@@ -1,0 +1,13 @@
+ghost seed k=4 through 432, fixed margin 27
+k=5 M=2214 E=27 sign=+1
+ghost seed k=7 through 11664, fixed margin 729
+k=8 M=59130 E=81 sign=+1
+k=11 M=1594566 E=243 sign=+1
+k=14 M=43047450 E=729 sign=+1
+ghost seed k=11 through 944784, fixed margin 59049
+k=11 M=1594566 E=243 sign=+1
+k=14 M=43047450 E=729 sign=+1
+k=17 M=1162263654 E=2187 sign=+1
+k=20 M=31381066170 E=6561 sign=+1
+k=23 M=847288629126 E=19683 sign=+1
+k=26 M=22876792514010 E=59049 sign=+1
