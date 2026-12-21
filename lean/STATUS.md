@@ -215,6 +215,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.1d | 10.1a, 10.1c and mathlib limits | [Families](WittCarryAtlas/Ratios/Families.lean) | Proved |
 | 10.1e | 10.1b–c, 04b, 06.3 and 08.2 | [Ending](WittCarryAtlas/Ratios/Ending.lean), [LowRows](WittCarryAtlas/Ratios/LowRows.lean), [Tails](WittCarryAtlas/Ratios/Tails.lean) | Proved |
 | 10.2a | Rational arithmetic and powers in mathlib | [Affine](WittCarryAtlas/Ratios/Affine.lean), [Programs](WittCarryAtlas/Ratios/Programs.lean) | Proved |
+| 10.2b | 10.2a and integer maxima | [Maxima](WittCarryAtlas/Ratios/Maxima.lean), [Four](WittCarryAtlas/Ratios/Four.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3626,14 +3627,40 @@ The arithmetic modules import no Witt results. F has index h+1 and E has index h
 | Programs | `WittCarryAtlas.Ratios.Descent.Legal.toggle` | Switching replaces the final block and preserves length. | `switch_pair` | Proved |
 | Programs | `WittCarryAtlas.Ratios.Descent.reachable_closed` | Finite programs supply all three closure rules. | `Legal.toggle` | Proved |
 
+### 10.2b · Four maxima
+
+The [cycle-free proposal](../ratios/rational/descent.md) works with positive integer denominators and arbitrary integer numerators. A largest failure in each nonempty divisibility class has a positive-exponent successor. Class 8 is impossible by a switch and the smaller-base hypothesis. Classes 1 and 2 force class 4. In class 4 only the two jumps F and E remain and the maximum admits E, giving the upper bound 28/5. The induction principle isolates the obligation to exclude class 4 at odd bases. No periodicity, reduction or factor-of-three normalization is used.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Maxima | `WittCarryAtlas.Ratios.Descent.frac` | Value with a supplied signed integer denominator. | `Rat` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.S` | Bad numerators divisible by the supplied modulus. | `Bad` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.num` | Unreduced inverse-step numerator. | `offset` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.Base` | All dyadic multiples of the given denominator. | `Bad`, `frac` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.Smaller` | Induction hypothesis for all smaller positive bases. | `Base` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.frac_bounds` | Strict lower and weak upper numerator bounds. | `Central` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.num_step` | Affine step at fixed denominator. | `back` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.maximum` | Largest failure in a nonempty divisibility class. | `Int.exists_greatest_of_bdd` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.positive_step` | Maximal failure has a legal switch and a positive exponent. | `Bad.next`, `num_step` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.eight_empty` | A multiple of eight would descend immediately at its maximum. | `positive_step`, `Bad.swap` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.four_exists` | The class 1 and class 2 maxima force a class 4 failure. | `positive_step` | Proved |
+| Maxima | `WittCarryAtlas.Ratios.Descent.dyadic_step` | One extra factor of two in the denominator. | `positive_step` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.jump` | Integer F and E successor numerators. | `Int` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.pull` | Corresponding inverse maps. | `Rat` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.pull_jump` | Pulling a jump back recovers the starting value. | `jump`, `pull` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.four_residue` | Every class 4 failure is 4 modulo 8. | `eight_empty` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.four_step` | Class 4 stays closed under a choice of the two jumps. | `eight_empty`, `Bad.next` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.four_top` | A maximum starts with E and all class 4 values are bounded by 28/5. | `four_step`, `maximum` | Proved |
+| Four | `WittCarryAtlas.Ratios.Descent.base_induction` | Strong base induction and inner dyadic induction conditional on excluding class 4. | `four_exists`, `dyadic_step` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2372 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1384 public theorems and 363 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2374 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1396 public theorems and 370 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11130,4 +11157,75 @@ WittCarryAtlas.Ratios.Descent.Legal.toggle {x : ℚ} {p : List WittCarryAtlas.Ra
 
 WittCarryAtlas.Ratios.Descent.reachable_closed :
   WittCarryAtlas.Ratios.Descent.Closed WittCarryAtlas.Ratios.Descent.Reachable
+
+WittCarryAtlas.Ratios.Descent.frac (a b : ℤ) : ℚ
+
+WittCarryAtlas.Ratios.Descent.S (P : ℚ → Prop) (b t a : ℤ) : Prop
+
+WittCarryAtlas.Ratios.Descent.num (e : Bool) (h : ℕ) (a b : ℤ) : ℤ
+
+WittCarryAtlas.Ratios.Descent.Base (P : ℚ → Prop) (b : ℤ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Smaller (P : ℚ → Prop) (b : ℤ) : Prop
+
+WittCarryAtlas.Ratios.Descent.frac_bounds {P : ℚ → Prop} {a b : ℤ} (hb : 0 < b)
+  (ha : WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.frac a b)) : 4 * b < a ∧ a ≤ 6 * b
+
+WittCarryAtlas.Ratios.Descent.num_step {b : ℤ} (hb : 0 < b) (e : Bool) (h : ℕ) (a : ℤ) :
+  WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.num e h a b) b =
+    WittCarryAtlas.Ratios.Descent.back e h (WittCarryAtlas.Ratios.Descent.frac a b)
+
+WittCarryAtlas.Ratios.Descent.maximum {P : ℚ → Prop} {b t : ℤ} (hb : 0 < b)
+  (hs : ∃ a, WittCarryAtlas.Ratios.Descent.S P b t a) :
+  ∃ a, WittCarryAtlas.Ratios.Descent.S P b t a ∧ ∀ (z : ℤ), WittCarryAtlas.Ratios.Descent.S P b t z → z ≤ a
+
+WittCarryAtlas.Ratios.Descent.positive_step {P : ℚ → Prop} {a b t : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ht : t ∣ 8) (ha : WittCarryAtlas.Ratios.Descent.S P b t a)
+  (hm : ∀ (z : ℤ), WittCarryAtlas.Ratios.Descent.S P b t z → z ≤ a) :
+  WittCarryAtlas.Ratios.Descent.Switch (WittCarryAtlas.Ratios.Descent.frac a b) ∧
+    ∃ e h,
+      WittCarryAtlas.Ratios.Descent.Bad P
+        (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.num e (h + 1) a b) b)
+
+WittCarryAtlas.Ratios.Descent.eight_empty {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) : ¬∃ a, WittCarryAtlas.Ratios.Descent.S P b 8 a
+
+WittCarryAtlas.Ratios.Descent.four_exists {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (hs : ∃ a, WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.frac a b)) :
+  ∃ a, WittCarryAtlas.Ratios.Descent.S P b 4 a
+
+WittCarryAtlas.Ratios.Descent.dyadic_step {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ih : ∀ (a : ℤ), ¬WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.frac a b)) (a : ℤ) :
+  ¬WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.frac a (b * 2))
+
+WittCarryAtlas.Ratios.Descent.jump (e : Bool) (a b : ℤ) : ℤ
+
+WittCarryAtlas.Ratios.Descent.pull (e : Bool) (x : ℚ) : ℚ
+
+WittCarryAtlas.Ratios.Descent.pull_jump {b : ℤ} (hb : 0 < b) (e : Bool) (a : ℤ) :
+  WittCarryAtlas.Ratios.Descent.pull e
+      (WittCarryAtlas.Ratios.Descent.frac (WittCarryAtlas.Ratios.Descent.jump e a b) b) =
+    WittCarryAtlas.Ratios.Descent.frac a b
+
+WittCarryAtlas.Ratios.Descent.four_residue {P : ℚ → Prop} {a b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) (ha : WittCarryAtlas.Ratios.Descent.S P b 4 a) :
+  a % 8 = 4
+
+WittCarryAtlas.Ratios.Descent.four_step {P : ℚ → Prop} {a b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) (ha : WittCarryAtlas.Ratios.Descent.S P b 4 a) :
+  ∃ e, WittCarryAtlas.Ratios.Descent.S P b 4 (WittCarryAtlas.Ratios.Descent.jump e a b)
+
+WittCarryAtlas.Ratios.Descent.four_top {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P) (hb : 0 < b)
+  (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) (hs : ∃ a, WittCarryAtlas.Ratios.Descent.S P b 4 a) :
+  (∃ a,
+      WittCarryAtlas.Ratios.Descent.S P b 4 a ∧
+        WittCarryAtlas.Ratios.Descent.S P b 4 (WittCarryAtlas.Ratios.Descent.jump true a b)) ∧
+    ∀ (z : ℤ), WittCarryAtlas.Ratios.Descent.S P b 4 z → WittCarryAtlas.Ratios.Descent.frac z b ≤ 28 / 5
+
+WittCarryAtlas.Ratios.Descent.base_induction {P : ℚ → Prop} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (close :
+    ∀ (b : ℤ),
+      0 < b →
+        ¬2 ∣ b → WittCarryAtlas.Ratios.Descent.Smaller P b → (∃ a, WittCarryAtlas.Ratios.Descent.S P b 4 a) → False)
+  (b : ℤ) (hb : 0 < b) : WittCarryAtlas.Ratios.Descent.Base P b
 ```

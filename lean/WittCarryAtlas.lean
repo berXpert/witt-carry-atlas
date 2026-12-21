@@ -188,3 +188,5 @@ import WittCarryAtlas.Ratios.LowRows
 import WittCarryAtlas.Ratios.Tails
 import WittCarryAtlas.Ratios.Affine
 import WittCarryAtlas.Ratios.Programs
+import WittCarryAtlas.Ratios.Maxima
+import WittCarryAtlas.Ratios.Four
