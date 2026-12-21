@@ -16,7 +16,15 @@ $$
 \operatorname{ord}_t u_{m-1}=2^{\#\{i:1\le i\le m-2,\ x_i\ne0\}}.
 $$
 
-This result is specific to the indicated perturbation over the prime field. The proof below is a direct derivation. The numerical checks are separate and the proof has not been formalized in Lean.
+The [Lean proof](../lean/STATUS.md#milestone-09-results) establishes the result for this perturbation over the prime field. It allows any terminal digit and any later coordinates. The numerical checks are independent.
+
+### Exact populations and first coefficients
+
+Let $n=m-2$. The coefficient at the lowest surviving exponent starts at $-1$ when $x_0\ne0$. An interior zero preserves it. Each nonzero digit $b$ changes the coefficient from $a$ to $a^2/(2b)$ as the order doubles. Thus, for $k>0$, fixing the prefix before the last unit and the number of trailing zeros leaves exactly one choice $b=a^2/(2z)$ for a prescribed coefficient $z\ne0$.
+
+Among the $p^{n+2}$ vectors there are $p^{n+1}$ silent inputs and $p(p-1)\binom nk(p-1)^k$ of order $2^k$. At $k=0$ every active coefficient is $-1$. For $k>0$ each nonzero coefficient occurs exactly $p\binom nk(p-1)^k$ times, or $\binom nk(p-1)^{k-1}$ times among normalized interiors. The one-coordinate case has response $t$ for all $p$ inputs.
+
+Run `python3 foundations/doubling_check.py` at the repository root to check the scalar estimates and these populations independently on short words. The computation uses integer ghost coordinates through degree $2^n$ and factors out the terminal digit.
 
 ## The numerical check at p = 5
 
@@ -89,7 +97,7 @@ $$
 * If $r=2s+1$, then $k\le4^{s+1}<p^{s+1}$, so both terms are at most $s$.
 * If $r=2s$, then $k\le2\cdot4^s<2p^s$. Both terms are at most $s$, and they cannot both equal $s$. That would require $k>p^s$ and $p^s\mid k$, forcing $k\ge2p^s$.
 
-This proves the coefficient bound.
+This proves the coefficient bound. For any integral representative of the zero digit, lift stability reduces the comparison to the literal zero representative. When the reduction of $U$ has order at least $d$, first choose a lift preserving the zero coefficients. Terms of exponent above $2^{r+1}$ then have degree at least $(2^{r+1}+1)d$. Lift stability transfers the resulting strict window back to the original representative. This argument also applies when the reduction vanishes identically.
 
 ### 3. Each intermediate digit either preserves or doubles the order
 
@@ -104,7 +112,7 @@ u_{n+1}\equiv (1-x_n^{p-1})u_n
 \quad\text{in }\mathbb F_p[t].
 $$
 
-If $x_n=0$, the linear term survives. If $x_n\ne0$, Fermat's theorem kills the linear term and the quadratic coefficient is nonzero. The respective orders are $d$ and $2d$. Induction proves the result.
+If $x_n=0$, the linear term survives. If $x_n\ne0$, Fermat's theorem kills the linear term and the quadratic coefficient is nonzero. The respective orders are $d$ and $2d$. Induction proves the result. In Lean the [row induction](../lean/WittCarryAtlas/Witt/DoublingRows.lean) maintains the stronger simultaneous bound through $2^r d$ in every positive row $r$. The next row uses precision $2^{r+1}d$ from the previous step. The integral quadratic coefficient before reduction is $-((p-1)/2)X_n^{p-2}$, so the division by two is exact in the integers.
 
 ### Why three is different
 

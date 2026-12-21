@@ -1,5 +1,12 @@
 # Verification status
 
+**[Milestones 09.1 and 09.2 are proved](#milestone-09-results).**
+For every prime $p\ge5$, a nonzero initial digit gives order $2^k$
+at a positive readout index with $k$ nonzero interior digits.
+The [population theorems](WittCarryAtlas/Witt/Population.lean) count
+every order and first coefficient, including the silent inputs.
+The deferred 08.8 research is independent of this proof.
+
 **[Milestone 08.7 is proved](#milestone-087-results).** A safe unit-ending
 $17/9$ position with $9o(R)\ge157d$ forces every later $17/9$ position on
 that uninterrupted unit run strictly below the threshold. The first
@@ -184,8 +191,9 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.7c | 08.6b,d, 08.7a–b | [Parameter17](WittCarryAtlas/Ternary/Parameter17.lean), [Compare17](WittCarryAtlas/Ternary/Compare17.lean) | Proved |
 | 08.7d | 08.7a,c | [State17](WittCarryAtlas/Ternary/State17.lean), [Pivots17](WittCarryAtlas/Ternary/Pivots17.lean), [Graph17](WittCarryAtlas/Ternary/Graph17.lean) | Proved |
 | 08.7e | 08.6d, 08.7a–c | [FineParameter17](WittCarryAtlas/Ternary/FineParameter17.lean), [FineTransport17](WittCarryAtlas/Ternary/FineTransport17.lean), [FineModel17](WittCarryAtlas/Ternary/FineModel17.lean), [FineTest17](WittCarryAtlas/Ternary/FineTest17.lean) | Proved |
-| 09.1 | 05.1, 05.2 product identity, 05.3 substitution | [DoublingBounds](WittCarryAtlas/Witt/DoublingBounds.lean), [PrimeScalar](WittCarryAtlas/Witt/PrimeScalar.lean), [QuadraticCarry](WittCarryAtlas/Witt/QuadraticCarry.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
+| 09.1 | 05.1, 05.2 product identity, 05.3 substitution | [DoublingBounds](WittCarryAtlas/Witt/DoublingBounds.lean), [PrimeScalar](WittCarryAtlas/Witt/PrimeScalar.lean), [QuadraticCarry](WittCarryAtlas/Witt/QuadraticCarry.lean) | Proved |
+| 09.2 | 01, 02, 04f, 05.1, 09.1 | [DoublingRows](WittCarryAtlas/Witt/DoublingRows.lean), [DoublingLaw](WittCarryAtlas/Witt/DoublingLaw.lean), [DigitCounts](WittCarryAtlas/Witt/DigitCounts.lean), [Population](WittCarryAtlas/Witt/Population.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3271,14 +3279,83 @@ For any integer representative b, successive divided powers agree in this range.
 | QuadraticCarry | `WittCarryAtlas.Witt.quadratic_reduce` | Explicit reduced linear or quadratic response. | `ZMod.pow_card_sub_one_eq_one`, `two_unit` | Proved |
 | QuadraticCarry | `WittCarryAtlas.Witt.AgreeThrough.reduced` | Transfer agreement of integral polynomials to field coefficients. | `negligible_int` | Proved |
 
+### 09.2 · Doubling and uniform first coefficients
+
+For every prime $p\ge5$, put $n=m-2$ for a vector of length $m\ge2$. Write $k$ for the number of nonzero interior digits. With nonzero initial digit, the response at index $n+1$ has order $2^k$. Its coefficient at that degree starts at $-1$, stays fixed at a zero and changes from $a$ to $a^2/(2b)$ at a unit $b$. These are coefficients at the **lowest** surviving exponent. The proof of response_doubling allows arbitrary polynomial coordinates from the readout index onward. A zero initial coordinate gives zero response at every positive index for any prime and commutative coefficient ring.
+
+The simultaneous induction keeps row $r>0$ negligible through $2^r d$ inclusive. The next response agrees through $2d$ with the linear or quadratic expression. This avoids imposing any order condition on the unreduced integer lifts.
+
+| Population of genuine inputs | Count |
+|---|---:|
+| One coordinate, response $X$ | $p$ |
+| Silent at length $n+2$ | $p^{n+1}$ |
+| Order $2^k$ | $p(p-1)\binom nk(p-1)^k$ |
+| Order one and coefficient $z$ | $p(p-1)$ for $z=-1$, otherwise zero |
+| Order $2^k$, $k>0$, fixed $z\ne0$ | $p\binom nk(p-1)^k$ |
+| Normalized interiors, same positive k and fixed z | $\binom nk(p-1)^{k-1}$ |
+
+The positive-support signatures use $k+1$ to avoid truncated subtraction. Fixing the prefix before the last unit and the trailing zeros gives a bijection from that unit to the first coefficient. The field inverse formula works even though squaring by itself need not be injective.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| DoublingRows | `WittCarryAtlas.Witt.digitRow` | Carry row of an integral Witt input. | `carryRow`, `response` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.reducedResponse` | Response reduced to the prime field. | `reducePoly`, `response` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.HighRows` | All positive rows vanish modulo p through the scaled depth. | `digitRow`, `AgreeThrough` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.digitRow_zero` | The head equals the rational image of the response. | `residual_head` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.digitRow_next` | Exact update without a lift error. | `carryRow_error`, `residual_head` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.HighRows.initial` | Scaled bounds after any constant initial digit. | `digitRow_next`, `doubling_gap`, `scalar_window` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.HighRows.next` | Preservation at every new scale up to twice the old one. | `digitRow_next`, `scalar_substitute` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.HighRows.quadratic` | Genuine response comparison through twice the depth. | `digitRow_zero`, `digitRow_next`, `quadratic_substitute`, `quadratic_reduce`, `AgreeThrough.reduced` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.initial_response` | Nonzero first digit gives depth one and coefficient minus one. | `residual_head`, `scalar_choose`, `ZMod.pow_card_sub_one_eq_one` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.digitFactor` | Order multiplier of a digit. | `ite` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.nextLow` | First coefficient update. | `ite` | Proved |
+| DoublingRows | `WittCarryAtlas.Witt.HighRows.propagate` | Joint induction step for order, coefficient and rows. | `HighRows.quadratic`, `HighRows.next`, `coeff_mul_of_order_ge` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.nonzeroDigits` | Number of nonzero interior digits. | `List.filter` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.firstValue` | First coefficient starting at minus one. | `nextLow`, `List.foldl` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.digits_snoc` | Support size after one digit. | `nonzeroDigits` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.firstValue_snoc` | Coefficient after one digit. | `firstValue` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.response_doubling` | Genuine first term with arbitrary nonzero initial digit and unrestricted terminal and tail. | `HighRows.initial`, `initial_response`, `HighRows.propagate`, `map_response`, `response_congr` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.response_silent` | Zero initial coordinate gives no positive-index response over any commutative ring. | `coeff_add_of_disjoint` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.doubling` | Exact normalized order and trailing coefficient. | `response_doubling` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.firstValue_ne` | The iterated coefficient never vanishes. | `doubling`, `A_ne_zero` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.doubling_zero` | Zero preserves both leading data. | `doubling`, `digits_snoc`, `firstValue_snoc` | Proved |
+| DoublingLaw | `WittCarryAtlas.Witt.doubling_nonzero` | Nonzero digit doubles depth and divides the square by twice the digit. | `doubling`, `digits_snoc`, `firstValue_snoc` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.interiors` | Finite enumeration by length. | `Finset.image` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.mem_interiors` | Exact membership characterization. | `interiors` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.sum_interiors` | Disjoint decomposition by the final digit. | `List.append_inj'`, `Finset.sum_product` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.interiors_card` | All interiors counted once. | `sum_interiors`, `ZMod.card` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.sum_zero_units` | Split a field sum at zero. | `Finset.add_sum_erase` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.support_count` | Binomial count for each support size. | `sum_interiors`, `sum_zero_units`, `digits_snoc` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.nextLow_iff` | Invert the last unit for a nonzero target. | `nextLow`, `two_unit` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.firstValue_step_count` | One unit contributes for each shorter prefix of the right size. | `nextLow_iff`, `firstValue_ne` | Proved |
+| DigitCounts | `WittCarryAtlas.Witt.firstValue_count` | Uniform interior counts at positive support. | `firstValue_step_count`, `support_count` | Proved |
+| Population | `WittCarryAtlas.Witt.DigitWord` | Initial digit, interior and terminal digit. | `Prod` | Proved |
+| Population | `WittCarryAtlas.Witt.digitWords` | Full enumeration including endpoints. | `interiors` | Proved |
+| Population | `WittCarryAtlas.Witt.mem_digitWords` | Membership requires only the prescribed interior length. | `mem_interiors` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord` | Genuine response of the zero-padded full input. | `response` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord_silent` | Zero initial digit is silent. | `response_silent` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord_active` | Exact first term for any active vector. | `response_doubling` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord_zero_iff` | Exact characterization of silence. | `readWord_active`, `readWord_silent` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord_order_iff` | Finite power-of-two order test. | `readWord_active`, `readWord_silent` | Proved |
+| Population | `WittCarryAtlas.Witt.readWord_signed_iff` | Joint test for order and coefficient. | `readWord_order_iff`, `readWord_active` | Proved |
+| Population | `WittCarryAtlas.Witt.active_population` | Factor out the initial and terminal multiplicities. | `sum_zero_units`, `Finset.sum_product` | Proved |
+| Population | `WittCarryAtlas.Witt.order_population` | Exact full-vector count at every power of two. | `active_population`, `readWord_order_iff`, `support_count` | Proved |
+| Population | `WittCarryAtlas.Witt.signed_population` | Count at positive support for any fixed nonzero coefficient. | `active_population`, `readWord_signed_iff`, `firstValue_count` | Proved |
+| Population | `WittCarryAtlas.Witt.firstValue_no_units` | Empty support gives coefficient minus one. | `digits_snoc`, `firstValue_snoc` | Proved |
+| Population | `WittCarryAtlas.Witt.unit_order_population` | Exact coefficient counts at order one. | `firstValue_no_units`, `readWord_order_iff`, `order_population` | Proved |
+| Population | `WittCarryAtlas.Witt.silent_population` | Exact full-vector count at infinite order. | `readWord_zero_iff`, `interiors_card` | Proved |
+| Population | `WittCarryAtlas.Witt.single_population` | Every one-digit input has response X. | `response_at_zero`, `ZMod.card` | Proved |
+| Population | `WittCarryAtlas.Witt.normalized_signed_population` | Joint order and coefficient counts for normalized words. | `doubling`, `firstValue_count` | Proved |
+| Population | `WittCarryAtlas.Witt.last_unit_iff` | Unique last unit even with arbitrary trailing zeros. | `doubling_zero`, `doubling`, `nextLow_iff` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2100 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1204 public theorems and 305 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2105 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1242 public theorems and 316 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3313,6 +3390,7 @@ For any integer representative b, successive divided powers agree in this range.
 | [08.6 signed collision](../exploration/signed-cancellation.md#reproduction) with six workers and the large check | The CSV matched byte for byte. All 18 comparisons, 32 extensions and the 48-input search reproduced the reported results. The two direct insertion computations both gave degree 460,161 and sign −1. These insertion results are experimental. |
 | [08.7 search and coefficients](../exploration/ratio-seventeen.md#reproduction) | The 2,092 sorted sources matched the published SHA-256. All 3,716 safety checks and 152 sampled pair edges passed. The original seven data columns matched byte for byte before and after restoring the missing eighth column. |
 | [Cubed-coordinate check](../exploration/ratio_models.py) | All eight exhausted cases agreed by direct polynomial division, including both requested siblings. The other cases split into 3,744 low and 408 high with nontriadic first errors. These computations are outside the Lean proofs. |
+| `python3 foundations/doubling_check.py` at root | 9,072 scalar congruences for four primes, six row indices and nine representatives. Integer ghost calculations for 10,547 prefixes reproduced all first terms and population counts across 15 prime and length pairs, with terminal choices factored out. Silent responses were tested through the degree cutoff. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -9781,4 +9859,200 @@ WittCarryAtlas.Witt.quadratic_reduce {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 
 WittCarryAtlas.Witt.AgreeThrough.reduced {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {x y : Polynomial ℤ}
   (h : WittCarryAtlas.Witt.AgreeThrough p n (WittCarryAtlas.Witt.rational x) (WittCarryAtlas.Witt.rational y)) {i : ℕ}
   (hi : i ≤ n) : ((WittCarryAtlas.Witt.reducePoly p) x).coeff i = ((WittCarryAtlas.Witt.reducePoly p) y).coeff i
+
+WittCarryAtlas.Witt.digitRow {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n j : ℕ) :
+  Polynomial ℚ
+
+WittCarryAtlas.Witt.reducedResponse {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n : ℕ) :
+  Polynomial (ZMod p)
+
+WittCarryAtlas.Witt.HighRows {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n m : ℕ) : Prop
+
+WittCarryAtlas.Witt.digitRow_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n : ℕ) :
+  WittCarryAtlas.Witt.digitRow x n 0 = WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.response x Polynomial.X n)
+
+WittCarryAtlas.Witt.digitRow_next {p : ℕ} [hp : Fact (Nat.Prime p)] (x : WittVector p (Polynomial ℤ)) (n j : ℕ) :
+  WittCarryAtlas.Witt.digitRow x (n + 1) j =
+    WittCarryAtlas.Witt.digitRow x n (j + 1) +
+      (WittCarryAtlas.Witt.carryF p j (x.coeff n) (WittCarryAtlas.Witt.response x Polynomial.X n) -
+        WittCarryAtlas.Witt.carryF p (j + 1) (x.coeff n) (WittCarryAtlas.Witt.response x Polynomial.X n))
+
+WittCarryAtlas.Witt.HighRows.initial {p : ℕ} [hp : Fact (Nat.Prime p)] {x : WittVector p (Polynomial ℤ)} {b : ℤ}
+  (h : 5 ≤ p) (hb : x.coeff 0 = Polynomial.C b) : WittCarryAtlas.Witt.HighRows x 1 1
+
+WittCarryAtlas.Witt.HighRows.next {p : ℕ} [hp : Fact (Nat.Prime p)] {j n m : ℕ} {x : WittVector p (Polynomial ℤ)}
+  {b : ℤ} (h : 5 ≤ p) (hs : WittCarryAtlas.Witt.HighRows x n m) (hb : x.coeff n = Polynomial.C b)
+  (hu : WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.reducedResponse x n) m) (hm : 0 < m) (hj : j ≤ 2 * m) :
+  WittCarryAtlas.Witt.HighRows x (n + 1) j
+
+WittCarryAtlas.Witt.HighRows.quadratic {p : ℕ} [hp : Fact (Nat.Prime p)] {n m : ℕ} {x : WittVector p (Polynomial ℤ)}
+  {b : ℤ} (h : 5 ≤ p) (hs : WittCarryAtlas.Witt.HighRows x n m) (hb : x.coeff n = Polynomial.C b)
+  (hu : WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.reducedResponse x n) m) (hm : 0 < m) (i : ℕ) :
+  i ≤ 2 * m →
+    (WittCarryAtlas.Witt.reducedResponse x (n + 1)).coeff i =
+      (if ↑b = 0 then WittCarryAtlas.Witt.reducedResponse x n
+          else Polynomial.C (1 / (2 * ↑b)) * WittCarryAtlas.Witt.reducedResponse x n ^ 2).coeff
+        i
+
+WittCarryAtlas.Witt.initial_response {p : ℕ} [hp : Fact (Nat.Prime p)] {x : WittVector p (Polynomial ℤ)} {b : ℤ}
+  (h : 5 ≤ p) (hb : x.coeff 0 = Polynomial.C b) (ha : ↑b ≠ 0) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.reducedResponse x 1) 1 ∧
+    (WittCarryAtlas.Witt.reducedResponse x 1).coeff 1 = -1
+
+WittCarryAtlas.Witt.digitFactor {p : ℕ} [hp : Fact (Nat.Prime p)] (b : ZMod p) : ℕ
+
+WittCarryAtlas.Witt.nextLow {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) : ZMod p
+
+WittCarryAtlas.Witt.HighRows.propagate {p : ℕ} [hp : Fact (Nat.Prime p)] {n m : ℕ} {x : WittVector p (Polynomial ℤ)}
+  {b : ℤ} (h : 5 ≤ p) (hs : WittCarryAtlas.Witt.HighRows x n m) (hb : x.coeff n = Polynomial.C b)
+  (hu : WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.reducedResponse x n) m) (hm : 0 < m) :
+  have j := m * WittCarryAtlas.Witt.digitFactor ↑b;
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.reducedResponse x (n + 1)) j ∧
+    (WittCarryAtlas.Witt.reducedResponse x (n + 1)).coeff j =
+        WittCarryAtlas.Witt.nextLow ((WittCarryAtlas.Witt.reducedResponse x n).coeff m) ↑b ∧
+      WittCarryAtlas.Witt.HighRows x (n + 1) j
+
+WittCarryAtlas.Witt.nonzeroDigits {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : ℕ
+
+WittCarryAtlas.Witt.firstValue {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) : ZMod p
+
+WittCarryAtlas.Witt.digits_snoc {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (b : ZMod p) :
+  WittCarryAtlas.Witt.nonzeroDigits (w ++ [b]) = WittCarryAtlas.Witt.nonzeroDigits w + if b = 0 then 0 else 1
+
+WittCarryAtlas.Witt.firstValue_snoc {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p)) (b : ZMod p) :
+  WittCarryAtlas.Witt.firstValue (w ++ [b]) = WittCarryAtlas.Witt.nextLow (WittCarryAtlas.Witt.firstValue w) b
+
+WittCarryAtlas.Witt.response_doubling {p : ℕ} [hp : Fact (Nat.Prime p)] {a : ZMod p} {w : List (ZMod p)} (h : 5 ≤ p)
+  (x : WittVector p (Polynomial (ZMod p))) (ha : a ≠ 0) (hx : x.coeff 0 = Polynomial.C a)
+  (hw : ∀ i < w.length, x.coeff (i + 1) = Polynomial.C (w[i]?.getD 0)) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.response x Polynomial.X (w.length + 1))
+      (2 ^ WittCarryAtlas.Witt.nonzeroDigits w) ∧
+    (WittCarryAtlas.Witt.response x Polynomial.X (w.length + 1)).coeff (2 ^ WittCarryAtlas.Witt.nonzeroDigits w) =
+      WittCarryAtlas.Witt.firstValue w
+
+WittCarryAtlas.Witt.response_silent.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {R : Type u_1} [CommRing R]
+  (x : WittVector p R) (hx : x.coeff 0 = 0) (t : R) (hn : 0 < n) : WittCarryAtlas.Witt.response x t n = 0
+
+WittCarryAtlas.Witt.doubling {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.d w = ↑(2 ^ WittCarryAtlas.Witt.nonzeroDigits w) ∧
+    (WittCarryAtlas.Witt.A w).trailingCoeff = WittCarryAtlas.Witt.firstValue w
+
+WittCarryAtlas.Witt.firstValue_ne {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.firstValue w ≠ 0
+
+WittCarryAtlas.Witt.doubling_zero {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (w : List (ZMod p)) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = WittCarryAtlas.Witt.d w ∧
+    (WittCarryAtlas.Witt.A (w ++ [0])).trailingCoeff = (WittCarryAtlas.Witt.A w).trailingCoeff
+
+WittCarryAtlas.Witt.doubling_nonzero {p : ℕ} [hp : Fact (Nat.Prime p)] {b : ZMod p} (h : 5 ≤ p) (w : List (ZMod p))
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Witt.d (w ++ [b]) = 2 * WittCarryAtlas.Witt.d w ∧
+    (WittCarryAtlas.Witt.A (w ++ [b])).trailingCoeff = (WittCarryAtlas.Witt.A w).trailingCoeff ^ 2 / (2 * b)
+
+WittCarryAtlas.Witt.interiors (p : ℕ) [Fact (Nat.Prime p)] : ℕ → Finset (List (ZMod p))
+
+WittCarryAtlas.Witt.mem_interiors {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {w : List (ZMod p)} :
+  w ∈ WittCarryAtlas.Witt.interiors p n ↔ w.length = n
+
+WittCarryAtlas.Witt.sum_interiors {p : ℕ} [hp : Fact (Nat.Prime p)] (f : List (ZMod p) → ℕ) (n : ℕ) :
+  ∑ w ∈ WittCarryAtlas.Witt.interiors p (n + 1), f w = ∑ w ∈ WittCarryAtlas.Witt.interiors p n, ∑ b, f (w ++ [b])
+
+WittCarryAtlas.Witt.interiors_card (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) :
+  (WittCarryAtlas.Witt.interiors p n).card = p ^ n
+
+WittCarryAtlas.Witt.sum_zero_units {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ℕ) :
+  (∑ i, if i = 0 then a else b) = a + (p - 1) * b
+
+WittCarryAtlas.Witt.support_count (p : ℕ) [Fact (Nat.Prime p)] (n k : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors p n, if WittCarryAtlas.Witt.nonzeroDigits w = k then 1 else 0) =
+    n.choose k * (p - 1) ^ k
+
+WittCarryAtlas.Witt.nextLow_iff {p : ℕ} [hp : Fact (Nat.Prime p)] {b z : ZMod p} (h : 5 ≤ p) (hb : b ≠ 0) (hz : z ≠ 0)
+  (a : ZMod p) : WittCarryAtlas.Witt.nextLow a b = z ↔ b = a ^ 2 / (2 * z)
+
+WittCarryAtlas.Witt.firstValue_step_count {p : ℕ} [hp : Fact (Nat.Prime p)] {z : ZMod p} (h : 5 ≤ p) (hz : z ≠ 0)
+  (w : List (ZMod p)) (k : ℕ) :
+  (∑ b,
+      if WittCarryAtlas.Witt.nonzeroDigits (w ++ [b]) = k + 1 ∧ WittCarryAtlas.Witt.firstValue (w ++ [b]) = z then 1
+      else 0) =
+    (if WittCarryAtlas.Witt.nonzeroDigits w = k + 1 ∧ WittCarryAtlas.Witt.firstValue w = z then 1 else 0) +
+      if WittCarryAtlas.Witt.nonzeroDigits w = k then 1 else 0
+
+WittCarryAtlas.Witt.firstValue_count {p : ℕ} [hp : Fact (Nat.Prime p)] {z : ZMod p} (h : 5 ≤ p) (hz : z ≠ 0) (n k : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors p n,
+      if WittCarryAtlas.Witt.nonzeroDigits w = k + 1 ∧ WittCarryAtlas.Witt.firstValue w = z then 1 else 0) =
+    n.choose (k + 1) * (p - 1) ^ k
+
+WittCarryAtlas.Witt.DigitWord (p : ℕ) : Type
+
+WittCarryAtlas.Witt.digitWords (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) : Finset (WittCarryAtlas.Witt.DigitWord p)
+
+WittCarryAtlas.Witt.mem_digitWords {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {v : WittCarryAtlas.Witt.DigitWord p} :
+  v ∈ WittCarryAtlas.Witt.digitWords p n ↔ v.2.1.length = n
+
+WittCarryAtlas.Witt.readWord {p : ℕ} [hp : Fact (Nat.Prime p)] (v : WittCarryAtlas.Witt.DigitWord p) :
+  Polynomial (ZMod p)
+
+WittCarryAtlas.Witt.readWord_silent {p : ℕ} [hp : Fact (Nat.Prime p)] {v : WittCarryAtlas.Witt.DigitWord p}
+  (ha : v.1 = 0) : WittCarryAtlas.Witt.readWord v = 0
+
+WittCarryAtlas.Witt.readWord_active {p : ℕ} [hp : Fact (Nat.Prime p)] {v : WittCarryAtlas.Witt.DigitWord p} (h : 5 ≤ p)
+  (ha : v.1 ≠ 0) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.readWord v) (2 ^ WittCarryAtlas.Witt.nonzeroDigits v.2.1) ∧
+    (WittCarryAtlas.Witt.readWord v).trailingCoeff = WittCarryAtlas.Witt.firstValue v.2.1
+
+WittCarryAtlas.Witt.readWord_zero_iff {p : ℕ} [hp : Fact (Nat.Prime p)] {v : WittCarryAtlas.Witt.DigitWord p}
+  (h : 5 ≤ p) : WittCarryAtlas.Witt.readWord v = 0 ↔ v.1 = 0
+
+WittCarryAtlas.Witt.readWord_order_iff {p : ℕ} [hp : Fact (Nat.Prime p)] {v : WittCarryAtlas.Witt.DigitWord p}
+  (h : 5 ≤ p) (k : ℕ) :
+  (WittCarryAtlas.Witt.readWord v).trailingDegree = ↑(2 ^ k) ↔ v.1 ≠ 0 ∧ WittCarryAtlas.Witt.nonzeroDigits v.2.1 = k
+
+WittCarryAtlas.Witt.readWord_signed_iff {p : ℕ} [hp : Fact (Nat.Prime p)] {v : WittCarryAtlas.Witt.DigitWord p}
+  (h : 5 ≤ p) (k : ℕ) (z : ZMod p) :
+  (WittCarryAtlas.Witt.readWord v).trailingDegree = ↑(2 ^ k) ∧ (WittCarryAtlas.Witt.readWord v).trailingCoeff = z ↔
+    v.1 ≠ 0 ∧ WittCarryAtlas.Witt.nonzeroDigits v.2.1 = k ∧ WittCarryAtlas.Witt.firstValue v.2.1 = z
+
+WittCarryAtlas.Witt.active_population {p : ℕ} [hp : Fact (Nat.Prime p)] (n : ℕ)
+  (P : WittCarryAtlas.Witt.DigitWord p → Prop) [DecidablePred P] (Q : List (ZMod p) → Prop) [DecidablePred Q]
+  (he : ∀ (v : WittCarryAtlas.Witt.DigitWord p), P v ↔ v.1 ≠ 0 ∧ Q v.2.1) :
+  (Finset.filter P (WittCarryAtlas.Witt.digitWords p n)).card =
+    (p - 1) * ((∑ w ∈ WittCarryAtlas.Witt.interiors p n, if Q w then 1 else 0) * p)
+
+WittCarryAtlas.Witt.order_population {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (n k : ℕ) :
+  {v ∈ WittCarryAtlas.Witt.digitWords p n | (WittCarryAtlas.Witt.readWord v).trailingDegree = ↑(2 ^ k)}.card =
+    p * (p - 1) * n.choose k * (p - 1) ^ k
+
+WittCarryAtlas.Witt.signed_population {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (n k : ℕ) {z : ZMod p}
+  (hz : z ≠ 0) :
+  {v ∈ WittCarryAtlas.Witt.digitWords p n |
+        (WittCarryAtlas.Witt.readWord v).trailingDegree = ↑(2 ^ (k + 1)) ∧
+          (WittCarryAtlas.Witt.readWord v).trailingCoeff = z}.card =
+    p * n.choose (k + 1) * (p - 1) ^ (k + 1)
+
+WittCarryAtlas.Witt.firstValue_no_units {p : ℕ} [hp : Fact (Nat.Prime p)] (w : List (ZMod p))
+  (hw : WittCarryAtlas.Witt.nonzeroDigits w = 0) : WittCarryAtlas.Witt.firstValue w = -1
+
+WittCarryAtlas.Witt.unit_order_population {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (n : ℕ) (z : ZMod p) :
+  {v ∈ WittCarryAtlas.Witt.digitWords p n |
+        (WittCarryAtlas.Witt.readWord v).trailingDegree = 1 ∧ (WittCarryAtlas.Witt.readWord v).trailingCoeff = z}.card =
+    if z = -1 then p * (p - 1) else 0
+
+WittCarryAtlas.Witt.silent_population {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (n : ℕ) :
+  {v ∈ WittCarryAtlas.Witt.digitWords p n | WittCarryAtlas.Witt.readWord v = 0}.card = p ^ (n + 1)
+
+WittCarryAtlas.Witt.single_population (p : ℕ) [Fact (Nat.Prime p)] :
+  {a | WittCarryAtlas.Witt.response ((WittVector.teichmuller p) (Polynomial.C a)) Polynomial.X 0 = Polynomial.X}.card =
+    p
+
+WittCarryAtlas.Witt.normalized_signed_population {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (n k : ℕ) {z : ZMod p}
+  (hz : z ≠ 0) :
+  {w ∈ WittCarryAtlas.Witt.interiors p n |
+        WittCarryAtlas.Witt.d w = ↑(2 ^ (k + 1)) ∧ (WittCarryAtlas.Witt.A w).trailingCoeff = z}.card =
+    n.choose (k + 1) * (p - 1) ^ k
+
+WittCarryAtlas.Witt.last_unit_iff {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (w : List (ZMod p)) (n : ℕ)
+  {b z : ZMod p} (hb : b ≠ 0) (hz : z ≠ 0) :
+  (WittCarryAtlas.Witt.A (w ++ [b] ++ List.replicate n 0)).trailingCoeff = z ↔
+    b = (WittCarryAtlas.Witt.A w).trailingCoeff ^ 2 / (2 * z)
 ```

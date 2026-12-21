@@ -71,6 +71,14 @@ Milestone 08.7 proves [isolation along safe runs](WittCarryAtlas/Ternary/Compare
 the [27-state law](WittCarryAtlas/Ternary/Pivots17.lean) and
 [finite input criteria](WittCarryAtlas/Ternary/FineTest17.lean) for
 unbounded pair continuations. The search records remain experimental.
+Milestone 09.1 proves [scalar precision](WittCarryAtlas/Witt/PrimeScalar.lean)
+and the [quadratic correction](WittCarryAtlas/Witt/QuadraticCarry.lean)
+for every prime at least five. Milestone 09.2 propagates the
+[row bounds](WittCarryAtlas/Witt/DoublingRows.lean) and proves
+[doubling](WittCarryAtlas/Witt/DoublingLaw.lean) and
+[uniform first coefficients](WittCarryAtlas/Witt/Population.lean).
+Run `python3 foundations/doubling_check.py` from the repository root
+for independent finite checks.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

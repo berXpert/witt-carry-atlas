@@ -161,3 +161,7 @@ import WittCarryAtlas.Ternary.FineTest17
 import WittCarryAtlas.Witt.DoublingBounds
 import WittCarryAtlas.Witt.PrimeScalar
 import WittCarryAtlas.Witt.QuadraticCarry
+import WittCarryAtlas.Witt.DoublingRows
+import WittCarryAtlas.Witt.DoublingLaw
+import WittCarryAtlas.Witt.DigitCounts
+import WittCarryAtlas.Witt.Population

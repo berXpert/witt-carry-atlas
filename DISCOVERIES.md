@@ -33,8 +33,10 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 08.5 | Exact opposite-sign entries, eight halving returns and signed counts at every length in the construction. | [Sources](lean/WittCarryAtlas/Ternary/EntrySource.lean) · [Returns](lean/WittCarryAtlas/Ternary/ReturnLaw.lean) · [Counts](lean/WittCarryAtlas/Ternary/HalvingCounts.lean) |
 | 08.6 | The signed tie is reachable. Mixed returns approach weight four from above. | [Reduction](lean/WittCarryAtlas/Ternary/Reduction17.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/Witness17.lean) · [Counts](lean/WittCarryAtlas/Ternary/Counts17.lean) |
 | 08.7 | A high residual at 17/9 is isolated on an uninterrupted safe unit run. Finite coefficient tests control all future pairs. | [Isolation](lean/WittCarryAtlas/Ternary/Compare17.lean) · [Pivots](lean/WittCarryAtlas/Ternary/Pivots17.lean) · [Long test](lean/WittCarryAtlas/Ternary/FineTest17.lean) |
+| 09.1 | The valuation estimate includes exponent $2^{r+1}$ even at denominators divisible by p. | [Bounds](lean/WittCarryAtlas/Witt/DoublingBounds.lean) · [Substitution](lean/WittCarryAtlas/Witt/PrimeScalar.lean) |
+| 09.2 | For $p\ge5$ the first order doubles at each unit. Every first coefficient occurs equally often at a fixed order above one among the nonzero field elements. | [Doubling](lean/WittCarryAtlas/Witt/DoublingLaw.lean) · [Counts](lean/WittCarryAtlas/Witt/Population.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1054 public theorems and 259 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1242 public theorems and 316 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -576,3 +578,11 @@ The ratio can return only after an even number of units. Thus even two violation
 **[Long test](lean/WittCarryAtlas/Ternary/FineTest17.lean).** Work with the cubes of both genuine responses. The model starts at $X^{27}+pX^{34}+sX^{36},X^{51}$. The change removes the fractional exponents. Below weight 498 the last correction in the numerator is $sB^{18}A^{21}$, distinct from the short correction $sB^{27}A^4$. For the nontriadic case the proof needs only $k\nmid 3^n j$ at every n. Every model order after substitution is divisible by k, so it cannot cancel that first error. In the exhausted case, nonzero p starts the derivative obstruction immediately. For zero p the model is the cube of a model of orders 9 and 17.
 
 **[Computational scope](exploration/ratio-seventeen.md).** The search recovered 4,160 entries. Of these, 3,744 are already below $7/27$, 408 higher entries have a nontriadic first error and eight exhaust the comparison. In particular, the words **10201020101222011** and **10201020101222012** have depth 1,728 and excesses 576 and 448. The respective pairs $(p,s)$ are $(0,-1)$ and $(-1,-1)$. Direct ghost coefficients and truncated division confirmed both cubed coordinate windows for all eight. The search and the individual coefficients have no role in the Lean proof of isolation.
+
+## 09.1–09.2 · The last unit controls the first coefficient
+
+For primes $p\ge5$ the earlier carries vanish modulo $p$ through the degree needed for each new step. Tracking every positive row $r$ through degree $2^r d$ closes the induction for an arbitrary number of digits. Only the newest correction contributes through degree $2d$. A zero preserves the first term and a unit $b$ sends $aX^d$ to $a^2 X^{2d}/(2b)$.
+
+The starting coefficient is $-1$ for every nonzero initial digit. Fix everything before the last interior unit and any number of trailing zeros. For each target $z\ne0$, the unique choice is $b=a^2/(2z)$. Thus uniformity holds even with the positions of all interior units fixed. With $n$ interior positions and $k>0$ units, exactly $p\binom nk(p-1)^k$ full inputs have order $2^k$ and any specified nonzero coefficient. At order one only $-1$ occurs. A zero initial digit gives silence at every positive index.
+
+The [formal results](lean/STATUS.md#milestone-09-results) include both normalized and full inputs. The [integer ghost implementation](foundations/doubling_check.py) independently checked primes 5, 7, 11 and 13 at short lengths. The ternary witness `11` at order five still rules out extending the doubling theorem to all odd primes.
