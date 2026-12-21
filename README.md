@@ -58,7 +58,7 @@ The mathematical arguments are research drafts. The table distinguishes general 
 
 | Question | Current result | Evidence |
 |---|---|---|
-| How do primes differ? | For $p\ge5$, $d=2^k$ for $k$ nonzero interior digits. Binary and ternary carries behave differently. | [Lean proof and coefficient counts](lean/STATUS.md#milestone-09-results) · [Argument](foundations/witt-response-proof.md) · [Binary experiments](foundations/binary-witt-notes.md) |
+| How do primes differ? | For $p\ge5$, $d=2^k$ for $k$ nonzero interior digits. Binary order three occurs only at length three. | [Lean proof and coefficient counts](lean/STATUS.md#milestone-09-results) · [Argument](foundations/witt-response-proof.md) · [Binary proof and experiments](foundations/binary-witt-notes.md) |
 | When do terms cancel? | The run lengths and signs determine whether the predicted leading term survives. | [Run law](ternary/orders/run-law.md) · [Carry analysis](ternary/cancellation/cancellation.md) |
 | Are powers of three missing? | The calculations exclude $3,9,27,81,243,729$ as first orders at every word length. The general statement remains open. | [Classification and exclusions](ternary/pairs/witt-pair-classification.md) |
 | Which ratios can occur? | A proposed construction produces every rational $r\ge1$ when trailing zeros are allowed. | [Argument and finite certificate](ratios/rational/rational-witt.md) |

@@ -170,3 +170,4 @@ import WittCarryAtlas.Binary.Precision
 import WittCarryAtlas.Binary.CubicTable
 import WittCarryAtlas.Binary.CubicRows
 import WittCarryAtlas.Binary.SmallOrders
+import WittCarryAtlas.Binary.Counts

@@ -1646,3 +1646,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binary.full_order_three
 #print axioms WittCarryAtlas.Binary.no_three
 #print axioms WittCarryAtlas.Binary.three_drops
+#print axioms WittCarryAtlas.Binary.split_sum
+#print axioms WittCarryAtlas.Binary.first_count
+#print axioms WittCarryAtlas.Binary.first_unit_count
+#print axioms WittCarryAtlas.Binary.second_count
+#print axioms WittCarryAtlas.Binary.third_count
+#print axioms WittCarryAtlas.Binary.full_count
+#print axioms WittCarryAtlas.Binary.small_populations
+#print axioms WittCarryAtlas.Binary.silent_count
+#print axioms WittCarryAtlas.Binary.balanced
+#print axioms WittCarryAtlas.Binary.first_unit_iff
+#print axioms WittCarryAtlas.Binary.order_two_append
+#print axioms WittCarryAtlas.Binary.order_two
+#print axioms WittCarryAtlas.Binary.high_state
+#print axioms WittCarryAtlas.Binary.high_dichotomy

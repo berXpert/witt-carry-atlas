@@ -1,5 +1,11 @@
 # Verification status
 
+**[Milestone 09.3 is proved](#milestone-09-results).** The binary sibling responses sum to their parent.
+Only `110` and `111` in coordinate order give order three.
+The [binary counts](WittCarryAtlas/Binary/Counts.lean) hold at every length from two onward.
+An order above three either drops immediately to two on both branches
+or stays above three on every continuation.
+
 **[Milestones 09.1 and 09.2 are proved](#milestone-09-results).**
 For every prime $p\ge5$, a nonzero initial digit gives order $2^k$
 at a positive readout index with $k$ nonzero interior digits.
@@ -195,6 +201,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 09.1 | 05.1, 05.2 product identity, 05.3 substitution | [DoublingBounds](WittCarryAtlas/Witt/DoublingBounds.lean), [PrimeScalar](WittCarryAtlas/Witt/PrimeScalar.lean), [QuadraticCarry](WittCarryAtlas/Witt/QuadraticCarry.lean) | Proved |
 | 09.2 | 01, 02, 04f, 05.1, 09.1 | [DoublingRows](WittCarryAtlas/Witt/DoublingRows.lean), [DoublingLaw](WittCarryAtlas/Witt/DoublingLaw.lean), [DigitCounts](WittCarryAtlas/Witt/DigitCounts.lean), [Population](WittCarryAtlas/Witt/Population.lean) | Proved |
 | 09.3a | 01–04f, 05.1, 05.3 substitution, 09.2 endpoints | [Branches](WittCarryAtlas/Binary/Branches.lean), [Precision](WittCarryAtlas/Binary/Precision.lean), [CubicTable](WittCarryAtlas/Binary/CubicTable.lean), [CubicRows](WittCarryAtlas/Binary/CubicRows.lean), [SmallOrders](WittCarryAtlas/Binary/SmallOrders.lean) | Proved |
+| 09.3b | 09.3a, 09.2 finite sums | [Counts](WittCarryAtlas/Binary/Counts.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3400,14 +3407,37 @@ The normalized order is one exactly on all-zero interiors. It is three exactly o
 | SmallOrders | `WittCarryAtlas.Binary.no_three` | Exclusion for all interiors of length at least two. | `order_three` | Proved |
 | SmallOrders | `WittCarryAtlas.Binary.three_drops` | Both children of the order-three parent have order two. | `order_three`, `order_two_state` | Proved |
 
+### 09.3b · Binary populations and persistence
+
+Write $n$ for the number of interior digits, so the vector length is $n+2$. Order two occurs precisely on an interior $0^a 1 b 0^c$, with $b$ arbitrary. There are $2\max(n-1,0)$ normalized words and $4\max(n-1,0)$ full vectors. At order one the full count is two. At order three it is two for $n=1$ and zero otherwise. The silent count is $2^{n+1}$. For any finite selection of normalized parents the numbers of rising and unchanged branches coincide. Each such branch admits two terminal digits.
+
+There are two states with no terms through degree three. From state 3, the word ends at its first unit and both children have order two. State 6 stays above three on every continuation. These statements hold without a depth cutoff. The distribution of larger orders in the [CSV](../foundations/binary-witt-families.csv) remains a finite computation.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Counts | `WittCarryAtlas.Binary.split_sum` | Decompose the interior sum into two branches. | `sum_interiors`, `bit` | Proved |
+| Counts | `WittCarryAtlas.Binary.first_count` | One normalized word of order one per length. | `order_one`, `support_count` | Proved |
+| Counts | `WittCarryAtlas.Binary.first_unit_count` | One word ending at its first unit per positive interior length. | `first_count`, `split_sum`, `state_append` | Proved |
+| Counts | `WittCarryAtlas.Binary.second_count` | Two normalized words per possible first-unit position with a successor. | `order_two_state`, `first_unit_count`, `split_sum` | Proved |
+| Counts | `WittCarryAtlas.Binary.third_count` | One normalized word at order three only for length-one interiors. | `order_three`, `mem_interiors` | Proved |
+| Counts | `WittCarryAtlas.Binary.full_count` | Factor out the terminal digit at every finite order. | `active_population`, `full_active`, `readWord_silent` | Proved |
+| Counts | `WittCarryAtlas.Binary.small_populations` | Full counts for orders one through three. | `full_count`, `first_count`, `second_count`, `third_count` | Proved |
+| Counts | `WittCarryAtlas.Binary.silent_count` | All silent vectors counted at every length from two onward. | `full_silent_iff`, `interiors_card` | Proved |
+| Counts | `WittCarryAtlas.Binary.balanced` | Rising and unchanged branch counts coincide on every finite parent selection. | `branch_orders`, `bit` | Proved |
+| Counts | `WittCarryAtlas.Binary.first_unit_iff` | States two and three characterize an interior ending at its first unit. | `state_append`, `order_one` | Proved |
+| Counts | `WittCarryAtlas.Binary.order_two_append` | Exact update of membership in order two. | `order_two_state`, `state_append` | Proved |
+| Counts | `WittCarryAtlas.Binary.order_two` | Characterization by a single free digit immediately after the first unit and zeros elsewhere. | `order_two_append`, `first_unit_iff` | Proved |
+| Counts | `WittCarryAtlas.Binary.high_state` | States three and six characterize orders above three. | `cubic_coeff`, `lt_order_iff` | Proved |
+| Counts | `WittCarryAtlas.Binary.high_dichotomy` | Both children drop to two or all descendants remain above three. | `high_state`, `first_unit_iff`, `order_two_append`, `state_append` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2110 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1273 public theorems and 325 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2111 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1287 public theorems and 325 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3443,6 +3473,7 @@ The normalized order is one exactly on all-zero interiors. It is three exactly o
 | [08.7 search and coefficients](../exploration/ratio-seventeen.md#reproduction) | The 2,092 sorted sources matched the published SHA-256. All 3,716 safety checks and 152 sampled pair edges passed. The original seven data columns matched byte for byte before and after restoring the missing eighth column. |
 | [Cubed-coordinate check](../exploration/ratio_models.py) | All eight exhausted cases agreed by direct polynomial division, including both requested siblings. The other cases split into 3,744 low and 408 high with nontriadic first errors. These computations are outside the Lean proofs. |
 | `python3 foundations/doubling_check.py` at root | 9,072 scalar congruences for four primes, six row indices and nine representatives. Integer ghost calculations for 10,547 prefixes reproduced all first terms and population counts across 15 prime and length pairs, with terminal choices factored out. Silent responses were tested through the degree cutoff. |
+| `python3 -B foundations/binary_regression.py` at root | Archive comparisons for the low-order counts and branch balance passed through length 20. Independent packed ghosts through degree 96 reproduced the active histograms, sibling identity and order comparisons for 2,047 interiors through length 12. The degree-75 example leaves 11 active cases unresolved. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -10241,4 +10272,59 @@ WittCarryAtlas.Binary.no_three (w : List (ZMod 2)) (hn : 2 ≤ w.length) : WittC
 
 WittCarryAtlas.Binary.three_drops :
   WittCarryAtlas.Witt.d [1] = 3 ∧ WittCarryAtlas.Witt.d [1, 0] = 2 ∧ WittCarryAtlas.Witt.d [1, 1] = 2
+
+WittCarryAtlas.Binary.split_sum (f : List (ZMod 2) → ℕ) (n : ℕ) :
+  ∑ w ∈ WittCarryAtlas.Witt.interiors 2 (n + 1), f w =
+    ∑ w ∈ WittCarryAtlas.Witt.interiors 2 n, (f (w ++ [0]) + f (w ++ [1]))
+
+WittCarryAtlas.Binary.first_count (n : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors 2 n, if WittCarryAtlas.Witt.d w = 1 then 1 else 0) = 1
+
+WittCarryAtlas.Binary.first_unit_count (n : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors 2 (n + 1),
+      if WittCarryAtlas.Binary.state w = 2 ∨ WittCarryAtlas.Binary.state w = 3 then 1 else 0) =
+    1
+
+WittCarryAtlas.Binary.second_count (n : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors 2 n, if WittCarryAtlas.Witt.d w = 2 then 1 else 0) = 2 * (n - 1)
+
+WittCarryAtlas.Binary.third_count (n : ℕ) :
+  (∑ w ∈ WittCarryAtlas.Witt.interiors 2 n, if WittCarryAtlas.Witt.d w = 3 then 1 else 0) = if n = 1 then 1 else 0
+
+WittCarryAtlas.Binary.full_count (n k : ℕ) :
+  {v ∈ WittCarryAtlas.Witt.digitWords 2 n | (WittCarryAtlas.Witt.readWord v).trailingDegree = ↑k}.card =
+    (∑ w ∈ WittCarryAtlas.Witt.interiors 2 n, if WittCarryAtlas.Witt.d w = ↑k then 1 else 0) * 2
+
+WittCarryAtlas.Binary.small_populations (n : ℕ) :
+  {v ∈ WittCarryAtlas.Witt.digitWords 2 n | (WittCarryAtlas.Witt.readWord v).trailingDegree = 1}.card = 2 ∧
+    {v ∈ WittCarryAtlas.Witt.digitWords 2 n | (WittCarryAtlas.Witt.readWord v).trailingDegree = 2}.card = 4 * (n - 1) ∧
+      {v ∈ WittCarryAtlas.Witt.digitWords 2 n | (WittCarryAtlas.Witt.readWord v).trailingDegree = 3}.card =
+        if n = 1 then 2 else 0
+
+WittCarryAtlas.Binary.silent_count (n : ℕ) :
+  {v ∈ WittCarryAtlas.Witt.digitWords 2 n | WittCarryAtlas.Witt.readWord v = 0}.card = 2 ^ (n + 1)
+
+WittCarryAtlas.Binary.balanced (parents : Finset (List (ZMod 2))) :
+  {v ∈ parents ×ˢ Finset.univ | WittCarryAtlas.Witt.d (v.1 ++ [v.2]) = WittCarryAtlas.Witt.d v.1}.card =
+    {v ∈ parents ×ˢ Finset.univ | WittCarryAtlas.Witt.d v.1 < WittCarryAtlas.Witt.d (v.1 ++ [v.2])}.card
+
+WittCarryAtlas.Binary.first_unit_iff (w : List (ZMod 2)) :
+  WittCarryAtlas.Binary.state w = 2 ∨ WittCarryAtlas.Binary.state w = 3 ↔
+    ∃ u, WittCarryAtlas.Witt.nonzeroDigits u = 0 ∧ w = u ++ [1]
+
+WittCarryAtlas.Binary.order_two_append (w : List (ZMod 2)) (b : ZMod 2) :
+  WittCarryAtlas.Witt.d (w ++ [b]) = 2 ↔
+    (WittCarryAtlas.Binary.state w = 2 ∨ WittCarryAtlas.Binary.state w = 3) ∨ WittCarryAtlas.Witt.d w = 2 ∧ b = 0
+
+WittCarryAtlas.Binary.order_two (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d w = 2 ↔
+    ∃ u b n, WittCarryAtlas.Witt.nonzeroDigits u = 0 ∧ w = u ++ [1] ++ [b] ++ List.replicate n 0
+
+WittCarryAtlas.Binary.high_state (w : List (ZMod 2)) :
+  3 < WittCarryAtlas.Witt.d w ↔ WittCarryAtlas.Binary.state w = 3 ∨ WittCarryAtlas.Binary.state w = 6
+
+WittCarryAtlas.Binary.high_dichotomy (w : List (ZMod 2)) (hw : 3 < WittCarryAtlas.Witt.d w) :
+  ((∃ u, WittCarryAtlas.Witt.nonzeroDigits u = 0 ∧ w = u ++ [1]) ∧
+      ∀ (b : ZMod 2), WittCarryAtlas.Witt.d (w ++ [b]) = 2) ∨
+    ∀ (v : List (ZMod 2)), 3 < WittCarryAtlas.Witt.d (w ++ v)
 ```

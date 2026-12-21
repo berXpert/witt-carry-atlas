@@ -35,8 +35,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 08.7 | A high residual at 17/9 is isolated on an uninterrupted safe unit run. Finite coefficient tests control all future pairs. | [Isolation](lean/WittCarryAtlas/Ternary/Compare17.lean) · [Pivots](lean/WittCarryAtlas/Ternary/Pivots17.lean) · [Long test](lean/WittCarryAtlas/Ternary/FineTest17.lean) |
 | 09.1 | The valuation estimate includes exponent $2^{r+1}$ even at denominators divisible by p. | [Bounds](lean/WittCarryAtlas/Witt/DoublingBounds.lean) · [Substitution](lean/WittCarryAtlas/Witt/PrimeScalar.lean) |
 | 09.2 | For $p\ge5$ the first order doubles at each unit. Every first coefficient occurs equally often at a fixed order above one among the nonzero field elements. | [Doubling](lean/WittCarryAtlas/Witt/DoublingLaw.lean) · [Counts](lean/WittCarryAtlas/Witt/Population.lean) |
+| 09.3 | Binary order three occurs only at the singleton interior. Order two has one free bit after the first one. | [Branches](lean/WittCarryAtlas/Binary/Branches.lean) · [Table](lean/WittCarryAtlas/Binary/CubicRows.lean) · [Counts](lean/WittCarryAtlas/Binary/Counts.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1242 public theorems and 316 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1287 public theorems and 325 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -586,6 +587,16 @@ For primes $p\ge5$ the earlier carries vanish modulo $p$ through the degree need
 The starting coefficient is $-1$ for every nonzero initial digit. Fix everything before the last interior unit and any number of trailing zeros. For each target $z\ne0$, the unique choice is $b=a^2/(2z)$. Thus uniformity holds even with the positions of all interior units fixed. With $n$ interior positions and $k>0$ units, exactly $p\binom nk(p-1)^k$ full inputs have order $2^k$ and any specified nonzero coefficient. At order one only $-1$ occurs. A zero initial digit gives silence at every positive index.
 
 The [formal results](lean/STATUS.md#milestone-09-results) include both normalized and full inputs. The [integer ghost implementation](foundations/doubling_check.py) independently checked primes 5, 7, 11 and 13 at short lengths. The ternary witness `11` at order five still rules out extending the doubling theorem to all odd primes.
+
+## 09.3 · Binary low orders and a persistent lower bound
+
+The two binary responses sum to their parent. If the second order is smaller than the first, both children drop to it. Otherwise one child stays and the other rises. The [balance theorem](lean/WittCarryAtlas/Binary/Counts.lean) works on any finite selection of parents, even one defined by earlier digits or orders.
+
+A [seven-state calculation](foundations/binary-witt-notes.md#formal-verification-and-further-consequences) suffices to determine the response through degree three for every word. Only `110` and `111` in coordinate order give order three. For $n$ interior digits, exactly $4\max(n-1,0)$ full inputs have order two. The interior is $0^a1b0^c$ with $b$ free.
+
+The two states above order three have different futures. A word ending at its first interior one after a nonempty zero prefix drops to order two on both branches. From every other state above three, no extension ever returns to orders one, two or three. This says nothing about monotonicity among the higher orders.
+
+The [independent regression](foundations/binary_regression.py) reproduced the full active histograms and comparisons through length 12 and checked the predicted low-order counts in the CSV through length 20. The finite maximum of 4,224 at length 20 remains experimental.
 
 ## 10 research · The first difference at period 18
 

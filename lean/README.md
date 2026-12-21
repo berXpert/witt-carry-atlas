@@ -79,6 +79,12 @@ for every prime at least five. Milestone 09.2 propagates the
 [uniform first coefficients](WittCarryAtlas/Witt/Population.lean).
 Run `python3 foundations/doubling_check.py` from the repository root
 for independent finite checks.
+Milestone 09.3 proves the [binary sibling trichotomy](WittCarryAtlas/Binary/Branches.lean)
+and transfers a [seven-state table](WittCarryAtlas/Binary/CubicRows.lean)
+to arbitrary words. [SmallOrders](WittCarryAtlas/Binary/SmallOrders.lean)
+and [Counts](WittCarryAtlas/Binary/Counts.lean) classify the first three orders,
+their populations and persistence above three. The independent regression command
+is `python3 -B foundations/binary_regression.py` at the repository root.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

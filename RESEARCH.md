@@ -4,9 +4,11 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
+[09.3](lean/STATUS.md#milestone-09-results) certifies [binary branches and the seven-state table](foundations/binary-witt-notes.md#formal-verification-and-further-consequences). Only the interior `1` gives order three. At order two the interior is a string of zeros followed by a one, a free bit, and any number of trailing zeros. The [archived counts](foundations/binary-witt-families.csv) extend to length 20.
+
 [09.1 and 09.2](lean/STATUS.md#milestone-09-results) prove [doubling for every prime at least five](foundations/witt-response-proof.md) directly from the Witt carry rows. The last nonzero interior digit determines the first coefficient bijectively once the prefix is fixed. This gives uniform counts at each order above one. The [independent ghost checks](foundations/doubling_check.py) use finite precision.
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.7 and 09.1–09.2 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.7 and 09.1–09.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 

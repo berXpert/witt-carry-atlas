@@ -152,7 +152,7 @@ The 08.8 research on ternary entrances is deferred independently.
 
 1. **[09.1 complete](lean/STATUS.md#milestone-09-results).** For $p\ge5$ prove both valuation bounds, the inclusive scalar window, transfer to integral lifts and the newest quadratic correction.
 2. **[09.2 complete](lean/STATUS.md#milestone-09-results).** Prove [doubling](foundations/witt-response-proof.md), the first-coefficient recurrence, silence and exact populations for all lengths. The optional uniformity theorem also holds with the prefix and trailing zero count fixed.
-3. **09.3 pending.** Treat binary branches separately using [the binary notes](foundations/binary-witt-notes.md). Preserve the distinction between a count observed to a finite depth and a general theorem.
+3. **[09.3 complete](lean/STATUS.md#milestone-09-results).** Prove the [binary branch laws](foundations/binary-witt-notes.md), certify the seven states through degree three, and classify orders one through three with their exact counts. The equality of rising and unchanged populations holds for arbitrary finite parent selections. The larger-order histogram remains experimental.
 
 ### 10 · Rational realization
 
