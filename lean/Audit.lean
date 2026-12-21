@@ -1762,3 +1762,13 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.ratio
 #print axioms WittCarryAtlas.Ratios.family_ratio
 #print axioms WittCarryAtlas.Ratios.family_limit
+#print axioms WittCarryAtlas.Ratios.Interior.finish
+#print axioms WittCarryAtlas.Ratios.finish_triple
+#print axioms WittCarryAtlas.Ratios.low_rows
+#print axioms WittCarryAtlas.Ratios.low_tail
+#print axioms WittCarryAtlas.Ratios.zero_law
+#print axioms WittCarryAtlas.Ratios.zero_law_iff
+#print axioms WittCarryAtlas.Ratios.odd_family
+#print axioms WittCarryAtlas.Ratios.even_family
+#print axioms WittCarryAtlas.Ratios.endpoint_obstruction
+#print axioms WittCarryAtlas.Ratios.endpoint_blocks

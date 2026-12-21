@@ -36,8 +36,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 09.1 | The valuation estimate includes exponent $2^{r+1}$ even at denominators divisible by p. | [Bounds](lean/WittCarryAtlas/Witt/DoublingBounds.lean) · [Substitution](lean/WittCarryAtlas/Witt/PrimeScalar.lean) |
 | 09.2 | For $p\ge5$ the first order doubles at each unit. Every first coefficient occurs equally often at a fixed order above one among the nonzero field elements. | [Doubling](lean/WittCarryAtlas/Witt/DoublingLaw.lean) · [Counts](lean/WittCarryAtlas/Witt/Population.lean) |
 | 09.3 | Binary order three occurs only at the singleton interior. Order two has one free bit after the first one. | [Branches](lean/WittCarryAtlas/Binary/Branches.lean) · [Table](lean/WittCarryAtlas/Binary/CubicRows.lean) · [Counts](lean/WittCarryAtlas/Binary/Counts.lean) |
+| 10.1 | Four rational blocks restore the open domain. The seed needs a separate endpoint check. The zero-tail law has an exact signed exception. | [Blocks](lean/WittCarryAtlas/Ratios/Blocks.lean) · [Families](lean/WittCarryAtlas/Ratios/Families.lean) · [Tails](lean/WittCarryAtlas/Ratios/Tails.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1287 public theorems and 325 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1372 public theorems and 352 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -597,6 +598,32 @@ A [seven-state calculation](foundations/binary-witt-notes.md#formal-verification
 The two states above order three have different futures. A word ending at its first interior one after a nonempty zero prefix drops to order two on both branches. From every other state above three, no extension ever returns to orders one, two or three. This says nothing about monotonicity among the higher orders.
 
 The [independent regression](foundations/binary_regression.py) reproduced the full active histograms and comparisons through length 12 and checked the predicted low-order counts in the CSV through length 20. The finite maximum of 4,224 at length 20 remains experimental.
+
+## 10.1 · A factored prefix recurrence and two different ties
+
+For unit-ending words with $4m<3n$ and $n<2m$, the regular carry invariants already supply the required residual bounds. The [admissibility proof](lean/WittCarryAtlas/Ratios/Admissible.lean) uses additional data only at $n=2m$. At 121 the two comparisons hold through degrees 24 and 60 and the second leading sign is negative. The proof of the first repetition uses the signed cancellation after 011. It needs no expansion of 121010110 through degree 84.
+
+Write $V=A(w01)$ and $H(w)=A(w0110)$. The [transport lemma](lean/WittCarryAtlas/Ratios/Repetition.lean) keeps the factor $V^4(1-V)$ intact. Under its explicit comparison hypotheses,
+$$
+H(w01)\equiv V^4(1-V)H(w)\pmod{X^{r+4m}}.
+$$
+Here $r$ is the third-coordinate precision after 01. At the first step we use $r=4m+3n+1$. At later steps we use $r=4m+o(H(w))+1$. Since $V$ has order $2m$, the increment is $8m$ each time. At the resulting stable word $t=w(01)^k$ with $M=2^km$ and $x=A(t0)$, the [second branch](lean/WittCarryAtlas/Ratios/Right.lean) satisfies
+$$
+A(t01222)\equiv(x^{10}+x^{11})H(t)\pmod{X^{18M}}.
+$$
+The strict bound $6M<\tau<8M$ makes both leading terms visible. This proves the four [order transformations](lean/WittCarryAtlas/Ratios/Blocks.lean) for positive k, including the strict G restriction.
+
+**A ratio-two counterexample.** The single digit 1 has orders (2,4). The [existing witness](lean/WittCarryAtlas/Examples/ZeroContinuations.lean) gives $d(10110)=13$ while $3n=12$. The [endpoint calculation](lean/WittCarryAtlas/Ratios/Tails.lean) propagates this to 29 instead of 28 after the first repetition. Consequently $F_1(1)$ has (216,348) and $E_1(1)$ has (216,414). Extending the seed formulas by ratio alone would give (216,336) and (216,408). This does not contradict the qualified manuscript statement.
+
+For 121, the [single blocks](lean/WittCarryAtlas/Ratios/Families.lean) have common depth $324\cdot2^k$ and second orders $576\cdot2^k-144$ for F and $648\cdot2^k-72$ for E. Iterating $F_1$ instead gives $(6\cdot108^n,8\cdot108^n+4\cdot36^n)$ and ratio $4/3+2/3^{n+1}$ tending to $4/3$.
+
+**Stronger endings.** The 011 rule holds for every unit ending with $m<n<2m$. On the central interior either unit after 011 gives $(6m,9n)$ with the original second sign. The [tail theorem](lean/WittCarryAtlas/Ratios/Tails.lean) works for every unit ending with $n>m$, with no upper bound. The law
+$$
+(d,e)(w0^{2+g})=(m,\min(3n,5m)+2gm)
+$$
+holds for every $g\ge0$ exactly when $3n=5m$ implies unequal signs. In the excluded equal-sign case it already fails at two zeros. The [direct checks](lean/tools/ratio_cases.py) are independent of these proofs.
+
+The [descent and finite covering proof](ratios/rational/rational-witt.md) remain proposals for 10.2. The verified unreduced orders do not establish the subsequent common-series claims.
 
 ## 10 research · The first difference at period 18
 

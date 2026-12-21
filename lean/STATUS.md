@@ -1,5 +1,12 @@
 # Verification status
 
+**[Milestone 10.1 is proved](#milestone-101-results), including the finishing rules.**
+The four [block maps](WittCarryAtlas/Ratios/Blocks.lean) apply to genuine
+ternary words. The endpoint 121 qualifies, while 1 gives a
+[certified counterexample](WittCarryAtlas/Ratios/Tails.lean) to using the order ratio alone.
+Iterating F₁ gives a [rational limit of 4/3](WittCarryAtlas/Ratios/Families.lean).
+The arithmetic descent and its finite covering argument remain open in Lean.
+
 **[Milestone 09.3 is proved](#milestone-09-results).** The binary sibling responses sum to their parent.
 Only `110` and `111` in coordinate order give order three.
 The [binary counts](WittCarryAtlas/Binary/Counts.lean) hold at every length from two onward.
@@ -206,6 +213,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.1b | 10.1a, 04e and the signed row comparisons | [Opening](WittCarryAtlas/Ratios/Opening.lean), [Drift](WittCarryAtlas/Ratios/Drift.lean), [Endpoint](WittCarryAtlas/Ratios/Endpoint.lean), [Factor](WittCarryAtlas/Ratios/Factor.lean), [PrefixWindow](WittCarryAtlas/Ratios/PrefixWindow.lean), [Repetition](WittCarryAtlas/Ratios/Repetition.lean) | Proved |
 | 10.1c | 10.1b and 06.3 | [Fork](WittCarryAtlas/Ratios/Fork.lean), [Bridge](WittCarryAtlas/Ratios/Bridge.lean), [Right](WittCarryAtlas/Ratios/Right.lean), [Blocks](WittCarryAtlas/Ratios/Blocks.lean) | Proved |
 | 10.1d | 10.1a, 10.1c and mathlib limits | [Families](WittCarryAtlas/Ratios/Families.lean) | Proved |
+| 10.1e | 10.1b–c, 04b, 06.3 and 08.2 | [Ending](WittCarryAtlas/Ratios/Ending.lean), [LowRows](WittCarryAtlas/Ratios/LowRows.lean), [Tails](WittCarryAtlas/Ratios/Tails.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3566,14 +3574,44 @@ From 121, a single F or E block gives depth 324·2^k and second order 576·2^k�
 | Families | `WittCarryAtlas.Ratios.family_ratio` | Exact rational expression. | `family_orders` | Proved |
 | Families | `WittCarryAtlas.Ratios.family_limit` | Convergence in the order topology on the rationals. | `family_ratio`, `tendsto_pow_atTop_nhds_zero_of_lt_one` | Proved |
 
+### 10.1e · Signed endings, zero tails and the endpoint obstruction
+
+The [short endings](../ratios/dyadic/dyadic-witt.md#5-two-short-endings) give (3n,6m) after 011 for any unit ending with m < n < 2m by `finish_pair`. In the central interior, 011 followed by either unit gives (6m,9n) and keeps the original second sign. For a unit ending with n > m and s = 2 + g zeros, the pair is (m, min(3n,5m) + 2gm) for every g exactly when equality 3n = 5m implies unequal signs. The first sign persists and the second alternates from s = 2. This includes ratios above two. Below 3/2 the inherited rows admit separate bounds in m and n. No exclusion of exceptional zero steps elsewhere is needed.
+
+The qualification on ratio two is essential. On input 1 the observed order after 010110 is 29, whereas τ = 28. Both discrepancies propagate to the long blocks, as proved by `endpoint_blocks`.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Ending | `WittCarryAtlas.Ratios.Interior.finish` | Either terminal unit after 011 gives the triple-ending pair and signed second response. | `finish_pair`, `Range.unit_cube`, `unit_terms` | Proved |
+| Ending | `WittCarryAtlas.Ratios.finish_triple` | Literal 0111 ending. | `Interior.finish` | Proved |
+| LowRows | `WittCarryAtlas.Ratios.low_rows` | Inherited error bounds below ratio 3/2. | `stateR.invariants`, `error_from_ghost` | Proved |
+| LowRows | `WittCarryAtlas.Ratios.low_tail` | Signed two-zero state with late rows below ratio 3/2. | `low_rows`, `error_shift_low` | Proved |
+| Tails | `WittCarryAtlas.Ratios.zero_law` | Signed tail at every length from two beyond an eligible unit ending. | `low_tail`, `stateR.after_two`, `stateR.two_equal` | Proved |
+| Tails | `WittCarryAtlas.Ratios.zero_law_iff` | The complete tail law fails exactly at equal-sign ratio 5/3. | `zero_law`, `stateR.two_equal` | Proved |
+| Tails | `WittCarryAtlas.Ratios.odd_family` | All odd integer ratios from three with depth two. | `tied.zero_family`, `Examples.witness_1` | Proved |
+| Tails | `WittCarryAtlas.Ratios.even_family` | All even integer ratios from four with depth eighteen. | `finish_pair`, `zero_law`, `base12` | Proved |
+| Tails | `WittCarryAtlas.Ratios.endpoint_obstruction` | The unit word 1 violates the initial law despite its tie. | `Examples.witness_10110`, `Admissible.initial_Y` | Proved |
+| Tails | `WittCarryAtlas.Ratios.endpoint_blocks` | Actual F₁ and E₁ outputs on the unqualified tie 1. | `Drift.transport_depth`, `Wing.left`, `Wing.right`, `finish_pair` | Proved |
+
+### Remaining dependencies for 10.2
+
+The block proofs supply the exact integer pairs and the switch between paired outputs. For the [arithmetic descent](../ratios/rational/rational-witt.md#3-reducing-a-rational-to-the-seed), the remaining formal dependencies are as follows.
+
+1. Encode the reachable block paths, starting at x = 6 with x = 3e/d. Derive the two affine maps from the order pairs and justify the final-block switch x ↦ 27/x on (9/2,6). The switch requires remembering the last block.
+2. Verify the least doubling exponent and its interval bounds, the special point 16/3 via 81/16, denominator normalization and termination of consecutive zero exponents. Prove eventual repetition at a fixed denominator coprime to six.
+3. Show a cycle with no immediate reciprocal exit has numerators congruent to 4 modulo 8, uses only the F₁ and E₁ inverse steps and lies in [4,28/5].
+4. Prove the finite verifier sound for interval propagation, linear endpoint tests, congruences modulo 32 or 64 and coverage of all 32,768 length-16 itineraries starting with E by the 52 patterns. Use the two switches to decrease the denominator stripped of factors 2 and 3, then justify well-founded induction.
+
+The full realization statement and composition with arbitrary targets belong to 10.3. Neither 08.8 nor the common-series proposals enter these results.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2367 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1362 public theorems and 352 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2370 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1372 public theorems and 352 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3610,6 +3648,8 @@ From 121, a single F or E block gives depth 324·2^k and second order 576·2^k�
 | [Cubed-coordinate check](../exploration/ratio_models.py) | All eight exhausted cases agreed by direct polynomial division, including both requested siblings. The other cases split into 3,744 low and 408 high with nontriadic first errors. These computations are outside the Lean proofs. |
 | `python3 foundations/doubling_check.py` at root | 9,072 scalar congruences for four primes, six row indices and nine representatives. Integer ghost calculations for 10,547 prefixes reproduced all first terms and population counts across 15 prime and length pairs, with terminal choices factored out. Silent responses were tested through the degree cutoff. |
 | `python3 -B foundations/binary_regression.py` at root | Archive comparisons for the low-order counts and branch balance passed through length 20. Independent packed ghosts through degree 96 reproduced the active histograms, sibling identity and order comparisons for 2,047 interiors through length 12. The degree-75 example leaves 11 active cases unresolved. |
+| [Rational checks](../ratios/rational/run.sh) and `python identities.py` in a disposable copy | The weighted identities, block comparisons, sample construction, certificate verifier and both GMP output comparisons passed. The finite exit certificate remains outside the formal dependency chain. |
+| [Additional block and tail checks](tools/ratio_cases.py) with the compiled [ghost solver](../ratios/rational/direct.cpp) | All 48 order pairs matched, including both endpoint behaviors and the exceptional tail 1101100. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -10928,4 +10968,75 @@ WittCarryAtlas.Ratios.family_ratio (n : ℕ) :
 
 WittCarryAtlas.Ratios.family_limit :
   Filter.Tendsto (fun n => WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.family n)) Filter.atTop (nhds (4 / 3))
+
+WittCarryAtlas.Ratios.Interior.finish {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ratios.Interior w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.S w ++ [b]) = 6 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.S w ++ [b]) = 9 * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ratios.S w ++ [b]) = WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ratios.finish_triple {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Interior w) :
+  WittCarryAtlas.Ternary.depth (w ++ [0, 1, 1, 1]) = 6 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (w ++ [0, 1, 1, 1]) = 9 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ratios.low_rows {w : List (ZMod 3)} {i s : ℕ} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hu : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w) (hs : 2 ≤ s)
+  (hi : i < (2 * s + 1) * WittCarryAtlas.Ternary.secondDepth w)
+  (hm : i < (2 * s + 5) * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.AtWeight (WittCarryAtlas.Ternary.errorRow w (s + 2)) i 0
+
+WittCarryAtlas.Ratios.low_tail {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hu : 2 * WittCarryAtlas.Ternary.secondDepth w < 3 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.twoZeros w) =
+          3 * WittCarryAtlas.Ternary.secondDepth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Ternary.zeroTail (WittCarryAtlas.Ternary.twoZeros w)
+
+WittCarryAtlas.Ratios.zero_law {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hc :
+    3 * WittCarryAtlas.Ternary.secondDepth w = 5 * WittCarryAtlas.Ternary.depth w →
+      WittCarryAtlas.Ternary.secondSign w ≠ WittCarryAtlas.Ternary.lowSign w)
+  (g : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap w (2 + g)) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.gap w (2 + g)) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap w (2 + g)) =
+          min (3 * WittCarryAtlas.Ternary.secondDepth w) (5 * WittCarryAtlas.Ternary.depth w) +
+            2 * g * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.gap w (2 + g)) =
+          (-1) ^ g * WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.twoZeros w)
+
+WittCarryAtlas.Ratios.zero_law_iff {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w) :
+  (∀ (g : ℕ),
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap w (2 + g)) =
+        min (3 * WittCarryAtlas.Ternary.secondDepth w) (5 * WittCarryAtlas.Ternary.depth w) +
+          2 * g * WittCarryAtlas.Ternary.depth w) ↔
+    3 * WittCarryAtlas.Ternary.secondDepth w = 5 * WittCarryAtlas.Ternary.depth w →
+      WittCarryAtlas.Ternary.secondSign w ≠ WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Ratios.odd_family (g : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap [1] (g + 1)) = 2 ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap [1] (g + 1)) = (2 * (g + 1) + 1) * 2
+
+WittCarryAtlas.Ratios.even_family (g : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap [1, 2, 0, 1, 1] (2 + g)) = 18 ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap [1, 2, 0, 1, 1] (2 + g)) = 2 * (2 + g) * 18
+
+WittCarryAtlas.Ratios.endpoint_obstruction :
+  WittCarryAtlas.Ternary.tied [1] ∧
+    WittCarryAtlas.Ternary.unitEnd [1] ∧
+      3 * WittCarryAtlas.Ternary.secondDepth [1] < WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.Y [1]) ∧
+        ¬WittCarryAtlas.Ratios.Admissible [1]
+
+WittCarryAtlas.Ratios.endpoint_blocks :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.Y (WittCarryAtlas.Ratios.I [1])) = 29 ∧
+    WittCarryAtlas.Ratios.tau [1] 1 = 28 ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.F [1] 1) = 216 ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F [1] 1) = 348 ∧
+          WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E [1] 1) = 216 ∧
+            WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.E [1] 1) = 414
 ```

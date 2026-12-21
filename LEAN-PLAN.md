@@ -158,8 +158,8 @@ The 08.8 research on ternary entrances is deferred independently.
 
 Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md, ratios/density/witt-density.md, ratios/dyadic/dyadic-witt.md and ratios/rational/rational-witt.md. Trace the dependency chain in the rational note before formalizing exploratory results.
 
-1. Prove the block transformations with their domain and state hypotheses. Select one explicit infinite family as a first application.
-2. Separately formalize the rational arithmetic descent and a sound verifier for the finite covering certificate. Prove termination and boundary cases.
+1. **[10.1 complete](lean/STATUS.md#milestone-101-results).** The four [block transformations](lean/WittCarryAtlas/Ratios/Blocks.lean) restore the interior from every admissible state, including the separately verified seed 121. [Single-block pairs and repeated F₁](lean/WittCarryAtlas/Ratios/Families.lean), both finishing transformations and the [signed zero-tail criterion](lean/WittCarryAtlas/Ratios/Tails.lean) are proved. Input 1 shows that the endpoint qualification matters.
+2. **10.2 open.** Formalize the [arithmetic descent and a sound covering verifier](lean/STATUS.md#remaining-dependencies-for-102). Track the last block for the reciprocal switch. Prove the interval and denominator reductions, cycle constraints, finite exit coverage, termination and boundary cases.
 3. Compose the actual word transformations with the arithmetic construction. Target positive integers a ≥ b > 0 and a finite ternary word with finite positive d,e satisfying b·e = a·d. Allow trailing zeros. This says nothing about realizing the particular pair (b,a).
 
 Optional application of step 1. The [common series](ratios/common-series/common-series.md) and [period law](ratios/common-series/period.md) give a proposed signed comparison for the E and F families from 121. The abstract shift argument can be separated from the two weighted polynomial identities and the seed certificates. This research is independent of the rational descent and finite covering certificate.

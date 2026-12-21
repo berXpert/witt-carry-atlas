@@ -183,3 +183,6 @@ import WittCarryAtlas.Ratios.Bridge
 import WittCarryAtlas.Ratios.Right
 import WittCarryAtlas.Ratios.Blocks
 import WittCarryAtlas.Ratios.Families
+import WittCarryAtlas.Ratios.Ending
+import WittCarryAtlas.Ratios.LowRows
+import WittCarryAtlas.Ratios.Tails

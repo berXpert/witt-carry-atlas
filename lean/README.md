@@ -87,6 +87,16 @@ their populations and persistence above three. The independent regression comman
 is `python3 -B foundations/binary_regression.py` at the repository root.
 See [verification status](STATUS.md) for the statements and scope.
 
+Milestone 10.1 proves the [rational block laws](WittCarryAtlas/Ratios/Blocks.lean),
+[convergence of the F₁ family](WittCarryAtlas/Ratios/Families.lean) and
+[zero-tail criterion](WittCarryAtlas/Ratios/Tails.lean).
+For independent checks with GMP installed, run from the repository root.
+
+```sh
+c++ -std=c++17 -O3 ratios/rational/direct.cpp -lgmpxx -lgmp -o lean/.lake/ratio-direct
+python3 lean/tools/ratio_cases.py lean/.lake/ratio-direct
+```
+
 ## Build and audit
 
 With Git and Elan installed, run the following from the repository root.
@@ -95,7 +105,7 @@ Lake command fetches the locked packages and the requested mathlib cache.
 
 ```sh
 cd lean
-lake exe cache get Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Finite.Basic \
+lake exe cache get Mathlib.Analysis.SpecificLimits.Basic Mathlib.Algebra.Polynomial.RingDivision Mathlib.FieldTheory.Finite.Basic \
   Mathlib.RingTheory.WittVector.Domain Mathlib.RingTheory.WittVector.InitTail \
   Mathlib.LinearAlgebra.Matrix.CharP Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Tactic.FinCases \
   Mathlib.RingTheory.WittVector.Teichmuller Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination
