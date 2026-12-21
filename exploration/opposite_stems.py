@@ -82,15 +82,18 @@ def initial(u, n):
     return (u,)+(0,)*n, (0, (-u*u) % 3)+(0,)*(n-1)
 
 
-def step(state, i, c):
+def step(state, i, c, epsilon=1):
+    """Full truncated series update. Use epsilon=-1 for equal signs."""
     P, Q = state
-    u, v = P[0], Q[0]
-    J = c-i*(u*u-v)
-    p, q = [(u-c) % 3], [(v+i*u) % 3]
-    for n in range(1, len(P)):
-        p.append((P[n]-i*u*(p[n-1]+(c if n == 1 else 0))) % 3)
-        q.append((Q[n]+i*p[n]-J*p[n-1]+(i*c*(u*u-v) if n == 1 else 0)) % 3)
-    return tuple(p), tuple(q)
+    u, L, B = P[0], epsilon*i, epsilon*c
+    # f = P/(1+L Z P). Match coefficients in increasing degree.
+    f, q = [], []
+    for j in range(len(P)):
+        f.append((P[j]-L*sum(P[t]*f[j-1-t] for t in range(j))) % 3)
+        q.append((Q[j]+L*f[j]-L*sum(Q[t]*f[j-1-t] for t in range(j))
+                  + ((L*u*u-B)*f[j-1] if j else 0) + (B*c if j == 1 else 0)) % 3)
+    f[0] = (f[0]-c) % 3
+    return tuple(f), tuple(q)
 
 
 def predict(u, tail, k, alpha):
@@ -144,10 +147,10 @@ def repeated():
         q = 1
         while n % (3*q) == 0:
             q *= 3
-        expected = 1 if q == 1 else Fraction(7, 3) if q == 3 else 3-Fraction(1, 3**(2*q//3-2))
+        expected = 3-Fraction(2, 3**((q-1)//2))
         require(r == expected, n, r, expected)
         k = 18*3**n
-        gap = 2*k//9 if q == 1 else 2*k//27 if q == 3 else k//3**(2*q//3)
+        gap = 2*k//3**((q-1)//2+2)
         t = 39*k+r*k/9
         require(t == 118*k//3-gap and Fraction(t, 6*k) < Fraction(59, 9), n)
         if n in (1, 3, 9):

@@ -35,36 +35,17 @@ The factor on U is $-5=1$. By the 08.4b window the first sign of $B(v00)$ is $\a
 
 Record the U coefficients at $E_j=3-2/3^j$ and $F_j=3-1/3^j$ by $P(Z)=\sum p_jZ^j$ and $Q(Z)=\sum q_jZ^j$ respectively. Only finite truncations below a fixed weight less than 3 are interpreted in the valued field. Put $u=p_0$, $v_2=q_0$. Suppose these are the only allowed weights below 3, initially checked below.
 
-Append $i,c=\pm1$ independently. From the unit computation in 08.4c, retaining one more term for h,
-
+Append $i,c=\pm1$ independently. The [corrected comparison](stem-rays.md#corrected-change-of-variable) with $\epsilon=-1$ gives
 $$
- a'=a^3-ch^2-ic\,ha^2+O(T^{36}),\qquad
- h'=h^3-ia^6+ch^4+\text{terms of weight }>60.
+ T'=T^3(1+iT^3(1+U)^2-cT^5+O(T^6)),\qquad
+ U'=U^3-cT^3-icT^6(1+U)^2+O(T^9).
 $$
-
-Here the cube of $h-ia^2$ gives the first two terms of $h'$, and its fourth power supplies $h^4$ at 60. Put $J=-c+i(u^2-v_2)$. Taking the cube root and then the fifth root gives
-
+The earlier truncation of $(1+U)^2$ missed terms of weights between 2 and 3. Keeping these terms gives the corrected update
 $$
- \begin{aligned}
- T'&=T^3(1+iT^3-iuT^4+JT^5+\text{terms of weight }>5),\\
- U'&=U^3-cT^3-icT^6(1-uT+(u^2-v_2)T^2)+O(T^9).
- \end{aligned}
+ \boxed{D_0=1-iZP,\quad P'=P/D_0-c,\qquad
+ Q'=(Q-i(1+u^2 Z)P)/D_0+cZP'.}
 $$
-
-For the second line the relative correction to $(T')^9$ begins at 27. Modulo weight 9, the change of parameter gives
-
-$$
- (T')^{E_j}\equiv T^{3E_j}+iT^{3F_j}-iuT^{3E_{j+1}}+JT^{3F_{j+1}},
- \qquad (T')^{F_j}\equiv T^{3F_j}.
-$$
-
-Indeed in the factor with exponent $-2/3^j$ the linear correction has coefficient $-2=1$ and the quadratic correction reaches weight 9 or later. With exponent $-1/3^j$ the linear term already reaches 9. This triangular change of basis gives closure of the allowed list at each finite cutoff. Reading off coefficients gives
-
-$$
- \boxed{P'=\frac{P}{1-iuZ}-c,\qquad Q'=Q+(-i-JZ)P'-ic-ic(u^2-v_2)Z.}
-$$
-
-Write $P=N/B$ with $B(0)=1$, $\deg N\le\deg B$. If $u\ne0$ then $P/(1-iuZ)$ is nonzero and strictly proper, so subtracting c gives a nonconstant function. If $u=0$, subtracting c preserves nonconstancy and sends zero to a nonzero constant. Starting at a constant, P is therefore nonzero after every positive number n of pairs. Its unreduced denominator has degree at most n and so does its numerator. Some $p_j$ with $j\le n$ survives. Since the weights interlace, $\rho\le3-2/3^n$. For starting depth $k_0$ this yields $G\le16k/3-2k_0/9$, $k=3^n k_0$.
+Write $P=N/B$ starting at a constant with denominator 1. Set $B'=B-iZN$ and $N'=N-cB'$. Equal degrees of nonzero N and B increase together by one. Zero P first becomes $-c$. Therefore some $p_j$ with $j\le n$ survives after n positive pairs, giving $\rho\le3-2/3^n$ and $G\le16k/3-2k_0/9$ for starting depth $k_0$.
 
 ## Starting words and sharpness
 
@@ -76,18 +57,8 @@ $$
 
 The script checks these sixteen identities and compares 576 predicted orders and signs with integral ghosts for all positive pair extensions through length eleven. It tests the large pair counts separately by recurrence.
 
-For sharpness start at `11011`, $P=Q=0$, and repeat `21`. One pair sends the constants to $(u-1,v_2+u)$, so three return them to zero. Composing the update three times from zero constants gives
-
+For sharpness start at `11011` with $P=Q=0$ and repeat `21` n times. The [matrix proof](stem-rays.md#repeated-pairs-and-the-corrected-rate) gives, for $q=3^{v_3(n)}$ and $s=(q-1)/2$,
 $$
- P\mapsto AP+B,\quad Q\mapsto Q+LP+B,\qquad
- A=\frac1{1-Z^2},\quad B=\frac Z{1-Z},\quad
- L=\frac{Z+Z^2-Z^3}{1-Z^2}.
+ \boxed{\frac{G}{k}=\frac{16}{3}-\frac{2}{3^{s+2}}.}
 $$
-
-For $n=3^j$ pairs with $j\ge2$ let $N=n/3$ and $S=(A^N-1)/(A-1)$. Iteration gives $P=BS$ and $Q=NB+LB(S-N)/(A-1)$. The scalar N vanishes in the field. By Frobenius $A^N-1$ starts in degree $2N$, so P and Q start at indices $2N-1$ and $2N-2$. Thus the first occupied weight is $F_{2N-2}$ and
-
-$$
- \boxed{\frac{G}{k}=\frac{16}{3}-\frac{1}{3^{2\cdot3^{j-1}}}.}
-$$
-
-For nine pairs, the formula predicts $k=354294$ and $G=1889082$. These large values are deductions from the recurrence. The script compares first weights with the predicted formula through 243 pairs without expanding Witt polynomials to those degrees.
+For nine pairs the corrected formula predicts $k=354294$ and $G=1888596$. This is a recurrence evaluation. The script tests the first weights through 243 pairs without expanding Witt polynomials to those degrees.
