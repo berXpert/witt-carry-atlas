@@ -1,0 +1,15 @@
+b=0 M=2 ord(R)=30 sign=- unit=[(0, 1), (4, 2)]
+b=1 M=54 ord(R)=822 sign=- unit=[(0, 1), (108, 1), (144, 1)]
+  seed: plain error at 12, digit-weighted matched 18 shifts
+b=2 M=1458 ord(R)=21906 sign=- unit=[(0, 1), (4212, 2)]
+  negative control below 324: 3 errors, first (108, 1)
+  positive unweighted first error (360, 1), digit-weighted matched 486 shifts
+b=3 M=39366 ord(R)=590598 sign=- unit=[(0, 1), (78732, 2), (113724, 2), (116640, 1)]
+  negative control below 8748: 68 errors, first (324, 1)
+  positive unweighted first error (12744, 2), digit-weighted matched 13122 shifts
+k=2 triple cases=4 min=4/3 max=16/9
+k=3 triple cases=20 min=4/3 max=4
+k=4 triple cases=56 min=4/3 max=4
+k=5 triple cases=120 min=4/3 max=16/3
+  1112101110112 7290 1296- 3888- 4050-
+k=6 triple cases=220 min=4/3 max=50/9

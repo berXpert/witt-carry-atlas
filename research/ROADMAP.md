@@ -2,7 +2,7 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-**Current focus** — The [review of Astra’s derivation](frobenius/astra-review.md) and the full forecast check are complete. Review the [Pascal coefficients](frobenius/nonlinear.md) and the [third growth rate](frobenius/unit-elimination.md) and extend the [single-change law](frobenius/single-change.md) to two changes. See the [branch and worktree conventions](../AGENTS.md). Formalization is paused.
+**Current focus** — The [review of Astra’s derivation](frobenius/astra-review.md) and the full forecast check are complete. Review the [Pascal coefficients](frobenius/nonlinear.md) and the [third growth rate](frobenius/unit-elimination.md) and check the [positive ninth power](frobenius/adjacent-sign.md) derived from [Astra’s pair classification](frobenius/astra/two-perturbations/README.md). See the [branch and worktree conventions](../AGENTS.md). Formalization is paused.
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 
@@ -11,7 +11,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 | Program | Priority | Current question | Next decision |
 |---|---|---|---|
 | [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Classify the first departures from the family of ones ending in 2 |
-| [B. Frobenius](frobenius/README.md) | Highest | How far does the nonlinear correction extend? | Simplify the index weights and test a second perturbation |
+| [B. Frobenius](frobenius/README.md) | Highest | How far does the nonlinear correction extend? | Compare signed operators and classify three zero output constants |
 | [C. Missing powers](missing-powers/README.md) | High | What restricts orders over $z=1$? | Separate reachable polynomials from invariance alone |
 | [D. Arithmetic](arithmetic/README.md) | High | Which operations act directly on words or limiting profiles? | Recover a parameter digit from each new separation degree |
 | [E. Topology](topology/README.md) | Exploratory | Can a configuration of branches see more than the order pair? | Compare equal pairs with different successors |

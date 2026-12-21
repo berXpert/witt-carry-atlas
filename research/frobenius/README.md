@@ -22,6 +22,7 @@ Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiab
 - [Pascal coefficients and the next nonlinear terms](nonlinear.md) gives the exact first error of that correction, the ternary digits of the step index and a comparison below $15q$. See the [direct checks](nonlinear-results.txt).
 - [Eliminating the unit as input](unit-elimination.md) derives a third rate of growth, the first failure of the elementary digit substitution, and a full comparison with index-generated weights. The full computation still reconstructs equivalent information. See the [predictor](unit_free.py) and [results](unit-free-results.txt).
 - [Single changes](single-change.md) classifies replacing one of the initial ones by 0 or 2. All 112 cases through $k=7$ agreed.
+- [Astra's pair classification](astra/two-perturbations/README.md) gives the sharp order range for two substitutions. The [adjacent 20 comparison](adjacent-sign.md) derives the positive ninth power, alternating Pascal coefficients and a digit calculation of the exceptional return.
 - [Reproduction](next-coefficients.md#reproduction) covers the forecast and the enlarged 32,805-position comparison.
 
 The new results are research proofs awaiting review. No centered results here have been verified in Lean.
