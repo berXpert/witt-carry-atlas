@@ -169,7 +169,7 @@ $$
 | 5 | 2,187 | 2,214 | 27 |
 | 8 | 59,049 | 59,130 | 81 |
 
-The boundary argument proves only strict rise above $8q$ in this class. The subsequent [two-rate research proof](../research/frobenius/two-rates.md) derives the proposed formula using two finite seeds and a signed polynomial comparison. It awaits independent review. An independent fourth test at $k=11$ would target $1,594,566$ (including an excess of $243$), beyond the current driver's cutoff.
+The boundary argument proves only strict rise above $8q$ in this class. The subsequent [two-rate research proof](../research/frobenius/two-rates.md) derives the proposed formula using two finite seeds and a signed polynomial comparison. The [independent proof and direct check](../research/frobenius/astra-review.md) confirmed the fourth value $1,594,566$ at $k=11$ with excess $243$.
 
 ## Where the two videos lead
 

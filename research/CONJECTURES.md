@@ -22,7 +22,7 @@ For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)
 |---|---|---|
 | G1 | For odd primes, positive coordinates are invariant under $t\mapsto-1-t$. | 🟢 [Reflection argument](../geometry/three-points.md) |
 | G2 | For this family in characteristic three, $d_0=d_{-1}=d_1=2q$ and $e_1=6q$. | 🟢 [Centered calculation](../geometry/three-points.md#proof-at-the-fixed-point) |
-| F1 | For $k=3j+2$, $R_k$ starts with $+s^{9q+3^{j+2}}$. | 🟢 [Two finite seeds and induction](frobenius/two-rates.md) |
+| F1 | For $k=3j+2$, $R_k$ starts with $+s^{9q+3^{j+2}}$. | 🟢 [Two finite seeds and induction](frobenius/two-rates.md) · 🟣 [Independent proof reviewed](frobenius/astra-review.md) |
 | F2 | For the same progression with $k\ge5$, $U_k=s^{-9q}R_k$ obeys $U_{k+3}\equiv U_k^3-U_k^9+U_k^{27}$ modulo $s^{2q}$. | 🟢 [Signed transport](frobenius/two-rates.md) |
 | F3 | Direct calculations at $k=5,8$ agree with F2 at every shift below 486. | 🔵 [Reproduction record](frobenius/two-rates-results.txt) |
 | F4 | The rescaled sequence has an injective limiting profile on $\mathbb Z_3$. | 🟠 [Deduction from F1 and F2](frobenius/profiles.md) |
@@ -30,7 +30,7 @@ For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)
 | M1 | No normalized ternary word has $d_0=3^h$ for $h\ge1$. | 🟡 [Open at the original point](missing-powers/README.md) |
 | D1 | Every rational ratio at least one occurs on a finite ternary word. | ✅ [Realization theorem](../lean/WittCarryAtlas/Ratios/Realization.lean) |
 
-The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 and the measured input. It carries no independent confirmation yet.
+The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 and the measured input. All 13,122 positions matched [direct centered ghosts](frobenius/signed-results.txt).
 
 ## Operator and matrix study
 
@@ -41,3 +41,11 @@ The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 an
 | D4 | The generated groups have sizes 24, 648 and 17,496 at the first three levels. Explicit words for silver and addition by two were found through level seven. | 🔵 [Enumeration and search](arithmetic/operator-results.txt) |
 | D5 | On one mod-three class each fourth iterate is conjugate to $S$ on the limiting profile orbit closure. | 🟠 [Index-coordinate construction](arithmetic/operator-bridge.md), using F4 for the centered interpretation |
 | D6 | Separation degrees alone determine the operator $S$. | 🔴 [Counterexample](arithmetic/operator-bridge.md#5-what-the-evidence-distinguishes) using $1-F$ |
+
+## Beyond the leading excess
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| F6 | For $k=3j+2$, $E=3^{j+2}$, the first three shifts of $U_k$ are $E,5E/3,19E/9$, each with coefficient one. | 🟢 [Coefficient propagation](frobenius/next-coefficients.md) |
+| F7 | Adding $s^{3q}U_k^6$ to F2 gives agreement strictly below $5q$. The first error of the uncorrected map is at $3q+6E$ for $k\ge5$. | 🟢 [Expansion](frobenius/next-coefficients.md) · 🔵 [Direct windows](frobenius/signed-results.txt) |
+| F8 | Changing one prefix digit of $1^{2k}2$ to 0 or 2 gives discrepancy order $4q,16q/3$ or $6q$ for $k\ge1$. | 🟢 [Classification](frobenius/single-change.md) · 🔵 [112 tests](frobenius/perturb-results.txt) |

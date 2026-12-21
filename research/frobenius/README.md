@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Derivation](two-rates.md) · [Rescaled functions](profiles.md) · [Independent review](../HANDOFF.md)
 
-**Research proof awaiting review.** On $w_k=1^{2k}2$ with $k=3j+2$ the proposed degree is $9\cdot3^k+3^{j+2}$. Three generations multiply the baseline by 27 but the excess by three.
+**Leading term independently confirmed at research level.** On $w_k=1^{2k}2$ with $k=3j+2$ the proposed degree is $9\cdot3^k+3^{j+2}$. Three generations multiply the baseline by 27 but the excess by three.
 
 ## A test of the sign
 
@@ -14,4 +14,12 @@ After removing the baseline write the centered discrepancy as $U_k$. At $k=5$ th
 | [Results](two-rates-results.txt) | Direct comparison of helper and word windows |
 | [Predicted coefficients](predicted-k11.csv) | 419 nonzero predictions at $k=11$, with zero predicted at every other shift below 13,122 |
 
-Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiable-prediction). The independent study has its own reserved path, `research/frobenius/astra/`. It can use the pre-forecast revision in the handoff.
+Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiable-prediction). See the [review of Astra’s proof](astra-review.md). A separate direct calculation checked all 13,122 forecast positions.
+
+## Beyond the first term
+
+- [Next coefficients](next-coefficients.md) gives the second and third terms, the switching fourth term, and a nonlinear correction that explains the first disagreement with the additive operator.
+- [Single changes](single-change.md) classifies replacing one of the initial ones by 0 or 2. All 112 cases through $k=7$ agreed.
+- [Reproduction](next-coefficients.md#reproduction) covers the forecast and the enlarged 32,805-position comparison.
+
+The new results are research proofs awaiting review. No centered results here have been verified in Lean.

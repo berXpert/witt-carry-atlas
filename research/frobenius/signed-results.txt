@@ -1,0 +1,9 @@
+y_2-x_2^2 through degree 60: -s^54+s^60
+k 2 leading absolute terms [(90, 1), (96, 1), (100, 1), (108, 2)]
+k 5 leading absolute terms [(2214, 1), (2232, 1), (2244, 1), (2268, 1)]
+2->5: first linear mismatch below 45 = none corrected mismatches = 0, nonzero = 1
+k 8 leading absolute terms [(59130, 1), (59184, 1), (59220, 1), (59328, 1)]
+5->8: first linear mismatch below 1215 = 891 corrected mismatches = 0, nonzero = 65
+k 11 leading absolute terms [(1594566, 1), (1594728, 1), (1594836, 1), (1595052, 2)]
+k=11 forecast: 419 nonzero, 12703 zero, no earlier term
+8->11: first linear mismatch below 32805 = 20169 corrected mismatches = 0, nonzero = 2051

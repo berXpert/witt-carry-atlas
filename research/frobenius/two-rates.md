@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Starting calculation](../../geometry/three-points.md) · [Checker](two_rates.py) · [Results](two-rates-results.txt) · [Forecast](predicted-k11.csv)
 
-**Research proof with two finite integer-ghost calculations.** The argument uses existing scalar results and the centered recurrence from the three-point study. The new proof awaits independent review. No Lean verification of the centered argument or new identities is claimed.
+**Research proof with two finite integer-ghost calculations.** The argument uses existing scalar results and the centered recurrence from the three-point study. The leading law now has a [second derivation and review](astra-review.md). No Lean verification of the centered argument or new identities is claimed.
 
 ## Result
 
@@ -35,8 +35,8 @@ The positive order of $U_k$ makes the cube the unique earliest term, provided it
 | 2 | 81 | 9 | 90 | Integer ghosts |
 | 5 | 2,187 | 27 | 2,214 | Integer ghosts and reduction |
 | 8 | 59,049 | 81 | 59,130 | Integer ghosts and transport |
-| 11 | 1,594,323 | 243 | 1,594,566 | Transport prediction |
-| 14 | 43,046,721 | 729 | 43,047,450 | Transport prediction |
+| 11 | 1,594,323 | 243 | 1,594,566 | Direct centered ghosts and transport |
+| 14 | 43,046,721 | 729 | 43,047,450 | Transport and sparse calculation |
 
 ## 1. The centered input
 
@@ -186,6 +186,6 @@ diff -u research/frobenius/predicted-k11.csv /tmp/predicted-k11.csv
 
 The direct driver agrees for all 162 normalized positions from helper index 4 to 7 and 486 positions from discrepancy index 5 to 8. At shift 243 the cube and the negative ninth power cancel. A shorter test ending at shift 242 could not distinguish the sign.
 
-The [forecast](predicted-k11.csv) uses the first 4,374 normalized coefficients at $k=8$. It lists **419 predicted nonzeros** among shifts $0\le h<13,122$ at $k=11$. Every omitted shift in this window predicts zero. Absolute degrees are $1,594,323+h$. A full comparison must check lower degrees too. This work did not compute the genuine $k=11$ word directly.
+The [forecast](predicted-k11.csv) uses the first 4,374 normalized coefficients at $k=8$. It lists **419 predicted nonzeros** among shifts $0\le h<13,122$ at $k=11$. Every omitted shift in this window predicts zero. Absolute degrees are $1,594,323+h$. A full comparison must check lower degrees too. The [follow-up check](signed-results.txt) confirmed every listed and omitted position, including the absence of earlier terms. The [new proof](next-coefficients.md) explains where the linear forecast first stops working.
 
 The two rates also produce a [limiting profile indexed by 3-adic integers](profiles.md).

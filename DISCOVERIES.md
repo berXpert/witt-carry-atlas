@@ -714,10 +714,16 @@ At the fixed point $B-A^3$ has coefficient $-(k+1)$ at $8q$ with every earlier c
 
 **[Research proof](research/frobenius/two-rates.md), awaiting independent review.** For $k=3j+2$, $q=3^k$ and $w=1^{2k}2$, the proposed first term of $B_w(1+s)-A_w(1+s)^3$ is $+s^{9q+3^{j+2}}$. Removing $s^{9q}$ gives $U_k$. For $k\ge5$ on this progression the derivation gives $U_{k+3}\equiv U_k^3-U_k^9+U_k^{27}$ modulo $s^{2q}$. The positive excess selects the cube. The minus sign matters at shift 243 in the direct comparison from 5 to 8.
 
-The [finite checks](research/frobenius/two-rates-results.txt) include the two seeds and comparisons through 486 normalized word positions. The [forecast](research/frobenius/predicted-k11.csv) at 11 awaits independent measurement. [Rescaling the exponents](research/frobenius/profiles.md) then gives a candidate 3-adic family with exact separation under the signed comparison.
+The [finite checks](research/frobenius/two-rates-results.txt) include the two seeds and comparisons through 486 normalized word positions. The [forecast](research/frobenius/predicted-k11.csv) at 11 has since passed a separate direct measurement. [Rescaling the exponents](research/frobenius/profiles.md) then gives a candidate 3-adic family with exact separation under the signed comparison.
 
 ## Two legal suffixes reproduce the silver action at arbitrary ternary precision
 
 **[Research proof](research/arithmetic/projective-blocks.md), awaiting review.** In append order take A = $G_4,F_2,F_5$ and B = $G_6,F_2,F_5$. On the column $(e,d)^t$ their unreduced matrices have the common factor $2^9 3^7$. After division they generate the full projective group modulo every $3^n$. An example is AABAB, matching $r\mapsto2+1/r$ modulo nine on all admissible inputs. The suffix can depend on the requested precision. The observed real ratios remain inside the admissible interval.
 
 The [operator connection](research/arithmetic/operator-bridge.md) encodes exponent addition by composition and proves a second correspondence via the projective cycles. On a mod-three class, the fourth iterate advances the 3-adic index by one, as $S$ does on the limiting profiles. The [enumerations](research/arithmetic/operator-results.txt) check the full groups through modulus 27. The intrinsic coefficient question remains open.
+
+## The Frobenius excess survives review
+
+[Astra’s proof and the endpoint audit](research/frobenius/astra-review.md) confirm the general leading formula using a seed through degree 54. At $k=11$ separate centered ghosts reproduced the original 419 predicted nonzero coefficients and 12,703 predicted zeros. Larger values through 26 were checked with the sparse recurrence.
+
+The [next-coefficient derivation](research/frobenius/next-coefficients.md) identifies the second and third shifts and the first nonlinear term $s^{3q}U_k^6$. It predicts the first linear mismatch at shift 20,169 on the step from 8 to 11. All 32,805 positions agreed after correction. The [single-change law](research/frobenius/single-change.md) shows that changing any one of the initial ones to 0 or 2 destroys the excess. These extensions are research proofs awaiting independent review.

@@ -1,0 +1,6 @@
+All positions at k=1..7, 112 single changes passed
+digit 0 order/q 18/3 residue 2 count 56
+digit 2 order/q 12/3 residue 2 count 28
+digit 2 order/q 16/3 residue 1 count 4
+digit 2 order/q 16/3 residue 2 count 9
+digit 2 order/q 18/3 residue 2 count 15

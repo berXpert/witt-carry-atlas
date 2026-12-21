@@ -2,11 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## First review
+## After the Frobenius review
 
-1. Can an independent ghost calculation reproduce the [signed forecast](frobenius/predicted-k11.csv) at $k=11$? Record the first disagreement or the exact inclusive cutoff reached. See the [handoff](HANDOFF.md).
-2. Is the strict $2q$ window in F2 sharp? Compute the first disagreement between $U_{k+3}$ and $U_k^3-U_k^9+U_k^{27}$ starting at shift $2q$. Preserve the leading sign. The derivation currently discards weight 137.
-3. Can a short identity replace the integer-ghost seed $b_4=-s^{414}+O(s^{415})$? Explain why the offset is nine at this index. This is a different problem from propagating the offset.
+The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. The [signed correction](frobenius/next-coefficients.md) identifies the first linear error, and Astra's degree-54 seed removes the need for the larger seed to prove the leading law.
+
+1. What is the first error after including $s^{3q}U_k^6$? Check shifts from $5q$ onward.
+2. Can two changed prefix digits restore an excess above $9q$? [One change](frobenius/single-change.md) always lowers the order.
+3. Do the odd-prefix and double-zero families agree beyond the leading term after the index shift and cubing?
 
 ## Next comparisons
 
