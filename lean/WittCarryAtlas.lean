@@ -172,3 +172,9 @@ import WittCarryAtlas.Binary.CubicRows
 import WittCarryAtlas.Binary.SmallOrders
 import WittCarryAtlas.Binary.Counts
 import WittCarryAtlas.Ratios.Admissible
+import WittCarryAtlas.Ratios.Opening
+import WittCarryAtlas.Ratios.Drift
+import WittCarryAtlas.Ratios.Endpoint
+import WittCarryAtlas.Ratios.Factor
+import WittCarryAtlas.Ratios.PrefixWindow
+import WittCarryAtlas.Ratios.Repetition
