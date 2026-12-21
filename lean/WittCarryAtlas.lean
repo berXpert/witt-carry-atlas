@@ -128,3 +128,5 @@ import WittCarryAtlas.Ternary.FourBranches
 import WittCarryAtlas.Ternary.CrossingCut
 import WittCarryAtlas.Ternary.RiseCounts
 import WittCarryAtlas.Ternary.EntrySource
+import WittCarryAtlas.Ternary.EntryWindows
+import WittCarryAtlas.Ternary.EntryDiscrepancy
