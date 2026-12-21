@@ -1,5 +1,7 @@
 # The signed collision at 8m/15 occurs
 
+[Follow-up on the strict 17/9 inequality](ratio-seventeen.md) · [Checked entries](ratio_seventeen.csv)
+
 [Entry comparison](entry-sources.md#the-next-survivor-when-both-series-vanish) · [Computed cases](signed_cancellation.csv) · [Reproduction](signed_cancellation.py) · [Large integer check](signed_ghost.cpp)
 
 **Status.** [Lean 08.6](../lean/STATUS.md#milestone-086-results) verifies the signed collision, strict reduction, both witnesses, mixed returns and exact counts. The insertion comparison remains a separate paper argument. The large integer checks are experimental and the universal insertion bound remains open.
