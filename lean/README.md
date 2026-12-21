@@ -67,6 +67,10 @@ and the [residual reduction](WittCarryAtlas/Ternary/Reduction17.lean).
 The [two witnesses](WittCarryAtlas/Ternary/Witness17.lean) use a degree-45
 certificate. [Mixed returns](WittCarryAtlas/Ternary/Family17.lean) give
 weights approaching four from above.
+Milestone 08.7 proves [isolation along safe runs](WittCarryAtlas/Ternary/Compare17.lean),
+the [27-state law](WittCarryAtlas/Ternary/Pivots17.lean) and
+[finite input criteria](WittCarryAtlas/Ternary/FineTest17.lean) for
+unbounded pair continuations. The search records remain experimental.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

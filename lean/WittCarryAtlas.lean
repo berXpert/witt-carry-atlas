@@ -154,3 +154,7 @@ import WittCarryAtlas.Ternary.Compare17
 import WittCarryAtlas.Ternary.State17
 import WittCarryAtlas.Ternary.Pivots17
 import WittCarryAtlas.Ternary.Graph17
+import WittCarryAtlas.Ternary.FineParameter17
+import WittCarryAtlas.Ternary.FineTransport17
+import WittCarryAtlas.Ternary.FineModel17
+import WittCarryAtlas.Ternary.FineTest17

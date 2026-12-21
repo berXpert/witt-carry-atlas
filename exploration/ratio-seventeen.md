@@ -2,7 +2,7 @@
 
 [Signed collision](signed-cancellation.md) · [Source search](ratio_sources.cpp) · [Coefficient tests](ratio_seventeen.py) · [Entry data](ratio_seventeen.csv)
 
-**Research result on paper, pending independent review and Lean verification.** The inequality is still open for unrestricted words. The results here concern safe words, and distinguish the finite entrance search from the argument for arbitrarily many subsequent units.
+**[Lean 08.7](../lean/STATUS.md#milestone-087-results).** Isolation, both pair windows, the cleared numerator law, the graph diameter and the finite tests used by this search are verified. The general fractional-series discussion, entrance search and individual word checks remain separate. The inequality is still open for unrestricted words. The results here concern safe words, and distinguish the finite entrance search from the argument for arbitrarily many subsequent units.
 
 For a unit-ending word with $k=d$, $9e=17k$, write $a=A(w), h=B(w)$ and define
 
@@ -15,7 +15,7 @@ The question is $\lambda<1$. It is immediate for opposite signs, where $\lambda=
 * **Isolation.** For every safe input with $\lambda\ge4/9$, every positive even-length nonzero extension has $\lambda'<4/9$. In particular two failures of the proposed inequality cannot occur on the same uninterrupted run at positions of ratio $17/9$.
 * **Finite test with an infinite conclusion.** For 4,160 distinct entries from the source search below, every continuation by any number of unit pairs, including none, satisfies
   $$\boxed{\lambda<\frac49,\quad\text{equivalently}\quad 9o(R)<157k.}$$
-  The input checks are computations and the propagation is a paper proof. The source cutoff is length 15 and **first order at most 816**, both applied before the last zero. There is no length cutoff on the subsequent run.
+  The input checks are computations. Lean proves propagation under the explicit input hypotheses. The source cutoff is length 15 and **first order at most 816**, both applied before the last zero. There is no length cutoff on the subsequent run.
 * **Connection to the earlier question.** Under the [signed reduction](signed-cancellation.md) this implies $\rho=4+\lambda/2<38/9$ for the constructed $5/3$ crossings. It also puts every one of these inputs below the strict $14/27$ threshold for the six-digit halving return. After one such return $\lambda<2/9<7/27$, where arbitrary further unit pairs preserve it exactly.
 
 ## A computed example
@@ -138,6 +138,16 @@ $$
 $$
 after removing degree $54k$. The last term differs from the short test. A surviving term at relative degree j supplies $\delta/9=j/(3k)$. If the comparison vanishes throughout, check that p or s is nonzero. The test requires only integer polynomial powers and trit coefficients. The other 3,744 inputs already have $\lambda<7/27$.
 
+### Integer polynomial formulation verified in Lean
+
+Here write $K=k/9$ for the integral unit of weight. The [parameter](../lean/WittCarryAtlas/Ternary/FineParameter17.lean) is a polynomial t of order K approximating $h^8/a^{15}$ via Bézout division. In the high branch $o(R^3)\ge466K$, we have $a^3=t^{27}$ below $34K$ and $h=t^{17}$ below $22K$. Consequently, below $498K$,
+$$a^3R^3-p h^{29}-s h^{18}a^{21}=t^{459}(a^3-t^{27}-p t^{34}-s t^{36}).$$
+The cubed model has second coordinate $t^{51}$. A first error at $486K+j$ with $0<j<12K$ and $K\nmid 3^n j$ for all n gives $\lambda_n\le j/(27K)$ by [fine_error](../lean/WittCarryAtlas/Ternary/FineTest17.lean). If the numerator vanishes below $498K$, [fine_complete](../lean/WittCarryAtlas/Ternary/FineTest17.lean) works at all positive pair lengths and also at length zero when p or s is nonzero. The zero polynomial is permitted in the latter lower bound.
+
+### Certificate architecture
+
+A future kernel check can share prefix calculations among siblings. First certify safety, both orders and signed coefficients at the source. For the 3,744 low cases one early residual coefficient and the preceding zeros suffice for the exact pair law. The short numerator test covers another 360 cases. For the remaining 56, certify the long numerator, with 48 nontriadic survivors and eight exhausted windows. At each of the latter eight, $K=192$ and the only additional inputs are the two lower bounds and a nonzero model parameter. Truncate after removing leading powers. The long test needs only $12K$ relative coefficients of each coordinate, irrespective of subsequent run length. A practical generator could supply packed multiplication witnesses with separate kernel checks of convolution, ghost divisions and the safety path. The current CSV alone does not certify those hypotheses.
+
 ## 4. Where the initial words come from
 
 Strip pairs off the end of the final nonzero run, leaving one or two units. By the [trapped transitions](../lean/WittCarryAtlas/Ternary/TrapRuns.lean) the ratio alternates between $17/9$ and $27/17$ and two units restore both signs. A strict band child of a unit-ending parent requires a strict band parent. A word made of units alone cannot enter since its first digit gives a tie. The same reversal as in the [short entry proof](entry-sources.md#1-exact-source-classification) therefore reaches a final zero followed by the first trapped unit.
@@ -177,9 +187,12 @@ OMP_NUM_THREADS=6 /tmp/ratio-sources 15 816 | LC_ALL=C sort > /tmp/ratio-sources
 python3 exploration/ratio_seventeen.py /tmp/ratio-sources.txt /tmp/ratio-ghost \
   --jobs 7 --csv /tmp/ratio-seventeen.csv
 cmp /tmp/ratio-seventeen.csv exploration/ratio_seventeen.csv
+python3 exploration/ratio_models.py /tmp/ratio-ghost
 ~~~
 
 OpenMP is optional. The search was run in two passes for the unit-tie and rise histories. The combined version above includes both. Use a third argument `rise` to isolate the latter. The sorted source file has SHA-256 `5179ccdf6fa2a28e3546cbd5c41d04d5f179bc7095583ab7ef7663d9ce3c4165`.
+
+The original exporter at 72e3999 computed the fine bound and omitted it from every data row. The corrected eight-column CSV retains all seven original fields unchanged. The [model check](ratio_models.py) also verifies the eight exhausted cases by direct quotient construction, independently of the numerator computation, using the same ghost engine.
 
 The Python checks include 152 direct pair edges selected across different state and residual classes. They compare the full short numerator window on the high inputs. Blank state fields indicate the low case. Blank `coarse` fields mean the first window ran out. Blank `fine` fields mean the nonzero finite model argument applies, with no first error below 4. The bounds in the two columns need not be attained.
 
