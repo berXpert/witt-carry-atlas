@@ -60,3 +60,7 @@ The [divisibility study](ternary/divisibility/witt-divisibility.md) uses the pai
 The [two-unit study](exploration/two-units.md) follows the first of the three possible histories at the insertion barrier. It derives a signed sibling split, isolates the additional term at openings and includes a reproducible search. These arguments await formal review.
 
 [08.3](lean/STATUS.md#milestone-083-results) classifies every second order using the degree-15 certificate and two infinite zero-run families. The [signed crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) detects the two-zero rise at $3e=5d$ and proves the sharp $7d$ continuation test. The association with 64 insertion survivors remains a finite observation.
+
+The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems through arbitrary nonzero pairs. It includes a proposed sharp $59/9$ limit for proper extensions, [all original responses](exploration/opposite_stems.csv) and [direct checks](exploration/opposite_stems.py). The general insertion barrier remains open.
+
+The [08.4 proposal](exploration/08-4.md) pairs the two sign classes at each safe trapped pair. At $5/3$ it predicts that at least three of every four continuations by a unit pair qualify for the signed progression. The [equal-sign calculation](exploration/equal-stems.md) gives a proposed sharp $16/3$ limit for proper extensions of the early equal-sign stems.
