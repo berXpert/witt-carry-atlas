@@ -190,3 +190,7 @@ import WittCarryAtlas.Ratios.Affine
 import WittCarryAtlas.Ratios.Programs
 import WittCarryAtlas.Ratios.Maxima
 import WittCarryAtlas.Ratios.Four
+import WittCarryAtlas.Ratios.Intervals
+import WittCarryAtlas.Ratios.Routes
+import WittCarryAtlas.Ratios.ExitSound
+import WittCarryAtlas.Ratios.ExitRows

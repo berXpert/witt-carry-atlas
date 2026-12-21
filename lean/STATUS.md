@@ -216,6 +216,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.1e | 10.1b–c, 04b, 06.3 and 08.2 | [Ending](WittCarryAtlas/Ratios/Ending.lean), [LowRows](WittCarryAtlas/Ratios/LowRows.lean), [Tails](WittCarryAtlas/Ratios/Tails.lean) | Proved |
 | 10.2a | Rational arithmetic and powers in mathlib | [Affine](WittCarryAtlas/Ratios/Affine.lean), [Programs](WittCarryAtlas/Ratios/Programs.lean) | Proved |
 | 10.2b | 10.2a and integer maxima | [Maxima](WittCarryAtlas/Ratios/Maxima.lean), [Four](WittCarryAtlas/Ratios/Four.lean) | Proved |
+| 10.2c | 10.2a–b and kernel reduction | [Intervals](WittCarryAtlas/Ratios/Intervals.lean), [Routes](WittCarryAtlas/Ratios/Routes.lean), [ExitSound](WittCarryAtlas/Ratios/ExitSound.lean), [ExitRows](WittCarryAtlas/Ratios/ExitRows.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3653,14 +3654,58 @@ The [cycle-free proposal](../ratios/rational/descent.md) works with positive int
 | Four | `WittCarryAtlas.Ratios.Descent.four_top` | A maximum starts with E and all class 4 values are bounded by 28/5. | `four_step`, `maximum` | Proved |
 | Four | `WittCarryAtlas.Ratios.Descent.base_induction` | Strong base induction and inner dyadic induction conditional on excluding class 4. | `four_exists`, `dyadic_step` | Proved |
 
+### 10.2c · Certificate soundness
+
+The [exit data](../ratios/rational/exits.csv) supplies candidates only. The kernel checks all 52 rows, the route lengths, the claimed A and B values, both integer endpoint tests at each step, both switches, the strict exit bounds and the two divisibilities. The checker uses centrality after each inverse, which implies the original branch and gap guards. Between switches A/x+B is decreasing in x and the normalized final numerator A+Bx is affine. The divisibility test is equivalent to the full unrestricted residue test. Thus an occurrence with starting numerator a in class 4 and end in [4,28/5] contradicts the smaller-base hypothesis.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Intervals | `WittCarryAtlas.Ratios.Descent.Point` | Unreduced endpoint pair. | `Int` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.val` | Rational value of an endpoint. | `frac` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.liftPoint` | Integer pullback of an endpoint. | `Point` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.endpoint` | Pull back through a whole pattern. | `liftPoint` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.lo` | Lower endpoint from 4. | `endpoint` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.hi` | Upper endpoint from 28/5. | `endpoint` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.lift_val` | A pullback preserves positivity and represents the rational pull. | `pull` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.endpoint_val` | Pattern pullback at positive denominators. | `lift_val` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.pull_mono` | Monotonicity through an arbitrary pattern. | `pull` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.cylinder` | Enclosure of the start from the final value. | `pull_mono`, `endpoint_val` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.value` | Expression A/x+B between switches. | `Rat` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.top` | Signed numerator Ab+Ba. | `Point` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.inside` | Centrality test by integer inequalities. | `top` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.exitTest` | Final switch guard and small numerator test. | `top` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.value_frac` | Exact supplied denominator identity. | `value` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.inside_sound` | Centrality at a positive endpoint. | `value_frac` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.exit_sound` | Switch and strict descent bounds at a positive endpoint. | `value_frac` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.value_anti` | Antitonicity on the positive interval. | `div_le_div_of_nonneg_left` | Proved |
+| Intervals | `WittCarryAtlas.Ratios.Descent.linear_window` | Affine bounds propagate from endpoints for either slope sign. | `mul_le_mul_of_nonneg_left` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.Route` | Sequence of affine inverses. | `Bool`, `Nat` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.Row` | Pattern, route, two integer coefficients and divisor. | `Route` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.nextA` | Reciprocal coefficient update. | `Int` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.nextB` | Constant coefficient update. | `offset` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.testRoute` | Recursive endpoint checks and coefficient verification. | `inside`, `exitTest` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.startTest` | Initial reciprocal test. | `Point` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.valid` | Complete executable certificate row check. | `startTest`, `testRoute` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.start_sound` | Sound initial switch interval. | `startTest` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.next_value` | Updating coefficients implements the affine inverse. | `back` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.route_sound` | Endpoint propagation and final switch preserve hypothetical failure. | `value_anti`, `linear_window`, `Bad.move` | Proved |
+| Routes | `WittCarryAtlas.Ratios.Descent.valid_window` | Both switches and the strict interval for the final numerator. | `route_sound`, `Bad.swap` | Proved |
+| ExitSound | `WittCarryAtlas.Ratios.Descent.residue_test` | The two divisibilities are necessary and sufficient for the full residue test. | `dvd_sub`, `dvd_add` | Proved |
+| ExitSound | `WittCarryAtlas.Ratios.Descent.smaller_exit` | The second reciprocal has a smaller base at exponent 5 or 6. | `Smaller` | Proved |
+| ExitSound | `WittCarryAtlas.Ratios.Descent.row_excludes` | A certified occurrence rules out failure at its actual start. | `valid_window`, `residue_test`, `smaller_exit`, `four_residue` | Proved |
+| ExitSound | `WittCarryAtlas.Ratios.Descent.route_guards` | Centrality after inversion implies every original strict branch and doubling guard. | `forward_bounds`, `inverse` | Proved |
+| ExitRows | `WittCarryAtlas.Ratios.Descent.table` | 52 literal exit proposals from the CSV. | `Row` | Proved |
+| ExitRows | `WittCarryAtlas.Ratios.Descent.table_valid` | Every row passes the verified checker. | `valid` | Proved |
+| ExitRows | `WittCarryAtlas.Ratios.Descent.table_size` | 52 rows with divisor counts 48 and 4. | `table` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2374 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1396 public theorems and 370 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2378 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1415 public theorems and 388 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11228,4 +11273,140 @@ WittCarryAtlas.Ratios.Descent.base_induction {P : ℚ → Prop} (hp : WittCarryA
       0 < b →
         ¬2 ∣ b → WittCarryAtlas.Ratios.Descent.Smaller P b → (∃ a, WittCarryAtlas.Ratios.Descent.S P b 4 a) → False)
   (b : ℤ) (hb : 0 < b) : WittCarryAtlas.Ratios.Descent.Base P b
+
+WittCarryAtlas.Ratios.Descent.Point : Type
+
+WittCarryAtlas.Ratios.Descent.val (p : WittCarryAtlas.Ratios.Descent.Point) : ℚ
+
+WittCarryAtlas.Ratios.Descent.liftPoint (e : Bool) (p : WittCarryAtlas.Ratios.Descent.Point) :
+  WittCarryAtlas.Ratios.Descent.Point
+
+WittCarryAtlas.Ratios.Descent.endpoint (w : List Bool) (p : WittCarryAtlas.Ratios.Descent.Point) :
+  WittCarryAtlas.Ratios.Descent.Point
+
+WittCarryAtlas.Ratios.Descent.lo (w : List Bool) : WittCarryAtlas.Ratios.Descent.Point
+
+WittCarryAtlas.Ratios.Descent.hi (w : List Bool) : WittCarryAtlas.Ratios.Descent.Point
+
+WittCarryAtlas.Ratios.Descent.lift_val (e : Bool) (p : WittCarryAtlas.Ratios.Descent.Point) (hp : 0 < p.2) :
+  0 < (WittCarryAtlas.Ratios.Descent.liftPoint e p).2 ∧
+    WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.liftPoint e p) =
+      WittCarryAtlas.Ratios.Descent.pull e (WittCarryAtlas.Ratios.Descent.val p)
+
+WittCarryAtlas.Ratios.Descent.endpoint_val (w : List Bool) (p : WittCarryAtlas.Ratios.Descent.Point) (hp : 0 < p.2) :
+  0 < (WittCarryAtlas.Ratios.Descent.endpoint w p).2 ∧
+    WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.endpoint w p) =
+      List.foldr WittCarryAtlas.Ratios.Descent.pull (WittCarryAtlas.Ratios.Descent.val p) w
+
+WittCarryAtlas.Ratios.Descent.pull_mono {x y : ℚ} (w : List Bool) (h : x ≤ y) :
+  List.foldr WittCarryAtlas.Ratios.Descent.pull x w ≤ List.foldr WittCarryAtlas.Ratios.Descent.pull y w
+
+WittCarryAtlas.Ratios.Descent.cylinder {x : ℚ} (w : List Bool) (hl : 4 ≤ x) (hu : x ≤ 28 / 5) :
+  WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.lo w) ≤
+      List.foldr WittCarryAtlas.Ratios.Descent.pull x w ∧
+    List.foldr WittCarryAtlas.Ratios.Descent.pull x w ≤
+      WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.hi w)
+
+WittCarryAtlas.Ratios.Descent.value (A B : ℤ) (x : ℚ) : ℚ
+
+WittCarryAtlas.Ratios.Descent.top (A B : ℤ) (p : WittCarryAtlas.Ratios.Descent.Point) : ℤ
+
+WittCarryAtlas.Ratios.Descent.inside (A B : ℤ) (p : WittCarryAtlas.Ratios.Descent.Point) : Bool
+
+WittCarryAtlas.Ratios.Descent.exitTest (A B D : ℤ) (p : WittCarryAtlas.Ratios.Descent.Point) : Bool
+
+WittCarryAtlas.Ratios.Descent.value_frac {a b A B : ℤ} (ha : 0 < a) :
+  WittCarryAtlas.Ratios.Descent.value A B (WittCarryAtlas.Ratios.Descent.frac a b) =
+    WittCarryAtlas.Ratios.Descent.frac (A * b + B * a) a
+
+WittCarryAtlas.Ratios.Descent.inside_sound {A B : ℤ} {p : WittCarryAtlas.Ratios.Descent.Point} (hp : 0 < p.1)
+  (ht : WittCarryAtlas.Ratios.Descent.inside A B p = true) :
+  WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.value A B (WittCarryAtlas.Ratios.Descent.val p))
+
+WittCarryAtlas.Ratios.Descent.exit_sound {A B D : ℤ} {p : WittCarryAtlas.Ratios.Descent.Point} (hp : 0 < p.1)
+  (hq : 0 < p.2) (ht : WittCarryAtlas.Ratios.Descent.exitTest A B D p = true) :
+  WittCarryAtlas.Ratios.Descent.Switch (WittCarryAtlas.Ratios.Descent.value A B (WittCarryAtlas.Ratios.Descent.val p)) ∧
+    0 < ↑A + ↑B * WittCarryAtlas.Ratios.Descent.val p ∧ ↑A + ↑B * WittCarryAtlas.Ratios.Descent.val p < ↑D
+
+WittCarryAtlas.Ratios.Descent.value_anti {x y : ℚ} {A B : ℤ} (hA : 0 ≤ A) (hx : 0 < x) (hy : x ≤ y) :
+  WittCarryAtlas.Ratios.Descent.value A B y ≤ WittCarryAtlas.Ratios.Descent.value A B x
+
+WittCarryAtlas.Ratios.Descent.linear_window {x : ℚ} {A B D : ℤ} {l u : ℚ} (hl : l ≤ x) (hu : x ≤ u)
+  (h₁ : 0 < ↑A + ↑B * l ∧ ↑A + ↑B * l < ↑D) (h₂ : 0 < ↑A + ↑B * u ∧ ↑A + ↑B * u < ↑D) :
+  0 < ↑A + ↑B * x ∧ ↑A + ↑B * x < ↑D
+
+WittCarryAtlas.Ratios.Descent.Route : Type
+
+WittCarryAtlas.Ratios.Descent.Row : Type
+
+WittCarryAtlas.Ratios.Descent.nextA (h : ℕ) (A : ℤ) : ℤ
+
+WittCarryAtlas.Ratios.Descent.nextB (e : Bool) (h : ℕ) (B : ℤ) : ℤ
+
+WittCarryAtlas.Ratios.Descent.testRoute (l u : WittCarryAtlas.Ratios.Descent.Point) (C H D : ℤ) :
+  WittCarryAtlas.Ratios.Descent.Route → ℤ → ℤ → Bool
+
+WittCarryAtlas.Ratios.Descent.startTest (p : WittCarryAtlas.Ratios.Descent.Point) : Bool
+
+WittCarryAtlas.Ratios.Descent.valid (row : WittCarryAtlas.Ratios.Descent.Row) : Bool
+
+WittCarryAtlas.Ratios.Descent.start_sound {l : WittCarryAtlas.Ratios.Descent.Point}
+  (hs : WittCarryAtlas.Ratios.Descent.startTest l = true) :
+  0 < l.1 ∧ 0 < l.2 ∧ WittCarryAtlas.Ratios.Descent.Switch (WittCarryAtlas.Ratios.Descent.val l)
+
+WittCarryAtlas.Ratios.Descent.next_value (e : Bool) (h : ℕ) (A B : ℤ) (x : ℚ) :
+  WittCarryAtlas.Ratios.Descent.value (WittCarryAtlas.Ratios.Descent.nextA h A)
+      (WittCarryAtlas.Ratios.Descent.nextB e h B) x =
+    WittCarryAtlas.Ratios.Descent.back e h (WittCarryAtlas.Ratios.Descent.value A B x)
+
+WittCarryAtlas.Ratios.Descent.route_sound {P : ℚ → Prop} {x : ℚ} {A B C H D : ℤ}
+  {l u : WittCarryAtlas.Ratios.Descent.Point} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (sl : WittCarryAtlas.Ratios.Descent.startTest l = true) (su : WittCarryAtlas.Ratios.Descent.startTest u = true)
+  (hl : WittCarryAtlas.Ratios.Descent.val l ≤ x) (hu : x ≤ WittCarryAtlas.Ratios.Descent.val u)
+  (r : WittCarryAtlas.Ratios.Descent.Route) (ht : WittCarryAtlas.Ratios.Descent.testRoute l u C H D r A B = true)
+  (ha : 0 ≤ A) (hy : WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.value A B x)) :
+  WittCarryAtlas.Ratios.Descent.Bad P (27 / WittCarryAtlas.Ratios.Descent.value C H x) ∧
+    0 < ↑C + ↑H * x ∧ ↑C + ↑H * x < ↑D
+
+WittCarryAtlas.Ratios.Descent.valid_window {P : ℚ → Prop} {x : ℚ} {C H D : ℤ} {w : List Bool}
+  {r : WittCarryAtlas.Ratios.Descent.Route} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hx : WittCarryAtlas.Ratios.Descent.Bad P x) (ht : WittCarryAtlas.Ratios.Descent.valid (w, r, C, H, D) = true)
+  (hl : WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.lo w) ≤ x)
+  (hu : x ≤ WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.hi w)) :
+  WittCarryAtlas.Ratios.Descent.Bad P (27 / WittCarryAtlas.Ratios.Descent.value C H x) ∧
+    0 < ↑C + ↑H * x ∧ ↑C + ↑H * x < ↑D
+
+WittCarryAtlas.Ratios.Descent.residue_test {A B D : ℤ} :
+  (∀ (a b : ℤ), a % 8 = 4 → ¬2 ∣ b → D ∣ A * b + B * a) ↔ D ∣ A + 4 * B ∧ D ∣ 8 * B
+
+WittCarryAtlas.Ratios.Descent.smaller_exit {P : ℚ → Prop} {a b D : ℤ} (ih : WittCarryAtlas.Ratios.Descent.Smaller P b)
+  (hd : D = 32 ∨ D = 64) (hn : D ∣ a) (hl : 0 < a) (hu : a < D * b) (z : ℤ) :
+  ¬WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.frac z a)
+
+WittCarryAtlas.Ratios.Descent.row_excludes {P : ℚ → Prop} {a b A B D : ℤ} {w : List Bool}
+  {r : WittCarryAtlas.Ratios.Descent.Route} (hp : WittCarryAtlas.Ratios.Descent.Closed P) (hb : 0 < b) (ho : ¬2 ∣ b)
+  (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) (ha : WittCarryAtlas.Ratios.Descent.S P b 4 a)
+  (ht : WittCarryAtlas.Ratios.Descent.valid (w, r, A, B, D) = true)
+  (hl : WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.lo w) ≤ WittCarryAtlas.Ratios.Descent.frac a b)
+  (hu :
+    WittCarryAtlas.Ratios.Descent.frac a b ≤ WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.hi w)) :
+  False
+
+WittCarryAtlas.Ratios.Descent.route_guards {x : ℚ} {h : ℕ} {e : Bool} (ha : WittCarryAtlas.Ratios.Descent.allowed e h)
+  (hc : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.back e h x)) :
+  4 < x ∧
+    x < 6 ∧
+      (if e = true then 16 < 3 * x else 3 * x < 16) ∧
+        2 ≤ 2 ^ h * (↑(WittCarryAtlas.Ratios.Descent.offset e) - 3 * x) ∧
+          2 ^ h * (↑(WittCarryAtlas.Ratios.Descent.offset e) - 3 * x) < 4
+
+WittCarryAtlas.Ratios.Descent.table : List WittCarryAtlas.Ratios.Descent.Row
+
+WittCarryAtlas.Ratios.Descent.table_valid :
+  WittCarryAtlas.Ratios.Descent.table.all WittCarryAtlas.Ratios.Descent.valid = true
+
+WittCarryAtlas.Ratios.Descent.table_size :
+  WittCarryAtlas.Ratios.Descent.table.length = 52 ∧
+    (List.filter (fun r => r.2.2.2.2 == 32) WittCarryAtlas.Ratios.Descent.table).length = 48 ∧
+      (List.filter (fun r => r.2.2.2.2 == 64) WittCarryAtlas.Ratios.Descent.table).length = 4
 ```
