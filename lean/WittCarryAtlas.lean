@@ -165,3 +165,8 @@ import WittCarryAtlas.Witt.DoublingRows
 import WittCarryAtlas.Witt.DoublingLaw
 import WittCarryAtlas.Witt.DigitCounts
 import WittCarryAtlas.Witt.Population
+import WittCarryAtlas.Binary.Branches
+import WittCarryAtlas.Binary.Precision
+import WittCarryAtlas.Binary.CubicTable
+import WittCarryAtlas.Binary.CubicRows
+import WittCarryAtlas.Binary.SmallOrders

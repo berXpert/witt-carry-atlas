@@ -194,6 +194,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 | 09.1 | 05.1, 05.2 product identity, 05.3 substitution | [DoublingBounds](WittCarryAtlas/Witt/DoublingBounds.lean), [PrimeScalar](WittCarryAtlas/Witt/PrimeScalar.lean), [QuadraticCarry](WittCarryAtlas/Witt/QuadraticCarry.lean) | Proved |
 | 09.2 | 01, 02, 04f, 05.1, 09.1 | [DoublingRows](WittCarryAtlas/Witt/DoublingRows.lean), [DoublingLaw](WittCarryAtlas/Witt/DoublingLaw.lean), [DigitCounts](WittCarryAtlas/Witt/DigitCounts.lean), [Population](WittCarryAtlas/Witt/Population.lean) | Proved |
+| 09.3a | 01–04f, 05.1, 05.3 substitution, 09.2 endpoints | [Branches](WittCarryAtlas/Binary/Branches.lean), [Precision](WittCarryAtlas/Binary/Precision.lean), [CubicTable](WittCarryAtlas/Binary/CubicTable.lean), [CubicRows](WittCarryAtlas/Binary/CubicRows.lean), [SmallOrders](WittCarryAtlas/Binary/SmallOrders.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3348,14 +3349,65 @@ The positive-support signatures use $k+1$ to avoid truncated subtraction. Fixing
 | Population | `WittCarryAtlas.Witt.normalized_signed_population` | Joint order and coefficient counts for normalized words. | `doubling`, `firstValue_count` | Proved |
 | Population | `WittCarryAtlas.Witt.last_unit_iff` | Unique last unit even with arbitrary trailing zeros. | `doubling_zero`, `doubling`, `nextLow_iff` | Proved |
 
+### 09.3a · Binary branches and the cubic obstruction
+
+[Binary notes](../foundations/binary-witt-notes.md). All inputs here have prime two. For a normalized parent $w$ and child responses $v_0,v_1$, the exact identities are $v_1=B(w)$ and $v_0+v_1=A(w)$. Both drop to $e$ when $e<d$. At equality the zero child rises and the one child stays. For $e>d$ the one child rises and the zero child stays. The finite positive bounds of 04f apply to every one of these orders.
+
+For all lengths the first four coefficients (degrees zero through three) agree with a seven-state table. The invariant is on the normalized rational ghosts of the integral difference row. Rows from index two onward are negligible through degree three. Row one is stored doubled and tested modulo four. The differences of divided powers at indices zero and one are checked after clearing denominators two and four, respectively. The finite checks use kernel reduction, with no graph or CSV inputs. The induction proves the table on every word.
+
+The normalized order is one exactly on all-zero interiors. It is three exactly on the interior $[1]$. In full inputs of length at least two this requires initial digit one, interior $[1]$ and either terminal digit. A zero initial digit is silent and has infinite order. At length one the response is $X$ by 09.2.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Branches | `WittCarryAtlas.Binary.first_carry` | First binary Teichmüller carry over any commutative ring. | `ghostComponent_teichmuller`, `map_response` | Proved |
+| Branches | `WittCarryAtlas.Binary.bit` | Exhaustion of binary digits. | `CharTwo.natCast_cases` | Proved |
+| Branches | `WittCarryAtlas.Binary.active_top` | The highest coefficient is one at degree two to the readout index minus one. | `A_top` | Proved |
+| Branches | `WittCarryAtlas.Binary.child_one` | The one child reads the second response. | `U_append_digit`, `first_carry` | Proved |
+| Branches | `WittCarryAtlas.Binary.siblings` | Sum of both children equals the parent. | `child_one`, `B` | Proved |
+| Branches | `WittCarryAtlas.Binary.sibling_coeff` | Coefficient equality exactly at a vanishing parent coefficient. | `siblings` | Proved |
+| Branches | `WittCarryAtlas.Binary.branch_orders` | Complete order trichotomy for active siblings. | `child_one`, `d_append_zero_of_ne`, `d_append_zero_gt_iff`, `d_eq_natTrailingDegree`, `bit` | Proved |
+| Branches | `WittCarryAtlas.Binary.full_active` | Terminal digit independence on every full active input. | `response_congr` | Proved |
+| Branches | `WittCarryAtlas.Binary.full_silent_iff` | Exact characterization of silent inputs of length at least two. | `full_active`, `readWord_silent`, `A_ne_zero` | Proved |
+| Precision | `WittCarryAtlas.Binary.high_scalar` | Binary scalar agreement through degree three for row index at least two and canonical bit lifts. | `scalar_choose`, `Nat.add_one_mul_choose_eq` | Proved |
+| Precision | `WittCarryAtlas.Binary.high_carry` | Transfer through integral substitutions with zero constant coefficient. | `high_scalar`, `AgreeThrough.comp`, `carryF_comp` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.jet` | Integer representatives for the four response coefficients. | `Fin` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.twiceAux` | Doubled auxiliary row representatives. | `Fin` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.step` | Seven-state transition on a bit. | `Fin` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.squares` | Repeated squaring of coefficient lists. | `Certificates.conv` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.squares_coeff` | Coefficient correctness at arbitrary finite precision. | `Certificates.conv_coeff` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.numerator` | Cleared scalar carry numerator. | `squares` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.correction` | Cleared difference of successive carries. | `numerator` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.correction_coeff` | Exact rational value of a correction coefficient. | `squares_coeff`, `scaled` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.table_step` | Integer congruences for every state, digit and degree up to three. | `correction`, `step`, `twiceAux`, `jet` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.table_initial` | Integer congruences for the empty word. | `correction`, `jet`, `twiceAux` | Proved |
+| CubicTable | `WittCarryAtlas.Binary.jet_bit` | The response representatives are bits. | `jet` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.forecast` | Rational predicted coefficients including the half-integral row. | `jet`, `twiceAux` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.tracks` | Agreement with all normalized rows up to degree three. | `forecast`, `normalized` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.tracks_empty` | Initial agreement for genuine lifts. | `normalized_empty`, `table_initial`, `high_scalar`, `correction_coeff` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.tracks_coeff` | Recover the reduced response from the head. | `normalized_zero`, `row_zero`, `negligible_int` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.tracks_step` | Preservation of every row by a canonical digit lift. | `normalized_append`, `tracks_coeff`, `carryF_congr`, `high_carry`, `correction_coeff`, `table_step` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.state` | Run the table in interior digit order. | `step`, `List.foldl` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.state_append` | Transition at the right endpoint. | `state` | Proved |
+| CubicRows | `WittCarryAtlas.Binary.cubic_coeff` | Exact genuine response coefficients at degrees zero through three. | `tracks_empty`, `tracks_step`, `tracks_coeff`, `reduce_integralSuffix` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_test` | Finite order test through three. | `cubic_coeff`, `hasOrder_iff` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_one_state` | States zero and one give exactly order one. | `order_test` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_two_state` | States four and five give exactly order two. | `order_test` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_three_state` | Only state two gives order three. | `order_test` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.empty_state` | State zero occurs only for the empty interior. | `state_append` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_one` | The normalized order is one exactly at empty support. | `order_one_state`, `state_append`, `digits_snoc` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.order_three` | Exact unique normalized interior at order three. | `order_three_state`, `state_append`, `empty_state` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.full_order_three` | Exact order three criterion for arbitrary endpoint digits. | `full_active`, `readWord_silent`, `order_three` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.no_three` | Exclusion for all interiors of length at least two. | `order_three` | Proved |
+| SmallOrders | `WittCarryAtlas.Binary.three_drops` | Both children of the order-three parent have order two. | `order_three`, `order_two_state` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2105 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1242 public theorems and 316 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2110 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1273 public theorems and 325 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -10055,4 +10107,138 @@ WittCarryAtlas.Witt.last_unit_iff {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤
   {b z : ZMod p} (hb : b ≠ 0) (hz : z ≠ 0) :
   (WittCarryAtlas.Witt.A (w ++ [b] ++ List.replicate n 0)).trailingCoeff = z ↔
     b = (WittCarryAtlas.Witt.A w).trailingCoeff ^ 2 / (2 * z)
+
+WittCarryAtlas.Binary.first_carry.{u_1} {R : Type u_1} [CommRing R] (a b : R) :
+  WittCarryAtlas.Witt.response ((WittVector.teichmuller 2) a) b 1 = -(a * b)
+
+WittCarryAtlas.Binary.bit (a : ZMod 2) : a = 0 ∨ a = 1
+
+WittCarryAtlas.Binary.active_top (w : List (ZMod 2)) :
+  (WittCarryAtlas.Witt.A w).natDegree = 2 ^ (w.length + 1) - 1 ∧ (WittCarryAtlas.Witt.A w).leadingCoeff = 1
+
+WittCarryAtlas.Binary.child_one (w : List (ZMod 2)) : WittCarryAtlas.Witt.A (w ++ [1]) = WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Binary.siblings (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.A (w ++ [0]) + WittCarryAtlas.Witt.A (w ++ [1]) = WittCarryAtlas.Witt.A w
+
+WittCarryAtlas.Binary.sibling_coeff (w : List (ZMod 2)) (i : ℕ) :
+  (WittCarryAtlas.Witt.A (w ++ [0])).coeff i = (WittCarryAtlas.Witt.A (w ++ [1])).coeff i ↔
+    (WittCarryAtlas.Witt.A w).coeff i = 0
+
+WittCarryAtlas.Binary.branch_orders (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d (w ++ [0]) = WittCarryAtlas.Witt.e w ∧
+      WittCarryAtlas.Witt.d (w ++ [1]) = WittCarryAtlas.Witt.e w ∧ WittCarryAtlas.Witt.e w < WittCarryAtlas.Witt.d w ∨
+    WittCarryAtlas.Witt.d (w ++ [0]) = WittCarryAtlas.Witt.d w ∧
+        WittCarryAtlas.Witt.d w < WittCarryAtlas.Witt.d (w ++ [1]) ∨
+      WittCarryAtlas.Witt.d (w ++ [1]) = WittCarryAtlas.Witt.d w ∧
+        WittCarryAtlas.Witt.d w < WittCarryAtlas.Witt.d (w ++ [0])
+
+WittCarryAtlas.Binary.full_active (w : List (ZMod 2)) (b : ZMod 2) :
+  WittCarryAtlas.Witt.readWord (1, w, b) = WittCarryAtlas.Witt.A w
+
+WittCarryAtlas.Binary.full_silent_iff (v : WittCarryAtlas.Witt.DigitWord 2) :
+  WittCarryAtlas.Witt.readWord v = 0 ↔ v.1 = 0
+
+WittCarryAtlas.Binary.high_scalar {r : ℕ} (hr : 2 ≤ r) (b : ℤ) (hb : b = 0 ∨ b = 1) :
+  WittCarryAtlas.Witt.AgreeThrough 2 3 (WittCarryAtlas.Witt.carryF 2 r (Polynomial.C b) Polynomial.X)
+    (WittCarryAtlas.Witt.carryF 2 (r + 1) (Polynomial.C b) Polynomial.X)
+
+WittCarryAtlas.Binary.high_carry {r : ℕ} (hr : 2 ≤ r) {b : ℤ} (hb : b = 0 ∨ b = 1) {u : Polynomial ℤ}
+  (hu : u.coeff 0 = 0) :
+  WittCarryAtlas.Witt.AgreeThrough 2 3 (WittCarryAtlas.Witt.carryF 2 r (Polynomial.C b) u)
+    (WittCarryAtlas.Witt.carryF 2 (r + 1) (Polynomial.C b) u)
+
+WittCarryAtlas.Binary.jet (s : Fin 7) (i : ℕ) : ℤ
+
+WittCarryAtlas.Binary.twiceAux (s : Fin 7) (i : ℕ) : ℤ
+
+WittCarryAtlas.Binary.step (s : Fin 7) (b : Bool) : Fin 7
+
+WittCarryAtlas.Binary.squares (a : ℕ → ℤ) : ℕ → ℕ → ℤ
+
+WittCarryAtlas.Binary.squares_coeff {a : ℕ → ℤ} {f : Polynomial ℤ} {N : ℕ} (ha : ∀ i ≤ N, a i = f.coeff i) (j i : ℕ) :
+  i ≤ N → WittCarryAtlas.Binary.squares a j i = (f ^ 2 ^ j).coeff i
+
+WittCarryAtlas.Binary.numerator (a : ℕ → ℤ) (b : ℤ) (j i : ℕ) : ℤ
+
+WittCarryAtlas.Binary.correction (a : ℕ → ℤ) (b : ℤ) (j i : ℕ) : ℤ
+
+WittCarryAtlas.Binary.correction_coeff {a : ℕ → ℤ} {f : Polynomial ℤ} {N : ℕ} (ha : ∀ i ≤ N, a i = f.coeff i) (b : ℤ)
+  (j i : ℕ) (hi : i ≤ N) :
+  (WittCarryAtlas.Witt.carryF 2 j (Polynomial.C b) f).coeff i -
+      (WittCarryAtlas.Witt.carryF 2 (j + 1) (Polynomial.C b) f).coeff i =
+    ↑(WittCarryAtlas.Binary.correction a b j i) / 2 ^ (j + 1)
+
+WittCarryAtlas.Binary.table_step (s : Fin 7) (b : Bool) (i : Fin 4) :
+  4 ∣
+      WittCarryAtlas.Binary.twiceAux s ↑i +
+          WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet s) (↑b.toNat) 0 ↑i -
+        2 * WittCarryAtlas.Binary.jet (WittCarryAtlas.Binary.step s b) ↑i ∧
+    8 ∣
+      WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet s) (↑b.toNat) 1 ↑i -
+        2 * WittCarryAtlas.Binary.twiceAux (WittCarryAtlas.Binary.step s b) ↑i
+
+WittCarryAtlas.Binary.table_initial (i : Fin 4) :
+  4 ∣
+      WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet 0) 1 0 ↑i -
+          WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet 0) 0 0 ↑i -
+        2 * WittCarryAtlas.Binary.jet 0 ↑i ∧
+    8 ∣
+      WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet 0) 1 1 ↑i -
+          WittCarryAtlas.Binary.correction (WittCarryAtlas.Binary.jet 0) 0 1 ↑i -
+        2 * WittCarryAtlas.Binary.twiceAux 0 ↑i
+
+WittCarryAtlas.Binary.jet_bit (s : Fin 7) (i : Fin 4) :
+  WittCarryAtlas.Binary.jet s ↑i = 0 ∨ WittCarryAtlas.Binary.jet s ↑i = 1
+
+WittCarryAtlas.Binary.forecast (s : Fin 7) (j i : ℕ) : ℚ
+
+WittCarryAtlas.Binary.tracks (w : List ℤ) (s : Fin 7) : Prop
+
+WittCarryAtlas.Binary.tracks_empty : WittCarryAtlas.Binary.tracks [] 0
+
+WittCarryAtlas.Binary.tracks_coeff {s : Fin 7} {w : List ℤ} (h : WittCarryAtlas.Binary.tracks w s) (i : ℕ)
+  (hi : i ≤ 3) :
+  ((WittCarryAtlas.Witt.reducePoly 2) ((WittCarryAtlas.Witt.integralSuffix 2 w).coeff 0)).coeff i =
+    ↑(WittCarryAtlas.Binary.jet s i)
+
+WittCarryAtlas.Binary.tracks_step {s : Fin 7} {w : List ℤ} (h : WittCarryAtlas.Binary.tracks w s) (b : Bool) :
+  WittCarryAtlas.Binary.tracks (w ++ [↑b.toNat]) (WittCarryAtlas.Binary.step s b)
+
+WittCarryAtlas.Binary.state (w : List (ZMod 2)) : Fin 7
+
+WittCarryAtlas.Binary.state_append (w : List (ZMod 2)) (b : ZMod 2) :
+  WittCarryAtlas.Binary.state (w ++ [b]) = WittCarryAtlas.Binary.step (WittCarryAtlas.Binary.state w) (decide (b = 1))
+
+WittCarryAtlas.Binary.cubic_coeff (w : List (ZMod 2)) (i : ℕ) (hi : i ≤ 3) :
+  (WittCarryAtlas.Witt.A w).coeff i = ↑(WittCarryAtlas.Binary.jet (WittCarryAtlas.Binary.state w) i)
+
+WittCarryAtlas.Binary.order_test (w : List (ZMod 2)) (k : ℕ) (hk : k ≤ 3) :
+  WittCarryAtlas.Witt.d w = ↑k ↔
+    (∀ (i : Fin 4), ↑i < k → ↑(WittCarryAtlas.Binary.jet (WittCarryAtlas.Binary.state w) ↑i) = 0) ∧
+      ↑(WittCarryAtlas.Binary.jet (WittCarryAtlas.Binary.state w) k) ≠ 0
+
+WittCarryAtlas.Binary.order_one_state (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d w = 1 ↔ WittCarryAtlas.Binary.state w = 0 ∨ WittCarryAtlas.Binary.state w = 1
+
+WittCarryAtlas.Binary.order_two_state (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d w = 2 ↔ WittCarryAtlas.Binary.state w = 4 ∨ WittCarryAtlas.Binary.state w = 5
+
+WittCarryAtlas.Binary.order_three_state (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d w = 3 ↔ WittCarryAtlas.Binary.state w = 2
+
+WittCarryAtlas.Binary.empty_state (w : List (ZMod 2)) : WittCarryAtlas.Binary.state w = 0 ↔ w = []
+
+WittCarryAtlas.Binary.order_one (w : List (ZMod 2)) :
+  WittCarryAtlas.Witt.d w = 1 ↔ WittCarryAtlas.Witt.nonzeroDigits w = 0
+
+WittCarryAtlas.Binary.order_three (w : List (ZMod 2)) : WittCarryAtlas.Witt.d w = 3 ↔ w = [1]
+
+WittCarryAtlas.Binary.full_order_three (v : WittCarryAtlas.Witt.DigitWord 2) :
+  (WittCarryAtlas.Witt.readWord v).trailingDegree = 3 ↔ v.1 = 1 ∧ v.2.1 = [1]
+
+WittCarryAtlas.Binary.no_three (w : List (ZMod 2)) (hn : 2 ≤ w.length) : WittCarryAtlas.Witt.d w ≠ 3
+
+WittCarryAtlas.Binary.three_drops :
+  WittCarryAtlas.Witt.d [1] = 3 ∧ WittCarryAtlas.Witt.d [1, 0] = 2 ∧ WittCarryAtlas.Witt.d [1, 1] = 2
 ```
