@@ -162,6 +162,8 @@ Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md
 2. Separately formalize the rational arithmetic descent and a sound verifier for the finite covering certificate. Prove termination and boundary cases.
 3. Compose the actual word transformations with the arithmetic construction. Target positive integers a ≥ b > 0 and a finite ternary word with finite positive d,e satisfying b·e = a·d. Allow trailing zeros. This says nothing about realizing the particular pair (b,a).
 
+Optional application of step 1. The [common series](ratios/common-series/common-series.md) and [period law](ratios/common-series/period.md) give a proposed signed comparison for the E and F families from 121. The abstract shift argument can be separated from the two weighted polynomial identities and the seed certificates. This research is independent of the rational descent and finite covering certificate.
+
 ## Open research
 
 Keep the unrestricted 3/2 zero-rise bound, the stronger 4/3 candidate, the unrestricted divisibility implication, universal exclusion of powers of three and general minimum-scale classification in OPEN-QUESTIONS.md until independently addressed. A verified implication with one of these as a hypothesis does not settle it.
