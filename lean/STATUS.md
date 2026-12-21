@@ -202,6 +202,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 09.2 | 01, 02, 04f, 05.1, 09.1 | [DoublingRows](WittCarryAtlas/Witt/DoublingRows.lean), [DoublingLaw](WittCarryAtlas/Witt/DoublingLaw.lean), [DigitCounts](WittCarryAtlas/Witt/DigitCounts.lean), [Population](WittCarryAtlas/Witt/Population.lean) | Proved |
 | 09.3a | 01–04f, 05.1, 05.3 substitution, 09.2 endpoints | [Branches](WittCarryAtlas/Binary/Branches.lean), [Precision](WittCarryAtlas/Binary/Precision.lean), [CubicTable](WittCarryAtlas/Binary/CubicTable.lean), [CubicRows](WittCarryAtlas/Binary/CubicRows.lean), [SmallOrders](WittCarryAtlas/Binary/SmallOrders.lean) | Proved |
 | 09.3b | 09.3a, 09.2 finite sums | [Counts](WittCarryAtlas/Binary/Counts.lean) | Proved |
+| 10.1a | 04a, 06.1–06.3 | [Admissible](WittCarryAtlas/Ratios/Admissible.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3430,14 +3431,33 @@ There are two states with no terms through degree three. From state 3, the word 
 | Counts | `WittCarryAtlas.Binary.high_state` | States three and six characterize orders above three. | `cubic_coeff`, `lt_order_iff` | Proved |
 | Counts | `WittCarryAtlas.Binary.high_dichotomy` | Both children drop to two or all descendants remain above three. | `high_state`, `first_unit_iff`, `order_two_append`, `state_append` | Proved |
 
+## Milestone 10.1 results
+
+### 10.1a · Input conditions and endpoint
+
+For the [rational blocks](../ratios/rational/rational-witt.md), the existing regular state theorem gives the signed odd rows, even bounds and higher windows for every unit-ending word in the interior $4d<3e,\ e<2d$. For $5d\le3e$ the trapped comparison supplies the two extra windows. Thus no independent row hypotheses are needed in the interior. At $e=2d$ require the two explicit inclusive comparisons and second sign $-1$. For 121 the witness for 12 gives $(6,12)$ and that sign, and shifting the comparisons gives cutoffs 24 and 60. No unrestricted safety assumption enters.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Admissible | `WittCarryAtlas.Ratios.Interior` | Unit-ending word in the open central range. | `unitEnd`, `depth`, `secondDepth` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.Admissible` | Central domain including a separately qualified endpoint. | `rowAgree`, `secondSign` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.Interior.admitBlock` | Every interior word qualifies. | `Admissible` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.Admissible.rows` | Signed odd rows, even lower bounds and upper-row comparisons. | `stateR.invariants` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.Admissible.precision` | High-range comparisons with the expanded lower rows. | `trapped.rows` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.end_unit` | Every appended unit gives a unit ending. | `unitEnd` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.seed` | The interior 121. | `List` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.base12` | Starting witness with low sign. | `Examples.witness_12` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.seed_orders` | Exact seed orders and second sign. | `base12`, `stateR.three_halves` | Proved |
+| Admissible | `WittCarryAtlas.Ratios.seed_admissible` | Both special endpoint comparisons. | `seed_orders`, `rowAgree.initial`, `rowAgree.shift`, `stateR.invariants` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2111 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1287 public theorems and 325 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2112 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1294 public theorems and 328 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -10327,4 +10347,40 @@ WittCarryAtlas.Binary.high_dichotomy (w : List (ZMod 2)) (hw : 3 < WittCarryAtla
   ((∃ u, WittCarryAtlas.Witt.nonzeroDigits u = 0 ∧ w = u ++ [1]) ∧
       ∀ (b : ZMod 2), WittCarryAtlas.Witt.d (w ++ [b]) = 2) ∨
     ∀ (v : List (ZMod 2)), 3 < WittCarryAtlas.Witt.d (w ++ v)
+
+WittCarryAtlas.Ratios.Interior (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ratios.Admissible (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ratios.Interior.admitBlock {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Interior w) :
+  WittCarryAtlas.Ratios.Admissible w
+
+WittCarryAtlas.Ratios.Admissible.rows {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w) :
+  WittCarryAtlas.Ternary.aligned (WittCarryAtlas.Ternary.oddRows w) 0 (WittCarryAtlas.Ternary.secondDepth w) ∧
+    WittCarryAtlas.Ternary.above (WittCarryAtlas.Ternary.evenRows w) 1
+        (min (3 * WittCarryAtlas.Ternary.depth w) (2 * WittCarryAtlas.Ternary.secondDepth w) - 1) ∧
+      WittCarryAtlas.Ternary.windows w 2
+        (3 * min (3 * WittCarryAtlas.Ternary.depth w) (2 * WittCarryAtlas.Ternary.secondDepth w))
+        (12 * WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ratios.Admissible.precision {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hh : 5 * WittCarryAtlas.Ternary.depth w ≤ 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.rowAgree w 0 (3 * WittCarryAtlas.Ternary.secondDepth w - 2 * WittCarryAtlas.Ternary.depth w) ∧
+    WittCarryAtlas.Ternary.rowAgree w 2 (4 * WittCarryAtlas.Ternary.depth w + 3 * WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ratios.end_unit {b : ZMod 3} (w : List (ZMod 3)) (hb : b ≠ 0) : WittCarryAtlas.Ternary.unitEnd (w ++ [b])
+
+WittCarryAtlas.Ratios.seed : List (ZMod 3)
+
+WittCarryAtlas.Ratios.base12 :
+  WittCarryAtlas.Ratios.Interior [1, 2] ∧
+    WittCarryAtlas.Ternary.depth [1, 2] = 4 ∧
+      WittCarryAtlas.Ternary.secondDepth [1, 2] = 6 ∧ WittCarryAtlas.Ternary.lowSign [1, 2] = -1
+
+WittCarryAtlas.Ratios.seed_orders :
+  WittCarryAtlas.Ternary.depth WittCarryAtlas.Ratios.seed = 6 ∧
+    WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ratios.seed = 12 ∧
+      WittCarryAtlas.Ternary.secondSign WittCarryAtlas.Ratios.seed = -1
+
+WittCarryAtlas.Ratios.seed_admissible : WittCarryAtlas.Ratios.Admissible WittCarryAtlas.Ratios.seed
 ```

@@ -1660,3 +1660,13 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binary.order_two
 #print axioms WittCarryAtlas.Binary.high_state
 #print axioms WittCarryAtlas.Binary.high_dichotomy
+#print axioms WittCarryAtlas.Ratios.Interior
+#print axioms WittCarryAtlas.Ratios.Admissible
+#print axioms WittCarryAtlas.Ratios.Interior.admitBlock
+#print axioms WittCarryAtlas.Ratios.Admissible.rows
+#print axioms WittCarryAtlas.Ratios.Admissible.precision
+#print axioms WittCarryAtlas.Ratios.end_unit
+#print axioms WittCarryAtlas.Ratios.seed
+#print axioms WittCarryAtlas.Ratios.base12
+#print axioms WittCarryAtlas.Ratios.seed_orders
+#print axioms WittCarryAtlas.Ratios.seed_admissible
