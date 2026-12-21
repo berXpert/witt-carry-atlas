@@ -1,5 +1,12 @@
 # Verification status
 
+**[Milestone 08.5 is proved](#milestone-085-results).** Both short entry
+classes and the eight returns have signed polynomial proofs. Starting at
+`110101102`, the [construction](WittCarryAtlas/Ternary/HalvingFamily.lean)
+gives $8^n$ distinct safe words of length $9+6n$ and weight $1/(3\cdot2^n)$.
+The signed source tie is characterized. Its reachability is open.
+The formal results use neither fractional series nor insertion comparisons.
+
 **[Milestone 08.4 is proved](#milestone-084-results).** Safe trapped words
 split evenly by sign, even with zero positions fixed. At $3e=5d$ each safe
 unit-ending prefix has at least three unit-pair continuations with the signed
@@ -152,6 +159,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.5b | 04e, 04f, 07, 08.5a | [EntryWindows](WittCarryAtlas/Ternary/EntryWindows.lean) · [EntryDiscrepancy](WittCarryAtlas/Ternary/EntryDiscrepancy.lean) | Proved |
 | 08.5c | 08.2, 08.4, 08.5a–b | [ReturnWindows](WittCarryAtlas/Ternary/ReturnWindows.lean) · [ReturnLaw](WittCarryAtlas/Ternary/ReturnLaw.lean) | Proved |
 | 08.5d | 04a, 08.5a–c | [HalvingSeed](WittCarryAtlas/Ternary/HalvingSeed.lean) · [HalvingFamily](WittCarryAtlas/Ternary/HalvingFamily.lean) | Proved |
+| 08.5e | 08.5c–d | [HalvingCounts](WittCarryAtlas/Ternary/HalvingCounts.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2917,7 +2925,7 @@ For any ordered list of n allowed blocks, the result is safe with opposite signs
 |---|---|---|---|---|
 | HalvingSeed | `WittCarryAtlas.Ternary.First.match_low` | Equal initial terms give an extra degree of agreement. | `Van.of_eq` | Proved |
 | HalvingSeed | `WittCarryAtlas.Ternary.Pivot.small` | Signed discrepancy at 544 from a depth-ten pivot with the stated cube comparison. | `Pivot.window`, `First.match_low`, `Van.raise` | Proved |
-| HalvingSeed | `WittCarryAtlas.Ternary.TwoSource.seed` | At depth five both parameter choices are free and the last parameter gives both signs of A and D. | `Pivot.small`, `Pivot.result`, `EntryBase.first_B` | Proved |
+| HalvingSeed | `WittCarryAtlas.Ternary.TwoSource.seed` | At depth five both choices are free. The second parameter is the common leading sign of A and D. | `Pivot.small`, `Pivot.result`, `EntryBase.first_B` | Proved |
 | HalvingSeed | `WittCarryAtlas.Ternary.halvingSeed` | The word 110101102 in reading order. | `List` | Proved |
 | HalvingSeed | `WittCarryAtlas.Ternary.halving_seed` | Genuine signed orders 108 and 180 with D starting at 544 and J equal to four. | `Examples.witness_11`, `TwoSource.seed` | Proved |
 | HalvingFamily | `WittCarryAtlas.Ternary.validReturns` | Every listed word is an allowed block. | `eightBlocks` | Proved |
@@ -2930,14 +2938,35 @@ For any ordered list of n allowed blocks, the result is safe with opposite signs
 | HalvingFamily | `WittCarryAtlas.Ternary.validReturns.weight` | Exact rational weight at every level. | `validReturns.family` | Proved |
 | HalvingFamily | `WittCarryAtlas.Ternary.weight_tends_zero` | Uniform positive weights below any positive rational tolerance eventually. | `validReturns.weight`, `pow_unbounded_of_one_lt` | Proved |
 
+### 08.5e · Distinct words and signed terminal runs
+
+Reachable words are stored as a set of actual digit lists. Splitting off the last six digits is unique. Exactly $8^n$ distinct words have been constructed at level n. At positive level $n+1$, each terminal run length (one or two) accounts for $4\cdot8^n$ words, and each run length together with either first sign accounts for $2\cdot8^n$. The discrepancy sign then follows from parity. These counts apply to the specified construction from `110101102`.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| HalvingCounts | `WittCarryAtlas.Ternary.WordSet` | Finite set of ternary words. | `Finset` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.extendBy` | Concatenate each prefix and suffix. | `Finset.image` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halvingWords` | Words constructed by n returns from the chosen seed. | `extendBy`, `eightBlocks` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.mem_extendBy` | Decompose a concatenation. | `Finset.mem_image` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.mem_halvingWords` | Equivalence with arbitrary lists of valid returns. | `validReturns_snoc`, `fromSeed_snoc` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.extendBy_card` | Any subset of the blocks multiplies cardinality exactly. | `List.append_inj'`, `block_length` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halving_count` | Exactly eight to the n distinct words at level n. | `extendBy_card` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.terminalUnits` | Length of the maximal terminal nonzero run. | `List.takeWhile` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.returnSign` | Read the returned first sign from the block. | `List.headD` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.block_class` | Terminal length and sign depend only on the block. | `Crossing.return_one`, `Crossing.return_two` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halving_word` | All set members have the specified length, safety, orders, parity and weight. | `mem_halvingWords`, `validReturns.family`, `validReturns.weight` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halving_filter` | Any predicate on terminal length and first sign reduces to eight choices. | `block_class`, `extendBy_card` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halving_runs` | Each run class has half of every positive level. | `halving_filter` | Proved |
+| HalvingCounts | `WittCarryAtlas.Ternary.halving_signed` | Each run class and first sign has one quarter. | `halving_filter` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2073 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1045 public theorems and 254 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2074 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1054 public theorems and 259 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2967,6 +2996,8 @@ For any ordered list of n allowed blocks, the result is safe with opposite signs
 | [Independent signed checks](../exploration/08-3.md#checks) with `--length 7 --jobs 7` | The 490 labels, 112 explicit constructions, 2,186 unit endings and 7,400 zero checks passed. The additional `--threshold` run checked all 32 equal-sign rises and the next signed step. This is finite evidence. |
 | [08.4 checks](../exploration/08-4.md#reproduction-and-suggested-order) using the depth-12 GMP tree and suffix program | `crossing_pairs.py --length 11 --jobs 7` checked 10,592 trapped words and 3,360 crossings. The 1,680 equal-sign windows and 912 child comparisons passed. The separate cancellation-size matching failed at lengths 9–11 as reported. |
 | [Equal](../exploration/equal_stems.py) and [opposite](../exploration/opposite_stems.py) stem checks | Both scripts passed with seven workers, including 576 signed predictions on each side and the recurrence comparisons through 243 pairs. `opposite_stems.csv` matched byte for byte. The [independent Python check](../exploration/opposite_check.py) confirmed 16 seed identities and 64 final responses. These calculations supply no premises to Lean. |
+| [08.5 entry experiment](../exploration/entry-sources.md#5-checks-and-remaining-questions) with `--jobs 8 --full` | All 17,544 entry windows, 6,741 repeated survivors and 64 return windows passed. Direct checks reached depth 34,992. Python integer ghosts independently confirmed the seed and first return. A separate scan checked equality of the excess to $8m/15$ for both signs at all 6,364 two-unit sources with $15\mid m$ through source length 11. None matched. |
+| [Corrected series experiments](../exploration/stem-rays.md) | `stem_rays.py` reproduced 776 series transitions and 136 persistent obstructions per sign class. Both updated stem drivers passed through 243 repeated pairs. These experiments and the paper insertion bound are independent of the formal dependency map. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -8464,4 +8495,55 @@ WittCarryAtlas.Ternary.weight_tends_zero {ε : ℚ} (hε : 0 < ε) :
         N ≤ ls.length →
           0 < WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.fromSeed ls) ∧
             WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.fromSeed ls) < ε
+
+WittCarryAtlas.Ternary.WordSet : Type
+
+WittCarryAtlas.Ternary.extendBy (S T : WittCarryAtlas.Ternary.WordSet) : WittCarryAtlas.Ternary.WordSet
+
+WittCarryAtlas.Ternary.halvingWords : ℕ → WittCarryAtlas.Ternary.WordSet
+
+WittCarryAtlas.Ternary.mem_extendBy {w : List (ZMod 3)} {S T : WittCarryAtlas.Ternary.WordSet} :
+  w ∈ WittCarryAtlas.Ternary.extendBy S T ↔ ∃ v ∈ S, ∃ l ∈ T, w = v ++ l
+
+WittCarryAtlas.Ternary.mem_halvingWords {w : List (ZMod 3)} {n : ℕ} :
+  w ∈ WittCarryAtlas.Ternary.halvingWords n ↔
+    ∃ ls, WittCarryAtlas.Ternary.validReturns ls ∧ ls.length = n ∧ w = WittCarryAtlas.Ternary.fromSeed ls
+
+WittCarryAtlas.Ternary.extendBy_card (S : WittCarryAtlas.Ternary.WordSet) {T : WittCarryAtlas.Ternary.WordSet}
+  (ht : T ⊆ WittCarryAtlas.Ternary.eightBlocks) :
+  Finset.card (WittCarryAtlas.Ternary.extendBy S T) = Finset.card S * Finset.card T
+
+WittCarryAtlas.Ternary.halving_count (n : ℕ) : Finset.card (WittCarryAtlas.Ternary.halvingWords n) = 8 ^ n
+
+WittCarryAtlas.Ternary.terminalUnits (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.returnSign (l : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.block_class {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hl : l ∈ WittCarryAtlas.Ternary.eightBlocks) :
+  WittCarryAtlas.Ternary.terminalUnits (w ++ l) = WittCarryAtlas.Ternary.terminalUnits l ∧
+    WittCarryAtlas.Ternary.lowSign (w ++ l) = WittCarryAtlas.Ternary.returnSign l
+
+WittCarryAtlas.Ternary.halving_word {w : List (ZMod 3)} {n : ℕ} (hw : w ∈ WittCarryAtlas.Ternary.halvingWords n) :
+  WittCarryAtlas.Ternary.OppCross w ∧
+    w.length = 9 + 6 * n ∧
+      WittCarryAtlas.Ternary.depth w = 108 * 18 ^ n ∧
+        WittCarryAtlas.Ternary.J w = 4 * 9 ^ n ∧
+          WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.discSign w = (-1) ^ n ∧
+            WittCarryAtlas.Ternary.discWeight w = 1 / (3 * 2 ^ n)
+
+WittCarryAtlas.Ternary.halving_filter (n : ℕ) (p : ℕ → ZMod 3 → Prop) [(r : ℕ) → (s : ZMod 3) → Decidable (p r s)] :
+  {w ∈ WittCarryAtlas.Ternary.halvingWords (n + 1) |
+        p (WittCarryAtlas.Ternary.terminalUnits w) (WittCarryAtlas.Ternary.lowSign w)}.card =
+    8 ^ n *
+      {l ∈ WittCarryAtlas.Ternary.eightBlocks |
+          p (WittCarryAtlas.Ternary.terminalUnits l) (WittCarryAtlas.Ternary.returnSign l)}.card
+
+WittCarryAtlas.Ternary.halving_runs {s : ℕ} (n : ℕ) (hr : s = 1 ∨ s = 2) :
+  {w ∈ WittCarryAtlas.Ternary.halvingWords (n + 1) | WittCarryAtlas.Ternary.terminalUnits w = s}.card = 4 * 8 ^ n
+
+WittCarryAtlas.Ternary.halving_signed {b : ZMod 3} {s : ℕ} (n : ℕ) (hr : s = 1 ∨ s = 2) (hb : b ≠ 0) :
+  {w ∈ WittCarryAtlas.Ternary.halvingWords (n + 1) |
+        WittCarryAtlas.Ternary.terminalUnits w = s ∧ WittCarryAtlas.Ternary.lowSign w = b}.card =
+    2 * 8 ^ n
 ```

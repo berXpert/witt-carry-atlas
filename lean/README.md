@@ -57,6 +57,11 @@ Milestone 08.4 proves [sign balance](WittCarryAtlas/Ternary/SignBalance.lean)
 and the [four-branch expansion](WittCarryAtlas/Ternary/FourBranches.lean).
 The [population estimates](WittCarryAtlas/Ternary/RiseCounts.lean) count
 all digit choices over one safe unit-ending crossing.
+Milestone 08.5 classifies short opposite-sign entries and proves
+[the eight returns](WittCarryAtlas/Ternary/ReturnLaw.lean). The
+[seed](WittCarryAtlas/Ternary/HalvingSeed.lean) uses the existing certificate
+for `11`. The [counts](WittCarryAtlas/Ternary/HalvingCounts.lean) distinguish
+terminal run length and first sign.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

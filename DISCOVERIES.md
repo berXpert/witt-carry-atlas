@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.4 handoff](exploration/08-4.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.5 handoff](exploration/entry-sources.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -30,8 +30,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 08.2 | The first scale of 8/7 is 9. The safe strict band has a multiplier law and an exact three-source spectrum for $3\nmid m$. | [Witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean) · [Minimum](lean/WittCarryAtlas/Examples/MinimumScale.lean) · [Spectrum](lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean) |
 | 08.3 | Exact second-order spectrum, signed zero runs, and sharp continuation criterion after two zeros. | [Spectrum](lean/WittCarryAtlas/Examples/SecondSpectrum.lean) · [Zero tails](lean/WittCarryAtlas/Ternary/ZeroTail.lean) · [Crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) |
 | 08.4 | Exact sign balance, sharp two-zero windows, four signed choices and unit-pair populations. | [Balance](lean/WittCarryAtlas/Ternary/SignBalance.lean) · [Four branches](lean/WittCarryAtlas/Ternary/FourBranches.lean) · [Counts](lean/WittCarryAtlas/Ternary/RiseCounts.lean) |
+| 08.5 | Exact opposite-sign entries, eight halving returns and signed counts at every length in the construction. | [Sources](lean/WittCarryAtlas/Ternary/EntrySource.lean) · [Returns](lean/WittCarryAtlas/Ternary/ReturnLaw.lean) · [Counts](lean/WittCarryAtlas/Ternary/HalvingCounts.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 972 public theorems and 230 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1054 public theorems and 259 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -530,10 +531,20 @@ Dropping the quadratic contribution $-a^9h^4$ gives a wrong coefficient at $47k/
 
 **Correction to the series update.** The previous parameter substitution omitted higher terms of U. The corrected opposite-sign rule uses $P'=P/(1+iZP)-c$. It preserves both proposed sharp limits and changes the predicted orders after nine repeated pairs to 13,934,592 for the opposite-sign example and 1,888,596 for the equal-sign example. [Independent principal parts](exploration/stem_rays.py) agree with all 776 rational updates and all 136 obstruction transitions on each sign class. The 08.4 polynomial milestones are independent. Reachable entries with both series zero and the unrestricted insertion barrier still need further analysis.
 
-## Short entries at 5/3 · A return that halves the first weight
+## 08.5 · Short entries at 5/3 and eight weight-halving returns
 
-**[Paper classification and return identities](exploration/entry-sources.md).** For a safe opposite-sign crossing with a last run of one or two units, the predecessor before the last zero must have ratio $10/9$ or $6/5$ respectively. Both directions and the sign choices follow from the scale updates and polynomial comparisons. The two-unit choices have identical membership status in the two-series test. A signed tie at excess $8m/15$ in the source comparison remains a possible obstruction on the repeated branch.
+**[Exact classification](lean/WittCarryAtlas/Ternary/EntrySource.lean).** For a safe unit-ending opposite-sign crossing, a final run of one or two units must follow exactly one zero. The source before it is unit-ending. Write $m,n$ for its orders and $\beta$ for the second sign. One unit requires $n/m=10/9$, gives $(2m,3n)$ and signs $(-\beta,\beta)$. Two require $n/m=6/5$, give $(3n,6m)$ and signs $(\beta,-\beta)$. Conversely both constructions work from every eligible safe source. The first digit is forced to be $\beta$ and either second digit works. Removing two final units preserves the opposite crossing whenever a unit-ending prefix remains.
 
-**Eight returns.** From `110101102`, any n of eight specified six-digit blocks produce depth $108\cdot18^n$ and excess $4\cdot9^n$ above five times that depth. Thus the first weights $1/(3\cdot2^n)$ tend to zero while the absolute excess grows. This is a proposed all-length result awaiting Lean verification.
+**[The repeated branch](lean/WittCarryAtlas/Ternary/EntryDiscrepancy.lean).** Set $x=A(v)$, $y=B(v)$, $z=x+y$ and $F=y^5-bz^6$ at a two-unit source. For either unit b the discrepancy $D=B^3+A^5$ at `v0bb` agrees with $F^3-y^{12}z^3xy$ below $99m/5$. This needs no assumption on the two series. If $F$ starts at $6m+j$ with coefficient a, the candidate excesses are $3j$ and $8m/5$, with coefficients a and $-\beta$. At equality the coefficient is $a-\beta$. Whether $15j=8m$ occurs on a reachable opposite entry remains open. The highest degrees give $D\ne0$ for every word and $F\ne0$ for every unit b.
 
-**[Expanded check](exploration/entry_sources.py).** Predecessors through length eleven generated 440 one-unit entries and 17,104 two-unit entries. The latter split into 3,622 outside the lists, 6,741 with constant nonzero P and 6,741 with both series zero. All 64 return-window comparisons passed. Direct ghosts verified two iterations of `101102` through depth 34,992.
+**[Eight returns](lean/WittCarryAtlas/Ternary/ReturnLaw.lean).** Put $k=d(w), J=o(D)-5k$ and $\rho=9J/k$. The blocks `101102`, `102201`, `201102`, `202201`, `011021`, `011022`, `022011` and `022012` all preserve safe opposite crossings. Both families also produce an opposite crossing if started at a safe equal-sign crossing. From opposite signs with $\rho<2/3$, every choice gives $k'=18k$, $J'=9J$. In the first family the coefficient at the boundary $\rho=2/3$ is $c(1-\alpha\lambda)$, where $\alpha,\lambda$ lead A and D. Above it the new weight is $1/3$. The second family allows $\rho<6$ for a repeated final pair and $\rho<2$ otherwise.
+
+**[A degree-six starting certificate](lean/WittCarryAtlas/Ternary/HalvingSeed.lean).** The existing `11` witness suffices for `110101102`. At the pivot `1101` write $F=A,H=B$ and $y=B(11)$. We have $H=y^3+O(X^{20})$, and $y^{10}$ and $F^6$ match through degree 60. Frobenius gives $H^{30}-F^{54}=O(X^{546})$. The surviving correction $H^{28}F^4$ begins at 544 with sign one. The resulting pair is $(108,180)$ and $J=4$. The same argument works for all four choices of the two free signs at any eligible depth-five source.
+
+**[Exact family and counts](lean/WittCarryAtlas/Ternary/HalvingCounts.lean).** From `110101102`, n blocks give $8^n$ distinct words of length $9+6n$ with
+$$k_n=108\cdot18^n,\qquad J_n=4\cdot9^n,\qquad \rho_n=\frac1{3\cdot2^n}.$$
+The weight tends to zero while the absolute excess grows. For positive n the terminal run lengths one and two are equally frequent. Within each class both first signs are equally frequent, and $\alpha_n\lambda_n=(-1)^n$. Thus the discrepancy sign is determined once the first sign and parity are known.
+
+**Scope.** The polynomial theorems use the formal variable X and integer degrees. Membership in the two series, the corrected rational updates, the insertion comparison for the specified suffixes and the universal insertion barrier remain separate. No unrestricted safety hypothesis enters the construction.
+
+**[Expanded check](exploration/entry_sources.py).** Predecessors through length eleven generated 440 one-unit entries and 17,104 two-unit entries. The latter split into 3,622 outside the lists, 6,741 with constant nonzero P and 6,741 with both series zero. All 64 return-window comparisons passed. Direct ghosts verified two iterations of `101102` through depth 34,992. The driver's guard rejects the cancelling sign at the source tie. An additional scan checked both signs at all 6,364 sources where $8m/15$ is integral and found no tie. This is finite evidence only.

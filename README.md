@@ -64,6 +64,7 @@ The mathematical arguments are research drafts. The table distinguishes general 
 | Which ratios can occur? | A proposed construction produces every rational $r\ge1$ when trailing zeros are allowed. | [Argument and finite certificate](ratios/rational/rational-witt.md) |
 | Which second orders occur? | All even integers from 4 and all odd integers from 15, with either second sign possible for each even order. | [Lean classification](lean/STATUS.md#milestone-083-results) |
 | At $3e=5d$, how often does the second order rise above $5d$ after two zeros? | Exactly half of safe unit-ending words at fixed length and orders, even with zero positions prescribed. | [Sign balance](lean/STATUS.md#milestone-084-results) |
+| Can the normalized discrepancy weight approach zero? | Yes. Starting at `110101102` each of eight six-digit returns halves it. After n blocks the weight is $1/(3\cdot2^n)$. | [Construction and counts](lean/STATUS.md#milestone-085-results) |
 | Which pairs can occur? | 903 pairs in $1\le d,e\le243$, representing 328 distinct ratios. | [Table with witnesses](ternary/pairs/attainable-pairs.csv) |
 | Does $e<2d$ force $6\mid e$? | Lean proves this [through 72](lean/STATUS.md#milestone-081-results) for all words and at every order on safe words. The proposed bound through 756 still needs finite certification. | [Analytic proof](lean/STATUS.md#milestone-07-results) · [Divisibility argument](ternary/divisibility/witt-divisibility.md) |
 

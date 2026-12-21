@@ -2,7 +2,7 @@
 
 [Opposite signs](opposite-stems.md) · [Equal signs](equal-stems.md) · [Reproducible test](stem_rays.py) · [Independent 08.4 targets](08-4.md)
 
-**Answer: no, the two series do not suffice for all reachable stems.** They first fail at length nine in an exhaustive finite search. The obstruction gives a useful bound of its own. The arguments below are on paper, with finite computer checks. None is a Lean theorem yet.
+**Answer: no, the two series do not suffice for all reachable stems.** They first fail at length nine in an exhaustive finite search. The obstruction gives a useful bound of its own. The arguments below are on paper, with finite computer checks. The [08.5 seed proof](../lean/WittCarryAtlas/Ternary/HalvingSeed.lean) now verifies the signed orders and first discrepancy at `110101102`. The series arguments remain outside Lean.
 
 ## A short counterexample
 

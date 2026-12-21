@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.4 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.5 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -67,4 +67,4 @@ The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems
 
 The [two-series membership study](exploration/stem-rays.md) gives a length-nine counterexample, an exact [principal-part test](exploration/stem_rays.py), a corrected update and a proposed proof that unexpected weights persist. Its bounds apply to the prescribed unit-pair extensions of safe stems.
 
-The [entry classification](exploration/entry-sources.md) traces one- and two-unit entries at $5/3$ to their $10/9$ and $6/5$ sources. Eight six-digit blocks give a proposed infinite family whose unexpected weights halve at each return. The [entry checks](exploration/entry_sources.py) cover both polynomial windows and the repeated zero-series survivor.
+[08.5](lean/STATUS.md#milestone-085-results) proves the $10/9$ and $6/5$ entry classification and the eight returns. Each block halves the normalized discrepancy weight in the strict common range. The [finite checks](exploration/entry_sources.py) and [paper series analysis](exploration/entry-sources.md) address separate membership questions. Reachability of the signed source tie remains open.

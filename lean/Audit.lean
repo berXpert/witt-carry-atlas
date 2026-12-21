@@ -1347,3 +1347,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.validReturns.family
 #print axioms WittCarryAtlas.Ternary.validReturns.weight
 #print axioms WittCarryAtlas.Ternary.weight_tends_zero
+#print axioms WittCarryAtlas.Ternary.WordSet
+#print axioms WittCarryAtlas.Ternary.extendBy
+#print axioms WittCarryAtlas.Ternary.halvingWords
+#print axioms WittCarryAtlas.Ternary.mem_extendBy
+#print axioms WittCarryAtlas.Ternary.mem_halvingWords
+#print axioms WittCarryAtlas.Ternary.extendBy_card
+#print axioms WittCarryAtlas.Ternary.halving_count
+#print axioms WittCarryAtlas.Ternary.terminalUnits
+#print axioms WittCarryAtlas.Ternary.returnSign
+#print axioms WittCarryAtlas.Ternary.block_class
+#print axioms WittCarryAtlas.Ternary.halving_word
+#print axioms WittCarryAtlas.Ternary.halving_filter
+#print axioms WittCarryAtlas.Ternary.halving_runs
+#print axioms WittCarryAtlas.Ternary.halving_signed

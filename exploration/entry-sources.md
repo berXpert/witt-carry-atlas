@@ -2,7 +2,7 @@
 
 [Two-series test](stem-rays.md) · [Earlier insertion calculation](opposite-stems.md) · [Reproduction](entry_sources.py)
 
-**Research derivation for independent review.** The entry classification and the two return identities below are paper arguments built on the project’s safe-word results. The counts are finite computations. An entry is a unit-ending opposite-sign crossing at $3e=5d$ whose last maximal run of units has length one or two. Safety excludes a completed exceptional zero edge as in [07](../lean/WittCarryAtlas/Ternary/DivisibilityScales.lean). Leading zeros count. All signs are in $\mathbb F_3$.
+**[08.5 formalization](../lean/STATUS.md#milestone-085-results).** Lean verifies the entry classification, integer polynomial windows, signed cancellation test, return identities, seed, iteration and exact word counts. The series and insertion arguments below remain paper proposals. Section 5 records independent finite computations. An entry is a unit-ending opposite-sign crossing at $3e=5d$ whose last maximal run of units has length one or two. Safety excludes a completed exceptional zero edge as in [07](../lean/WittCarryAtlas/Ternary/DivisibilityScales.lean). Leading zeros count. All signs are in $\mathbb F_3$.
 
 ## 1. Exact source classification
 
