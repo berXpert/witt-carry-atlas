@@ -230,6 +230,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3b | 10.3a and 10.2e | [Central](WittCarryAtlas/Ratios/Central.lean) | Proved |
 | 10.3c | 10.3b, 04b and 10.1e | [UnitRange](WittCarryAtlas/Ratios/UnitRange.lean) | Proved |
 | 10.3d | 10.3c and the 10.1e signed zero-tail law | [UpperRange](WittCarryAtlas/Ratios/UpperRange.lean) | Proved |
+| 10.3e | 10.3c–d and 04f | [Realization](WittCarryAtlas/Ratios/Realization.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3840,14 +3841,25 @@ Set g = ⌊(r−3)/2⌋ and s = r−2g. The cases s = 3 and s = 4 use 1 with g+1
 | UpperRange | `WittCarryAtlas.Ratios.upper_strip` | A unit-ending prefix and positive zero tail throughout the strip plus 2g. | `odd_family`, `even_family`, `unit_realization`, `gap_ratio` | Proved |
 | UpperRange | `WittCarryAtlas.Ratios.upper_realization` | Every target at least three has a witness ending in zeros. | `split_upper`, `upper_strip` | Proved |
 
+### 10.3e · Universal rational realization
+
+For every rational r ≥ 1 there exists a finite ternary word w of ratio r. For positive natural b ≤ a the equation b·e(w) = a·d(w) holds with both orders positive and finite. This is a statement about the oriented ratio only. The order pair may have a different scale from the supplied denominator and numerator.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Realization | `WittCarryAtlas.Ratios.realize` | Every rational at least one occurs as the ratio of genuine responses. | `unit_realization`, `upper_realization` | Proved |
+| Realization | `WittCarryAtlas.Ratios.ratio_fraction_iff` | Clear denominators against a supplied fraction with positive denominator. | `depth_pos`, `div_eq_div_iff` | Proved |
+| Realization | `WittCarryAtlas.Ratios.realize_nat` | Positive natural depths with the requested cross-product identity. | `realize`, `ratio_fraction_iff` | Proved |
+| Realization | `WittCarryAtlas.Ratios.realize_orders` | The same identity for genuine polynomial orders with explicit strict bounds. | `realize_nat`, `positive_orders`, `d_eq_natTrailingDegree`, `e_eq_natTrailingDegree` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2391 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1478 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2392 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1482 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11880,4 +11892,23 @@ WittCarryAtlas.Ratios.upper_strip {s : ℚ} (hl : 3 ≤ s) (hu : s < 5) (g : ℕ
 
 WittCarryAtlas.Ratios.upper_realization {r : ℚ} (hl : 3 ≤ r) :
   ∃ w, WittCarryAtlas.Ternary.unitEnd w ∧ ∃ n, 0 < n ∧ WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ternary.gap w n) = r
+
+WittCarryAtlas.Ratios.realize (r : ℚ) (hr : 1 ≤ r) : ∃ w, WittCarryAtlas.Ratios.ratio w = r
+
+WittCarryAtlas.Ratios.ratio_fraction_iff {w : List (ZMod 3)} {a b : ℕ} (hb : 0 < b) :
+  WittCarryAtlas.Ratios.ratio w = ↑a / ↑b ↔
+    b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.realize_nat (a b : ℕ) (hb : 0 < b) (hab : b ≤ a) :
+  ∃ w,
+    0 < WittCarryAtlas.Ternary.depth w ∧
+      0 < WittCarryAtlas.Ternary.secondDepth w ∧
+        b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.realize_orders (a b : ℕ) (hb : 0 < b) (hab : b ≤ a) :
+  ∃ w,
+    0 < WittCarryAtlas.Witt.d w ∧
+      WittCarryAtlas.Witt.d w < ⊤ ∧
+        0 < WittCarryAtlas.Witt.e w ∧
+          WittCarryAtlas.Witt.e w < ⊤ ∧ ↑b * WittCarryAtlas.Witt.e w = ↑a * WittCarryAtlas.Witt.d w
 ```

@@ -1929,3 +1929,7 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.gap_ratio
 #print axioms WittCarryAtlas.Ratios.upper_strip
 #print axioms WittCarryAtlas.Ratios.upper_realization
+#print axioms WittCarryAtlas.Ratios.realize
+#print axioms WittCarryAtlas.Ratios.ratio_fraction_iff
+#print axioms WittCarryAtlas.Ratios.realize_nat
+#print axioms WittCarryAtlas.Ratios.realize_orders
