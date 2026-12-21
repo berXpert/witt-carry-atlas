@@ -158,3 +158,6 @@ import WittCarryAtlas.Ternary.FineParameter17
 import WittCarryAtlas.Ternary.FineTransport17
 import WittCarryAtlas.Ternary.FineModel17
 import WittCarryAtlas.Ternary.FineTest17
+import WittCarryAtlas.Witt.DoublingBounds
+import WittCarryAtlas.Witt.PrimeScalar
+import WittCarryAtlas.Witt.QuadraticCarry

@@ -184,6 +184,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.7c | 08.6b,d, 08.7a–b | [Parameter17](WittCarryAtlas/Ternary/Parameter17.lean), [Compare17](WittCarryAtlas/Ternary/Compare17.lean) | Proved |
 | 08.7d | 08.7a,c | [State17](WittCarryAtlas/Ternary/State17.lean), [Pivots17](WittCarryAtlas/Ternary/Pivots17.lean), [Graph17](WittCarryAtlas/Ternary/Graph17.lean) | Proved |
 | 08.7e | 08.6d, 08.7a–c | [FineParameter17](WittCarryAtlas/Ternary/FineParameter17.lean), [FineTransport17](WittCarryAtlas/Ternary/FineTransport17.lean), [FineModel17](WittCarryAtlas/Ternary/FineModel17.lean), [FineTest17](WittCarryAtlas/Ternary/FineTest17.lean) | Proved |
+| 09.1 | 05.1, 05.2 product identity, 05.3 substitution | [DoublingBounds](WittCarryAtlas/Witt/DoublingBounds.lean), [PrimeScalar](WittCarryAtlas/Witt/PrimeScalar.lean), [QuadraticCarry](WittCarryAtlas/Witt/QuadraticCarry.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3238,14 +3239,46 @@ The proof uses cubed coordinates with model $X^{27}+pX^{34}+sX^{36}, X^{51}$. Th
 | FineTest17 | `WittCarryAtlas.Ternary.At17.fine_complete` | Long cutoff with no early error. | `At17.fine_track`, `FineTrack.residual`, `fine_survives`, `Error17.detect` | Proved |
 | FineTest17 | `WittCarryAtlas.Ternary.At17.low_run` | Exact preservation below the low threshold. | `At17.pair_exact`, `At17.pair_step` | Proved |
 
+## Milestone 09 results
+
+### 09.1 · Scalar precision for primes at least five
+
+For positive r the valuation budget $\lfloor\log_p(k-1)\rfloor+v_p(k)<r$ holds up to and including $2^{r+1}$, with Lean's convention $\log_p(0)=0$. Thus $p^r\nmid jk$ for $1\le j<k$. Each normalized product differs from one by an element of $pk\mathbb Z_{(p)}$. This permits division by k even at multiples of p. The product identity imported from 05.2 has arbitrary natural N and no ternary hypothesis.
+
+For any integer representative b, successive divided powers agree in this range. For an integral response lift whose reduction has order at least m, substitution gives agreement through every $N<(2^{r+1}+1)m$. The newest term $F_0-F_1$ has a separate integral quadratic representative through every $N<3m$. Its reduction is u for a zero digit and $u^2/(2b)$ otherwise.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| DoublingBounds | `WittCarryAtlas.Witt.doubling_gap` | Strict gap between the power cutoffs. | `pow_lt_pow_left₀` | Proved |
+| DoublingBounds | `WittCarryAtlas.Witt.valuation_odd` | Logarithm and valuation bound at odd row index. | `padicValNat_le_nat_log` | Proved |
+| DoublingBounds | `WittCarryAtlas.Witt.valuation_even` | Even row bound excluding simultaneous equality. | `Nat.pow_dvd_iff_le_padicValNat` | Proved |
+| DoublingBounds | `WittCarryAtlas.Witt.valuation_budget` | Combined strict bound including k equal to one. | `valuation_even`, `valuation_odd` | Proved |
+| DoublingBounds | `WittCarryAtlas.Witt.product_not_dvd` | Joint denominator jk has valuation below r. | `valuation_budget`, `padicValNat.mul` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.carryF_scalar` | Rational polynomial formula at a constant lift. | `carryF` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_constant` | No constant term. | `carryF_scalar` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_choose` | Normalized binomial coefficient at every positive exponent. | `Nat.add_one_mul_choose_eq` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.unit_power_gap` | Congruence modulo p to the power r plus one after removing k powers. | `pow_lift_dvd`, `ZMod.pow_card` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.product_precision` | Error divisible by pk in the local ring. | `product_not_dvd`, `prod_precision` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_approx` | Rational comparison after dividing by k. | `product_precision`, `scalar_choose`, `Ternary.scalarProduct_eq` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_unit` | Successive coefficients for a unit lift. | `unit_power_gap`, `scalar_approx` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_zero` | Exact vanishing for the literal zero digit. | `doubling_gap` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_window` | All digit lifts and the inclusive upper endpoint. | `scalar_unit`, `scalar_zero`, `carryF_congr` | Proved |
+| PrimeScalar | `WittCarryAtlas.Witt.scalar_substitute` | Transfer through arbitrary integral response representatives. | `scalar_window`, `AgreeThrough.comp_zeroLift`, `carryF_congr` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.quadraticLift` | Integral representative of the newest correction. | `Polynomial.C` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.quadratic_scalar` | Degree-two comparison before substitution. | `scalar_choose` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.quadratic_substitute` | Comparison through any N strictly below 3m. | `quadratic_scalar`, `AgreeThrough.comp_zeroLift` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.two_unit` | Two is nonzero in the field. | `ZMod.natCast_eq_zero_iff` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.quadratic_reduce` | Explicit reduced linear or quadratic response. | `ZMod.pow_card_sub_one_eq_one`, `two_unit` | Proved |
+| QuadraticCarry | `WittCarryAtlas.Witt.AgreeThrough.reduced` | Transfer agreement of integral polynomials to field coefficients. | `negligible_int` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2097 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1184 public theorems and 304 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2100 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1204 public theorems and 305 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -9666,4 +9699,86 @@ WittCarryAtlas.Ternary.At17.low_run {w : List (ZMod 3)} {ds : List (ZMod 3 × ZM
       3 ^ ds.length * WittCarryAtlas.Ternary.excess17 w ∧
     9 * (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.pairs17 w ds)).natTrailingDegree <
       157 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.pairs17 w ds)
+
+WittCarryAtlas.Witt.doubling_gap {p r : ℕ} (hp : 5 ≤ p) (hr : 0 < r) : 2 ^ (r + 1) < p ^ r
+
+WittCarryAtlas.Witt.valuation_odd {p s k : ℕ} (h : 5 ≤ p) (hk : 0 < k) (ht : k ≤ 2 ^ (2 * s + 1 + 1)) :
+  Nat.log p (k - 1) + padicValNat p k < 2 * s + 1
+
+WittCarryAtlas.Witt.valuation_even {p s k : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (hs : 0 < s) (hk : 0 < k)
+  (ht : k ≤ 2 ^ (2 * s + 1)) : Nat.log p (k - 1) + padicValNat p k < 2 * s
+
+WittCarryAtlas.Witt.valuation_budget {p r k : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (hr : 0 < r) (hk : 0 < k)
+  (ht : k ≤ 2 ^ (r + 1)) : Nat.log p (k - 1) + padicValNat p k < r
+
+WittCarryAtlas.Witt.product_not_dvd {p r k j : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (hr : 0 < r)
+  (ht : k ≤ 2 ^ (r + 1)) (hj : 0 < j) (hk : j < k) : ¬p ^ r ∣ j * k
+
+WittCarryAtlas.Witt.carryF_scalar (p r : ℕ) (b : ℤ) :
+  WittCarryAtlas.Witt.carryF p r (Polynomial.C b) Polynomial.X =
+    Polynomial.C (↑p ^ r)⁻¹ * ((Polynomial.X + Polynomial.C ↑b) ^ p ^ r - Polynomial.C (↑b ^ p ^ r))
+
+WittCarryAtlas.Witt.scalar_constant (p r : ℕ) (b : ℤ) :
+  (WittCarryAtlas.Witt.carryF p r (Polynomial.C b) Polynomial.X).coeff 0 = 0
+
+WittCarryAtlas.Witt.scalar_choose {p : ℕ} [hp : Fact (Nat.Prime p)] {k r : ℕ} (b : ℤ) (hk : 0 < k) :
+  (WittCarryAtlas.Witt.carryF p r (Polynomial.C b) Polynomial.X).coeff k =
+    ↑b ^ (p ^ r - k) / ↑k * ↑((p ^ r - 1).choose (k - 1))
+
+WittCarryAtlas.Witt.unit_power_gap {p : ℕ} [hp : Fact (Nat.Prime p)] {k r : ℕ} {b : ℤ} (hb : ↑b ≠ 0) (ht : k ≤ p ^ r) :
+  ↑p ^ (r + 1) ∣ b ^ (p ^ (r + 1) - k) - b ^ (p ^ r - k)
+
+WittCarryAtlas.Witt.product_precision {p : ℕ} [hp : Fact (Nat.Prime p)] {k r j : ℕ} (h : 5 ≤ p) (hr : 0 < r)
+  (ht : k ≤ 2 ^ (r + 1)) (hj : r ≤ j) :
+  ∃ z ∈ WittCarryAtlas.Witt.integralAt p, WittCarryAtlas.Ternary.scalarProduct (p ^ j) k = 1 + ↑p * ↑k * z
+
+WittCarryAtlas.Witt.scalar_approx {p : ℕ} [hp : Fact (Nat.Prime p)] {k r j : ℕ} (b : ℤ) (h : 5 ≤ p) (hr : 0 < r)
+  (hk : 0 < k) (ht : k ≤ 2 ^ (r + 1)) (hj : r ≤ j) :
+  (WittCarryAtlas.Witt.carryF p j (Polynomial.C b) Polynomial.X).coeff k - ↑b ^ (p ^ j - k) * (-1) ^ (k - 1) / ↑k ∈
+    WittCarryAtlas.Witt.negligible p
+
+WittCarryAtlas.Witt.scalar_unit {p : ℕ} [hp : Fact (Nat.Prime p)] {k r : ℕ} {b : ℤ} (hb : ↑b ≠ 0) (h : 5 ≤ p)
+  (hr : 0 < r) (hk : 0 < k) (ht : k ≤ 2 ^ (r + 1)) :
+  (WittCarryAtlas.Witt.carryF p (r + 1) (Polynomial.C b) Polynomial.X).coeff k -
+      (WittCarryAtlas.Witt.carryF p r (Polynomial.C b) Polynomial.X).coeff k ∈
+    WittCarryAtlas.Witt.negligible p
+
+WittCarryAtlas.Witt.scalar_zero {p : ℕ} [hp : Fact (Nat.Prime p)] {k r : ℕ} (h : 5 ≤ p) (hr : 0 < r)
+  (ht : k ≤ 2 ^ (r + 1)) : (WittCarryAtlas.Witt.carryF p r (Polynomial.C 0) Polynomial.X).coeff k = 0
+
+WittCarryAtlas.Witt.scalar_window {p : ℕ} [hp : Fact (Nat.Prime p)] {r : ℕ} (h : 5 ≤ p) (hr : 0 < r) (b : ℤ) :
+  WittCarryAtlas.Witt.AgreeThrough p (2 ^ (r + 1)) (WittCarryAtlas.Witt.carryF p (r + 1) (Polynomial.C b) Polynomial.X)
+    (WittCarryAtlas.Witt.carryF p r (Polynomial.C b) Polynomial.X)
+
+WittCarryAtlas.Witt.scalar_substitute {p : ℕ} [hp : Fact (Nat.Prime p)] {r n m : ℕ} (h : 5 ≤ p) (hr : 0 < r) (b : ℤ)
+  {u : Polynomial ℤ} (hu : ↑m ≤ ((WittCarryAtlas.Witt.reducePoly p) u).trailingDegree)
+  (hn : n < (2 ^ (r + 1) + 1) * m) :
+  WittCarryAtlas.Witt.AgreeThrough p n (WittCarryAtlas.Witt.carryF p (r + 1) (Polynomial.C b) u)
+    (WittCarryAtlas.Witt.carryF p r (Polynomial.C b) u)
+
+WittCarryAtlas.Witt.quadraticLift (p : ℕ) (b : ℤ) (u : Polynomial ℤ) : Polynomial ℤ
+
+WittCarryAtlas.Witt.quadratic_scalar {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (b : ℤ) :
+  WittCarryAtlas.Witt.AgreeThrough p 2
+    (WittCarryAtlas.Witt.carryF p 0 (Polynomial.C b) Polynomial.X -
+      WittCarryAtlas.Witt.carryF p 1 (Polynomial.C b) Polynomial.X)
+    (WittCarryAtlas.Witt.rational (WittCarryAtlas.Witt.quadraticLift p b Polynomial.X))
+
+WittCarryAtlas.Witt.quadratic_substitute {p : ℕ} [hp : Fact (Nat.Prime p)] {n m : ℕ} (h : 5 ≤ p) (b : ℤ)
+  {u : Polynomial ℤ} (hu : ↑m ≤ ((WittCarryAtlas.Witt.reducePoly p) u).trailingDegree) (hn : n < 3 * m) :
+  WittCarryAtlas.Witt.AgreeThrough p n
+    (WittCarryAtlas.Witt.carryF p 0 (Polynomial.C b) u - WittCarryAtlas.Witt.carryF p 1 (Polynomial.C b) u)
+    (WittCarryAtlas.Witt.rational
+      (WittCarryAtlas.Witt.quadraticLift p b (WittCarryAtlas.Witt.zeroLift ((WittCarryAtlas.Witt.reducePoly p) u))))
+
+WittCarryAtlas.Witt.two_unit {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) : 2 ≠ 0
+
+WittCarryAtlas.Witt.quadratic_reduce {p : ℕ} [hp : Fact (Nat.Prime p)] (h : 5 ≤ p) (b : ℤ) (u : Polynomial ℤ) :
+  (WittCarryAtlas.Witt.reducePoly p) (WittCarryAtlas.Witt.quadraticLift p b u) =
+    if ↑b = 0 then (WittCarryAtlas.Witt.reducePoly p) u
+    else Polynomial.C (1 / (2 * ↑b)) * (WittCarryAtlas.Witt.reducePoly p) u ^ 2
+
+WittCarryAtlas.Witt.AgreeThrough.reduced {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {x y : Polynomial ℤ}
+  (h : WittCarryAtlas.Witt.AgreeThrough p n (WittCarryAtlas.Witt.rational x) (WittCarryAtlas.Witt.rational y)) {i : ℕ}
+  (hi : i ≤ n) : ((WittCarryAtlas.Witt.reducePoly p) x).coeff i = ((WittCarryAtlas.Witt.reducePoly p) y).coeff i
 ```
