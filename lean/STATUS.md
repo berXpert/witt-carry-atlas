@@ -229,6 +229,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3a | 10.1a–d, 10.2a and 04f | [BlockRatios](WittCarryAtlas/Ratios/BlockRatios.lean), [Interpret](WittCarryAtlas/Ratios/Interpret.lean) | Proved |
 | 10.3b | 10.3a and 10.2e | [Central](WittCarryAtlas/Ratios/Central.lean) | Proved |
 | 10.3c | 10.3b, 04b and 10.1e | [UnitRange](WittCarryAtlas/Ratios/UnitRange.lean) | Proved |
+| 10.3d | 10.3c and the 10.1e signed zero-tail law | [UpperRange](WittCarryAtlas/Ratios/UpperRange.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3828,14 +3829,25 @@ The endpoints 1 and 4/3 use 1011 and 12011 respectively. The open interval betwe
 | UnitRange | `WittCarryAtlas.Ratios.lower_realization` | An explicit 011 finish for every target in (1,4/3). | `interior_realization`, `pair_ratio` | Proved |
 | UnitRange | `WittCarryAtlas.Ratios.unit_realization` | Unit-ending witnesses for 1 ≤ r < 3. | `ratio_1011`, `ratio_12011`, `lower_realization`, `central_realization`, `Interior.triple_ratio` | Proved |
 
+### 10.3d · All targets at least three
+
+Set g = ⌊(r−3)/2⌋ and s = r−2g. The cases s = 3 and s = 4 use 1 with g+1 zeros and 12011 with g+2 zeros. For the other s, the unit-ending theorem at s/3 uses a central input of ratio 6/s followed by 011 below four, and the central witness directly above four. The extra 2+g zeros give r. Strictly staying below 5/3 before the zeros avoids any assumption about the two leading signs at equality.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| UpperRange | `WittCarryAtlas.Ratios.split_upper` | Reduce the upper half-line to the half-open strip [3,5). | `Nat.floor_le`, `Nat.lt_floor_add_one` | Proved |
+| UpperRange | `WittCarryAtlas.Ratios.gap_ratio` | For any unit ending with 1 < r < 5/3, 2+g zeros give 3r+2g. | `zero_law` | Proved |
+| UpperRange | `WittCarryAtlas.Ratios.upper_strip` | A unit-ending prefix and positive zero tail throughout the strip plus 2g. | `odd_family`, `even_family`, `unit_realization`, `gap_ratio` | Proved |
+| UpperRange | `WittCarryAtlas.Ratios.upper_realization` | Every target at least three has a witness ending in zeros. | `split_upper`, `upper_strip` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2390 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1474 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2391 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1478 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11854,4 +11866,18 @@ WittCarryAtlas.Ratios.lower_realization {r : ℚ} (hl : 1 < r) (hu : r < 4 / 3) 
 
 WittCarryAtlas.Ratios.unit_realization {r : ℚ} (hl : 1 ≤ r) (hu : r < 3) :
   ∃ w, WittCarryAtlas.Ternary.unitEnd w ∧ WittCarryAtlas.Ratios.ratio w = r
+
+WittCarryAtlas.Ratios.split_upper {r : ℚ} (hl : 3 ≤ r) : ∃ s g, 3 ≤ s ∧ s < 5 ∧ r = s + 2 * ↑g
+
+WittCarryAtlas.Ratios.gap_ratio {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : 1 < WittCarryAtlas.Ratios.ratio w) (hu : WittCarryAtlas.Ratios.ratio w < 5 / 3) (g : ℕ) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ternary.gap w (2 + g)) = 3 * WittCarryAtlas.Ratios.ratio w + 2 * ↑g
+
+WittCarryAtlas.Ratios.upper_strip {s : ℚ} (hl : 3 ≤ s) (hu : s < 5) (g : ℕ) :
+  ∃ w,
+    WittCarryAtlas.Ternary.unitEnd w ∧
+      ∃ n, 0 < n ∧ WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ternary.gap w n) = s + 2 * ↑g
+
+WittCarryAtlas.Ratios.upper_realization {r : ℚ} (hl : 3 ≤ r) :
+  ∃ w, WittCarryAtlas.Ternary.unitEnd w ∧ ∃ n, 0 < n ∧ WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ternary.gap w n) = r
 ```

@@ -1925,3 +1925,7 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.ratio_12011
 #print axioms WittCarryAtlas.Ratios.lower_realization
 #print axioms WittCarryAtlas.Ratios.unit_realization
+#print axioms WittCarryAtlas.Ratios.split_upper
+#print axioms WittCarryAtlas.Ratios.gap_ratio
+#print axioms WittCarryAtlas.Ratios.upper_strip
+#print axioms WittCarryAtlas.Ratios.upper_realization
