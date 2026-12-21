@@ -1917,3 +1917,5 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.interpret
 #print axioms WittCarryAtlas.Ratios.interpret_legal
 #print axioms WittCarryAtlas.Ratios.interpret_orders
+#print axioms WittCarryAtlas.Ratios.central_realization
+#print axioms WittCarryAtlas.Ratios.interior_realization

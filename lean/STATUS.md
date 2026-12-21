@@ -227,6 +227,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2e | 10.2a–d | [Itinerary](WittCarryAtlas/Ratios/Itinerary.lean), [Reachability](WittCarryAtlas/Ratios/Reachability.lean) | Proved |
 | 10.2e extension | 10.2a–d and the walk lemmas of 10.2e | [Budget](WittCarryAtlas/Ratios/Budget.lean), [RouteCost](WittCarryAtlas/Ratios/RouteCost.lean), [Phases](WittCarryAtlas/Ratios/Phases.lean), [LocalBound](WittCarryAtlas/Ratios/LocalBound.lean), [Termination](WittCarryAtlas/Ratios/Termination.lean) | Proved |
 | 10.3a | 10.1a–d, 10.2a and 04f | [BlockRatios](WittCarryAtlas/Ratios/BlockRatios.lean), [Interpret](WittCarryAtlas/Ratios/Interpret.lean) | Proved |
+| 10.3b | 10.3a and 10.2e | [Central](WittCarryAtlas/Ratios/Central.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3804,14 +3805,23 @@ The empty program gives 121. Read a nonempty program by interpreting its tail fi
 | Interpret | `WittCarryAtlas.Ratios.interpret_legal` | Preserve admissibility and scaled ratio, with interior output for nonempty programs. | `Descent.Legal`, `seed_admissible`, `Admissible.scaled_F`, `Admissible.scaled_G`, `Admissible.scaled_E`, `Admissible.scaled_D` | Proved |
 | Interpret | `WittCarryAtlas.Ratios.interpret_orders` | Genuine finite positive orders and the scaled coordinate. | `positive_orders`, `interpret_legal` | Proved |
 
+### 10.3b · Central realization
+
+Given 4/3 < r ≤ 2, apply the arithmetic existence theorem at x = 3r, then interpret that program. If r < 2 the program cannot be empty, so its output is interior.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Central | `WittCarryAtlas.Ratios.central_realization` | An admissible witness throughout (4/3,2], interior below two. | `Descent.program_exists`, `interpret_legal` | Proved |
+| Central | `WittCarryAtlas.Ratios.interior_realization` | An interior witness throughout (4/3,2). | `central_realization` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2388 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1466 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2389 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1468 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11804,4 +11814,11 @@ WittCarryAtlas.Ratios.interpret_orders {x : ℚ} {p : List WittCarryAtlas.Ratios
       0 < WittCarryAtlas.Witt.e (WittCarryAtlas.Ratios.interpret p) ∧
         WittCarryAtlas.Witt.e (WittCarryAtlas.Ratios.interpret p) < ⊤ ∧
           x = 3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.interpret p)
+
+WittCarryAtlas.Ratios.central_realization {r : ℚ} (hl : 4 / 3 < r) (hu : r ≤ 2) :
+  ∃ w,
+    WittCarryAtlas.Ratios.Admissible w ∧ WittCarryAtlas.Ratios.ratio w = r ∧ (r < 2 → WittCarryAtlas.Ratios.Interior w)
+
+WittCarryAtlas.Ratios.interior_realization {r : ℚ} (hl : 4 / 3 < r) (hu : r < 2) :
+  ∃ w, WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = r
 ```
