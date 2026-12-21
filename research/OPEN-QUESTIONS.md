@@ -6,7 +6,7 @@
 
 The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. The [signed correction](frobenius/next-coefficients.md) identifies the first linear error, and Astra's degree-54 seed removes the need for the larger seed to prove the leading law.
 
-1. What is the first error after including $s^{3q}U_k^6$? Check shifts from $5q$ onward.
+1. The [Pascal law](frobenius/nonlinear.md) predicts the first error after including $s^{3q}U_k^6$. Can the larger comparison below $15q$ be expressed using only $U_k$ and the index, eliminating the extra all-ones coordinate?
 2. Can two changed prefix digits restore an excess above $9q$? [One change](frobenius/single-change.md) always lowers the order.
 3. Do the odd-prefix and double-zero families agree beyond the leading term after the index shift and cubing?
 

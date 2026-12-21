@@ -1,0 +1,5 @@
+Divided coefficients and scalar gaps passed
+Weighted expansion below 50: ten monomials
+2->5: 135 shifts, 8 nonzeros, first errors [(81, 2), (81, 2), None, None, None]
+5->8: 3645 shifts, 339 nonzeros, first errors [(1377, 1), (1539, 2), (2511, 2), (3159, 1), None]
+8->11: 98415 shifts, 9269 nonzeros, first errors [(39123, 2), (39609, 2), (60021, 2), (79461, 1), None]

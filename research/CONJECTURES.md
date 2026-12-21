@@ -49,3 +49,5 @@ The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 an
 | F6 | For $k=3j+2$, $E=3^{j+2}$, the first three shifts of $U_k$ are $E,5E/3,19E/9$, each with coefficient one. | 🟢 [Coefficient propagation](frobenius/next-coefficients.md) |
 | F7 | Adding $s^{3q}U_k^6$ to F2 gives agreement strictly below $5q$. The first error of the uncorrected map is at $3q+6E$ for $k\ge5$. | 🟢 [Expansion](frobenius/next-coefficients.md) · 🔵 [Direct windows](frobenius/signed-results.txt) |
 | F8 | Changing one prefix digit of $1^{2k}2$ to 0 or 2 gives discrepancy order $4q,16q/3$ or $6q$ for $k\ge1$. | 🟢 [Classification](frobenius/single-change.md) · 🔵 [112 tests](frobenius/perturb-results.txt) |
+| F9 | For $k=3j+2$, the all-ones unit below degree $q$ encodes row $j+1$ of Pascal's triangle modulo three. The relabelled list evolves by $1+F$. | 🟢 [Unit recurrence and digit readout](frobenius/nonlinear.md) |
+| F10 | The first error of F7 is controlled by $3^{v_3(j+1)}$ for $j\ge1$. A comparison using the full unit holds below $15q$. | 🟢 [Weighted expansion](frobenius/nonlinear.md) · 🔵 [Three direct windows](frobenius/nonlinear-results.txt) |
