@@ -1,0 +1,12 @@
+Weighted expansion below 50: ten monomials
+Rational tree sums integral and matched grouped seed through degree 53
+k=2: baseline=81, U=(9, 1), H=(3, 2)
+k=5: baseline=2187, U=(27, 1), H=(27, 2)
+  2->5: elementary error=(111, 2), with three terms=(127, 2), index weights matched 135 shifts (8 nonzeros)
+  H transport below 108: first uncorrected error=None, corrected errors=0
+k=8: baseline=59049, U=(81, 1), H=(243, 2)
+  5->8: elementary error=(1647, 1), with three terms=(1791, 1), index weights matched 3645 shifts (339 nonzeros)
+  H transport below 2916: first uncorrected error=(2673, 2), corrected errors=0
+k=11: baseline=1594323, U=(243, 1), H=(2187, 2)
+  8->11: elementary error=(40095, 1), with three terms=(41391, 1), index weights matched 98415 shifts (9269 nonzeros)
+  H transport below 78732: first uncorrected error=(60507, 2), corrected errors=0

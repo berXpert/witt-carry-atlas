@@ -44,6 +44,11 @@ def expansion():
     p = add(odd(x, y), {(6, 0): 2, (4, 1): 2})
     q = add(even(y, p), {(9, 0): 1})
     t = odd(p, q)
+    # The third-rate proof also needs x_(k+2) through weight 30.
+    assert {(a, b): c for (a, b), c in t.items() if 2*a+5*b < 31} == {
+        (9, 0): 1, (11, 1): 2, (9, 2): 1, (12, 1): 2,
+        (0, 6): 2, (5, 4): 2, (10, 2): 2, (15, 0): 2,
+    }
     assert even(q, t) == {
         (20, 1): 1, (15, 3): 1, (0, 9): 1,
         (18, 2): 2, (21, 1): 1, (14, 4): 1,
