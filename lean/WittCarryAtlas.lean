@@ -135,3 +135,7 @@ import WittCarryAtlas.Ternary.ReturnLaw
 import WittCarryAtlas.Ternary.HalvingSeed
 import WittCarryAtlas.Ternary.HalvingFamily
 import WittCarryAtlas.Ternary.HalvingCounts
+import WittCarryAtlas.Ternary.CollisionAux
+import WittCarryAtlas.Ternary.CollisionMid
+import WittCarryAtlas.Ternary.CollisionSource
+import WittCarryAtlas.Ternary.SignedCollision
