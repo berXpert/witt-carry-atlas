@@ -2,6 +2,8 @@
 
 This is a work queue for Codex. Place this file at the repository root. The plan records targets, not verification claims. It was prepared against the atlas at commit 4c157b4. Reconcile it with any later local work before starting.
 
+**The original roadmap concludes with [10.3](lean/STATUS.md#milestone-103-results).** The initial prompts below are retained for context. Independent research, including 08.8, remains outside the realization proof.
+
 ## First request
 
 ```text
@@ -160,7 +162,7 @@ Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md
 
 1. **[10.1 complete](lean/STATUS.md#milestone-101-results).** The four [block transformations](lean/WittCarryAtlas/Ratios/Blocks.lean) restore the interior from every admissible state, including the separately verified seed 121. [Single-block pairs and repeated F₁](lean/WittCarryAtlas/Ratios/Families.lean), both finishing transformations and the [signed zero-tail criterion](lean/WittCarryAtlas/Ratios/Tails.lean) are proved. Input 1 shows that the endpoint qualification matters.
 2. **[10.2 complete](lean/STATUS.md#milestone-102-results).** The [cycle-free induction](lean/WittCarryAtlas/Ratios/Four.lean) and [certified coverage](lean/WittCarryAtlas/Ratios/PrefixTree.lean) give a [finite legal program](lean/WittCarryAtlas/Ratios/Reachability.lean) for every rational in (4,6]. The [local budget proof](lean/WittCarryAtlas/Ratios/Termination.lean) also gives termination by lexicographic descent. Each program retains its final block and reciprocal bit.
-3. **10.3 open.** Interpret the [programs](lean/WittCarryAtlas/Ratios/Programs.lean) using 121 and the four block laws. Use F and G at index h+1, E and D at index h. Relate x to 3e/d and use the strict switch guard to justify G. Then use the finishing and zero-tail laws for targets outside the central interval. Target positive integers a ≥ b > 0 and a finite ternary word with finite positive d,e satisfying b·e = a·d. Allow trailing zeros. This says nothing about realizing the particular pair (b,a).
+3. **[10.3 complete](lean/STATUS.md#milestone-103-results).** [Interpret legal programs](lean/WittCarryAtlas/Ratios/Interpret.lean) from 121 and prove the [universal ratio theorem](lean/WittCarryAtlas/Ratios/Realization.lean). For all positive integers $a\ge b$, a finite ternary word has finite positive orders with $b\,e=a\,d$. The construction gives a unit ending below three and permits trailing zeros. [Arithmetic closure](lean/WittCarryAtlas/Ratios/Arithmetic.lean) and the [fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) are proved, including the exclusion of [reciprocal fixed points](lean/WittCarryAtlas/Ratios/ReciprocalFixed.lean). The minimum scale and the soundness of the experimental word algorithms are separate questions.
 
 Optional application of step 1. The [common series](ratios/common-series/common-series.md) and [period law](ratios/common-series/period.md) give a proposed signed comparison for the E and F families from 121. The abstract shift argument can be separated from the two weighted polynomial identities and the seed certificates. This research is independent of the rational descent and finite covering certificate.
 

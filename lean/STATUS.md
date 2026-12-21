@@ -1,11 +1,18 @@
 # Verification status
 
+**[Milestone 10.3 completes the rational realization proof](#milestone-103-results).**
+For every rational $r\ge1$ a finite ternary word has positive finite orders
+with $e/d=r$. The [public statements](WittCarryAtlas/Ratios/Realization.lean)
+cover rational targets, natural cross-products and the original polynomial orders.
+The [arithmetic corollaries](WittCarryAtlas/Ratios/Arithmetic.lean) concern
+existence of representatives. General minimum scales and verification of the
+experimental word arithmetic algorithms remain open.
+
 **[Milestone 10.2 is proved](#milestone-102-results).** Every rational x in (4,6]
 has a [finite legal program](WittCarryAtlas/Ratios/Reachability.lean).
 The [cycle-free proof](WittCarryAtlas/Ratios/Four.lean) uses unreduced
 denominators. A separate [bounded descent](WittCarryAtlas/Ratios/Termination.lean)
 proves termination with at most 10b+34 moves per odd-base segment at exponent zero.
-The interpretation by actual Witt words remains for 10.3.
 
 **[Milestone 10.1 is proved](#milestone-101-results), including the finishing rules.**
 The four [block maps](WittCarryAtlas/Ratios/Blocks.lean) apply to genuine
@@ -232,6 +239,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3d | 10.3c and the 10.1e signed zero-tail law | [UpperRange](WittCarryAtlas/Ratios/UpperRange.lean) | Proved |
 | 10.3e | 10.3c–d and 04f | [Realization](WittCarryAtlas/Ratios/Realization.lean) | Proved |
 | 10.3f | 10.3e for arithmetic, 10.1 and 10.3a–d for the explicit suffix | [Arithmetic](WittCarryAtlas/Ratios/Arithmetic.lean) | Proved |
+| 10.3g | 10.3a–b, 10.3f and rational square reflection | [FixedRatios](WittCarryAtlas/Ratios/FixedRatios.lean), [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean), [ReciprocalFixed](WittCarryAtlas/Ratios/ReciprocalFixed.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3867,14 +3875,51 @@ Words of ratio at least one have genuine representatives for the sum and product
 | Arithmetic | `WittCarryAtlas.Ratios.Admissible.fixed_addition` | F₁ followed by 2+g zeros adds 8/3+2g. | `Admissible.ratio_F_one`, `gap_ratio` | Proved |
 | Arithmetic | `WittCarryAtlas.Ratios.Admissible.add_suffix` | Literal twelve-digit suffix for addition by 8/3. | `Admissible.fixed_addition`, `F_word` | Proved |
 
+### 10.3g · Fixed ratios of all four blocks
+
+Write s = 2^k. On the admissible domain, F fixes exactly the ratio 16(s−1)/(9s−6) when k ≥ 2. At k = 1 its algebraic fixed point is the excluded endpoint 4/3. E fixes (18s−8)/(9s−3) for every positive k. Iteration at each interior fixed point multiplies both orders by (54s)^n and gives distinct words. At E₁ this is the ratio 28/15, central coordinate 28/5 and scale factor 108. Neither G under its strict guard nor D at any positive index can fix a rational ratio. The reciprocal proof reflects a rational square into a natural square and excludes it between consecutive squares.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.ratio_E_one` | E₁ sends r to 14/9+r/6. | `Admissible.scaled_E` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.F_linear` | F ratio with the affine denominator cleared. | `Admissible.scaled_F` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.E_linear` | E ratio with the affine denominator cleared. | `Admissible.scaled_E` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.fixedF` | Algebraic F fixed ratio. | `Rat` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.fixedE` | Algebraic E fixed ratio. | `Rat` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.F_fixed_iff` | Exact F fixed-point criterion. | `Admissible.F_linear` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.E_fixed_iff` | Exact E fixed-point criterion. | `Admissible.E_linear` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.fixedF_interior` | The F root lies in the open central interval for k ≥ 2. | `fixedF` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.fixedE_interior` | The E root lies in the open central interval for k ≥ 1. | `fixedE` | Proved |
+| FixedRatios | `WittCarryAtlas.Ratios.Admissible.F_one_ne` | F₁ has no admissible fixed ratio. | `Admissible.F_fixed_iff`, `Admissible.bounds` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.Scales` | A transformation preserves an interior ratio and multiplies the depth. | `Interior`, `ratio` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.Scales.iterate` | Both orders scale by the nth power at that ratio. | `ratio_eq_iff` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.Scales.injective` | Growth of the first order separates all iterates. | `Scales.iterate`, `Nat.pow_right_injective` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.Scales.infinite` | An interior fixed ratio with growing depth has infinitely many witnesses. | `Scales.injective`, `interior_realization` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.F_scales` | F at its fixed ratio multiplies depth by 54·2^k. | `Admissible.F_fixed_iff`, `Admissible.blockF` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.E_scales` | E at its fixed ratio multiplies depth by 54·2^k. | `Admissible.E_fixed_iff`, `Admissible.blockE` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.infinite_F` | Infinitely many interior witnesses of the F fixed ratio for k ≥ 2. | `F_scales`, `fixedF_interior`, `Scales.infinite` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.infinite_E` | Infinitely many interior witnesses of the E fixed ratio for k ≥ 1. | `E_scales`, `fixedE_interior`, `Scales.infinite` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.E_one_scales` | E₁ preserves 28/15 and multiplies depth by 108. | `E_scales` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.fixed_family` | A 28/15 witness and an injective orbit with exact unreduced orders. | `E_one_scales`, `Scales.iterate`, `interior_realization` | Proved |
+| FixedFamily | `WittCarryAtlas.Ratios.infinite_28_15` | Infinitely many distinct interior words at 28/15. | `E_one_scales`, `Scales.infinite` | Proved |
+| ReciprocalFixed | `WittCarryAtlas.Ratios.paired_ratio` | At a common input the paired ratios multiply to three. | `scaled_flip`, `ratio_pos` | Proved |
+| ReciprocalFixed | `WittCarryAtlas.Ratios.Admissible.G_ne` | The G block never preserves the input ratio under its guard. | `Admissible.F_linear`, `Admissible.FG`, `Rat.isSquare_natCast_iff` | Proved |
+| ReciprocalFixed | `WittCarryAtlas.Ratios.Admissible.D_ne` | The D block never preserves the input ratio. | `Admissible.E_linear`, `Admissible.ED`, `Rat.isSquare_natCast_iff` | Proved |
+
+### Scope after 10.3
+
+The realization proof uses genuine normalized Witt responses, the qualified endpoint 121, verified block transformations and arithmetic closure. The final coordinate is 3 times the ratio. Unit-ending existence below three and the tail construction above it make no assertion of necessity or minimal word length. The statement does not prescribe the unreduced order pair. The [8/7 scale theorem](#milestone-082-results) illustrates the difference.
+
+The code for constructing words and comparing polynomial pairs is separate from the proof. The unrestricted safety and missing-power conjectures, unrestricted divisibility, 08.8 and limiting-series research are independent.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2393 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1489 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2396 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1510 public theorems and 406 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3915,6 +3960,8 @@ Words of ratio at least one have genuine representatives for the sum and product
 | [Additional block and tail checks](tools/ratio_cases.py) with the compiled [ghost solver](../ratios/rational/direct.cpp) | All 48 order pairs matched, including both endpoint behaviors and the exceptional tail 1101100. |
 | `python3 lean/tools/exit_rows.py --check` at root | The 52 literal rows agree with the CSV, including conversion of F indices to exponents. Rebuilding the independent Python certificate in a disposable copy also gave a byte-identical CSV. |
 | `python3 verify_certificate.py` and `python3 descent.py` in ratios/rational | The original exhaustive check and compact checker passed. The latter found 108 leaves and 215 nodes. Its 65,792 single-segment cases gave 33,024 even-base reductions, 1,032 endpoints, 31,431 class 8 exits and 305 pattern exits. These numerical tests supply no proof assumptions. |
+| [10.3 numerical checks](../ratios/rational/word-ops.md#5-reproduction) in a disposable copy | The rational construction grid checked 12,177 targets. The word tests passed 3,528 constructor operations, 2,832 eligible short-input operations, 73 direct GMP words through order 26,784, 1,152 integer-tail rewrites, 17 fixed additions and 119 related-pair sums. The experiments also rejected an illegal G₁ and insufficient precision. |
+| Fixed-point cross-check using exact fractions | Forward order arithmetic for 10 repetitions at each E index 1–4 and F index 2–4 matched the factor 54·2^k. Both reciprocal square tests were negative at each index 1–100. These checks are independent of the all-index Lean proofs. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -11951,4 +11998,100 @@ WittCarryAtlas.Ratios.Admissible.fixed_addition {w : List (ZMod 3)} (hw : WittCa
 
 WittCarryAtlas.Ratios.Admissible.add_suffix {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w) :
   WittCarryAtlas.Ratios.ratio (w ++ [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0]) = WittCarryAtlas.Ratios.ratio w + 8 / 3
+
+WittCarryAtlas.Ratios.Admissible.ratio_E_one {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.E w 1) = 14 / 9 + WittCarryAtlas.Ratios.ratio w / 6
+
+WittCarryAtlas.Ratios.Admissible.F_linear {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  9 * 2 ^ k * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.F w k) =
+    6 * WittCarryAtlas.Ratios.ratio w + 16 * (2 ^ k - 1)
+
+WittCarryAtlas.Ratios.Admissible.E_linear {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  9 * 2 ^ k * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.E w k) =
+    3 * WittCarryAtlas.Ratios.ratio w + 18 * 2 ^ k - 8
+
+WittCarryAtlas.Ratios.fixedF (k : ℕ) : ℚ
+
+WittCarryAtlas.Ratios.fixedE (k : ℕ) : ℚ
+
+WittCarryAtlas.Ratios.Admissible.F_fixed_iff {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.F w k) = WittCarryAtlas.Ratios.ratio w ↔
+    WittCarryAtlas.Ratios.ratio w = WittCarryAtlas.Ratios.fixedF k
+
+WittCarryAtlas.Ratios.Admissible.E_fixed_iff {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.E w k) = WittCarryAtlas.Ratios.ratio w ↔
+    WittCarryAtlas.Ratios.ratio w = WittCarryAtlas.Ratios.fixedE k
+
+WittCarryAtlas.Ratios.fixedF_interior {k : ℕ} (hk : 2 ≤ k) :
+  4 / 3 < WittCarryAtlas.Ratios.fixedF k ∧ WittCarryAtlas.Ratios.fixedF k < 2
+
+WittCarryAtlas.Ratios.fixedE_interior {k : ℕ} (hk : 1 ≤ k) :
+  4 / 3 < WittCarryAtlas.Ratios.fixedE k ∧ WittCarryAtlas.Ratios.fixedE k < 2
+
+WittCarryAtlas.Ratios.Admissible.F_one_ne {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.F w 1) ≠ WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Ratios.Scales (f : List (ZMod 3) → List (ZMod 3)) (r : ℚ) (m : ℕ) : Prop
+
+WittCarryAtlas.Ratios.Scales.iterate {w : List (ZMod 3)} {r : ℚ} {f : List (ZMod 3) → List (ZMod 3)} {m : ℕ}
+  (hf : WittCarryAtlas.Ratios.Scales f r m) (hw : WittCarryAtlas.Ratios.Interior w)
+  (hr : WittCarryAtlas.Ratios.ratio w = r) (n : ℕ) :
+  WittCarryAtlas.Ratios.Interior (f^[n] w) ∧
+    WittCarryAtlas.Ratios.ratio (f^[n] w) = r ∧
+      WittCarryAtlas.Ternary.depth (f^[n] w) = m ^ n * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth (f^[n] w) = m ^ n * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ratios.Scales.injective {w : List (ZMod 3)} {r : ℚ} {f : List (ZMod 3) → List (ZMod 3)} {m : ℕ}
+  (hf : WittCarryAtlas.Ratios.Scales f r m) (hm : 2 ≤ m) (hw : WittCarryAtlas.Ratios.Interior w)
+  (hr : WittCarryAtlas.Ratios.ratio w = r) : Function.Injective fun n => f^[n] w
+
+WittCarryAtlas.Ratios.Scales.infinite {r : ℚ} {f : List (ZMod 3) → List (ZMod 3)} {m : ℕ}
+  (hf : WittCarryAtlas.Ratios.Scales f r m) (hm : 2 ≤ m) (hl : 4 / 3 < r) (hu : r < 2) :
+  {w | WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = r}.Infinite
+
+WittCarryAtlas.Ratios.F_scales {k : ℕ} (hk : 1 ≤ k) :
+  WittCarryAtlas.Ratios.Scales (fun w => WittCarryAtlas.Ratios.F w k) (WittCarryAtlas.Ratios.fixedF k) (54 * 2 ^ k)
+
+WittCarryAtlas.Ratios.E_scales {k : ℕ} (hk : 1 ≤ k) :
+  WittCarryAtlas.Ratios.Scales (fun w => WittCarryAtlas.Ratios.E w k) (WittCarryAtlas.Ratios.fixedE k) (54 * 2 ^ k)
+
+WittCarryAtlas.Ratios.infinite_F {k : ℕ} (hk : 2 ≤ k) :
+  {w | WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = WittCarryAtlas.Ratios.fixedF k}.Infinite
+
+WittCarryAtlas.Ratios.infinite_E {k : ℕ} (hk : 1 ≤ k) :
+  {w | WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = WittCarryAtlas.Ratios.fixedE k}.Infinite
+
+WittCarryAtlas.Ratios.E_one_scales : WittCarryAtlas.Ratios.Scales (fun w => WittCarryAtlas.Ratios.E w 1) (28 / 15) 108
+
+WittCarryAtlas.Ratios.fixed_family :
+  ∃ w,
+    WittCarryAtlas.Ratios.Interior w ∧
+      WittCarryAtlas.Ratios.ratio w = 28 / 15 ∧
+        (Function.Injective fun n => (fun v => WittCarryAtlas.Ratios.E v 1)^[n] w) ∧
+          ∀ (n : ℕ),
+            have u := (fun v => WittCarryAtlas.Ratios.E v 1)^[n] w;
+            WittCarryAtlas.Ratios.Interior u ∧
+              WittCarryAtlas.Ratios.ratio u = 28 / 15 ∧
+                WittCarryAtlas.Ternary.depth u = 108 ^ n * WittCarryAtlas.Ternary.depth w ∧
+                  WittCarryAtlas.Ternary.secondDepth u = 108 ^ n * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ratios.infinite_28_15 :
+  {w | WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = 28 / 15}.Infinite
+
+WittCarryAtlas.Ratios.paired_ratio {u v : List (ZMod 3)}
+  (hp :
+    WittCarryAtlas.Ternary.secondDepth u * WittCarryAtlas.Ternary.secondDepth v =
+      3 * WittCarryAtlas.Ternary.depth u * WittCarryAtlas.Ternary.depth v) :
+  WittCarryAtlas.Ratios.ratio u * WittCarryAtlas.Ratios.ratio v = 3
+
+WittCarryAtlas.Ratios.Admissible.G_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w) (hk : 1 ≤ k)
+  (hg : 27 * WittCarryAtlas.Ratios.M w k < 4 * WittCarryAtlas.Ratios.tau w k) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.G w k) ≠ WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Ratios.Admissible.D_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) : WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.D w k) ≠ WittCarryAtlas.Ratios.ratio w
 ```

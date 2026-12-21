@@ -2,7 +2,7 @@
 
 **Constructive argument with a finite certificate · December 19, 2026**
 
-I obtain the following result using the carry lemmas in the accompanying notes. The full statement remains a proposal. The [block and finishing rules](../../lean/STATUS.md#milestone-101-results) and [abstract central reachability](../../lean/STATUS.md#milestone-102-results) have been proved in Lean. The latter uses the [cycle-free argument](descent.md) in place of the orbit argument below. Composing these results for all rational targets remains for 10.3.
+**[Verified in Lean](../../lean/STATUS.md#milestone-103-results).** The proof combines the [block and finishing rules](../../lean/STATUS.md#milestone-101-results), [abstract central reachability](../../lean/STATUS.md#milestone-102-results) and [genuine word realization](../../lean/WittCarryAtlas/Ratios/Realization.lean). Lean uses [cycle-free descent](descent.md) in place of the historical orbit argument in sections 3–5. The implementation and its test results are independent of the formal theorem.
 
 **Statement.** Use ordinary 3-typical Witt addition over $\mathbb F_3[t]$ with $t$ formal. Read an interior word $w$ from low to high coordinate index. Let $U(w)$ be the last coordinate of $(1,w,0)+[t]$, and set
 
@@ -130,7 +130,7 @@ The preceding argument supplies a certified word for every rational $q$ strictly
 * For $2<r<3$ construct $q=2r/3$ and append 0111, which gives $3q/2$.
 * For $r\ge3$ put $h=\lfloor(r-3)/2\rfloor$ and $s=r-2h$, so $3\le s<5$. At $s=3$ use 1 followed by $h+1$ zeros. At $s=4$ use 12011 followed by $h+2$ zeros. For $4<s<5$ construct $q=s/3$. For $3<s<4$ construct $q=6/s$ and append 011 to obtain $s/3$. In these last two cases append $h+2$ zeros. The first two row conditions hold and $1<s/3<5/3$, so the result is $3(s/3)+2h=r$.
 
-This completes the proposed proof for arbitrary rational targets. In the implementation a reciprocal can equivalently be applied as a change of the last block, so some paths use the reciprocal of the intermediate $q$ before choosing the last block.
+The [formal proof](../../lean/WittCarryAtlas/Ratios/UpperRange.lean) also applies these endings to handle the upper range. In the implementation a reciprocal can equivalently be applied as a change of the last block, so some paths use the reciprocal of the intermediate $q$ before choosing the last block.
 
 ## 7. Reproducing the checks
 

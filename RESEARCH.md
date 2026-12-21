@@ -4,11 +4,13 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
+[Milestone 10.3](lean/STATUS.md#milestone-103-results) proves that every rational $r\ge1$ occurs as a ratio of finite positive Witt response orders. The proof interprets the [10.2 arithmetic programs](lean/WittCarryAtlas/Ratios/Programs.lean) using the [10.1 block laws](lean/WittCarryAtlas/Ratios/Blocks.lean). It also gives infinitely many distinct witnesses for $28/15$ and classifies the fixed ratios of the four individual blocks. The [finite-word algorithms](ratios/rational/word-ops.md) have independent numerical tests. Their general implementation correctness remains open.
+
 [09.3](lean/STATUS.md#milestone-09-results) certifies [binary branches and the seven-state table](foundations/binary-witt-notes.md#formal-verification-and-further-consequences). Only the interior `1` gives order three. At order two the interior is a string of zeros followed by a one, a free bit, and any number of trailing zeros. The [archived counts](foundations/binary-witt-families.csv) extend to length 20.
 
 [09.1 and 09.2](lean/STATUS.md#milestone-09-results) prove [doubling for every prime at least five](foundations/witt-response-proof.md) directly from the Witt carry rows. The last nonzero interior digit determines the first coefficient bijectively once the prefix is fixed. This gives uniform counts at each order above one. The [independent ghost checks](foundations/doubling_check.py) use finite precision.
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.7 and 09.1–09.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.7 and 09.1–10.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -53,6 +55,7 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 | Extending the range | [The 9/8 pattern](ratios/nine-eighths/nine-eighths.md) · [Crossing 3](ratios/crossing-three/crossing-three.md) · [Dyadic ratios](ratios/dyadic/dyadic-witt.md) |
 | General construction | [Rational ratios](ratios/rational/rational-witt.md) · [Constructor](ratios/rational/witt.py) · [Certificate verifier](ratios/rational/verify_certificate.py) |
 | [10.2 verified arithmetic](lean/STATUS.md#milestone-102-results) | [Descent without cycles](ratios/rational/descent.md) · [Compact certificate checks](ratios/rational/descent.py) |
+| [10.3 universal realization](lean/STATUS.md#milestone-103-results) | [Main theorems](lean/WittCarryAtlas/Ratios/Realization.lean) · [Fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) |
 | Arithmetic on finite ternary words | [Digit rules and polynomial composition](ratios/rational/word-ops.md) · [Arithmetic engine](ratios/rational/word_ops.py) · [Tests](ratios/rational/verify_word_ops.py) |
 | Shared series for the 121 construction | [Constant 54 and the counter](ratios/common-series/common-series.md) · [Period 18 and exact cutoffs](ratios/common-series/period.md) · [Calculator](ratios/common-series/period.py) |
 | Recovering a number from a limiting series | [3-adic parameter and inverse](ratios/common-series/adic.md) · [Five-coefficient check](ratios/common-series/adic.py) |

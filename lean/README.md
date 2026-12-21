@@ -109,6 +109,12 @@ python3 lean/tools/exit_rows.py --check
 (cd ratios/rational && python3 verify_certificate.py && python3 descent.py)
 ```
 
+Milestone 10.3 proves [universal rational realization](WittCarryAtlas/Ratios/Realization.lean).
+The main declarations are `WittCarryAtlas.Ratios.realize`, `realize_nat` and
+`realize_orders` in the same namespace. [Arithmetic](WittCarryAtlas/Ratios/Arithmetic.lean)
+gives closure and one explicit suffix. [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean)
+proves that iterating E₁ at 28/15 gives distinct words of that ratio.
+
 ## Build and audit
 
 With Git and Elan installed, run the following from the repository root.

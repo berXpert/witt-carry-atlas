@@ -10,7 +10,7 @@
 | Constructor words | Pull comparisons backwards through the blocks | Both operations without first evaluating either input ratio |
 | General words | Compose the response polynomials | Both operations at the level of order ratios, then search for a word |
 
-The three constructions below are proposed deductions. New claims have not been verified in Lean. The first group of rules is independent of 10.2. For the latter two methods, each successful result is justified by the block rules. General termination of the unbounded word search uses the [proposed arithmetic descent](descent.md). This work requires no 3-adic limiting assumptions.
+[Milestone 10.3](../../lean/STATUS.md#milestone-103-results) proves existence of representatives for sums and products of ratios at least one and for any quotient at least one. The [fixed addition suffix](../../lean/WittCarryAtlas/Ratios/Arithmetic.lean) is also verified on admissible words. The remaining comparison, substitution and algorithmic correctness arguments below are proposals supported by independent tests. The first group of rules is independent of 10.2. For the latter two methods, each successful result is justified by the block rules. The proposed proof of unbounded search termination uses the [verified arithmetic descent](descent.md). This work requires no 3-adic limiting assumptions.
 
 ## 1. Short exact rewrites
 
@@ -162,7 +162,7 @@ At each stage try the affine inverse at $x$, and also at $27/x$ if $9/2<x<6$. Fo
 
 Breadth-first search is finitely branching. Any legal program in this grammar can be traversed backwards since the affine branch and index are determined by its unswitched output. Equal matrices up to positive scaling have the same continuation choices. This proves completeness relative to the existence of such a program. The default search budget is 30,000 distinct matrices. Set it to None for unbounded search. Budget exhaustion gives no evidence of impossibility. Fewest central blocks with the selected finish need not mean shortest digit string.
 
-There are two different questions here. Verification of a successful path requires only its local transformations and the sign comparisons. Proving that every rational target at least one admits such a path is the remaining rational-realization project. Because the method returns some representative, equality of sums and products refers to ratios and need not hold as literal string equality.
+There are two different questions here. Verification of a successful path requires only its local transformations and the sign comparisons. The [realization theorem](../../lean/WittCarryAtlas/Ratios/Realization.lean) supplies genuine representatives for all targets at least one. The link to this particular search implementation remains to be formalized. Because the method returns some representative, equality of sums and products refers to ratios and need not hold as literal string equality.
 
 ## 5. Reproduction
 
@@ -194,4 +194,4 @@ The [test suite](verify_word_ops.py) uses the older rational constructor to gene
 
 ### Suggested Lean order
 
-First prove the suffix and integer identities as corollaries of 10.1. Prove the polynomial composition and product identities independently, using cross-products to express ratio equality. Next prove the comparison-matrix invariant and soundness of finite output traces. Separate that from completeness via the arithmetic descent. None of these steps needs the proposed limiting-series arithmetic.
+Complete the remaining suffix and integer identities as corollaries of 10.1. Prove the polynomial composition and product identities independently, using cross-products to express ratio equality. Next prove the comparison-matrix invariant and soundness of finite output traces. Separate that from completeness via the arithmetic descent. None of these steps needs the proposed limiting-series arithmetic.

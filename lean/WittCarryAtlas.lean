@@ -209,3 +209,6 @@ import WittCarryAtlas.Ratios.UnitRange
 import WittCarryAtlas.Ratios.UpperRange
 import WittCarryAtlas.Ratios.Realization
 import WittCarryAtlas.Ratios.Arithmetic
+import WittCarryAtlas.Ratios.FixedRatios
+import WittCarryAtlas.Ratios.FixedFamily
+import WittCarryAtlas.Ratios.ReciprocalFixed

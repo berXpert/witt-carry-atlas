@@ -2,7 +2,7 @@
 
 [Original construction](rational-witt.md) · [Unchanged certificate](exits.csv) · [Independent checks](descent.py)
 
-**[Verified in Lean through 10.2](../../lean/STATUS.md#milestone-102-results).** The arithmetic theorem gives finite programs under the three closure rules. Implementing those programs by Witt words belongs to 10.3. The [bounded path proof](../../lean/WittCarryAtlas/Ratios/Termination.lean) gives the stronger odd-base allowance $10b+34$ at exponent zero. The allowance counts moves along a successful path, excluding the cost of finding it.
+**[Verified in Lean through 10.2](../../lean/STATUS.md#milestone-102-results).** The arithmetic theorem gives finite programs under the three closure rules. The [10.3 interpreter](../../lean/WittCarryAtlas/Ratios/Interpret.lean) realizes these programs by actual Witt words. The [bounded path proof](../../lean/WittCarryAtlas/Ratios/Termination.lean) gives the stronger odd-base allowance $10b+34$ at exponent zero. The allowance counts moves along a successful path, excluding the cost of finding it.
 
 This arithmetic argument uses $x=3e/d$ and the block interface of 10.1. It avoids eventual periodicity, reduced fractions and stripping factors of three. The original exhaustive verifier remains available as a cross-check.
 

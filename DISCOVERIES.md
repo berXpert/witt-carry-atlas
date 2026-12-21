@@ -38,8 +38,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 09.3 | Binary order three occurs only at the singleton interior. Order two has one free bit after the first one. | [Branches](lean/WittCarryAtlas/Binary/Branches.lean) · [Table](lean/WittCarryAtlas/Binary/CubicRows.lean) · [Counts](lean/WittCarryAtlas/Binary/Counts.lean) |
 | 10.1 | Four rational blocks restore the open domain. The seed needs a separate endpoint check. The zero-tail law has an exact signed exception. | [Blocks](lean/WittCarryAtlas/Ratios/Blocks.lean) · [Families](lean/WittCarryAtlas/Ratios/Families.lean) · [Tails](lean/WittCarryAtlas/Ratios/Tails.lean) |
 | 10.2 | Every central rational has a finite legal block program. A well-founded path proof gives a stronger odd-base budget. | [Reachability](lean/WittCarryAtlas/Ratios/Reachability.lean) · [Termination](lean/WittCarryAtlas/Ratios/Termination.lean) |
+| 10.3 | All rational ratios at least one occur. The fixed ratios of single blocks admit a complete classification on the legal domain. | [Realization](lean/WittCarryAtlas/Ratios/Realization.lean) · [Arithmetic](lean/WittCarryAtlas/Ratios/Arithmetic.lean) · [Fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1452 public theorems and 401 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 1510 public theorems and 406 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -638,7 +639,44 @@ The [tree proof](lean/WittCarryAtlas/Ratios/PrefixTree.lean) checks 108 leaves a
 
 **A second proof with local budgets.** Each strictly increasing phase takes at most $2b$ moves. The [odd-base bound](lean/WittCarryAtlas/Ratios/LocalBound.lean) is $10b+34$, improving $12b+64$ for the length of a successful path. Five phases account for $10b$, and the fixed allowance covers two divisibility gains, 16 itinerary letters and at most 16 exit moves. The high and class 8 phases, with their additional exit moves, fit inside the alternative bounds used during the itinerary. [Lexicographic descent](lean/WittCarryAtlas/Ratios/Termination.lean) handles larger dyadic exponents after a decrease in b. This does not measure the running time of the Python search.
 
-The independent [segment experiment](ratios/rational/descent.py) also passed on 65,792 inputs. The remaining realization step is to interpret legal programs at $x=3e/d$ on genuine Witt words and extend them to the other ratio ranges.
+The independent [segment experiment](ratios/rational/descent.py) also passed on 65,792 inputs. The next step interprets these programs at $x=3e/d$.
+
+## 10.3 · Universal rational realization
+
+**[Every rational at least one is attained](lean/WittCarryAtlas/Ratios/Realization.lean).** For $a\ge b>0$, a finite ternary word has $b\,e(w)=a\,d(w)$ with both orders positive and finite. For coprime inputs this proves that the [scale set](OPEN-QUESTIONS.md#what-fixes-the-minimum-scale-of-a-rational-ratio) is nonempty. Determining its least member remains a separate problem.
+
+The [interpreter](lean/WittCarryAtlas/Ratios/Interpret.lean) starts with 121 and interprets the tail first. A final F or G uses index $h+1$ and E or D uses index $h$. The strict reciprocal condition $9/2<3r(F_k(w))$ gives exactly $27M<4\tau$, which licenses G. Each nonempty program gives an interior word.
+
+| Target ratio | Verified construction |
+|---|---|
+| $1$ or $4/3$ | 1011 or 12011 |
+| $1<r<4/3$ | Take ratio $2/r$ and append 011 |
+| $4/3<r\le2$ | Interpret a legal program at coordinate $3r$ |
+| $2<r<3$ | Take ratio $2r/3$ and append 0111 |
+| $r=s+2g$ with $3\le s<5$ | For $s=3,4$ use the odd and even families. Otherwise take a unit ending at $s/3$ and append $2+g$ zeros. |
+
+The last row uses the lower construction at $s/3$ when $3<s<4$, hence starts at $6/s$. The ratio before the zeros stays strictly below $5/3$. The proof therefore avoids the exceptional equal-sign crossing. See [unit endings](lean/WittCarryAtlas/Ratios/UnitRange.lean) and [tails](lean/WittCarryAtlas/Ratios/UpperRange.lean).
+
+**Arithmetic consequences.** [Existence of sum, product and eligible quotient representatives](lean/WittCarryAtlas/Ratios/Arithmetic.lean) follows from realization. There is also an explicit rule for admissible inputs. Appending `010110101100` adds $8/3$ to the ratio. This follows by applying the first F block and then the two-zero law. General correctness of the [experimental word algorithms](ratios/rational/word-ops.md) is separate.
+
+### Fixed ratios of the four blocks
+
+Let $s=2^k$ for $k\ge1$. The [affine equations](lean/WittCarryAtlas/Ratios/FixedRatios.lean) give the following classification for admissible inputs and legal blocks.
+
+| Block | Fixed ratio | Domain |
+|---|---|---|
+| F | $16(s-1)/(9s-6)$ | $k\ge2$. The root at $k=1$ is the excluded endpoint $4/3$. |
+| E | $(18s-8)/(9s-3)$ | Every $k\ge1$ |
+| G and D | None | G requires its strict guard |
+
+Every listed interior root is attained. Iterating the associated long block multiplies **both** orders by $(54s)^n$ after $n$ iterations. Positivity forces distinct first orders, hence infinitely many distinct words. In particular $r(E_1(w))=14/9+r(w)/6$. Its fixed point $28/15$ has central coordinate $28/5$, the upper bound in the arithmetic descent. The [fixed family](lean/WittCarryAtlas/Ratios/FixedFamily.lean) has scale factor $108^n$.
+
+**Why the reciprocal arms have no fixed ratio.** A fixed point would satisfy $r\,r(F_k(w))=3$ or $r\,r(E_k(w))=3$. Completing the square gives
+$$
+(6r+8(s-1))^2=64s^2+34s+64,\qquad
+(3r+9s-4)^2=81s^2+9s+16
+$$
+respectively. The first integer lies strictly between $(8s+2)^2$ and $(8s+3)^2$ for $s\ge4$. At $s=2$ it is 388, between $19^2$ and $20^2$. The second is strictly between $(9s)^2$ and $(9s+1)^2$ throughout. A rational square that is a natural number is a natural square, ruling out both possibilities. This [proof](lean/WittCarryAtlas/Ratios/ReciprocalFixed.lean) concerns individual legal blocks. It does not classify compositions.
 
 ## 10 research · The first difference at period 18
 
