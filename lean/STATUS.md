@@ -140,6 +140,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.3e | 08.3b, 08.3d | [Signed two-zero crossing](WittCarryAtlas/Ternary/ZeroCrossing.lean) | Proved with sharp continuation test |
 | 08.4a | 06.3, 07, 08.3 | [Sign balance](WittCarryAtlas/Ternary/SignBalance.lean) | Proved |
 | 08.4b | 07, 08.3 | [Two-zero expansion](WittCarryAtlas/Ternary/CrossingWindow.lean) | Proved |
+| 08.4c | 04e, 06.3, 08.3, 08.4b | [Four branches](WittCarryAtlas/Ternary/FourBranches.lean) and [signed cut](WittCarryAtlas/Ternary/CrossingCut.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2722,14 +2723,43 @@ The extra coefficient comes from multiplying $(a+h)^2$ by $a^3-ah(a+h)$, then su
 | CrossingWindow | `WittCarryAtlas.Ternary.Crossing.second_error` | Exact residual at 19k/3 with coefficient minus the first sign. | `Crossing.expansion`, `First.congr`, `unit_sq` | Proved |
 | CrossingWindow | `WittCarryAtlas.Ternary.Crossing.first_error` | Exact residual at 17k/3 with coefficient minus the second sign. | `Crossing.second_error`, `First.negate` | Proved |
 
+### 08.4c · The four continuations
+
+Write $G(w)=e(w00)$ and $R(w)=B(w00)$. For either sign class and units $i,c$, modulo $X^{16k}$,
+$$R(wic)=R(w)^3-ca^{12}h^2-ic a^{14}h-a^9h^4.$$
+Splitting the fifth power into a cube and a square leaves the square of the first correction at $47k/3$. Its contribution $-a^9h^4$ is nonzero there. The signed difference for fixed $c$ has first term $c\beta X^{47k/3}$ in the order positive minus negative.
+
+Below $46/9$ the ratio $G/d$ and sign persist. Above it every unit pair resets to equality with sign $-c$. At equality the child exceeds the cut exactly for $c=\gamma$, the other sign giving coefficient $\gamma-c$. Above $47/9$ both digits are forced if such a child exists. All remaining children have the full signed zero progression by 08.3. The reset appends units before the zeros. No assertion bounds the exceptional fourth value.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| FourBranches | `WittCarryAtlas.Ternary.unitPair` | Append two specified digits in order. | `List.append` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.pair` | Unit pairs preserve the crossing and signs and triple the orders. | `stateR.band_step`, `Safe.unit` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Safe.unit_cube` | Second response modulo the common scale and unit window. | `B_append_sign`, `Safe.aux_window` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.pair_windows` | First and second response windows at 4k and 6k. | `Safe.unit_cube`, `U_append_sign`, `Van.cube` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.fifth_window` | Fifth power approximation retaining the quadratic term. | `Van.cube`, `Van.squares` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.four` | Four-branch identity at strict cutoff 16k. | `Crossing.pair_windows`, `Crossing.first_error`, `fifth_window` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.correction` | First change from the cube at 46k/3 with sign minus c. | `Crossing.four`, `First.congr` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.sharedRise` | Terms independent of the first appended digit, including the quadratic term. | `risePoly` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.endpoint` | Signed residual against the common part at 47k/3. | `Crossing.four`, `First.congr` | Proved |
+| FourBranches | `WittCarryAtlas.Ternary.Crossing.separate` | Exact positive-minus-negative separation at fixed last sign. | `Crossing.endpoint` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.below` | Order triples with unchanged sign below 46/9. | `Crossing.correction`, `First.congr` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.reset` | Reset from any ratio above 46/9 to equality with sign minus c. | `Crossing.correction`, `Crossing.pair` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.boundary` | Exact signed choice at equality, including strict cancellation. | `Crossing.correction`, `First.second_sign` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.longRise` | Strict ratio above 47/9. | `riseOrder` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.long_source` | A long child requires boundary and matching last sign. | `Crossing.below`, `Crossing.reset`, `Crossing.boundary` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.long_unique` | Two long choices must agree in both digits. | `Crossing.long_source`, `Crossing.endpoint` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.signedTail` | All four signed progression laws for two or more zeros. | `gap`, `riseOrder`, `riseSign` | Proved |
+| CrossingCut | `WittCarryAtlas.Ternary.Crossing.tail` | Every crossing at or below 47/9 has the signed tail. | `stateR.after_two` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2063 jobs). The final 08.3e incremental build took 8.10 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 939 public theorems and 221 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2065 jobs). The final 08.3e incremental build took 8.10 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 953 public theorems and 225 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -7552,4 +7582,107 @@ WittCarryAtlas.Ternary.Crossing.first_error {w : List (ZMod 3)} (hw : WittCarryA
   WittCarryAtlas.Ternary.First
     (WittCarryAtlas.Ternary.risePoly w - (WittCarryAtlas.Witt.B w ^ 3 - WittCarryAtlas.Witt.A w ^ 5))
     (4 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.secondDepth w) (-WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.unitPair (w : List (ZMod 3)) (i c : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.Crossing.pair {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Crossing (WittCarryAtlas.Ternary.unitPair w i c) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.unitPair w i c) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.unitPair w i c) = 5 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.unitPair w i c) = WittCarryAtlas.Ternary.lowSign w ∧
+          WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.unitPair w i c) =
+            WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ternary.Safe.unit_cube {w : List (ZMod 3)} {i : ZMod 3} {n : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hu : WittCarryAtlas.Ternary.unitEnd w) (hi : i ≠ 0) (hn : n ≤ 4 * WittCarryAtlas.Ternary.depth w)
+  (hp : 2 * n ≤ 3 * WittCarryAtlas.Ternary.P w + 1) (he : n ≤ 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B (w ++ [i]) - WittCarryAtlas.Witt.A w ^ 3) n
+
+WittCarryAtlas.Ternary.Crossing.pair_windows {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+      (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.unitPair w i c) -
+        (WittCarryAtlas.Witt.A w ^ 3 - Polynomial.C c * WittCarryAtlas.Witt.B w ^ 2 -
+          Polynomial.C i * Polynomial.C c * WittCarryAtlas.Witt.A w ^ 2 * WittCarryAtlas.Witt.B w))
+      (4 * WittCarryAtlas.Ternary.depth w) ∧
+    WittCarryAtlas.Ternary.Van
+      (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.unitPair w i c) - WittCarryAtlas.Witt.B w ^ 3)
+      (6 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.fifth_window {m k : ℕ} {x y p q : Polynomial (ZMod 3)} (he : 3 * m = 5 * k)
+  (hy : WittCarryAtlas.Ternary.Van y (3 * k)) (hp : WittCarryAtlas.Ternary.Van p (2 * m))
+  (hq : WittCarryAtlas.Ternary.Van q (2 * k + m)) (ha : WittCarryAtlas.Ternary.Van (x - (y + p + q)) (4 * k)) :
+  WittCarryAtlas.Ternary.Van (x ^ 5 - (y ^ 5 - y ^ 4 * (p + q) + y ^ 3 * p ^ 2)) (16 * k)
+
+WittCarryAtlas.Ternary.Crossing.four {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.risePoly (WittCarryAtlas.Ternary.unitPair w i c) -
+      (WittCarryAtlas.Ternary.risePoly w ^ 3 -
+            Polynomial.C c * WittCarryAtlas.Witt.A w ^ 12 * WittCarryAtlas.Witt.B w ^ 2 -
+          Polynomial.C i * Polynomial.C c * WittCarryAtlas.Witt.A w ^ 14 * WittCarryAtlas.Witt.B w -
+        WittCarryAtlas.Witt.A w ^ 9 * WittCarryAtlas.Witt.B w ^ 4))
+    (16 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Crossing.correction {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Ternary.risePoly (WittCarryAtlas.Ternary.unitPair w i c) - WittCarryAtlas.Ternary.risePoly w ^ 3)
+    (12 * WittCarryAtlas.Ternary.depth w + 2 * WittCarryAtlas.Ternary.secondDepth w) (-c)
+
+WittCarryAtlas.Ternary.sharedRise (w : List (ZMod 3)) (c : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.Crossing.endpoint {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Ternary.risePoly (WittCarryAtlas.Ternary.unitPair w i c) - WittCarryAtlas.Ternary.sharedRise w c)
+    (14 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.secondDepth w)
+    (-(i * c * WittCarryAtlas.Ternary.secondSign w))
+
+WittCarryAtlas.Ternary.Crossing.separate {w : List (ZMod 3)} {c : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Ternary.risePoly (WittCarryAtlas.Ternary.unitPair w 1 c) -
+      WittCarryAtlas.Ternary.risePoly (WittCarryAtlas.Ternary.unitPair w (-1) c))
+    (14 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.secondDepth w)
+    (c * WittCarryAtlas.Ternary.secondSign w)
+
+WittCarryAtlas.Ternary.Crossing.below {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) (hl : 9 * WittCarryAtlas.Ternary.riseOrder w < 46 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.riseOrder (WittCarryAtlas.Ternary.unitPair w i c) = 3 * WittCarryAtlas.Ternary.riseOrder w ∧
+    WittCarryAtlas.Ternary.riseSign (WittCarryAtlas.Ternary.unitPair w i c) = WittCarryAtlas.Ternary.riseSign w
+
+WittCarryAtlas.Ternary.Crossing.reset {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) (hh : 46 * WittCarryAtlas.Ternary.depth w < 9 * WittCarryAtlas.Ternary.riseOrder w) :
+  9 * WittCarryAtlas.Ternary.riseOrder (WittCarryAtlas.Ternary.unitPair w i c) =
+      46 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.unitPair w i c) ∧
+    WittCarryAtlas.Ternary.riseSign (WittCarryAtlas.Ternary.unitPair w i c) = -c
+
+WittCarryAtlas.Ternary.Crossing.boundary {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) (ht : 9 * WittCarryAtlas.Ternary.riseOrder w = 46 * WittCarryAtlas.Ternary.depth w) :
+  (c ≠ WittCarryAtlas.Ternary.riseSign w →
+      9 * WittCarryAtlas.Ternary.riseOrder (WittCarryAtlas.Ternary.unitPair w i c) =
+          46 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.unitPair w i c) ∧
+        WittCarryAtlas.Ternary.riseSign (WittCarryAtlas.Ternary.unitPair w i c) =
+          WittCarryAtlas.Ternary.riseSign w - c) ∧
+    (c = WittCarryAtlas.Ternary.riseSign w →
+      46 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.unitPair w i c) <
+        9 * WittCarryAtlas.Ternary.riseOrder (WittCarryAtlas.Ternary.unitPair w i c))
+
+WittCarryAtlas.Ternary.longRise (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.Crossing.long_source {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) (hl : WittCarryAtlas.Ternary.longRise (WittCarryAtlas.Ternary.unitPair w i c)) :
+  9 * WittCarryAtlas.Ternary.riseOrder w = 46 * WittCarryAtlas.Ternary.depth w ∧ c = WittCarryAtlas.Ternary.riseSign w
+
+WittCarryAtlas.Ternary.Crossing.long_unique {w : List (ZMod 3)} {a b c i : ZMod 3}
+  (hw : WittCarryAtlas.Ternary.Crossing w) (hi : i ≠ 0) (hc : c ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
+  (hl : WittCarryAtlas.Ternary.longRise (WittCarryAtlas.Ternary.unitPair w i c))
+  (hr : WittCarryAtlas.Ternary.longRise (WittCarryAtlas.Ternary.unitPair w a b)) : i = a ∧ c = b
+
+WittCarryAtlas.Ternary.signedTail (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.Crossing.tail {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hl : ¬WittCarryAtlas.Ternary.longRise w) : WittCarryAtlas.Ternary.signedTail w
 ```
