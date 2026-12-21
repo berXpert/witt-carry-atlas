@@ -204,6 +204,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 09.3b | 09.3a, 09.2 finite sums | [Counts](WittCarryAtlas/Binary/Counts.lean) | Proved |
 | 10.1a | 04a, 06.1–06.3 | [Admissible](WittCarryAtlas/Ratios/Admissible.lean) | Proved |
 | 10.1b | 10.1a, 04e and the signed row comparisons | [Opening](WittCarryAtlas/Ratios/Opening.lean), [Drift](WittCarryAtlas/Ratios/Drift.lean), [Endpoint](WittCarryAtlas/Ratios/Endpoint.lean), [Factor](WittCarryAtlas/Ratios/Factor.lean), [PrefixWindow](WittCarryAtlas/Ratios/PrefixWindow.lean), [Repetition](WittCarryAtlas/Ratios/Repetition.lean) | Proved |
+| 10.1c | 10.1b and 06.3 | [Fork](WittCarryAtlas/Ratios/Fork.lean), [Bridge](WittCarryAtlas/Ratios/Bridge.lean), [Right](WittCarryAtlas/Ratios/Right.lean), [Blocks](WittCarryAtlas/Ratios/Blocks.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3507,14 +3508,58 @@ For every admissible input and positive k, appending (01)^k gives a stable tie o
 | Repetition | `WittCarryAtlas.Ratios.lam` | Second transported order. | `tau` | Proved |
 | Repetition | `WittCarryAtlas.Ratios.Admissible.prefix` | Stable state and exact order with strict bounds for every positive k. | `Admissible.first_step`, `Stable.advance` | Proved |
 
+### 10.1c · Four transformations
+
+The literal suffixes after 0(10)^k are 1101011, 110101, 1222011 and 122201. For positive k the pairs are F = (54M,12τ), G = (4τ,54M), E = (54M,6λ), D = (2λ,54M). G requires 27M < 4τ, equivalently the F ratio exceeds 3/2. All four conclusions give `Interior`, hence renewed `Admissible`. The paired ratios multiply to three. For x = A at the end of the prefix, the 1222 response agrees with (x¹⁰+x¹¹) times the 110 response strictly below 18M. This window is sufficient since λ < 18M.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Fork | `WittCarryAtlas.Ratios.finish_pair` | 011 gives (3n,6m) for every unit ending with m < n < 2m. | `short_A`, `stateR.reset` | Proved |
+| Fork | `WittCarryAtlas.Ratios.Range.unit_cube` | Third coordinate after 01 and a unit agrees with the first cubed under explicit cutoffs. | `Range.shift_one`, `delta_two_window` | Proved |
+| Fork | `WittCarryAtlas.Ratios.Wing` | Stable state and transported depth strictly between 6m and 8m. | `Stable` | Proved |
+| Fork | `WittCarryAtlas.Ratios.Wing.pair` | Equal orders at 011. | `zero_unequal` | Proved |
+| Fork | `WittCarryAtlas.Ratios.leftArm` | Suffix 01101. | `Y` | Proved |
+| Fork | `WittCarryAtlas.Ratios.Wing.left` | Exact left intermediate pair (2τ,18M). | `Range.unit_cube`, `stateE.left` | Proved |
+| Fork | `WittCarryAtlas.Ratios.branch` | Suffix 012. | `I` | Proved |
+| Fork | `WittCarryAtlas.Ratios.turn` | Suffix 0122. | `branch` | Proved |
+| Fork | `WittCarryAtlas.Ratios.rightArm` | Suffix 01222. | `turn` | Proved |
+| Fork | `WittCarryAtlas.Ratios.Range.right` | Orders along the second branch through its final second response. | `stateR.at_tie`, `stateR.three_halves` | Proved |
+| Bridge | `WittCarryAtlas.Ratios.fifth_window` | Fifth-power comparison below 12m. | `Van.mul` | Proved |
+| Bridge | `WittCarryAtlas.Ratios.turn_window` | Cancellation in the 0122 response below 12m. | `three_zero` | Proved |
+| Bridge | `WittCarryAtlas.Ratios.turn_square` | Squared comparison below 18m. | `Van.squares` | Proved |
+| Bridge | `WittCarryAtlas.Ratios.bridge_window` | Factored comparison of the two branches. | `Van.raise`, `Van.cube` | Proved |
+| Right | `WittCarryAtlas.Ratios.two_A` | Exact first response at digit two. | `U_append_sign` | Proved |
+| Right | `WittCarryAtlas.Ratios.two_B` | Second response at digit two with explicit precision. | `unit_terms` | Proved |
+| Right | `WittCarryAtlas.Ratios.branch_A` | Difference of first responses for opposite units. | `pair_A`, `two_A` | Proved |
+| Right | `WittCarryAtlas.Ratios.Wing.last` | Second response after 0122 below 18m. | `Range.unit_cube`, `two_B` | Proved |
+| Right | `WittCarryAtlas.Ratios.Wing.bridge` | Polynomial bridge from 0110 to 01222. | `bridge_window`, `Wing.last`, `turn_square` | Proved |
+| Right | `WittCarryAtlas.Ratios.Wing.right` | Exact right intermediate pair (λ,18M). | `Wing.bridge`, `Range.right` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.headBlock` | Repeated prefix. | `List` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.F` | Left long block. | `leftArm`, `S` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.F_word` | Literal F suffix. | `prefix_word` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.G` | Left short block. | `leftArm`, `I` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.G_word` | Literal G suffix. | `prefix_word` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.E` | Right long block. | `rightArm`, `S` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.E_word` | Literal E suffix. | `prefix_word` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.D` | Right short block. | `rightArm`, `I` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.D_word` | Literal D suffix. | `prefix_word` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.wing` | Transported state for both branches. | `Admissible.prefix` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.finish_single` | 01 below ratio 4/3 and above one. | `stateR.enter` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.blockF` | F orders and interior output. | `Wing.left`, `finish_pair` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.blockG` | G orders and interior output under the strict threshold. | `Wing.left`, `finish_single` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.blockE` | E orders and interior output. | `Wing.right`, `finish_pair` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.blockD` | D orders and interior output. | `Wing.right`, `finish_single` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.FG` | Exact G threshold and reciprocal relation. | `Admissible.blockF`, `Admissible.blockG` | Proved |
+| Blocks | `WittCarryAtlas.Ratios.Admissible.ED` | Reciprocal relation for the right pair. | `Admissible.blockE`, `Admissible.blockD` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2118 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1331 public theorems and 340 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2122 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1358 public theorems and 350 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -10676,4 +10721,176 @@ WittCarryAtlas.Ratios.Admissible.prefix {w : List (ZMod 3)} {k : ℕ} (hw : Witt
           WittCarryAtlas.Ratios.tau w k ∧
         6 * WittCarryAtlas.Ratios.M w k < WittCarryAtlas.Ratios.tau w k ∧
           WittCarryAtlas.Ratios.tau w k < 8 * WittCarryAtlas.Ratios.M w k
+
+WittCarryAtlas.Ratios.finish_pair {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.S w) = 3 * WittCarryAtlas.Ternary.secondDepth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.Range.unit_cube {w : List (ZMod 3)} {b : ZMod 3} {N : ℕ} (hw : WittCarryAtlas.Ratios.Range w)
+  (hb : b ≠ 0) (hn : N < 12 * WittCarryAtlas.Ternary.secondDepth w) (hm : N < 18 * WittCarryAtlas.Ternary.depth w)
+  (hd' : N < 9 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.I w ++ [b]))
+  (he' : N < 3 * WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.I w ++ [b])) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.auxC (WittCarryAtlas.Ratios.I w ++ [b]) -
+      WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.I w ++ [b]) ^ 3)
+    (N + 1)
+
+WittCarryAtlas.Ratios.Wing (w : List (ZMod 3)) (l : ℕ) : Prop
+
+WittCarryAtlas.Ratios.Wing.pair {w : List (ZMod 3)} {l : ℕ} (hw : WittCarryAtlas.Ratios.Wing w l) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.leftArm (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.Wing.left {w : List (ZMod 3)} {l : ℕ} (hw : WittCarryAtlas.Ratios.Wing w l) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.leftArm w) = 2 * l ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.leftArm w) = 18 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.branch (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.turn (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.rightArm (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.Range.right {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Range w) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.branch w) = 4 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.branch w) = 6 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.turn w) = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.turn w) = 12 * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.rightArm w) = 18 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.fifth_window {m : ℕ} {x v : Polynomial (ZMod 3)} (hx : WittCarryAtlas.Ternary.Van x m)
+  (hv : WittCarryAtlas.Ternary.Van v (2 * m)) (hc : WittCarryAtlas.Ternary.Van (v ^ 3 - -x ^ 6) (9 * m))
+  (hs : WittCarryAtlas.Ternary.Van (v ^ 2 - (x ^ 4 + x ^ 5)) (6 * m)) :
+  WittCarryAtlas.Ternary.Van (v ^ 5 + (x ^ 10 + x ^ 11)) (12 * m)
+
+WittCarryAtlas.Ratios.turn_window {m : ℕ} {z u v j h t : Polynomial (ZMod 3)}
+  (hz : WittCarryAtlas.Ternary.Van z (6 * m)) (he : u = z - v ^ 2)
+  (hc : WittCarryAtlas.Ternary.Van (j - (v ^ 3 + t)) (12 * m)) (hf : WittCarryAtlas.Ternary.Van (v ^ 5 + t) (12 * m))
+  (hb : WittCarryAtlas.Ternary.Van (h - (j - v ^ 4 + v ^ 5)) (12 * m)) :
+  WittCarryAtlas.Ternary.Van (h + u ^ 2 - (v ^ 3 + v ^ 2 * z)) (12 * m)
+
+WittCarryAtlas.Ratios.turn_square {m : ℕ} {z v j : Polynomial (ZMod 3)} (hv : WittCarryAtlas.Ternary.Van v (2 * m))
+  (hz : WittCarryAtlas.Ternary.Van z (6 * m)) (hr : WittCarryAtlas.Ternary.Van j (6 * m))
+  (hc : WittCarryAtlas.Ternary.Van (j - (v ^ 3 + v ^ 2 * z)) (12 * m)) :
+  WittCarryAtlas.Ternary.Van (j ^ 2 - (v ^ 6 - v ^ 5 * z)) (18 * m)
+
+WittCarryAtlas.Ratios.bridge_window {m : ℕ} {x y z u v j h t : Polynomial (ZMod 3)}
+  (hv : WittCarryAtlas.Ternary.Van v (2 * m)) (hz : WittCarryAtlas.Ternary.Van z (6 * m))
+  (hy : WittCarryAtlas.Ternary.Van y (6 * m)) (he : u = z - v ^ 2)
+  (hc : WittCarryAtlas.Ternary.Van (v ^ 3 - -x ^ 6) (9 * m)) (hf : WittCarryAtlas.Ternary.Van (v ^ 5 + t) (12 * m))
+  (ha : WittCarryAtlas.Ternary.Van (y - (z - x ^ 6)) (8 * m))
+  (hs : WittCarryAtlas.Ternary.Van (j ^ 2 - (v ^ 6 - v ^ 5 * z)) (18 * m))
+  (hb : WittCarryAtlas.Ternary.Van (h - (u ^ 3 - u ^ 4)) (18 * m)) :
+  WittCarryAtlas.Ternary.Van (h + j ^ 2 - t * y) (18 * m)
+
+WittCarryAtlas.Ratios.two_A (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.A (w ++ [2]) = WittCarryAtlas.Witt.B w + WittCarryAtlas.Witt.A w ^ 2
+
+WittCarryAtlas.Ratios.two_B {w : List (ZMod 3)} {n : ℕ} (hn : n ≤ 7 * WittCarryAtlas.Ternary.depth w)
+  (he : n ≤ 4 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.secondDepth w)
+  (hx : n ≤ 2 * WittCarryAtlas.Ternary.depth w + 2 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.B (w ++ [2]) -
+      (WittCarryAtlas.Ternary.auxC w - WittCarryAtlas.Witt.A w ^ 4 + WittCarryAtlas.Witt.A w ^ 5))
+    n
+
+WittCarryAtlas.Ratios.branch_A (w : List (ZMod 3)) :
+  WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.branch w) =
+    WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.S w) - WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.I w) ^ 2
+
+WittCarryAtlas.Ratios.Wing.last {w : List (ZMod 3)} {l : ℕ} (hw : WittCarryAtlas.Ratios.Wing w l) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.B (WittCarryAtlas.Ratios.turn w) -
+      (WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.branch w) ^ 3 -
+        WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.branch w) ^ 4))
+    (18 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ratios.Wing.bridge {w : List (ZMod 3)} {l : ℕ} (hw : WittCarryAtlas.Ratios.Wing w l) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.rightArm w) -
+      (WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.Z w) ^ 10 +
+          WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.Z w) ^ 11) *
+        WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.Y w))
+    (18 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ratios.Wing.right {w : List (ZMod 3)} {l : ℕ} (hw : WittCarryAtlas.Ratios.Wing w l) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.rightArm w) = 10 * WittCarryAtlas.Ternary.depth w + l ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.rightArm w) = 18 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ratios.headBlock (w : List (ZMod 3)) (k : ℕ) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.F (w : List (ZMod 3)) (k : ℕ) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.F_word (w : List (ZMod 3)) (k : ℕ) :
+  WittCarryAtlas.Ratios.F w k = WittCarryAtlas.Ratios.headBlock w k ++ [1, 1, 0, 1, 0, 1, 1]
+
+WittCarryAtlas.Ratios.G (w : List (ZMod 3)) (k : ℕ) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.G_word (w : List (ZMod 3)) (k : ℕ) :
+  WittCarryAtlas.Ratios.G w k = WittCarryAtlas.Ratios.headBlock w k ++ [1, 1, 0, 1, 0, 1]
+
+WittCarryAtlas.Ratios.E (w : List (ZMod 3)) (k : ℕ) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.E_word (w : List (ZMod 3)) (k : ℕ) :
+  WittCarryAtlas.Ratios.E w k = WittCarryAtlas.Ratios.headBlock w k ++ [1, 2, 2, 2, 0, 1, 1]
+
+WittCarryAtlas.Ratios.D (w : List (ZMod 3)) (k : ℕ) : List (ZMod 3)
+
+WittCarryAtlas.Ratios.D_word (w : List (ZMod 3)) (k : ℕ) :
+  WittCarryAtlas.Ratios.D w k = WittCarryAtlas.Ratios.headBlock w k ++ [1, 2, 2, 2, 0, 1]
+
+WittCarryAtlas.Ratios.Admissible.wing {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ratios.Wing (WittCarryAtlas.Ratios.stem w k) (WittCarryAtlas.Ratios.tau w k) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.stem w k) = WittCarryAtlas.Ratios.M w k
+
+WittCarryAtlas.Ratios.finish_single {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : WittCarryAtlas.Ternary.depth w < WittCarryAtlas.Ternary.secondDepth w)
+  (hu : 3 * WittCarryAtlas.Ternary.secondDepth w < 4 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.I w) = 2 * WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.I w) = 3 * WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ratios.Admissible.blockF {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.F w k) = 54 * WittCarryAtlas.Ratios.M w k ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F w k) = 12 * WittCarryAtlas.Ratios.tau w k ∧
+      WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.F w k)
+
+WittCarryAtlas.Ratios.Admissible.blockG {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) (hg : 27 * WittCarryAtlas.Ratios.M w k < 4 * WittCarryAtlas.Ratios.tau w k) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.G w k) = 4 * WittCarryAtlas.Ratios.tau w k ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.G w k) = 54 * WittCarryAtlas.Ratios.M w k ∧
+      WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.G w k)
+
+WittCarryAtlas.Ratios.Admissible.blockE {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E w k) = 54 * WittCarryAtlas.Ratios.M w k ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.E w k) = 6 * WittCarryAtlas.Ratios.lam w k ∧
+      WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.E w k)
+
+WittCarryAtlas.Ratios.Admissible.blockD {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.D w k) = 2 * WittCarryAtlas.Ratios.lam w k ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.D w k) = 54 * WittCarryAtlas.Ratios.M w k ∧
+      WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.D w k)
+
+WittCarryAtlas.Ratios.Admissible.FG {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w) (hk : 1 ≤ k) :
+  (27 * WittCarryAtlas.Ratios.M w k < 4 * WittCarryAtlas.Ratios.tau w k ↔
+      3 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.F w k) <
+        2 * WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F w k)) ∧
+    (27 * WittCarryAtlas.Ratios.M w k < 4 * WittCarryAtlas.Ratios.tau w k →
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F w k) *
+          WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.G w k) =
+        3 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.F w k) *
+          WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.G w k))
+
+WittCarryAtlas.Ratios.Admissible.ED {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w) (hk : 1 ≤ k) :
+  WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.E w k) *
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.D w k) =
+    3 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E w k) *
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.D w k)
 ```

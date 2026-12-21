@@ -178,3 +178,7 @@ import WittCarryAtlas.Ratios.Endpoint
 import WittCarryAtlas.Ratios.Factor
 import WittCarryAtlas.Ratios.PrefixWindow
 import WittCarryAtlas.Ratios.Repetition
+import WittCarryAtlas.Ratios.Fork
+import WittCarryAtlas.Ratios.Bridge
+import WittCarryAtlas.Ratios.Right
+import WittCarryAtlas.Ratios.Blocks
