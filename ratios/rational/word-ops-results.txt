@@ -1,0 +1,9 @@
+42 constructor words, 3528 operations, 796 distinct outputs, max length 177
+2832 eligible short-word operations, 61 distinct output words
+11 + 12 -> 121010101101010111
+11 * 12 -> 12101010110101
+73 direct GMP words, maximum checked order 26784
+17 fixed shifts and 119 two-input suffix sums
+Illegal G1 and truncated input rejected.
+1152 integer tail rewrites
+All structural rewrite tests passed.

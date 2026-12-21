@@ -53,6 +53,7 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 | Extending the range | [The 9/8 pattern](ratios/nine-eighths/nine-eighths.md) · [Crossing 3](ratios/crossing-three/crossing-three.md) · [Dyadic ratios](ratios/dyadic/dyadic-witt.md) |
 | General construction | [Rational ratios](ratios/rational/rational-witt.md) · [Constructor](ratios/rational/witt.py) · [Certificate verifier](ratios/rational/verify_certificate.py) |
 | 10.2 arithmetic handoff | [Descent without cycles](ratios/rational/descent.md) · [Compact certificate checks](ratios/rational/descent.py) |
+| Arithmetic on finite ternary words | [Digit rules and polynomial composition](ratios/rational/word-ops.md) · [Arithmetic engine](ratios/rational/word_ops.py) · [Tests](ratios/rational/verify_word_ops.py) |
 | Shared series for the 121 construction | [Constant 54 and the counter](ratios/common-series/common-series.md) · [Period 18 and exact cutoffs](ratios/common-series/period.md) · [Calculator](ratios/common-series/period.py) |
 | Recovering a number from a limiting series | [3-adic parameter and inverse](ratios/common-series/adic.md) · [Five-coefficient check](ratios/common-series/adic.py) |
 | Arithmetic on limiting series | [Formal group and odd offsets](ratios/common-series/arithmetic.md) · [Series operations](ratios/common-series/arithmetic.py) |
