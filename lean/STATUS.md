@@ -214,6 +214,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.1c | 10.1b and 06.3 | [Fork](WittCarryAtlas/Ratios/Fork.lean), [Bridge](WittCarryAtlas/Ratios/Bridge.lean), [Right](WittCarryAtlas/Ratios/Right.lean), [Blocks](WittCarryAtlas/Ratios/Blocks.lean) | Proved |
 | 10.1d | 10.1a, 10.1c and mathlib limits | [Families](WittCarryAtlas/Ratios/Families.lean) | Proved |
 | 10.1e | 10.1b–c, 04b, 06.3 and 08.2 | [Ending](WittCarryAtlas/Ratios/Ending.lean), [LowRows](WittCarryAtlas/Ratios/LowRows.lean), [Tails](WittCarryAtlas/Ratios/Tails.lean) | Proved |
+| 10.2a | Rational arithmetic and powers in mathlib | [Affine](WittCarryAtlas/Ratios/Affine.lean), [Programs](WittCarryAtlas/Ratios/Programs.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3593,16 +3594,37 @@ The qualification on ratio two is essential. On input 1 the observed order after
 | Tails | `WittCarryAtlas.Ratios.endpoint_obstruction` | The unit word 1 violates the initial law despite its tie. | `Examples.witness_10110`, `Admissible.initial_Y` | Proved |
 | Tails | `WittCarryAtlas.Ratios.endpoint_blocks` | Actual F₁ and E₁ outputs on the unqualified tie 1. | `Drift.transport_depth`, `Wing.left`, `Wing.right`, `finish_pair` | Proved |
 
-### Remaining dependencies for 10.2
+## Milestone 10.2 results
 
-The block proofs supply the exact integer pairs and the switch between paired outputs. For the [arithmetic descent](../ratios/rational/rational-witt.md#3-reducing-a-rational-to-the-seed), the remaining formal dependencies are as follows.
+### 10.2a · Central arithmetic and programs
 
-1. Encode the reachable block paths, starting at x = 6 with x = 3e/d. Derive the two affine maps from the order pairs and justify the final-block switch x ↦ 27/x on (9/2,6). The switch requires remembering the last block.
-2. Verify the least doubling exponent and its interval bounds, the special point 16/3 via 81/16, denominator normalization and termination of consecutive zero exponents. Prove eventual repetition at a fixed denominator coprime to six.
-3. Show a cycle with no immediate reciprocal exit has numerators congruent to 4 modulo 8, uses only the F₁ and E₁ inverse steps and lies in [4,28/5].
-4. Prove the finite verifier sound for interval propagation, linear endpoint tests, congruences modulo 32 or 64 and coverage of all 32,768 length-16 itineraries starting with E by the 52 patterns. Use the two switches to decrease the denominator stripped of factors 2 and 3, then justify well-founded induction.
+The arithmetic modules import no Witt results. F has index h+1 and E has index h > 0. A block records the branch, exponent h and reciprocal bit. Programs are stored last block first. The exceptional backward path is 16/3 → 81/16 → 19/4 → 9/2 → 11/2 → 5 → 6. Only the first arrow is reciprocal.
 
-The full realization statement and composition with arbitrary targets belong to 10.3. Neither 08.8 nor the common-series proposals enter these results.
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Affine | `WittCarryAtlas.Ratios.Descent.Central` | The interval (4,6]. | `Rat` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Switch` | The open reciprocal interval (9/2,6). | `Rat` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.allowed` | The E branch requires a positive exponent. | `Bool` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.offset` | Branch constants 16 and 18. | `Bool` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.forward` | Forward affine block. | `offset` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.back` | Inverse affine block. | `offset` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Closed` | Seed, affine and reciprocal closure. | `Central`, `Switch`, `allowed` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Bad` | Failure of the predicate in the interval. | `Central` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.switch_pair` | The reciprocal stays in the strict interval and is involutive. | `Switch` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.inverse` | Undo an inverse step. | `forward`, `back` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.back_forward` | Undo a forward step. | `forward`, `back` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.forward_bounds` | Strict central and branch bounds. | `allowed` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Closed.special` | Exceptional value by five affine steps and one switch. | `Closed` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.doubling` | Least exponent taking a positive gap below four into [2,4). | `pow_unbounded_of_one_lt`, `Nat.find_min` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Bad.strict` | The right endpoint cannot fail. | `Closed` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Bad.swap` | A legal reciprocal preserves failure. | `switch_pair` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Bad.move` | An inverse with a central result preserves failure. | `inverse` | Proved |
+| Affine | `WittCarryAtlas.Ratios.Descent.Bad.next` | Every failure has a successor, positive exponent implies x > 14/3. | `doubling`, `Closed.special`, `Bad.move` | Proved |
+| Programs | `WittCarryAtlas.Ratios.Descent.Block` | Branch, exponent and reciprocal bit. | `Bool`, `Nat` | Proved |
+| Programs | `WittCarryAtlas.Ratios.Descent.Legal` | Finite legal paths, last block first. | `forward`, `Switch` | Proved |
+| Programs | `WittCarryAtlas.Ratios.Descent.Reachable` | Existence of a legal path. | `Legal` | Proved |
+| Programs | `WittCarryAtlas.Ratios.Descent.Legal.toggle` | Switching replaces the final block and preserves length. | `switch_pair` | Proved |
+| Programs | `WittCarryAtlas.Ratios.Descent.reachable_closed` | Finite programs supply all three closure rules. | `Legal.toggle` | Proved |
 
 ## Verification
 
@@ -3610,8 +3632,8 @@ The full realization statement and composition with arbitrary targets belong to 
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2370 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1372 public theorems and 352 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2372 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1384 public theorems and 363 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11039,4 +11061,73 @@ WittCarryAtlas.Ratios.endpoint_blocks :
         WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F [1] 1) = 348 ∧
           WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E [1] 1) = 216 ∧
             WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.E [1] 1) = 414
+
+WittCarryAtlas.Ratios.Descent.Central (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Switch (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.allowed (e : Bool) (h : ℕ) : Prop
+
+WittCarryAtlas.Ratios.Descent.offset (e : Bool) : ℤ
+
+WittCarryAtlas.Ratios.Descent.forward (e : Bool) (h : ℕ) (y : ℚ) : ℚ
+
+WittCarryAtlas.Ratios.Descent.back (e : Bool) (h : ℕ) (x : ℚ) : ℚ
+
+WittCarryAtlas.Ratios.Descent.Closed (P : ℚ → Prop) : Prop
+
+WittCarryAtlas.Ratios.Descent.Bad (P : ℚ → Prop) (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.switch_pair {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Switch x) :
+  WittCarryAtlas.Ratios.Descent.Switch (27 / x) ∧ 27 / (27 / x) = x
+
+WittCarryAtlas.Ratios.Descent.inverse (e : Bool) (h : ℕ) (x : ℚ) :
+  WittCarryAtlas.Ratios.Descent.forward e h (WittCarryAtlas.Ratios.Descent.back e h x) = x
+
+WittCarryAtlas.Ratios.Descent.back_forward (e : Bool) (h : ℕ) (y : ℚ) :
+  WittCarryAtlas.Ratios.Descent.back e h (WittCarryAtlas.Ratios.Descent.forward e h y) = y
+
+WittCarryAtlas.Ratios.Descent.forward_bounds {y : ℚ} {h : ℕ} {e : Bool} (ha : WittCarryAtlas.Ratios.Descent.allowed e h)
+  (hy : WittCarryAtlas.Ratios.Descent.Central y) :
+  4 < WittCarryAtlas.Ratios.Descent.forward e h y ∧
+    WittCarryAtlas.Ratios.Descent.forward e h y < 6 ∧
+      if e = true then 16 < 3 * WittCarryAtlas.Ratios.Descent.forward e h y
+      else 3 * WittCarryAtlas.Ratios.Descent.forward e h y < 16
+
+WittCarryAtlas.Ratios.Descent.Closed.special {P : ℚ → Prop} (hp : WittCarryAtlas.Ratios.Descent.Closed P) : P (16 / 3)
+
+WittCarryAtlas.Ratios.Descent.doubling {x : ℚ} (hl : 0 < x) (hu : x < 4) :
+  ∃ h, 2 ≤ 2 ^ h * x ∧ 2 ^ h * x < 4 ∧ ∀ j < h, 2 ^ j * x < 2
+
+WittCarryAtlas.Ratios.Descent.Bad.strict {P : ℚ → Prop} {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Bad P x)
+  (hp : WittCarryAtlas.Ratios.Descent.Closed P) : 4 < x ∧ x < 6
+
+WittCarryAtlas.Ratios.Descent.Bad.swap {P : ℚ → Prop} {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Bad P x)
+  (hp : WittCarryAtlas.Ratios.Descent.Closed P) (hs : WittCarryAtlas.Ratios.Descent.Switch x) :
+  WittCarryAtlas.Ratios.Descent.Bad P (27 / x)
+
+WittCarryAtlas.Ratios.Descent.Bad.move {P : ℚ → Prop} {x : ℚ} {h : ℕ} {e : Bool}
+  (hx : WittCarryAtlas.Ratios.Descent.Bad P x) (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (ha : WittCarryAtlas.Ratios.Descent.allowed e h)
+  (hy : WittCarryAtlas.Ratios.Descent.Central (WittCarryAtlas.Ratios.Descent.back e h x)) :
+  WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.back e h x)
+
+WittCarryAtlas.Ratios.Descent.Bad.next {P : ℚ → Prop} {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Bad P x)
+  (hp : WittCarryAtlas.Ratios.Descent.Closed P) :
+  ∃ e h,
+    WittCarryAtlas.Ratios.Descent.allowed e h ∧
+      WittCarryAtlas.Ratios.Descent.Bad P (WittCarryAtlas.Ratios.Descent.back e h x) ∧ (0 < h → 14 / 3 < x)
+
+WittCarryAtlas.Ratios.Descent.Block : Type
+
+WittCarryAtlas.Ratios.Descent.Legal : List WittCarryAtlas.Ratios.Descent.Block → ℚ → Prop
+
+WittCarryAtlas.Ratios.Descent.Reachable (x : ℚ) : Prop
+
+WittCarryAtlas.Ratios.Descent.Legal.toggle {x : ℚ} {p : List WittCarryAtlas.Ratios.Descent.Block}
+  (hl : WittCarryAtlas.Ratios.Descent.Legal p (27 / x)) (hs : WittCarryAtlas.Ratios.Descent.Switch x) :
+  ∃ q, WittCarryAtlas.Ratios.Descent.Legal q x ∧ q.length = p.length
+
+WittCarryAtlas.Ratios.Descent.reachable_closed :
+  WittCarryAtlas.Ratios.Descent.Closed WittCarryAtlas.Ratios.Descent.Reachable
 ```
