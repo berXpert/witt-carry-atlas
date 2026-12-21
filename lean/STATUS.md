@@ -162,6 +162,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.5e | 08.5c–d | [HalvingCounts](WittCarryAtlas/Ternary/HalvingCounts.lean) | Proved |
 | 08.6a | 05.2, 06.1, 07, 08.5 | [CollisionAux](WittCarryAtlas/Ternary/CollisionAux.lean) · [CollisionMid](WittCarryAtlas/Ternary/CollisionMid.lean) · [CollisionSource](WittCarryAtlas/Ternary/CollisionSource.lean) · [SignedCollision](WittCarryAtlas/Ternary/SignedCollision.lean) | Proved |
 | 08.6b | 04f, 08.5b, 08.6a | [Reduction17](WittCarryAtlas/Ternary/Reduction17.lean) | Proved |
+| 08.6c | 08.1, 08.5b, 08.6a–b | [Small17](WittCarryAtlas/Ternary/Small17.lean), [SeedWindows](WittCarryAtlas/Ternary/SeedWindows.lean), [Pivot17](WittCarryAtlas/Ternary/Pivot17.lean), [Witness17](WittCarryAtlas/Ternary/Witness17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3024,14 +3025,41 @@ For $r<\ell$ the first degree is $294\ell+3r$, the coefficient is $b\alpha$ time
 | Reduction17 | `WittCarryAtlas.Ternary.At17.survives` | Exact order, sign and J under strict bound. | `At17.reduction`, `At17.R_first` | Proved |
 | Reduction17 | `WittCarryAtlas.Ternary.At17.endpoint` | Only the lower bound when the strict bound fails. | `At17.reduction`, `At17.R_first` | Proved |
 
+### 08.6c · Degree-45 certificate and signed control
+
+The kernel checks a scaled difference row at cutoff 45 and 22 shifted coefficients of each response to `102021`. The two-unit comparison gives $A=X^{68}+X^{69}$ below 70 and $B=X^{72}-X^{81}$ below 82 at the pivot. The difference $A^{18}-B^{17}$ starts at 1233 with coefficient 1. At ratio 18/17 the stronger fifth-depth window is unavailable. The fourth-depth comparison holds for every EntryBase and suffices. Both signs of the final block give the stated orders, with first coefficient b.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Small17 | `WittCarryAtlas.Ternary.short17` | Input 102021. | `A`, `B` | Proved |
+| Small17 | `WittCarryAtlas.Ternary.seedP` | Shifted first response digits. | `short17` | Proved |
+| Small17 | `WittCarryAtlas.Ternary.seedH` | Shifted second response digits. | `short17` | Proved |
+| Small17 | `WittCarryAtlas.Ternary.shortX` | Shifted integer convolution for the next pair. | `seedP`, `seedH`, `conv` | Proved |
+| Small17 | `WittCarryAtlas.Ternary.checkX` | First two survivors at offsets 20 and 21. | `shortX` | Proved |
+| Small17 | `WittCarryAtlas.Ternary.short_data` | Orders 16 and 24 and both coefficient tables. | `Rows.Sim.step`, `Rows.Sim.labels`, `Rows.Sim.head_eq` | Proved |
+| SeedWindows | `WittCarryAtlas.Ternary.pivot17` | Append two ones. | `short17` | Proved |
+| SeedWindows | `WittCarryAtlas.Ternary.seed_windows` | Certified two-term windows and safety. | `short_data`, `half_pair`, `checkX`, `mul_prefix` | Proved |
+| SeedWindows | `WittCarryAtlas.Ternary.pivot_data` | Signed 68,72 pivot and signed degree 1233. | `seed_windows`, `Van.raise` | Proved |
+| Pivot17 | `WittCarryAtlas.Ternary.EntryBase.weak_A` | Cube comparison below four times depth. | `EntryBase.open_window`, `EntryBase.first_A` | Proved |
+| Pivot17 | `WittCarryAtlas.Ternary.EntryBase.weak_B` | Sixth power below eight times depth. | `EntryBase.second_B` | Proved |
+| Pivot17 | `WittCarryAtlas.Ternary.EntryBase.enter17` | Transition from 18/17 for either pair of units. | `EntryBase.open_step`, `stateR.band_step` | Proved |
+| Pivot17 | `WittCarryAtlas.Ternary.EntryBase.pivot_R` | Residual through the strict pivot precision. | `EntryBase.weak_A`, `EntryBase.weak_B`, `Van.raise` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.seed17` | Equal-sign input. | `pivot17`, `entryTwo` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.control17` | Unequal-sign input. | `pivot17`, `entryTwo` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.seed17_data` | Signed degree 3699 and excess 27. | `pivot_data`, `EntryBase.enter17`, `EntryBase.pivot_R` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.control17_data` | Excess zero at the control. | `pivot_data`, `EntryBase.enter17`, `At17.R_edge` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.signed_witness` | Degree 63585 and J of 5265. | `seed17_data`, `At17.survives` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.control_witness` | Degree 63504 and J of 5184. | `control17_data`, `At17.survives` | Proved |
+| Witness17 | `WittCarryAtlas.Ternary.witness_digits` | Explicit digit strings for b equal to minus one. | `end17`, `seed17`, `control17` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2079 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1087 public theorems and 269 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2083 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1100 public theorems and 276 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -8829,4 +8857,108 @@ WittCarryAtlas.Ternary.At17.endpoint {w : List (ZMod 3)} {b : ZMod 3} (hw : Witt
   (hr : WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.excess17 w) :
   WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 w b))
     (297 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.short17 : List (ZMod 3)
+
+WittCarryAtlas.Ternary.seedP (i : ℕ) : ℤ
+
+WittCarryAtlas.Ternary.seedH (i : ℕ) : ℤ
+
+WittCarryAtlas.Ternary.shortX (i : ℕ) : ℤ
+
+WittCarryAtlas.Ternary.checkX (i : Fin 22) : ↑(WittCarryAtlas.Ternary.shortX ↑i) = if 20 ≤ ↑i then 1 else 0
+
+WittCarryAtlas.Ternary.short_data :
+  WittCarryAtlas.Ternary.depth WittCarryAtlas.Ternary.short17 = 16 ∧
+    WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ternary.short17 = 24 ∧
+      ∀ i ≤ 21,
+        (WittCarryAtlas.Witt.A WittCarryAtlas.Ternary.short17).coeff (i + 16) = ↑(WittCarryAtlas.Ternary.seedP i) ∧
+          (WittCarryAtlas.Witt.B WittCarryAtlas.Ternary.short17).coeff (i + 24) = ↑(WittCarryAtlas.Ternary.seedH i)
+
+WittCarryAtlas.Ternary.pivot17 : List (ZMod 3)
+
+WittCarryAtlas.Ternary.seed_windows :
+  WittCarryAtlas.Ternary.Safe WittCarryAtlas.Ternary.pivot17 ∧
+    WittCarryAtlas.Ternary.Van
+        (WittCarryAtlas.Witt.A WittCarryAtlas.Ternary.pivot17 - (Polynomial.X ^ 68 + Polynomial.X ^ 69)) 70 ∧
+      WittCarryAtlas.Ternary.Van
+        (WittCarryAtlas.Witt.B WittCarryAtlas.Ternary.pivot17 - (Polynomial.X ^ 72 - Polynomial.X ^ 81)) 82
+
+WittCarryAtlas.Ternary.pivot_data :
+  WittCarryAtlas.Ternary.EntryBase WittCarryAtlas.Ternary.pivot17 ∧
+    WittCarryAtlas.Ternary.depth WittCarryAtlas.Ternary.pivot17 = 68 ∧
+      WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ternary.pivot17 = 72 ∧
+        WittCarryAtlas.Ternary.lowSign WittCarryAtlas.Ternary.pivot17 = 1 ∧
+          WittCarryAtlas.Ternary.secondSign WittCarryAtlas.Ternary.pivot17 = 1 ∧
+            WittCarryAtlas.Ternary.First
+              (WittCarryAtlas.Witt.A WittCarryAtlas.Ternary.pivot17 ^ 18 -
+                WittCarryAtlas.Witt.B WittCarryAtlas.Ternary.pivot17 ^ 17)
+              1233 1
+
+WittCarryAtlas.Ternary.EntryBase.weak_A {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.entryTwo w b c) - WittCarryAtlas.Witt.B w ^ 3)
+    (4 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.EntryBase.weak_B {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.entryTwo w b c) -
+      Polynomial.C (-b) * WittCarryAtlas.Ternary.zeroA w ^ 6)
+    (8 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.EntryBase.enter17 {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (he : 17 * WittCarryAtlas.Ternary.secondDepth w = 18 * WittCarryAtlas.Ternary.depth w) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.At17 (WittCarryAtlas.Ternary.entryTwo w b c) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.entryTwo w b c) = 3 * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.entryTwo w b c) = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.entryTwo w b c) = WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.entryTwo w b c) = -b
+
+WittCarryAtlas.Ternary.EntryBase.pivot_R {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (he : 17 * WittCarryAtlas.Ternary.secondDepth w = 18 * WittCarryAtlas.Ternary.depth w) (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.entryTwo w b c) -
+      (Polynomial.C (-b) * WittCarryAtlas.Witt.A w ^ 54 - WittCarryAtlas.Witt.B w ^ 51))
+    (48 * WittCarryAtlas.Ternary.secondDepth w + 4 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.seed17 : List (ZMod 3)
+
+WittCarryAtlas.Ternary.control17 : List (ZMod 3)
+
+WittCarryAtlas.Ternary.seed17_data :
+  WittCarryAtlas.Ternary.At17 WittCarryAtlas.Ternary.seed17 ∧
+    WittCarryAtlas.Ternary.depth WittCarryAtlas.Ternary.seed17 = 216 ∧
+      WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ternary.seed17 = 408 ∧
+        WittCarryAtlas.Ternary.lowSign WittCarryAtlas.Ternary.seed17 = 1 ∧
+          WittCarryAtlas.Ternary.secondSign WittCarryAtlas.Ternary.seed17 = 1 ∧
+            WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.R WittCarryAtlas.Ternary.seed17) 3699 1 ∧
+              WittCarryAtlas.Ternary.excess17 WittCarryAtlas.Ternary.seed17 = 27 ∧
+                WittCarryAtlas.Ternary.sign17 WittCarryAtlas.Ternary.seed17 = 1
+
+WittCarryAtlas.Ternary.control17_data :
+  WittCarryAtlas.Ternary.At17 WittCarryAtlas.Ternary.control17 ∧
+    WittCarryAtlas.Ternary.depth WittCarryAtlas.Ternary.control17 = 216 ∧
+      WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ternary.control17 = 408 ∧
+        WittCarryAtlas.Ternary.lowSign WittCarryAtlas.Ternary.control17 = 1 ∧
+          WittCarryAtlas.Ternary.secondSign WittCarryAtlas.Ternary.control17 = -1 ∧
+            WittCarryAtlas.Ternary.excess17 WittCarryAtlas.Ternary.control17 = 0 ∧
+              WittCarryAtlas.Ternary.sign17 WittCarryAtlas.Ternary.control17 = 1
+
+WittCarryAtlas.Ternary.signed_witness {b : ZMod 3} (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.seed17 b))
+      63585 b ∧
+    WittCarryAtlas.Ternary.J (WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.seed17 b) = 5265
+
+WittCarryAtlas.Ternary.control_witness {b : ZMod 3} (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.First
+      (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.control17 b)) 63504 b ∧
+    WittCarryAtlas.Ternary.J (WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.control17 b) = 5184
+
+WittCarryAtlas.Ternary.witness_digits :
+  WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.seed17 (-1) =
+      [1, 0, 2, 0, 2, 1, 1, 1, 0, 2, 1, 0, 0, 1, 2, 2, 2, 0, 2, 2] ∧
+    WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.control17 (-1) =
+      [1, 0, 2, 0, 2, 1, 1, 1, 0, 1, 1, 0, 0, 1, 2, 2, 2, 0, 2, 2]
 ```
