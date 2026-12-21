@@ -1933,3 +1933,10 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.ratio_fraction_iff
 #print axioms WittCarryAtlas.Ratios.realize_nat
 #print axioms WittCarryAtlas.Ratios.realize_orders
+#print axioms WittCarryAtlas.Ratios.realize_sum
+#print axioms WittCarryAtlas.Ratios.realize_product
+#print axioms WittCarryAtlas.Ratios.realize_quotient
+#print axioms WittCarryAtlas.Ratios.Admissible.ratio_F_one
+#print axioms WittCarryAtlas.Ratios.Admissible.bounds
+#print axioms WittCarryAtlas.Ratios.Admissible.fixed_addition
+#print axioms WittCarryAtlas.Ratios.Admissible.add_suffix
