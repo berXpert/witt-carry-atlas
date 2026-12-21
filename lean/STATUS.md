@@ -228,6 +228,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2e extension | 10.2a–d and the walk lemmas of 10.2e | [Budget](WittCarryAtlas/Ratios/Budget.lean), [RouteCost](WittCarryAtlas/Ratios/RouteCost.lean), [Phases](WittCarryAtlas/Ratios/Phases.lean), [LocalBound](WittCarryAtlas/Ratios/LocalBound.lean), [Termination](WittCarryAtlas/Ratios/Termination.lean) | Proved |
 | 10.3a | 10.1a–d, 10.2a and 04f | [BlockRatios](WittCarryAtlas/Ratios/BlockRatios.lean), [Interpret](WittCarryAtlas/Ratios/Interpret.lean) | Proved |
 | 10.3b | 10.3a and 10.2e | [Central](WittCarryAtlas/Ratios/Central.lean) | Proved |
+| 10.3c | 10.3b, 04b and 10.1e | [UnitRange](WittCarryAtlas/Ratios/UnitRange.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3814,14 +3815,27 @@ Given 4/3 < r ≤ 2, apply the arithmetic existence theorem at x = 3r, then inte
 | Central | `WittCarryAtlas.Ratios.central_realization` | An admissible witness throughout (4/3,2], interior below two. | `Descent.program_exists`, `interpret_legal` | Proved |
 | Central | `WittCarryAtlas.Ratios.interior_realization` | An interior witness throughout (4/3,2). | `central_realization` | Proved |
 
+### 10.3c · Unit-ending witnesses below three
+
+The endpoints 1 and 4/3 use 1011 and 12011 respectively. The open interval between them uses an interior witness of ratio 2/r followed by 011. The upper open interval (2,3) uses ratio 2r/3 followed by 0111. This proves unit-ending existence for the whole half-open interval [1,3).
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| UnitRange | `WittCarryAtlas.Ratios.pair_ratio` | Appending 011 realizes 2/r on unit endings with 1 < r < 2. | `finish_pair` | Proved |
+| UnitRange | `WittCarryAtlas.Ratios.Interior.triple_ratio` | Appending 0111 realizes 3r/2 on the open central interval. | `finish_triple` | Proved |
+| UnitRange | `WittCarryAtlas.Ratios.ratio_1011` | Ratio one on 1011. | `Examples.witness_1011` | Proved |
+| UnitRange | `WittCarryAtlas.Ratios.ratio_12011` | Ratio 4/3 on 12011. | `base12`, `pair_ratio` | Proved |
+| UnitRange | `WittCarryAtlas.Ratios.lower_realization` | An explicit 011 finish for every target in (1,4/3). | `interior_realization`, `pair_ratio` | Proved |
+| UnitRange | `WittCarryAtlas.Ratios.unit_realization` | Unit-ending witnesses for 1 ≤ r < 3. | `ratio_1011`, `ratio_12011`, `lower_realization`, `central_realization`, `Interior.triple_ratio` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2389 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1468 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2390 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1474 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11821,4 +11835,23 @@ WittCarryAtlas.Ratios.central_realization {r : ℚ} (hl : 4 / 3 < r) (hu : r ≤
 
 WittCarryAtlas.Ratios.interior_realization {r : ℚ} (hl : 4 / 3 < r) (hu : r < 2) :
   ∃ w, WittCarryAtlas.Ratios.Interior w ∧ WittCarryAtlas.Ratios.ratio w = r
+
+WittCarryAtlas.Ratios.pair_ratio {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.unitEnd w)
+  (hl : 1 < WittCarryAtlas.Ratios.ratio w) (hu : WittCarryAtlas.Ratios.ratio w < 2) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.S w) = 2 / WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Ratios.Interior.triple_ratio {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Interior w) :
+  WittCarryAtlas.Ratios.ratio (w ++ [0, 1, 1, 1]) = 3 * WittCarryAtlas.Ratios.ratio w / 2
+
+WittCarryAtlas.Ratios.ratio_1011 : WittCarryAtlas.Ratios.ratio [1, 0, 1, 1] = 1
+
+WittCarryAtlas.Ratios.ratio_12011 : WittCarryAtlas.Ratios.ratio [1, 2, 0, 1, 1] = 4 / 3
+
+WittCarryAtlas.Ratios.lower_realization {r : ℚ} (hl : 1 < r) (hu : r < 4 / 3) :
+  ∃ w,
+    WittCarryAtlas.Ratios.Interior w ∧
+      WittCarryAtlas.Ratios.ratio w = 2 / r ∧ WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.S w) = r
+
+WittCarryAtlas.Ratios.unit_realization {r : ℚ} (hl : 1 ≤ r) (hu : r < 3) :
+  ∃ w, WittCarryAtlas.Ternary.unitEnd w ∧ WittCarryAtlas.Ratios.ratio w = r
 ```

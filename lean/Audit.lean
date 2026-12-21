@@ -1919,3 +1919,9 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.interpret_orders
 #print axioms WittCarryAtlas.Ratios.central_realization
 #print axioms WittCarryAtlas.Ratios.interior_realization
+#print axioms WittCarryAtlas.Ratios.pair_ratio
+#print axioms WittCarryAtlas.Ratios.Interior.triple_ratio
+#print axioms WittCarryAtlas.Ratios.ratio_1011
+#print axioms WittCarryAtlas.Ratios.ratio_12011
+#print axioms WittCarryAtlas.Ratios.lower_realization
+#print axioms WittCarryAtlas.Ratios.unit_realization
