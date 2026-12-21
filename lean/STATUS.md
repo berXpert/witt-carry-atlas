@@ -163,6 +163,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.6a | 05.2, 06.1, 07, 08.5 | [CollisionAux](WittCarryAtlas/Ternary/CollisionAux.lean) · [CollisionMid](WittCarryAtlas/Ternary/CollisionMid.lean) · [CollisionSource](WittCarryAtlas/Ternary/CollisionSource.lean) · [SignedCollision](WittCarryAtlas/Ternary/SignedCollision.lean) | Proved |
 | 08.6b | 04f, 08.5b, 08.6a | [Reduction17](WittCarryAtlas/Ternary/Reduction17.lean) | Proved |
 | 08.6c | 08.1, 08.5b, 08.6a–b | [Small17](WittCarryAtlas/Ternary/Small17.lean), [SeedWindows](WittCarryAtlas/Ternary/SeedWindows.lean), [Pivot17](WittCarryAtlas/Ternary/Pivot17.lean), [Witness17](WittCarryAtlas/Ternary/Witness17.lean) | Proved |
+| 08.6d | 08.4, 08.5d, 08.6b–c | [Return17](WittCarryAtlas/Ternary/Return17.lean), [Family17](WittCarryAtlas/Ternary/Family17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3052,14 +3053,42 @@ The kernel checks a scaled difference row at cutoff 45 and 22 shifted coefficien
 | Witness17 | `WittCarryAtlas.Ternary.control_witness` | Degree 63504 and J of 5184. | `control17_data`, `At17.survives` | Proved |
 | Witness17 | `WittCarryAtlas.Ternary.witness_digits` | Explicit digit strings for b equal to minus one. | `end17`, `seed17`, `control17` | Proved |
 
+### 08.6d · Infinite signed cancellation
+
+For a pair of units the residual cubes below $48d+2e$. Thus $r'=3r$ for $27r<7d$. For $0tt0ti$ the residual agrees with $-tR^9(B^9+A^{17})^9$ below $288d+12e$. The latter window needs no sign hypothesis. Equal signs and $27r<14d$ give $r'=9r$. All mixed sequences from the certified seed stay in both ranges. With n long blocks the completed crossing has weight $4+1/(16\cdot2^n)$ and discrepancy sign $b(-1)^n$.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Return17 | `WittCarryAtlas.Ternary.six17` | The six-digit operation. | `repeatAt`, `entryTwo` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.pair_step` | Both orders triple and signs persist. | `stateR.band_step` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.pair_R` | Strict residual comparison under a pair. | `Safe.unit_cube`, `Van.raise` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.pair_exact` | Triple the excess and preserve its sign. | `At17.pair_step`, `At17.pair_R`, `First.read_R` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.six_step` | Orders 18d,34d and both signs equal minus the repeated digit. | `EntryBase.repeat_step`, `EntryBase.enter17` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.six_R` | Factored residual without a sign assumption. | `EntryBase.repeat_z`, `EntryBase.pivot_R`, `EntryBase.weak_B` | Proved |
+| Return17 | `WittCarryAtlas.Ternary.At17.six_exact` | Ninefold excess and signed coefficient under the strict bound. | `At17.six_R`, `At17.six_step`, `At17.R_first` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Move17` | Choice of operation and two signs. | `Bool` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.digit17` | Boolean encoding of units. | `ZMod` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.block17` | Encode an operation. | `Move17`, `digit17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.input17` | Concatenation after the equal-sign seed. | `seed17`, `block17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.halves17` | Number of long moves. | `Move17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Run17` | Inductive depth, excess and sign invariant. | `At17`, `sign17`, `excess17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Run17.small` | Uniform threshold bound. | `Run17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Run17.pair` | Pair preserves invariant at n. | `At17.pair_exact`, `At17.pair_step` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Run17.six` | Long move increments n. | `At17.six_exact`, `At17.six_step` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.digit17_ne` | Encoded signs are units. | `digit17` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.family17` | Arbitrary mixtures from the certified seed. | `seed17_data`, `Run17.pair`, `Run17.six` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.Run17.finish` | Completed crossing, signed discrepancy and rational weight. | `At17.end_orders`, `At17.survives`, `First.disc_read` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.weight_to_four` | Uniform convergence from above in the long move count. | `family17`, `Run17.finish` | Proved |
+| Family17 | `WittCarryAtlas.Ternary.every_weight17` | Every n and both final signs are attained. | `family17`, `Run17.finish` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2083 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1100 public theorems and 276 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2085 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1114 public theorems and 283 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -8961,4 +8990,99 @@ WittCarryAtlas.Ternary.witness_digits :
       [1, 0, 2, 0, 2, 1, 1, 1, 0, 2, 1, 0, 0, 1, 2, 2, 2, 0, 2, 2] ∧
     WittCarryAtlas.Ternary.end17 WittCarryAtlas.Ternary.control17 (-1) =
       [1, 0, 2, 0, 2, 1, 1, 1, 0, 1, 1, 0, 0, 1, 2, 2, 2, 0, 2, 2]
+
+WittCarryAtlas.Ternary.six17 (w : List (ZMod 3)) (b i : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.At17.pair_step {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.At17 (WittCarryAtlas.Ternary.unitPair w i c) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.unitPair w i c) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.unitPair w i c) =
+          3 * WittCarryAtlas.Ternary.secondDepth w ∧
+        WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.unitPair w i c) = WittCarryAtlas.Ternary.lowSign w ∧
+          WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.unitPair w i c) =
+            WittCarryAtlas.Ternary.secondSign w
+
+WittCarryAtlas.Ternary.At17.pair_R {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hi : i ≠ 0)
+  (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.unitPair w i c) - WittCarryAtlas.Ternary.R w ^ 3)
+    (48 * WittCarryAtlas.Ternary.depth w + 2 * WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.At17.pair_exact {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hi : i ≠ 0) (hc : c ≠ 0) (hr : 27 * WittCarryAtlas.Ternary.excess17 w < 7 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.excess17 (WittCarryAtlas.Ternary.unitPair w i c) = 3 * WittCarryAtlas.Ternary.excess17 w ∧
+    WittCarryAtlas.Ternary.sign17 (WittCarryAtlas.Ternary.unitPair w i c) = WittCarryAtlas.Ternary.sign17 w
+
+WittCarryAtlas.Ternary.At17.six_step {w : List (ZMod 3)} {b i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hb : b ≠ 0) (hi : i ≠ 0) :
+  WittCarryAtlas.Ternary.At17 (WittCarryAtlas.Ternary.six17 w b i) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.six17 w b i) = 18 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.six17 w b i) = 34 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.six17 w b i) = -b ∧
+          WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.six17 w b i) = -b
+
+WittCarryAtlas.Ternary.At17.six_R {w : List (ZMod 3)} {b i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hb : b ≠ 0)
+  (hi : i ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.six17 w b i) -
+      Polynomial.C (-b) * WittCarryAtlas.Ternary.R w ^ 9 *
+        (WittCarryAtlas.Witt.B w ^ 9 + WittCarryAtlas.Witt.A w ^ 17) ^ 9)
+    (288 * WittCarryAtlas.Ternary.depth w + 12 * WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.At17.six_exact {w : List (ZMod 3)} {b i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hb : b ≠ 0) (hi : i ≠ 0) (hs : WittCarryAtlas.Ternary.lowSign w = WittCarryAtlas.Ternary.secondSign w)
+  (hr : 27 * WittCarryAtlas.Ternary.excess17 w < 14 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.excess17 (WittCarryAtlas.Ternary.six17 w b i) = 9 * WittCarryAtlas.Ternary.excess17 w ∧
+    WittCarryAtlas.Ternary.sign17 (WittCarryAtlas.Ternary.six17 w b i) =
+      b * WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.sign17 w
+
+WittCarryAtlas.Ternary.Move17 : Type
+
+WittCarryAtlas.Ternary.digit17 (s : Bool) : ZMod 3
+
+WittCarryAtlas.Ternary.block17 : WittCarryAtlas.Ternary.Move17 → List (ZMod 3)
+
+WittCarryAtlas.Ternary.input17 (ls : List WittCarryAtlas.Ternary.Move17) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.halves17 (ls : List WittCarryAtlas.Ternary.Move17) : ℕ
+
+WittCarryAtlas.Ternary.Run17 (w : List (ZMod 3)) (n : ℕ) : Prop
+
+WittCarryAtlas.Ternary.Run17.small {w : List (ZMod 3)} {n : ℕ} (hw : WittCarryAtlas.Ternary.Run17 w n) :
+  8 * WittCarryAtlas.Ternary.excess17 w ≤ WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.Run17.pair {w : List (ZMod 3)} {c i : ZMod 3} {n : ℕ} (hw : WittCarryAtlas.Ternary.Run17 w n)
+  (hi : i ≠ 0) (hc : c ≠ 0) : WittCarryAtlas.Ternary.Run17 (WittCarryAtlas.Ternary.unitPair w i c) n
+
+WittCarryAtlas.Ternary.Run17.six {w : List (ZMod 3)} {b i : ZMod 3} {n : ℕ} (hw : WittCarryAtlas.Ternary.Run17 w n)
+  (hb : b ≠ 0) (hi : i ≠ 0) : WittCarryAtlas.Ternary.Run17 (WittCarryAtlas.Ternary.six17 w b i) (n + 1)
+
+WittCarryAtlas.Ternary.digit17_ne (s : Bool) : WittCarryAtlas.Ternary.digit17 s ≠ 0
+
+WittCarryAtlas.Ternary.family17 (ls : List WittCarryAtlas.Ternary.Move17) :
+  WittCarryAtlas.Ternary.Run17 (WittCarryAtlas.Ternary.input17 ls) (WittCarryAtlas.Ternary.halves17 ls)
+
+WittCarryAtlas.Ternary.Run17.finish {w : List (ZMod 3)} {b : ZMod 3} {n : ℕ} (hw : WittCarryAtlas.Ternary.Run17 w n)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.OppCross (WittCarryAtlas.Ternary.end17 w b) ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.end17 w b) = b ∧
+      WittCarryAtlas.Ternary.discSign (WittCarryAtlas.Ternary.end17 w b) = b * (-1) ^ n ∧
+        WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.end17 w b) = 4 + 1 / (16 * 2 ^ n)
+
+WittCarryAtlas.Ternary.weight_to_four {ε : ℚ} (hε : 0 < ε) :
+  ∃ N,
+    ∀ (ls : List WittCarryAtlas.Ternary.Move17),
+      N ≤ WittCarryAtlas.Ternary.halves17 ls →
+        ∀ (b : ZMod 3),
+          b ≠ 0 →
+            4 < WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.end17 (WittCarryAtlas.Ternary.input17 ls) b) ∧
+              WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.end17 (WittCarryAtlas.Ternary.input17 ls) b) <
+                4 + ε
+
+WittCarryAtlas.Ternary.every_weight17 {b : ZMod 3} (n : ℕ) (hb : b ≠ 0) :
+  ∃ w,
+    WittCarryAtlas.Ternary.OppCross w ∧
+      WittCarryAtlas.Ternary.lowSign w = b ∧
+        WittCarryAtlas.Ternary.discSign w = b * (-1) ^ n ∧ WittCarryAtlas.Ternary.discWeight w = 4 + 1 / (16 * 2 ^ n)
 ```
