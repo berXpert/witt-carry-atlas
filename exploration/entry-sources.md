@@ -86,7 +86,7 @@ For $c=b$ and $\delta_2\ge2m/5$, the stronger comparison gives
 $$
  D=(y^5-bz^6)^3-y^{12}z^3xy+O_{99/5}.
 $$
-The product has order $98m/5$ and sign b. The first candidate excess above $18m=5k$ is $\min(3\delta_2,8m/5)$. It survives unless $\delta_2=8m/15$ and the leading sign of $y^5-bz^6$ equals b. Thus away from this precise tie the first weight is at most 4, and the earlier [insertion comparison](opposite-stems.md) gives $t\le355m_{\rm ins}/54$ where $m_{\rm ins}=6k$. Here m still denotes the source depth. Universal exclusion of the tie remains open.
+The product has order $98m/5$ and sign b. The first candidate excess above $18m=5k$ is $\min(3\delta_2,8m/5)$. It survives unless $\delta_2=8m/15$ and the leading sign of $y^5-bz^6$ equals b. Thus away from this precise tie the first weight is at most 4, and the earlier [insertion comparison](opposite-stems.md) gives $t\le355m_{\rm ins}/54$ where $m_{\rm ins}=6k$. Here m still denotes the source depth. The [signed collision](signed-cancellation.md) occurs for explicit sources built from ratio $17/9$.
 
 ## 4. Eight six-digit returns and infinitely many unexpected weights
 
@@ -167,6 +167,6 @@ The script also compares the complete strict return windows for eight inputs and
 | 1 | 1,944 | 36 | $1/6$ | −1 |
 | 2 | 34,992 | 324 | $1/12$ | +1 |
 
-**Open questions.** The signed source law and finite classifier do not establish that every reachable one-unit entry is outside the lists or that a representable two-unit entry must have V zero below 3. For the latter, focus on nonzero V whose first weight lands on one of the two allowed lists. For the repeated zero-series branch the narrow target is the specific signed tie in section 3. These universal reachability questions are separate from the all-iteration halving argument.
+**Open questions.** The signed source law and finite classifier do not establish that every reachable one-unit entry is outside the lists or that a representable two-unit entry must have V zero below 3. For the latter, focus on nonzero V whose first weight lands on one of the two allowed lists. The [follow-up](signed-cancellation.md) resolves existence of the signed tie in section 3 and gives a proposed family. Classification of all such ties is open. These universal reachability questions are separate from the all-iteration halving argument.
 
 For a Lean follow-up, prove section 1 using 07 and the band lemmas. Next prove the integer-degree windows in sections 2–3 and the polynomial returns in section 4. The halving family needs no fractional power series in Lean. Use $27J<2k$ for the strict threshold and track $J'=9J$ by coefficients.

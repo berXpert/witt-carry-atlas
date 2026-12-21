@@ -67,4 +67,6 @@ The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems
 
 The [two-series membership study](exploration/stem-rays.md) gives a length-nine counterexample, an exact [principal-part test](exploration/stem_rays.py), a corrected update and a proposed proof that unexpected weights persist. Its bounds apply to the prescribed unit-pair extensions of safe stems.
 
-[08.5](lean/STATUS.md#milestone-085-results) proves the $10/9$ and $6/5$ entry classification and the eight returns. Each block halves the normalized discrepancy weight in the strict common range. The [finite checks](exploration/entry_sources.py) and [paper series analysis](exploration/entry-sources.md) address separate membership questions. Reachability of the signed source tie remains open.
+[08.5](lean/STATUS.md#milestone-085-results) proves the $10/9$ and $6/5$ entry classification and the eight returns. Each block halves the normalized discrepancy weight in the strict common range. The [finite checks](exploration/entry_sources.py) and [paper series analysis](exploration/entry-sources.md) address separate membership questions. The new research gives explicit candidates for the signed tie.
+
+The [signed cancellation](exploration/signed-cancellation.md) at excess $8m/15$ occurs. An equal-sign $17/9$ input leads to an opposite-sign $5/3$ crossing where the expected term disappears for 81 more degrees. The [checked examples](exploration/signed_cancellation.csv) accompany a proposed reduction to $B^9-A^{17}$ and a family of weights tending to 4 from above.
