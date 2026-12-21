@@ -130,3 +130,5 @@ import WittCarryAtlas.Ternary.RiseCounts
 import WittCarryAtlas.Ternary.EntrySource
 import WittCarryAtlas.Ternary.EntryWindows
 import WittCarryAtlas.Ternary.EntryDiscrepancy
+import WittCarryAtlas.Ternary.ReturnWindows
+import WittCarryAtlas.Ternary.ReturnLaw

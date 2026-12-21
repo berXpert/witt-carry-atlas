@@ -150,6 +150,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.4d | 06.2, 06.3, 08.4c | [Pair populations](WittCarryAtlas/Ternary/RiseCounts.lean) | Proved |
 | 08.5a | 07, 08.2, 08.4 | [EntrySource](WittCarryAtlas/Ternary/EntrySource.lean) | Proved |
 | 08.5b | 04e, 04f, 07, 08.5a | [EntryWindows](WittCarryAtlas/Ternary/EntryWindows.lean) · [EntryDiscrepancy](WittCarryAtlas/Ternary/EntryDiscrepancy.lean) | Proved |
+| 08.5c | 08.2, 08.4, 08.5a–b | [ReturnWindows](WittCarryAtlas/Ternary/ReturnWindows.lean) · [ReturnLaw](WittCarryAtlas/Ternary/ReturnLaw.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2859,14 +2860,60 @@ No series or lower bound on the delay is required. If $F$ starts at $6m+j$ with 
 | EntryDiscrepancy | `WittCarryAtlas.Ternary.TwoSource.delay` | Positive finite delay for the prescribed unit. | `sourceDiff_ne_zero`, `First.delay` | Proved |
 | EntryDiscrepancy | `WittCarryAtlas.Ternary.OneSource.survivor` | Transfer the signed candidate for j below m. | `OneSource.disc`, `First.congr` | Proved |
 
+### 08.5c · Eight returns and exact thresholds
+
+Let $k=d(w)$, $a=A(w)$, $h=B(w)$, $L=a^{90}-h^{54}$ and $J=o(D)-5k$. Both returns even map a safe equal-sign crossing to a safe opposite-sign one of depth $18k$. The first family $i0cc0(-c)$ gives $D'=c(L+a^{84}h^4)$ below $91k$. The second $0bb0(-b)c$ gives $D'=-bL$ below $96k$ when $c=-b$ and $92k$ otherwise.
+
+For opposite signs, $L$ starts at $90k+9J$ with sign $-\alpha\lambda$ where $\lambda$ leads D. The first family halves normalized weight for $27J<2k$, resets to $1/3$ above this boundary and has coefficient $c(1-\alpha\lambda)$ at equality. The other thresholds are $9J<6k$ or $9J<2k$ respectively. On the common strict domain the product of first sign and discrepancy sign reverses at each step.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| ReturnWindows | `WittCarryAtlas.Ternary.repeatAt` | Zero and a repeated digit. | `entryTwo` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.turn` | Repeated opening and one-unit entry. | `entryOne`, `repeatAt` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.returnOne` | First six-digit shape. | `turn` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.returnTwo` | Second six-digit shape. | `entryTwo`, `repeatAt` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Pivot` | Safe unit ending at ratio 9/5. | `EntryBase` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.base` | Eligible predecessor at a crossing. | `Crossing` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.pivot` | One unit sends the crossing to 9/5. | `stateR.band_step` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.EntryBase.repeat_step` | Signed orders and safety for 5/3 ≤ n/m < 2. | `Safe.single_repeat` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.EntryBase.repeat_z` | Comparison after repeated opening and another zero below 6m. | `Safe.single_window`, `EntryBase.repeat_step` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.EntryBase.repeat_B` | Signed sixth power below 8m for n/m ≥ 5/3. | `EntryBase.second_B`, `Van.squares` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Pivot.source` | The repeated opening at 9/5 yields a 10/9 source. | `EntryBase.repeat_step` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Pivot.result` | Signed opposite crossing after the turn. | `Pivot.source`, `entryOne_iff` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Pivot.window` | General five-digit discrepancy in terms of pivot responses. | `OneSource.disc`, `EntryBase.repeat_z`, `EntryBase.repeat_B` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Van.rewrite_poly` | Transport precision across polynomial equality. | `Van` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.returnCore` | Common polynomial for both returns. | `A`, `B` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.return_one` | First family returns safely with sign c. | `Pivot.result`, `Crossing.pivot` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.window_one` | First return identity below 91k. | `Pivot.window`, `Safe.unit_cube`, `Van.raise` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.two_source` | Repeated opening yields a 6/5 source. | `EntryBase.repeat_step` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.return_two` | Second family returns safely with sign minus the repeated digit. | `entryTwo_iff`, `Crossing.two_source` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.source_window` | Second source comparison below 32k. | `EntryBase.repeat_z`, `EntryBase.repeat_B`, `Van.raise` | Proved |
+| ReturnWindows | `WittCarryAtlas.Ternary.Crossing.window_two` | Second return identity below 96k or 92k. | `Crossing.source_window`, `TwoSource.disc`, `TwoSource.next_term` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.J` | Natural excess of the finite discrepancy order over 5k. | `D` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.discSign` | Its first nonzero coefficient. | `D` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.initial` | Two powers start at the same degree with opposite signs. | `depth_first`, `second_first` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.delay` | Strict cancellation with a finite survivor. | `First.delay`, `D_ne_zero` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.first` | Read the signed discrepancy at 5k+J. | `OppCross.delay` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.First.disc_read` | Read J and sign from a signed order proof. | `First.order` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.core` | Exact signed order of L by factoring the ninth power. | `OppCross.first`, `OppCross.initial` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.Crossing.extra` | First-family correction starts at 272k/3 with sign c. | `Crossing.window_one` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.one_cut` | Full signed comparison including equality and reset. | `First.competition`, `OppCross.core`, `Crossing.extra` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.two_cut` | Different strict thresholds according to the final digit. | `Crossing.window_two`, `OppCross.core` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.blocksOne` | Four blocks ending in one unit. | `Finset` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.blocksTwo` | Four blocks ending in two units. | `Finset` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.eightBlocks` | Union of the two lists. | `blocksOne`, `blocksTwo` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.block_one` | Read first-family parameters. | `blocksOne` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.block_two` | Read second-family parameters. | `blocksTwo` | Proved |
+| ReturnLaw | `WittCarryAtlas.Ternary.OppCross.halve` | Every allowed block preserves the strict domain, multiplies depth by 18 and excess by 9 and transports the sign. | `OppCross.one_cut`, `OppCross.two_cut`, `Crossing.return_one`, `Crossing.return_two` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2069 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1009 public theorems and 239 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2071 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1035 public theorems and 250 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -8140,4 +8187,191 @@ WittCarryAtlas.Ternary.OneSource.survivor {w : List (ZMod 3)} {a b : ZMod 3} {j 
   (hj : j < WittCarryAtlas.Ternary.depth w) :
   WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.entryOne w b))
     (10 * WittCarryAtlas.Ternary.depth w + j) a
+
+WittCarryAtlas.Ternary.repeatAt (w : List (ZMod 3)) (b : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.turn (w : List (ZMod 3)) (b : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.returnOne (w : List (ZMod 3)) (i c : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.returnTwo (w : List (ZMod 3)) (b c : ZMod 3) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.Pivot (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.Crossing.base {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) :
+  WittCarryAtlas.Ternary.EntryBase w
+
+WittCarryAtlas.Ternary.Crossing.pivot {w : List (ZMod 3)} {i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) :
+  WittCarryAtlas.Ternary.Pivot (w ++ [i]) ∧
+    WittCarryAtlas.Ternary.depth (w ++ [i]) = WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondDepth (w ++ [i]) = 3 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.EntryBase.repeat_step {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (hb : b ≠ 0) (hl : 5 * WittCarryAtlas.Ternary.depth w ≤ 3 * WittCarryAtlas.Ternary.secondDepth w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.EntryBase (WittCarryAtlas.Ternary.repeatAt w b) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.repeatAt w b) = 3 * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.repeatAt w b) = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.repeatAt w b) = -b
+
+WittCarryAtlas.Ternary.EntryBase.repeat_z {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (hb : b ≠ 0) (hl : 5 * WittCarryAtlas.Ternary.depth w ≤ 3 * WittCarryAtlas.Ternary.secondDepth w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w < 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.zeroA (WittCarryAtlas.Ternary.repeatAt w b) -
+      (WittCarryAtlas.Witt.B w ^ 3 + WittCarryAtlas.Witt.A w ^ 4 * WittCarryAtlas.Witt.B w))
+    (6 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.EntryBase.repeat_B {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.EntryBase w)
+  (hb : b ≠ 0) (hl : 5 * WittCarryAtlas.Ternary.depth w ≤ 3 * WittCarryAtlas.Ternary.secondDepth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.repeatAt w b) - Polynomial.C (-b) * WittCarryAtlas.Witt.A w ^ 6)
+    (8 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Pivot.source {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Pivot w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.OneSource (WittCarryAtlas.Ternary.repeatAt w b) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.repeatAt w b) = 3 * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.repeatAt w b) = -b
+
+WittCarryAtlas.Ternary.Pivot.result {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Pivot w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.OppCross (WittCarryAtlas.Ternary.turn w b) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.turn w b) = 6 * WittCarryAtlas.Ternary.secondDepth w ∧
+      WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.turn w b) = b
+
+WittCarryAtlas.Ternary.Pivot.window {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Pivot w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.turn w b) -
+      Polynomial.C b *
+        (WittCarryAtlas.Witt.B w ^ 30 - WittCarryAtlas.Witt.A w ^ 54 +
+          WittCarryAtlas.Witt.B w ^ 28 * WittCarryAtlas.Witt.A w ^ 4))
+    (27 * WittCarryAtlas.Ternary.secondDepth w + 6 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Van.rewrite_poly {n : ℕ} {x y : Polynomial (ZMod 3)} (h : WittCarryAtlas.Ternary.Van x n)
+  (he : y = x) : WittCarryAtlas.Ternary.Van y n
+
+WittCarryAtlas.Ternary.returnCore (w : List (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.Crossing.return_one {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.OppCross (WittCarryAtlas.Ternary.returnOne w i c) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.returnOne w i c) = 18 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.returnOne w i c) = c
+
+WittCarryAtlas.Ternary.Crossing.window_one {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.returnOne w i c) -
+      Polynomial.C c *
+        (WittCarryAtlas.Ternary.returnCore w + WittCarryAtlas.Witt.A w ^ 84 * WittCarryAtlas.Witt.B w ^ 4))
+    (91 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Crossing.two_source {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.TwoSource (WittCarryAtlas.Ternary.repeatAt w b) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.repeatAt w b) = 5 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.repeatAt w b) = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.repeatAt w b) = -b
+
+WittCarryAtlas.Ternary.Crossing.return_two {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.OppCross (WittCarryAtlas.Ternary.returnTwo w b c) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.returnTwo w b c) = 18 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.returnTwo w b c) = -b
+
+WittCarryAtlas.Ternary.Crossing.source_window {w : List (ZMod 3)} {b : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hb : b ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.sourceDiff (WittCarryAtlas.Ternary.repeatAt w b) (-b) -
+      Polynomial.C (-b) * (WittCarryAtlas.Witt.A w ^ 30 - WittCarryAtlas.Witt.B w ^ 18))
+    (32 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.Crossing.window_two {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hb : b ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.returnTwo w b c) -
+      Polynomial.C (-b) * WittCarryAtlas.Ternary.returnCore w)
+    (if c = -b then 96 * WittCarryAtlas.Ternary.depth w else 92 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ternary.J (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.discSign (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.OppCross.initial {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.OppCross w) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A w ^ 5) (5 * WittCarryAtlas.Ternary.depth w)
+      (WittCarryAtlas.Ternary.lowSign w) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B w ^ 3) (5 * WittCarryAtlas.Ternary.depth w)
+      (-WittCarryAtlas.Ternary.lowSign w)
+
+WittCarryAtlas.Ternary.OppCross.delay {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.OppCross w) :
+  5 * WittCarryAtlas.Ternary.depth w < (WittCarryAtlas.Ternary.D w).natTrailingDegree
+
+WittCarryAtlas.Ternary.OppCross.first {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.OppCross w) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D w)
+    (5 * WittCarryAtlas.Ternary.depth w + WittCarryAtlas.Ternary.J w) (WittCarryAtlas.Ternary.discSign w)
+
+WittCarryAtlas.Ternary.First.disc_read {w : List (ZMod 3)} {a : ZMod 3} {j : ℕ}
+  (hf : WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D w) (5 * WittCarryAtlas.Ternary.depth w + j) a) :
+  WittCarryAtlas.Ternary.J w = j ∧ WittCarryAtlas.Ternary.discSign w = a
+
+WittCarryAtlas.Ternary.OppCross.core {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.OppCross w) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.returnCore w)
+    (90 * WittCarryAtlas.Ternary.depth w + 9 * WittCarryAtlas.Ternary.J w)
+    (-(WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.discSign w))
+
+WittCarryAtlas.Ternary.Crossing.extra {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.returnOne w i c) -
+      Polynomial.C c * WittCarryAtlas.Ternary.returnCore w)
+    (84 * WittCarryAtlas.Ternary.depth w + 4 * WittCarryAtlas.Ternary.secondDepth w) c
+
+WittCarryAtlas.Ternary.OppCross.one_cut {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.OppCross w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  have r := WittCarryAtlas.Ternary.returnOne w i c;
+  have t := 84 * WittCarryAtlas.Ternary.depth w + 4 * WittCarryAtlas.Ternary.secondDepth w;
+  have q := WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.discSign w;
+  (27 * WittCarryAtlas.Ternary.J w < 2 * WittCarryAtlas.Ternary.depth w →
+      WittCarryAtlas.Ternary.J r = 9 * WittCarryAtlas.Ternary.J w ∧ WittCarryAtlas.Ternary.discSign r = c * -q) ∧
+    (2 * WittCarryAtlas.Ternary.depth w < 27 * WittCarryAtlas.Ternary.J w →
+        3 * WittCarryAtlas.Ternary.J r = 2 * WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.discSign r = c) ∧
+      (27 * WittCarryAtlas.Ternary.J w = 2 * WittCarryAtlas.Ternary.depth w →
+        (WittCarryAtlas.Ternary.D r).coeff t = c * (1 - q) ∧
+          (↑t < (WittCarryAtlas.Ternary.D r).trailingDegree ↔
+            WittCarryAtlas.Ternary.lowSign w = WittCarryAtlas.Ternary.discSign w))
+
+WittCarryAtlas.Ternary.OppCross.two_cut {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.OppCross w)
+  (hb : b ≠ 0) (hc : c ≠ 0)
+  (hh :
+    9 * WittCarryAtlas.Ternary.J w <
+      if c = -b then 6 * WittCarryAtlas.Ternary.depth w else 2 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.J (WittCarryAtlas.Ternary.returnTwo w b c) = 9 * WittCarryAtlas.Ternary.J w ∧
+    WittCarryAtlas.Ternary.discSign (WittCarryAtlas.Ternary.returnTwo w b c) =
+      b * (WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.discSign w)
+
+WittCarryAtlas.Ternary.blocksOne : Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.blocksTwo : Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.eightBlocks : Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.block_one {l : List (ZMod 3)} (hl : l ∈ WittCarryAtlas.Ternary.blocksOne) :
+  ∃ i c, i ≠ 0 ∧ c ≠ 0 ∧ l = [i, 0, c, c, 0, -c]
+
+WittCarryAtlas.Ternary.block_two {l : List (ZMod 3)} (hl : l ∈ WittCarryAtlas.Ternary.blocksTwo) :
+  ∃ b c, b ≠ 0 ∧ c ≠ 0 ∧ l = [0, b, b, 0, -b, c]
+
+WittCarryAtlas.Ternary.OppCross.halve {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.OppCross w)
+  (hj : 27 * WittCarryAtlas.Ternary.J w < 2 * WittCarryAtlas.Ternary.depth w)
+  (hl : l ∈ WittCarryAtlas.Ternary.eightBlocks) :
+  WittCarryAtlas.Ternary.OppCross (w ++ l) ∧
+    WittCarryAtlas.Ternary.depth (w ++ l) = 18 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.J (w ++ l) = 9 * WittCarryAtlas.Ternary.J w ∧
+        WittCarryAtlas.Ternary.discSign (w ++ l) =
+            -(WittCarryAtlas.Ternary.lowSign (w ++ l) * WittCarryAtlas.Ternary.lowSign w *
+                WittCarryAtlas.Ternary.discSign w) ∧
+          27 * WittCarryAtlas.Ternary.J (w ++ l) < 2 * WittCarryAtlas.Ternary.depth (w ++ l)
 ```
