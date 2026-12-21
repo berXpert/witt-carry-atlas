@@ -1459,3 +1459,7 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.mem_entries17
 #print axioms WittCarryAtlas.Ternary.entries17_spec
 #print axioms WittCarryAtlas.Ternary.signed_count17
+#print axioms WittCarryAtlas.Ternary.modA17
+#print axioms WittCarryAtlas.Ternary.modB17
+#print axioms WittCarryAtlas.Ternary.At17.scale
+#print axioms WittCarryAtlas.Ternary.At17.sharp

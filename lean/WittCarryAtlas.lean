@@ -147,3 +147,4 @@ import WittCarryAtlas.Ternary.Witness17
 import WittCarryAtlas.Ternary.Return17
 import WittCarryAtlas.Ternary.Family17
 import WittCarryAtlas.Ternary.Counts17
+import WittCarryAtlas.Ternary.Sharp17

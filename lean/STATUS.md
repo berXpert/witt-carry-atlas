@@ -172,6 +172,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.6c | 08.1, 08.5b, 08.6a–b | [Small17](WittCarryAtlas/Ternary/Small17.lean), [SeedWindows](WittCarryAtlas/Ternary/SeedWindows.lean), [Pivot17](WittCarryAtlas/Ternary/Pivot17.lean), [Witness17](WittCarryAtlas/Ternary/Witness17.lean) | Proved |
 | 08.6d | 08.4, 08.5d, 08.6b–c | [Return17](WittCarryAtlas/Ternary/Return17.lean), [Family17](WittCarryAtlas/Ternary/Family17.lean) | Proved |
 | 08.6e | 08.6d | [Counts17](WittCarryAtlas/Ternary/Counts17.lean) | Proved |
+| 08.7a | 07, 08.4, 08.6d | [Sharp17](WittCarryAtlas/Ternary/Sharp17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3110,14 +3111,27 @@ A pair begins with a unit and a six-digit block begins with zero. This uniquely 
 | Counts17 | `WittCarryAtlas.Ternary.entries17_spec` | Length, crossing, signs and weight. | `family17`, `Run17.finish`, `input_length17` | Proved |
 | Counts17 | `WittCarryAtlas.Ternary.signed_count17` | Disjoint signed sets and combined count. | `entries17_card`, `entries17_spec` | Proved |
 
+## Milestone 08.7 results
+
+### 08.7a · Sharp windows
+
+At $9e=17d$ a pair of units agrees with the polynomial model below degrees $\lceil9d/2\rceil$ and $4e$. These are weights $81/2$ and 68 in units of $d/9$. There is no residual or sign hypothesis.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Sharp17 | `WittCarryAtlas.Ternary.modA17` | First model coordinate including the fourth power. | `Polynomial.C` | Proved |
+| Sharp17 | `WittCarryAtlas.Ternary.modB17` | Second model coordinate including the sixth power. | `Polynomial.C` | Proved |
+| Sharp17 | `WittCarryAtlas.Ternary.At17.scale` | Positive integral scale for weights 9 and 17. | `depth_pos`, `At17` | Proved |
+| Sharp17 | `WittCarryAtlas.Ternary.At17.sharp` | Both strict windows for all unit pairs. | `Safe.aux_window`, `unit_terms`, `Safe.unit_cube`, `stateR.band_step` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2086 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1124 public theorems and 287 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2087 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1126 public theorems and 289 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -9158,4 +9172,22 @@ WittCarryAtlas.Ternary.entries17_spec {w : List (ZMod 3)} {b : ZMod 3} {n m : �
 WittCarryAtlas.Ternary.signed_count17 (m n : ℕ) :
   Disjoint (WittCarryAtlas.Ternary.entries17 m n 1) (WittCarryAtlas.Ternary.entries17 m n (-1)) ∧
     (WittCarryAtlas.Ternary.entries17 m n 1 ∪ WittCarryAtlas.Ternary.entries17 m n (-1)).card = 2 * (m.choose n * 4 ^ m)
+
+WittCarryAtlas.Ternary.modA17 (x y : Polynomial (ZMod 3)) (i c : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.modB17 (x y : Polynomial (ZMod 3)) (i : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.At17.scale {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) :
+  ∃ k, 0 < k ∧ WittCarryAtlas.Ternary.depth w = 9 * k ∧ WittCarryAtlas.Ternary.secondDepth w = 17 * k
+
+WittCarryAtlas.Ternary.At17.sharp {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.At17 w) (hi : i ≠ 0)
+  (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Van
+      (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.unitPair w i c) -
+        WittCarryAtlas.Ternary.modA17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) i c)
+      ((9 * WittCarryAtlas.Ternary.depth w + 1) / 2) ∧
+    WittCarryAtlas.Ternary.Van
+      (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.unitPair w i c) -
+        WittCarryAtlas.Ternary.modB17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) i)
+      (4 * WittCarryAtlas.Ternary.secondDepth w)
 ```
