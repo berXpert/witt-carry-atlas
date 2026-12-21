@@ -1,0 +1,21 @@
+All positions through k = 7
+Verified 112 cases {'0': 56, '2': 56} B and R differ in 0
+Verified 1008 cases {'00': 252, '02': 252, '20': 252, '22': 252} B and R differ in 10
+Targeted double zeros, k i j substitutions and signed orders
+8 1 2 20 cap=39366 A=8748- B=21906- R=21906-
+8 2 8 20 cap=39366 A=11664- B=29970- R=29970-
+9 2 4 20 cap=118098 A=34992- B=87696+ R=87696+
+9 4 10 20 cap=118098 A=55404- B=118098- R=118098-
+10 10 12 20 cap=354294 A=134136- B=337446- R=337446-
+10 2 6 20 cap=354294 A=104976- B=263088- R=263088-
+11 2 8 20 cap=1062882 A=314928- B=789750- R=789750-
+11 1 2 20 cap=1062882 A=236196- B=590598- R=590598-
+Verified 8 cases {'20': 8} B and R differ in 0
+Small prefix at i=4 verified
+20 M 2 Z 10 old term 54 delta 90 Z after three steps 274 sign -1
+1210 M 8 Z 48 old term 216 delta 360 Z after three steps 1104 sign 1
+121110 M 24 Z 144 old term 648 delta 1080 Z after three steps 3312 sign -1
+12111110 M 72 Z 450 old term 1944 delta 3240 Z after three steps 9990 sign -1
+2->5 shifts <54 linear None plain None weighted None
+5->8 shifts <1458 linear (891, 1) plain (1377, 1) weighted None
+8->11 shifts <39366 linear (20169, 1) plain (39123, 2) weighted None
