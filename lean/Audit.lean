@@ -1445,3 +1445,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.Run17.finish
 #print axioms WittCarryAtlas.Ternary.weight_to_four
 #print axioms WittCarryAtlas.Ternary.every_weight17
+#print axioms WittCarryAtlas.Ternary.parse17
+#print axioms WittCarryAtlas.Ternary.Plan17
+#print axioms WittCarryAtlas.Ternary.moves17
+#print axioms WittCarryAtlas.Ternary.moves17_inj
+#print axioms WittCarryAtlas.Ternary.moves17_count
+#print axioms WittCarryAtlas.Ternary.moves17_all
+#print axioms WittCarryAtlas.Ternary.input_length17
+#print axioms WittCarryAtlas.Ternary.entry17
+#print axioms WittCarryAtlas.Ternary.entry17_inj
+#print axioms WittCarryAtlas.Ternary.entries17
+#print axioms WittCarryAtlas.Ternary.entries17_card
+#print axioms WittCarryAtlas.Ternary.mem_entries17
+#print axioms WittCarryAtlas.Ternary.entries17_spec
+#print axioms WittCarryAtlas.Ternary.signed_count17

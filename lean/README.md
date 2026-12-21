@@ -62,6 +62,11 @@ Milestone 08.5 classifies short opposite-sign entries and proves
 [seed](WittCarryAtlas/Ternary/HalvingSeed.lean) uses the existing certificate
 for `11`. The [counts](WittCarryAtlas/Ternary/HalvingCounts.lean) distinguish
 terminal run length and first sign.
+Milestone 08.6 proves the [signed collision](WittCarryAtlas/Ternary/SignedCollision.lean)
+and the [residual reduction](WittCarryAtlas/Ternary/Reduction17.lean).
+The [two witnesses](WittCarryAtlas/Ternary/Witness17.lean) use a degree-45
+certificate. [Mixed returns](WittCarryAtlas/Ternary/Family17.lean) give
+weights approaching four from above.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit

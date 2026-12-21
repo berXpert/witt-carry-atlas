@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.5 handoff](exploration/entry-sources.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.5 handoff](exploration/entry-sources.md) · [08.6 research](exploration/signed-cancellation.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -31,6 +31,7 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 08.3 | Exact second-order spectrum, signed zero runs, and sharp continuation criterion after two zeros. | [Spectrum](lean/WittCarryAtlas/Examples/SecondSpectrum.lean) · [Zero tails](lean/WittCarryAtlas/Ternary/ZeroTail.lean) · [Crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) |
 | 08.4 | Exact sign balance, sharp two-zero windows, four signed choices and unit-pair populations. | [Balance](lean/WittCarryAtlas/Ternary/SignBalance.lean) · [Four branches](lean/WittCarryAtlas/Ternary/FourBranches.lean) · [Counts](lean/WittCarryAtlas/Ternary/RiseCounts.lean) |
 | 08.5 | Exact opposite-sign entries, eight halving returns and signed counts at every length in the construction. | [Sources](lean/WittCarryAtlas/Ternary/EntrySource.lean) · [Returns](lean/WittCarryAtlas/Ternary/ReturnLaw.lean) · [Counts](lean/WittCarryAtlas/Ternary/HalvingCounts.lean) |
+| 08.6 | The signed tie is reachable. Mixed returns approach weight four from above. | [Reduction](lean/WittCarryAtlas/Ternary/Reduction17.lean) · [Witnesses](lean/WittCarryAtlas/Ternary/Witness17.lean) · [Counts](lean/WittCarryAtlas/Ternary/Counts17.lean) |
 
 The [recorded build and audit](lean/STATUS.md#verification) cover 1054 public theorems and 259 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
@@ -549,8 +550,12 @@ The weight tends to zero while the absolute excess grows. For positive n the ter
 
 **[Expanded check](exploration/entry_sources.py).** Predecessors through length eleven generated 440 one-unit entries and 17,104 two-unit entries. The latter split into 3,622 outside the lists, 6,741 with constant nonzero P and 6,741 with both series zero. All 64 return-window comparisons passed. Direct ghosts verified two iterations of `101102` through depth 34,992. The driver's guard rejects the cancelling sign at the source tie. An additional scan checked both signs at all 6,364 sources where $8m/15$ is integral and found no tie. This is finite evidence only.
 
-## The signed tie at 8m/15 occurs
+## 08.6 · The signed tie at 8m/15 occurs
 
 **[Integer ghost witnesses](exploration/signed-cancellation.md).** The words `10202111011` and `10202111021` both have ratio $17/9$. Appending `001222` gives sources of depth 3,240 with the same excess 1,728 and opposite signs of the comparison polynomial. After `022` the discrepancy begins at 63,504 and 63,585 respectively. For the latter crossing both complete insertion suffixes give first degree 460,161 with sign $-1$, below the barrier 559,872.
 
-**Paper reduction awaiting verification.** In this construction the tied contributions cancel exactly when the earlier $17/9$ signs agree. The order of $B^9-A^{17}$ at the earlier word then controls the delay through a strict window. Six-digit returns give a proposed infinite family with $\rho=4+1/(16\cdot2^n)$. The general insertion bound remains open.
+**[Signed reduction](lean/WittCarryAtlas/Ternary/Reduction17.lean).** For safe unit-ending inputs of ratio $17/9$ and depth $\ell$, the source comparison starts at $98\ell$ with coefficient $b\alpha\eta$. The two contributions at $294\ell$ cancel exactly for equal input signs. Set $z=A(u00)$ and $R=B(u)^9-A(u)^{17}$. The highest degrees imply $R\ne0$ for every word, even outside this construction. Below $297\ell$ the discrepancy agrees with $b(z^{243}R^3+z^{279}R)$. If $r=o(R)-17\ell<\ell$, the first term wins and $J=24\ell+3r$. The endpoint $r\ge\ell$ gives only a lower bound.
+
+**[Why the delay is 81](lean/WittCarryAtlas/Ternary/SeedWindows.lean).** The kernel computes the difference row only through degree 45 at **102021**. At **10202111** it gives $A=X^{68}+X^{69}$ below 70 and $B=X^{72}-X^{81}$ below 82. Both powers $A^{18}$ and $B^{17}$ start with $X^{1224}$. Their coefficients nine degrees later are $-1$ and $+1$, so the difference starts at 1233 with coefficient $+1$ in the ternary field. The next pivot cubes that difference and gives $o(R)=3699$, or $r=27$. The final reduction cubes the excess again, giving $3r=81$. The control has $r=0$. The [fourth-depth comparison](lean/WittCarryAtlas/Ternary/Pivot17.lean) works for every safe unit-ending prefix with $d<e$, including $18/17$ where the earlier $10/9$ hypothesis fails.
+
+**[Mixed returns](lean/WittCarryAtlas/Ternary/Family17.lean).** For m operations including n six-digit blocks, the completed word has length $20+2m+4n$, weight $4+1/(16\cdot2^n)$ and discrepancy sign $b(-1)^n$. The first digit of a block determines its length, giving [exactly](lean/WittCarryAtlas/Ternary/Counts17.lean) $\binom{m}{n}4^m$ different words per final sign. This counts the constructed family. Exhaustion of signed ties, the universal strict residual bound and the insertion barrier remain open.

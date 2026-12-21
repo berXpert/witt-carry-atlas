@@ -1,10 +1,17 @@
 # Verification status
 
+**[Milestone 08.6 is proved](#milestone-086-results).** The signed tie occurs.
+A [degree-45 certificate](WittCarryAtlas/Ternary/Small17.lean) suffices to
+verify the 81-degree delay. The [return family](WittCarryAtlas/Ternary/Family17.lean)
+approaches weight four from above, with [exact counts](WittCarryAtlas/Ternary/Counts17.lean)
+for each length, weight and final sign within the construction.
+The universal residual bound and the insertion barrier remain open.
+
 **[Milestone 08.5 is proved](#milestone-085-results).** Both short entry
 classes and the eight returns have signed polynomial proofs. Starting at
 `110101102`, the [construction](WittCarryAtlas/Ternary/HalvingFamily.lean)
 gives $8^n$ distinct safe words of length $9+6n$ and weight $1/(3\cdot2^n)$.
-The signed source tie is characterized. Its reachability is open.
+The signed source tie is characterized and 08.6 proves reachability.
 The formal results use neither fractional series nor insertion comparisons.
 
 **[Milestone 08.4 is proved](#milestone-084-results).** Safe trapped words
@@ -164,6 +171,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.6b | 04f, 08.5b, 08.6a | [Reduction17](WittCarryAtlas/Ternary/Reduction17.lean) | Proved |
 | 08.6c | 08.1, 08.5b, 08.6a–b | [Small17](WittCarryAtlas/Ternary/Small17.lean), [SeedWindows](WittCarryAtlas/Ternary/SeedWindows.lean), [Pivot17](WittCarryAtlas/Ternary/Pivot17.lean), [Witness17](WittCarryAtlas/Ternary/Witness17.lean) | Proved |
 | 08.6d | 08.4, 08.5d, 08.6b–c | [Return17](WittCarryAtlas/Ternary/Return17.lean), [Family17](WittCarryAtlas/Ternary/Family17.lean) | Proved |
+| 08.6e | 08.6d | [Counts17](WittCarryAtlas/Ternary/Counts17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2843,7 +2851,7 @@ For safe unit-ending opposite-sign crossings, a final run of one or two units mu
 
 Use $x=A(w), y=B(w), z=x+y$ and $m=d(w), n=e(w)$. The one-digit windows after zero have cutoffs $3m,5m$ and the two-digit windows $5m,9m$. On the repeated branch at $5n=6m$ the stronger A comparison holds below $27m/5$. Write $F=y^5-bz^6$ and $D=B^3+A^5$ at the entry. For any repeated digit b,
 $$D=F^3-y^{12}z^3xy\quad\text{below }99m/5.$$
-No series or lower bound on the delay is required. If $F$ starts at $6m+j$ with sign a, the competing excesses are $3j$ and $8m/5$. At equality the coefficient is $a-\beta$ and cancellation occurs exactly for $a=\beta$. Thus at an opposite entry the test is $a=b$. Reachability of equality remains open. For one unit the comparison transfers the first survivor for every excess below m.
+No series or lower bound on the delay is required. If $F$ starts at $6m+j$ with sign a, the competing excesses are $3j$ and $8m/5$. At equality the coefficient is $a-\beta$ and cancellation occurs exactly for $a=\beta$. Thus at an opposite entry the test is $a=b$. Both signs at equality are realized in [08.6c](#milestone-086-results). For one unit the comparison transfers the first survivor for every excess below m.
 
 | Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
 |---|---|---|---|---|
@@ -3081,14 +3089,35 @@ For a pair of units the residual cubes below $48d+2e$. Thus $r'=3r$ for $27r<7d$
 | Family17 | `WittCarryAtlas.Ternary.weight_to_four` | Uniform convergence from above in the long move count. | `family17`, `Run17.finish` | Proved |
 | Family17 | `WittCarryAtlas.Ternary.every_weight17` | Every n and both final signs are attained. | `family17`, `Run17.finish` | Proved |
 
+### 08.6e · Counting by length, weight and sign
+
+A pair begins with a unit and a six-digit block begins with zero. This uniquely decodes arbitrary mixtures. Among constructions with m moves of which n are long, there are $\binom{m}{n}4^m$ distinct completed words per final sign at length $20+2m+4n$. Both signs occur equally often. The sign of D is the first sign times $(-1)^n$. This counts the constructed words only.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Counts17 | `WittCarryAtlas.Ternary.parse17` | Unique decoding, even with variable block lengths. | `block17`, `digit17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.Plan17` | Long positions and two independent signs per move. | `Finset` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.moves17` | Encode any choice of positions and signs. | `Plan17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.moves17_inj` | Different plans give different moves. | `moves17`, `List.ofFn_inj` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.moves17_count` | Number of long moves equals the subset size. | `halves17`, `moves17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.moves17_all` | Every list of moves has a plan. | `moves17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.input_length17` | Length before the final nine digits. | `input17`, `block17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.entry17` | Completed word at a given sign. | `moves17`, `input17`, `end17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.entry17_inj` | Injective at each fixed sign. | `parse17`, `moves17_inj` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.entries17` | Completed words at fixed move counts and sign. | `entry17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.entries17_card` | Binomial count per sign. | `entry17_inj`, `Finset.card_powersetCard` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.mem_entries17` | Exact list characterization. | `moves17_count`, `moves17_all` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.entries17_spec` | Length, crossing, signs and weight. | `family17`, `Run17.finish`, `input_length17` | Proved |
+| Counts17 | `WittCarryAtlas.Ternary.signed_count17` | Disjoint signed sets and combined count. | `entries17_card`, `entries17_spec` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2085 jobs). The final 08.5e incremental build took 41.42 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1114 public theorems and 283 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2086 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1124 public theorems and 287 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -3120,6 +3149,7 @@ For a pair of units the residual cubes below $48d+2e$. Thus $r'=3r$ for $27r<7d$
 | [Equal](../exploration/equal_stems.py) and [opposite](../exploration/opposite_stems.py) stem checks | Both scripts passed with seven workers, including 576 signed predictions on each side and the recurrence comparisons through 243 pairs. `opposite_stems.csv` matched byte for byte. The [independent Python check](../exploration/opposite_check.py) confirmed 16 seed identities and 64 final responses. These calculations supply no premises to Lean. |
 | [08.5 entry experiment](../exploration/entry-sources.md#5-checks-and-remaining-questions) with `--jobs 8 --full` | All 17,544 entry windows, 6,741 repeated survivors and 64 return windows passed. Direct checks reached depth 34,992. Python integer ghosts independently confirmed the seed and first return. A separate scan checked equality of the excess to $8m/15$ for both signs at all 6,364 two-unit sources with $15\mid m$ through source length 11. None matched. |
 | [Corrected series experiments](../exploration/stem-rays.md) | `stem_rays.py` reproduced 776 series transitions and 136 persistent obstructions per sign class. Both updated stem drivers passed through 243 repeated pairs. These experiments and the paper insertion bound are independent of the formal dependency map. |
+| [08.6 signed collision](../exploration/signed-cancellation.md#reproduction) with six workers and the large check | The CSV matched byte for byte. All 18 comparisons, 32 extensions and the 48-input search reproduced the reported results. The two direct insertion computations both gave degree 460,161 and sign −1. These insertion results are experimental. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -9085,4 +9115,47 @@ WittCarryAtlas.Ternary.every_weight17 {b : ZMod 3} (n : ℕ) (hb : b ≠ 0) :
     WittCarryAtlas.Ternary.OppCross w ∧
       WittCarryAtlas.Ternary.lowSign w = b ∧
         WittCarryAtlas.Ternary.discSign w = b * (-1) ^ n ∧ WittCarryAtlas.Ternary.discWeight w = 4 + 1 / (16 * 2 ^ n)
+
+WittCarryAtlas.Ternary.parse17 : Function.Injective (List.flatMap WittCarryAtlas.Ternary.block17)
+
+WittCarryAtlas.Ternary.Plan17 (m : ℕ) : Type
+
+WittCarryAtlas.Ternary.moves17 {m : ℕ} (p : WittCarryAtlas.Ternary.Plan17 m) : List WittCarryAtlas.Ternary.Move17
+
+WittCarryAtlas.Ternary.moves17_inj {m : ℕ} : Function.Injective WittCarryAtlas.Ternary.moves17
+
+WittCarryAtlas.Ternary.moves17_count {m : ℕ} (p : WittCarryAtlas.Ternary.Plan17 m) :
+  WittCarryAtlas.Ternary.halves17 (WittCarryAtlas.Ternary.moves17 p) = p.1.card
+
+WittCarryAtlas.Ternary.moves17_all (ls : List WittCarryAtlas.Ternary.Move17) :
+  ∃ p, WittCarryAtlas.Ternary.moves17 p = ls
+
+WittCarryAtlas.Ternary.input_length17 (ls : List WittCarryAtlas.Ternary.Move17) :
+  (WittCarryAtlas.Ternary.input17 ls).length = 11 + 2 * ls.length + 4 * WittCarryAtlas.Ternary.halves17 ls
+
+WittCarryAtlas.Ternary.entry17 {m : ℕ} (b : ZMod 3) (p : WittCarryAtlas.Ternary.Plan17 m) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.entry17_inj {m : ℕ} (b : ZMod 3) : Function.Injective (WittCarryAtlas.Ternary.entry17 b)
+
+WittCarryAtlas.Ternary.entries17 (m n : ℕ) (b : ZMod 3) : Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.entries17_card (m n : ℕ) (b : ZMod 3) :
+  (WittCarryAtlas.Ternary.entries17 m n b).card = m.choose n * 4 ^ m
+
+WittCarryAtlas.Ternary.mem_entries17 {w : List (ZMod 3)} {b : ZMod 3} {n m : ℕ} :
+  w ∈ WittCarryAtlas.Ternary.entries17 m n b ↔
+    ∃ ls,
+      ls.length = m ∧
+        WittCarryAtlas.Ternary.halves17 ls = n ∧ w = WittCarryAtlas.Ternary.end17 (WittCarryAtlas.Ternary.input17 ls) b
+
+WittCarryAtlas.Ternary.entries17_spec {w : List (ZMod 3)} {b : ZMod 3} {n m : ℕ} (hb : b ≠ 0)
+  (hw : w ∈ WittCarryAtlas.Ternary.entries17 m n b) :
+  WittCarryAtlas.Ternary.OppCross w ∧
+    w.length = 20 + 2 * m + 4 * n ∧
+      WittCarryAtlas.Ternary.lowSign w = b ∧
+        WittCarryAtlas.Ternary.discSign w = b * (-1) ^ n ∧ WittCarryAtlas.Ternary.discWeight w = 4 + 1 / (16 * 2 ^ n)
+
+WittCarryAtlas.Ternary.signed_count17 (m n : ℕ) :
+  Disjoint (WittCarryAtlas.Ternary.entries17 m n 1) (WittCarryAtlas.Ternary.entries17 m n (-1)) ∧
+    (WittCarryAtlas.Ternary.entries17 m n 1 ∪ WittCarryAtlas.Ternary.entries17 m n (-1)).card = 2 * (m.choose n * 4 ^ m)
 ```

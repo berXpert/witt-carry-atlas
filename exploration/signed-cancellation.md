@@ -2,7 +2,7 @@
 
 [Entry comparison](entry-sources.md#the-next-survivor-when-both-series-vanish) · [Computed cases](signed_cancellation.csv) · [Reproduction](signed_cancellation.py) · [Large integer check](signed_ghost.cpp)
 
-**Status.** Explicit witnesses by integer ghost computation. The general reduction and family below are paper arguments awaiting independent review and Lean verification. The universal insertion bound remains open.
+**Status.** [Lean 08.6](../lean/STATUS.md#milestone-086-results) verifies the signed collision, strict reduction, both witnesses, mixed returns and exact counts. The insertion comparison remains a separate paper argument. The large integer checks are experimental and the universal insertion bound remains open.
 
 ## A pair of words that isolates the sign
 
@@ -47,7 +47,7 @@ $$
  \boxed{D=b\left(z^{243}R^3+z^{279}R\right)+O_{297}.}
 $$
 
-Put $r=o(R)-17\ell$, allowing infinity. The two displayed terms start at $294\ell+3r$ and $296\ell+r$. For $0\le r<\ell$ the first wins, so
+Put $r=o(R)-17\ell$. The [highest-degree argument](../lean/WittCarryAtlas/Ternary/Reduction17.lean) rules out infinite order even for arbitrary words. The two displayed terms start at $294\ell+3r$ and $296\ell+r$. For $0\le r<\ell$ the first wins, so
 
 $$
  J=24\ell+3r,\qquad \rho=4+\frac{r}{2\ell},\qquad
@@ -152,6 +152,10 @@ $$
 $$
 The correction $z^{16}h$ cancels both negative terms, once cubed and once directly. This gives the claimed formula in R. For the first signed example $r=27$, explaining the extra $3r=81$.
 
+## A short certificate for the delay
+
+The [degree-45 row](../lean/WittCarryAtlas/Ternary/Small17.lean) for **102021** gives the leading 22 coefficients of each response, starting at 16 and 24 respectively. Write P and H for these polynomials. At **10202111**, the two-unit comparison gives $A=P^3-H^2-P^2H$ below 72 and $B=(H-P^2)^3$ below 96. The [certified terms](../lean/WittCarryAtlas/Ternary/SeedWindows.lean) give $A^{18}-B^{17}=X^{1233}$ below 1234. The [pivot comparison](../lean/WittCarryAtlas/Ternary/Pivot17.lean) for the suffix **021** agrees with the cube of this difference below $48\cdot72+4\cdot68=3728$. It needs only the fourth-depth window. Thus $r=3699-17\cdot216=27$.
+
 ## Infinitely many signed cancellations
 
 At an equal-sign u let $\lambda=r/\ell$. Two operations preserve the ratio $17/9$ and equality of signs.
@@ -190,6 +194,8 @@ They approach 4 from above. Each six-digit return multiplies the absolute excess
 $$
  t=39k+J,\qquad \frac{t}{m_{\rm ins}}=\frac{13}{2}+\frac{\rho_n}{54}<8 .
 $$
+
+[Unique decoding](../lean/WittCarryAtlas/Ternary/Counts17.lean) counts $\binom{m}{n}4^m$ words per final sign b at length $20+2m+4n$, where m here counts all operations and n counts the six-digit ones. The first coefficient of D is $b(-1)^n$.
 
 This covers infinitely many genuine signed ties. Whether all such ties have this origin is open. Within the construction the next question is whether equal-sign reachable inputs at $17/9$ can attain $o(h^9-a^{17})\ge18\ell$.
 
