@@ -64,3 +64,7 @@ The [two-unit study](exploration/two-units.md) follows the first of the three po
 The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems through arbitrary nonzero pairs. It includes a proposed sharp $59/9$ limit for proper extensions, [all original responses](exploration/opposite_stems.csv) and [direct checks](exploration/opposite_stems.py). The general insertion barrier remains open.
 
 [08.4](lean/STATUS.md#milestone-084-results) proves exact balance of signs at each safe trapped pair with fixed length and zero positions. At $5/3$ at least three of every four unit-pair choices qualify for the signed zero progression. The [population bounds](lean/WittCarryAtlas/Ternary/RiseCounts.lean) apply to descendants of one stem. The [equal-sign calculation](exploration/equal-stems.md) gives a proposed sharp $16/3$ limit for proper extensions of the early equal-sign stems.
+
+The [two-series membership study](exploration/stem-rays.md) gives a length-nine counterexample, an exact [principal-part test](exploration/stem_rays.py), a corrected update and a proposed proof that unexpected weights persist. Its bounds apply to the prescribed unit-pair extensions of safe stems.
+
+The [entry classification](exploration/entry-sources.md) traces one- and two-unit entries at $5/3$ to their $10/9$ and $6/5$ sources. Eight six-digit blocks give a proposed infinite family whose unexpected weights halve at each return. The [entry checks](exploration/entry_sources.py) cover both polynomial windows and the repeated zero-series survivor.

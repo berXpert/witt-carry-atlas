@@ -4,6 +4,8 @@
 
 **Paper proof with finite base checks, pending independent review and Lean verification.** The result is restricted to the listed starting words, their arbitrary even-length nonzero extensions, and both specified trigger continuations. Only the original finite checks use a length cutoff. The argument does not classify all possible entries to the trapped family.
 
+**Correction.** The [principal-part investigation](stem-rays.md) found a missing convolution in the original update and a length-nine counterexample to universality. The first survivor for nine repeated pairs changes. The bounds and limits for the listed stems remain the same.
+
 ## Result
 
 For a unit-ending v let $a=A(v)$, $h=B(v)$ and $k=d(v)$. Start with $3e(v)=5k$ and opposite first signs. In this note a first sign is the coefficient of the lowest nonzero degree. For $b=\pm1$ put
@@ -82,14 +84,12 @@ $$
 $$
 Indeed $A(vi)=h-i a^2$ and $B(vi)=a^3+O(T^{36})$. At vi the error $C(vi)-A(vi)^3$ has weight at least $9\cdot(15/2)>60$ by the 07 window. The fourth power $A(vi)^4$ first contributes $h^4$ at weight 60. The other unit terms are later.
 
-Assume $U=uT+v_2 T^2+\text{terms of weight }>2$ with coefficients $u,v_2$ in the field. Define $J=c-i(u^2-v_2)$. With primes denoting the new quantities, the preceding formulas give
+The sharper remainder for the second formula is $O(T^{63})$. By the [corrected change of variable](stem-rays.md#corrected-change-of-variable) we have
 $$
- \begin{aligned}
- T'&=T^3(1-iT^3+iuT^4+JT^5+\text{terms of weight }>5),\\
- U'&\equiv U^3-cT^3+icT^6(1-uT+(u^2-v_2)T^2)\pmod{O(T^9)}.
- \end{aligned}\tag{3}
+ T'=T^3(1-iT^3y^2+cT^5+O(T^6)),\qquad
+ U'=U^3-cT^3+icT^6 y^2+O(T^9).\tag{3}
 $$
-For the first line, divide $-h'$ by $T^{45}$, take a cube root and then a fifth root. The relative correction to $(T')^9$ starts at weight 27 by Frobenius. This gives the second line.
+Terms of U between weights 2 and 3 must be retained here.
 
 ## 3. A coefficient that cannot disappear
 
@@ -102,36 +102,21 @@ $$
  P(Z)=\sum p_j Z^j,\qquad Q(Z)=\sum q_j Z^j,
  \qquad U\sim\sum(p_j T^{E_j}+q_j T^{G_j}).
 $$
-Here P and Q are new local variables, unrelated to the 07 scales. The symbol $\sim$ means agreement through **each fixed weight strictly below 3**. Only finitely many terms are needed per cutoff. No infinite sum accumulating at finite valuation is evaluated. Write $u=p_0,v_2=q_0$.
+Here P and Q are new local variables, unrelated to the 07 scales. The symbol $\sim$ means agreement through **each fixed weight strictly below 3**. Only finitely many terms are needed per cutoff. No infinite sum accumulating at finite valuation is evaluated. Write $u=p_0$.
 
-To change parameters in (3), modulo terms of weight at least 9 in the old T, we have
+Keeping the entire linear term in $y^2=1-U+u^2T^2+O(T^3)$ gives
 $$
- \begin{aligned}
- (T')^{E_j}&\equiv T^{3E_j}-iT^{3G_j}
-       +iuT^{3E_{j+1}}+JT^{3G_{j+1}},\\
- (T')^{G_j}&\equiv T^{3G_j}.
- \end{aligned}
+ \boxed{D_0=1+iZP,\quad P'=P/D_0-c,\qquad
+ Q'=(Q+i(1+u^2 Z)P)/D_0-cZP'.}\tag{4}
 $$
-For example set $T'=T^3(1+R)$. In the first line $(1+R)^3$ contributes only its constant and $(1+R^{1/3^j})^{-2}$ contributes its constant and linear term. The quadratic term starts at the excluded endpoint or later. In the second line even the linear correction reaches the endpoint. This proves closure of the indicated weights by successive coefficient comparison. More explicitly, for any fixed cutoff, substitution is triangular with diagonal 1 on that finite ordered list, and the right side of (3) is supported on the list.
-
-Matching coefficients gives
+See the [derivation and finite test](stem-rays.md). Write $P=N/B$ starting at a constant with denominator 1. The unreduced update is
 $$
- \boxed{P'=\frac{P}{1+iuZ}-c,\qquad
- Q'=Q+(i-JZ)P'+ic+ic(u^2-v_2)Z.}\tag{4}
+ B'=B+iZN,\qquad N'=N-cB'.
 $$
-For the first formula the constant coefficient is $u-c$. At higher indices the shift gives $p'_j+iu p'_{j-1}=p_j-icu\,\mathbf1_{j=1}$. The second formula follows by reading the $G_j$ coefficients.
-
-**The key point is the first rational function alone.** Start with constant P. Write $P=N/B$ with $B(0)=1$ and $\deg N\le\deg B$, allowing the zero polynomial. One pair gives the unreduced numerator and denominator
-$$
- N'=N-cB(1+iuZ),\qquad B'=B(1+iuZ).
-$$
-If $u\ne0$, the second term of $N'$ has strictly higher degree than N. Hence $P'$ is nonzero. More strongly $P'$ is nonconstant, since $P/(1+iuZ)$ is nonzero and strictly proper. If $u=0$, subtracting c preserves nonconstancy, and a zero input becomes the nonzero constant $-c$. Thus **after the first pair P can never be zero**. The degree bound persists. After n pairs $\deg B\le n$, so some $p_j$ with $j\le n$ is nonzero.
-
-For $n\ge1$ the first occupied weight therefore satisfies $\rho\le3-2/3^n<3$. With initial depth $k_0$ this implies
+If N and B have equal degree, both new degrees increase by one and the new numerator is nonzero. If P starts at zero it first becomes the nonzero constant $-c$. Thus after n positive steps some coefficient of P through index n is nonzero. In particular the first occupied weight satisfies $\rho\le3-2/3^n<3$. With starting depth $k_0$ this gives
 $$
  39k<t\le\frac{118k}{3}-\frac{2k_0}{9},\qquad k=3^n k_0.
 $$
-A particular first-term coefficient can cancel. The rational update prevents simultaneous cancellation of all coefficients below the limiting weight.
 
 ## 4. Finite starting data
 
@@ -154,36 +139,18 @@ After stripping leading monomials, the first k coefficients of the unit factor o
 
 ## 5. Why $59/9$ is sharp
 
-Take `11022`, whose initial P and Q vanish. Append the pair `11` n times before the specified suffix. At every multiple of three pairs the constants $u,v_2$ are again zero. Indeed each pair sends them to $(u-1,v_2+u)$. Applying (4) three times from zero constants gives the block update
+Take `11022` and append `11` n times. For $q=3^{v_3(n)}$, $s=(q-1)/2$, the [matrix proof](stem-rays.md#repeated-pairs-and-the-corrected-rate) gives the first occupied weight $3-2/3^s$ for every $n>0$. Hence
 $$
- P\longmapsto a_*P+b_*,\qquad Q\longmapsto Q+g_*P+b_*,
- \quad
- a_*=\frac1{1-Z^2},\quad b_*=\frac Z{1-Z},\quad g_*=\frac{Z(1+Z)}{1-Z}.
+ t=\frac{118k}{3}-\frac{2k}{3^{s+2}},\qquad
+ \frac{t}{m}=\frac{59}{9}-\frac{1}{3^{s+3}}.
 $$
-For $n=3N>0$ and $S_N=(a_*^N-1)/(a_*-1)$ this yields
-$$
- P_N=b_* S_N,\qquad
- Q_N=N b_* +g_*b_*\frac{S_N-N}{a_*-1}.
-$$
-Let $q_*=3^{v_3(N)}$. By Frobenius $a_*^N-1$ starts in degree $2q_*$, so P starts in degree $2q_*-1$. When $3\mid N$, the two appearances of N as a field scalar vanish, and Q starts in degree $2q_*-2$. For $3\nmid N$, Q has zero constant and P starts at index 1. This gives the exact first weight and order for every positive n.
-
-| Pair count n | $\rho$ | $t$, where $k=18\cdot3^n$ |
-|---|---|---|
-| $3\nmid n$ | $1$ | $118k/3-2k/9$ |
-| $3\mid n,\ 9\nmid n$ | $7/3$ | $118k/3-2k/27$ |
-| $9\mid n$ | $3-3^{-(2q_*-2)}$ | $118k/3-k/3^{2q_*}$ |
-
-In particular, when $n=3^j$, $j\ge2$, $q_*=3^{j-1}$ and
-$$
- \boxed{\frac{t}{m}=\frac{59}{9}-\frac{1}{6\cdot3^{2\cdot3^{j-1}}}.}
-$$
-These ratios approach $59/9$ strictly from below. Absolute extra degrees after $39k$ can grow without bound. The ratio stays separated from 8 by more than $13/9$ on every proper extension. This also shows why testing a few more digits without separating the two thresholds can be misleading.
+Taking $n=3^j$ gives the sharp limit from below. Absolute extra degrees after $39k$ can grow without bound.
 
 | n | $k$ | $t$ | $118k/3-t$ |
 |---:|---:|---:|---:|
 | 1 | 54 | 2,112 | 12 |
 | 3 | 486 | 19,080 | 36 |
-| 9 | 354,294 | 13,935,078 | 486 |
+| 9 | 354,294 | 13,934,592 | 972 |
 
 These are evaluations of the formula. For n = 3 the integral ghost calculation also gave degree 19,080 with coefficient $-1$ for both triggers. The n = 9 entry uses the formula only.
 
@@ -202,4 +169,4 @@ python3 exploration/opposite_check.py --jobs 6
 
 The proof uses the [earlier insertion and two-unit algebra](two-units.md), including the higher ghost windows. It is outside the trusted Lean development. A formalization could first verify (1), then use fixed finite cutoffs for (3)–(4), clearing the fractional exponents by a sufficiently large common power of three. The finite seed checks and the rational-function induction are separate obligations.
 
-The argument applies more broadly to any safe opposite-sign entry satisfying the coefficient expansion in section 3 with P rational of numerator degree at most its denominator degree. The numerical bound involving n would then include the initial denominator degree. It remains open whether all entries meet this condition. New zeros inside the appended pairs can change the state. The result does not bound arbitrary histories with such zeros. If one subsequently makes the specific repeated `b0` insertions of the [boundary study](insertion-boundary.md), the earlier insertion argument instead predicts a fixed positive deficit from $8m$ under doubling. That is a different continuation, with a different limiting ratio.
+The [extended study](stem-rays.md) gives bounds both for rational inputs of suitable degree and for stems outside the two lists. New zeros inside the appended pairs can change the state. The result does not bound arbitrary histories with such zeros. The specific repeated `b0` insertions of the [boundary study](insertion-boundary.md) have a separate limiting ratio.

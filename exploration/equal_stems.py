@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
-from opposite_stems import ROOTS, first, frob, ghosts, mul
+from opposite_stems import ROOTS, first, frob, ghosts, mul, step as pair_step
 from overflow08 import require
 
 
@@ -33,14 +33,7 @@ def seed(A, H, k, u):
 
 
 def step(state, i, c):
-    P, Q = state
-    u, v = P[0], Q[0]
-    J = -c+i*(u*u-v)
-    p, q = [(u-c) % 3], [(v-i*u) % 3]
-    for n in range(1, len(P)):
-        p.append((P[n]+i*u*(p[n-1]+(c if n == 1 else 0))) % 3)
-        q.append((Q[n]-i*p[n]-J*p[n-1]-(i*c*(u*u-v) if n == 1 else 0)) % 3)
-    return tuple(p), tuple(q)
+    return pair_step(state, i, c, epsilon=-1)
 
 
 def predict(u, tail, k, alpha):
@@ -85,7 +78,7 @@ def run(exe, pool):
         q = 1
         while n % (3*q) == 0:
             q *= 3
-        expected = 1 if q == 1 else Fraction(7,3) if q == 3 else 3-Fraction(1,3**(2*q//3-2))
+        expected = 3-Fraction(2,3**((q-1)//2))
         require(r == expected,n,r,expected)
     print('21 recurrence vs formula through 243 pairs passed')
 
