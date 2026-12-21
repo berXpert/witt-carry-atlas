@@ -1,0 +1,17 @@
+# B. Frobenius and the two growth rates
+
+[Roadmap](../ROADMAP.md) · [Derivation](two-rates.md) · [Rescaled functions](profiles.md) · [Independent review](../HANDOFF.md)
+
+**Research proof awaiting review.** On $w_k=1^{2k}2$ with $k=3j+2$ the proposed degree is $9\cdot3^k+3^{j+2}$. Three generations multiply the baseline by 27 but the excess by three.
+
+## A test of the sign
+
+After removing the baseline write the centered discrepancy as $U_k$. At $k=5$ the coefficients at shifts 27 and 81 are both one. At shift 243 of $U_8$ the cube supplies $+1$ from shift 81, the negative ninth power supplies $-1$ from shift 27 and the 27th power has no contribution. The measured sum is zero. Taking all three signs positive would predict 2. Checking shifts strictly below 243 would miss this distinction.
+
+| Record | What it tests |
+|---|---|
+| [Integer ghosts and sparse expansion](two_rates.py) | Two seeds and the polynomial calculation through weight 136 |
+| [Results](two-rates-results.txt) | Direct comparison of helper and word windows |
+| [Predicted coefficients](predicted-k11.csv) | 419 nonzero predictions at $k=11$, with zero predicted at every other shift below 13,122 |
+
+Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiable-prediction). The independent study has its own reserved path, `research/frobenius/astra/`. It can use the pre-forecast revision in the handoff.

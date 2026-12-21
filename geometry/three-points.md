@@ -139,9 +139,9 @@ This proves the two fixed-point orders and both leading signs. For $k\ge1$ the f
 
 At $t=1$ the first terms of $B$ and $A^3$ coincide. In fact, for $w_k$ we have
 
-$
+$$
 B(1+s)-A(1+s)^3=-(k+1)s^{8q}+O(s^{8q+1}).
-$
+$$
 
 **Proof.** First sharpen the odd-index calculation for $f_{2k+1}$. Every proper split into two positive indices costs exactly $8q/3$ when $k\ge1$, because one index is odd and the other even. The direct scalar difference contributes only $-s^{2q}$ up to and including this cutoff by the second-exponent estimates of 05.2. For $k=0$ the direct difference of the two $D_0$ terms equals $-s^2$ exactly and there are no splits.
 
@@ -149,19 +149,19 @@ Compare $c=f_{n+2}$ with $a^3=f_n^3$ through degree $8q=4N$. The direct terms ag
 
 Two new splits remain. The term $-D_1(-1,\tilde f_n)$ contributes $-1$ and $-D_0(-1,\tilde f_{n+1})$ contributes $u^2$, where $u=k+2$ in the field. Hence
 
-$
+$$
 c-a^3=(-1+u^2)s^{4N}+O(s^{4N+1}).
-$
+$$
 
 In $B_{w2}-c$ only $-a^4-a^2b-b^2$ can contribute at $4N$, giving $-1-u-u^2$. Also $A_{w2}^3=a^3+O(s^{6N})$. Adding gives $-2-u=-(k+1)$ as claimed.
 
 Thus the origin loses the $4q$ term of $B$ when $k\equiv1$, while the fixed point loses the $8q$ term of $B-A^3$ when $k\equiv2$ modulo three. These tests concern different polynomials.
 
-**Open deeper pattern.** For $k=3j+2$ the first three examples suggest
+**Initial evidence for the deeper pattern.** For $k=3j+2$ the first three examples suggest
 
-$
+$$
 o_1(B-A^3)=9q+3^{j+2},\qquad \operatorname{lc}_{1}(B-A^3)=+1.
-$
+$$
 
 | $k$ | $9q$ | First surviving degree | Excess |
 |---|---|---|---|
@@ -169,7 +169,7 @@ $
 | 5 | 2,187 | 2,214 | 27 |
 | 8 | 59,049 | 59,130 | 81 |
 
-The boundary argument proves only strict rise above $8q$ in this class. An independent fourth test at $k=11$ would target $1,594,566$ (including an excess of $243$), beyond the current driver's cutoff.
+The boundary argument proves only strict rise above $8q$ in this class. The subsequent [two-rate research proof](../research/frobenius/two-rates.md) derives the proposed formula using two finite seeds and a signed polynomial comparison. It awaits independent review. An independent fourth test at $k=11$ would target $1,594,566$ (including an excess of $243$), beyond the current driver's cutoff.
 
 ## Where the two videos lead
 

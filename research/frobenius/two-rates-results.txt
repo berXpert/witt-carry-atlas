@@ -1,0 +1,7 @@
+Integer ghosts: R_2 through 90 = s^90, b_4 through 414 = -s^414
+Weight <137, surviving (x power, y power, coefficient): [(0, 27, 1), (45, 9, 1), (60, 3, 1)]
+Helper 4 -> 7, shifts <162: [(27, 2), (45, 2), (57, 2), (93, 2), (105, 2), (111, 1), (129, 1), (147, 2), (153, 1)]
+Discrepancy 5 -> 8, shifts <486: [(81, 1), (135, 1), (171, 1), (279, 1), (315, 1), (333, 2), (387, 2), (441, 1), (459, 2)]
+Scaled profile j=2, coefficient at exponent 3: 0
+Predicted 8 -> 11, shifts <13122, count: 419
+First predicted (shift, residue): [(243, 1), (405, 1), (513, 1), (729, 2), (837, 1), (945, 1), (999, 2), (1161, 2), (1215, 2), (1323, 1), (1377, 2), (1485, 1)]

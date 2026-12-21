@@ -708,4 +708,10 @@ For arbitrary words with response pairs $(A,B)$ and $(C,D)$, use the common firs
 
 The [checks](geometry/three-points-results.txt) cover 364 complete pairs and the family through $k=8$. The same note interprets the 11 and 12 split as contact of two graphs and shows how to read a Frobenius discrepancy as an intersection on a plane.
 
-At the fixed point $B-A^3$ has coefficient $-(k+1)$ at $8q$ with every earlier coefficient zero. Thus its cancellation class trails the origin's by one step. For $k=2,5,8$ the measured orders are $9q+9,9q+27,9q+81$ respectively. The deeper excess law remains conjectural.
+At the fixed point $B-A^3$ has coefficient $-(k+1)$ at $8q$ with every earlier coefficient zero. Thus its cancellation class trails the origin's by one step. For $k=2,5,8$ the measured orders are $9q+9,9q+27,9q+81$ respectively. This was the initial evidence for the deeper excess law.
+
+## Frobenius · Two rates from a signed comparison
+
+**[Research proof](research/frobenius/two-rates.md), awaiting independent review.** For $k=3j+2$, $q=3^k$ and $w=1^{2k}2$, the proposed first term of $B_w(1+s)-A_w(1+s)^3$ is $+s^{9q+3^{j+2}}$. Removing $s^{9q}$ gives $U_k$. For $k\ge5$ on this progression the derivation gives $U_{k+3}\equiv U_k^3-U_k^9+U_k^{27}$ modulo $s^{2q}$. The positive excess selects the cube. The minus sign matters at shift 243 in the direct comparison from 5 to 8.
+
+The [finite checks](research/frobenius/two-rates-results.txt) include the two seeds and comparisons through 486 normalized word positions. The [forecast](research/frobenius/predicted-k11.csv) at 11 awaits independent measurement. [Rescaling the exponents](research/frobenius/profiles.md) then gives a candidate 3-adic family with exact separation under the signed comparison.

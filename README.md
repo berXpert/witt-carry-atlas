@@ -2,7 +2,7 @@
 
 Which powers of $t$ can appear first when a carry reaches the last coordinate of a Witt vector? The atlas collects experiments, proposed proofs and reproducible calculations for binary, ternary and larger prime bases.
 
-[Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md)
+[Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md)
 
 ## Universal rational realization
 

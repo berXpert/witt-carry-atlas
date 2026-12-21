@@ -1,5 +1,7 @@
 # Open questions
 
+[Current program questions](research/OPEN-QUESTIONS.md) · [Review handoff](research/HANDOFF.md)
+
 ## What happens after a descending pair?
 
 For finite $d>e$, appending zero always gives $d'=e$. Does it also give $e'=d+2e$ with leading coefficient $-A_d$ for every reachable word? [Lean proves](lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) that the combined order and sign prediction is equivalent to $o(C)>d+2e$. Here $C$ is the third Witt difference coordinate. Arbitrary Witt suffixes can violate this inequality.
