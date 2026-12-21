@@ -1,5 +1,7 @@
 # The signed collision at 8m/15 occurs
 
+[Follow-up on the strict 17/9 inequality](ratio-seventeen.md) · [Checked entries](ratio_seventeen.csv)
+
 [Entry comparison](entry-sources.md#the-next-survivor-when-both-series-vanish) · [Computed cases](signed_cancellation.csv) · [Reproduction](signed_cancellation.py) · [Large integer check](signed_ghost.cpp)
 
 **Status.** Explicit witnesses by integer ghost computation. The general reduction and family below are paper arguments awaiting independent review and Lean verification. The universal insertion bound remains open.
