@@ -701,3 +701,11 @@ The finite example $q(F_6)+q(F_7)-q(E_7)=81\cdot11/64$ leads to an exact limitin
 **[Proposed derivation](ratios/rational/word-ops.md), pending Lean verification.** Use the unscaled ratio $r=e/d$. Appending 010110101100 to any admissible input adds $8/3$. A second identity adds two varying F-block words with a common prefix. The inputs 11 and 12 give a short example with product 1101 and sum 11010111. For unrelated constructor words, backwards matrix operations test comparisons of the desired result without evaluating either input ratio.
 
 For arbitrary words with response pairs $(A,B)$ and $(C,D)$, use the common first polynomial $A\circ C$ and the second polynomial $(B\circ C)(A\circ D)$ for addition or $B\circ D$ for multiplication. Their order ratios give the exact operations. The composed polynomial pair need not be reachable. A comparison-driven search returns a finite word for the ratio when successful. Its general completeness for targets at least one depends on arithmetic reachability. See the [reproduction record](ratios/rational/word-ops-results.txt).
+
+## Geometry · A three-point family
+
+**[Research proof](geometry/three-points.md), pending formalization.** The reflection $t\mapsto-1-t$ preserves all positive coordinates for odd primes. For $w=1^{2k}2$ and $q=3^k$, the ternary first response has exact multiplicity $2q$ at all three rational points. At $t=1$ the second order is $6q$. For $k\ge1$ at zero its coefficient at $4q$ is $1-k$, explaining cancellation every third step. The quotient $z=(t-1)^2$ exposes the pair $(q,3q)$ at $z=0$. The original missing-power question at $t=0$ remains open.
+
+The [checks](geometry/three-points-results.txt) cover 364 complete pairs and the family through $k=8$. The same note interprets the 11 and 12 split as contact of two graphs and shows how to read a Frobenius discrepancy as an intersection on a plane.
+
+At the fixed point $B-A^3$ has coefficient $-(k+1)$ at $8q$ with every earlier coefficient zero. Thus its cancellation class trails the origin's by one step. For $k=2,5,8$ the measured orders are $9q+9,9q+27,9q+81$ respectively. The deeper excess law remains conjectural.
