@@ -1,5 +1,7 @@
 # How long can the 17/9 cancellation last?
 
+[Follow-up on Frobenius structure and the eight exceptional entrances](frobenius-entrances.md)
+
 [Signed collision](signed-cancellation.md) · [Source search](ratio_sources.cpp) · [Coefficient tests](ratio_seventeen.py) · [Entry data](ratio_seventeen.csv)
 
 **Research result on paper, pending independent review and Lean verification.** The inequality is still open for unrestricted words. The results here concern safe words, and distinguish the finite entrance search from the argument for arbitrarily many subsequent units.

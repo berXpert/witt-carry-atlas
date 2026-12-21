@@ -202,7 +202,7 @@ def main():
             writer = csv.writer(f, lineterminator='\n')
             writer.writerow(['word', 'd', 'lambda', 'p', 'q', 's', 'coarse', 'fine'])
             for (w, k, (value, state, obs, _)), bound in zip(data, bounds):
-                writer.writerow([w, k, value, *(state or ('',)*3), obs])
+                writer.writerow([w, k, value, *(state or ('',)*3), obs, bound])
     for j, predicted in enumerate([F(1,3), F(7,27), F(7,27), F(3,8)]):
         w = '101020101222011'+'11'*j
         k = 864*3**j
