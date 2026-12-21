@@ -1,6 +1,6 @@
 # From a 3-adic number to a Witt series and back
 
-[Common series](common-series.md) · [Period law](period.md) · [Reproduction](adic.py)
+[Common series](common-series.md) · [Period law](period.md) · [Reproduction](adic.py) · [Arithmetic on the limiting profiles](arithmetic.md)
 
 **Research result, pending review and Lean verification.** The results below are deductions from the proposed common-series comparisons. Only the sharp finite-word separation results require the stronger period calculation. This concerns the two block families starting at 121 with their unreduced powers.
 

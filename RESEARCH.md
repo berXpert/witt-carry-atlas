@@ -54,6 +54,7 @@ The [overlap calculation](exploration/power-overlap.md) and [third contribution]
 | General construction | [Rational ratios](ratios/rational/rational-witt.md) · [Constructor](ratios/rational/witt.py) · [Certificate verifier](ratios/rational/verify_certificate.py) |
 | Shared series for the 121 construction | [Constant 54 and the counter](ratios/common-series/common-series.md) · [Period 18 and exact cutoffs](ratios/common-series/period.md) · [Calculator](ratios/common-series/period.py) |
 | Recovering a number from a limiting series | [3-adic parameter and inverse](ratios/common-series/adic.md) · [Five-coefficient check](ratios/common-series/adic.py) |
+| Arithmetic on limiting series | [Formal group and odd offsets](ratios/common-series/arithmetic.md) · [Series operations](ratios/common-series/arithmetic.py) |
 
 The Cantor-set calculation describes a restricted choice of repeated blocks. Density concerns the closure of a larger family. Exact attainment asks for an actual finite word. These three questions have different quantifiers.
 
