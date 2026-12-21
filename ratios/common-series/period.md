@@ -2,6 +2,8 @@
 
 **Milestone 10 research.** This is a proposed computer-assisted proof. Its hypotheses on the two Witt families are derived in the [common series note](common-series.md) and strengthened here by two finite polynomial identities. They await independent review and Lean verification. The deduction of the eventual period law from the three-step congruence is elementary. Computing the *least* starting level needs the sharper error analysis below.
 
+[Follow-up on 3-adic continuity and the inverse map](adic.md). The eventual periods define a continuous limiting profile. The exact error at a fixed finite level obstructs continuous interpolation of the original values.
+
 ## Result
 
 Take $v=E$ or $F$ from the seed 121. All series have coefficients in $\mathbb F_3$. The order $o$ is at $t=0$. The quantity compared across levels is the error **after** dividing out the common series. In the [notation of the companion note](common-series.md),
