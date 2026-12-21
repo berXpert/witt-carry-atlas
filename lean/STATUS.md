@@ -1,5 +1,11 @@
 # Verification status
 
+**[Milestone 08.4 is proved](#milestone-084-results).** Safe trapped words
+split evenly by sign, even with zero positions fixed. At $3e=5d$ each safe
+unit-ending prefix has at least three unit-pair continuations with the signed
+zero progression. [The population theorem](WittCarryAtlas/Ternary/RiseCounts.lean)
+counts digit choices. The two formal series studies remain separate.
+
 **[Milestone 08.3 is proved](#milestone-083-results).** The [complete second-order spectrum](WittCarryAtlas/Examples/SecondSpectrum.lean)
 is every even integer from 4 and every odd integer from 15. This holds
 at arbitrary word lengths without a safety assumption. The [signed crossing](WittCarryAtlas/Ternary/ZeroCrossing.lean)
@@ -141,6 +147,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.4a | 06.3, 07, 08.3 | [Sign balance](WittCarryAtlas/Ternary/SignBalance.lean) | Proved |
 | 08.4b | 07, 08.3 | [Two-zero expansion](WittCarryAtlas/Ternary/CrossingWindow.lean) | Proved |
 | 08.4c | 04e, 06.3, 08.3, 08.4b | [Four branches](WittCarryAtlas/Ternary/FourBranches.lean) and [signed cut](WittCarryAtlas/Ternary/CrossingCut.lean) | Proved |
+| 08.4d | 06.2, 06.3, 08.4c | [Pair populations](WittCarryAtlas/Ternary/RiseCounts.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2691,7 +2698,7 @@ The switch negates the first unit in the last nonempty terminal run and fixes wo
 
 | Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
 |---|---|---|---|---|
-| TrapRows | `WittCarryAtlas.Ternary.below_from_R` | Expose the backward band implication for a regular parent. | `stateR.middle` | Proved |
+| TrapRows | `WittCarryAtlas.Ternary.below_from_R` | Backward band implication for a regular parent. | `stateR.below_three_halves`, `stateR.three_halves`, `stateR.at_tie`, `stateR.above_double` | Proved |
 | SignBalance | `WittCarryAtlas.Ternary.zeroMask` | Ordered indicator of zero digits. | `List.map` | Proved |
 | SignBalance | `WittCarryAtlas.Ternary.switchRun` | Switch the first digit of the terminal run. | `List.reverseRec` | Proved |
 | SignBalance | `WittCarryAtlas.Ternary.switchRun_involutive` | The switch squares to the identity on all lists. | `switchRun` | Proved |
@@ -2752,14 +2759,48 @@ Below $46/9$ the ratio $G/d$ and sign persist. Above it every unit pair resets t
 | CrossingCut | `WittCarryAtlas.Ternary.signedTail` | All four signed progression laws for two or more zeros. | `gap`, `riseOrder`, `riseSign` | Proved |
 | CrossingCut | `WittCarryAtlas.Ternary.Crossing.tail` | Every crossing at or below 47/9 has the signed tail. | `stateR.after_two` | Proved |
 
+### 08.4d · Unit-pair populations
+
+For a fixed crossing let $E_n,H_n,D_n$ count length-$2n$ unit suffixes giving equality to $46/9$, strict excess above $46/9$ and strict excess above $47/9$ respectively. Count distinct suffixes even if their responses coincide. Always $H_{n+1}=2E_n$ and $D_{n+1}\le E_n$. Below the cut the ratio and sign persist. Starting at or above it,
+$$E_n+H_n=4^n,\qquad E_{n+1}=2E_n+4H_n,\qquad
+3H_n=4^n+(3H_0-1)(-2)^n.$$
+The exact fraction is $1/3+(H_0-1/3)(-1/2)^n$. At every crossing the long fraction is eventually below $1/6+\varepsilon$ and the fraction satisfying the actual signed progression is eventually above $5/6-\varepsilon$ for each positive rational tolerance. At least three quarters satisfy the progression in every positive generation. A long branch can still satisfy the progression.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| RiseCounts | `WittCarryAtlas.Ternary.atCut` | Ratio exactly 46/9. | `riseOrder` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.overCut` | Ratio strictly above 46/9. | `riseOrder` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.eventBit` | Natural indicator for a word predicate. | `Classical.propDecidable` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.pairCount` | Indicator sum on unit suffixes of length 2n. | `suffixSum`, `eventBit` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.fourSum` | Sum over the four one-pair choices. | `eventBit`, `unitPair` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.pairCount_step` | Split off the final pair. | `sum_unitWords` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_iff` | High child exactly at equality with matching last sign. | `Crossing.below`, `Crossing.boundary`, `Crossing.reset` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_sum` | Exactly two high choices at equality and none otherwise. | `Crossing.high_iff` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.long_sum` | At most one long choice at equality and none otherwise. | `Crossing.long_source`, `Crossing.long_unique` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.descend` | All even unit suffixes preserve crossing, the lower regime with exact scaling and sign, and the region at or above the cut. | `mem_unitWords_succ`, `Crossing.pair`, `Crossing.below`, `Crossing.boundary`, `Crossing.reset` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_count` | Twice the boundary count gives the next high count. | `pairCount_step`, `Crossing.descend`, `Crossing.high_sum` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.long_count` | The next long count is at most the boundary count. | `pairCount_step`, `Crossing.descend`, `Crossing.long_sum` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.tail_count` | Long and signed-tail events cover all choices. | `Crossing.descend`, `Crossing.tail`, `card_unitWords` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.total` | At or above the cut the two classes total four to the n. | `Crossing.descend`, `card_unitWords` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.recurrence` | Boundary recurrence in both forms for starts at or above the cut. | `Crossing.total`, `Crossing.high_count` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_closed` | Integer closed form at or above the cut. | `Crossing.total`, `Crossing.high_count` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.pairCount_zero` | Initial population is the indicator at the stem. | `unitWords` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_fraction` | Exact alternating high fraction at or above the cut. | `Crossing.high_closed` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.high_limit` | Convergence to one third there with rational tolerances. | `Crossing.high_fraction`, `pow_unbounded_of_one_lt` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.long_fraction` | At or above the cut the next long fraction is at most one quarter of the current boundary fraction. | `Crossing.long_count`, `Crossing.total` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.long_below` | Below the cut no descendant is long. | `Crossing.descend` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.tail_limits` | Eventual one-sixth upper and five-sixths lower estimates at every crossing. | `Crossing.long_below`, `Crossing.long_fraction`, `Crossing.high_limit`, `Crossing.tail_count` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.pairCount_le` | Total count bounds any event. | `card_unitWords` | Proved |
+| RiseCounts | `WittCarryAtlas.Ternary.Crossing.three_tails` | At least three quarters have signed tails at every positive generation. | `Crossing.long_count`, `Crossing.tail_count`, `pairCount_le` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2065 jobs). The final 08.3e incremental build took 8.10 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 953 public theorems and 225 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2066 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 972 public theorems and 230 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -2787,6 +2828,8 @@ Below $46/9$ the ratio $G/d$ and sign persist. Above it every unit pair resets t
 | `python3 lean/tools/coverage_table.py --check` | All three regenerated arrays match the Lean literals. The generator is outside the proof dependencies. |
 | `python3 exploration/scale_nine.py` | The four signed integer-ghost checks, 730 one-zero and 2,224 two-zero comparisons passed. The experimental spectrum through 243 split into 11, 17 and 5 distinct pairs. |
 | [Independent signed checks](../exploration/08-3.md#checks) with `--length 7 --jobs 7` | The 490 labels, 112 explicit constructions, 2,186 unit endings and 7,400 zero checks passed. The additional `--threshold` run checked all 32 equal-sign rises and the next signed step. This is finite evidence. |
+| [08.4 checks](../exploration/08-4.md#reproduction-and-suggested-order) using the depth-12 GMP tree and suffix program | `crossing_pairs.py --length 11 --jobs 7` checked 10,592 trapped words and 3,360 crossings. The 1,680 equal-sign windows and 912 child comparisons passed. The separate cancellation-size matching failed at lengths 9–11 as reported. |
+| [Equal](../exploration/equal_stems.py) and [opposite](../exploration/opposite_stems.py) stem checks | Both scripts passed with seven workers, including 576 signed predictions on each side and the recurrence comparisons through 243 pairs. `opposite_stems.csv` matched byte for byte. The [independent Python check](../exploration/opposite_check.py) confirmed 16 seed identities and 64 final responses. These calculations supply no premises to Lean. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
 
 ## Exact signatures
@@ -7685,4 +7728,108 @@ WittCarryAtlas.Ternary.signedTail (w : List (ZMod 3)) : Prop
 
 WittCarryAtlas.Ternary.Crossing.tail {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
   (hl : ¬WittCarryAtlas.Ternary.longRise w) : WittCarryAtlas.Ternary.signedTail w
+
+WittCarryAtlas.Ternary.atCut (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.overCut (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Ternary.eventBit (p : List (ZMod 3) → Prop) (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.pairCount (w : List (ZMod 3)) (n : ℕ) (p : List (ZMod 3) → Prop) : ℕ
+
+WittCarryAtlas.Ternary.fourSum (p : List (ZMod 3) → Prop) (w : List (ZMod 3)) : ℕ
+
+WittCarryAtlas.Ternary.pairCount_step (w : List (ZMod 3)) (n : ℕ) (p : List (ZMod 3) → Prop) :
+  WittCarryAtlas.Ternary.pairCount w (n + 1) p =
+    WittCarryAtlas.Ternary.suffixSum w (2 * n) (WittCarryAtlas.Ternary.fourSum p)
+
+WittCarryAtlas.Ternary.Crossing.high_iff {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.overCut (WittCarryAtlas.Ternary.unitPair w i c) ↔
+    WittCarryAtlas.Ternary.atCut w ∧ c = WittCarryAtlas.Ternary.riseSign w
+
+WittCarryAtlas.Ternary.Crossing.high_sum {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) :
+  WittCarryAtlas.Ternary.fourSum WittCarryAtlas.Ternary.overCut w =
+    2 * WittCarryAtlas.Ternary.eventBit WittCarryAtlas.Ternary.atCut w
+
+WittCarryAtlas.Ternary.Crossing.long_sum {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) :
+  WittCarryAtlas.Ternary.fourSum WittCarryAtlas.Ternary.longRise w ≤
+    WittCarryAtlas.Ternary.eventBit WittCarryAtlas.Ternary.atCut w
+
+WittCarryAtlas.Ternary.Crossing.descend {w : List (ZMod 3)} {n : ℕ} (hw : WittCarryAtlas.Ternary.Crossing w)
+  {l : List (ZMod 3)} (hl : l ∈ WittCarryAtlas.Ternary.unitWords (2 * n)) :
+  WittCarryAtlas.Ternary.Crossing (w ++ l) ∧
+    (9 * WittCarryAtlas.Ternary.riseOrder w < 46 * WittCarryAtlas.Ternary.depth w →
+        WittCarryAtlas.Ternary.riseOrder (w ++ l) = 3 ^ n * WittCarryAtlas.Ternary.riseOrder w ∧
+          WittCarryAtlas.Ternary.riseSign (w ++ l) = WittCarryAtlas.Ternary.riseSign w ∧
+            9 * WittCarryAtlas.Ternary.riseOrder (w ++ l) < 46 * WittCarryAtlas.Ternary.depth (w ++ l)) ∧
+      (46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w →
+        46 * WittCarryAtlas.Ternary.depth (w ++ l) ≤ 9 * WittCarryAtlas.Ternary.riseOrder (w ++ l))
+
+WittCarryAtlas.Ternary.Crossing.high_count {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) (n : ℕ) :
+  WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.overCut =
+    2 * WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.atCut
+
+WittCarryAtlas.Ternary.Crossing.long_count {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) (n : ℕ) :
+  WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.longRise ≤
+    WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.atCut
+
+WittCarryAtlas.Ternary.Crossing.tail_count {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) (n : ℕ) :
+  4 ^ n ≤
+    WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.signedTail +
+      WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.longRise
+
+WittCarryAtlas.Ternary.Crossing.total {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) (n : ℕ) :
+  WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.atCut +
+      WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut =
+    4 ^ n
+
+WittCarryAtlas.Ternary.Crossing.recurrence {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) (n : ℕ) :
+  WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.atCut =
+      2 * WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.atCut +
+        4 * WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut ∧
+    WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.atCut +
+        2 * WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.atCut =
+      4 ^ (n + 1)
+
+WittCarryAtlas.Ternary.Crossing.high_closed {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) (n : ℕ) :
+  3 * ↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut) =
+    4 ^ n + (3 * ↑(WittCarryAtlas.Ternary.pairCount w 0 WittCarryAtlas.Ternary.overCut) - 1) * (-2) ^ n
+
+WittCarryAtlas.Ternary.pairCount_zero (w : List (ZMod 3)) (p : List (ZMod 3) → Prop) :
+  WittCarryAtlas.Ternary.pairCount w 0 p = WittCarryAtlas.Ternary.eventBit p w
+
+WittCarryAtlas.Ternary.Crossing.high_fraction {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) (n : ℕ) :
+  ↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut) / 4 ^ n =
+    1 / 3 + (↑(WittCarryAtlas.Ternary.pairCount w 0 WittCarryAtlas.Ternary.overCut) - 1 / 3) * (-1 / 2) ^ n
+
+WittCarryAtlas.Ternary.Crossing.high_limit {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) {ε : ℚ} (hε : 0 < ε) :
+  ∃ N, ∀ n ≥ N, |↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut) / 4 ^ n - 1 / 3| < ε
+
+WittCarryAtlas.Ternary.Crossing.long_fraction {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (ht : 46 * WittCarryAtlas.Ternary.depth w ≤ 9 * WittCarryAtlas.Ternary.riseOrder w) (n : ℕ) :
+  ↑(WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.longRise) / 4 ^ (n + 1) ≤
+    (1 - ↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.overCut) / 4 ^ n) / 4
+
+WittCarryAtlas.Ternary.Crossing.long_below {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w)
+  (hl : 9 * WittCarryAtlas.Ternary.riseOrder w < 46 * WittCarryAtlas.Ternary.depth w) (n : ℕ) :
+  WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.longRise = 0
+
+WittCarryAtlas.Ternary.Crossing.tail_limits {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) {ε : ℚ}
+  (hε : 0 < ε) :
+  ∃ N,
+    ∀ n ≥ N,
+      ↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.longRise) / 4 ^ n < 1 / 6 + ε ∧
+        5 / 6 - ε < ↑(WittCarryAtlas.Ternary.pairCount w n WittCarryAtlas.Ternary.signedTail) / 4 ^ n
+
+WittCarryAtlas.Ternary.pairCount_le (w : List (ZMod 3)) (n : ℕ) (p : List (ZMod 3) → Prop) :
+  WittCarryAtlas.Ternary.pairCount w n p ≤ 4 ^ n
+
+WittCarryAtlas.Ternary.Crossing.three_tails {w : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.Crossing w) (n : ℕ) :
+  3 * 4 ^ n ≤ WittCarryAtlas.Ternary.pairCount w (n + 1) WittCarryAtlas.Ternary.signedTail
 ```

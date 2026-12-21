@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## What formal verification added
 
-The [discovery log](DISCOVERIES.md) connects milestones 01–08.3 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
+The [discovery log](DISCOVERIES.md) connects milestones 01–08.4 to the [exact Lean statements](lean/STATUS.md). Start with [the sibling branches](exploration/siblings.md) and [universal nonvanishing](exploration/nonvanishing.md). [05.1](lean/STATUS.md#milestone-051-results) identifies the [difference row and normalized residuals](exploration/residuals.md) on genuine integral lifts. The [higher discrepancy predictions](exploration/fifth-coordinate.md) concern low coefficients and remain open in general.
 
 The ternary discrepancy studies follow the [third](exploration/descending.md), [fourth](exploration/fourth-coordinate.md), [fifth](exploration/fifth-coordinate.md), and [sixth and seventh](exploration/six-seven.md) coordinates. The [silver-ratio note](exploration/silver-ratio.md) explains the role of consecutive zeros. These studies separate conditional derivations from finite checks.
 
@@ -63,4 +63,4 @@ The [two-unit study](exploration/two-units.md) follows the first of the three po
 
 The [opposite-sign analysis](exploration/opposite-stems.md) follows the 32 stems through arbitrary nonzero pairs. It includes a proposed sharp $59/9$ limit for proper extensions, [all original responses](exploration/opposite_stems.csv) and [direct checks](exploration/opposite_stems.py). The general insertion barrier remains open.
 
-The [08.4 proposal](exploration/08-4.md) pairs the two sign classes at each safe trapped pair. At $5/3$ it predicts that at least three of every four continuations by a unit pair qualify for the signed progression. The [equal-sign calculation](exploration/equal-stems.md) gives a proposed sharp $16/3$ limit for proper extensions of the early equal-sign stems.
+[08.4](lean/STATUS.md#milestone-084-results) proves exact balance of signs at each safe trapped pair with fixed length and zero positions. At $5/3$ at least three of every four unit-pair choices qualify for the signed zero progression. The [population bounds](lean/WittCarryAtlas/Ternary/RiseCounts.lean) apply to descendants of one stem. The [equal-sign calculation](exploration/equal-stems.md) gives a proposed sharp $16/3$ limit for proper extensions of the early equal-sign stems.

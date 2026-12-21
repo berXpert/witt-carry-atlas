@@ -126,3 +126,4 @@ import WittCarryAtlas.Ternary.SignBalance
 import WittCarryAtlas.Ternary.CrossingWindow
 import WittCarryAtlas.Ternary.FourBranches
 import WittCarryAtlas.Ternary.CrossingCut
+import WittCarryAtlas.Ternary.RiseCounts

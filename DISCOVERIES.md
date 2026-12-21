@@ -1,6 +1,6 @@
 # Discoveries from formalizing Witt carries
 
-[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.3 handoff](exploration/08-3.md)
+[Research map](RESEARCH.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [08.4 handoff](exploration/08-4.md)
 
 The first research checkpoint covers milestones 01–04c at [5f66fa6](https://github.com/berXpert/witt-carry-atlas/commit/5f66fa6e129d6fa021df41bdae3e780f316d48cf). The most useful distinction concerns the two branches that exchange 12 and 13. Both reach a product of order 37. Only one keeps it as the first term of the next change.
 
@@ -29,8 +29,9 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 08.1 | First exceptional depth at least 24. For all words with $e<2d$, six divides e through 72. | [Cutoff](lean/WittCarryAtlas/Ternary/FiniteCutoff.lean) · [Simulation](lean/WittCarryAtlas/Ternary/FiniteRows.lean) · [Checker](lean/WittCarryAtlas/Ternary/RowChecker.lean) · [Largest certificate](lean/WittCarryAtlas/Ternary/Coverage15.lean) |
 | 08.2 | The first scale of 8/7 is 9. The safe strict band has a multiplier law and an exact three-source spectrum for $3\nmid m$. | [Witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean) · [Minimum](lean/WittCarryAtlas/Examples/MinimumScale.lean) · [Spectrum](lean/WittCarryAtlas/Ternary/ScaleSpectrum.lean) |
 | 08.3 | Exact second-order spectrum, signed zero runs, and sharp continuation criterion after two zeros. | [Spectrum](lean/WittCarryAtlas/Examples/SecondSpectrum.lean) · [Zero tails](lean/WittCarryAtlas/Ternary/ZeroTail.lean) · [Crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) |
+| 08.4 | Exact sign balance, sharp two-zero windows, four signed choices and unit-pair populations. | [Balance](lean/WittCarryAtlas/Ternary/SignBalance.lean) · [Four branches](lean/WittCarryAtlas/Ternary/FourBranches.lean) · [Counts](lean/WittCarryAtlas/Ternary/RiseCounts.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 925 public theorems and 213 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover 972 public theorems and 230 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -507,8 +508,18 @@ This estimate includes the first exceptional zero. At a newly risen E state the 
 
 **[Paper proof and finite seed checks](exploration/opposite-stems.md), pending review.** The 32 opposite-sign stems through length seven give 64 insertion branches, all below $8m$. The largest observed ratio is $355/54$ at `2111011`. Append any positive number of unit pairs to one of the stems before the tested suffix. The proposed bound then improves to $39k<t<118k/3$, with $m=6k$. A rational coefficient update prevents every low term from disappearing at once. At `11022` followed by `11` repeated $3^j$ times, the ratios approach $59/9$ from below. These results concern the specified stems and extensions. The universal barrier remains open.
 
-## After 08.3 · Which rises can persist?
+## 08.4 · Which rises can persist?
 
-**[Proposed sign involution and branch bounds](exploration/08-4.md).** Negating the first digit of the last unit run exchanges equal and opposite signs at fixed length and fixed safe trapped pair. At the equal-sign crossing $3e=5d$, put $\lambda=e(v00)/d(v)$. At most one of `11`, `12`, `21`, `22` appended before the zeros can produce a new ratio above $47/9$. Above $46/9$ every next pair resets the ratio to $46/9$. Starting at or above $46/9$, the fraction strictly above it tends to one third with alternating correction. These are paper arguments awaiting Lean verification.
+**[Exact sign balance](lean/WittCarryAtlas/Ternary/SignBalance.lean).** At fixed length and fixed orders in the open band, switching the first digit of the last unit run exchanges the two sign classes of safe unit-ending words. It preserves the positions of the zeros. In particular, at $3e=5d$ exactly half have a strict rise after two zeros.
 
-**[Finite checks](exploration/crossing_pairs.py).** Through length eleven there were 1,680 crossings of each sign type. The stronger pairing of cancellation sizes fails at length nine. Of 228 equal-sign parents with all four continuations tested, 52 had one branch above $47/9$ and 176 had none. The maximum observed ratio was $49/9$. For positive unit-pair extensions of the original 32 equal-sign stems the [series calculation](exploration/equal-stems.md) gives a proposed sharp upper limit of $16/3$. A universal bound below seven remains open.
+**[Two sharp errors](lean/WittCarryAtlas/Ternary/CrossingWindow.lean).** Fix a safe unit-ending crossing, set $k=d(v)$ and write $a=A(v),h=B(v),R=B(v00)$. For $2j<13k$ the coefficients of $R$ agree with
+$$h^3-a^5-a^4h+2a^3h^2.$$
+The first two corrections begin at $17k/3$ and $19k/3$ with signs $-\beta$ and $-\alpha$. This locates the next nonzero error beyond the proposed comparison for both sign classes.
+
+**[Four choices](lean/WittCarryAtlas/Ternary/CrossingCut.lean).** For units $i,c$, the difference $B(vic00)-R^3$ agrees below $16k$ with
+$$-ca^{12}h^2-ic a^{14}h-a^9h^4.$$
+Dropping the quadratic contribution $-a^9h^4$ gives a wrong coefficient at $47k/3$ for every such parent. It cancels in the difference of the two choices of $i$ at fixed $c$, where the first coefficient is $c\beta$ in the order positive minus negative. Only one choice of the pair can give a ratio $\lambda=e(vic00)/d(vic)$ above $47/9$. Above $46/9$ every next unit pair resets the ratio to $46/9$. Below $46/9$ every pair preserves the ratio and sign.
+
+**[Populations](lean/WittCarryAtlas/Ternary/RiseCounts.lean).** Count choices of $n$ unit pairs before the two zeros. Starting at or above $46/9$, the fraction $p_n$ strictly above it is $1/3+(p_0-1/3)(-1/2)^n$. At most $(1-p_n)/4$ of the next generation exceed $47/9$. At every safe unit-ending crossing, at least three quarters of each positive generation follow the signed progression and the lower limiting fraction is at least $5/6$. The progression can also hold above $47/9$, since its exact cutoff is seven.
+
+**[Finite checks](exploration/crossing_pairs.py).** Through length eleven there were 1,680 crossings of each sign type. The alternative matching that negates run positions 1, 2, 4, 6, … fails at length nine. The words `111112012` and `111112021` both have $k=162$, but the respective orders of $h^3-a^5$ and $h^3+a^5$ are 828 and 830. The mismatches number 9, 10 and 71 at lengths 9, 10 and 11. Of 228 equal-sign parents with all four continuations tested, 52 had one branch above $47/9$ and 176 had none. The maximum observed ratio was $49/9$. For positive unit-pair extensions of the original 32 equal-sign stems the [series calculation](exploration/equal-stems.md) gives a proposed sharp upper limit of $16/3$. A universal bound below seven remains open.

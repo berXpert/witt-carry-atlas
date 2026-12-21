@@ -53,6 +53,10 @@ The all-word multiplier rule uses the 08.1 cutoff only at the final stage.
 Milestone 08.3 classifies the second orders at arbitrary lengths and proves
 the two-zero sign test for $3e=5d$. The [independent signed tests](../exploration/08-3.md#checks)
 use the GMP suffix program.
+Milestone 08.4 proves [sign balance](WittCarryAtlas/Ternary/SignBalance.lean)
+and the [four-branch expansion](WittCarryAtlas/Ternary/FourBranches.lean).
+The [population estimates](WittCarryAtlas/Ternary/RiseCounts.lean) count
+all digit choices over one safe unit-ending crossing.
 See [verification status](STATUS.md) for the statements and scope.
 
 ## Build and audit
