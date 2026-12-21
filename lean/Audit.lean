@@ -1860,3 +1860,13 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.Descent.tree_checked
 #print axioms WittCarryAtlas.Ratios.Descent.coverage
 #print axioms WittCarryAtlas.Ratios.Descent.coverage_sharp
+#print axioms WittCarryAtlas.Ratios.Descent.Walk
+#print axioms WittCarryAtlas.Ratios.Descent.walk_exists
+#print axioms WittCarryAtlas.Ratios.Descent.Walk.drop
+#print axioms WittCarryAtlas.Ratios.Descent.Walk.start
+#print axioms WittCarryAtlas.Ratios.Descent.Walk.segment
+#print axioms WittCarryAtlas.Ratios.Descent.Walk.locate
+#print axioms WittCarryAtlas.Ratios.Descent.four_empty
+#print axioms WittCarryAtlas.Ratios.Descent.Closed.all_bases
+#print axioms WittCarryAtlas.Ratios.Descent.Closed.central
+#print axioms WittCarryAtlas.Ratios.Descent.program_exists

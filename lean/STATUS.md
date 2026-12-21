@@ -218,6 +218,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2b | 10.2a and integer maxima | [Maxima](WittCarryAtlas/Ratios/Maxima.lean), [Four](WittCarryAtlas/Ratios/Four.lean) | Proved |
 | 10.2c | 10.2a–b and kernel reduction | [Intervals](WittCarryAtlas/Ratios/Intervals.lean), [Routes](WittCarryAtlas/Ratios/Routes.lean), [ExitSound](WittCarryAtlas/Ratios/ExitSound.lean), [ExitRows](WittCarryAtlas/Ratios/ExitRows.lean) | Proved |
 | 10.2d | 10.2c and lists | [PrefixTree](WittCarryAtlas/Ratios/PrefixTree.lean) | Proved |
+| 10.2e | 10.2a–d | [Itinerary](WittCarryAtlas/Ratios/Itinerary.lean), [Reachability](WittCarryAtlas/Ratios/Reachability.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3715,14 +3716,31 @@ The kernel evaluates the early-terminating tree on the 52 checked rows. A succes
 | PrefixTree | `WittCarryAtlas.Ratios.Descent.coverage` | Every 16-letter itinerary starting with E contains an individually verified row. | `tree_sound`, `table_valid` | Proved |
 | PrefixTree | `WittCarryAtlas.Ratios.Descent.coverage_sharp` | An E-start itinerary of length 15 avoids all patterns. | `List.mem_tails` | Proved |
 
+### 10.2e · Complete central reachability
+
+For every predicate P satisfying the three closure rules and every rational x with 4 < x ≤ 6, P(x) holds. The stronger denominator statement accepts every integer numerator and every supplied denominator b·2^i with positive b. From the class 4 maximum we follow an E jump and 15 further jumps. Splitting at the covered occurrence recovers its own starting numerator and its ending value, which supplies the required enclosure. Instantiating P with finite legal programs retains the final branch, exponent and reciprocal bit for 10.3. No claims about Witt realization of all ratios are used here.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Itinerary | `WittCarryAtlas.Ratios.Descent.Walk` | All vertices on a fixed-denominator path satisfy Q. | `jump` | Proved |
+| Itinerary | `WittCarryAtlas.Ratios.Descent.walk_exists` | A closed choice of transitions gives any requested finite length. | `Walk` | Proved |
+| Itinerary | `WittCarryAtlas.Ratios.Descent.Walk.drop` | Find the start of a suffix. | `Walk` | Proved |
+| Itinerary | `WittCarryAtlas.Ratios.Descent.Walk.start` | The initial vertex satisfies Q. | `Walk` | Proved |
+| Itinerary | `WittCarryAtlas.Ratios.Descent.Walk.segment` | Invert an arbitrary beginning of a walk. | `pull_jump` | Proved |
+| Itinerary | `WittCarryAtlas.Ratios.Descent.Walk.locate` | Recover the starting numerator and its enclosure at any occurrence. | `Walk.drop`, `Walk.segment`, `cylinder` | Proved |
+| Reachability | `WittCarryAtlas.Ratios.Descent.four_empty` | A covered itinerary from the maximum contradicts failure in class 4. | `four_top`, `four_step`, `coverage`, `Walk.locate`, `row_excludes` | Proved |
+| Reachability | `WittCarryAtlas.Ratios.Descent.Closed.all_bases` | All unreduced dyadic multiples at every positive base. | `base_induction`, `four_empty` | Proved |
+| Reachability | `WittCarryAtlas.Ratios.Descent.Closed.central` | Universal arithmetic reachability on the central rational interval. | `Closed.all_bases`, `Rat.num_div_den` | Proved |
+| Reachability | `WittCarryAtlas.Ratios.Descent.program_exists` | A legal finite block program for every central rational. | `Closed.central`, `reachable_closed` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2379 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1420 public theorems and 392 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2381 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1429 public theorems and 393 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11452,4 +11470,44 @@ WittCarryAtlas.Ratios.Descent.coverage (tail : List Bool) (hl : tail.length = 15
 
 WittCarryAtlas.Ratios.Descent.coverage_sharp :
   ∃ tail, tail.length = 14 ∧ ¬WittCarryAtlas.Ratios.Descent.Occurs WittCarryAtlas.Ratios.Descent.table (true :: tail)
+
+WittCarryAtlas.Ratios.Descent.Walk (Q : ℤ → Prop) (b : ℤ) : ℤ → List Bool → Prop
+
+WittCarryAtlas.Ratios.Descent.walk_exists {a b : ℤ} {Q : ℤ → Prop}
+  (step : ∀ (z : ℤ), Q z → ∃ e, Q (WittCarryAtlas.Ratios.Descent.jump e z b)) (ha : Q a) (n : ℕ) :
+  ∃ w, w.length = n ∧ WittCarryAtlas.Ratios.Descent.Walk Q b a w
+
+WittCarryAtlas.Ratios.Descent.Walk.drop {a b : ℤ} {Q : ℤ → Prop} {w : List Bool} (l : List Bool)
+  (hw : WittCarryAtlas.Ratios.Descent.Walk Q b a (l ++ w)) : ∃ z, WittCarryAtlas.Ratios.Descent.Walk Q b z w
+
+WittCarryAtlas.Ratios.Descent.Walk.start {a b : ℤ} {Q : ℤ → Prop} {w : List Bool}
+  (hw : WittCarryAtlas.Ratios.Descent.Walk Q b a w) : Q a
+
+WittCarryAtlas.Ratios.Descent.Walk.segment {a b : ℤ} {Q : ℤ → Prop} {w : List Bool} (hb : 0 < b) (m : List Bool)
+  (hw : WittCarryAtlas.Ratios.Descent.Walk Q b a (m ++ w)) :
+  ∃ z,
+    Q z ∧
+      WittCarryAtlas.Ratios.Descent.frac a b =
+        List.foldr WittCarryAtlas.Ratios.Descent.pull (WittCarryAtlas.Ratios.Descent.frac z b) m
+
+WittCarryAtlas.Ratios.Descent.Walk.locate {a b : ℤ} {Q : ℤ → Prop} (hb : 0 < b)
+  (band : ∀ (z : ℤ), Q z → 4 ≤ WittCarryAtlas.Ratios.Descent.frac z b ∧ WittCarryAtlas.Ratios.Descent.frac z b ≤ 28 / 5)
+  (l m r : List Bool) (hw : WittCarryAtlas.Ratios.Descent.Walk Q b a (l ++ m ++ r)) :
+  ∃ z,
+    Q z ∧
+      WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.lo m) ≤ WittCarryAtlas.Ratios.Descent.frac z b ∧
+        WittCarryAtlas.Ratios.Descent.frac z b ≤ WittCarryAtlas.Ratios.Descent.val (WittCarryAtlas.Ratios.Descent.hi m)
+
+WittCarryAtlas.Ratios.Descent.four_empty {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) (ho : ¬2 ∣ b) (ih : WittCarryAtlas.Ratios.Descent.Smaller P b) :
+  ¬∃ a, WittCarryAtlas.Ratios.Descent.S P b 4 a
+
+WittCarryAtlas.Ratios.Descent.Closed.all_bases {P : ℚ → Prop} {b : ℤ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hb : 0 < b) : WittCarryAtlas.Ratios.Descent.Base P b
+
+WittCarryAtlas.Ratios.Descent.Closed.central {P : ℚ → Prop} {x : ℚ} (hp : WittCarryAtlas.Ratios.Descent.Closed P)
+  (hx : WittCarryAtlas.Ratios.Descent.Central x) : P x
+
+WittCarryAtlas.Ratios.Descent.program_exists {x : ℚ} (hx : WittCarryAtlas.Ratios.Descent.Central x) :
+  ∃ p, WittCarryAtlas.Ratios.Descent.Legal p x
 ```
