@@ -175,6 +175,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.7a | 07, 08.4, 08.6d | [Sharp17](WittCarryAtlas/Ternary/Sharp17.lean) | Proved |
 | 08.7b | 08.7a, mathlib derivative | [Model17](WittCarryAtlas/Ternary/Model17.lean) | Proved |
 | 08.7c | 08.6b,d, 08.7a–b | [Parameter17](WittCarryAtlas/Ternary/Parameter17.lean), [Compare17](WittCarryAtlas/Ternary/Compare17.lean) | Proved |
+| 08.7d | 08.7a,c | [State17](WittCarryAtlas/Ternary/State17.lean), [Pivots17](WittCarryAtlas/Ternary/Pivots17.lean), [Graph17](WittCarryAtlas/Ternary/Graph17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3175,14 +3176,38 @@ The Bézout representative of $h^8/a^{15}$ gives an order-k polynomial t for $d=
 | Compare17 | `WittCarryAtlas.Ternary.At17.run_parity` | Same ratio forces even length along units. | `At17.pair_step`, `stateR.band_step` | Proved |
 | Compare17 | `WittCarryAtlas.Ternary.At17.run_isolation` | All later positions at this ratio are strictly below threshold. | `At17.run_parity`, `At17.isolation` | Proved |
 
+### 08.7d · Three pivot coefficients
+
+Set $k=d/9$. The cleared numerator is $N=A^3R^3-pB^{29}-qB^{28}A^2-sB^{27}A^4$. There is exactly one triple for which its coefficients at $493k,494k,495k$ vanish. With the affine update $(p-c,q-ip,s+i+p+iq)$, $N'$ agrees with $N^3$ below $1489k$ for **any** input triple. For canonical pivots, $3o(N)<1489k$ gives $\lambda<31/81$ on all further pairs, including none. All four maps are permutations and the directed diameter is four.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| State17 | `WittCarryAtlas.Ternary.State17` | Three field coefficients. | `ZMod` | Proved |
+| State17 | `WittCarryAtlas.Ternary.update17` | Affine update on coefficients. | `State17` | Proved |
+| State17 | `WittCarryAtlas.Ternary.bracket17` | Factor of the cleared numerator. | `State17` | Proved |
+| State17 | `WittCarryAtlas.Ternary.num17` | Cleared numerator including all three pivots. | `State17` | Proved |
+| State17 | `WittCarryAtlas.Ternary.num17_factor` | Degree-54 factorization. | `num17`, `bracket17` | Proved |
+| State17 | `WittCarryAtlas.Ternary.bracket17_transport` | Inner comparison below weight 112. | `Van.raise` | Proved |
+| State17 | `WittCarryAtlas.Ternary.At17.num_transport` | Numerator comparison below weight 1489 for arbitrary triples. | `At17.sharp`, `bracket17_transport`, `num17_factor` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.Pivots17` | Three specified coefficients vanish. | `num17` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.At17.pivots` | Existence and uniqueness by triangular elimination. | `First.mul`, `First.pow` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.At17.pivot_update` | Equivalence for canonical states. | `At17.num_transport`, `coeff_expand` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.At17.num_first` | Exact tripling of a surviving numerator term. | `At17.num_transport` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.At17.pivot_bound` | Bound the original residual from a canonical numerator. | `Pivots17`, `R_ne_zero` | Proved |
+| Pivots17 | `WittCarryAtlas.Ternary.At17.short_run` | Uniform strict bound for the short test. | `At17.pivot_bound`, `At17.num_first`, `At17.pivot_update` | Proved |
+| Graph17 | `WittCarryAtlas.Ternary.update17_bijective` | Explicit inverse for all field parameters. | `update17` | Proved |
+| Graph17 | `WittCarryAtlas.Ternary.near17` | Directed reachability within a bounded number of moves. | `update17` | Proved |
+| Graph17 | `WittCarryAtlas.Ternary.near17_step` | One-step interpretation by unit pairs. | `near17` | Proved |
+| Graph17 | `WittCarryAtlas.Ternary.diameter17` | All 27 states reachable within four moves and three can fail. | `near17` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2090 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1156 public theorems and 294 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2093 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1167 public theorems and 300 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -9399,4 +9424,89 @@ WittCarryAtlas.Ternary.At17.run_isolation {w l : List (ZMod 3)} (hw : WittCarryA
   (hr : 157 * WittCarryAtlas.Ternary.depth w ≤ 9 * (WittCarryAtlas.Ternary.R w).natTrailingDegree) (hn : l ≠ [])
   (hu : 0 ∉ l) (he : 9 * WittCarryAtlas.Ternary.secondDepth (w ++ l) = 17 * WittCarryAtlas.Ternary.depth (w ++ l)) :
   9 * (WittCarryAtlas.Ternary.R (w ++ l)).natTrailingDegree < 157 * WittCarryAtlas.Ternary.depth (w ++ l)
+
+WittCarryAtlas.Ternary.State17 : Type
+
+WittCarryAtlas.Ternary.update17 (i c : ZMod 3) (v : WittCarryAtlas.Ternary.State17) : WittCarryAtlas.Ternary.State17
+
+WittCarryAtlas.Ternary.bracket17 (x y : Polynomial (ZMod 3)) (v : WittCarryAtlas.Ternary.State17) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.num17 (x y : Polynomial (ZMod 3)) (v : WittCarryAtlas.Ternary.State17) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.num17_factor (x y : Polynomial (ZMod 3)) (v : WittCarryAtlas.Ternary.State17) :
+  WittCarryAtlas.Ternary.num17 x y v = y ^ 27 * WittCarryAtlas.Ternary.bracket17 x y v - x ^ 54
+
+WittCarryAtlas.Ternary.bracket17_transport {c i : ZMod 3} {k : ℕ} {x y z t : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.Van x (9 * k)) (hy : WittCarryAtlas.Ternary.Van y (17 * k))
+  (hz : WittCarryAtlas.Ternary.Van (z - WittCarryAtlas.Ternary.modA17 x y i c) (40 * k))
+  (ht : WittCarryAtlas.Ternary.Van (t - WittCarryAtlas.Ternary.modB17 x y i) (68 * k))
+  (hz' : WittCarryAtlas.Ternary.Van (z - x ^ 3) (34 * k)) (ht' : WittCarryAtlas.Ternary.Van (t - y ^ 3) (54 * k))
+  (hi : i ≠ 0) (v : WittCarryAtlas.Ternary.State17) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.bracket17 z t (WittCarryAtlas.Ternary.update17 i c v) -
+      WittCarryAtlas.Ternary.bracket17 x y v ^ 3)
+    (112 * k)
+
+WittCarryAtlas.Ternary.At17.num_transport {w : List (ZMod 3)} {c i : ZMod 3} {k : ℕ}
+  (hw : WittCarryAtlas.Ternary.At17 w) (hd : WittCarryAtlas.Ternary.depth w = 9 * k) (hi : i ≠ 0) (hc : c ≠ 0)
+  (v : WittCarryAtlas.Ternary.State17) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.unitPair w i c))
+        (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.unitPair w i c)) (WittCarryAtlas.Ternary.update17 i c v) -
+      WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) v ^ 3)
+    (1489 * k)
+
+WittCarryAtlas.Ternary.Pivots17 (w : List (ZMod 3)) (k : ℕ) (v : WittCarryAtlas.Ternary.State17) : Prop
+
+WittCarryAtlas.Ternary.At17.pivots {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hd : WittCarryAtlas.Ternary.depth w = 9 * k) : ∃! v, WittCarryAtlas.Ternary.Pivots17 w k v
+
+WittCarryAtlas.Ternary.At17.pivot_update {w : List (ZMod 3)} {c i : ZMod 3} {k : ℕ} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hd : WittCarryAtlas.Ternary.depth w = 9 * k) (hi : i ≠ 0) (hc : c ≠ 0) (v : WittCarryAtlas.Ternary.State17) :
+  WittCarryAtlas.Ternary.Pivots17 (WittCarryAtlas.Ternary.unitPair w i c) (3 * k)
+      (WittCarryAtlas.Ternary.update17 i c v) ↔
+    WittCarryAtlas.Ternary.Pivots17 w k v
+
+WittCarryAtlas.Ternary.At17.num_first {w : List (ZMod 3)} {a c i : ZMod 3} {n k : ℕ}
+  (hw : WittCarryAtlas.Ternary.At17 w) (hd : WittCarryAtlas.Ternary.depth w = 9 * k) (hi : i ≠ 0) (hc : c ≠ 0)
+  {v : WittCarryAtlas.Ternary.State17}
+  (hf :
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) v) n
+      a)
+  (hn : 3 * n < 1489 * k) :
+  WittCarryAtlas.Ternary.First
+    (WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A (WittCarryAtlas.Ternary.unitPair w i c))
+      (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.unitPair w i c)) (WittCarryAtlas.Ternary.update17 i c v))
+    (3 * n) a
+
+WittCarryAtlas.Ternary.At17.pivot_bound {w : List (ZMod 3)} {a : ZMod 3} {n k : ℕ} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hd : WittCarryAtlas.Ternary.depth w = 9 * k) {v : WittCarryAtlas.Ternary.State17}
+  (hp : WittCarryAtlas.Ternary.Pivots17 w k v)
+  (hf :
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) v) n
+      a) :
+  27 * k + 3 * (WittCarryAtlas.Ternary.R w).natTrailingDegree ≤ n
+
+WittCarryAtlas.Ternary.At17.short_run {w : List (ZMod 3)} {a : ZMod 3} {n k : ℕ} {ds : List (ZMod 3 × ZMod 3)}
+  (hw : WittCarryAtlas.Ternary.At17 w) (hd : WittCarryAtlas.Ternary.depth w = 9 * k)
+  {v : WittCarryAtlas.Ternary.State17} (hp : WittCarryAtlas.Ternary.Pivots17 w k v)
+  (hf :
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.num17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) v) n
+      a)
+  (hn : 3 * n < 1489 * k) (hs : WittCarryAtlas.Ternary.validSteps ds) :
+  81 * (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.pairs17 w ds)).natTrailingDegree <
+    1408 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.pairs17 w ds)
+
+WittCarryAtlas.Ternary.update17_bijective (i c : ZMod 3) : Function.Bijective (WittCarryAtlas.Ternary.update17 i c)
+
+WittCarryAtlas.Ternary.near17 (u v : WittCarryAtlas.Ternary.State17) : ℕ → Bool
+
+WittCarryAtlas.Ternary.near17_step (u v : WittCarryAtlas.Ternary.State17) (n : ℕ) :
+  WittCarryAtlas.Ternary.near17 u v (n + 1) = true ↔
+    u = v ∨ ∃ i c, i ≠ 0 ∧ c ≠ 0 ∧ WittCarryAtlas.Ternary.near17 (WittCarryAtlas.Ternary.update17 i c u) v n = true
+
+WittCarryAtlas.Ternary.diameter17 :
+  Fintype.card WittCarryAtlas.Ternary.State17 = 27 ∧
+    (∀ (u v : WittCarryAtlas.Ternary.State17), WittCarryAtlas.Ternary.near17 u v 4 = true) ∧
+      WittCarryAtlas.Ternary.near17 (0, 2, 0) (0, 0, 0) 3 = false
 ```
