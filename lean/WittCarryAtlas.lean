@@ -202,3 +202,5 @@ import WittCarryAtlas.Ratios.RouteCost
 import WittCarryAtlas.Ratios.Phases
 import WittCarryAtlas.Ratios.LocalBound
 import WittCarryAtlas.Ratios.Termination
+import WittCarryAtlas.Ratios.BlockRatios
+import WittCarryAtlas.Ratios.Interpret

@@ -226,6 +226,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2d | 10.2c and lists | [PrefixTree](WittCarryAtlas/Ratios/PrefixTree.lean) | Proved |
 | 10.2e | 10.2a–d | [Itinerary](WittCarryAtlas/Ratios/Itinerary.lean), [Reachability](WittCarryAtlas/Ratios/Reachability.lean) | Proved |
 | 10.2e extension | 10.2a–d and the walk lemmas of 10.2e | [Budget](WittCarryAtlas/Ratios/Budget.lean), [RouteCost](WittCarryAtlas/Ratios/RouteCost.lean), [Phases](WittCarryAtlas/Ratios/Phases.lean), [LocalBound](WittCarryAtlas/Ratios/LocalBound.lean), [Termination](WittCarryAtlas/Ratios/Termination.lean) | Proved |
+| 10.3a | 10.1a–d, 10.2a and 04f | [BlockRatios](WittCarryAtlas/Ratios/BlockRatios.lean), [Interpret](WittCarryAtlas/Ratios/Interpret.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3778,9 +3779,30 @@ A successful path counts one move per switch or affine inverse. Starting at a po
 | Termination | `WittCarryAtlas.Ratios.Descent.Bounded.sound` | Bounded paths suffice for the closure theorem. | `Within.closure`, `Closed.special` | Proved |
 | Termination | `WittCarryAtlas.Ratios.Descent.local_budget` | The proposed 12b+64 bound follows. | `budget` | Proved |
 
-### Remaining interface for 10.3
+## Milestone 10.3 results
 
-The affine bit false means F at index h+1 and true means E at index h with h > 0. A set reciprocal bit selects G or D at the same index. The switch guard on the original affine output enforces precisely the G threshold of 10.1. Interpret the empty list by 121, the final block by the list head and the preceding program by its tail. The remaining proof must identify the arithmetic coordinate with 3e/d, establish the word realization by induction and extend from the central interval using 10.1 endings and zero tails. No common-series, 3-adic, insertion or unrestricted safety statement enters the arithmetic proof.
+### 10.3a · Interpret the arithmetic program
+
+The empty program gives 121. Read a nonempty program by interpreting its tail first and appending the block at the head. False uses F or G with index h+1. True uses E or D with index h > 0. The switch bound 9/2 < x for the F output implies 3d < 2e, so the exact 10.1 guard justifies G. Every legal program has finite positive orders, is admissible and realizes its coordinate x = 3e/d. Every nonempty legal program gives an interior word.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| BlockRatios | `WittCarryAtlas.Ratios.positive_orders` | Both genuine polynomial orders are positive and finite. | `d_bounds`, `e_bounds`, `d_ne_top`, `e_ne_top` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.secondDepth_pos` | The second natural order is positive. | `e_bounds` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.ratio_pos` | Every ternary word has positive ratio. | `depth_pos`, `secondDepth_pos` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.ratio_eq_iff` | Clear a positive first order in a ratio equality. | `div_eq_iff` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.ratio_gt_iff` | Strict lower bound by cross multiplication. | `lt_div_iff₀` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.ratio_lt_iff` | Strict upper bound by cross multiplication. | `div_lt_iff₀` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.seed_ratio` | The seed realizes ratio two. | `seed_orders` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.Admissible.scaled_F` | Exact scaled F coordinate at index h+1. | `Admissible.blockF` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.Admissible.scaled_E` | Exact scaled E coordinate at positive index h. | `Admissible.blockE` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.scaled_flip` | Paired orders imply the scaled reciprocal rule. | `secondDepth_pos`, `depth_pos` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.Admissible.scaled_G` | The switch guard licenses G and gives its coordinate. | `Admissible.scaled_F`, `Admissible.FG`, `scaled_flip` | Proved |
+| BlockRatios | `WittCarryAtlas.Ratios.Admissible.scaled_D` | The D coordinate at every positive index. | `Admissible.scaled_E`, `Admissible.ED`, `scaled_flip` | Proved |
+| Interpret | `WittCarryAtlas.Ratios.appendBlock` | Interpret branch, exponent and reciprocal bit. | `F`, `G`, `E`, `D` | Proved |
+| Interpret | `WittCarryAtlas.Ratios.interpret` | Tail-first interpretation on the qualified seed. | `appendBlock`, `seed` | Proved |
+| Interpret | `WittCarryAtlas.Ratios.interpret_legal` | Preserve admissibility and scaled ratio, with interior output for nonempty programs. | `Descent.Legal`, `seed_admissible`, `Admissible.scaled_F`, `Admissible.scaled_G`, `Admissible.scaled_E`, `Admissible.scaled_D` | Proved |
+| Interpret | `WittCarryAtlas.Ratios.interpret_orders` | Genuine finite positive orders and the scaled coordinate. | `positive_orders`, `interpret_legal` | Proved |
 
 ## Verification
 
@@ -3788,8 +3810,8 @@ The affine bit false means F at index h+1 and true means E at index h with h > 0
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2386 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1452 public theorems and 401 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2388 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1466 public theorems and 403 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11718,4 +11740,68 @@ WittCarryAtlas.Ratios.Descent.Bounded.sound {P : ℚ → Prop} (b : ℤ) (i : �
   (ht : WittCarryAtlas.Ratios.Descent.Bounded b i x) (hp : WittCarryAtlas.Ratios.Descent.Closed P) : P x
 
 WittCarryAtlas.Ratios.Descent.local_budget (b : ℤ) : WittCarryAtlas.Ratios.Descent.budget b 0 ≤ 12 * b.toNat + 64
+
+WittCarryAtlas.Ratios.positive_orders (w : List (ZMod 3)) :
+  0 < WittCarryAtlas.Witt.d w ∧ WittCarryAtlas.Witt.d w < ⊤ ∧ 0 < WittCarryAtlas.Witt.e w ∧ WittCarryAtlas.Witt.e w < ⊤
+
+WittCarryAtlas.Ratios.secondDepth_pos (w : List (ZMod 3)) : 0 < WittCarryAtlas.Ternary.secondDepth w
+
+WittCarryAtlas.Ratios.ratio_pos (w : List (ZMod 3)) : 0 < WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Ratios.ratio_eq_iff {w : List (ZMod 3)} {r : ℚ} :
+  WittCarryAtlas.Ratios.ratio w = r ↔ ↑(WittCarryAtlas.Ternary.secondDepth w) = r * ↑(WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ratios.ratio_gt_iff {w : List (ZMod 3)} {r : ℚ} :
+  r < WittCarryAtlas.Ratios.ratio w ↔ r * ↑(WittCarryAtlas.Ternary.depth w) < ↑(WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ratios.ratio_lt_iff {w : List (ZMod 3)} {r : ℚ} :
+  WittCarryAtlas.Ratios.ratio w < r ↔ ↑(WittCarryAtlas.Ternary.secondDepth w) < r * ↑(WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Ratios.seed_ratio : WittCarryAtlas.Ratios.ratio WittCarryAtlas.Ratios.seed = 2
+
+WittCarryAtlas.Ratios.Admissible.scaled_F {w : List (ZMod 3)} (hw : WittCarryAtlas.Ratios.Admissible w) (h : ℕ) :
+  3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.F w (h + 1)) =
+    WittCarryAtlas.Ratios.Descent.forward false h (3 * WittCarryAtlas.Ratios.ratio w)
+
+WittCarryAtlas.Ratios.Admissible.scaled_E {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.E w k) =
+    WittCarryAtlas.Ratios.Descent.forward true k (3 * WittCarryAtlas.Ratios.ratio w)
+
+WittCarryAtlas.Ratios.scaled_flip {u v : List (ZMod 3)}
+  (hh :
+    WittCarryAtlas.Ternary.secondDepth u * WittCarryAtlas.Ternary.secondDepth v =
+      3 * WittCarryAtlas.Ternary.depth u * WittCarryAtlas.Ternary.depth v) :
+  3 * WittCarryAtlas.Ratios.ratio v = 27 / (3 * WittCarryAtlas.Ratios.ratio u)
+
+WittCarryAtlas.Ratios.Admissible.scaled_G {w : List (ZMod 3)} {h : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hs :
+    WittCarryAtlas.Ratios.Descent.Switch
+      (WittCarryAtlas.Ratios.Descent.forward false h (3 * WittCarryAtlas.Ratios.ratio w))) :
+  WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.G w (h + 1)) ∧
+    3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.G w (h + 1)) =
+      27 / WittCarryAtlas.Ratios.Descent.forward false h (3 * WittCarryAtlas.Ratios.ratio w)
+
+WittCarryAtlas.Ratios.Admissible.scaled_D {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
+  (hk : 1 ≤ k) :
+  3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.D w k) =
+    27 / WittCarryAtlas.Ratios.Descent.forward true k (3 * WittCarryAtlas.Ratios.ratio w)
+
+WittCarryAtlas.Ratios.appendBlock (w : List (ZMod 3)) : WittCarryAtlas.Ratios.Descent.Block → List (ZMod 3)
+
+WittCarryAtlas.Ratios.interpret : List WittCarryAtlas.Ratios.Descent.Block → List (ZMod 3)
+
+WittCarryAtlas.Ratios.interpret_legal {x : ℚ} {p : List WittCarryAtlas.Ratios.Descent.Block}
+  (hl : WittCarryAtlas.Ratios.Descent.Legal p x) :
+  WittCarryAtlas.Ratios.Admissible (WittCarryAtlas.Ratios.interpret p) ∧
+    x = 3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.interpret p) ∧
+      (p ≠ [] → WittCarryAtlas.Ratios.Interior (WittCarryAtlas.Ratios.interpret p))
+
+WittCarryAtlas.Ratios.interpret_orders {x : ℚ} {p : List WittCarryAtlas.Ratios.Descent.Block}
+  (hl : WittCarryAtlas.Ratios.Descent.Legal p x) :
+  0 < WittCarryAtlas.Witt.d (WittCarryAtlas.Ratios.interpret p) ∧
+    WittCarryAtlas.Witt.d (WittCarryAtlas.Ratios.interpret p) < ⊤ ∧
+      0 < WittCarryAtlas.Witt.e (WittCarryAtlas.Ratios.interpret p) ∧
+        WittCarryAtlas.Witt.e (WittCarryAtlas.Ratios.interpret p) < ⊤ ∧
+          x = 3 * WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.interpret p)
 ```
