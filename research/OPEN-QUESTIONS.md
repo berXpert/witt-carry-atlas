@@ -15,3 +15,9 @@
 - **Missing powers** — Can reachability impose additional conditions on the Taylor coefficients of $\bar A$ at $z=1$? Reflection alone allows arbitrary orders there.
 - **Arithmetic** — How much of the limiting function suffices to recover each ternary digit of the index? Is there a finite-word operation realizing addition of the recovered parameters?
 - **Topology** — For fixed $(d,e)$, which extra contacts distinguish the two unit continuations? Start with the signed pair of contact orders before looking for stronger invariants.
+
+## After the operator comparison
+
+- **Intrinsic coefficient test** — For repeated applications of the [45-digit suffix](arithmetic/projective-blocks.md), is there a normalization of genuine Witt coefficients whose fourth iterate has the signed law $1-F+F^2$? An encoding of the order ratio alone cannot establish this. The coefficient of $F^2$ separates this candidate from $1-F$ even though the periods coincide.
+- **Short words** — How does the minimum number of forward A/B labels needed to match the silver map modulo $3^n$ grow? The [search](arithmetic/operator_bridge.py) minimizes the label count for its two fixed generators. Changing either generator or optimizing actual digit count is a separate problem.
+- **Joint precision** — Which real limit points besides [the fixed point of A](arithmetic/projective-blocks.md#4-simultaneous-real-convergence-and-ternary-cycling) admit arbitrary ternary projective precision with admissible words?

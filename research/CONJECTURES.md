@@ -31,3 +31,13 @@ For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)
 | D1 | Every rational ratio at least one occurs on a finite ternary word. | ✅ [Realization theorem](../lean/WittCarryAtlas/Ratios/Realization.lean) |
 
 The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 and the measured input. It carries no independent confirmation yet.
+
+## Operator and matrix study
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| D2 | Two fixed legal suffixes generate all of $\mathrm{PGL}_2(\mathbb Z/3^n\mathbb Z)$ for every $n\ge1$ on reduced order pairs. | 🟢 [Group proof](arithmetic/projective-blocks.md) |
+| D3 | The silver matrix and each of the two suffix matrices cycle through all $4\cdot3^{n-1}$ projective points. | 🟢 [Cycle proof and family classification](arithmetic/projective-blocks.md#3-a-single-suffix-cycles-through-all-slopes) |
+| D4 | The generated groups have sizes 24, 648 and 17,496 at the first three levels. Explicit words for silver and addition by two were found through level seven. | 🔵 [Enumeration and search](arithmetic/operator-results.txt) |
+| D5 | On one mod-three class each fourth iterate is conjugate to $S$ on the limiting profile orbit closure. | 🟠 [Index-coordinate construction](arithmetic/operator-bridge.md), using F4 for the centered interpretation |
+| D6 | Separation degrees alone determine the operator $S$. | 🔴 [Counterexample](arithmetic/operator-bridge.md#5-what-the-evidence-distinguishes) using $1-F$ |

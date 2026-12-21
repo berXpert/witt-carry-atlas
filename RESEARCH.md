@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 The [roadmap](research/ROADMAP.md) covers geometry, Frobenius, missing powers, arithmetic and topology. The [claim register](research/CONJECTURES.md) separates research arguments, finite checks and formal results. The current review concerns [two growth rates](research/frobenius/two-rates.md) and [rescaled 3-adic profiles](research/frobenius/profiles.md).
 
+The [silver and Frobenius comparison](research/arithmetic/operator-bridge.md) separates a common exponent action from an intrinsic [projective generation result](research/arithmetic/projective-blocks.md) for two legal ternary suffixes.
+
 ## What formal verification added
 
 [Milestone 10.3](lean/STATUS.md#milestone-103-results) proves that every rational $r\ge1$ occurs as a ratio of finite positive Witt response orders. The proof interprets the [10.2 arithmetic programs](lean/WittCarryAtlas/Ratios/Programs.lean) using the [10.1 block laws](lean/WittCarryAtlas/Ratios/Blocks.lean). It also gives infinitely many distinct witnesses for $28/15$ and classifies the fixed ratios of the four individual blocks. The [finite-word algorithms](ratios/rational/word-ops.md) have independent numerical tests. Their general implementation correctness remains open.

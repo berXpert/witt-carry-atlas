@@ -4,6 +4,8 @@
 
 **Current focus** — Review the [two-rate derivation](frobenius/two-rates.md) and independently test the first 13,122 positions after the baseline at $k=11$. The [rescaled series](frobenius/profiles.md) suggest a new 3-adic family. Formalization is paused while the research is reviewed.
 
+The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
+
 ## Five programs
 
 | Program | Priority | Current question | Next decision |
