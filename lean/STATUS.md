@@ -174,6 +174,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.6e | 08.6d | [Counts17](WittCarryAtlas/Ternary/Counts17.lean) | Proved |
 | 08.7a | 07, 08.4, 08.6d | [Sharp17](WittCarryAtlas/Ternary/Sharp17.lean) | Proved |
 | 08.7b | 08.7a, mathlib derivative | [Model17](WittCarryAtlas/Ternary/Model17.lean) | Proved |
+| 08.7c | 08.6b,d, 08.7a–b | [Parameter17](WittCarryAtlas/Ternary/Parameter17.lean), [Compare17](WittCarryAtlas/Ternary/Compare17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3149,14 +3150,39 @@ For any initial polynomials with orders 9 and 17, one pair gives first derivativ
 | Model17 | `WittCarryAtlas.Ternary.model17_positive` | Exact invariant at every positive pair length. | `primitive_start`, `Primitive17.step` | Proved |
 | Model17 | `WittCarryAtlas.Ternary.model17_exact` | Two exact derivative orders and explicit surviving coefficient. | `model17_positive`, `Primitive17.orders` | Proved |
 
+### 08.7c · Universal isolation on safe runs
+
+The Bézout representative of $h^8/a^{15}$ gives an order-k polynomial t for $d=9k$, with $A=t^9$ below $13k$ and $B=t^{17}$ below $22k$ whenever $9o(R)\ge157d$. These precisions triple at each pair. After n positive pairs, $9o(R')+5d\le157d'$ and $d'=3^n d$. Every later position of ratio 17/9 in the same uninterrupted run is an even distance away. The theorem allows the initial violation. Natural orders use the universal nonvanishing of R.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Parameter17 | `WittCarryAtlas.Ternary.First.factor17` | Split off the leading monomial. | `X_pow_dvd_iff` | Proved |
+| Parameter17 | `WittCarryAtlas.Ternary.First.subst17` | Exact order and sign under positive-order substitution. | `First.factor17`, `eval_comp` | Proved |
+| Parameter17 | `WittCarryAtlas.Ternary.First.cancel17` | Cancel a known finite order from a product bound. | `trailingDegree_mul` | Proved |
+| Parameter17 | `WittCarryAtlas.Ternary.First.divide17` | Finite polynomial division to arbitrary precision. | `First.factor17`, `irreducible_X` | Proved |
+| Parameter17 | `WittCarryAtlas.Ternary.parameter17` | Construct both approximations from the high residual. | `First.divide17`, `First.cancel17`, `Van.cube` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.pairs17` | Genuine word continuation in reverse pair order. | `unitPair` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.pairs17_all` | Every nonempty even unit suffix is covered. | `middle_of_even`, `middle_spec` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17` | Polynomial model comparison at scale k. | `At17`, `Van` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17.bounds` | Extract coordinate bounds. | `Tracks17` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17.step` | Both precisions triple. | `At17.sharp`, `At17.pair_step` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17.residual` | Residual comparison below 157k. | `Van.raise`, `Tracks17.bounds` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17.iterate` | Transport all polynomial substitutions over unit pairs. | `Tracks17.step`, `model17` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.Tracks17.detect` | A surviving coefficient bounds the genuine order. | `First.subst17`, `Tracks17.residual` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.At17.isolated_pairs` | Quantitative gap for any positive number of pairs. | `parameter17`, `model17_exact`, `Tracks17.detect` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.At17.isolation` | Strict inequality for every positive even unit suffix. | `pairs17_all`, `At17.isolated_pairs` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.At17.no_second_failure` | No repeated violation at threshold 18. | `At17.isolation` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.At17.run_parity` | Same ratio forces even length along units. | `At17.pair_step`, `stateR.band_step` | Proved |
+| Compare17 | `WittCarryAtlas.Ternary.At17.run_isolation` | All later positions at this ratio are strictly below threshold. | `At17.run_parity`, `At17.isolation` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2088 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1140 public theorems and 292 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2090 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1156 public theorems and 294 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -9286,4 +9312,91 @@ WittCarryAtlas.Ternary.model17_exact {ds : List (ZMod 3 × ZMod 3)} (hd : WittCa
     WittCarryAtlas.HasOrder (Polynomial.derivative (WittCarryAtlas.Ternary.res17 v)) (157 * 3 ^ ds.length - 6) ∧
       (WittCarryAtlas.Ternary.res17 v).coeff (157 * 3 ^ ds.length - 5) ≠ 0 ∧
         (WittCarryAtlas.Ternary.res17 v).trailingDegree ≤ ↑(157 * 3 ^ ds.length - 5)
+
+WittCarryAtlas.Ternary.First.factor17 {a : ZMod 3} {n : ℕ} {x : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) : ∃ f, x = Polynomial.X ^ n * f ∧ f.coeff 0 = a
+
+WittCarryAtlas.Ternary.First.subst17 {a b : ZMod 3} {n k : ℕ} {x t : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) (ht : WittCarryAtlas.Ternary.First t k b) (hk : 0 < k) :
+  WittCarryAtlas.Ternary.First (x.comp t) (n * k) (b ^ n * a)
+
+WittCarryAtlas.Ternary.First.cancel17 {a : ZMod 3} {n m : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) (hv : WittCarryAtlas.Ternary.Van (x * y) (n + m)) :
+  WittCarryAtlas.Ternary.Van y m
+
+WittCarryAtlas.Ternary.First.divide17 {a b : ZMod 3} {n k : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) (hy : WittCarryAtlas.Ternary.First y (n + k) b) (m : ℕ) :
+  ∃ t, WittCarryAtlas.Ternary.First t k (b * a⁻¹) ∧ WittCarryAtlas.Ternary.Van (t * x - y) (n + k + m)
+
+WittCarryAtlas.Ternary.parameter17 {a b : ZMod 3} {k : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x (9 * k) a) (hy : WittCarryAtlas.Ternary.First y (17 * k) b)
+  (hr : WittCarryAtlas.Ternary.Van (y ^ 9 - x ^ 17) (157 * k)) :
+  ∃ t u,
+    WittCarryAtlas.Ternary.First t k u ∧
+      WittCarryAtlas.Ternary.Van (x - t ^ 9) (13 * k) ∧ WittCarryAtlas.Ternary.Van (y - t ^ 17) (22 * k)
+
+WittCarryAtlas.Ternary.pairs17 (w : List (ZMod 3)) : List (ZMod 3 × ZMod 3) → List (ZMod 3)
+
+WittCarryAtlas.Ternary.pairs17_all {l : List (ZMod 3)} (hl : WittCarryAtlas.Ternary.posEven l.length) (hu : 0 ∉ l)
+  (w : List (ZMod 3)) :
+  ∃ ds, WittCarryAtlas.Ternary.validSteps ds ∧ ds ≠ [] ∧ w ++ l = WittCarryAtlas.Ternary.pairs17 w ds
+
+WittCarryAtlas.Ternary.Tracks17 (w : List (ZMod 3)) (x y : Polynomial (ZMod 3)) (k : ℕ) : Prop
+
+WittCarryAtlas.Ternary.Tracks17.bounds {w : List (ZMod 3)} {k : ℕ} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Tracks17 w x y k) :
+  WittCarryAtlas.Ternary.secondDepth w = 17 * k ∧
+    WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.A w) (9 * k) ∧
+      WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B w) (17 * k) ∧
+        WittCarryAtlas.Ternary.Van x (9 * k) ∧ WittCarryAtlas.Ternary.Van y (17 * k)
+
+WittCarryAtlas.Ternary.Tracks17.step {w : List (ZMod 3)} {c i : ZMod 3} {k : ℕ} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Tracks17 w x y k) (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Tracks17 (WittCarryAtlas.Ternary.unitPair w i c) (WittCarryAtlas.Ternary.modA17 x y i c)
+    (WittCarryAtlas.Ternary.modB17 x y i) (3 * k)
+
+WittCarryAtlas.Ternary.Tracks17.residual {w : List (ZMod 3)} {k : ℕ} {x y : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Tracks17 w x y k) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Ternary.R w - (y ^ 9 - x ^ 17)) (157 * k)
+
+WittCarryAtlas.Ternary.Tracks17.iterate {w : List (ZMod 3)} {k : ℕ} {x y t : Polynomial (ZMod 3)}
+  {ds : List (ZMod 3 × ZMod 3)} (h : WittCarryAtlas.Ternary.Tracks17 w (x.comp t) (y.comp t) k)
+  (hd : WittCarryAtlas.Ternary.validSteps ds) :
+  WittCarryAtlas.Ternary.Tracks17 (WittCarryAtlas.Ternary.pairs17 w ds)
+    ((WittCarryAtlas.Ternary.model17 x y ds).1.comp t) ((WittCarryAtlas.Ternary.model17 x y ds).2.comp t)
+    (3 ^ ds.length * k)
+
+WittCarryAtlas.Ternary.Tracks17.detect {w : List (ZMod 3)} {b : ZMod 3} {n m k : ℕ} {x y t : Polynomial (ZMod 3)}
+  (h : WittCarryAtlas.Ternary.Tracks17 w (x.comp t) (y.comp t) k) (ht : WittCarryAtlas.Ternary.First t m b) (hm : 0 < m)
+  (hf : (y ^ 9 - x ^ 17).coeff n ≠ 0) (hn : n * m < 157 * k) : (WittCarryAtlas.Ternary.R w).natTrailingDegree ≤ n * m
+
+WittCarryAtlas.Ternary.At17.isolated_pairs {w : List (ZMod 3)} {ds : List (ZMod 3 × ZMod 3)}
+  (hw : WittCarryAtlas.Ternary.At17 w)
+  (hr : 157 * WittCarryAtlas.Ternary.depth w ≤ 9 * (WittCarryAtlas.Ternary.R w).natTrailingDegree)
+  (hd : WittCarryAtlas.Ternary.validSteps ds) (hn : ds ≠ []) :
+  WittCarryAtlas.Ternary.At17 (WittCarryAtlas.Ternary.pairs17 w ds) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.pairs17 w ds) =
+        3 ^ ds.length * WittCarryAtlas.Ternary.depth w ∧
+      9 * (WittCarryAtlas.Ternary.R (WittCarryAtlas.Ternary.pairs17 w ds)).natTrailingDegree +
+          5 * WittCarryAtlas.Ternary.depth w ≤
+        157 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.pairs17 w ds)
+
+WittCarryAtlas.Ternary.At17.isolation {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hr : 157 * WittCarryAtlas.Ternary.depth w ≤ 9 * (WittCarryAtlas.Ternary.R w).natTrailingDegree)
+  (hl : WittCarryAtlas.Ternary.posEven l.length) (hu : 0 ∉ l) :
+  WittCarryAtlas.Ternary.At17 (w ++ l) ∧
+    9 * (WittCarryAtlas.Ternary.R (w ++ l)).natTrailingDegree < 157 * WittCarryAtlas.Ternary.depth (w ++ l)
+
+WittCarryAtlas.Ternary.At17.no_second_failure {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hr : 18 * WittCarryAtlas.Ternary.depth w ≤ (WittCarryAtlas.Ternary.R w).natTrailingDegree)
+  (hl : WittCarryAtlas.Ternary.posEven l.length) (hu : 0 ∉ l) :
+  (WittCarryAtlas.Ternary.R (w ++ l)).natTrailingDegree < 18 * WittCarryAtlas.Ternary.depth (w ++ l)
+
+WittCarryAtlas.Ternary.At17.run_parity {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w) (hu : 0 ∉ l)
+  (he : 9 * WittCarryAtlas.Ternary.secondDepth (w ++ l) = 17 * WittCarryAtlas.Ternary.depth (w ++ l)) : l.length % 2 = 0
+
+WittCarryAtlas.Ternary.At17.run_isolation {w l : List (ZMod 3)} (hw : WittCarryAtlas.Ternary.At17 w)
+  (hr : 157 * WittCarryAtlas.Ternary.depth w ≤ 9 * (WittCarryAtlas.Ternary.R w).natTrailingDegree) (hn : l ≠ [])
+  (hu : 0 ∉ l) (he : 9 * WittCarryAtlas.Ternary.secondDepth (w ++ l) = 17 * WittCarryAtlas.Ternary.depth (w ++ l)) :
+  9 * (WittCarryAtlas.Ternary.R (w ++ l)).natTrailingDegree < 157 * WittCarryAtlas.Ternary.depth (w ++ l)
 ```
