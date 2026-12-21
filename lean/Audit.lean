@@ -1198,3 +1198,13 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.switchRun_fiber
 #print axioms WittCarryAtlas.Ternary.trap_balance
 #print axioms WittCarryAtlas.Ternary.rise_balance
+#print axioms WittCarryAtlas.Ternary.Crossing
+#print axioms WittCarryAtlas.Ternary.risePoly
+#print axioms WittCarryAtlas.Ternary.riseOrder
+#print axioms WittCarryAtlas.Ternary.riseSign
+#print axioms WittCarryAtlas.Ternary.Crossing.trap
+#print axioms WittCarryAtlas.Ternary.Safe.aux_window
+#print axioms WittCarryAtlas.Ternary.Crossing.expansion
+#print axioms WittCarryAtlas.Ternary.First.negate
+#print axioms WittCarryAtlas.Ternary.Crossing.second_error
+#print axioms WittCarryAtlas.Ternary.Crossing.first_error
