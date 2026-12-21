@@ -151,6 +151,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.5a | 07, 08.2, 08.4 | [EntrySource](WittCarryAtlas/Ternary/EntrySource.lean) | Proved |
 | 08.5b | 04e, 04f, 07, 08.5a | [EntryWindows](WittCarryAtlas/Ternary/EntryWindows.lean) · [EntryDiscrepancy](WittCarryAtlas/Ternary/EntryDiscrepancy.lean) | Proved |
 | 08.5c | 08.2, 08.4, 08.5a–b | [ReturnWindows](WittCarryAtlas/Ternary/ReturnWindows.lean) · [ReturnLaw](WittCarryAtlas/Ternary/ReturnLaw.lean) | Proved |
+| 08.5d | 04a, 08.5a–c | [HalvingSeed](WittCarryAtlas/Ternary/HalvingSeed.lean) · [HalvingFamily](WittCarryAtlas/Ternary/HalvingFamily.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2906,14 +2907,37 @@ For opposite signs, $L$ starts at $90k+9J$ with sign $-\alpha\lambda$ where $\la
 | ReturnLaw | `WittCarryAtlas.Ternary.block_two` | Read second-family parameters. | `blocksTwo` | Proved |
 | ReturnLaw | `WittCarryAtlas.Ternary.OppCross.halve` | Every allowed block preserves the strict domain, multiplies depth by 18 and excess by 9 and transports the sign. | `OppCross.one_cut`, `OppCross.two_cut`, `Crossing.return_one`, `Crossing.return_two` | Proved |
 
+### 08.5d · A small seed certificate and arbitrary iteration
+
+The existing `11` certificate through degree six suffices. At the pivot `1101` write $F=A,H=B,y=B(11)$. The signed orders give $H=y^3+O(X^{20})$ and $y^{10}=F^6+O(X^{61})$. Hence $H^{30}-F^{54}$ vanishes below 546. The term $H^{28}F^4$ starts at 544 with coefficient one. The five-digit turn applies with error cutoff 546. This proves the seed without a new table. All four choices from any two-unit source at depth five work, with the final sign specified in `TwoSource.seed`.
+
+For any ordered list of n allowed blocks, the result is safe with opposite signs, length $9+6n$, $k=108\cdot18^n$, $J=4\cdot9^n$ and $\alpha\lambda=(-1)^n$. The rational weight $9J/k=1/(3\cdot2^n)$ tends uniformly to zero.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| HalvingSeed | `WittCarryAtlas.Ternary.First.match_low` | Equal initial terms give an extra degree of agreement. | `Van.of_eq` | Proved |
+| HalvingSeed | `WittCarryAtlas.Ternary.Pivot.small` | Signed discrepancy at 544 from a depth-ten pivot with the stated cube comparison. | `Pivot.window`, `First.match_low`, `Van.raise` | Proved |
+| HalvingSeed | `WittCarryAtlas.Ternary.TwoSource.seed` | At depth five both parameter choices are free and the last parameter gives both signs of A and D. | `Pivot.small`, `Pivot.result`, `EntryBase.first_B` | Proved |
+| HalvingSeed | `WittCarryAtlas.Ternary.halvingSeed` | The word 110101102 in reading order. | `List` | Proved |
+| HalvingSeed | `WittCarryAtlas.Ternary.halving_seed` | Genuine signed orders 108 and 180 with D starting at 544 and J equal to four. | `Examples.witness_11`, `TwoSource.seed` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.validReturns` | Every listed word is an allowed block. | `eightBlocks` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.fromSeed` | Append the blocks in order. | `halvingSeed`, `List.flatten` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.discWeight` | Rational weight 9J divided by depth. | `J` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.fromSeed_snoc` | Appending a block concatenates its digits. | `List.flatten` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.validReturns_snoc` | Validity by last block. | `validReturns` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.block_length` | All eight blocks have length six. | `block_one`, `block_two` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.validReturns.family` | Arbitrary iteration with length, domain, depth, excess and signed parity. | `halving_seed`, `OppCross.halve`, `block_length` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.validReturns.weight` | Exact rational weight at every level. | `validReturns.family` | Proved |
+| HalvingFamily | `WittCarryAtlas.Ternary.weight_tends_zero` | Uniform positive weights below any positive rational tolerance eventually. | `validReturns.weight`, `pow_unbounded_of_one_lt` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2071 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1035 public theorems and 250 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2073 jobs). The final 08.4d incremental build took 15.49 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1045 public theorems and 254 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -8374,4 +8398,70 @@ WittCarryAtlas.Ternary.OppCross.halve {w l : List (ZMod 3)} (hw : WittCarryAtlas
             -(WittCarryAtlas.Ternary.lowSign (w ++ l) * WittCarryAtlas.Ternary.lowSign w *
                 WittCarryAtlas.Ternary.discSign w) ∧
           27 * WittCarryAtlas.Ternary.J (w ++ l) < 2 * WittCarryAtlas.Ternary.depth (w ++ l)
+
+WittCarryAtlas.Ternary.First.match_low {a : ZMod 3} {n : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) (hy : WittCarryAtlas.Ternary.First y n a) :
+  WittCarryAtlas.Ternary.Van (x - y) (n + 1)
+
+WittCarryAtlas.Ternary.Pivot.small {w : List (ZMod 3)} {a c : ZMod 3} {y : Polynomial (ZMod 3)}
+  (hw : WittCarryAtlas.Ternary.Pivot w) (hd : WittCarryAtlas.Ternary.depth w = 10)
+  (hy : WittCarryAtlas.Ternary.First y 6 a) (hh : WittCarryAtlas.Ternary.Van (WittCarryAtlas.Witt.B w - y ^ 3) 20)
+  (hc : c ≠ 0) : WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D (WittCarryAtlas.Ternary.turn w c)) 544 c
+
+WittCarryAtlas.Ternary.TwoSource.seed {w : List (ZMod 3)} {b c : ZMod 3} (hw : WittCarryAtlas.Ternary.TwoSource w)
+  (hd : WittCarryAtlas.Ternary.depth w = 5) (hb : b ≠ 0) (hc : c ≠ 0) :
+  have v := WittCarryAtlas.Ternary.turn (WittCarryAtlas.Ternary.entryOne w b) c;
+  WittCarryAtlas.Ternary.OppCross v ∧
+    WittCarryAtlas.Ternary.depth v = 108 ∧
+      WittCarryAtlas.Ternary.secondDepth v = 180 ∧
+        WittCarryAtlas.Ternary.lowSign v = c ∧
+          WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D v) 544 c ∧
+            WittCarryAtlas.Ternary.J v = 4 ∧ WittCarryAtlas.Ternary.discSign v = c
+
+WittCarryAtlas.Ternary.halvingSeed : List (ZMod 3)
+
+WittCarryAtlas.Ternary.halving_seed :
+  WittCarryAtlas.Ternary.OppCross WittCarryAtlas.Ternary.halvingSeed ∧
+    WittCarryAtlas.Ternary.depth WittCarryAtlas.Ternary.halvingSeed = 108 ∧
+      WittCarryAtlas.Ternary.secondDepth WittCarryAtlas.Ternary.halvingSeed = 180 ∧
+        WittCarryAtlas.Ternary.lowSign WittCarryAtlas.Ternary.halvingSeed = 1 ∧
+          WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.D WittCarryAtlas.Ternary.halvingSeed) 544 1 ∧
+            WittCarryAtlas.Ternary.J WittCarryAtlas.Ternary.halvingSeed = 4 ∧
+              WittCarryAtlas.Ternary.discSign WittCarryAtlas.Ternary.halvingSeed = 1
+
+WittCarryAtlas.Ternary.validReturns (ls : List (List (ZMod 3))) : Prop
+
+WittCarryAtlas.Ternary.fromSeed (ls : List (List (ZMod 3))) : List (ZMod 3)
+
+WittCarryAtlas.Ternary.discWeight (w : List (ZMod 3)) : ℚ
+
+WittCarryAtlas.Ternary.fromSeed_snoc (ls : List (List (ZMod 3))) (l : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.fromSeed (ls ++ [l]) = WittCarryAtlas.Ternary.fromSeed ls ++ l
+
+WittCarryAtlas.Ternary.validReturns_snoc {l : List (ZMod 3)} {ls : List (List (ZMod 3))} :
+  WittCarryAtlas.Ternary.validReturns (ls ++ [l]) ↔
+    WittCarryAtlas.Ternary.validReturns ls ∧ l ∈ WittCarryAtlas.Ternary.eightBlocks
+
+WittCarryAtlas.Ternary.block_length {l : List (ZMod 3)} (hl : l ∈ WittCarryAtlas.Ternary.eightBlocks) : l.length = 6
+
+WittCarryAtlas.Ternary.validReturns.family {ls : List (List (ZMod 3))} (hl : WittCarryAtlas.Ternary.validReturns ls) :
+  have w := WittCarryAtlas.Ternary.fromSeed ls;
+  have n := ls.length;
+  WittCarryAtlas.Ternary.OppCross w ∧
+    27 * WittCarryAtlas.Ternary.J w < 2 * WittCarryAtlas.Ternary.depth w ∧
+      w.length = 9 + 6 * n ∧
+        WittCarryAtlas.Ternary.depth w = 108 * 18 ^ n ∧
+          WittCarryAtlas.Ternary.J w = 4 * 9 ^ n ∧
+            WittCarryAtlas.Ternary.lowSign w * WittCarryAtlas.Ternary.discSign w = (-1) ^ n
+
+WittCarryAtlas.Ternary.validReturns.weight {ls : List (List (ZMod 3))} (hl : WittCarryAtlas.Ternary.validReturns ls) :
+  WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.fromSeed ls) = 1 / (3 * 2 ^ ls.length)
+
+WittCarryAtlas.Ternary.weight_tends_zero {ε : ℚ} (hε : 0 < ε) :
+  ∃ N,
+    ∀ (ls : List (List (ZMod 3))),
+      WittCarryAtlas.Ternary.validReturns ls →
+        N ≤ ls.length →
+          0 < WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.fromSeed ls) ∧
+            WittCarryAtlas.Ternary.discWeight (WittCarryAtlas.Ternary.fromSeed ls) < ε
 ```

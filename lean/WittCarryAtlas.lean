@@ -132,3 +132,5 @@ import WittCarryAtlas.Ternary.EntryWindows
 import WittCarryAtlas.Ternary.EntryDiscrepancy
 import WittCarryAtlas.Ternary.ReturnWindows
 import WittCarryAtlas.Ternary.ReturnLaw
+import WittCarryAtlas.Ternary.HalvingSeed
+import WittCarryAtlas.Ternary.HalvingFamily

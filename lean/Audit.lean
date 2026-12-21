@@ -1333,3 +1333,17 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.block_one
 #print axioms WittCarryAtlas.Ternary.block_two
 #print axioms WittCarryAtlas.Ternary.OppCross.halve
+#print axioms WittCarryAtlas.Ternary.First.match_low
+#print axioms WittCarryAtlas.Ternary.Pivot.small
+#print axioms WittCarryAtlas.Ternary.TwoSource.seed
+#print axioms WittCarryAtlas.Ternary.halvingSeed
+#print axioms WittCarryAtlas.Ternary.halving_seed
+#print axioms WittCarryAtlas.Ternary.validReturns
+#print axioms WittCarryAtlas.Ternary.fromSeed
+#print axioms WittCarryAtlas.Ternary.discWeight
+#print axioms WittCarryAtlas.Ternary.fromSeed_snoc
+#print axioms WittCarryAtlas.Ternary.validReturns_snoc
+#print axioms WittCarryAtlas.Ternary.block_length
+#print axioms WittCarryAtlas.Ternary.validReturns.family
+#print axioms WittCarryAtlas.Ternary.validReturns.weight
+#print axioms WittCarryAtlas.Ternary.weight_tends_zero
