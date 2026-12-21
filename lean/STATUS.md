@@ -217,6 +217,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.2a | Rational arithmetic and powers in mathlib | [Affine](WittCarryAtlas/Ratios/Affine.lean), [Programs](WittCarryAtlas/Ratios/Programs.lean) | Proved |
 | 10.2b | 10.2a and integer maxima | [Maxima](WittCarryAtlas/Ratios/Maxima.lean), [Four](WittCarryAtlas/Ratios/Four.lean) | Proved |
 | 10.2c | 10.2a–b and kernel reduction | [Intervals](WittCarryAtlas/Ratios/Intervals.lean), [Routes](WittCarryAtlas/Ratios/Routes.lean), [ExitSound](WittCarryAtlas/Ratios/ExitSound.lean), [ExitRows](WittCarryAtlas/Ratios/ExitRows.lean) | Proved |
+| 10.2d | 10.2c and lists | [PrefixTree](WittCarryAtlas/Ratios/PrefixTree.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3698,14 +3699,30 @@ The [exit data](../ratios/rational/exits.csv) supplies candidates only. The kern
 | ExitRows | `WittCarryAtlas.Ratios.Descent.table_valid` | Every row passes the verified checker. | `valid` | Proved |
 | ExitRows | `WittCarryAtlas.Ratios.Descent.table_size` | 52 rows with divisor counts 48 and 4. | `table` | Proved |
 
+### 10.2d · Prefix coverage
+
+The kernel evaluates the early-terminating tree on the 52 checked rows. A successful result reports 108 leaves and 215 nodes. Its soundness theorem produces both a row from the table and an explicit decomposition at the occurrence in each completion. All 32,768 E-start itineraries of length 16 are covered. The 15-letter string EFFFFEFEEFFEFFF proves sharpness for this table on unrestricted strings. No rational realizability claim is made for that string.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.hit` | Test whether a certified candidate ends at the current position. | `List.isPrefixOf` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.combine` | Combine two successful subtrees or propagate failure. | `Option` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.tree` | Stop at a suffix match and otherwise verify both continuations. | `hit`, `combine` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.Occurs` | Existence of an occurrence with a prefix and suffix. | `Row` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.hit_sound` | A suffix hit supplies an occurrence in every completion. | `List.isPrefixOf_iff_prefix` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.tree_sound` | Successful tree checks cover all completions at the specified depth. | `hit_sound` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.tree_checked` | Kernel evaluation gives 108 leaves and 215 nodes. | `tree`, `table` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.coverage` | Every 16-letter itinerary starting with E contains an individually verified row. | `tree_sound`, `table_valid` | Proved |
+| PrefixTree | `WittCarryAtlas.Ratios.Descent.coverage_sharp` | An E-start itinerary of length 15 avoids all patterns. | `List.mem_tails` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2378 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1415 public theorems and 388 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2379 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1420 public theorems and 392 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -11409,4 +11426,30 @@ WittCarryAtlas.Ratios.Descent.table_size :
   WittCarryAtlas.Ratios.Descent.table.length = 52 ∧
     (List.filter (fun r => r.2.2.2.2 == 32) WittCarryAtlas.Ratios.Descent.table).length = 48 ∧
       (List.filter (fun r => r.2.2.2.2 == 64) WittCarryAtlas.Ratios.Descent.table).length = 4
+
+WittCarryAtlas.Ratios.Descent.hit (rows : List WittCarryAtlas.Ratios.Descent.Row) (rev : List Bool) : Bool
+
+WittCarryAtlas.Ratios.Descent.combine : Option (ℕ × ℕ) → Option (ℕ × ℕ) → Option (ℕ × ℕ)
+
+WittCarryAtlas.Ratios.Descent.tree (rows : List WittCarryAtlas.Ratios.Descent.Row) : ℕ → List Bool → Option (ℕ × ℕ)
+
+WittCarryAtlas.Ratios.Descent.Occurs (rows : List WittCarryAtlas.Ratios.Descent.Row) (w : List Bool) : Prop
+
+WittCarryAtlas.Ratios.Descent.hit_sound {rows : List WittCarryAtlas.Ratios.Descent.Row} {rev : List Bool}
+  (ht : WittCarryAtlas.Ratios.Descent.hit rows rev = true) (tail : List Bool) :
+  WittCarryAtlas.Ratios.Descent.Occurs rows (rev.reverse ++ tail)
+
+WittCarryAtlas.Ratios.Descent.tree_sound {rows : List WittCarryAtlas.Ratios.Descent.Row} {rev : List Bool} {n : ℕ}
+  (ht : WittCarryAtlas.Ratios.Descent.tree rows n rev ≠ none) (tail : List Bool) (hl : tail.length = n) :
+  WittCarryAtlas.Ratios.Descent.Occurs rows (rev.reverse ++ tail)
+
+WittCarryAtlas.Ratios.Descent.tree_checked :
+  WittCarryAtlas.Ratios.Descent.tree WittCarryAtlas.Ratios.Descent.table 15 [true] = some (108, 215)
+
+WittCarryAtlas.Ratios.Descent.coverage (tail : List Bool) (hl : tail.length = 15) :
+  ∃ row ∈ WittCarryAtlas.Ratios.Descent.table,
+    WittCarryAtlas.Ratios.Descent.valid row = true ∧ ∃ left right, true :: tail = left ++ row.1 ++ right
+
+WittCarryAtlas.Ratios.Descent.coverage_sharp :
+  ∃ tail, tail.length = 14 ∧ ¬WittCarryAtlas.Ratios.Descent.Occurs WittCarryAtlas.Ratios.Descent.table (true :: tail)
 ```

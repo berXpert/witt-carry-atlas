@@ -1851,3 +1851,12 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.Descent.table
 #print axioms WittCarryAtlas.Ratios.Descent.table_valid
 #print axioms WittCarryAtlas.Ratios.Descent.table_size
+#print axioms WittCarryAtlas.Ratios.Descent.hit
+#print axioms WittCarryAtlas.Ratios.Descent.combine
+#print axioms WittCarryAtlas.Ratios.Descent.tree
+#print axioms WittCarryAtlas.Ratios.Descent.Occurs
+#print axioms WittCarryAtlas.Ratios.Descent.hit_sound
+#print axioms WittCarryAtlas.Ratios.Descent.tree_sound
+#print axioms WittCarryAtlas.Ratios.Descent.tree_checked
+#print axioms WittCarryAtlas.Ratios.Descent.coverage
+#print axioms WittCarryAtlas.Ratios.Descent.coverage_sharp
