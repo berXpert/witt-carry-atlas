@@ -25,7 +25,7 @@ private theorem shift_three (hb : b ≠ 0) {r s t : ℕ}
   refine ⟨rowAgree.shift (h₀.mono hr) ?_,rowAgree.shift (h₁.mono hs) ?_,
     rowAgree.shift (h₂.mono ht) ?_⟩ <;> simp only [cutoff,if_neg hb,triplingLimit] <;> omega
 
-private theorem below_from_R (hr : stateR w) (hb : b ≠ 0) (ht : inBand (w++[b])) :
+theorem below_from_R (hr : stateR w) (hb : b ≠ 0) (ht : inBand (w++[b])) :
     inBand w := by
   obtain ⟨hl,hu⟩ := ht
   rcases lt_trichotomy (2*secondDepth w) (3*depth w) with hx|hx|hx

@@ -1186,3 +1186,15 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ternary.stateR.after_two
 #print axioms WittCarryAtlas.Ternary.unitEnd.crossing_gap
 #print axioms WittCarryAtlas.Ternary.stateR.next_signed_iff
+#print axioms WittCarryAtlas.Ternary.below_from_R
+#print axioms WittCarryAtlas.Ternary.zeroMask
+#print axioms WittCarryAtlas.Ternary.switchRun
+#print axioms WittCarryAtlas.Ternary.switchRun_involutive
+#print axioms WittCarryAtlas.Ternary.switchRun_mask
+#print axioms WittCarryAtlas.Ternary.signProduct
+#print axioms WittCarryAtlas.Ternary.Safe.switch_trap
+#print axioms WittCarryAtlas.Ternary.trapFiber
+#print axioms WittCarryAtlas.Ternary.mem_trapFiber
+#print axioms WittCarryAtlas.Ternary.switchRun_fiber
+#print axioms WittCarryAtlas.Ternary.trap_balance
+#print axioms WittCarryAtlas.Ternary.rise_balance

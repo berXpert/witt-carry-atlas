@@ -122,3 +122,4 @@ import WittCarryAtlas.Ternary.OddSeconds
 import WittCarryAtlas.Ternary.ZeroBounds
 import WittCarryAtlas.Examples.SecondSpectrum
 import WittCarryAtlas.Ternary.ZeroCrossing
+import WittCarryAtlas.Ternary.SignBalance

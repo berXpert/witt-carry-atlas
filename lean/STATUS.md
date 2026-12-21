@@ -138,6 +138,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.3c | 05.2, 08.1b, 08.3b | [Odd orders](WittCarryAtlas/Ternary/OddSeconds.lean) | Proved |
 | 08.3d | 06.1, 08.3a–c | [Tail threshold](WittCarryAtlas/Ternary/ZeroBounds.lean), [exact spectrum](WittCarryAtlas/Examples/SecondSpectrum.lean) | Proved |
 | 08.3e | 08.3b, 08.3d | [Signed two-zero crossing](WittCarryAtlas/Ternary/ZeroCrossing.lean) | Proved with sharp continuation test |
+| 08.4a | 06.3, 07, 08.3 | [Sign balance](WittCarryAtlas/Ternary/SignBalance.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -2680,14 +2681,35 @@ At $e_2=7d$ the coefficient at $9d$ is $\alpha-\beta_2$, which cannot equal $-\b
 | ZeroCrossing | `WittCarryAtlas.Ternary.unitEnd.crossing_gap` | Requested signed progression for a unit ending under 3d ≤ 2e and e₂ ≤ 5d. | `stateR.after_two` | Proved |
 | ZeroCrossing | `WittCarryAtlas.Ternary.stateR.next_signed_iff` | Under 3d ≤ 2e the next signed step occurs iff e₂ < 7d. | `stateR.two_sharp`, `zeroChange_first`, `error_zero`, `zeroTail.step` | Proved |
 
+## Milestone 08.4 results
+
+### 08.4a · Sign balance
+
+The switch negates the first unit in the last nonempty terminal run and fixes words ending in zero. On safe trapped words the sign product reverses, excluding fixed points. At fixed length and orders the two sign classes have identical cardinality even after any test on the zero positions. Take the constantly true test for the unrestricted mask or equality to a prescribed list for one mask. In particular exactly half rise strictly at the crossing. Empty fibers are included. No matching of higher orders is asserted.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TrapRows | `WittCarryAtlas.Ternary.below_from_R` | Expose the backward band implication for a regular parent. | `stateR.middle` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.zeroMask` | Ordered indicator of zero digits. | `List.map` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.switchRun` | Switch the first digit of the terminal run. | `List.reverseRec` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.switchRun_involutive` | The switch squares to the identity on all lists. | `switchRun` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.switchRun_mask` | Zero positions are preserved. | `switchRun`, `zeroMask` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.signProduct` | Product of both leading signs. | `lowSign`, `secondSign` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.Safe.switch_trap` | Preserve safety, the band and both orders while reversing the sign product. | `below_from_R`, `Safe.high`, `depth_high`, `B_sibling_coeff`, `stateR.band_step` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.trapFiber` | Safe trapped words of fixed length and orders passing any zero mask test. | `zeroMask`, `Safe`, `trapped` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.mem_trapFiber` | Membership by length and predicates. | `List.ofFn_get` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.switchRun_fiber` | The switch exchanges equality and inequality of signs within each fiber. | `Safe.switch_trap`, `switchRun_mask` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.trap_balance` | Twice the equal-sign count is the total. | `switchRun_fiber`, `switchRun_involutive`, `Finset.card_bij'` | Proved |
+| SignBalance | `WittCarryAtlas.Ternary.rise_balance` | At 3e = 5d twice the strict-rise count is the total. | `trap_balance`, `stateR.two_rise_iff` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2061 jobs). The final 08.3e incremental build took 8.10 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 925 public theorems and 213 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2062 jobs). The final 08.3e incremental build took 8.10 s. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 933 public theorems and 217 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -7418,4 +7440,56 @@ WittCarryAtlas.Ternary.stateR.next_signed_iff {w : List (ZMod 3)} (hr : WittCarr
         WittCarryAtlas.Ternary.secondDepth z + 2 * WittCarryAtlas.Ternary.depth w ∧
       WittCarryAtlas.Ternary.secondSign (z ++ [0]) = -WittCarryAtlas.Ternary.secondSign z ↔
     WittCarryAtlas.Ternary.secondDepth z < 7 * WittCarryAtlas.Ternary.depth w
+
+WittCarryAtlas.Ternary.below_from_R {w : List (ZMod 3)} {b : ZMod 3} (hr : WittCarryAtlas.Ternary.stateR w) (hb : b ≠ 0)
+  (ht : WittCarryAtlas.Ternary.inBand (w ++ [b])) : WittCarryAtlas.Ternary.inBand w
+
+WittCarryAtlas.Ternary.zeroMask (w : List (ZMod 3)) : List Bool
+
+WittCarryAtlas.Ternary.switchRun : List (ZMod 3) → List (ZMod 3)
+
+WittCarryAtlas.Ternary.switchRun_involutive : Function.Involutive WittCarryAtlas.Ternary.switchRun
+
+WittCarryAtlas.Ternary.switchRun_mask (w : List (ZMod 3)) :
+  WittCarryAtlas.Ternary.zeroMask (WittCarryAtlas.Ternary.switchRun w) = WittCarryAtlas.Ternary.zeroMask w
+
+WittCarryAtlas.Ternary.signProduct (w : List (ZMod 3)) : ZMod 3
+
+WittCarryAtlas.Ternary.Safe.switch_trap {w : List (ZMod 3)} (hs : WittCarryAtlas.Ternary.Safe w)
+  (ht : WittCarryAtlas.Ternary.trapped w) :
+  WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ternary.switchRun w) ∧
+    WittCarryAtlas.Ternary.trapped (WittCarryAtlas.Ternary.switchRun w) ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.switchRun w) = WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.switchRun w) = WittCarryAtlas.Ternary.secondDepth w ∧
+          WittCarryAtlas.Ternary.signProduct (WittCarryAtlas.Ternary.switchRun w) =
+            -WittCarryAtlas.Ternary.signProduct w
+
+WittCarryAtlas.Ternary.trapFiber (n d e : ℕ) (test : List Bool → Prop) : Finset (List (ZMod 3))
+
+WittCarryAtlas.Ternary.mem_trapFiber {w : List (ZMod 3)} {n d e : ℕ} {test : List Bool → Prop} :
+  w ∈ WittCarryAtlas.Ternary.trapFiber n d e test ↔
+    w.length = n ∧
+      WittCarryAtlas.Ternary.Safe w ∧
+        WittCarryAtlas.Ternary.trapped w ∧
+          WittCarryAtlas.Ternary.depth w = d ∧
+            WittCarryAtlas.Ternary.secondDepth w = e ∧ test (WittCarryAtlas.Ternary.zeroMask w)
+
+WittCarryAtlas.Ternary.switchRun_fiber {w : List (ZMod 3)} {n d e : ℕ} {test : List Bool → Prop}
+  (hw : w ∈ WittCarryAtlas.Ternary.trapFiber n d e test) :
+  WittCarryAtlas.Ternary.switchRun w ∈ WittCarryAtlas.Ternary.trapFiber n d e test ∧
+    (WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.switchRun w) =
+        WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.switchRun w) ↔
+      WittCarryAtlas.Ternary.secondSign w ≠ WittCarryAtlas.Ternary.lowSign w)
+
+WittCarryAtlas.Ternary.trap_balance (n d e : ℕ) (test : List Bool → Prop) :
+  have F := WittCarryAtlas.Ternary.trapFiber n d e test;
+  2 * {z ∈ F | WittCarryAtlas.Ternary.secondSign z = WittCarryAtlas.Ternary.lowSign z}.card = F.card
+
+WittCarryAtlas.Ternary.rise_balance {d e : ℕ} (n : ℕ) (hc : 3 * e = 5 * d) (test : List Bool → Prop) :
+  have F := WittCarryAtlas.Ternary.trapFiber n d e test;
+  2 *
+      {z ∈ F |
+          5 * WittCarryAtlas.Ternary.depth z <
+            WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.twoZeros z)}.card =
+    F.card
 ```
