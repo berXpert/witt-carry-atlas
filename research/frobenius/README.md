@@ -19,6 +19,7 @@ Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiab
 ## Beyond the first term
 
 - [Next coefficients](next-coefficients.md) gives the second and third terms, the switching fourth term, and a nonlinear correction that explains the first disagreement with the additive operator.
+- [Pascal coefficients and the next nonlinear terms](nonlinear.md) gives the exact first error of that correction, the ternary digits of the step index and a comparison below $15q$. See the [direct checks](nonlinear-results.txt).
 - [Single changes](single-change.md) classifies replacing one of the initial ones by 0 or 2. All 112 cases through $k=7$ agreed.
 - [Reproduction](next-coefficients.md#reproduction) covers the forecast and the enlarged 32,805-position comparison.
 

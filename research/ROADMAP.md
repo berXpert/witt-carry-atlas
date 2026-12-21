@@ -2,7 +2,7 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-**Current focus** — The [review of Astra’s derivation](frobenius/astra-review.md) and the full forecast check are complete. Review the [next coefficients and first nonlinear correction](frobenius/next-coefficients.md) and [single-change law](frobenius/single-change.md). Formalization is paused.
+**Current focus** — The [review of Astra’s derivation](frobenius/astra-review.md) and the full forecast check are complete. Review the [Pascal coefficients and nonlinear terms](frobenius/nonlinear.md) and extend the [single-change law](frobenius/single-change.md) to two changes. See the [branch and worktree conventions](../AGENTS.md). Formalization is paused.
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 
@@ -11,7 +11,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 | Program | Priority | Current question | Next decision |
 |---|---|---|---|
 | [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Classify the first departures from the family of ones ending in 2 |
-| [B. Frobenius](frobenius/README.md) | Highest | How far does the nonlinear correction extend? | Locate its first error and test a second perturbation |
+| [B. Frobenius](frobenius/README.md) | Highest | How far does the nonlinear correction extend? | Eliminate the auxiliary coordinate and test a second perturbation |
 | [C. Missing powers](missing-powers/README.md) | High | What restricts orders over $z=1$? | Separate reachable polynomials from invariance alone |
 | [D. Arithmetic](arithmetic/README.md) | High | Which operations act directly on words or limiting profiles? | Recover a parameter digit from each new separation degree |
 | [E. Topology](topology/README.md) | Exploratory | Can a configuration of branches see more than the order pair? | Compare equal pairs with different successors |
