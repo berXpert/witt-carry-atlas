@@ -173,6 +173,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 08.6d | 08.4, 08.5d, 08.6b–c | [Return17](WittCarryAtlas/Ternary/Return17.lean), [Family17](WittCarryAtlas/Ternary/Family17.lean) | Proved |
 | 08.6e | 08.6d | [Counts17](WittCarryAtlas/Ternary/Counts17.lean) | Proved |
 | 08.7a | 07, 08.4, 08.6d | [Sharp17](WittCarryAtlas/Ternary/Sharp17.lean) | Proved |
+| 08.7b | 08.7a, mathlib derivative | [Model17](WittCarryAtlas/Ternary/Model17.lean) | Proved |
 | 08 | Further certificate and transition proofs | Larger graphs, overflow identities and minimal scales | Open |
 
 ## Scope and interpretation
@@ -3124,14 +3125,38 @@ At $9e=17d$ a pair of units agrees with the polynomial model below degrees $\lce
 | Sharp17 | `WittCarryAtlas.Ternary.At17.scale` | Positive integral scale for weights 9 and 17. | `depth_pos`, `At17` | Proved |
 | Sharp17 | `WittCarryAtlas.Ternary.At17.sharp` | Both strict windows for all unit pairs. | `Safe.aux_window`, `unit_terms`, `Safe.unit_cube`, `stateR.band_step` | Proved |
 
+### 08.7b · Derivative obstruction
+
+For any initial polynomials with orders 9 and 17, one pair gives first derivative order 33. Subsequent pairs keep the gap from $13\cdot3^n$ equal to six. The residual derivative has order $157\cdot3^n-6$, so the residual has a nonzero coefficient one degree later. This gives an upper bound on its order, not an equality. Steps are stored newest first.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Model17 | `WittCarryAtlas.Ternary.model17` | Iterate the exact pair polynomials. | `modA17`, `modB17` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.res17` | Residual of polynomial coordinates. | `Polynomial` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.First.plus_high` | Preserve a first coefficient past a strict error. | `First.congr` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.model17_step` | Signed orders triple. | `First.pow`, `First.congr` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.derivative_modB17` | The second derivative coordinate vanishes. | `derivative_pow` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.derivative_modA17` | Full first-coordinate chain rule. | `derivative_mul`, `derivative_pow` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.derivative_model_cube` | Simplification when the second derivative coordinate vanishes. | `derivative_modA17` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.derivative_res17` | Residual derivative in characteristic three. | `derivative_pow` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.derivative_obstruct` | The next coefficient is nonzero. | `coeff_derivative` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.Primitive17` | Exact derivative gap at integral scale k. | `First` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.Primitive17.step` | One pair preserves the gap. | `derivative_model_cube`, `model17_step` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.Primitive17.iterate` | All unit pairs preserve it. | `Primitive17.step` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.Primitive17.orders` | Both derivative orders and residual obstruction. | `derivative_res17`, `derivative_obstruct` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.first_X17` | Signed monomial order. | `coeff_X_pow` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.primitive_start` | First pair starts gap six for any orders 9,17. | `derivative_modA17`, `model17_step` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.model17_positive` | Exact invariant at every positive pair length. | `primitive_start`, `Primitive17.step` | Proved |
+| Model17 | `WittCarryAtlas.Ternary.model17_exact` | Two exact derivative orders and explicit surviving coefficient. | `model17_positive`, `Primitive17.orders` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2087 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1126 public theorems and 289 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2088 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1140 public theorems and 292 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -9190,4 +9215,75 @@ WittCarryAtlas.Ternary.At17.sharp {w : List (ZMod 3)} {c i : ZMod 3} (hw : WittC
       (WittCarryAtlas.Witt.B (WittCarryAtlas.Ternary.unitPair w i c) -
         WittCarryAtlas.Ternary.modB17 (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) i)
       (4 * WittCarryAtlas.Ternary.secondDepth w)
+
+WittCarryAtlas.Ternary.model17 (x y : Polynomial (ZMod 3)) :
+  List (ZMod 3 × ZMod 3) → Polynomial (ZMod 3) × Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.res17 (v : Polynomial (ZMod 3) × Polynomial (ZMod 3)) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Ternary.First.plus_high {a : ZMod 3} {n m : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x n a) (hy : WittCarryAtlas.Ternary.Van y m) (hn : n < m) :
+  WittCarryAtlas.Ternary.First (x + y) n a
+
+WittCarryAtlas.Ternary.model17_step {a b : ZMod 3} {k : ℕ} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x (9 * k) a) (hy : WittCarryAtlas.Ternary.First y (17 * k) b) (hk : 0 < k)
+  (i c : ZMod 3) :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.modA17 x y i c) (9 * (3 * k)) a ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Ternary.modB17 x y i) (17 * (3 * k)) b
+
+WittCarryAtlas.Ternary.derivative_modB17 (x y : Polynomial (ZMod 3)) (i : ZMod 3) :
+  Polynomial.derivative (WittCarryAtlas.Ternary.modB17 x y i) = 0
+
+WittCarryAtlas.Ternary.derivative_modA17 (x y : Polynomial (ZMod 3)) (i c : ZMod 3) :
+  Polynomial.derivative (WittCarryAtlas.Ternary.modA17 x y i c) =
+    (Polynomial.C i * Polynomial.C c * y * x + Polynomial.C (i - c) * x ^ 3) * Polynomial.derivative x +
+      (Polynomial.C c * y - Polynomial.C i * Polynomial.C c * x ^ 2) * Polynomial.derivative y
+
+WittCarryAtlas.Ternary.derivative_model_cube {y : Polynomial (ZMod 3)} (hy : Polynomial.derivative y = 0)
+  (x : Polynomial (ZMod 3)) (i c : ZMod 3) :
+  Polynomial.derivative (WittCarryAtlas.Ternary.modA17 x y i c) =
+    (Polynomial.C i * Polynomial.C c * y * x + Polynomial.C (i - c) * x ^ 3) * Polynomial.derivative x
+
+WittCarryAtlas.Ternary.derivative_res17 (x y : Polynomial (ZMod 3)) :
+  Polynomial.derivative (y ^ 9 - x ^ 17) = x ^ 16 * Polynomial.derivative x
+
+WittCarryAtlas.Ternary.derivative_obstruct {a : ZMod 3} {n : ℕ} {x : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First (Polynomial.derivative x) n a) : x.coeff (n + 1) ≠ 0 ∧ x.trailingDegree ≤ ↑(n + 1)
+
+WittCarryAtlas.Ternary.Primitive17 (v : Polynomial (ZMod 3) × Polynomial (ZMod 3)) (k g : ℕ) : Prop
+
+WittCarryAtlas.Ternary.Primitive17.step {c i : ZMod 3} {k : ℕ} {x y : Polynomial (ZMod 3)} {g : ℕ}
+  (h : WittCarryAtlas.Ternary.Primitive17 (x, y) k g) (hk : 0 < k) (hi : i ≠ 0) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Primitive17 (WittCarryAtlas.Ternary.modA17 x y i c, WittCarryAtlas.Ternary.modB17 x y i)
+    (3 * k) g
+
+WittCarryAtlas.Ternary.Primitive17.iterate {k : ℕ} {x y : Polynomial (ZMod 3)} {ds : List (ZMod 3 × ZMod 3)} {g : ℕ}
+  (h : WittCarryAtlas.Ternary.Primitive17 (x, y) k g) (hk : 0 < k) (hd : WittCarryAtlas.Ternary.validSteps ds) :
+  WittCarryAtlas.Ternary.Primitive17 (WittCarryAtlas.Ternary.model17 x y ds) (3 ^ ds.length * k) g
+
+WittCarryAtlas.Ternary.Primitive17.orders {k g : ℕ} {v : Polynomial (ZMod 3) × Polynomial (ZMod 3)}
+  (hv : WittCarryAtlas.Ternary.Primitive17 v k g) :
+  WittCarryAtlas.HasOrder (Polynomial.derivative v.1) (13 * k - g) ∧
+    WittCarryAtlas.HasOrder (Polynomial.derivative (WittCarryAtlas.Ternary.res17 v)) (157 * k - g) ∧
+      (WittCarryAtlas.Ternary.res17 v).coeff (157 * k - g + 1) ≠ 0 ∧
+        (WittCarryAtlas.Ternary.res17 v).trailingDegree ≤ ↑(157 * k - g + 1)
+
+WittCarryAtlas.Ternary.first_X17 (n : ℕ) : WittCarryAtlas.Ternary.First (Polynomial.X ^ n) n 1
+
+WittCarryAtlas.Ternary.primitive_start {a b c : ZMod 3} {x y : Polynomial (ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x 9 a) (hy : WittCarryAtlas.Ternary.First y 17 b) (i : ZMod 3) (hc : c ≠ 0) :
+  WittCarryAtlas.Ternary.Primitive17 (WittCarryAtlas.Ternary.modA17 x y i c, WittCarryAtlas.Ternary.modB17 x y i) 3 6
+
+WittCarryAtlas.Ternary.model17_positive {a b : ZMod 3} {x y : Polynomial (ZMod 3)} {ds : List (ZMod 3 × ZMod 3)}
+  (hx : WittCarryAtlas.Ternary.First x 9 a) (hy : WittCarryAtlas.Ternary.First y 17 b)
+  (hd : WittCarryAtlas.Ternary.validSteps ds) (hn : ds ≠ []) :
+  WittCarryAtlas.Ternary.Primitive17 (WittCarryAtlas.Ternary.model17 x y ds) (3 ^ ds.length) 6
+
+WittCarryAtlas.Ternary.model17_exact {ds : List (ZMod 3 × ZMod 3)} (hd : WittCarryAtlas.Ternary.validSteps ds)
+  (hn : ds ≠ []) :
+  have v := WittCarryAtlas.Ternary.model17 (Polynomial.X ^ 9) (Polynomial.X ^ 17) ds;
+  WittCarryAtlas.HasOrder (Polynomial.derivative v.1) (13 * 3 ^ ds.length - 6) ∧
+    WittCarryAtlas.HasOrder (Polynomial.derivative (WittCarryAtlas.Ternary.res17 v)) (157 * 3 ^ ds.length - 6) ∧
+      (WittCarryAtlas.Ternary.res17 v).coeff (157 * 3 ^ ds.length - 5) ≠ 0 ∧
+        (WittCarryAtlas.Ternary.res17 v).trailingDegree ≤ ↑(157 * 3 ^ ds.length - 5)
 ```
