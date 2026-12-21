@@ -1756,3 +1756,9 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.Admissible.blockD
 #print axioms WittCarryAtlas.Ratios.Admissible.FG
 #print axioms WittCarryAtlas.Ratios.Admissible.ED
+#print axioms WittCarryAtlas.Ratios.seed_blocks
+#print axioms WittCarryAtlas.Ratios.family
+#print axioms WittCarryAtlas.Ratios.family_orders
+#print axioms WittCarryAtlas.Ratios.ratio
+#print axioms WittCarryAtlas.Ratios.family_ratio
+#print axioms WittCarryAtlas.Ratios.family_limit

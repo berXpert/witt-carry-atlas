@@ -205,6 +205,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.1a | 04a, 06.1–06.3 | [Admissible](WittCarryAtlas/Ratios/Admissible.lean) | Proved |
 | 10.1b | 10.1a, 04e and the signed row comparisons | [Opening](WittCarryAtlas/Ratios/Opening.lean), [Drift](WittCarryAtlas/Ratios/Drift.lean), [Endpoint](WittCarryAtlas/Ratios/Endpoint.lean), [Factor](WittCarryAtlas/Ratios/Factor.lean), [PrefixWindow](WittCarryAtlas/Ratios/PrefixWindow.lean), [Repetition](WittCarryAtlas/Ratios/Repetition.lean) | Proved |
 | 10.1c | 10.1b and 06.3 | [Fork](WittCarryAtlas/Ratios/Fork.lean), [Bridge](WittCarryAtlas/Ratios/Bridge.lean), [Right](WittCarryAtlas/Ratios/Right.lean), [Blocks](WittCarryAtlas/Ratios/Blocks.lean) | Proved |
+| 10.1d | 10.1a, 10.1c and mathlib limits | [Families](WittCarryAtlas/Ratios/Families.lean) | Proved |
 
 ## Scope and interpretation
 
@@ -3552,14 +3553,27 @@ The literal suffixes after 0(10)^k are 1101011, 110101, 1222011 and 122201. For 
 | Blocks | `WittCarryAtlas.Ratios.Admissible.FG` | Exact G threshold and reciprocal relation. | `Admissible.blockF`, `Admissible.blockG` | Proved |
 | Blocks | `WittCarryAtlas.Ratios.Admissible.ED` | Reciprocal relation for the right pair. | `Admissible.blockE`, `Admissible.blockD` | Proved |
 
+### 10.1d · Infinite applications
+
+From 121, a single F or E block gives depth 324·2^k and second order 576·2^k−144 or 648·2^k−72 respectively for k ≥ 1. After n repetitions of F₁ the exact pair is (6·108^n, 8·108^n + 4·36^n), including n = 0. The rational ratio 4/3 + 2/3^(n+1) tends to 4/3. These are order statements independent of the proposed common-series identities.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Families | `WittCarryAtlas.Ratios.seed_blocks` | Exact unreduced single F and E pairs. | `seed_admissible`, `Admissible.blockF`, `Admissible.blockE` | Proved |
+| Families | `WittCarryAtlas.Ratios.family` | Iterate F₁ from the seed. | `F` | Proved |
+| Families | `WittCarryAtlas.Ratios.family_orders` | Exact powers and continued admissibility. | `Admissible.blockF`, `Interior.admitBlock` | Proved |
+| Families | `WittCarryAtlas.Ratios.ratio` | Rational second order divided by first order. | `depth`, `secondDepth` | Proved |
+| Families | `WittCarryAtlas.Ratios.family_ratio` | Exact rational expression. | `family_orders` | Proved |
+| Families | `WittCarryAtlas.Ratios.family_limit` | Convergence in the order topology on the rationals. | `family_ratio`, `tendsto_pow_atTop_nhds_zero_of_lt_one` | Proved |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2122 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1358 public theorems and 350 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2367 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1362 public theorems and 352 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -10893,4 +10907,25 @@ WittCarryAtlas.Ratios.Admissible.ED {w : List (ZMod 3)} {k : ℕ} (hw : WittCarr
       WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.D w k) =
     3 * WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E w k) *
       WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.D w k)
+
+WittCarryAtlas.Ratios.seed_blocks {k : ℕ} (hk : 1 ≤ k) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.F WittCarryAtlas.Ratios.seed k) = 324 * 2 ^ k ∧
+    WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.F WittCarryAtlas.Ratios.seed k) = 576 * 2 ^ k - 144 ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.E WittCarryAtlas.Ratios.seed k) = 324 * 2 ^ k ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.E WittCarryAtlas.Ratios.seed k) = 648 * 2 ^ k - 72
+
+WittCarryAtlas.Ratios.family : ℕ → List (ZMod 3)
+
+WittCarryAtlas.Ratios.family_orders (n : ℕ) :
+  WittCarryAtlas.Ratios.Admissible (WittCarryAtlas.Ratios.family n) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.family n) = 6 * 108 ^ n ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.family n) = 8 * 108 ^ n + 4 * 36 ^ n
+
+WittCarryAtlas.Ratios.ratio (w : List (ZMod 3)) : ℚ
+
+WittCarryAtlas.Ratios.family_ratio (n : ℕ) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.family n) = 4 / 3 + 2 / 3 ^ (n + 1)
+
+WittCarryAtlas.Ratios.family_limit :
+  Filter.Tendsto (fun n => WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.family n)) Filter.atTop (nhds (4 / 3))
 ```
