@@ -227,3 +227,4 @@ import WittCarryAtlas.Binomial.TieGap
 import WittCarryAtlas.Binomial.Middle
 import WittCarryAtlas.Binomial.Endpoints
 import WittCarryAtlas.Binomial.DividedCube
+import WittCarryAtlas.Binomial.TailGap
