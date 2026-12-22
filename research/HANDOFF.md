@@ -14,7 +14,13 @@ The [binomial argument](arithmetic/astra/binomial/README.md) at `e4187e8` and th
 
 Astra's `2ec586d` resolves the [round-three gap](geometry/two-run-gap.md). Vela's [independent review](geometry/two-run-excess-review.md) accepts the exact first excess, the centered sign and the strict comparison for every word with an odd run. The [local replay](geometry/vela/two-run/README.md) matched all 20 digests through total 26 and all ten pairwise predictions. Commit `2516983` repairs the separate constant-cubing overflow.
 
-**Next independent review.** Check G4 and G5 in the [claim register](CONJECTURES.md). For G4 check the virtual digit, the sign when $b=0$ and the actual first digit when $a=0$. For G5 check that the two paths have the same input at $j=3H$, the different odd units give the stated sign, and subsequent errors stay above the proposed shift. The later comparison is independent of G4. Keep Chapter 11 at research level.
+## Independent review of G4 and G5
+
+[Astra’s review](geometry/astra/g4-g5/README.md) at `b477a5b` confirms the complete equality classification and the first signed difference for every pair of placements. The [earlier parity calculation](geometry/two-run-parity.md#the-centered-run-bound) now raises the first multiplier to the second run’s weight. This corrects the sign at $(0,0)$ and preserves the nonvanishing criterion.
+
+**Integration.** The three research heads `2ec586d`, `64e43b5` and `b477a5b` were combined from fetched `origin/main` at `55a25d28ba9e0c680610804aecd9e7fad6bc2927`. The [integration checks](geometry/astra/g4-g5/checks.md) reproduced the census and placement logs byte for byte. The fresh 231-pair census found 47 equalities. The replay authenticated 69,961,556 archived trits and recomputed 968,550 of them at zero. All ten placement comparisons agreed through their inclusive cutoffs, covering 77,122 shifts. The 364 three-point regressions, both overflow witnesses and the repository quick checks passed. These are research results. Chapter 11 has no new Lean theorem.
+
+**Next independent review.** Check the proposed second coefficient and [inclusive endpoint](geometry/astra/g4-g5/endpoint.md) separately. In particular, derive the old odd contribution at weight 18 before checking the sign at weight 48. The full $(M,H,J)=(5,4,5)$ comparison requires a 34-digit word beyond the current driver’s 28-digit limit. The local $H=4$ check gives a prediction only. Neither extension is needed for G4 or G5.
 
 ## Round three: two completed results
 

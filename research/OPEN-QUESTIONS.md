@@ -17,7 +17,7 @@ The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. Th
 
 ## Next comparisons
 
-- **Geometry** — Independently review the [two-run criterion and first placement differences](geometry/two-run-excess-review.md). For $1^a2\,1^b2\,1^c2$, which length parities permit equal multiplicities? Include empty runs.
+- **Geometry** — Review the [second term](geometry/astra/g4-g5/README.md) and [inclusive endpoint](geometry/astra/g4-g5/endpoint.md). Can an independent method compare $(M,H,J)=(5,4,5)$ through the full endpoint? For $1^a2\,1^b2\,1^c2$, which length parities permit equal multiplicities? Include empty runs.
 - **Frobenius** — How do the fixed-point orders of $C-A^3$ and $B-A^3$ differ on the same family? Record which coordinate is being compared.
 - **Missing powers** — Can reachability impose additional conditions on the Taylor coefficients of $\bar A$ at $z=1$? Reflection alone allows arbitrary orders there.
 - **Arithmetic** — How much of the limiting function suffices to recover each ternary digit of the index? Is there a finite-word operation realizing addition of the recovered parameters?

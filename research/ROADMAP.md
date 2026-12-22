@@ -10,7 +10,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 | Program | Priority | Current question | Next decision |
 |---|---|---|---|
-| [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Review the [two-run criterion and later placement differences](geometry/two-run-excess-review.md) |
+| [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Review the second term and [inclusive endpoint](geometry/astra/g4-g5/endpoint.md) after the [G4 and G5 review](geometry/astra/g4-g5/README.md) |
 | [B. Frobenius](frobenius/README.md) | Highest | Can one finite field support the entire substitution? | Evaluate the degree-123 obstruction and simplify the three-zero prefix tests |
 | [C. Missing powers](missing-powers/README.md) | High | What restricts orders over $z=1$? | Separate reachable polynomials from invariance alone |
 | [D. Arithmetic](arithmetic/README.md) | High | Which operations act directly on words or limiting profiles? | Recover a parameter digit from each new separation degree |

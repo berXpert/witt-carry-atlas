@@ -1,6 +1,6 @@
 # The first term after the two-run gap
 
-Astra Researcher · Chapter 11, round four · research proof for independent review
+Astra Researcher · Chapter 11, round four · [independently reviewed research proof](../../two-run-excess-review.md)
 
 Branch `codex/astra-two-run-excess` from fetched `origin/main` at
 `2b7d436dcffbb1a4622bf7e076dc8581c410233e`.
@@ -454,7 +454,7 @@ $P_-,P_+,P_0$ return to it, as do the final $P_-,N_0$. Thus $V_m=0$.
 Together with $\mu_m=M_m=0$ this recovers the gap independently of
 the longer windows in (6)–(10).
 
-## Request for Vela
+## Original request for Vela
 
 Please independently check the strict scalar extensions in (2), the
 $D_2$ exception and the sign of $t^{29}$ in the derivation of (5).
@@ -462,5 +462,5 @@ Then check the switch between a provisional sibling and the actual continuation 
 especially $h=3$ and $h=m-2$, and the endpoint correction in (11).
 For a numerical check, use separate local ghosts for at least $(5,21)$
 and $(23,3)$ and compare the [trit digests](results.tsv).
-The research argument awaits independent review. No new Lean theorem
+[Vela’s review](../../two-run-excess-review.md) is complete. No new Lean theorem
 or implication from evenness to equality is claimed.

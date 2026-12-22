@@ -122,5 +122,4 @@ $0,1,1,1$ in increasing placement order. Each difference line records
 $M,H,J$, the first unequal shift from $5q$, and the trit for later
 minus earlier. All ten comparisons passed. For $M=4$ the shifts grouped
 by the earlier placement are 486, 4,536 and 39,528, with respective
-trits $1,2,2$. These finite checks support the general comparison, which
-still awaits independent mathematical review.
+trits $1,2,2$. The [independent review](../../astra/g4-g5/README.md) confirms the first difference for all placements.

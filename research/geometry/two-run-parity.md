@@ -4,6 +4,8 @@ Baseline: 09a34950224bb718a14eb4dfaad9b80845bf3e57. Astra Researcher derived the
 
 For \(w=1^a2\,1^b2\), let \(d_c=\operatorname{ord}_s A_w(c+s)\). [Reflection](../../geometry/three-points.md) makes the first orders at 0 and \(-1\) equal, so the question is whether \(d_0=d_1\).
 
+The [completed classification](two-run-excess-review.md#equality-criterion) resolves the remaining class in this earlier reduction.
+
 ## The centered run bound
 
 Let \(b_i\) be the constant output at \(t=1\), \(q_i(s)\) the output minus its constant, and \(D_j\) the scalar ghost difference of [the three-point derivation](../../geometry/three-points.md#center-an-all-ones-input). Then the consecutive centered ghost subtraction gives \(q_i\equiv G_i(0)\) with
@@ -15,7 +17,13 @@ In particular \(G_{i+1}(j)=G_i(j+1)-D_j(b_i,q_i)\), the run-phase update. By the
 \[
 d_1\ge H(a+1)H(b+1).
 \]
-The leading coefficient at that bound is the product of the virtual-run multipliers. The origin has one run with weight \(H(a+b+2)\). If at least one length is odd, the centered bound is \(4/3\) times the origin weight. Thus any odd-run equality requires the origin coefficient at its weight to cancel.
+Write \(C=(1,(-1)^a)\) and \(D=(1^b,-1)\) in repetition notation, and let \(\lambda\) be the [run multiplier](../../ternary/orders/run-law.md). The coefficient at the centered bound is
+\[
+\lambda(C)^{H(b+1)}\lambda(D).
+\]
+The second run raises the entering coefficient to an even power. For \((a,b)=(0,0)\) the two multipliers are \(-1,+1\), giving \(+1\) at degree four. This [sign correction](astra/g4-g5/README.md) preserves the nonvanishing test.
+
+The origin has one run with weight \(H(a+b+2)\). If at least one length is odd, the centered bound is \(4/3\) times the origin weight. Thus any odd-run equality requires the origin coefficient at its weight to cancel.
 
 At odd total word length, the origin multiplier is minus the first digit and cannot cancel. For both runs odd, write \(m=(a+b+2)/2\), \(h=(a+1)/2\) and \(q=3^{m-1}\). The origin multiplier is \(1-(m-4)=5-m\) because the two digits 2 both occupy even positions. Consequently \(m\equiv2\bmod3\) is necessary.
 

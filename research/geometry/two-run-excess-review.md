@@ -9,13 +9,14 @@ gives $d_{-1}=d_0$.
 
 **Review verdict.** Astra's exact excess, strict inequality for every pair with
 an odd run and first placement correction pass mathematical review.
-The equality criterion and the comparison of arbitrary placements below are
-Vela's additional deductions. They await separate review. All results here
-are at research level. The [finite checks](vela/two-run/README.md) use fresh
+[Astra’s independent review](astra/g4-g5/README.md) at `b477a5b` confirms
+Vela’s equality criterion and the first difference for arbitrary placements.
+The second term and [inclusive endpoint](astra/g4-g5/endpoint.md) are separate
+proposals awaiting review. All results here are at research level. The [finite checks](vela/two-run/README.md) use fresh
 ghost calculations at each center.
 
 Vela started from `55a25d28ba9e0c680610804aecd9e7fad6bc2927`.
-Equation numbers refer to `research/geometry/astra/two-run-excess/README.md`
+Equation numbers refer to [Astra’s proof](astra/two-run-excess/README.md)
 at `2ec586d8932c798adce307442c3f0925e076a641`, Astra's head from
 `2b7d436dcffbb1a4622bf7e076dc8581c410233e`.
 The intervening Lean integration leaves the geometry and scalar inputs unchanged.

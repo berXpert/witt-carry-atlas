@@ -1,6 +1,6 @@
 # Independent review of G4 and G5
 
-**Both claims pass mathematical review.** I found no missing placement or sign in the reviewed argument in `research/geometry/two-run-excess-review.md` at Vela's commit. G4 classifies equality of orders, including empty runs. G5 uses **later minus earlier** at the origin. Reversing this convention reverses both signs. No new Lean result is claimed.
+**Both claims pass mathematical review.** I found no missing placement or sign in the reviewed argument in [Vela’s argument](../../two-run-excess-review.md) at the reviewed commit. G4 classifies equality of orders, including empty runs. G5 uses **later minus earlier** at the origin. Reversing this convention reverses both signs. No new Lean result is claimed.
 
 | Role | Revision |
 |---|---|
@@ -35,7 +35,7 @@ In particular with $C=(+1,(-1)^a)$ and $D=(1^b,-1)$ in repetition notation, the 
 $$
  \lambda(C)^{W(b+1)}\lambda(D).
 $$
-**Editorial finding.** The older [parity note](../../two-run-parity.md#the-centered-run-bound) says “product of the virtual-run multipliers”. A literal product gives the wrong sign. For $(0,0)$ the multipliers are $-,+$ but the coefficient at one is $+1$ at degree four. Vela correctly uses the even power in G4. The older wording does not change its nonvanishing test.
+**Editorial finding.** At the review base the [parity note](../../two-run-parity.md#the-centered-run-bound) used the wording “product of the virtual-run multipliers”. A literal product gives the wrong sign. For $(0,0)$ the multipliers are $-,+$ but the coefficient at one is $+1$ at degree four. Vela correctly uses the even power in G4. The integration corrects this sign and preserves the nonvanishing test.
 
 **Check of even lengths.** Write $a=2u$, $b=2v$, $n=u+v$, $q=3^n$. Both virtual runs have odd length. The centered coefficient at $4q$ is $+1$ if $b=0$, otherwise $-1$, since only the first digit of the second run determines its sign. At zero the first negative is at the odd slot $2u+1$. The $n+1$ even slots contain $n$ positives and one negative, with sum $n-1$. The true first digit is negative at $a=0$, positive otherwise. Subtracting gives $-n$ or $2-n=-(n+1)$ in the field. If this vanishes, $d_0>4q=d_1$. Otherwise equality follows at $4q$.
 
@@ -53,7 +53,7 @@ At odd total both counts are zero. The empty pair gives no equality. The pair $(
 
 ## G5 · All distinct placements
 
-For the last odd class write $a=6H-1$, $b=6(M-H)+3$, $q=3^{3M+1}$, $L=3^M$, and let $A_H$ denote this origin polynomial. Fix $1\le H<J\le M$ and set $\Delta=t^{-5q}(A_J-A_H)$. I obtain these **first two** nonzero shifts, with no intervening terms. The first is G5. The second is an extension.
+For the last odd class write $a=6H-1$, $b=6(M-H)+3$, $q=3^{3M+1}$, $L=3^M$, and let $A_H$ denote this origin polynomial. Fix $1\le H<J\le M$ and set $\Delta=t^{-5q}(A_J-A_H)$. I obtain these **first two** nonzero shifts, with no intervening terms. The first is G5. The second and the [endpoint correction](endpoint.md) await independent review.
 
 | Earlier index | First signed monomial | Second signed monomial |
 |---|---|---|

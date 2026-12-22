@@ -1,5 +1,7 @@
 # The gap through \(5q\) in the remaining two-run class
 
+The [exact excess](astra/two-run-excess/README.md) and [equality classification](two-run-excess-review.md#equality-criterion) now settle the question left open at this checkpoint.
+
 Start from the [round-two review](two-run-parity.md). Let \(a\equiv5,\ b\equiv3\pmod6\), \(m=(a+b+2)/2\), \(h=(a+1)/2\), \(q=3^{m-1}\). Thus \(h\equiv0\), \(m\equiv2\bmod3\). At the origin the first order in this class satisfies **\(d_0>5q\)**. This is a research proof, not a Lean theorem. The inequality alone does not decide whether \(d_0=d_1=16q/3\).
 
 ## Track both parities of prefix

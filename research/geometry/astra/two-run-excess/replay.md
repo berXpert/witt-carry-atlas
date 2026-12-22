@@ -231,5 +231,4 @@ With no arguments, `check.py` runs just the scalar and schoolbook seed
 checks. With a driver, omitting `--large` skips the four total-26
 profile checks. `replay.py` accepts `--shell 8`, `14`, `20` or `26`
 to run just one shell. The time column is omitted in the comparison.
-These are local computational checks by Astra. Independent review
-of the new research proof and the new shell remains open.
+These are local computational checks by Astra. Vela later [reviewed the proof](../../two-run-excess-review.md) and [reproduced every row](../../vela/two-run/README.md).
