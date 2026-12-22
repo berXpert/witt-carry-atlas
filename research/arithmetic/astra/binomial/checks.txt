@@ -1,0 +1,10 @@
+lengths 0..6, inclusive cap 256, empty identity and 1092 nonempty power tests
+121 (6, 12, -1, -1) J 2
+122 (6, 12, -1, -1) J 3
+10220011 (63, 72, -1, -1) J 1
+10220022 (63, 72, -1, 1) J 1
+double repeats on 316 stems, 1264 tests, 132 strict predictions, maximum inclusive cap 1080
+endpoint, finish and tail tests 108 maximum inclusive cap 10701
+10220011 8/7 63 72 J 1 order 505 inclusive cap 73
+10220011011011 8/7 1134 1296 J 9 order 9081 inclusive cap 1305
+10220011011011011011 8/7 20412 23328 J 81 order 163377 inclusive cap 23409
