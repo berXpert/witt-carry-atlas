@@ -1,0 +1,8 @@
+k=8. Real terms split by denominator: 41 26
+First exponents by denominator through degree 123: 1 5/3 19/9 289/27 6931/81
+k=11 gives identical seed coefficients through 15
+Basis half-grid contacts [(0, 0, 0, (1, 0)), (0, 2, 6, (0, 1)), (1, 1, 4, (2, 0)), (1, 2, 8, (1, 0)), (2, 1, 6, (0, 1)), (2, 2, 8, (1, 0)), (2, 2, 10, (1, 1))]
+d = 0 - i, Newton lower bounds 3 5 11 29 74 140 residue (1, 0)
+d = 1 - i, Newton lower bounds 3 5 11 29 74 140 residue (1, 0)
+d = 2 - i, Newton lower bounds 3 5 11 29 74 140 residue (2, 0)
+Other three branches follow by coefficient conjugation.

@@ -4,6 +4,8 @@
 
 **Research derivation, conditional on the two signed word comparisons.** Started from [e6fa20a](https://github.com/berXpert/witt-carry-atlas/commit/e6fa20a947da1c68bca9c00f78e3392194075f98). The formal series calculations below use the stated comparisons and two finite starting expansions. Independent review is pending. No Lean result is claimed.
 
+**Follow-up.** The [Hahn study](hahn.md) resolves the substitution question left open in Section 5 and records the remaining coefficient-field question.
+
 ## The result in one example
 
 At $k=5\to8$ the adjacent family has a positive ninth power before rescaling. Remove its linear prediction and divide the remainder by the input profile. Below relative degree $25/2$ the quotient is exactly

@@ -7,12 +7,12 @@
 The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. The [signed correction](frobenius/next-coefficients.md) identifies the first linear error, and Astra's degree-54 seed removes the need for the larger seed to prove the leading law.
 
 1. The [third rate](frobenius/unit-elimination.md) explains the first obstruction to a Pascal shortcut. Can the full $15q$ comparison use a short digit formula without reconstructing the all-ones information? The [calibrated conjugacy](frobenius/conjugacy.md) relates the limiting profiles. Can one derive the adjacent seed from the original one using the word equations?
-2. [Two changes](frobenius/astra/two-perturbations/README.md) give at most $6q$. For three zero output constants (ordered changes 200), does the [adjacent 20 return](frobenius/adjacent-sign.md) still apply at weight five? What determines the sign?
+2. [Three zero output constants](frobenius/astra/three-zeros/README.md) retain the $137/27$ return with both signs. Can the two remaining capped prefix tests be replaced by position and digit formulas?
 3. Do the odd-prefix and double-zero families agree beyond the leading term after the index shift and cubing?
 
 ## After extracting the signed operators
 
-- The [forced substitution series](frobenius/conjugacy.md) accumulates at degree two. In a Hahn series field over $\mathbb F_9$, which of the three boundary choices $-1+\lambda\iota$ extend, and is a larger coefficient field needed?
+- The [Hahn lift](frobenius/hahn.md) over $\mathbb F_{729}$ reaches every degree below 123. What is the Artin–Schreier residue at 123 on each branch? Does a fixed finite field suffice for every degree?
 - Can an independent calculation at $k=14$ check the [two forecast coefficients and streams](frobenius/conjugacy-forecast.txt)? Record the strict endpoints and the first disagreement if one occurs.
 
 ## Next comparisons

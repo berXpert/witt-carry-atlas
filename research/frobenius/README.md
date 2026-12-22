@@ -24,6 +24,8 @@ Use the [reproduction instructions](two-rates.md#5-finite-checks-and-a-falsifiab
 - [Single changes](single-change.md) classifies replacing one of the initial ones by 0 or 2. All 112 cases through $k=7$ agreed.
 - [Astra's pair classification](astra/two-perturbations/README.md) gives the sharp order range for two substitutions. The [adjacent 20 comparison](adjacent-sign.md) derives the positive ninth power, alternating Pascal coefficients and a digit calculation of the exceptional return.
 - [The two Frobenius actions over $\mathbb F_9$](conjugacy.md) recovers both signed operators from one adjacent-word correction. It gives a calibrated conjugacy of the limits, exact finite discrepancies and a connection to an Artin–Schreier equation. See the [direct checks](conjugacy-results.txt) and the [forecast for both families](conjugacy-forecast.txt).
+- [Astra's three-zero classification](astra/three-zeros/README.md) sharpens the pilot ceiling to $466/81$ and obtains both signs at the weight-five return. See the [proof](astra/three-zeros/proof.md) and [checks](astra/three-zeros/checks.txt).
+- [Hahn substitution](hahn.md) gives a common change of variable over the algebraic closure. The exact $\mathbb F_9$ obstruction is at degree 15. See the [integer checker](hahn.py) and [log](hahn-results.txt).
 - [Reproduction](next-coefficients.md#reproduction) covers the forecast and the enlarged 32,805-position comparison.
 
 The new results are research proofs awaiting review. No centered results here have been verified in Lean.
