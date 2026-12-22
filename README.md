@@ -12,6 +12,14 @@ For positive integers $a\ge b$, the conclusion is $b\,e(w)=a\,d(w)$. The scale m
 
 The proof combines [block transformations](lean/STATUS.md#milestone-101-results), [arithmetic descent with certified finite coverage](lean/STATUS.md#milestone-102-results) and [interpretation and finishing rules](lean/STATUS.md#milestone-103-results). The [Python constructor](ratios/rational/witt.py) is an independent implementation.
 
+### Prescribing cancellation
+
+For coprime $a\ge b>0$, fix either sign $\lambda$ and any $H>0$. [Lean proves](lean/WittCarryAtlas/Binomial/Prescribed.lean) that some nonempty word realizes $be=ad$ and
+$$
+ad+H\le \operatorname{ord}_t(B^b-\lambda A^a)<\infty .
+$$
+The scale can grow. For example, [appending `011011` repeatedly](lean/WittCarryAtlas/Binomial/Families.lean) to `10220011` multiplies the orders by 18 and the extra cancellation by 9 at each step. [Exact identities](lean/WittCarryAtlas/Binomial/Identity.lean) occur only on the empty word.
+
 ## Try the first example
 
 **Start with 8/7.** The ternary word `10220011` gives the pair $(d,e)=(63,72)$. Its ratio is $72/63=8/7$. [Lean proves](lean/STATUS.md#milestone-082-results) that 9 is the smallest possible multiplier of $(7,8)$ across words of every length. What determines the scale at which the pair first appears?

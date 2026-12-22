@@ -221,5 +221,15 @@ import WittCarryAtlas.Binomial.Return
 import WittCarryAtlas.Binomial.Iterate
 import WittCarryAtlas.Binomial.Seed
 import WittCarryAtlas.Binomial.Families
+import WittCarryAtlas.Binomial.SafeProgram
+import WittCarryAtlas.Binomial.Jets
+import WittCarryAtlas.Binomial.TieGap
+import WittCarryAtlas.Binomial.Middle
+import WittCarryAtlas.Binomial.Endpoints
+import WittCarryAtlas.Binomial.DividedCube
+import WittCarryAtlas.Binomial.TailGap
+import WittCarryAtlas.Binomial.HighGap
+import WittCarryAtlas.Binomial.SignedGap
+import WittCarryAtlas.Binomial.Prescribed
 import WittCarryAtlas.Binomial.IdentityValues
 import WittCarryAtlas.Binomial.Identity

@@ -1,5 +1,9 @@
 # Verification status
 
+**[Milestone 12.3 is proved](#milestone-123-results).** At any reduced rational slope $a/b\ge1$, [prescribed_orders](WittCarryAtlas/Binomial/Prescribed.lean) gives finite residual order at least $ad+H$ for any prescribed nonzero sign and positive $H$. The construction permits an independent minimum depth.
+
+**[Milestone 12.4 is proved](#milestone-124-results).** Exact signed power identities with positive second exponent occur only on the empty word. The proof uses point evaluations and root multiplicities independently of 12.3.
+
 **[Milestone 12.2 is proved](#milestone-122-results).** The six-digit return
 preserves the open band on safe unit endings. Arbitrary signed iterations
 give growing individual gaps and exact excesses in the strict regime.
@@ -258,6 +262,11 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 12.2b | 12.1b, 12.2a | [Return](WittCarryAtlas/Binomial/Return.lean) | Proved for Witt words |
 | 12.2c | 12.1c–d, 12.2b | [Iterate](WittCarryAtlas/Binomial/Iterate.lean) | Proved for Witt words |
 | 12.2d | 04b–c, 08.2, 12.2c | [Seed](WittCarryAtlas/Binomial/Seed.lean), [Families](WittCarryAtlas/Binomial/Families.lean) | Proved for Witt words |
+| 12.3a | 10.3, 12.2 | [SafeProgram](WittCarryAtlas/Binomial/SafeProgram.lean) | Proved for Witt words |
+| 12.3b | 12.3a | [Jets](WittCarryAtlas/Binomial/Jets.lean), [TieGap](WittCarryAtlas/Binomial/TieGap.lean), [Middle](WittCarryAtlas/Binomial/Middle.lean), [Endpoints](WittCarryAtlas/Binomial/Endpoints.lean), [DividedCube](WittCarryAtlas/Binomial/DividedCube.lean) | Proved for Witt words |
+| 12.3c | 12.3b | [TailGap](WittCarryAtlas/Binomial/TailGap.lean), [HighGap](WittCarryAtlas/Binomial/HighGap.lean), [SignedGap](WittCarryAtlas/Binomial/SignedGap.lean) | Proved for Witt words |
+| 12.3d | 04f, 12.3c | [Prescribed](WittCarryAtlas/Binomial/Prescribed.lean) | Proved for Witt words |
+| 12.4 | 04f, 05.3, 12.1d | [IdentityValues](WittCarryAtlas/Binomial/IdentityValues.lean), [Identity](WittCarryAtlas/Binomial/Identity.lean) | Proved for Witt words |
 
 ## Scope and interpretation
 
@@ -4054,7 +4063,108 @@ No new ghost table is used. The earlier witnesses supply orders and leading coef
 | Families | `WittCarryAtlas.Binomial.family_plus` | All n ≥ 0. Both signs are negative and B⁷+A⁸ has order 504·18ⁿ+9ⁿ. | `seed_turns`, `word_order` | Proved for Witt words |
 | Families | `WittCarryAtlas.Binomial.family_minus` | All m = n+1 ≥ 1. Replace the final 011 by 022. Signs are (−1,1) and B⁷−A⁸ has order 504·18ᵐ+9ᵐ. | `seed_turns`, `Band.last_signs`, `word_order` | Proved for Witt words |
 
-**Interface for 12.3.** Supply a safe unit-ending seed in the strict band, two desired leading signs and two natural lower bounds to `Band.deep`. Its output includes the cross-product equality and separate unit windows via `Gap`. The construction of seeds on all interior rational slopes, finishing rules at and above the endpoints, and the general finite-order assertion remain open. No global safety assumption enters these results.
+**Interface for 12.3.** Supply a safe unit-ending seed in the strict band, two desired leading signs and two natural lower bounds to `Band.deep`. Its output includes the cross-product equality and separate unit windows via `Gap`. The safe seeds, finishing rules and finite-order assertion are proved in [12.3](#milestone-123-results). No global safety assumption enters these results.
+
+## Milestone 12.3 results
+
+[Binomial §§2, 4 and 5](../research/arithmetic/astra/binomial/README.md), base `112eabd944c3e0ea41637e9ec197e55cb86e51ab` on `codex/lean-12-3`. D7 prescribes a nonzero sign and a positive **lower bound** for the excess at every reduced slope a/b ≥ 1. The witness has finite positive orders and a nonzero residual. Both depth and individual gaps can be made arbitrarily large. Exact attainment of every excess, minimum scales and uniform control of the excess divided by depth remain separate questions.
+
+### 12.3a · Safe programs
+
+Only constructed prefixes need safety. The prefix repetitions preserve the strict lower inequality. On the left arm, the zero at (6M,6M) has new depth τ < 8M, strictly below 9M. At the final zero the two arms have first depths 2τ or 10M+τ, both below the second depth 18M. For 1 < r ≤ 4/3 use a central seed at 2/r and one more 011. This includes the endpoint 4/3.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| SafeProgram | `WittCarryAtlas.Binomial.safe_interpret` | Every legal arithmetic program starting at 121 gives a safe word. | `interpret_legal`, `Range.next`, `Wing.pair`, `Wing.left`, `Wing.right` | Proved for Witt words |
+| SafeProgram | `WittCarryAtlas.Binomial.safe_band` | Each rational r strictly between 1 and 2 occurs in the band. | `Descent.program_exists`, `safe_interpret`, `pair_ratio` | Proved for Witt words |
+| SafeProgram | `WittCarryAtlas.Binomial.interior_gap` | Any band slope, any two nonzero signs, independent depth and gap minima. | `safe_band`, `Band.deep` | Proved for Witt words |
+
+### 12.3b · Precision and endpoints
+
+A relative window of length h at degree n compares coefficients at all indices below n+h. A zero scalar means vanishing throughout that window. The jet operations are polynomial results. The conversion back to signed word data uses a strictly positive gap and nonzero signs.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Jets | `WittCarryAtlas.Binomial.Jet` | Agreement with αXⁿ below n+h. | `Van` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.jet_iff` | Given First at n with sign α, equivalent to the unit agreeing with 1 below h. | `normalize`, `strip_iff` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.first` | Nonzero scalar and positive gap determine the leading term. | `First.congr` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.van` | Every jet at n vanishes below n. | `Van.perturb` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.cut` | Shorten the gap. | `Van.cut` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.transfer` | Preserve a jet under perturbation vanishing below n+h. | `Van.trans` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.add` | Common order and gap, add coefficients. | `Van.add` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.sub` | Common order and gap, subtract coefficients. | `Van.sub` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.scale` | Scale the leading term by any field element. | `Van.left` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.mul` | Add orders and multiply signs at a common gap. | `Van.mul` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.sq` | Square a nonzero sign and double the order. | `Jet.mul`, `unit_sq` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.cube` | Triple the order and gap, preserve the coefficient. | `Van.cube` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.third` | Cube retaining the original gap. | `Jet.cube` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Jet.zero` | An order bound covering the full window gives coefficient zero. | `Van.cut` | Proved for polynomials |
+| Jets | `WittCarryAtlas.Binomial.Gap.jets` | Read both signed monomial windows from the common gap. | `jet_iff` | Proved for Witt words |
+| Jets | `WittCarryAtlas.Binomial.jet_pair` | Read both orders, signs and common gap from two jets with positive gap and nonzero signs. | `Jet.first`, `jet_iff` | Proved for Witt words |
+| Jets | `WittCarryAtlas.Binomial.low_ne` | The first sign is nonzero. | `depth_first` | Proved for Witt words |
+| Jets | `WittCarryAtlas.Binomial.high_ne` | The second sign is nonzero. | `second_first` | Proved for Witt words |
+| Jets | `WittCarryAtlas.Binomial.Rich` | A slope and two signs realized for all depth minima and positive gap minima. | `ratio`, `Gap` | Proved for Witt words |
+
+At the tie append −β and then 1. The first response after those two units agrees with A³ below 4d, the second with the cube of the intermediate first response below 8d. Starting from 1 gives the lower bound 2·3ⁿ after n+1 steps. The stronger 3ⁿ⁺¹ already fails at 121. Indeed the verified excess 2 at 121 precludes common gap 3 by the residual window below.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TieGap | `WittCarryAtlas.Binomial.Tie` | Safe unit ending with e = 2d. | `Safe`, `unitEnd` | Proved for Witt words |
+| TieGap | `WittCarryAtlas.Binomial.flipTie` | Append the opposite of the second sign and then 1. | `secondSign` | Proved for Witt words |
+| TieGap | `WittCarryAtlas.Binomial.Tie.step` | At positive gap h the tie persists, d triples, α stays and β reverses, with gap min(3h,d). | `Safe.unit_cube`, `Jet.cube` | Proved for Witt words |
+| TieGap | `WittCarryAtlas.Binomial.tie_start` | The word 1 is a safe tie at d = 2 with β = 1. | `Examples.witness_1` | Proved for Witt words |
+| TieGap | `WittCarryAtlas.Binomial.tie_growth` | After n+1 steps depth is 6·3ⁿ and gap is at least 2·3ⁿ. | `Tie.step`, `tie_start` | Proved for Witt words |
+| TieGap | `WittCarryAtlas.Binomial.tie_gap` | Either second sign at the tie with independent depth and gap targets. | `tie_growth`, `Tie.step` | Proved for Witt words |
+| Middle | `WittCarryAtlas.Binomial.Band.inflate` | Scale both orders by a common integer at least h and retain the signs with gap at least h. | `Band.turns_gap`, `Band.last_signs` | Proved for Witt words |
+| Middle | `WittCarryAtlas.Binomial.wide_interior` | At any band slope and signs, demand margin h in d, e−d, 2d−e and also 5d−3e when positive. | `interior_gap`, `Band.inflate` | Proved for Witt words |
+| Middle | `WittCarryAtlas.Binomial.middle_step` | Given those two band-edge margins and positive gap h, 0ii1 yields (6d,9e,−i,β) at gap h. | `Band.block_windows`, `Safe.unit_cube` | Proved for Witt words |
+| Middle | `WittCarryAtlas.Binomial.middle_gap` | Every rational strictly between 2 and 3 with independent signs, depth and positive gap targets, safe and unit-ending. | `wide_interior`, `middle_step` | Proved for Witt words |
+| Endpoints | `WittCarryAtlas.Binomial.zero_jets` | Safe unit ending with 0 < h ≤ d, h ≤ e−d and gap h gives signed jets (d,3d,α,α) after zero. | `Safe.aux_window`, `B_append_zero` | Proved for Witt words |
+| Endpoints | `WittCarryAtlas.Binomial.endpoint_pair` | Safe unit ending, e ≥ 2d, B jet at 2d of coefficient c, positive gap h with 2h ≤ d. Block jets at 6d have coefficients c+c−i and −i. | `zero_jets`, `zero_windows`, `repeat_A`, `repeat_B` | Proved for Witt words |
+| Endpoints | `WittCarryAtlas.Binomial.tie_block` | At the positive-trigger tie with 2h ≤ d, 011 gives (6d,6d,1,−1), safe and unit-ending with gap h. | `endpoint_pair` | Proved for Witt words |
+| Endpoints | `WittCarryAtlas.Binomial.one_opposite` | At ratio 1 realize signs (1,−1) with arbitrary depth and gap minima. | `tie_gap`, `tie_block` | Proved for Witt words |
+| Endpoints | `WittCarryAtlas.Binomial.one_same` | At ratio 1 realize signs (1,1) from ratio 9/4. | `middle_gap`, `endpoint_pair` | Proved for Witt words |
+
+For the negative sign at three, take I = w01 and S = w011 from the positive-trigger tie. The degree-two ghost loses its head powers via normalized shifts and integral lift stability. The chosen lift of A(I)³ is exactly the expanded lift of A(I). Since B(S) agrees with A(I)³ below 8d and both start at 6d, the cubed lifts agree below 8d+2·6d already over the rationals. Subtracting the divided cube leaves the auxiliary coordinate through all indices strictly below 20d. The comparison includes degree 18d. Only additive agreement is used for rational ghosts.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| DividedCube | `WittCarryAtlas.Binomial.divided` | The rational cube of the integral coefficient lift divided by three. | `scaled`, `zeroLift` | Proved for polynomials |
+| DividedCube | `WittCarryAtlas.Binomial.error_aux` | Remove the two divided head powers from the second normalized ghost at any inclusive cutoff. | `normalized_shift`, `scaled_pow_congr` | Proved for Witt words |
+| DividedCube | `WittCarryAtlas.Binomial.divided_agree` | Vanishing below n and agreement below m > n imply agreement of divided cubes through any k < m+2n. | `power_change`, `coeff_zeroLift` | Proved for polynomials |
+| DividedCube | `WittCarryAtlas.Binomial.Tie.aux_twenty` | For a safe unit-ending tie with d(S) = 6d the auxiliary coordinate agrees with A(S)³ below 20d. | `Range.shift_one`, `delta_two_window`, `error_aux`, `divided_agree` | Proved for Witt words |
+| DividedCube | `WittCarryAtlas.Binomial.three_gap` | At ratio 3 realize either relative sign with simultaneous depth and gap bounds. | `zero_jets`, `tie_block`, `Tie.aux_twenty` | Proved for Witt words |
+
+### 12.3c · Higher slopes and assembly
+
+For the second zero take m = min(3e,5d), retaining both contributions at equality. The signed difference must survive. At 5/3 choose β = −α, giving coefficient α. At two the output coefficient is −α. For later zeros the higher row invariant uses the second depth **plus h**. This fixed extra window substitutes for any assumption of global safety along the tail.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| TailGap | `WittCarryAtlas.Binomial.WideTail` | A gap h ≤ d at e ≥ 3d with late higher rows at e+h. | `Gap`, `lateRows` | Proved for Witt words |
+| TailGap | `WittCarryAtlas.Binomial.WideTail.step` | For positive h a zero preserves the invariant, adds 2d to e and reverses β. | `error_aux`, `error_shift_low`, `B_append_zero` | Proved for Witt words |
+| TailGap | `WittCarryAtlas.Binomial.WideTail.iterate` | After g zeros the second order is e+2gd, second sign (−1)ᵍβ, first data unchanged and gap retained. | `WideTail.step` | Proved for Witt words |
+| TailGap | `WittCarryAtlas.Binomial.double_gap` | Safe unit ending with positive gap h ≤ min(d,e−d). At m retain B³ and the fifth-order term when present, omit terms only from m+h onward and require a nonzero signed difference. Obtain the tail invariant. | `zero_jets`, `zero_windows`, `low_rows`, `stateR.higher_low` | Proved for Witt words |
+| HighGap | `WittCarryAtlas.Binomial.WideTail.ratio` | A tail of g zeros adds 2g to the ratio. | `WideTail.iterate` | Proved for Witt words |
+| HighGap | `WittCarryAtlas.Binomial.five_gap` | Either relative sign at 5 with tail invariant and arbitrary depth and positive gap targets. | `wide_interior`, `tie_gap`, `double_gap` | Proved for Witt words |
+| HighGap | `WittCarryAtlas.Binomial.odd_gap` | Either relative sign at 3+2g for all g, with independent depth and positive gap targets. | `three_gap`, `five_gap`, `WideTail.iterate` | Proved for Witt words |
+| HighGap | `WittCarryAtlas.Binomial.upper_gap` | Independent nonzero signs at r+2g for 3 < r < 5. | `wide_interior`, `double_gap`, `WideTail.ratio` | Proved for Witt words |
+| SignedGap | `WittCarryAtlas.Binomial.choose_signs` | Coprime exponents and nonzero s give nonzero i,c with siᵃ = cᵇ, since one exponent is odd. | `Nat.eq_one_of_dvd_coprimes`, `unit_sq` | Proved for field signs |
+| SignedGap | `WittCarryAtlas.Binomial.signed_gap` | For 0 < b ≤ a coprime and prescribed nonzero s realize the tie and matching signs with any depth minimum and any positive common gap. | `choose_signs`, `interior_gap`, `middle_gap`, `tie_gap`, `one_same`, `one_opposite`, `odd_gap`, `upper_gap` | Proved for Witt words |
+
+### 12.3d · Finite signed cancellation
+
+Use the unhalved top degree M of A. The top degree of B is 3M+2. An identity forces M to divide 2b. Choosing depth at least 2b+1 therefore guarantees a nonzero residual independently of the classification in 12.4. The empty word has first degree at most two and is excluded by the same choice.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Prescribed | `WittCarryAtlas.Binomial.degree_dvd` | For a nonzero scalar, any residual identity forces the degree of A to divide 2b. | `A_top`, `B_top`, `natDegree_pow` | Proved for Witt words |
+| Prescribed | `WittCarryAtlas.Binomial.finite_of_deep` | For positive b, nonzero scalar and d > 2b the residual has finite order, with no tie or coprimality condition. | `degree_dvd`, `natTrailingDegree_le_natDegree` | Proved for Witt words |
+| Prescribed | `WittCarryAtlas.Binomial.Gap.residual_window` | The matching sign at a tie with gap h gives order at least ad+h. | `window_iff`, `geom_sum₂_mul` | Proved for Witt words |
+| Prescribed | `WittCarryAtlas.Binomial.prescribed_sign` | D7 with arbitrary depth lower bound, positive excess target, signed match, both unit gaps and finite order on a nonempty word. | `signed_gap`, `Gap.residual_window`, `finite_of_deep` | Proved for Witt words |
+| Prescribed | `WittCarryAtlas.Binomial.prescribed_orders` | For all coprime 0 < b ≤ a, nonzero prescribed sign and h > 0, a nonempty word has finite positive d,e with be = ad and ad+h ≤ o(Bᵇ−sAᵃ) < ∞. | `prescribed_sign`, `positive_orders` | Proved for Witt words |
+
+**Verification.** Proof commits `1a5cd26`, `89284c3`, `1eda8b0`, `f73d07f`, `bfd7e01`, `c688504`, `6e843a5`, `4595425` and `6b0c046`. On this branch the [standard checks](README.md#build-and-audit) passed with 2,415 Lake jobs and 2,035 audited public declarations. Only propext, Classical.choice and Quot.sound occur. The declaration map and regenerated signatures cover all entries. All preceding signatures are unchanged. The shortcut scan was clean. With Python 3.13.9 the quick suite, tripling, extended coverage, literal table comparison, scale nine and all 1,456 nonzero extensions passed. The [independent replay](../CHECKS.md#signed-binomial-cancellation) matched byte for byte. The 1,092 nonempty tests used inclusive cutoff 256, 1,264 returns on 316 stems included 132 strict cases through at most 1,080, and 108 endpoint and finishing tests reached at most 10,701. The three 8/7 examples used inclusive caps 73, 1,305 and 23,409. No new finite certificate was needed.
 
 ## Milestone 12.4 results
 
@@ -4075,8 +4185,8 @@ No new ghost table is used. The earlier witnesses supply orders and leading coef
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2405 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1558 public theorems and 420 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2417 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1613 public theorems and 426 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | [12.2 regression commands](README.md#build-and-audit) | Python 3.13.9 with assertions. Quick checks, tripling, extended coverage, literal comparison, scale nine and 1,456 nonzero extensions passed. |
 | [12.2 binomial replay](../CHECKS.md#signed-binomial-cancellation) | C++17/GMP and Python reproduced [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Inclusive degree 256 for lengths 0–6 with 1,092 nonempty tests (relative caps 32 and 96), 1,264 double repeats on 316 stems including 132 strict cases through at most 1,080, 108 finishing and endpoint cases through at most 10,701. The 8/7 examples used caps 73, 1,305 and 23,409 and relative caps 1, 9 and 81. Finite evidence only. |
@@ -4122,6 +4232,7 @@ No new ghost table is used. The earlier witnesses supply orders and leading coef
 | [10.3 numerical checks](../ratios/rational/word-ops.md#5-reproduction) in a disposable copy | The rational construction grid checked 12,177 targets. The word tests passed 3,528 constructor operations, 2,832 eligible short-input operations, 73 direct GMP words through order 26,784, 1,152 integer-tail rewrites, 17 fixed additions and 119 related-pair sums. The experiments also rejected an illegal G₁ and insufficient precision. |
 | Fixed-point cross-check using exact fractions | Forward order arithmetic for 10 repetitions at each E index 1–4 and F index 2–4 matched the factor 54·2^k. Both reciprocal square tests were negative at each index 1–100. These checks are independent of the all-index Lean proofs. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
+| Combined 12.3 and 12.4 | All 2,039 declarations match the source, audit, status map and generated signatures. All 1,982 signatures from integrated 12.4 and all 2,035 from the independent 12.3 branch are preserved. The six standard Python checks passed. |
 | 12.4 build, audit and signatures | `lake build` passed (2,407 jobs). `lake env lean Audit.lean` reported only `propext`, `Classical.choice` and `Quot.sound`. All 1,982 public declarations occur once in the audit and map. Generated `#check` signatures retained all 1,978 prior entries. The shortcut scan was clean. |
 | [12.4 regressions](README.md#build-and-audit) and [binomial replay](../CHECKS.md#signed-binomial-cancellation) | Python 3.13.9 passed quick checks, tripling, extended coverage, table comparison, scale nine and 1,456 nonzero extensions. The C++17/GMP replay matched [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Lengths 0–6 used inclusive cap 256 for the empty identity and 1,092 nonempty tests (relative caps 32 and 96). There were 1,264 returns on 316 stems (132 strict, cap ≤ 1,080), 108 endpoint and finishing tests (cap ≤ 10,701) and three 8/7 examples (caps 73, 1,305 and 23,409 with relative caps 1, 9 and 81). These finite checks supply no proof assumptions. |
 
@@ -12574,6 +12685,325 @@ WittCarryAtlas.Binomial.family_minus (n : ℕ) :
           WittCarryAtlas.Ternary.secondSign u = 1 ∧
             WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.B u ^ 7 - WittCarryAtlas.Witt.A u ^ 8)
               (504 * 18 ^ (n + 1) + 9 ^ (n + 1))
+
+WittCarryAtlas.Binomial.safe_interpret {r : ℚ} {p : List WittCarryAtlas.Ratios.Descent.Block}
+  (hl : WittCarryAtlas.Ratios.Descent.Legal p r) : WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ratios.interpret p)
+
+WittCarryAtlas.Binomial.safe_band {r : ℚ} (hl : 1 < r) (hu : r < 2) :
+  ∃ w, WittCarryAtlas.Binomial.Band w ∧ WittCarryAtlas.Ratios.ratio w = r
+
+WittCarryAtlas.Binomial.interior_gap {i c : ZMod 3} {r : ℚ} (hl : 1 < r) (hu : r < 2) (hi : i ≠ 0) (hc : c ≠ 0)
+  (n h : ℕ) :
+  ∃ w,
+    WittCarryAtlas.Binomial.Band w ∧
+      WittCarryAtlas.Ratios.ratio w = r ∧
+        n ≤ WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.lowSign w = i ∧
+            WittCarryAtlas.Ternary.secondSign w = c ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.Jet (x : Polynomial (ZMod 3)) (n : ℕ) (α : ZMod 3) (h : ℕ) : Prop
+
+WittCarryAtlas.Binomial.jet_iff {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Ternary.First x n α) :
+  WittCarryAtlas.Binomial.Jet x n α h ↔ WittCarryAtlas.Ternary.Van (WittCarryAtlas.Binomial.unitPart x n α - 1) h
+
+WittCarryAtlas.Binomial.Jet.first {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hα : α ≠ 0) (hh : 0 < h) : WittCarryAtlas.Ternary.First x n α
+
+WittCarryAtlas.Binomial.Jet.van {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) : WittCarryAtlas.Ternary.Van x n
+
+WittCarryAtlas.Binomial.Jet.cut {n h : ℕ} {x : Polynomial (ZMod 3)} {k : ℕ} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hk : k ≤ h) : WittCarryAtlas.Binomial.Jet x n α k
+
+WittCarryAtlas.Binomial.Jet.transfer {n h : ℕ} {x y : Polynomial (ZMod 3)} {m : ℕ} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hv : WittCarryAtlas.Ternary.Van (y - x) m) (hl : n + h ≤ m) :
+  WittCarryAtlas.Binomial.Jet y n α h
+
+WittCarryAtlas.Binomial.Jet.add {n h : ℕ} {x y : Polynomial (ZMod 3)} {α β : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hy : WittCarryAtlas.Binomial.Jet y n β h) :
+  WittCarryAtlas.Binomial.Jet (x + y) n (α + β) h
+
+WittCarryAtlas.Binomial.Jet.sub {n h : ℕ} {x y : Polynomial (ZMod 3)} {α β : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hy : WittCarryAtlas.Binomial.Jet y n β h) :
+  WittCarryAtlas.Binomial.Jet (x - y) n (α - β) h
+
+WittCarryAtlas.Binomial.Jet.scale {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (β : ZMod 3) : WittCarryAtlas.Binomial.Jet (Polynomial.C β * x) n (β * α) h
+
+WittCarryAtlas.Binomial.Jet.mul {n h : ℕ} {x y : Polynomial (ZMod 3)} {m : ℕ} {α β : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hy : WittCarryAtlas.Binomial.Jet y m β h) :
+  WittCarryAtlas.Binomial.Jet (x * y) (n + m) (α * β) h
+
+WittCarryAtlas.Binomial.Jet.sq {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) (hα : α ≠ 0) : WittCarryAtlas.Binomial.Jet (x ^ 2) (2 * n) 1 h
+
+WittCarryAtlas.Binomial.Jet.cube {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) : WittCarryAtlas.Binomial.Jet (x ^ 3) (3 * n) α (3 * h)
+
+WittCarryAtlas.Binomial.Jet.third {n h : ℕ} {x : Polynomial (ZMod 3)} {α : ZMod 3}
+  (hx : WittCarryAtlas.Binomial.Jet x n α h) : WittCarryAtlas.Binomial.Jet (x ^ 3) (3 * n) α h
+
+WittCarryAtlas.Binomial.Jet.zero {n h : ℕ} {x : Polynomial (ZMod 3)} {m : ℕ} (hx : WittCarryAtlas.Ternary.Van x m)
+  (hn : n + h ≤ m) : WittCarryAtlas.Binomial.Jet x n 0 h
+
+WittCarryAtlas.Binomial.Gap.jets {w : List (ZMod 3)} {h : ℕ} (hg : WittCarryAtlas.Binomial.Gap w h) :
+  WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Ternary.depth w)
+      (WittCarryAtlas.Ternary.lowSign w) h ∧
+    WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.B w) (WittCarryAtlas.Ternary.secondDepth w)
+      (WittCarryAtlas.Ternary.secondSign w) h
+
+WittCarryAtlas.Binomial.jet_pair {w : List (ZMod 3)} {n h m : ℕ} {α β : ZMod 3}
+  (ha : WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.A w) n α h)
+  (hb : WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.B w) m β h) (hα : α ≠ 0) (hβ : β ≠ 0) (hh : 0 < h) :
+  WittCarryAtlas.Ternary.depth w = n ∧
+    WittCarryAtlas.Ternary.secondDepth w = m ∧
+      WittCarryAtlas.Ternary.lowSign w = α ∧ WittCarryAtlas.Ternary.secondSign w = β ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.low_ne (w : List (ZMod 3)) : WittCarryAtlas.Ternary.lowSign w ≠ 0
+
+WittCarryAtlas.Binomial.high_ne (w : List (ZMod 3)) : WittCarryAtlas.Ternary.secondSign w ≠ 0
+
+WittCarryAtlas.Binomial.Rich (r : ℚ) (i c : ZMod 3) : Prop
+
+WittCarryAtlas.Binomial.Tie (w : List (ZMod 3)) : Prop
+
+WittCarryAtlas.Binomial.flipTie (w : List (ZMod 3)) : List (ZMod 3)
+
+WittCarryAtlas.Binomial.Tie.step {w : List (ZMod 3)} {h : ℕ} (hw : WittCarryAtlas.Binomial.Tie w)
+  (hg : WittCarryAtlas.Binomial.Gap w h) (hh : 0 < h) :
+  WittCarryAtlas.Binomial.Tie (WittCarryAtlas.Binomial.flipTie w) ∧
+    WittCarryAtlas.Ternary.depth (WittCarryAtlas.Binomial.flipTie w) = 3 * WittCarryAtlas.Ternary.depth w ∧
+      WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Binomial.flipTie w) = WittCarryAtlas.Ternary.lowSign w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Binomial.flipTie w) = -WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Binomial.Gap (WittCarryAtlas.Binomial.flipTie w) (min (3 * h) (WittCarryAtlas.Ternary.depth w))
+
+WittCarryAtlas.Binomial.tie_start :
+  WittCarryAtlas.Binomial.Tie [1] ∧ WittCarryAtlas.Ternary.depth [1] = 2 ∧ WittCarryAtlas.Ternary.secondSign [1] = 1
+
+WittCarryAtlas.Binomial.tie_growth (n : ℕ) :
+  have u := WittCarryAtlas.Binomial.flipTie^[n + 1] [1];
+  WittCarryAtlas.Binomial.Tie u ∧ WittCarryAtlas.Ternary.depth u = 6 * 3 ^ n ∧ WittCarryAtlas.Binomial.Gap u (2 * 3 ^ n)
+
+WittCarryAtlas.Binomial.tie_gap {c : ZMod 3} (hc : c ≠ 0) (n h : ℕ) :
+  ∃ w,
+    WittCarryAtlas.Binomial.Tie w ∧
+      n ≤ WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.secondSign w = c ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.Band.inflate {w : List (ZMod 3)} (hw : WittCarryAtlas.Binomial.Band w) (h : ℕ) :
+  ∃ z k,
+    WittCarryAtlas.Binomial.Band z ∧
+      h ≤ k ∧
+        WittCarryAtlas.Ternary.depth z = k * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.secondDepth z = k * WittCarryAtlas.Ternary.secondDepth w ∧
+            WittCarryAtlas.Ternary.lowSign z = WittCarryAtlas.Ternary.lowSign w ∧
+              WittCarryAtlas.Ternary.secondSign z = WittCarryAtlas.Ternary.secondSign w ∧
+                WittCarryAtlas.Binomial.Gap z h
+
+WittCarryAtlas.Binomial.wide_interior {i c : ZMod 3} {r : ℚ} (hl : 1 < r) (hu : r < 2) (hi : i ≠ 0) (hc : c ≠ 0)
+  (h : ℕ) :
+  ∃ w,
+    WittCarryAtlas.Binomial.Band w ∧
+      WittCarryAtlas.Ratios.ratio w = r ∧
+        h ≤ WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.lowSign w = i ∧
+            WittCarryAtlas.Ternary.secondSign w = c ∧
+              WittCarryAtlas.Binomial.Gap w h ∧
+                WittCarryAtlas.Ternary.depth w + h ≤ WittCarryAtlas.Ternary.secondDepth w ∧
+                  WittCarryAtlas.Ternary.secondDepth w + h ≤ 2 * WittCarryAtlas.Ternary.depth w ∧
+                    (3 * WittCarryAtlas.Ternary.secondDepth w < 5 * WittCarryAtlas.Ternary.depth w →
+                      3 * WittCarryAtlas.Ternary.secondDepth w + h ≤ 5 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Binomial.middle_step {w : List (ZMod 3)} {i : ZMod 3} {h : ℕ} (hw : WittCarryAtlas.Binomial.Band w)
+  (hg : WittCarryAtlas.Binomial.Gap w h) (hh : 0 < h)
+  (hl : WittCarryAtlas.Ternary.depth w + h ≤ WittCarryAtlas.Ternary.secondDepth w)
+  (hu : WittCarryAtlas.Ternary.secondDepth w + h ≤ 2 * WittCarryAtlas.Ternary.depth w) (hi : i ≠ 0) :
+  have u := WittCarryAtlas.Binomial.block w i ++ [1];
+  WittCarryAtlas.Ternary.Safe u ∧
+    WittCarryAtlas.Ternary.unitEnd u ∧
+      WittCarryAtlas.Ternary.depth u = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth u = 9 * WittCarryAtlas.Ternary.secondDepth w ∧
+          WittCarryAtlas.Ternary.lowSign u = -i ∧
+            WittCarryAtlas.Ternary.secondSign u = WittCarryAtlas.Ternary.secondSign w ∧ WittCarryAtlas.Binomial.Gap u h
+
+WittCarryAtlas.Binomial.middle_gap {i c : ZMod 3} {r : ℚ} (hl : 2 < r) (hu : r < 3) (hi : i ≠ 0) (hc : c ≠ 0) (n h : ℕ)
+  (hh : 0 < h) :
+  ∃ w,
+    WittCarryAtlas.Ternary.Safe w ∧
+      WittCarryAtlas.Ternary.unitEnd w ∧
+        WittCarryAtlas.Ratios.ratio w = r ∧
+          n ≤ WittCarryAtlas.Ternary.depth w ∧
+            WittCarryAtlas.Ternary.lowSign w = i ∧
+              WittCarryAtlas.Ternary.secondSign w = c ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.zero_jets {w : List (ZMod 3)} {h : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hu : WittCarryAtlas.Ternary.unitEnd w) (hg : WittCarryAtlas.Binomial.Gap w h)
+  (hl : WittCarryAtlas.Ternary.depth w + h ≤ WittCarryAtlas.Ternary.secondDepth w) (hh : 0 < h)
+  (hm : h ≤ WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.Z w)) (WittCarryAtlas.Ternary.depth w)
+      (WittCarryAtlas.Ternary.lowSign w) h ∧
+    WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.B (WittCarryAtlas.Ratios.Z w)) (3 * WittCarryAtlas.Ternary.depth w)
+      (WittCarryAtlas.Ternary.lowSign w) h
+
+WittCarryAtlas.Binomial.endpoint_pair {w : List (ZMod 3)} {i c : ZMod 3} {h : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hu : WittCarryAtlas.Ternary.unitEnd w) (hg : WittCarryAtlas.Binomial.Gap w h)
+  (he : 2 * WittCarryAtlas.Ternary.depth w ≤ WittCarryAtlas.Ternary.secondDepth w)
+  (hb : WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.B w) (2 * WittCarryAtlas.Ternary.depth w) c h) (hi : i ≠ 0)
+  (hh : 0 < h) (hm : 2 * h ≤ WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.A (WittCarryAtlas.Binomial.block w i))
+      (6 * WittCarryAtlas.Ternary.depth w) (c + c - i) h ∧
+    WittCarryAtlas.Binomial.Jet (WittCarryAtlas.Witt.B (WittCarryAtlas.Binomial.block w i))
+      (6 * WittCarryAtlas.Ternary.depth w) (-i) h
+
+WittCarryAtlas.Binomial.tie_block {w : List (ZMod 3)} {h : ℕ} (hw : WittCarryAtlas.Binomial.Tie w)
+  (hg : WittCarryAtlas.Binomial.Gap w h) (hh : 0 < h) (hm : 2 * h ≤ WittCarryAtlas.Ternary.depth w)
+  (hy : WittCarryAtlas.Ternary.secondSign w = 1) :
+  WittCarryAtlas.Ternary.Safe (WittCarryAtlas.Ratios.S w) ∧
+    WittCarryAtlas.Ternary.unitEnd (WittCarryAtlas.Ratios.S w) ∧
+      WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w ∧
+          WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ratios.S w) = 1 ∧
+            WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ratios.S w) = -1 ∧
+              WittCarryAtlas.Binomial.Gap (WittCarryAtlas.Ratios.S w) h
+
+WittCarryAtlas.Binomial.one_opposite : WittCarryAtlas.Binomial.Rich 1 1 (-1)
+
+WittCarryAtlas.Binomial.one_same : WittCarryAtlas.Binomial.Rich 1 1 1
+
+WittCarryAtlas.Binomial.divided (x : Polynomial (ZMod 3)) : Polynomial ℚ
+
+WittCarryAtlas.Binomial.error_aux (w : List (ZMod 3)) (n : ℕ) :
+  WittCarryAtlas.Ternary.Through n
+    (WittCarryAtlas.Ternary.errorRow w 2 - WittCarryAtlas.Binomial.divided (WittCarryAtlas.Witt.B w))
+    (WittCarryAtlas.Ternary.auxC w)
+
+WittCarryAtlas.Binomial.divided_agree {n : ℕ} {x y : Polynomial (ZMod 3)} {m k : ℕ}
+  (hx : WittCarryAtlas.Ternary.Van x n) (hy : WittCarryAtlas.Ternary.Van (y - x) m) (hn : n < m) (hk : k < m + 2 * n) :
+  WittCarryAtlas.Witt.AgreeThrough 3 k (WittCarryAtlas.Binomial.divided y) (WittCarryAtlas.Binomial.divided x)
+
+WittCarryAtlas.Binomial.Tie.aux_twenty {w : List (ZMod 3)} (hw : WittCarryAtlas.Binomial.Tie w)
+  (hd : WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.S w) = 6 * WittCarryAtlas.Ternary.depth w) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Ternary.auxC (WittCarryAtlas.Ratios.S w) - WittCarryAtlas.Witt.A (WittCarryAtlas.Ratios.S w) ^ 3)
+    (20 * WittCarryAtlas.Ternary.depth w)
+
+WittCarryAtlas.Binomial.three_gap {i : ZMod 3} (hi : i ≠ 0) (n h : ℕ) (hh : 0 < h) :
+  ∃ w,
+    WittCarryAtlas.Ternary.secondDepth w = 3 * WittCarryAtlas.Ternary.depth w ∧
+      n ≤ WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign w = i * WittCarryAtlas.Ternary.lowSign w ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.WideTail (w : List (ZMod 3)) (h : ℕ) : Prop
+
+WittCarryAtlas.Binomial.WideTail.step {w : List (ZMod 3)} {h : ℕ} (ht : WittCarryAtlas.Binomial.WideTail w h)
+  (hh : 0 < h) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ratios.Z w) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ratios.Z w) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ratios.Z w) =
+          WittCarryAtlas.Ternary.secondDepth w + 2 * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ratios.Z w) = -WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Binomial.WideTail (WittCarryAtlas.Ratios.Z w) h
+
+WittCarryAtlas.Binomial.WideTail.iterate {w : List (ZMod 3)} {h : ℕ} (ht : WittCarryAtlas.Binomial.WideTail w h)
+  (hh : 0 < h) (n : ℕ) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.gap w n) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.gap w n) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.gap w n) =
+          WittCarryAtlas.Ternary.secondDepth w + 2 * n * WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.gap w n) =
+            (-1) ^ n * WittCarryAtlas.Ternary.secondSign w ∧
+          WittCarryAtlas.Binomial.WideTail (WittCarryAtlas.Ternary.gap w n) h
+
+WittCarryAtlas.Binomial.double_gap {w : List (ZMod 3)} {i c : ZMod 3} {h m : ℕ} (hs : WittCarryAtlas.Ternary.Safe w)
+  (hu : WittCarryAtlas.Ternary.unitEnd w) (hg : WittCarryAtlas.Binomial.Gap w h) (hh : 0 < h)
+  (hl : WittCarryAtlas.Ternary.depth w + h ≤ WittCarryAtlas.Ternary.secondDepth w)
+  (hm : h ≤ WittCarryAtlas.Ternary.depth w)
+  (hi :
+    3 * WittCarryAtlas.Ternary.secondDepth w = m ∧ WittCarryAtlas.Ternary.secondSign w = i ∨
+      m + h ≤ 3 * WittCarryAtlas.Ternary.secondDepth w ∧ i = 0)
+  (hc :
+    5 * WittCarryAtlas.Ternary.depth w = m ∧ WittCarryAtlas.Ternary.lowSign w = c ∨
+      m + h ≤ 5 * WittCarryAtlas.Ternary.depth w ∧ c = 0)
+  (hne : i - c ≠ 0) :
+  WittCarryAtlas.Ternary.depth (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.depth w ∧
+    WittCarryAtlas.Ternary.lowSign (WittCarryAtlas.Ternary.twoZeros w) = WittCarryAtlas.Ternary.lowSign w ∧
+      WittCarryAtlas.Ternary.secondDepth (WittCarryAtlas.Ternary.twoZeros w) = m ∧
+        WittCarryAtlas.Ternary.secondSign (WittCarryAtlas.Ternary.twoZeros w) = i - c ∧
+          WittCarryAtlas.Binomial.WideTail (WittCarryAtlas.Ternary.twoZeros w) h
+
+WittCarryAtlas.Binomial.WideTail.ratio {w : List (ZMod 3)} {h : ℕ} (ht : WittCarryAtlas.Binomial.WideTail w h)
+  (hh : 0 < h) (g : ℕ) :
+  WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ternary.gap w g) = WittCarryAtlas.Ratios.ratio w + 2 * ↑g
+
+WittCarryAtlas.Binomial.five_gap {i : ZMod 3} (hi : i ≠ 0) (n h : ℕ) (hh : 0 < h) :
+  ∃ w,
+    WittCarryAtlas.Binomial.WideTail w h ∧
+      WittCarryAtlas.Ternary.secondDepth w = 5 * WittCarryAtlas.Ternary.depth w ∧
+        n ≤ WittCarryAtlas.Ternary.depth w ∧ WittCarryAtlas.Ternary.secondSign w = i * WittCarryAtlas.Ternary.lowSign w
+
+WittCarryAtlas.Binomial.odd_gap {i : ZMod 3} (hi : i ≠ 0) (g n h : ℕ) (hh : 0 < h) :
+  ∃ w,
+    WittCarryAtlas.Ratios.ratio w = 3 + 2 * ↑g ∧
+      n ≤ WittCarryAtlas.Ternary.depth w ∧
+        WittCarryAtlas.Ternary.secondSign w = i * WittCarryAtlas.Ternary.lowSign w ∧ WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.upper_gap {i c : ZMod 3} {r : ℚ} (hl : 3 < r) (hu : r < 5) (hi : i ≠ 0) (hc : c ≠ 0) (g : ℕ) :
+  WittCarryAtlas.Binomial.Rich (r + 2 * ↑g) i c
+
+WittCarryAtlas.Binomial.choose_signs {a b : ℕ} {s : ZMod 3} (hab : a.Coprime b) (hs : s ≠ 0) :
+  ∃ i c, i ≠ 0 ∧ c ≠ 0 ∧ s * i ^ a = c ^ b
+
+WittCarryAtlas.Binomial.signed_gap {a b : ℕ} {s : ZMod 3} (hb : 0 < b) (hle : b ≤ a) (hab : a.Coprime b) (hs : s ≠ 0)
+  (n h : ℕ) (hh : 0 < h) :
+  ∃ w,
+    b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w ∧
+      n ≤ WittCarryAtlas.Ternary.depth w ∧
+        s * WittCarryAtlas.Ternary.lowSign w ^ a = WittCarryAtlas.Ternary.secondSign w ^ b ∧
+          WittCarryAtlas.Binomial.Gap w h
+
+WittCarryAtlas.Binomial.degree_dvd {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3} (hs : s ≠ 0)
+  (hz : WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b s = 0) :
+  (WittCarryAtlas.Witt.A w).natDegree ∣ 2 * b
+
+WittCarryAtlas.Binomial.finite_of_deep {w : List (ZMod 3)} {b : ℕ} {s : ZMod 3} (hs : s ≠ 0) (hb : 0 < b)
+  (hd : 2 * b < WittCarryAtlas.Ternary.depth w) (a : ℕ) :
+  (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b s).trailingDegree < ⊤
+
+WittCarryAtlas.Binomial.Gap.residual_window {w : List (ZMod 3)} {a b h : ℕ} {s : ZMod 3}
+  (hg : WittCarryAtlas.Binomial.Gap w h)
+  (ht : b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w)
+  (hs : s * WittCarryAtlas.Ternary.lowSign w ^ a = WittCarryAtlas.Ternary.secondSign w ^ b) :
+  WittCarryAtlas.Ternary.Van
+    (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b s)
+    (a * WittCarryAtlas.Ternary.depth w + h)
+
+WittCarryAtlas.Binomial.prescribed_sign {a b h : ℕ} {s : ZMod 3} (hb : 0 < b) (hle : b ≤ a) (hab : a.Coprime b)
+  (hs : s ≠ 0) (hh : 0 < h) (n : ℕ) :
+  ∃ w,
+    w ≠ [] ∧
+      n ≤ WittCarryAtlas.Ternary.depth w ∧
+        b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w ∧
+          s * WittCarryAtlas.Ternary.lowSign w ^ a = WittCarryAtlas.Ternary.secondSign w ^ b ∧
+            WittCarryAtlas.Binomial.Gap w h ∧
+              ↑(a * WittCarryAtlas.Ternary.depth w + h) ≤
+                  (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b
+                      s).trailingDegree ∧
+                (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b
+                      s).trailingDegree <
+                  ⊤
+
+WittCarryAtlas.Binomial.prescribed_orders {a b h : ℕ} {s : ZMod 3} (hb : 0 < b) (hle : b ≤ a) (hab : a.Coprime b)
+  (hs : s ≠ 0) (hh : 0 < h) :
+  ∃ w,
+    w ≠ [] ∧
+      0 < WittCarryAtlas.Witt.d w ∧
+        WittCarryAtlas.Witt.d w < ⊤ ∧
+          0 < WittCarryAtlas.Witt.e w ∧
+            WittCarryAtlas.Witt.e w < ⊤ ∧
+              ↑b * WittCarryAtlas.Witt.e w = ↑a * WittCarryAtlas.Witt.d w ∧
+                ↑a * WittCarryAtlas.Witt.d w + ↑h ≤
+                    (WittCarryAtlas.Witt.B w ^ b - Polynomial.C s * WittCarryAtlas.Witt.A w ^ a).trailingDegree ∧
+                  (WittCarryAtlas.Witt.B w ^ b - Polynomial.C s * WittCarryAtlas.Witt.A w ^ a).trailingDegree < ⊤
 
 WittCarryAtlas.Binomial.A_eval_neg_one (w : List (ZMod 3)) : Polynomial.eval (-1) (WittCarryAtlas.Witt.A w) = 0
 

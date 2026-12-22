@@ -4,7 +4,7 @@ This is a work queue for Codex. Place this file at the repository root. The plan
 
 **The original roadmap concludes with [10.3](lean/STATUS.md#milestone-103-results).** The initial prompts below are retained for context. Independent research, including 08.8, remains outside the realization proof.
 
-**[12.2 complete](lean/STATUS.md#milestone-122-results)** · The next dependencies are safe slope seeds and finishing operations in 12.3. The identity classification in 12.4 is separate. Keep 08.8 deferred.
+**[Milestones 12.1–12.4 complete](lean/STATUS.md#milestone-123-results).** Signed cancellation at every reduced rational slope and the [exact identity classification](lean/STATUS.md#milestone-124-results) are proved. Keep 08.8 deferred.
 
 ## First request
 
@@ -171,16 +171,11 @@ Optional application of step 1. The [common series](ratios/common-series/common-
 
 ## 12 · Signed binomial cancellation
 
-**12.1a–d and 12.2a–d proved in Lean.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` is the source proposal. The [identity classification](lean/STATUS.md#milestone-124-results) is complete. The universal construction is in progress.
+**Milestone 12 is complete.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). The [binomial note](research/arithmetic/astra/binomial/README.md) at `e4187e8` supplied the research argument. The original assignments below record the proof obligations and checks.
 
 ### Assignment for Astra Lean
 
-**12.2 and 12.4 accepted.** The 12.3 construction continues independently. Both assignments began from the same fetched `origin/main` containing the accepted 12.2 branch. Record the actual base SHA. Keep 08.8 deferred. Follow [AGENTS.md](AGENTS.md) and the shared verification rules. The coordinator integrates and publishes each result after review.
-
-* [12.3](#123--all-rational-slopes-and-both-prescribed-signs) uses `codex/lean-12-3`. Own the construction and its finite-order argument under `lean/WittCarryAtlas/Binomial/`. Use `Band.deep` and `Gap` from [Iterate](lean/WittCarryAtlas/Binomial/Iterate.lean), retaining both the depth and precision parameters. Prove the prescribed-sign target below for every coprime pair and every positive requested excess. The degree argument avoids waiting for 12.4.
-* [12.4](#124--separate-identity-classification) uses `codex/lean-12-4`. Own the identity classification in `Binomial/Identity*.lean`. Verify the empty-word and nonempty directions independently of 12.3. One possible alternative to reflection is to compare multiplicities of roots at 0, −1 and 1 using the degree ratio. Check that evaluating at 1 forces a nonzero terminal carry only on all-ones words, then use the odd-run law.
-
-Keep the proof files disjoint. In each worktree append only the imports, audit entries, verification records and discoveries for that assignment. Update only the assigned subsection here. Preserve every prior signature. Include public statements, exact dependencies, counterexamples and any gaps. Run the full Lean build, axiom audit, declaration and signature comparisons, shortcut scan, standard Python regressions and independent binomial replay. Commit coherent checkpoints locally and report them to the coordinator. Do not push or merge. The coordinator will reconcile the shared records and audit the combined tree.
+**12.3 and 12.4 accepted.** Both branches began at `112eabd`. [12.3](lean/STATUS.md#milestone-123-results) uses the large-depth degree test to prove finiteness independently of [12.4](lean/STATUS.md#milestone-124-results). The latter uses root multiplicities and evaluation at the three rational points. There is no pending Chapter 12 assignment. The [normalized-excess study](research/arithmetic/astra/normalized-excess/README.md) remains research.
 
 ### Completed assignment · 12.2
 
@@ -198,7 +193,7 @@ Synchronize with `origin/main`, preserve existing work and record the starting S
 
 Read this plan, [DISCOVERIES.md](DISCOVERIES.md#signed-binomial-cancellation), [the research proof §§1–3](research/arithmetic/astra/binomial/README.md), [D1](lean/WittCarryAtlas/Ratios/Realization.lean), [order](lean/WittCarryAtlas/Algebra/Order.lean), [the Witt experiment](lean/WittCarryAtlas/Witt/Experiment.lean) and [the verification record](lean/STATUS.md#verification). Put new modules under `lean/WittCarryAtlas/Binomial/`. Reuse the existing orders, `Van`, `First`, `depth`, `secondDepth` and signed coefficient APIs. Preserve all current names and signatures.
 
-**Eventual target for 12.3.** For each $a,b,H\in\mathbb N$ with $0<b\le a$, $\gcd(a,b)=1$, $H>0$, and each **prescribed** $\lambda\in\mathbb F_3^\times$, produce a nonempty finite ternary word $w$ with positive finite $d,e$ and
+**[Target proved in 12.3](lean/WittCarryAtlas/Binomial/Prescribed.lean).** For each $a,b,H\in\mathbb N$ with $0<b\le a$, $\gcd(a,b)=1$, $H>0$, and each **prescribed** $\lambda\in\mathbb F_3^\times$, produce a nonempty finite ternary word $w$ with positive finite $d,e$ and
 $$
 be=ad,\qquad ad+H\le\operatorname{ord}_X(B_w^b-\lambda A_w^a)<\infty .
 $$
@@ -270,6 +265,8 @@ Follow the shared verification rules. Update the umbrella imports, `lean/Audit.l
 **Stop at 12.2.** The coordinator reviews the actual hypotheses, complete proofs of both families, arbitrary iteration, usable individual gaps, clean audit and regressions before assigning 12.3 and 12.4. After acceptance, 12.3 can use the degree argument below independently of 12.4. Use separate worktrees and disjoint proof files. Reconcile shared imports, audit and documentation during integration.
 
 ### 12.3 · All rational slopes and both prescribed signs
+
+**[12.3a–d proved](lean/STATUS.md#milestone-123-results).** [Prescribed](lean/WittCarryAtlas/Binomial/Prescribed.lean) proves D7 on nonempty words. The construction gives any minimum depth and common gap at the prescribed matching sign. The full degree of A divides 2b in an identity, so depth greater than 2b proves finiteness independently of 12.4. The original assignment follows.
 
 Requires 12.2 and the D1 construction. Review [§§2, 4 and 5](research/arithmetic/astra/binomial/README.md). Express a growing gap as a finite precision goal with arbitrarily large depth. A family with controllable *individual* gaps is needed for finishing operations.
 

@@ -48,12 +48,12 @@ Use orders at $t=0$. For $be=ad$ choose the sign that cancels the leading coeffi
 
 | ID | Statement | Status and evidence |
 |---|---|---|
-| D7 | For coprime $a\ge b>0$, either prescribed sign and every $H>0$, some nonempty word has $be=ad$ and $ad+H\le o(B^b-\lambda A^a)<\infty$. | 🟢 [Research proof](arithmetic/astra/binomial/README.md), pending review |
+| D7 | For coprime $a\ge b>0$, either prescribed sign and every $H>0$, some nonempty word has $be=ad$ and $ad+H\le o(B^b-\lambda A^a)<\infty$. | ✅ [Prescribed orders](../lean/WittCarryAtlas/Binomial/Prescribed.lean) |
 | D8 | At a safe unit ending with $d<e<2d$, `0ii0cc` for signs $i,c$ gives $18(d,e)$, signs $(-i,-c)$ and $J'\ge\min(9J,L)$ with equality if $9J<L$, where $L=\min(9(e-d),6(2d-e))$. | ✅ [Signed return](../lean/WittCarryAtlas/Binomial/Return.lean) · [iteration](../lean/WittCarryAtlas/Binomial/Iterate.lean) |
 | D9 | For positive exponents and nonzero sign the only identities are on the empty word with $a=4b$ and $\lambda=(-1)^b$. | ✅ [Identity classification](../lean/WittCarryAtlas/Binomial/Identity.lean), also for $a=0$ |
 | D10 | The finite tests cover 1,092 nonempty words through length six, 1,264 returns, 108 finishing and endpoint cases and three levels of the $8/7$ family. | 🔵 [Recorded cutoffs](arithmetic/astra/binomial/checks.txt) · [Reproduction](../CHECKS.md#signed-binomial-cancellation) |
 
-[12.1](../lean/STATUS.md#milestone-121-results) verifies the polynomial transfer, the empty identity and two genuine excess examples. [12.2](../lean/STATUS.md#milestone-122-results) verifies D8 and both [exact families](../lean/WittCarryAtlas/Binomial/Families.lean). [12.4](../lean/STATUS.md#milestone-124-results) verifies D9 independently of reflection. D7 remains under formalization.
+[12.1](../lean/STATUS.md#milestone-121-results) verifies the polynomial transfer, the empty identity and two genuine excess examples. [12.2](../lean/STATUS.md#milestone-122-results) verifies D8 and both [exact families](../lean/WittCarryAtlas/Binomial/Families.lean). [12.4](../lean/STATUS.md#milestone-124-results) verifies D9 independently of reflection. [12.3](../lean/STATUS.md#milestone-123-results) verifies D7 with independent lower bounds for depth and excess.
 
 The [normalized-excess study](arithmetic/astra/normalized-excess/README.md) proposes termination at every finite pair, positive linear excess along families at every rational slope and isolation on safe unit runs in $(3/2,2)$. These are research arguments pending review. The [three computed spectra](arithmetic/astra/normalized-excess/checks.txt) rely on the archived paired graph for coverage. Unbounded $J/d$ at a fixed slope remains open.
 

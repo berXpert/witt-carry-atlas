@@ -115,6 +115,10 @@ The main declarations are `WittCarryAtlas.Ratios.realize`, `realize_nat` and
 gives closure and one explicit suffix. [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean)
 proves that iterating E₁ at 28/15 gives distinct words of that ratio.
 
+## Signed binomial cancellation
+
+After D1, [12.1](WittCarryAtlas/Binomial/Precision.lean) controls common powers and [12.2](WittCarryAtlas/Binomial/Iterate.lean) iterates signed six-digit returns. The public [12.3 theorem](WittCarryAtlas/Binomial/Prescribed.lean) is `WittCarryAtlas.Binomial.prescribed_orders`. Its stronger form `prescribed_sign` also accepts a minimum first order. Independently, [12.4](WittCarryAtlas/Binomial/Identity.lean) proves `identity_iff` for arbitrary natural first exponent, positive second exponent and a nonzero sign. See the [verification record](STATUS.md#milestone-123-results) for the hypotheses and exact signatures.
+
 ## Build and audit
 
 With Git and Elan installed, run the following from the repository root.
