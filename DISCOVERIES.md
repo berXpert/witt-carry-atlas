@@ -39,9 +39,10 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 10.1 | Four rational blocks restore the open domain. The seed needs a separate endpoint check. The zero-tail law has an exact signed exception. | [Blocks](lean/WittCarryAtlas/Ratios/Blocks.lean) · [Families](lean/WittCarryAtlas/Ratios/Families.lean) · [Tails](lean/WittCarryAtlas/Ratios/Tails.lean) |
 | 10.2 | Every central rational has a finite legal block program. A well-founded path proof gives a stronger odd-base budget. | [Reachability](lean/WittCarryAtlas/Ratios/Reachability.lean) · [Termination](lean/WittCarryAtlas/Ratios/Termination.lean) |
 | 10.3 | All rational ratios at least one occur. The fixed ratios of single blocks admit a complete classification on the legal domain. | [Realization](lean/WittCarryAtlas/Ratios/Realization.lean) · [Arithmetic](lean/WittCarryAtlas/Ratios/Arithmetic.lean) · [Fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) |
+| 11.1 | Reflection preserves every positive output and every difference coordinate at odd primes. The two local expansions agree in even degrees and have opposite signs in odd degrees. | [Reflection](lean/WittCarryAtlas/Geometry/Reflection.lean) · [Boundaries](lean/WittCarryAtlas/Examples/Reflection.lean) |
 | 12.1 | Common exponent factors multiply the matched excess by their three-part. Equal signed order pairs can give different excesses. | [Precision](lean/WittCarryAtlas/Binomial/Precision.lean), [Examples](lean/WittCarryAtlas/Binomial/Examples.lean) |
 
-The [recorded build and audit](lean/STATUS.md#verification) cover 1510 public theorems and 406 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
+The [recorded build and audit](lean/STATUS.md#verification) cover all public theorems, definitions and abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
 ## Two siblings, two mechanisms
 
@@ -727,7 +728,15 @@ For arbitrary words with response pairs $(A,B)$ and $(C,D)$, use the common firs
 
 ## Geometry · A three-point family
 
-**[Research proof](geometry/three-points.md), pending formalization.** The reflection $t\mapsto-1-t$ preserves all positive coordinates for odd primes. For $w=1^{2k}2$ and $q=3^k$, the ternary first response has exact multiplicity $2q$ at all three rational points. At $t=1$ the second order is $6q$. For $k\ge1$ at zero its coefficient at $4q$ is $1-k$, explaining cancellation every third step. The quotient $z=(t-1)^2$ exposes the pair $(q,3q)$ at $z=0$. The original missing-power question at $t=0$ remains open.
+**[11.1 proved in Lean](lean/STATUS.md#milestone-111-results).** At an odd prime, clearing coordinate zero from $x+[t]$ gives the symmetric expression $x+[t]+[-x_0-t]$. Adding the head back has disjoint support. This argument works for arbitrary Witt inputs over commutative rings, even with torsion. The sign of a Teichmüller lift is first checked via rational ghosts over the integers and then specialized.
+
+For the normalized experiment, $x_0=1$. Every positive output, both readouts and the entire difference row are fixed by $X\mapsto-1-X$. For any invariant polynomial $P$ and center $a$,
+$$
+[s^i]P(-1-a+s)=(-1)^i[s^i]P(a+s).
+$$
+Thus the first nonzero degree agrees at the two points, including infinite order if $P=0$. Both exclusions are necessary. Coordinate zero changes from $1+X$ to $-X$. In binary even coordinate one fails for every word because its response is $-X$ and its input digit is constant.
+
+**[Three-point multiplicities remain research results](geometry/three-points.md).** In characteristic three reflection exchanges zero and minus one but fixes one. The calculation at one needs separate information. For $w=1^{2k}2$ and $q=3^k$, the ternary first response has exact multiplicity $2q$ at all three rational points. At $t=1$ the second order is $6q$. For $k\ge1$ at zero its coefficient at $4q$ is $1-k$, explaining cancellation every third step. The quotient $z=(t-1)^2$ exposes the pair $(q,3q)$ at $z=0$. The original missing-power question at $t=0$ remains open.
 
 The [checks](geometry/three-points-results.txt) cover 364 complete pairs and the family through $k=8$. The same note interprets the 11 and 12 split as contact of two graphs and shows how to read a Frobenius discrepancy as an intersection on a plane.
 

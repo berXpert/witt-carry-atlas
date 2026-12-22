@@ -1,5 +1,11 @@
 # Verification status
 
+**[Milestone 11.1 is proved](#milestone-111-results).** At odd primes the
+[reflection theorem](WittCarryAtlas/Geometry/Reflection.lean) fixes positive
+coordinates and the entire difference row. Local orders at reflected
+centers agree. [The boundary checks](WittCarryAtlas/Examples/Reflection.lean)
+prove that the prime and coordinate restrictions are necessary.
+
 **[Milestone 12.3 is proved](#milestone-123-results).** At any reduced rational slope $a/b\ge1$, [prescribed_orders](WittCarryAtlas/Binomial/Prescribed.lean) gives finite residual order at least $ad+H$ for any prescribed nonzero sign and positive $H$. The construction permits an independent minimum depth.
 
 **[Milestone 12.4 is proved](#milestone-124-results).** Exact signed power identities with positive second exponent occur only on the empty word. The proof uses point evaluations and root multiplicities independently of 12.3.
@@ -254,6 +260,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3e | 10.3c–d and 04f | [Realization](WittCarryAtlas/Ratios/Realization.lean) | Proved |
 | 10.3f | 10.3e for arithmetic, 10.1 and 10.3a–d for the explicit suffix | [Arithmetic](WittCarryAtlas/Ratios/Arithmetic.lean) | Proved |
 | 10.3g | 10.3a–b, 10.3f and rational square reflection | [FixedRatios](WittCarryAtlas/Ratios/FixedRatios.lean), [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean), [ReciprocalFixed](WittCarryAtlas/Ratios/ReciprocalFixed.lean) | Proved |
+| 11.1 | 01, 02, 05.1a, mathlib Taylor, 09.3 for the binary exclusion | [Reflection](WittCarryAtlas/Geometry/Reflection.lean), [boundary checks](WittCarryAtlas/Examples/Reflection.lean) | Proved |
 | 12.1a | 01, 05.5 | [Order](WittCarryAtlas/Binomial/Order.lean) | Proved for polynomials |
 | 12.1b | 12.1a, 08.7 | [Normalize](WittCarryAtlas/Binomial/Normalize.lean) | Proved for polynomials |
 | 12.1c | 12.1b, mathlib | [Precision](WittCarryAtlas/Binomial/Precision.lean) | Proved for polynomials |
@@ -3939,6 +3946,37 @@ The realization proof uses genuine normalized Witt responses, the qualified endp
 
 The code for constructing words and comparing polynomial pairs is separate from the proof. The unrestricted safety and missing-power conjectures, unrestricted divisibility, 08.8 and limiting-series research are independent.
 
+## Milestone 11.1 results
+
+[Odd-prime reflection, G1](../geometry/three-points.md#why-there-are-two-different-measurements).
+Base `59902d864cf575307487aa07285f5794e5aca1de` on `codex/lean-11-1`.
+[Reflection](WittCarryAtlas/Geometry/Reflection.lean) and [boundary checks](WittCarryAtlas/Examples/Reflection.lean) at `3e09618` were independently reconstructed from the research argument. The temporary standalone source was unavailable for a file comparison.
+
+For an odd prime p we first verify [−1] = −[1] by embedding the integer Witt vectors into the rational ones, where the ghost map is injective. Mapping out of the integers and multiplying by [t] gives the sign rule over every commutative ring. The proof never relies on ghost injectivity in characteristic p. In the output x+[t], clearing the head adds [−x₀−t]. Swapping the two Teichmüller terms preserves the cleared vector. Reinstating a head changes only coordinate zero by disjoint addition.
+
+For a normalized word the map X ↦ −1−X fixes all its input digits. The whole suffix begins at a positive coordinate, so functoriality of subtraction and Verschiebung gives reflection of the difference row. At reflected centers each Taylor coefficient of degree i is multiplied by (−1)ⁱ. The two supports therefore agree even over rings with zero divisors. No word safety, degree cutoff, nonvanishing or binomial identity theorem is required.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Reflection | `WittCarryAtlas.Geometry.teichmuller_neg` | Odd prime, arbitrary commutative ring. Negating the input negates its lift. | `ghostMap.bijective_of_invertible`, `map_injective`, `map_teichmuller` | Proved for Witt vectors |
+| Reflection | `WittCarryAtlas.Geometry.sum_reflect` | Odd prime, any x, t and n > 0. Perturbations −x₀−t and t give equal nth outputs. | `teichmuller_neg`, `coeff_add_of_disjoint` | Proved for Witt vectors |
+| Reflection | `WittCarryAtlas.Geometry.response_reflect` | Same hypotheses for the response after subtracting the input digit. | `sum_reflect` | Proved for Witt vectors |
+| Reflection | `WittCarryAtlas.Geometry.coordinate_reflect` | Every normalized word at an odd prime, every n > 0 including positions inside the word. | `sum_reflect`, `compRingHom`, `map_teichmuller` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.A_reflect` | Odd prime, arbitrary word including the empty one. Invariance of A. | `U_eq_coeff`, `coordinate_reflect` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.B_reflect` | Same for B. | `B_eq_sub_coeff`, `coordinate_reflect` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.wordRow_reflect` | Mapping substitution over the full difference vector fixes it at odd primes. | `coordinate_reflect`, `shift_coeff`, `map_verschiebung` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.row_coeff_reflect` | Every difference index j ≥ 0 at odd primes. | `wordRow_reflect`, `map_coeff` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.orderAt` | Local order at a in ℕ∞ over any commutative ring. | `taylor`, `trailingDegree` | Definition |
+| Reflection | `WittCarryAtlas.Geometry.taylor_reflect` | Invariant f over any commutative ring. The expansion at −1−a reverses the local variable at a. | `taylor_apply`, `comp_assoc` | Proved for polynomials |
+| Reflection | `WittCarryAtlas.Geometry.coeff_reflect` | Same hypotheses, sign (−1)ⁱ in every degree i. | `taylor_reflect`, monomial induction | Proved for polynomials |
+| Reflection | `WittCarryAtlas.Geometry.orderAt_reflect` | Same hypotheses, equal orders including infinity. | `coeff_reflect`, support equality | Proved for polynomials |
+| Reflection | `WittCarryAtlas.Geometry.orders_reflect` | Any word and center in the odd prime field, A, B and every difference coordinate. | `orderAt_reflect`, `A_reflect`, `B_reflect`, `row_coeff_reflect` | Proved for Witt words |
+| Reflection | `WittCarryAtlas.Geometry.orders_neg_one` | At −1 the pair equals the original d and e for every word at an odd prime. | `orders_reflect`, `taylor_zero` | Proved for Witt words |
+| Examples/Reflection | `WittCarryAtlas.Examples.head_not_reflected` | Coordinate zero fails for every prime and normalized word. | `add_coeff_zero`, evaluation at zero | Proved counterexample |
+| Examples/Reflection | `WittCarryAtlas.Examples.binary_not_reflected` | Binary coordinate one fails for every normalized word. | `response_congr`, `Binary.first_carry` | Proved counterexample |
+
+The two exclusions and five further kernel checks cover the zero polynomial, the empty ternary linear sign, a trailing zero at p = 5, arbitrary row indices at the paired centers 1 and 5 modulo 7, and a Witt response over ℤ/9ℤ at p = 3. The ternary fixed point 1 forms its own orbit. Comparison of its orders with the orbit of zero requires the centered argument of 11.2. The quotient and higher excess results are separate.
+
 ## Milestone 12.1 results
 
 ### 12.1a · Orders and signed ties
@@ -4185,8 +4223,10 @@ Use the unhalved top degree M of A. The top degree of B is 3M+2. An identity for
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2417 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1613 public theorems and 426 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2419 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1628 public theorems and 427 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| 11.1 integration | Fresh project build with only the pinned dependency cache reused. All 2,039 previous signatures matched STATUS before integration. Their regenerated signatures and axiom reports were byte-identical after integration. The declaration map, audit and full signature comparison cover 2,055 declarations. Shortcut scan clean. |
+| 11.1 regressions | [Standard commands](README.md#build-and-audit) passed with Python 3.13.9. The [three-point replay](../geometry/three-points.md) reproduced [the record](../geometry/three-points-results.txt) byte for byte. All 364 complete pairs through length 5 used inclusive cap 3^(length+2)−1, the two length-28 checks used 64, and k = 0…8 used min(10q,65535) with auxiliary caps 2q and 4q for q = 3^k. Finite checks only. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | [12.2 regression commands](README.md#build-and-audit) | Python 3.13.9 with assertions. Quick checks, tripling, extended coverage, literal comparison, scale nine and 1,456 nonzero extensions passed. |
 | [12.2 binomial replay](../CHECKS.md#signed-binomial-cancellation) | C++17/GMP and Python reproduced [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Inclusive degree 256 for lengths 0–6 with 1,092 nonempty tests (relative caps 32 and 96), 1,264 double repeats on 316 stems including 132 strict cases through at most 1,080, 108 finishing and endpoint cases through at most 10,701. The 8/7 examples used caps 73, 1,305 and 23,409 and relative caps 1, 9 and 81. Finite evidence only. |
@@ -13015,4 +13055,67 @@ WittCarryAtlas.Binomial.no_identity {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3}
 
 WittCarryAtlas.Binomial.identity_iff {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3} (hb : 0 < b) (hs : s ≠ 0) :
   WittCarryAtlas.Witt.B w ^ b = Polynomial.C s * WittCarryAtlas.Witt.A w ^ a ↔ w = [] ∧ a = 4 * b ∧ s = (-1) ^ b
+
+WittCarryAtlas.Geometry.teichmuller_neg.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (hp : Odd p)
+  (t : R) : (WittVector.teichmuller p) (-t) = -(WittVector.teichmuller p) t
+
+WittCarryAtlas.Geometry.sum_reflect.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (hp : Odd p)
+  (x : WittVector p R) (t : R) {n : ℕ} (hn : 0 < n) :
+  (x + (WittVector.teichmuller p) (-x.coeff 0 - t)).coeff n = (x + (WittVector.teichmuller p) t).coeff n
+
+WittCarryAtlas.Geometry.response_reflect.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] (hp : Odd p)
+  (x : WittVector p R) (t : R) {n : ℕ} (hn : 0 < n) :
+  WittCarryAtlas.Witt.response x (-x.coeff 0 - t) n = WittCarryAtlas.Witt.response x t n
+
+WittCarryAtlas.Geometry.coordinate_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) {n : ℕ}
+  (hn : 0 < n) :
+  ((WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).coeff n).comp (-1 - Polynomial.X) =
+    (WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).coeff n
+
+WittCarryAtlas.Geometry.A_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) :
+  (WittCarryAtlas.Witt.A w).comp (-1 - Polynomial.X) = WittCarryAtlas.Witt.A w
+
+WittCarryAtlas.Geometry.B_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) :
+  (WittCarryAtlas.Witt.B w).comp (-1 - Polynomial.X) = WittCarryAtlas.Witt.B w
+
+WittCarryAtlas.Geometry.wordRow_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) :
+  (WittVector.map (-1 - Polynomial.X).compRingHom) (WittCarryAtlas.Witt.wordRow w) = WittCarryAtlas.Witt.wordRow w
+
+WittCarryAtlas.Geometry.row_coeff_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) (j : ℕ) :
+  ((WittCarryAtlas.Witt.wordRow w).coeff j).comp (-1 - Polynomial.X) = (WittCarryAtlas.Witt.wordRow w).coeff j
+
+WittCarryAtlas.Geometry.orderAt.{u_1} {R : Type u_1} [CommRing R] (a : R) (f : Polynomial R) : ℕ∞
+
+WittCarryAtlas.Geometry.taylor_reflect.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R}
+  (hf : f.comp (-1 - Polynomial.X) = f) (a : R) :
+  (Polynomial.taylor (-1 - a)) f = ((Polynomial.taylor a) f).comp (-Polynomial.X)
+
+WittCarryAtlas.Geometry.coeff_reflect.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R}
+  (hf : f.comp (-1 - Polynomial.X) = f) (a : R) (i : ℕ) :
+  ((Polynomial.taylor (-1 - a)) f).coeff i = (-1) ^ i * ((Polynomial.taylor a) f).coeff i
+
+WittCarryAtlas.Geometry.orderAt_reflect.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R}
+  (hf : f.comp (-1 - Polynomial.X) = f) (a : R) :
+  WittCarryAtlas.Geometry.orderAt (-1 - a) f = WittCarryAtlas.Geometry.orderAt a f
+
+WittCarryAtlas.Geometry.orders_reflect {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) (a : ZMod p) :
+  WittCarryAtlas.Geometry.orderAt (-1 - a) (WittCarryAtlas.Witt.A w) =
+      WittCarryAtlas.Geometry.orderAt a (WittCarryAtlas.Witt.A w) ∧
+    WittCarryAtlas.Geometry.orderAt (-1 - a) (WittCarryAtlas.Witt.B w) =
+        WittCarryAtlas.Geometry.orderAt a (WittCarryAtlas.Witt.B w) ∧
+      ∀ (j : ℕ),
+        WittCarryAtlas.Geometry.orderAt (-1 - a) ((WittCarryAtlas.Witt.wordRow w).coeff j) =
+          WittCarryAtlas.Geometry.orderAt a ((WittCarryAtlas.Witt.wordRow w).coeff j)
+
+WittCarryAtlas.Geometry.orders_neg_one {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) (hp : Odd p) :
+  WittCarryAtlas.Geometry.orderAt (-1) (WittCarryAtlas.Witt.A w) = WittCarryAtlas.Witt.d w ∧
+    WittCarryAtlas.Geometry.orderAt (-1) (WittCarryAtlas.Witt.B w) = WittCarryAtlas.Witt.e w
+
+WittCarryAtlas.Examples.head_not_reflected {p : ℕ} [Fact (Nat.Prime p)] (w : List (ZMod p)) :
+  ((WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).coeff 0).comp (-1 - Polynomial.X) ≠
+    (WittCarryAtlas.Witt.input w + (WittVector.teichmuller p) Polynomial.X).coeff 0
+
+WittCarryAtlas.Examples.binary_not_reflected (w : List (ZMod 2)) :
+  ((WittCarryAtlas.Witt.input w + (WittVector.teichmuller 2) Polynomial.X).coeff 1).comp (-1 - Polynomial.X) ≠
+    (WittCarryAtlas.Witt.input w + (WittVector.teichmuller 2) Polynomial.X).coeff 1
 ```
