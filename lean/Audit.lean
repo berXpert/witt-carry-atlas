@@ -1982,3 +1982,9 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binomial.transfer
 #print axioms WittCarryAtlas.Binomial.common_gap
 #print axioms WittCarryAtlas.Binomial.boundary
+#print axioms WittCarryAtlas.Binomial.empty_identity
+#print axioms WittCarryAtlas.Binomial.witness_121
+#print axioms WittCarryAtlas.Binomial.witness_122
+#print axioms WittCarryAtlas.Binomial.wordExcess
+#print axioms WittCarryAtlas.Binomial.word_order
+#print axioms WittCarryAtlas.Binomial.different_excess

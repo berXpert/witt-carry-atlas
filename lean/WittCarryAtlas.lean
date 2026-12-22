@@ -215,3 +215,4 @@ import WittCarryAtlas.Ratios.ReciprocalFixed
 import WittCarryAtlas.Binomial.Order
 import WittCarryAtlas.Binomial.Normalize
 import WittCarryAtlas.Binomial.Precision
+import WittCarryAtlas.Binomial.Examples

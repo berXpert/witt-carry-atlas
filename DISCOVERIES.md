@@ -39,6 +39,7 @@ The first research checkpoint covers milestones 01–04c at [5f66fa6](https://gi
 | 10.1 | Four rational blocks restore the open domain. The seed needs a separate endpoint check. The zero-tail law has an exact signed exception. | [Blocks](lean/WittCarryAtlas/Ratios/Blocks.lean) · [Families](lean/WittCarryAtlas/Ratios/Families.lean) · [Tails](lean/WittCarryAtlas/Ratios/Tails.lean) |
 | 10.2 | Every central rational has a finite legal block program. A well-founded path proof gives a stronger odd-base budget. | [Reachability](lean/WittCarryAtlas/Ratios/Reachability.lean) · [Termination](lean/WittCarryAtlas/Ratios/Termination.lean) |
 | 10.3 | All rational ratios at least one occur. The fixed ratios of single blocks admit a complete classification on the legal domain. | [Realization](lean/WittCarryAtlas/Ratios/Realization.lean) · [Arithmetic](lean/WittCarryAtlas/Ratios/Arithmetic.lean) · [Fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) |
+| 12.1 | Common exponent factors multiply the matched excess by their three-part. Equal signed order pairs can give different excesses. | [Precision](lean/WittCarryAtlas/Binomial/Precision.lean), [Examples](lean/WittCarryAtlas/Binomial/Examples.lean) |
 
 The [recorded build and audit](lean/STATUS.md#verification) cover 1510 public theorems and 406 definitions or abbreviations. A zero prefix below the degree bound still supplies only a lower bound for the order.
 
@@ -680,9 +681,15 @@ respectively. The first integer lies strictly between $(8s+2)^2$ and $(8s+3)^2$ 
 
 ## Signed binomial cancellation
 
-**[Proposed research proof](research/arithmetic/astra/binomial/README.md), pending review and Lean verification.** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it constructs a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow. Even the signs and orders together do not determine the excess. At `121` and `122` the signed pairs coincide, yet $B+A^2$ starts at 14 and 15.
+**[Verified in 12.1](lean/STATUS.md#milestone-121-results).** Write $A=\alpha X^d U$ and $B=\beta X^e V$ with $U(0)=V(0)=1$. For nonzero $\lambda$, the order of $B^b-\lambda A^a$ is $\min(be,ad)$ unless $be=ad$ and $\lambda\alpha^a=\beta^b$. At a match it is $ad+J$, where $J=o(V^b-U^a)$ may be infinite. Exact excess $j$ requires agreement strictly below $j$ and disagreement at $j$. This also works for natural exponents equal to zero.
 
-For safe unit-ending words with $d<e<2d$, appending `0ii0cc` for nonzero digits $i,c$ multiplies the order pair by 18 and sets the two leading signs to $(-i,-c)$. The argument predicts an exact ninefold increase of the matched excess $J$ when $9J<\min(9(e-d),6(2d-e))$. On `10220011` followed by $n$ copies of `011011`, the predicted order of $B^7+A^8$ is $504\cdot18^n+9^n$. Thus the excess grows while $J/d$ tends to zero.
+[Multiplying both exponents](lean/WittCarryAtlas/Binomial/Precision.lean) by $g>0$ and raising the matching sign to $g$ multiplies $J$ by $3^{v_3(g)}$. The prime-to-three part contributes a geometric sum with nonzero constant. Frobenius accounts for the remaining power. For $g=18$ this gives $9J$. If the new inputs agree with $U^{18},V^{18}$ below $L$, the new excess is at least $\min(9J,L)$, with equality when $9J<L$. The strictness is necessary for general polynomial inputs. With $a=b=1$, $U=1$, $V=1+X$ and $L=9$, both powered inputs can be replaced by 1 within the window. The excess then becomes infinite. This example makes no reachability claim.
+
+[Certified Witt examples](lean/WittCarryAtlas/Binomial/Examples.lean) give $B=-A^4$ at the empty word. At `121` and `122` the signed data are $(6,12,-1,-1)$ in both cases, yet $B+A^2$ first has coefficient $+1$ at degrees 14 and 15 respectively. Thus the signed data alone cannot determine the excess.
+
+**[Research proposal for 12.2–12.4](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
+
+For safe unit-ending words with $d<e<2d$, the proposed return appending `0ii0cc` for nonzero digits $i,c$ multiplies the order pair by 18 and sets the two leading signs to $(-i,-c)$. The argument predicts an exact ninefold increase of the matched excess $J$ when $9J<\min(9(e-d),6(2d-e))$. On `10220011` followed by $n$ copies of `011011`, the predicted order of $B^7+A^8$ is $504\cdot18^n+9^n$. Thus the excess grows while $J/d$ tends to zero.
 
 [Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the proposed exclusion of identities on nonempty words. The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
 

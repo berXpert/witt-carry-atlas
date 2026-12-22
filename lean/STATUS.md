@@ -1,5 +1,10 @@
 # Verification status
 
+**[Milestone 12.1 is proved](#milestone-121-results).** Signed binomial orders,
+normalization, common exponent factors and precision transfer are polynomial
+theorems. The empty identity and the distinct excesses at `121` and `122`
+are proved for genuine words. The general return is pending in 12.2.
+
 **[Milestone 10.3 completes the rational realization proof](#milestone-103-results).**
 For every rational $r\ge1$ a finite ternary word has positive finite orders
 with $e/d=r$. The [public statements](WittCarryAtlas/Ratios/Realization.lean)
@@ -243,6 +248,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 12.1a | 01, 05.5 | [Order](WittCarryAtlas/Binomial/Order.lean) | Proved for polynomials |
 | 12.1b | 12.1a, 08.7 | [Normalize](WittCarryAtlas/Binomial/Normalize.lean) | Proved for polynomials |
 | 12.1c | 12.1b, mathlib | [Precision](WittCarryAtlas/Binomial/Precision.lean) | Proved for polynomials |
+| 12.1d | 04a, 04f, 06.3, 12.1b | [Examples](WittCarryAtlas/Binomial/Examples.lean) | Proved for Witt words |
 
 ## Scope and interpretation
 
@@ -3956,15 +3962,32 @@ The geometric sum on two units has constant term the exponent reduced modulo thr
 | Precision | `WittCarryAtlas.Binomial.common_gap` | Both inputs agree with one below h. Powered perturbations preserve agreement below min(9h,L), even for zero cutoffs. | `Van.frob`, `Van.trans` | Proved for polynomials |
 | Precision | `WittCarryAtlas.Binomial.boundary` | Unit example at equality with infinite new excess. | `Van.frob` | Proved for polynomials |
 
+### 12.1d · Genuine word excesses and the empty identity
+
+The [ghost checker](WittCarryAtlas/Certificates/Ghost.lean) verifies the three integer tables with kernel reduction. Reproduce the inputs in lean/ with `python3 tools/ghost_table.py '' --cutoff 8`, `python3 tools/ghost_table.py 121 --cutoff 14` and `python3 tools/ghost_table.py 122 --cutoff 15`. These cutoffs are inclusive. For the empty word both sides have degree eight. For the other two examples the first nonzero terms are inside the certificates. The generator and independent [research replay](../CHECKS.md#signed-binomial-cancellation) supply no proof assumptions.
+
+**Pending for 12.2.** For safe unit-ending inputs with d < e < 2d the two applications of the 0ii step still require safety and signed response windows. The required six-digit output has orders 18d and 18e with low coefficients −i and −c. Prove absolute agreement with −i A¹⁸ and −c B¹⁸ below 18d+L and 18e+L respectively for L = min(9(e−d),6(2d−e)). Since the old signs have eighteenth power one, `strip_iff` then gives exactly the hypotheses of `transfer`. The next cutoff must scale by 18. Iteration and the safe 10220011 certificate through relative degree one are pending. Neither universal safety nor D1 is an input to 12.1.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Examples | `WittCarryAtlas.Binomial.empty_identity` | Empty input, B equals minus the fourth power of A in the full polynomial ring. | `A_coeff`, `B_coeff`, `square_prefix`, `A_top`, `B_top` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.witness_121` | First A at 6 and B at 12, both negative. B plus A squared starts at 14 with coefficient one. | `first_of_prefix`, `square_prefix`, `check_sound` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.witness_122` | Same signed orders. B plus A squared starts at 15 with coefficient one. | `first_of_prefix`, `square_prefix`, `check_sound` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.wordExcess` | Normalized excess for any genuine ternary word. | `unitPart`, `excess`, `depth`, `secondDepth` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.word_order` | Tied weights and matching sign, no safety assumption. Exact order including infinity. | `depth_first`, `second_first`, `order_normalized` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.different_excess` | The normalized excesses at exponents two and one are 2 and 3 respectively. | `word_order`, `witness_121`, `witness_122` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2399 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1525 public theorems and 409 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2400 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1530 public theorems and 410 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
+| [12.1 regression commands](README.md#build-and-audit) | Python 3.13.9 with assertions. Quick checks, tripling, extended coverage, literal comparison, scale nine and 1,456 nonzero extensions passed. |
+| [12.1 binomial replay](../CHECKS.md#signed-binomial-cancellation) | C++17/GMP and Python reproduced [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Inclusive degree 256 for lengths 0–6 with 1,092 nonempty tests (relative caps 32 and 96), 1,264 double repeats on 316 stems including 132 strict cases through at most 1,080, 108 finishing and endpoint cases through at most 10,701. The 8/7 examples used caps 73, 1,305 and 23,409 and relative caps 1, 9 and 81. Finite evidence only. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
 | `python3 exploration/block_identity.py` with SymPy | Both signs passed through weights 21, 27 and 54. |
@@ -12221,4 +12244,27 @@ WittCarryAtlas.Binomial.common_gap {x y u v : Polynomial (ZMod 3)} {h L : ℕ} (
 WittCarryAtlas.Binomial.boundary :
   9 * WittCarryAtlas.Binomial.excess 1 (1 + Polynomial.X) 1 1 = 9 ∧
     WittCarryAtlas.Ternary.Van (1 - (1 + Polynomial.X) ^ 18) 9 ∧ WittCarryAtlas.Binomial.excess 1 1 1 1 = ⊤
+
+WittCarryAtlas.Binomial.empty_identity : WittCarryAtlas.Witt.B [] = -WittCarryAtlas.Witt.A [] ^ 4
+
+WittCarryAtlas.Binomial.witness_121 :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A [1, 2, 1]) 6 (-1) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 1]) 12 (-1) ∧
+      WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 1] + WittCarryAtlas.Witt.A [1, 2, 1] ^ 2) 14 1
+
+WittCarryAtlas.Binomial.witness_122 :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A [1, 2, 2]) 6 (-1) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 2]) 12 (-1) ∧
+      WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 2] + WittCarryAtlas.Witt.A [1, 2, 2] ^ 2) 15 1
+
+WittCarryAtlas.Binomial.wordExcess (w : List (ZMod 3)) (a b : ℕ) : ℕ∞
+
+WittCarryAtlas.Binomial.word_order {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3}
+  (ht : b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w)
+  (hs : s * WittCarryAtlas.Ternary.lowSign w ^ a = WittCarryAtlas.Ternary.secondSign w ^ b) :
+  (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b s).trailingDegree =
+    ↑(a * WittCarryAtlas.Ternary.depth w) + WittCarryAtlas.Binomial.wordExcess w a b
+
+WittCarryAtlas.Binomial.different_excess :
+  WittCarryAtlas.Binomial.wordExcess [1, 2, 1] 2 1 = 2 ∧ WittCarryAtlas.Binomial.wordExcess [1, 2, 2] 2 1 = 3
 ```
