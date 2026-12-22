@@ -2,7 +2,7 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-**Current focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Astra Lean handoff for 12.2](../LEAN-PLAN.md#assignment-for-astra-lean) covers signed binomial cancellation after D1.
+**Current focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Astra Lean handoff for 12.3 and 12.4](../LEAN-PLAN.md#assignment-for-astra-lean) covers signed binomial cancellation after D1.
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 

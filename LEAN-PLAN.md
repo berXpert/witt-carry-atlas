@@ -175,7 +175,16 @@ Optional application of step 1. The [common series](ratios/common-series/common-
 
 ### Assignment for Astra Lean
 
-**12.2 complete, pending coordinator review.** The [verification record](lean/STATUS.md#milestone-122-results) covers both absolute agreements, arbitrary signed lists, the individual unit windows and both exact 8/7 families. The original [four checkpoints](#122--six-digit-return-on-genuine-words) follow below. The coordinator handles integration, publication and subsequent assignments. Keep 08.8 deferred.
+**12.2 accepted.** Proceed with the two independent assignments below from the same fetched `origin/main` containing the accepted 12.2 branch. Record the actual base SHA. Keep 08.8 deferred. Follow [AGENTS.md](AGENTS.md) and the shared verification rules. The coordinator integrates and publishes each result after review.
+
+* [12.3](#123--all-rational-slopes-and-both-prescribed-signs) uses `codex/lean-12-3`. Own the construction and its finite-order argument under `lean/WittCarryAtlas/Binomial/`. Use `Band.deep` and `Gap` from [Iterate](lean/WittCarryAtlas/Binomial/Iterate.lean), retaining both the depth and precision parameters. Prove the prescribed-sign target below for every coprime pair and every positive requested excess. The degree argument avoids waiting for 12.4.
+* [12.4](#124--separate-identity-classification) uses `codex/lean-12-4`. Own the identity classification in `Binomial/Identity*.lean`. Verify the empty-word and nonempty directions independently of 12.3. One possible alternative to reflection is to compare multiplicities of roots at 0, −1 and 1 using the degree ratio. Check that evaluating at 1 forces a nonzero terminal carry only on all-ones words, then use the odd-run law.
+
+Keep the proof files disjoint. In each worktree append only the imports, audit entries, verification records and discoveries for that assignment. Update only the assigned subsection here. Preserve every prior signature. Include public statements, exact dependencies, counterexamples and any gaps. Run the full Lean build, axiom audit, declaration and signature comparisons, shortcut scan, standard Python regressions and independent binomial replay. Commit coherent checkpoints locally and report them to the coordinator. Do not push or merge. The coordinator will reconcile the shared records and audit the combined tree.
+
+### Completed assignment · 12.2
+
+**12.2 complete and reviewed at `b6f63ae`.** The [verification record](lean/STATUS.md#milestone-122-results) covers both absolute agreements, arbitrary signed lists, the individual unit windows and both exact 8/7 families. The original [four checkpoints](#122--six-digit-return-on-genuine-words) follow below. The coordinator handles integration, publication and subsequent assignments. Keep 08.8 deferred.
 
 For 12.3, [Band.deep](lean/WittCarryAtlas/Binomial/Iterate.lean) takes a safe unit-ending seed with d < e < 2d, two nonzero output signs and independent lower bounds for depth and common gap. It preserves the ratio by cross multiplication. The [intermediate windows](lean/WittCarryAtlas/Binomial/Block.lean) at a zero require only the strict lower inequality on safe unit endings. Neither the [normalized-excess study](research/arithmetic/astra/normalized-excess/README.md) nor universal safety is a hypothesis.
 
