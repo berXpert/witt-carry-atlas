@@ -23,7 +23,7 @@ The researcher tested the window recurrences against exact centered ghosts on al
 
 ## First unchecked shell: all three cases resolved
 
-For total run length 20, \(m=11\), \(q=59049\), and the prior formula fixes \(d_1=314928\) with positive sign. The preregistered prediction from the earlier excesses 6 and 18 was degree \(5q+54=295299\). Exact origin ghosts through degree 295310 gave the first term \(-t^{295299}\) for **all three** pairs \((5,15),(11,9),(17,3)\), with exact division at each ghost step. Thus none matches the fixed-point order. Combined with the earlier exclusions, there is no odd-run equality through total run length 20. The next eligible shell is total 26.
+For total run length 20, \(m=11\), \(q=59049\), and the prior formula fixes \(d_1=314928\) with positive sign. The preregistered prediction from the earlier excesses 6 and 18 was degree \(5q+54=295299\). Exact origin ghosts through degree 295310 gave the first term \(-t^{295299}\) for **all three** pairs \((5,15),(11,9),(17,3)\), with exact division at each ghost step. Vela independently reproduced all three origin orders and signs using the repository GMP evaluator at the same cutoff. Thus none matches the fixed-point order. Combined with the earlier exclusions, there is no odd-run equality through total run length 20. The next eligible shell is total 26.
 
 The six checked placements give excess \(d_0-5q=2\cdot3^M\) at \(m=3M+2\) for \(M=1,2,3\). The next theory task is to derive or refute this exact pattern and its leading sign; the result proved here is only the cancellation through \(5q\).
 
