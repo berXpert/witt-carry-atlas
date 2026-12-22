@@ -678,6 +678,14 @@ $$
 $$
 respectively. The first integer lies strictly between $(8s+2)^2$ and $(8s+3)^2$ for $s\ge4$. At $s=2$ it is 388, between $19^2$ and $20^2$. The second is strictly between $(9s)^2$ and $(9s+1)^2$ throughout. A rational square that is a natural number is a natural square, ruling out both possibilities. This [proof](lean/WittCarryAtlas/Ratios/ReciprocalFixed.lean) concerns individual legal blocks. It does not classify compositions.
 
+## Signed binomial cancellation
+
+**[Proposed research proof](research/arithmetic/astra/binomial/README.md), pending review and Lean verification.** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it constructs a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow. Even the signs and orders together do not determine the excess. At `121` and `122` the signed pairs coincide, yet $B+A^2$ starts at 14 and 15.
+
+For safe unit-ending words with $d<e<2d$, appending `0ii0cc` for nonzero digits $i,c$ multiplies the order pair by 18 and sets the two leading signs to $(-i,-c)$. The argument predicts an exact ninefold increase of the matched excess $J$ when $9J<\min(9(e-d),6(2d-e))$. On `10220011` followed by $n$ copies of `011011`, the predicted order of $B^7+A^8$ is $504\cdot18^n+9^n$. Thus the excess grows while $J/d$ tends to zero.
+
+[Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the proposed exclusion of identities on nonempty words. The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
+
 ## 10 research · The first difference at period 18
 
 **Proposed computer-assisted proof, pending review and Lean verification.** For the E and F blocks from 121, the [common series](ratios/common-series/common-series.md) explains a cancellation excess of 54 with the original unreduced powers. Dividing out that series gives an error unit whose first nonconstant degree $D$ is 324 or 378 from level two onward. The first coefficient changes sign after three levels.

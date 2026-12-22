@@ -8,6 +8,10 @@ The [new rescaled functions](../frobenius/profiles.md) give a second problem. Fo
 
 The [earlier 3-adic construction](../../ratios/common-series/adic.md) provides a comparison case. Its indices and normalization differ, so a correspondence between families needs an explicit map.
 
+## Signed binomial cancellation
+
+At a fixed slope, how many coefficients of two balanced powers can agree? The [proposed proof](astra/binomial/README.md) constructs arbitrarily large finite excess for either prescribed sign at every reduced slope at least one. The six-digit suffix preserves the slope while changing the scale. The [checks](astra/binomial/checks.txt) are finite. [Milestone 12](../../LEAN-PLAN.md#assignment-for-astra-lean) is planned. The attainable excesses at a fixed scale and bounds on normalized excess remain open.
+
 ## Two legal suffixes and a shared operator
 
 The [operator study](operator-bridge.md) connects the silver transformation, rational block maps and the rescaled Frobenius action. The [projective argument](projective-blocks.md) proves on paper that two legal suffixes suffice to realize every invertible projective action at any fixed ternary precision. The proof of generation uses only the verified block formulas and elementary matrix arithmetic.

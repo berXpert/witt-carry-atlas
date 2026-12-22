@@ -2,14 +2,18 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
-Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. Astra Lean is on hold.
+Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) starts at 12.1.
+
+## Signed binomial cancellation after D1
+
+The [research proof](arithmetic/astra/binomial/README.md) and [checks](arithmetic/astra/binomial/checks.txt) are at `e4187e8` on `codex/astra-binomial`, based on `d59c29b`. The assignment depends on this handoff and the research commit. Follow [the branch agreement](../AGENTS.md) before starting. The first checkpoint covers polynomial orders and Frobenius precision. Keep the word construction and the all-word identity question separate. See [D7–D10](CONJECTURES.md#signed-binomial-cancellation) for evidence and scope.
 
 ## Round three: two completed results
 
 - [Geometry gap through 5q](geometry/two-run-gap.md): the only remaining odd residue class has no term through $5q$. All three first unchecked cases (total 20) have $d_0=295299$ and $d_1=314928$. The next eligible shell is total 26. **Theory task:** derive or refute the observed first excess $2\cdot3^M$ when $m=3M+2$; the current proof only covers the gap.
 - [Hahn real branch](frobenius/hahn-real-branch.md): all three degree-15 forcing coefficients vanish in the $1,d,d^2$ basis. This adds nine continuations over the subfield with 27 elements, bringing the degree-15 total over the field with 729 elements to 27. **Compute task:** finish the three numeric degree-123 traces of the original 18 descendants with the new [runner](frobenius/hahn_trace.py); treat the nine additional branches as a separate test. No result at degree 123 is inferred from a partial Newton residual.
 
-Both results were independently replayed. Neither settles the general conjecture. The common distinction is between where a coefficient is allowed and whether it actually survives. No identification is made between the Geometry and Hahn observables. Missing Powers and Arithmetic remain queued, Topology exploratory, and Lean paused.
+Both results were independently replayed. Neither settles the general conjecture. The common distinction is between where a coefficient is allowed and whether it actually survives. No identification is made between the Geometry and Hahn observables. At that checkpoint Missing Powers and Arithmetic remained queued, Topology was exploratory and Lean was paused.
 
 [Round two](geometry/two-run-parity.md) · [Trace reduction](frobenius/hahn-trace-reduction.md) · [First two-run review](geometry/two-run-review.md)
 

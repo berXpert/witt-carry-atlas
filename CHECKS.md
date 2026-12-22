@@ -8,6 +8,22 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Signed binomial cancellation
+
+The [research note](research/arithmetic/astra/binomial/README.md) gives the hypotheses and precision of each finite test. From the repository root with C++17, GMP and Python 3.10+ run the following in a shell. Set the GMP include and library paths for your installation if needed.
+
+~~~sh
+(
+  set -e
+  out=$(mktemp -d)
+  c++ -O3 -std=c++17 exploration/fast_suffix.cpp -I/opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib -lgmp -o "$out/ghost"
+  python3 -B research/arithmetic/astra/binomial/check.py "$out/ghost" > "$out/checks.txt"
+  diff -u research/arithmetic/astra/binomial/checks.txt "$out/checks.txt"
+)
+~~~
+
+An empty diff reproduces the record. The largest $8/7$ example computes through degree 23,409 and compares the normalized powers through relative degree 81. Its reported order 163,377 includes the common monomial order.
+
 ## Explore the data
 
 ```sh

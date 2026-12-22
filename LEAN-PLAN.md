@@ -4,6 +4,8 @@ This is a work queue for Codex. Place this file at the repository root. The plan
 
 **The original roadmap concludes with [10.3](lean/STATUS.md#milestone-103-results).** The initial prompts below are retained for context. Independent research, including 08.8, remains outside the realization proof.
 
+**Next assignment for Astra Lean** · [12.1 — Binomial order and Frobenius precision](#assignment-for-astra-lean). The original prompts below describe the earlier cycle.
+
 ## First request
 
 ```text
@@ -48,6 +50,7 @@ lean/
     Certificates/
     Primes/
     Ratios/
+    Binomial/  (planned)
 ~~~
 
 The existing research notes stay in their original locations. Link to lean/STATUS.md from the main README once the project builds. Keep the verification status of partial results precise.
@@ -165,6 +168,69 @@ Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md
 3. **[10.3 complete](lean/STATUS.md#milestone-103-results).** [Interpret legal programs](lean/WittCarryAtlas/Ratios/Interpret.lean) from 121 and prove the [universal ratio theorem](lean/WittCarryAtlas/Ratios/Realization.lean). For all positive integers $a\ge b$, a finite ternary word has finite positive orders with $b\,e=a\,d$. The construction gives a unit ending below three and permits trailing zeros. [Arithmetic closure](lean/WittCarryAtlas/Ratios/Arithmetic.lean) and the [fixed families](lean/WittCarryAtlas/Ratios/FixedFamily.lean) are proved, including the exclusion of [reciprocal fixed points](lean/WittCarryAtlas/Ratios/ReciprocalFixed.lean). The minimum scale and the soundness of the experimental word algorithms are separate questions.
 
 Optional application of step 1. The [common series](ratios/common-series/common-series.md) and [period law](ratios/common-series/period.md) give a proposed signed comparison for the E and F families from 121. The abstract shift argument can be separated from the two weighted polynomial identities and the seed certificates. This research is independent of the rational descent and finite covering certificate.
+
+## 12 · Signed binomial cancellation
+
+**Astra Lean handoff. Start with 12.1 only.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` requires independent review. No part of 12 is marked proved here.
+
+### Assignment for Astra Lean
+
+Proceed with milestone 12.1 — Binomial order and Frobenius precision.
+
+Synchronize with `origin/main`, preserve existing work and record the starting SHA. Follow [AGENTS.md](AGENTS.md) for a new `codex/lean-12-1` worktree. This assignment depends on the binomial research and this handoff. If still pending on `codex/astra-binomial`, wait for integration or agree explicitly on the published handoff commit as a different base. Keep the primary checkout on `main`.
+
+Read this plan, [DISCOVERIES.md](DISCOVERIES.md#signed-binomial-cancellation), [the research proof §§1–3](research/arithmetic/astra/binomial/README.md), [D1](lean/WittCarryAtlas/Ratios/Realization.lean), [order](lean/WittCarryAtlas/Algebra/Order.lean), [the Witt experiment](lean/WittCarryAtlas/Witt/Experiment.lean) and [the verification record](lean/STATUS.md#verification). Put new modules under `lean/WittCarryAtlas/Binomial/`. Reuse the existing orders, `Van`, `First`, `depth`, `secondDepth` and signed coefficient APIs. Preserve all current names and signatures.
+
+**Eventual target for 12.3.** For each $a,b,H\in\mathbb N$ with $0<b\le a$, $\gcd(a,b)=1$, $H>0$, and each **prescribed** $\lambda\in\mathbb F_3^\times$, produce a nonempty finite ternary word $w$ with positive finite $d,e$ and
+$$
+be=ad,\qquad ad+H\le\operatorname{ord}_X(B_w^b-\lambda A_w^a)<\infty .
+$$
+Use the genuine polynomial residual with the sign embedded by `Polynomial.C`. The scale of $(d,e)$ may vary. Neither exact attainment of every excess nor unbounded normalized excess is claimed.
+
+#### 12.1a · Orders and signs
+
+For nonzero $A,B\in\mathbb F_3[X]$ of finite orders $d,e$ and low coefficients $\alpha,\beta$, take positive $a,b$ and nonzero $\lambda$. Prove the minimum-order rule away from $be=ad$. At equality prove strict rise exactly when $\lambda\alpha^a=\beta^b$. Include the identically zero residual in the strict-rise case. Avoid `natTrailingDegree` on a residual until nonvanishing is available.
+
+#### 12.1b · Normalization and precision
+
+Factor $A=\alpha X^d U$, $B=\beta X^e V$ with polynomial $U(0)=V(0)=1$. For the matching sign prove
+$$
+o(B^b-\lambda A^a)=ad+o(V^b-U^a)
+$$
+in `ℕ∞`, including infinity. Provide equivalent coefficient-window tests for excess at least $h$ and exact excess $j$. A formulation using direct vanishing below $ad+h$ avoids truncated subtraction. Use strict upper cutoffs throughout. Distinguish the first coefficient *at* the cutoff from all earlier zeros.
+
+#### 12.1c · Frobenius and perturbations
+
+Prove $o(V^{18b}-U^{18a})=9o(V^b-U^a)$ using the ninth power and the nonzero constant term of $V^b+U^a$. If new normalized inputs agree with $U^{18},V^{18}$ below $L$, prove $J'\ge\min(9J,L)$ and $J'=9J$ when $9J<L$. At equality retain the lower bound. Also propagate a common gap $h$ from 1 for both units to $\min(9h,L)$. Optional generalization for a common exponent factor $g>0$ gives multiplier $3^{v_3(g)}$ with the sign raised to $g$.
+
+#### 12.1d · Small checks and completion
+
+Check the empty word $B=-A^4$ and the two words `121` and `122`. Both have $(d,e,\alpha,\beta)=(6,12,-1,-1)$, while $B+A^2$ has orders 14 and 15 respectively. Use genuine Witt identities or the existing verified ghost checker. If the examples need another certificate, report its precise cutoff and status separately. The [experimental code](research/arithmetic/astra/binomial/check.py) supplies independent comparisons only.
+
+Apply the shared verification rules above at each milestone. Update `lean/WittCarryAtlas.lean`, `lean/Audit.lean`, `lean/STATUS.md`, `DISCOVERIES.md` and this plan. Run the [build, axiom audit and Python regressions](lean/README.md#build-and-audit). Check declaration coverage against the audit and status map, regenerate and compare the public `#check` signatures, and scan for prohibited shortcuts. Replay the [binomial checks](CHECKS.md#signed-binomial-cancellation) and report exact cutoffs, failures and any unavailable checks. Record weaker hypotheses, counterexamples and unresolved proof steps. Commit each coherent checkpoint locally. Do not push the Lean assignment.
+
+**Stop before 12.2.** Report the branch, base and commit SHAs, elaborated statements, axiom dependencies, checks and the precise interface still needed for 12.2.
+
+### 12.2 · Six-digit return on genuine words
+
+Requires 12.1. Review [§§2–3](research/arithmetic/astra/binomial/README.md), [five row windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean), [shift to C](exploration/scale-nine.md), [unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) and [the signed witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean).
+
+1. For a safe unit-ending input with $d<e<2d$, let $S_i$ append `0ii`, $i=\pm1$. Prove preservation of safety and the response comparisons with $B^3,-iA^6$ to the relative precisions in §3. Clear fractional cutoffs by cross-multiplication.
+2. Apply $S_i$ then $S_c$. With $L=\min(9(e-d),6(2d-e))$, prove orders $(18d,18e)$, signs $(-i,-c)$ and agreement with $-i A^{18},-c B^{18}$ below $18d+L,18e+L$ respectively. Verify that the next cutoff is $18L$. Iterate the bounds of 12.1c, allowing independent final signs. The matching sign at the input can differ from the prescribed output sign.
+3. Certify `10220011` through relative degree one, including safety. For its continuation by $n$ copies of `011011` prove $(d_n,e_n)=18^n(63,72)$ and $o(B_n^7+A_n^8)=504\cdot18^n+9^n$. Verify the minus variant by changing the last block for $n\ge1$.
+
+### 12.3 · All rational slopes and both prescribed signs
+
+Requires 12.2 and the D1 construction. Review [§§2, 4 and 5](research/arithmetic/astra/binomial/README.md). Express a growing gap as a finite precision goal with arbitrarily large depth. A family with controllable *individual* gaps is needed for finishing operations.
+
+1. Strengthen [legal program interpretation](lean/WittCarryAtlas/Ratios/Interpret.lean) to safe witnesses for $1<r<2$. D1 alone supplies no safety certificate. Check every zero, especially the left arm at $(6M,6M)$ where $\tau<8M$. Prove the sign selection using coprimality.
+2. Treat ratios two, one, the open interval $(2,3)$ and three separately. The tie starts at `1` and reverses its second sign. The gap bound from step one is $2\cdot3^{n-1}$, since `121` refutes $3^n$. For the negative sign at three audit the divided cubes through degrees strictly below $20d$ using [Range.shift_one](lean/WittCarryAtlas/Ratios/Drift.lean) and [delta_two_window](lean/WittCarryAtlas/Ternary/CollisionAux.lean). Justify lift changes before reduction.
+3. Use [zero tails](lean/WittCarryAtlas/Ternary/ZeroTail.lean) and [the crossing](lean/WittCarryAtlas/Ternary/ZeroCrossing.lean) for higher slopes. Retain the $5/3$ sign condition, follow the gap through every zero, and cover odd integers from five with both signs. Assemble the target above.
+4. For finiteness there is a shorter route to check independently. At index $n=|w|+1$ the [top degrees](lean/WittCarryAtlas/Witt/Nonvanishing.lean) are $2D,2(3D+1)$ for $D=(3^n-1)/2$. An identity implies $b(3D+1)=aD$, hence $D\mid b$. Choose witnesses with $D>b$, for example by requiring $d>2b$ since $d\le2D$. This would avoid a dependency on the full identity classification.
+
+### 12.4 · Separate identity classification
+
+Independently review the [reflection argument](geometry/three-points.md) and §1 of the research note. Prove or correct the proposed exclusion of exact binomial identities on all nonempty words. Classify the empty exception with $a=4b$ and $\lambda=(-1)^b$. Do not assume the chapter 11 reflection result, unrestricted safety, insertion, missing powers, the proposed common series or any global ABC statement. Fixed-scale spectra and a general bound on $J/d$ remain research questions.
 
 ## Open research
 

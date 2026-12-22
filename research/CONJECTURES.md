@@ -42,6 +42,17 @@ The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 an
 | D5 | On one mod-three class each fourth iterate is conjugate to $S$ on the limiting profile orbit closure. | 🟠 [Index-coordinate construction](arithmetic/operator-bridge.md), using F4 for the centered interpretation |
 | D6 | Separation degrees alone determine the operator $S$. | 🔴 [Counterexample](arithmetic/operator-bridge.md#5-what-the-evidence-distinguishes) using $1-F$ |
 
+## Signed binomial cancellation
+
+Use orders at $t=0$. For $be=ad$ choose the sign that cancels the leading coefficients and write $J=o(B^b-\lambda A^a)-ad$, allowing infinity. The [Lean plan](../LEAN-PLAN.md#assignment-for-astra-lean) treats these claims separately from D1.
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| D7 | For coprime $a\ge b>0$, either prescribed sign and every $H>0$, some nonempty word has $be=ad$ and $ad+H\le o(B^b-\lambda A^a)<\infty$. | 🟢 [Research proof](arithmetic/astra/binomial/README.md), pending review |
+| D8 | At a safe unit ending with $d<e<2d$, `0ii0cc` for signs $i,c$ gives $18(d,e)$, signs $(-i,-c)$ and $J'\ge\min(9J,L)$ with equality if $9J<L$, where $L=\min(9(e-d),6(2d-e))$. | 🟢 [Two repetitions, §3](arithmetic/astra/binomial/README.md), pending review |
+| D9 | For positive exponents and nonzero sign the only identities are on the empty word with $a=4b$ and $\lambda=(-1)^b$. | 🟢 [Identity argument](arithmetic/astra/binomial/README.md#exact-identity-is-exceptional), pending review |
+| D10 | The finite tests cover 1,092 nonempty words through length six, 1,264 returns, 108 finishing and endpoint cases and three levels of the $8/7$ family. | 🔵 [Recorded cutoffs](arithmetic/astra/binomial/checks.txt) · [Reproduction](../CHECKS.md#signed-binomial-cancellation) |
+
 ## Beyond the leading excess
 
 | ID | Statement | Status and evidence |
