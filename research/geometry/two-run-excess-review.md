@@ -74,7 +74,9 @@ If either length is odd, the centered bound $W(a+1)W(b+1)$ is $4/3$
 times the origin boundary $W(a+b+2)$. With one odd length the origin run
 is odd and its boundary is attained. For two odd lengths put
 $m=(a+b+2)/2$, $q=3^{m-1}$ and $h=(a+1)/2$. Both negative digits are in
-even positions. The origin coefficient at $4q$ is $5-m$. If this vanishes,
+even positions. Write each pair as $(1,x_i)$ and set
+$\mu_i=1-\sum_{k\le i}x_k$, $K_j=\sum_{i<j}(x_i-\mu_i^2)$.
+The origin coefficient at $4q$ is $5-m$. If this vanishes,
 the [next coefficient](two-run-parity.md) at $14q/3$ is $h$ in the field,
 with no terms between. Indeed $\sum_{j>i}x_j=\mu_i$ when $\mu_m=0$,
 so $-\sum_j x_jK_j=\sum_{i<m}(1-x_i)\mu_i=2\mu_h=h$.
@@ -102,16 +104,18 @@ In the [product formula](../../exploration/scalar-bounds.md#avoid-negative-expon
 put $p=3^l$. For $5p<k<6p$, $i=2l+1$, every $j<k$ has $v_3(j)\le l+1$.
 The product difference is divisible by $p$ and $v_3(k)<l$. For
 $3p<k<10p/3$, $i=2l$, the same denominator bound leaves $p/3$ and
-$v_3(k)<l-1$. The smallest intervals are empty. Neither reasoning
-includes the upper endpoint.
+$v_3(k)<l-1$. The smallest intervals are empty. Both windows exclude the upper endpoint.
 
-At scale $r=3^{j-1}$, the odd row $O_j$ starts at $2r$, the even row
+Let $O_j,E_j$ denote the responses after the first $2j-1,2j$ digits,
+respectively. At scale $r=3^{j-1}$, $O_j$ starts at $2r$ and
 $E_j$ at or above $4r$. In the odd row the discarded old fifth and cubic
 powers cost at least $10r/3$ and $4r$. In the even row the omitted cubic
 and fifth powers cost at least $6r$ and $20r/3$. The old quartic at
 $16r/3$ is inside the even window. Cubing carries the strict windows to
 $10r$ and $18r$. Subtracting cancels the old sums, leaving the two new
 summands and the exceptional change in $\beta$ in (4).
+Here $\beta_1=\beta_2=1$ and all later $\beta_j=0$ because $D_2$
+skips degree 9.
 
 **Seed (5).** Direct binomial division gives coefficients
 $173586,312455,482885$ for $D_2(1,Z)$ at degrees $9,10,11$.
@@ -177,7 +181,7 @@ $r=3^{3H-1}$. Its normalized input $T$ begins with $c t^d$, where
 $(c,d)=(-1,0)$ for $H=1$ and $(+1,2\cdot3^{H-1})$ otherwise, from
 the $H-1$ preceding SD blocks. In particular $d<r/3$.
 
-Write $F(T)=T^3$. By (8), the error after subtracting the additive
+Write $F(T)=T^3$ and $P_i=t^{-2r_i}O_i$ with $r_i=3^{i-1}$. By (8), the error after subtracting the additive
 operator $F-1$ or $F(F-1)$ has no term before $\gamma(2r/3+d)$.
 Its coefficient there is $-K_i c$ because
 $P_i^5=-1-K_i t^{2\gamma r/3}+\cdots$ and the full window ends

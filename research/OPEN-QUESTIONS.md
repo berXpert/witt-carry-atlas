@@ -17,7 +17,7 @@ The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. Th
 
 ## Next comparisons
 
-- **Geometry** — Classify words $1^a2\,1^b2$ for which $d_1=d_0$. Determine which departures are detectable from $a,b$ modulo three.
+- **Geometry** — Independently review the [two-run criterion and first placement differences](geometry/two-run-excess-review.md). For $1^a2\,1^b2\,1^c2$, which length parities permit equal multiplicities? Include empty runs.
 - **Frobenius** — How do the fixed-point orders of $C-A^3$ and $B-A^3$ differ on the same family? Record which coordinate is being compared.
 - **Missing powers** — Can reachability impose additional conditions on the Taylor coefficients of $\bar A$ at $z=1$? Reflection alone allows arbitrary orders there.
 - **Arithmetic** — How much of the limiting function suffices to recover each ternary digit of the index? Is there a finite-word operation realizing addition of the recovered parameters?

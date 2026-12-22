@@ -7,6 +7,8 @@ for m in range(1, 5):
     q, L = 3**(3*m+1), 3**m
     data = [(out / f"{6*h-1}-{6*(m-h)+3}-0").read_bytes() for h in range(1, m+1)]
     for h, early in enumerate(data, 1):
+        centered = (out / f"{6*h-1}-{6*(m-h)+3}-1").read_bytes()
+        assert centered == b"0"*(16*q//3)+b"1", (m, h)
         prefix = bytearray(b"0")*(5*q+6*L+1)
         for k, c in enumerate((-1, -1, 1, 1, 2*m-2+int(h > 1)), 2):
             prefix[5*q+k*L] += c%3
