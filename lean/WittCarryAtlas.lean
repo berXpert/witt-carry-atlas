@@ -224,3 +224,4 @@ import WittCarryAtlas.Binomial.Families
 import WittCarryAtlas.Binomial.SafeProgram
 import WittCarryAtlas.Binomial.Jets
 import WittCarryAtlas.Binomial.TieGap
+import WittCarryAtlas.Binomial.Middle
