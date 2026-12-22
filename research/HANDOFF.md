@@ -4,6 +4,10 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. Astra Lean is on hold.
 
+## Latest independent review
+
+[Geometry and Frobenius review](geometry/two-run-review.md): the two-run family has a counterexample to the mod-three-only equality rule, reproduced independently across the full 28-pair triangle. The next Geometry question is whether both run lengths must be even when the two orders match. In Frobenius, three trace values at degree 123 remain to compute on representatives of the 18 known continuations. Keep Missing Powers and Arithmetic queued, Topology exploratory, and Lean paused.
+
 ## Integrated research and next assignments
 
 | Research head | Result | Remaining review |
