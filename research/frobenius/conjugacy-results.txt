@@ -1,0 +1,13 @@
+Grid 1/972, limiting seed below 243/2: 1671 real, 470 imaginary terms
+  From Q defect alone: G_1(F) by index {0: 1, 1: 1, 2: 1}, both squared actions passed on calibrated seeds
+  Each shadow decoded j=1, finite transfer first error 10
+1->2: below 27/2, first defects ('11', 1) and ('10', 1), corrected mismatches 0
+  Lattice positions 13122 (including absent powers), phase and inverse checks passed
+  From Q defect alone: G_2(F) by index {0: 2, 3: 1}, both squared actions passed on calibrated seeds
+  Each shadow decoded j=2, finite transfer first error 83
+2->3: below 243/2, first defects ('83', 1) and ('118', 2), corrected mismatches 0
+  Lattice positions 118098 (including absent powers), phase and inverse checks passed
+27 generated phases checked both ways, scalar conjugacy passed
+40 digit-mask recurrences and operator squares checked
+6 special indices through j=727 checked algebraically, including both signed tails
+32 substitution truncations checked

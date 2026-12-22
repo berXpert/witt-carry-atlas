@@ -1,0 +1,7 @@
+Forecast k=11 -> 14, strict cutoff 2187/2. No k=14 input.
+P baseline 43046721, unit 729, 46038 nonzero of 797162 shifts
+  degree 43579620 (T^731): plain 2, corrected 0
+  SHA-256 50dc8106eb28982b84c4ce1c77f0868a56d87633c901bd7f308745e6649ceb72
+Q baseline 15943230, unit 324, 12088 nonzero of 354294 shifts
+  degree 16179750 (T^730): plain 0, corrected 2
+  SHA-256 0f6f8eb81c0a2b2600035ed1d92e650ab007583c99502ce368361bfca5349ce7
