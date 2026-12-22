@@ -13,4 +13,10 @@ The reflection $t\mapsto-1-t$ has one fixed point on the ternary line. For $z=(t
 
 For the word 112 all three upstairs multiplicities equal six. Downstairs the two measurements are six and three. This gives a concrete control for [the missing-power question](../missing-powers/README.md).
 
-Next compare $1^a2\,1^b2$ across all three points. Record both orders, both leading signs and the precision. A translation of a truncated polynomial about zero is unreliable away from zero. Use a complete polynomial or compute fresh centered ghosts.
+## Two runs
+
+For $1^a2\,1^b2$ the [reviewed odd-run argument](two-run-excess-review.md#why-every-odd-case-is-strict) gives $d_0<d_1$ whenever either length is odd. For even lengths the centered order is $4\cdot3^{(a+b)/2}$. The [proposed full classification](two-run-excess-review.md#equality-criterion) gives equality for such lengths exactly when $(a+b)/2+\mathbf1_{a>0}$ is nonzero modulo three. In particular $(2,2)$ fails and $(2,4)$ succeeds.
+
+The [first difference between placements](two-run-excess-review.md#first-difference-for-any-two-placements) concerns a later coefficient at zero. That extension and the even case await independent review. See the [direct checks](vela/two-run/README.md) for caps and methods.
+
+A translation of a truncated polynomial about zero is unreliable away from zero. Use a complete polynomial or compute fresh centered ghosts.

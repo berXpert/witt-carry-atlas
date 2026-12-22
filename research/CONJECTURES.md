@@ -22,6 +22,9 @@ For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)
 |---|---|---|
 | G1 | For odd primes, positive coordinates are invariant under $t\mapsto-1-t$. | 🟢 [Reflection argument](../geometry/three-points.md) |
 | G2 | For this family in characteristic three, $d_0=d_{-1}=d_1=2q$ and $e_1=6q$. | 🟢 [Centered calculation](../geometry/three-points.md#proof-at-the-fixed-point) |
+| G3 | For $w=1^a2\,1^b2$, either run odd implies $d_0<d_1$. The last class $a=6H-1$, $b=6(M-H)+3$ has $d_0=5q+2\cdot3^M$, $d_1=16q/3$, $q=3^{3M+1}$. | 🟣 [Astra's argument reviewed by Vela](geometry/two-run-excess-review.md#why-every-odd-case-is-strict) |
+| G4 | For $1^a2\,1^b2$, equality holds exactly for even $a,b$ with $(a+b)/2+\mathbf1_{a>0}\not\equiv0\pmod3$. | 🟢 [Vela's deduction](geometry/two-run-excess-review.md#equality-criterion) · 🔵 [153 pairs](geometry/vela/two-run/README.md) · review pending |
+| G5 | For $H<J$ in G3's last class the first difference $A_J-A_H$ after removing $t^{5q}$ occurs at $6\cdot3^M$ for $H=1$, otherwise at $2\cdot3^M+2\cdot3^{M+2H-1}$. | 🟣 First case reviewed · 🟢 [General comparison](geometry/two-run-excess-review.md#first-difference-for-any-two-placements) pending review |
 | F1 | For $k=3j+2$, $R_k$ starts with $+s^{9q+3^{j+2}}$. | 🟢 [Two finite seeds and induction](frobenius/two-rates.md) · 🟣 [Independent proof reviewed](frobenius/astra-review.md) |
 | F2 | For the same progression with $k\ge5$, $U_k=s^{-9q}R_k$ obeys $U_{k+3}\equiv U_k^3-U_k^9+U_k^{27}$ modulo $s^{2q}$. | 🟢 [Signed transport](frobenius/two-rates.md) |
 | F3 | Direct calculations at $k=5,8$ agree with F2 at every shift below 486. | 🔵 [Reproduction record](frobenius/two-rates-results.txt) |

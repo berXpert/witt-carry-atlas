@@ -10,9 +10,15 @@ The [polynomial layer and small word certificates](../lean/STATUS.md#milestone-1
 
 The [binomial argument](arithmetic/astra/binomial/README.md) at `e4187e8` and the [normalized-excess study](arithmetic/astra/normalized-excess/README.md) at `286d50d` have separate scopes. The latter studies fixed-pair termination, linear lower bounds and isolation. Its new claims await independent review. See the [claim register](CONJECTURES.md#signed-binomial-cancellation).
 
+## Round four · two-run geometry
+
+Astra's `2ec586d` resolves the [round-three gap](geometry/two-run-gap.md). Vela's [independent review](geometry/two-run-excess-review.md) accepts the exact first excess, the centered sign and the strict comparison for every word with an odd run. The [local replay](geometry/vela/two-run/README.md) matched all 20 digests through total 26 and all ten pairwise predictions. Commit `2516983` repairs the separate constant-cubing overflow.
+
+**Next independent review.** Check G4 and G5 in the [claim register](CONJECTURES.md). For G4 check the virtual digit, the sign when $b=0$ and the actual first digit when $a=0$. For G5 check that the two paths have the same input at $j=3H$, the different odd units give the stated sign, and subsequent errors stay above the proposed shift. The later comparison is independent of G4. Keep Chapter 11 at research level.
+
 ## Round three: two completed results
 
-- [Geometry gap through 5q](geometry/two-run-gap.md): the only remaining odd residue class has no term through $5q$. All three first unchecked cases (total 20) have $d_0=295299$ and $d_1=314928$. The next eligible shell is total 26. **Theory task:** derive or refute the observed first excess $2\cdot3^M$ when $m=3M+2$; the current proof only covers the gap.
+- [Geometry gap through 5q](geometry/two-run-gap.md): the only remaining odd residue class has no term through $5q$. All three first unchecked cases (total 20) have $d_0=295299$ and $d_1=314928$. At that stage the first excess $2\cdot3^M$ was a prediction and total 26 was the next eligible shell.
 - [Hahn real branch](frobenius/hahn-real-branch.md): all three degree-15 forcing coefficients vanish in the $1,d,d^2$ basis. This adds nine continuations over the subfield with 27 elements, bringing the degree-15 total over the field with 729 elements to 27. **Compute task:** finish the three numeric degree-123 traces of the original 18 descendants with the new [runner](frobenius/hahn_trace.py); treat the nine additional branches as a separate test. No result at degree 123 is inferred from a partial Newton residual.
 
 Both results were independently replayed. Neither settles the general conjecture. The common distinction is between where a coefficient is allowed and whether it actually survives. No identification is made between the Geometry and Hahn observables. At that checkpoint Missing Powers and Arithmetic remained queued, Topology was exploratory and Lean was paused.

@@ -10,7 +10,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 | Program | Priority | Current question | Next decision |
 |---|---|---|---|
-| [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Classify the first departures from the family of ones ending in 2 |
+| [A. Geometry](geometry/README.md) | Highest | Which words have equal multiplicities at all rational points? | Review the [two-run criterion and later placement differences](geometry/two-run-excess-review.md) |
 | [B. Frobenius](frobenius/README.md) | Highest | Can one finite field support the entire substitution? | Evaluate the degree-123 obstruction and simplify the three-zero prefix tests |
 | [C. Missing powers](missing-powers/README.md) | High | What restricts orders over $z=1$? | Separate reachable polynomials from invariance alone |
 | [D. Arithmetic](arithmetic/README.md) | High | Which operations act directly on words or limiting profiles? | Recover a parameter digit from each new separation degree |
@@ -23,7 +23,7 @@ These are research topics. The separate [Lean plan](../LEAN-PLAN.md) records for
 | Topic | Scope | Current evidence |
 |---|---|---|
 | 11.1 | Odd-prime reflection | [Research proof](../geometry/three-points.md#why-there-are-two-different-measurements) |
-| 11.2 | Ternary three-point multiplicity | [Derivation and direct checks](../geometry/three-points.md) |
+| 11.2 | Ternary three-point multiplicity | [Single run](../geometry/three-points.md) and [two-run review](geometry/two-run-excess-review.md) |
 | 11.3 | Powers of three at the branch point of the quotient | [Geometric consequence](geometry/README.md) |
 | 11.4 | Offset cancellations and excess | [Independent derivations](frobenius/astra-review.md) of the leading term |
 | 11.5 | Frobenius comparisons and rescaled functions | [Joint orbit](frobenius/conjugacy.md), [Hahn substitution](frobenius/hahn.md) and [three-zero perturbations](frobenius/astra/three-zeros/README.md) at research level |
