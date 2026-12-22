@@ -693,9 +693,9 @@ For [any sequence](lean/WittCarryAtlas/Binomial/Iterate.lean) of $n\ge1$ returns
 
 At [`10220011`](lean/WittCarryAtlas/Binomial/Seed.lean) the data are $(63,72,-1,-1)$, the relative linear coefficients are $1,0$, and $J_{8,7}=1$. Following this seed by $n$ copies of `011011` gives [order $504\cdot18^n+9^n$ for $B^7+A^8$](lean/WittCarryAtlas/Binomial/Families.lean). For $n\ge1$ replace the last `011` by `022` to get the same order for $B^7-A^8$. The formulas give $J_n/d_n=1/(63\cdot2^n)$, so the excess grows while this fraction tends to zero.
 
-**[Research proposal for 12.3–12.4](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
+**[Research proposal for 12.3](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
 
-[Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the proposed exclusion of identities on nonempty words. The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
+[Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the [exclusion of identities on nonempty words](lean/WittCarryAtlas/Binomial/Identity.lean). The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
 
 ## 10 research · The first difference at period 18
 

@@ -171,11 +171,11 @@ Optional application of step 1. The [common series](ratios/common-series/common-
 
 ## 12 · Signed binomial cancellation
 
-**12.1a–d and 12.2a–d proved in Lean.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` is the source proposal. The universal construction and nonempty identity exclusion remain open in Lean.
+**12.1a–d and 12.2a–d proved in Lean.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` is the source proposal. The [identity classification](lean/STATUS.md#milestone-124-results) is complete. The universal construction is in progress.
 
 ### Assignment for Astra Lean
 
-**12.2 accepted.** Proceed with the two independent assignments below from the same fetched `origin/main` containing the accepted 12.2 branch. Record the actual base SHA. Keep 08.8 deferred. Follow [AGENTS.md](AGENTS.md) and the shared verification rules. The coordinator integrates and publishes each result after review.
+**12.2 and 12.4 accepted.** The 12.3 construction continues independently. Both assignments began from the same fetched `origin/main` containing the accepted 12.2 branch. Record the actual base SHA. Keep 08.8 deferred. Follow [AGENTS.md](AGENTS.md) and the shared verification rules. The coordinator integrates and publishes each result after review.
 
 * [12.3](#123--all-rational-slopes-and-both-prescribed-signs) uses `codex/lean-12-3`. Own the construction and its finite-order argument under `lean/WittCarryAtlas/Binomial/`. Use `Band.deep` and `Gap` from [Iterate](lean/WittCarryAtlas/Binomial/Iterate.lean), retaining both the depth and precision parameters. Prove the prescribed-sign target below for every coprime pair and every positive requested excess. The degree argument avoids waiting for 12.4.
 * [12.4](#124--separate-identity-classification) uses `codex/lean-12-4`. Own the identity classification in `Binomial/Identity*.lean`. Verify the empty-word and nonempty directions independently of 12.3. One possible alternative to reflection is to compare multiplicities of roots at 0, −1 and 1 using the degree ratio. Check that evaluating at 1 forces a nonzero terminal carry only on all-ones words, then use the odd-run law.

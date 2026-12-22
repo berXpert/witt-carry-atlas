@@ -2,11 +2,11 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
-Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) continues with 12.3 and 12.4 in parallel.
+Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) continues with 12.3. The separate 12.4 proof is complete.
 
 ## Signed binomial cancellation after D1
 
-The [polynomial layer and small word certificates](../lean/STATUS.md#milestone-121-results) are verified in 12.1 at `03799b0`. The [signed return and two exact families](../lean/STATUS.md#milestone-122-results) passed review at `b6f63ae`. All 1,978 declarations passed the independent audit, including the 1,940 previous signatures. The [two assignments](../LEAN-PLAN.md#assignment-for-astra-lean) start at the same fetched main. The universal construction in 12.3 can establish finiteness by degree independently of the all-word identity classification in 12.4.
+The [polynomial layer and small word certificates](../lean/STATUS.md#milestone-121-results) are verified in 12.1 at `03799b0`. The [signed return and two exact families](../lean/STATUS.md#milestone-122-results) passed review at `b6f63ae`. All 1,978 declarations passed the independent audit, including the 1,940 previous signatures. The [two assignments](../LEAN-PLAN.md#assignment-for-astra-lean) started from `112eabd`. The [identity classification](../lean/STATUS.md#milestone-124-results) at `664ea34` proves D9 without assuming reflection. Its [point evaluations](../lean/WittCarryAtlas/Binomial/IdentityValues.lean) may be useful for Chapter 11, where multiplicities remain a separate question. The universal construction in 12.3 can establish finiteness by degree independently of the all-word identity classification in 12.4.
 
 The [binomial argument](arithmetic/astra/binomial/README.md) at `e4187e8` and the [normalized-excess study](arithmetic/astra/normalized-excess/README.md) at `286d50d` have separate scopes. The latter studies fixed-pair termination, linear lower bounds and isolation. Its new claims await independent review. See the [claim register](CONJECTURES.md#signed-binomial-cancellation).
 
