@@ -1,5 +1,7 @@
 # How long can the 17/9 cancellation last?
 
+[Follow-up on Frobenius structure and the eight exceptional entrances](frobenius-entrances.md)
+
 [Signed collision](signed-cancellation.md) · [Source search](ratio_sources.cpp) · [Coefficient tests](ratio_seventeen.py) · [Entry data](ratio_seventeen.csv)
 
 **[Lean 08.7](../lean/STATUS.md#milestone-087-results).** Isolation, both pair windows, the cleared numerator law, the graph diameter and the finite tests used by this search are verified. The general fractional-series discussion, entrance search and individual word checks remain separate. The inequality is still open for unrestricted words. The results here concern safe words, and distinguish the finite entrance search from the argument for arbitrarily many subsequent units.
