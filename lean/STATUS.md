@@ -240,6 +240,7 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3e | 10.3c–d and 04f | [Realization](WittCarryAtlas/Ratios/Realization.lean) | Proved |
 | 10.3f | 10.3e for arithmetic, 10.1 and 10.3a–d for the explicit suffix | [Arithmetic](WittCarryAtlas/Ratios/Arithmetic.lean) | Proved |
 | 10.3g | 10.3a–b, 10.3f and rational square reflection | [FixedRatios](WittCarryAtlas/Ratios/FixedRatios.lean), [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean), [ReciprocalFixed](WittCarryAtlas/Ratios/ReciprocalFixed.lean) | Proved |
+| 12.1a | 01, 05.5 | [Order](WittCarryAtlas/Binomial/Order.lean) | Proved for polynomials |
 
 ## Scope and interpretation
 
@@ -3912,14 +3913,27 @@ The realization proof uses genuine normalized Witt responses, the qualified endp
 
 The code for constructing words and comparing polynomial pairs is separate from the proof. The unrestricted safety and missing-power conjectures, unrestricted divisibility, 08.8 and limiting-series research are independent.
 
+## Milestone 12.1 results
+
+### 12.1a · Orders and signed ties
+
+[Binomial §1](../research/arithmetic/astra/binomial/README.md) over the ternary polynomial ring. The exponents may be zero. The sign must be nonzero. The tie test includes an identically zero residual. Base `4e81fa06a83ca93407fb3e4b5e244aad2643095a` on `codex/lean-12-1`.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Order | `WittCarryAtlas.Binomial.residual` | Second power minus the signed first power, with sign embedded by C. | `Polynomial.C` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.order_off` | Two First witnesses and unequal weighted orders give their minimum. | `First.pow`, `First.scale`, `HasOrder.sub_of_ne` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.rise_iff` | Equal weights give strict rise iff the scaled low coefficients agree. | `First.pow`, `First.scale`, `HasOrder.lt_sub_iff` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.order_mismatch` | Equal weights and unmatched signs give exactly the common order. | `HasOrder.sub_of_coeff_ne` | Proved for polynomials |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2396 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1510 public theorems and 406 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2397 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1513 public theorems and 407 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
@@ -12094,4 +12108,18 @@ WittCarryAtlas.Ratios.Admissible.G_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCa
 
 WittCarryAtlas.Ratios.Admissible.D_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
   (hk : 1 ≤ k) : WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.D w k) ≠ WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Binomial.residual (x y : Polynomial (ZMod 3)) (a b : ℕ) (s : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Binomial.order_off {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0)
+  (hne : b * e ≠ a * d) : WittCarryAtlas.HasOrder (WittCarryAtlas.Binomial.residual x y a b s) (min (b * e) (a * d))
+
+WittCarryAtlas.Binomial.rise_iff {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0)
+  (ht : b * e = a * d) : ↑(a * d) < (WittCarryAtlas.Binomial.residual x y a b s).trailingDegree ↔ s * α ^ a = β ^ b
+
+WittCarryAtlas.Binomial.order_mismatch {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0) (ht : b * e = a * d)
+  (hne : s * α ^ a ≠ β ^ b) : WittCarryAtlas.HasOrder (WittCarryAtlas.Binomial.residual x y a b s) (a * d)
 ```

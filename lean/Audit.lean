@@ -1964,3 +1964,7 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Ratios.paired_ratio
 #print axioms WittCarryAtlas.Ratios.Admissible.G_ne
 #print axioms WittCarryAtlas.Ratios.Admissible.D_ne
+#print axioms WittCarryAtlas.Binomial.residual
+#print axioms WittCarryAtlas.Binomial.order_off
+#print axioms WittCarryAtlas.Binomial.rise_iff
+#print axioms WittCarryAtlas.Binomial.order_mismatch
