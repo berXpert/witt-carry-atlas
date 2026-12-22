@@ -4,9 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. Astra Lean is on hold.
 
-## Latest independent review
+## Latest two-researcher round
 
-[Geometry and Frobenius review](geometry/two-run-review.md): the two-run family has a counterexample to the mod-three-only equality rule, reproduced independently across the full 28-pair triangle. The next Geometry question is whether both run lengths must be even when the two orders match. In Frobenius, three trace values at degree 123 remain to compute on representatives of the 18 known continuations. Keep Missing Powers and Arithmetic queued, Topology exploratory, and Lean paused.
+[Geometry parity](geometry/two-run-parity.md) narrows any odd-run equality to `a ≡ 5, b ≡ 3 (mod 6)`; the two smallest eligible shells are checked and unequal. [Hahn trace reduction](frobenius/hahn-trace-reduction.md) reduces the degree-123 boundary to a single coefficient per orbit representative in the existing coefficient field. Neither result settles the underlying conjecture. Lean remains paused.
+
+**Next assignments, in parallel**
+
+1. **Geometry:** In the remaining residue class, derive the first uncanceled origin term after $5q$, or find an explicit exception. Use the two checked shells as controls. If a full expansion of the first unchecked shell is unwieldy, use a targeted coefficient computation and report which orders are actually certified.
+2. **Frobenius:** Implement the half-grid cubic extension arithmetic and compute the three degree-123 trace values at two precisions. Then check the early real branch separately before making any statement about all lifts over the smaller field.
+
+**Synthesis:** both investigations now distinguish a *candidate boundary* from the first coefficient that actually survives. Geometry first uses run weights and then tests cancellation at the origin; Frobenius first uses the line collision and then tests the trace. This is a shared proof strategy, not an identification of the coefficients, variables, or invariants. Keep Missing Powers and Arithmetic queued and Topology exploratory.
+
+[Previous two-run review](geometry/two-run-review.md): the mod-three-only equality rule fails, with an exact counterexample independently reproduced across the 28-pair control triangle.
 
 ## Integrated research and next assignments
 
