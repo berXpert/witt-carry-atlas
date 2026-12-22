@@ -40,6 +40,32 @@ def schoolbook(word, center, cap):
     return outputs[-1]
 
 
+def scalar_windows():
+    """Clear 3N in (2) before comparing with the two claimed terms."""
+    count = 0
+    for i in range(1, 16):
+        p, n = 3**(i//2), 3**i
+        stop = 6*p if i % 2 else 10*p//3
+        lead = 4*p if i % 2 else 2*p
+        second = 5*p if i % 2 else 3*p
+        low = high = 1
+        for k in range(1, stop):
+            low, rem = divmod(low*(n+1-k), k)
+            high, rem2 = divmod(high*(3*n+1-k), k)
+            if rem or rem2:
+                raise ArithmeticError((i, k))
+            numerator = (high-3*low) % (9*n)
+            for b in (1, -1):
+                got = numerator * (b if k % 2 == 0 else 1)
+                want = (-1)**i*b if k == lead else 0
+                if k == second and i != 2:
+                    want = -1
+                if (got - 3*n*want) % (9*n):
+                    raise ValueError((i, k, b))
+                count += 1
+    print(f"{count} scalar coefficients matched, both signs, indices 1 to 15")
+
+
 def seed():
     # Each list includes all nonzeros through the stated inclusive cutoff.
     cases = [
@@ -96,6 +122,7 @@ def compare(label, predicted, measured):
         if x % 3 != measured[k]:
             raise ValueError((label, k, x % 3, measured[k]))
     return len(predicted)
+
 
 def prefixes(driver):
     data = {}
@@ -155,6 +182,7 @@ def profiles(driver, last):
 
 
 if __name__ == "__main__":
+    scalar_windows()
     seed()
     if len(sys.argv) > 1:
         long_words(sys.argv[1])

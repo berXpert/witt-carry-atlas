@@ -66,6 +66,7 @@ Here $\equiv$ is additive agreement modulo $3\mathbb Z_{(3)}$ in each
 coefficient. Substitution of integral lifts is legitimate. All
 Frobenius powers of reduced expressions below are taken in $\mathbb F_3$.
 
+Write $o$ for order, with $o(0)=\infty$.
 Use $W(0)=1$, $W(2l+1)=2\cdot3^l$, $W(2l+2)=4\cdot3^l$.
 The [scalar bounds](../../../../exploration/scalar-bounds.md) give first
 term $(-1)^i b Z^{W(i+1)}$ for a unit. More precisely, for $p=3^l$ we use
@@ -94,9 +95,11 @@ $D_i(0,Z)=Z^{3^{i+1}}/3^{i+1}-Z^{3^i}/3^i$ exactly.
 Allow arbitrary pairs $(1,x_j)$ with $x_j=\pm1$. Let $O_j=u_{2j}$,
 $E_j=u_{2j+1}$, $r_j=3^{j-1}$, $r=r_j$, $\mu_j=1-\sum_{i\le j}x_i$.
 We use the [signed run law](../../../../ternary/orders/run-law.md)
-([Lean run law](../../../../lean/WittCarryAtlas/Ternary/RunLaw.lean))
+and its [Lean proof](../../../../lean/WittCarryAtlas/Ternary/RunLaw.lean)
 for the bounds $o(O_j)\ge2r$, $o(E_j)\ge4r$.
-Put $\beta_1=\beta_2=1$ and $\beta_j=0$ thereafter. Equation (1) gives
+Put $\beta_1=\beta_2=1$ and $\beta_j=0$ thereafter.
+At index $2i$ the digit after $O_i$ is $x_i$ and at index $2i+1$
+the digit after $E_i$ is 1 when continuing the pairs. Equation (1) gives
 
 $$
 \begin{aligned}
@@ -111,8 +114,9 @@ All sums start at 1. Here is the precision audit.
 
 * The first variation is $u_1=-t-t^2$. For $O_j$ with $j\ge2$ the two
   direct terms of (1) start no earlier than $3r^2$ and $4r$.
-  The term $-D_{2j-2}(1,u_1)$ gives $-t^{2r}+t^{3r}$ from the square
-  power and cancels $t^{3r}$ by $u_1^{3r}$ exactly when $j\ge3$.
+  The term $-D_{2j-2}(1,u_1)$ gives $-t^{2r}+t^{3r}$ from $-u_1^{2r}$
+  below the cutoff. The contribution of $u_1^{3r}$ cancels $t^{3r}$
+  exactly when $j\ge3$.
   At $j=1$ the direct divided cube cancels that from $-D_0(1,u_1)$,
   leaving $O_1=-t^2+t^3+O(4)$.
 * For $E_j$ the direct terms start at $9r^2$ and $6r$.
@@ -240,7 +244,7 @@ $$
           =R^9+O_{j+1}^5R^3+O(48r).                              \tag{7}
 $$
 
-The two substitutions cost at least $54r$ and $30r+18r$.
+The errors in these two substitutions cost at least $54r$ and $30r+18r$.
 In (7) the odd prefix is the one on the actual path through $x_j$.
 
 Write $T=t^{-5r}R$ and $P_j=t^{-2r}O_j$. Denote the normalized output
@@ -286,7 +290,9 @@ $$
 
 It ends at $3+3(H-1)+2+3(M-H)=m$. This includes $h=3$, when the
 very first step is D, and $b=3$, when the middle D ends the calculation.
-For $M=1$ both are true.
+For $M=1$ both are true. For example, at $M=2$ the paths in increasing
+order of $h$ are $\mathrm{DSD}$ and $\mathrm{SDD}$. The successive
+positive shifts from the seed are $2,6,6,18$ and $2,2,6,18$.
 
 Initially $r=9$, $c=-1$, $\delta=2$, $\lambda=+1$.
 The first application of (9) kills the constant. Every application
@@ -364,8 +370,8 @@ $$
  b_1-\sum_{i\text{ even}} b_i \quad(l\text{ even}),
 $$
 
-where the $b_i$ here are run digits. For the first run start at scale 1
-with entering variation $s$.
+where the $b_i$ in this formula index the run starting at 1.
+For the first run start at scale 1 with entering variation $s$.
 
 For clarity, let $d=a+1$ be the first run length. At the zero,
 $-D_0(0,Z)=Z-Z^3/3$ preserves its boundary while older terms cost at
@@ -373,8 +379,8 @@ least $W(d+1)>W(d)$. After $l\ge1$ digits of the second run, the
 old terms from before the zero cost at least
 $W(d+1+l)>W(d)W(l)$ by the two parity formulas for $W$.
 The zero itself costs at least $3^l W(d)>W(l)W(d)$.
-These strict comparisons also apply to the direct scalar terms,
-using the first bound for the direct difference. Consequently
+The direct difference in (1) itself starts at $W(d+1+l)$.
+Consequently
 
 $$
  d_1\ge W(a+1)W(b+1).
@@ -385,7 +391,8 @@ and $1-(m-h-2)=h-m$ in the field, both $+1$.
 This proves the centered assertion. The [12.4 evaluations](../../../../lean/WittCarryAtlas/Binomial/IdentityValues.lean)
 give values at the two nonzero points. The independently audited [D9
 identity classification](../../../../lean/WittCarryAtlas/Binomial/Identity.lean)
-includes identity exponent $a=0$ and uses no reflection. Neither result supplies these multiplicity calculations.
+includes identity exponent $a=0$ and uses no reflection.
+Neither result supplies these multiplicity calculations.
 
 For completeness, if at least one run length is odd, the centered
 bound is $4W(a+b+2)/3$. If exactly one is odd, the origin has
@@ -436,14 +443,22 @@ $(L_3,M_2)=(0,-1)$. For $h\ge6$, steps 3 and 4 give $(-1,-1)$
 then $(0,0)$, which persists. For $h=3$ they give $(0,-1)$ then
 $(1,-1)$. If $m=5$, the final negative digit gives $M_5=0$.
 Otherwise the next two steps give $(1,1)$ and $(0,0)$.
-The vanishing of $V_m$ and every lower coefficient also follows
-directly from (5)–(10), which operate on full polynomial windows.
+
+The sub-endpoint update has a separate short check. Denote a positive
+step by $P_\mu$ using the new $\mu_j$, and a negative step by $N_0$
+(both negatives have $\mu_j=0$). On $(U_j,V_{j-1})$, the steps
+$P_0,P_-,P_+$ take $(u,u)$ through $(v,0),(v,-v),(v,v)$ with
+$v=1+(1-z)u$. In the triple ending at $h$ replace $P_+$ by
+$N_0$, ending on the axis with second coordinate zero. From that axis
+$P_-,P_+,P_0$ return to it, as do the final $P_-,N_0$. Thus $V_m=0$.
+Together with $\mu_m=M_m=0$ this recovers the gap independently of
+the longer windows in (6)–(10).
 
 ## Request for Vela
 
 Please independently check the strict scalar extensions in (2), the
-$D_2$ exception and the sign of $t^{29}$ in (5). Then check the switch
-between a provisional sibling and the actual continuation in (6)–(10),
+$D_2$ exception and the sign of $t^{29}$ in the derivation of (5).
+Then check the switch between a provisional sibling and the actual continuation in (6)–(10),
 especially $h=3$ and $h=m-2$, and the endpoint correction in (11).
 For a numerical check, use separate local ghosts for at least $(5,21)$
 and $(23,3)$ and compare the [trit digests](results.tsv).
