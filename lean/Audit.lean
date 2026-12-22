@@ -2027,3 +2027,7 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binomial.seed_turns
 #print axioms WittCarryAtlas.Binomial.family_plus
 #print axioms WittCarryAtlas.Binomial.family_minus
+#print axioms WittCarryAtlas.Binomial.A_eval_neg_one
+#print axioms WittCarryAtlas.Binomial.A_eval_one
+#print axioms WittCarryAtlas.Binomial.no_identity
+#print axioms WittCarryAtlas.Binomial.identity_iff
