@@ -1,0 +1,14 @@
+unit-ending lengths 1..7 cap 256 2186 band 144 high {'14/9': 4, '5/3': 16, '9/5': 16}
+1..3 pairs 12096 high-input tests 3024 one-pair strict 176 ties 400 max cap 3888
+10220011011011 signed orders and J (1134, 1296, -1, -1, 9) J/d 1/126 cap 1305
+10220011011022 signed orders and J (1134, 1296, -1, 1, 9) J/d 1/126 cap 1305
+1022001101112011 signed orders and J (3402, 3888, -1, -1, 27) J/d 1/126 cap 3915
+1022001101112022 signed orders and J (3402, 3888, -1, 1, 27) J/d 1/126 cap 3915
+102200110111212011 signed orders and J (10206, 11664, -1, -1, 81) J/d 1/126 cap 11745
+102200110111212022 signed orders and J (10206, 11664, -1, 1, 81) J/d 1/126 cap 11745
+10220011011011011011 signed orders and J (20412, 23328, -1, -1, 81) J/d 1/252 cap 23409
+10220011011011011022 signed orders and J (20412, 23328, -1, 1, 81) J/d 1/252 cap 23409
+(63, 72) cap 78 vertices 131 product 622 terminal 20 signed spectrum {(-1, -1, 1): '10220011', (-1, 1, 1): '10220022'}
+(126, 144) cap 150 vertices 195 product 72250 terminal 384 signed spectrum {(-1, -1, 2): '10010220011', (-1, 1, 2): '10010220022', (1, -1, 2): '20010220011', (1, 1, 2): '20010220022'}
+(189, 216) cap 222 vertices 137 product 2032 terminal 52 signed spectrum {(-1, -1, 3): '1220110011', (-1, 1, 3): '1220110022'}
+monomial models, positive initial signs, b <= 24, slopes 67 stages 8442 single steps 16884
