@@ -50,7 +50,7 @@ lean/
     Certificates/
     Primes/
     Ratios/
-    Binomial/  (planned)
+    Binomial/
 ~~~
 
 The existing research notes stay in their original locations. Link to lean/STATUS.md from the main README once the project builds. Keep the verification status of partial results precise.
@@ -175,6 +175,12 @@ Optional application of step 1. The [common series](ratios/common-series/common-
 
 ### Assignment for Astra Lean
 
+Proceed with **12.2 only**. Start at the [four checkpoints](#122--six-digit-return-on-genuine-words) below. Use a fresh `codex/lean-12-2` worktree based on the fetched, integrated `origin/main` containing 12.1 (`03799b0`). Record its SHA. The coordinator handles integration and publication. Keep 08.8 deferred.
+
+Read [AGENTS.md](AGENTS.md), the [12.1 verification record](lean/STATUS.md#milestone-121-results), [DISCOVERIES.md](DISCOVERIES.md#signed-binomial-cancellation) and the linked sources below. Independently check all estimates in the research argument. Use `lean/WittCarryAtlas/Binomial/`, reusing the existing Witt responses, order, sign and precision APIs. Keep previous signatures. Neither the [normalized-excess study](research/arithmetic/astra/normalized-excess/README.md) nor universal safety is a hypothesis.
+
+### Completed assignment · 12.1
+
 **Completed 12.1 — Binomial order and Frobenius precision.** See the [proof map and verification record](lean/STATUS.md#milestone-121-results). The assignment below records the original scope.
 
 The polynomial API includes zero exponents and the optional common factor theorem. The [cutoff example](lean/WittCarryAtlas/Binomial/Precision.lean) shows why equality gives only a bound. The [word checks](lean/WittCarryAtlas/Binomial/Examples.lean) certify both excesses and the full empty identity. To use the API in 12.2, factor the signed monomials with `normalize`, apply `strip_iff` to the two absolute windows, then use `transfer` and `common_gap`. The two absolute windows still need genuine Witt proofs.
@@ -217,9 +223,40 @@ Apply the shared verification rules above at each milestone. Update `lean/WittCa
 
 Requires 12.1. Review [§§2–3](research/arithmetic/astra/binomial/README.md), [five row windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean), [shift to C](exploration/scale-nine.md), [unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) and [the signed witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean).
 
-1. For a safe unit-ending input with $d<e<2d$, let $S_i$ append `0ii`, $i=\pm1$. Prove preservation of safety and the response comparisons with $B^3,-iA^6$ to the relative precisions in §3. Clear fractional cutoffs by cross-multiplication.
-2. Apply $S_i$ then $S_c$. With $L=\min(9(e-d),6(2d-e))$, prove orders $(18d,18e)$, signs $(-i,-c)$ and agreement with $-i A^{18},-c B^{18}$ below $18d+L,18e+L$ respectively. Verify that the next cutoff is $18L$. Iterate the bounds of 12.1c, allowing independent final signs. The matching sign at the input can differ from the prescribed output sign.
-3. Certify `10220011` through relative degree one, including safety. For its continuation by $n$ copies of `011011` prove $(d_n,e_n)=18^n(63,72)$ and $o(B_n^7+A_n^8)=504\cdot18^n+9^n$. Verify the minus variant by changing the last block for $n\ge1$.
+#### 12.2a · One signed block
+
+For any safe unit-ending $w$ with $d<e<2d$ and any $i=\pm1$, let $S_i(w)=w0ii$. Prove safety and unit ending, orders $(3e,6d)$, leading signs $(\beta,-i)$ and the following strict windows. Here $O(N)$ means vanishing at all integer indices strictly below $N$.
+$$
+A_{S_i}=B^3+O(3e+\min(3e/2,4d-2e)),\qquad
+B_{S_i}=-iA^6+O(6d+\min(3(e-d),2d)).
+$$
+Clear the half cutoff by doubling indices or rounding the bound **up**. Retain the intermediate `w0` and `w0i` estimates where useful for 12.3. Do not extend the strict band to a tie.
+
+#### 12.2b · Two blocks
+
+For independent signs $i,c$ let $T=S_c\circ S_i$ and $L=\min(9(e-d),6(2d-e))$. Show that the output is again a safe unit ending in the band, with orders $(18d,18e)$, leading signs $(-i,-c)$ and next cutoff $18L$. Prove the absolute agreements
+$$
+A_T=-iA^{18}+O(18d+L),\qquad B_T=-cB^{18}+O(18e+L).
+$$
+Use `normalize` and `strip_iff` for normalized units. Expose both individual windows for reuse.
+
+#### 12.2c · Arbitrary iterations
+
+Apply `transfer` and `common_gap`. Retain infinity and prove $J'\ge\min(9J,L)$, with equality to $9J$ under $9J<L$. At equality of cutoffs retain only the bound. Distinguish the matching sign at each stage from a fixed prescribed output sign.
+
+Prove iteration for every finite sequence of sign pairs, including zero steps. Show persistence of the strict case and the lower bound $9^{n-1}\min(9J,L)$ after $n\ge1$ returns. Propagate the same lower bound from a common individual gap $h$ in place of $J$. Expose a corollary giving arbitrarily large depth and common gap simultaneously, preserving the ratio with independently chosen final leading signs. This is the interface for 12.3.
+
+#### 12.2d · Genuine signed families and review
+
+Certify the safety and unit ending of `10220011`, $(63,72,-1,-1)$, and $J_{8,7}=1$ using the relative linear coefficients of the units. The corresponding inclusive degrees are 64 and 73, with larger windows permitted. After $n$ copies of `011011` prove
+$$
+(d_n,e_n)=18^n(63,72),\qquad o(B_n^7+A_n^8)=504\cdot18^n+9^n.
+$$
+For $n\ge1$ replace the last `011` by `022` and verify the same order for $B_n^7-A_n^8$.
+
+Follow the shared verification rules. Update the umbrella imports, `lean/Audit.lean`, `lean/STATUS.md`, `DISCOVERIES.md` and this plan. Run the full build, axiom audit, declaration and elaborated signature coverage, shortcut scan, [regressions](lean/README.md#build-and-audit) and [independent binomial replay](CHECKS.md#signed-binomial-cancellation). Report exact statements, counts, cutoffs, failures and remaining dependencies. Commit each coherent checkpoint locally. Do not push or merge.
+
+**Stop at 12.2.** The coordinator reviews the actual hypotheses, complete proofs of both families, arbitrary iteration, usable individual gaps, clean audit and regressions before assigning 12.3 and 12.4. After acceptance, 12.3 can use the degree argument below independently of 12.4. Use separate worktrees and disjoint proof files. Reconcile shared imports, audit and documentation during integration.
 
 ### 12.3 · All rational slopes and both prescribed signs
 
@@ -232,7 +269,7 @@ Requires 12.2 and the D1 construction. Review [§§2, 4 and 5](research/arithmet
 
 ### 12.4 · Separate identity classification
 
-Independently review the [reflection argument](geometry/three-points.md) and §1 of the research note. Prove or correct the proposed exclusion of exact binomial identities on all nonempty words. Classify the empty exception with $a=4b$ and $\lambda=(-1)^b$. Do not assume the chapter 11 reflection result, unrestricted safety, insertion, missing powers, the proposed common series or any global ABC statement. Fixed-scale spectra and a general bound on $J/d$ remain research questions.
+Independently review the [reflection argument](geometry/three-points.md) and §1 of the research note. Prove or correct the proposed exclusion of exact binomial identities on all nonempty words. Classify the empty exception with $a=4b$ and $\lambda=(-1)^b$. Do not assume the chapter 11 reflection result, unrestricted safety, insertion, missing powers, the proposed common series or any global ABC statement. The [fixed-pair termination argument](research/arithmetic/astra/normalized-excess/README.md) awaits independent review. A general bound on $J/d$ remains open.
 
 ## Open research
 

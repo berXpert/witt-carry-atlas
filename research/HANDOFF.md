@@ -2,11 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
-Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) starts at 12.1.
+Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) continues with 12.2.
 
 ## Signed binomial cancellation after D1
 
-The [research proof](arithmetic/astra/binomial/README.md) and [checks](arithmetic/astra/binomial/checks.txt) are at `e4187e8` on `codex/astra-binomial`, based on `d59c29b`. The assignment depends on this handoff and the research commit. Follow [the branch agreement](../AGENTS.md) before starting. The first checkpoint covers polynomial orders and Frobenius precision. Keep the word construction and the all-word identity question separate. See [D7–D10](CONJECTURES.md#signed-binomial-cancellation) for evidence and scope.
+The [polynomial layer and small word certificates](../lean/STATUS.md#milestone-121-results) are verified in 12.1 at `03799b0`. The [12.2 handoff](../LEAN-PLAN.md#122--six-digit-return-on-genuine-words) asks for the genuine signed six-digit return, iteration and both exact families. Start from fetched integrated main. The coordinator reviews this result before releasing 12.3 and 12.4.
+
+The [binomial argument](arithmetic/astra/binomial/README.md) at `e4187e8` and the [normalized-excess study](arithmetic/astra/normalized-excess/README.md) at `286d50d` have separate scopes. The latter studies fixed-pair termination, linear lower bounds and isolation. Its new claims await independent review. See the [claim register](CONJECTURES.md#signed-binomial-cancellation).
 
 ## Round three: two completed results
 

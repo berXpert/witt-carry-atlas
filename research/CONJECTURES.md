@@ -53,6 +53,10 @@ Use orders at $t=0$. For $be=ad$ choose the sign that cancels the leading coeffi
 | D9 | For positive exponents and nonzero sign the only identities are on the empty word with $a=4b$ and $\lambda=(-1)^b$. | 🟢 [Identity argument](arithmetic/astra/binomial/README.md#exact-identity-is-exceptional), pending review |
 | D10 | The finite tests cover 1,092 nonempty words through length six, 1,264 returns, 108 finishing and endpoint cases and three levels of the $8/7$ family. | 🔵 [Recorded cutoffs](arithmetic/astra/binomial/checks.txt) · [Reproduction](../CHECKS.md#signed-binomial-cancellation) |
 
+[12.1](../lean/STATUS.md#milestone-121-results) verifies the polynomial transfer, the empty identity and two genuine excess examples. D7, D8 and the nonempty exclusion in D9 require separate proofs.
+
+The [normalized-excess study](arithmetic/astra/normalized-excess/README.md) proposes termination at every finite pair, positive linear excess along families at every rational slope and isolation on safe unit runs in $(3/2,2)$. These are research arguments pending review. The [three computed spectra](arithmetic/astra/normalized-excess/checks.txt) rely on the archived paired graph for coverage. Unbounded $J/d$ at a fixed slope remains open.
+
 ## Beyond the leading excess
 
 | ID | Statement | Status and evidence |
