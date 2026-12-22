@@ -229,3 +229,4 @@ import WittCarryAtlas.Binomial.Endpoints
 import WittCarryAtlas.Binomial.DividedCube
 import WittCarryAtlas.Binomial.TailGap
 import WittCarryAtlas.Binomial.HighGap
+import WittCarryAtlas.Binomial.SignedGap
