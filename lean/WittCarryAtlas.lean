@@ -226,3 +226,4 @@ import WittCarryAtlas.Binomial.Jets
 import WittCarryAtlas.Binomial.TieGap
 import WittCarryAtlas.Binomial.Middle
 import WittCarryAtlas.Binomial.Endpoints
+import WittCarryAtlas.Binomial.DividedCube
