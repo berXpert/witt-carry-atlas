@@ -695,6 +695,12 @@ At [`10220011`](lean/WittCarryAtlas/Binomial/Seed.lean) the data are $(63,72,-1,
 
 **[Research proposal for 12.3–12.4](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
 
+**[D7 verified in 12.3](lean/STATUS.md#milestone-123-results).** For coprime $a\ge b>0$, any nonzero prescribed sign $\lambda$ and positive integer $H$, a nonempty word with finite positive orders satisfies
+$$
+be=ad,\qquad ad+H\le o(B^b-\lambda A^a)<\infty .
+$$
+The [construction](lean/WittCarryAtlas/Binomial/SignedGap.lean) also permits an arbitrary lower bound on $d$. The individual unit windows persist through the endpoint operations and [every subsequent zero](lean/WittCarryAtlas/Binomial/TailGap.lean). To ensure [finite order](lean/WittCarryAtlas/Binomial/Prescribed.lean), take $d>2b$. Writing $M=\deg A$, an identity would imply $b(3M+2)=aM$, hence $M\mid 2b$, impossible since $M\ge d$. Exact attainment of an arbitrary excess and control at a fixed scale remain separate questions.
+
 [Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the proposed exclusion of identities on nonempty words. The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
 
 ## 10 research · The first difference at period 18

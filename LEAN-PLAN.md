@@ -271,6 +271,8 @@ Follow the shared verification rules. Update the umbrella imports, `lean/Audit.l
 
 ### 12.3 · All rational slopes and both prescribed signs
 
+**[12.3a–d proved](lean/STATUS.md#milestone-123-results).** [Prescribed](lean/WittCarryAtlas/Binomial/Prescribed.lean) proves D7 on nonempty words. The construction gives any minimum depth and common gap at the prescribed matching sign. The full degree of A divides 2b in an identity, so depth greater than 2b proves finiteness independently of 12.4. The original assignment follows.
+
 Requires 12.2 and the D1 construction. Review [§§2, 4 and 5](research/arithmetic/astra/binomial/README.md). Express a growing gap as a finite precision goal with arbitrarily large depth. A family with controllable *individual* gaps is needed for finishing operations.
 
 1. Strengthen [legal program interpretation](lean/WittCarryAtlas/Ratios/Interpret.lean) to safe witnesses for $1<r<2$. D1 alone supplies no safety certificate. Check every zero, especially the left arm at $(6M,6M)$ where $\tau<8M$. Prove the sign selection using coprimality.
