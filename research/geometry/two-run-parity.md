@@ -38,7 +38,7 @@ It follows that if \(h\not\equiv0\bmod3\), then \(d_0=14q/3<16q/3\le d_1\). The 
 
 Run `node research/geometry/two-run-parity.mjs` for Vela's replay: 66 pairs \(a+b\le10\), inclusive through degree 730, independently centered and checked for exact ghost division. Both orders are measured for 52 pairs. For three one-sided censoring cases, the measured order is below the other's cutoff, proving inequality. The 11 pairs on the \(a+b=10\) shell are unresolved **by that replay**. Eleven measured equalities all have even runs; five are new versus the earlier 28-pair census. Some equalities have opposite leading signs; the claim concerns orders only.
 
-Astra's extended centered computation resolved the \(a+b=10\) shell at cutoff 1700 and found one more equality, \((0,10)\), with leading terms \(+s^{972}\) and \(-s^{972}\). It also checked every member of the remaining residue class on the first two eligible shells:
+Astra used cutoff 1700 to resolve the full triangle through \(a+b=10\), finding one more equality \((0,10)\), with leading terms \(+s^{972}\) and \(-s^{972}\). Vela's [second replay](two-run-parity-extended.mjs), with rolling ghost powers and all divisions checked, confirmed all 66 decisions, all 12 equalities, and the three eligible cases on the first two shells:
  
 | \((a,b)\) | leading term at 0 | leading term at 1 |
 |---|---:|---:|
@@ -46,6 +46,6 @@ Astra's extended centered computation resolved the \(a+b=10\) shell at cutoff 17
 | \((5,9)\) | \(-s^{10953}\) | \(+s^{11664}\) |
 | \((11,3)\) | \(-s^{10953}\) | \(+s^{11664}\) |
 
-The last two use inclusive cutoff 11664; they were not part of Vela's separate degree-730 replay. In this narrowed class the first unchecked shell is \(a+b=20\). The two nontrivial shells suggest testing a coefficient just above \(5q\), rather than immediately expanding the entire next shell. That pattern is a lead, not a bound.
+Run `node research/geometry/two-run-parity-extended.mjs --targeted` to include the three eligible cases. The last two use inclusive cutoff 11664. In this narrowed class the first unchecked shell is \(a+b=20\). The two nontrivial shells suggest testing a coefficient just above \(5q\), rather than immediately expanding the entire next shell. That pattern is a lead, not a bound.
 
 Parity is still only a proposed necessary condition; \((2,2)\) already disproves sufficiency.
