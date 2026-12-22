@@ -1,0 +1,68 @@
+prefix 2-1-X 474d4952207577004ebaba25e5cfc827dc657969d4cad2c6eaf1479eb9e5ba38
+prefix 2-1-Y 1a7f17ce637f9881388a9d4fe7e127e01bead6b224c8c16d9ca49fbe5f8f0421
+prefix 2-2-X 57c90d1ea9d521a13aa361236e252f9c7a3d57b3eabe260f7a30b696e34475c0
+prefix 2-2-Y 1b509073bf22ddf27ad55efc399f0491af45dec30912f98d76b7f01bbe412316
+prefix 3-1-X f69b8e94a1e164b578024f9262f0fd5ac7e3164cc255aa91ac0c4e40bb910bbd
+prefix 3-1-Y 6d97e3290573991440668b64f2f93e826a7fd99c0dd1ef504d19f5a9dfc8fc56
+prefix 3-2-X a6541986b88d7b40eda3078cfdd5d46646cb24cfaa51378fad43e656a12e2175
+prefix 3-2-Y e2233043e231e2cca749641effaf8a6d0efc89375e196fb7c40f1ba74c4ea6ad
+prefix 3-3-X 10c3189fe188154f967db2fba4b1d60dfac6de53f9e41a5e643ad15357b1371c
+prefix 3-3-Y 2ed0b152f0eb7e9dc82924c963b54e12674266e32cc791645b733ff208a17174
+prefix 4-1-X c84bb948cba60ef09de3d34ed848e1c92d65cbbe8e5ee770bc64968cf80e3b18
+prefix 4-1-Y 3fe1467a9bf5a1d4dcf9cda8e310b6af06b519dfd50e10dcd77505ac3ef3d996
+prefix 4-2-X 5155709e1e6f333be9268ce31e0539d8c44bd9ded6abd121acd08145b60d58c5
+prefix 4-2-Y 43769dff1c7a130b6ea986171e0b9fc5c0b71b013b9ece87eed0e5dc80b06083
+prefix 4-3-X fb53da674d22365be543d4a3f89df9ac67de3b1e87026dbd3c03b3d39562c15b
+prefix 4-3-Y ee8d669597175544c2350b502573b15facd0ed7d28614701024840d9d032e41d
+prefix 4-4-X c6aa957637a7ef6cb380172be5e55984eed58ecbc2c95c3bdcca9abea1c34de8
+prefix 4-4-Y 125336874297c8ef0eb632a8fb71950707e0f4145b1e07268f248418b949fe3d
+prefix 5-1-X ea2d90f084aa426266a8550aa2ddb201e9832a5f3c562fc02d27a3f7b6294240
+prefix 5-1-Y d8f8b65929b18a171ef26b272f8e827898937cf33004618a72a2dddce4551152
+prefix 5-2-X 4b34d77b02bf46317ccb040fb0b5439c5a192a82da564f1d23ebbac1304dae4a
+prefix 5-2-Y b2249070a94c8a4650480ee399c07c755a0c0429a32e0e5a1519163aca5f4f47
+prefix 5-3-X 17e4f001519c87995ea115be32db8cb368365274fd552923ef48dfd9b6b84d30
+prefix 5-3-Y 0e916cc3b61feebcc5f6351cb991ed5e7fbbda241a934482ad43af2a791d6282
+prefix 5-4-X 4330f01e1b8f8031706eabff2e98dca2fc0b6fa909fb991f1d9af2a520c951e5
+prefix 5-4-Y 8c49cb871afc45004b776fc02cebef8d26af6df1d205df0eb0dc8475cc83045c
+prefix 5-5-X 8eb1725c05a31e1f9d3c8160a9eb3ab948c30b4c559447200ed4612e7d861fd4
+prefix 5-5-Y 342c593021b367faae1ca2ebb513a8e633dadc17a4109d3bd153e5580f17c09f
+row 2 1 cap 11016 first 10953 2 SHA256 after 5q 3dc7df2eb3a604a3608e5dd7f2762473714d23a129bc6a461555bfdd2eb899d5
+row 2 2 cap 11016 first 10953 2 SHA256 after 5q d20e095b87e8f468dbfab53c95ce0c2cffd3365a20182470f79f3afdeee0ac8f
+row 3 1 cap 297432 first 295299 2 SHA256 after 5q 9aaf7aea2d4a20b35ba911bc4b36db33c893202424505a74ab555fb343deb297
+row 3 2 cap 297432 first 295299 2 SHA256 after 5q 78a6ce01e22f4d9424198905ad07ad4874cf601160769a0bce49e553fd2360f6
+row 3 3 cap 297432 first 295299 2 SHA256 after 5q 84ce7059ad4db44ee4ab55111fbde5107b0e9b012c83a3126dc166ef080b44f9
+row 4 1 cap 8030664 first 7971777 2 SHA256 after 5q 8221bd4b339748c7a7aa58f7bf6bbb877310d4ac3f9fb7ce04d2156c1e206b64
+row 4 2 cap 8030664 first 7971777 2 SHA256 after 5q 41c5332e01ff7f8a249f89a10eaf752abac909fb479b3a2ab5ae8ab03345a9ac
+row 4 3 cap 8030664 first 7971777 2 SHA256 after 5q e9ecd83345fbe68d368836192e01b4e033555cb3b357391c70bf6f490df4a9aa
+row 4 4 cap 8030664 first 7971777 2 SHA256 after 5q cff70cd9c04dd7de7d3eaec8096e1bb0d681b555ac78a26578a6a7c0c7b64805
+row 5 1 cap 216827928 first 215234091 2 SHA256 after 5q f27f0cf4283e33dd83bae414d1c06a44ac05f322e1a06b63b5e05f2e6c4f4348
+row 5 2 cap 216827928 first 215234091 2 SHA256 after 5q 54371082682a20682f63bb5c266cb8b0664ff15e2690f89be68fb64d00c58fb4
+row 5 3 cap 216827928 first 215234091 2 SHA256 after 5q 41d8b4856fcbcd6a216ffedf2ea072effacee2a537029b05da99d71f61533998
+row 5 4 cap 216827928 first 215234091 2 SHA256 after 5q 8e0ca24ed3439222f0893980ae3b0dcdee65410035efbdc680042c6ac6b2dca8
+row 5 5 cap 216827928 first 215234091 2 SHA256 after 5q c8af82948493c1f92140d94328e44983bab465b2d0aa1fb8df2aa3ec572ca28e
+profile H 1 endpoint pieces [2, 0] correction 0 net 2
+profile H 2 endpoint pieces [0, 1, 2] correction 1 net 1
+profile H 3 endpoint pieces [0, 0] correction 1 net 1
+profile H 4 endpoint pieces [1, 0, 0, 2] correction 1 net 1
+profile H 5 endpoint pieces [1, 0, 1, 0, 1, 2] correction 1 net 0
+pair 2 1 2 cap 81 hits 3 first two [(54, 1), (72, 1)] endpoint 2
+pair 3 1 2 cap 243 hits 3 first two [(162, 1), (216, 1)] endpoint 2
+pair 3 1 3 cap 243 hits 3 first two [(162, 1), (216, 1)] endpoint 2
+pair 3 2 3 cap 2187 hits 20 first two [(1512, 2), (1539, 2)] endpoint 1
+pair 4 1 2 cap 729 hits 3 first two [(486, 1), (648, 1)] endpoint 2
+pair 4 1 3 cap 729 hits 3 first two [(486, 1), (648, 1)] endpoint 2
+pair 4 1 4 cap 729 hits 3 first two [(486, 1), (648, 1)] endpoint 2
+pair 4 2 3 cap 6561 hits 20 first two [(4536, 2), (4617, 2)] endpoint 1
+pair 4 2 4 cap 6561 hits 20 first two [(4536, 2), (4617, 2)] endpoint 1
+pair 4 3 4 cap 59049 hits 464 first two [(39528, 2), (39609, 2)] endpoint 1
+pair 5 1 2 cap 2187 hits 3 first two [(1458, 1), (1944, 1)] endpoint 2
+pair 5 1 3 cap 2187 hits 3 first two [(1458, 1), (1944, 1)] endpoint 2
+pair 5 1 4 cap 2187 hits 3 first two [(1458, 1), (1944, 1)] endpoint 2
+pair 5 1 5 cap 2187 hits 3 first two [(1458, 1), (1944, 1)] endpoint 2
+pair 5 2 3 cap 19683 hits 20 first two [(13608, 2), (13851, 2)] endpoint 1
+pair 5 2 4 cap 19683 hits 20 first two [(13608, 2), (13851, 2)] endpoint 1
+pair 5 2 5 cap 19683 hits 20 first two [(13608, 2), (13851, 2)] endpoint 1
+pair 5 3 4 cap 177147 hits 464 first two [(118584, 2), (118827, 2)] endpoint 1
+pair 5 3 5 cap 177147 hits 464 first two [(118584, 2), (118827, 2)] endpoint 1
+pair 5 4 5 cap 1594323 hits 12088 first two [(1063368, 2), (1063611, 2)] endpoint 1
+shifts by M [82, 2676, 74364, 2016424] sum 2093546
