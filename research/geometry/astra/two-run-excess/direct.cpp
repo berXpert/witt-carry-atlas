@@ -199,6 +199,7 @@ std::string direct(std::string word, bool center, size_t cap) {
     return out;
 }
 
+#ifndef TWO_RUN_NO_MAIN
 int main(int argc,char** argv) {
     if (argc!=4) return 2;
     const std::string w=argv[1],c=argv[2];
@@ -207,3 +208,4 @@ int main(int argc,char** argv) {
         (c!="0" && c!="1") || cap>max_cap) return 2;
     std::cout<<direct(w,c=="1",cap)<<'\n';
 }
+#endif
