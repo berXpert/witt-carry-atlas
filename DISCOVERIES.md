@@ -687,9 +687,13 @@ respectively. The first integer lies strictly between $(8s+2)^2$ and $(8s+3)^2$ 
 
 [Certified Witt examples](lean/WittCarryAtlas/Binomial/Examples.lean) give $B=-A^4$ at the empty word. At `121` and `122` the signed data are $(6,12,-1,-1)$ in both cases, yet $B+A^2$ first has coefficient $+1$ at degrees 14 and 15 respectively. Thus the signed data alone cannot determine the excess.
 
-**[Research proposal for 12.2–12.4](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
+**[Verified in 12.2](lean/STATUS.md#milestone-122-results).** For safe unit-ending words with $d<e<2d$, [appending `0ii0cc`](lean/WittCarryAtlas/Binomial/Return.lean) for nonzero digits $i,c$ preserves the band, multiplies both orders by 18 and sets the leading signs to $(-i,-c)$. The normalized units agree with $U^{18},V^{18}$ below $L=\min(9(e-d),6(2d-e))$. The new cutoff is $18L$.
 
-For safe unit-ending words with $d<e<2d$, the proposed return appending `0ii0cc` for nonzero digits $i,c$ multiplies the order pair by 18 and sets the two leading signs to $(-i,-c)$. The argument predicts an exact ninefold increase of the matched excess $J$ when $9J<\min(9(e-d),6(2d-e))$. On `10220011` followed by $n$ copies of `011011`, the predicted order of $B^7+A^8$ is $504\cdot18^n+9^n$. Thus the excess grows while $J/d$ tends to zero.
+For [any sequence](lean/WittCarryAtlas/Binomial/Iterate.lean) of $n\ge1$ returns, $J_n\ge9^{n-1}\min(9J,L)$, with $J_n=9^nJ$ if $9J<L$. The matching sign is read anew at each stage. The lower bound also propagates an individual gap shared by both units. Thus one can prescribe both final signs and make the depth and both gaps arbitrarily large at the original ratio.
+
+At [`10220011`](lean/WittCarryAtlas/Binomial/Seed.lean) the data are $(63,72,-1,-1)$, the relative linear coefficients are $1,0$, and $J_{8,7}=1$. Following this seed by $n$ copies of `011011` gives [order $504\cdot18^n+9^n$ for $B^7+A^8$](lean/WittCarryAtlas/Binomial/Families.lean). For $n\ge1$ replace the last `011` by `022` to get the same order for $B^7-A^8$. The formulas give $J_n/d_n=1/(63\cdot2^n)$, so the excess grows while this fraction tends to zero.
+
+**[Research proposal for 12.3–12.4](research/arithmetic/astra/binomial/README.md).** D1 gives $be=ad$. The proposed extension fixes coprime $a\ge b>0$ and either sign $\lambda$ in advance. For every $H>0$ it seeks a nonempty word with $ad+H\le o(B^b-\lambda A^a)<\infty$. The common scale of the orders can grow.
 
 [Integer ghost checks](research/arithmetic/astra/binomial/checks.txt) reproduce the first three values, 505, 9,081 and 163,377. The [Astra Lean handoff](LEAN-PLAN.md#assignment-for-astra-lean) separates the algebra, the return law, the universal construction and the proposed exclusion of identities on nonempty words. The Atlas calculation concerns a single local substitution at prime three. The global height and pole conditions in the ABC argument remain separate.
 

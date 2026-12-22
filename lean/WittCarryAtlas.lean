@@ -216,3 +216,8 @@ import WittCarryAtlas.Binomial.Order
 import WittCarryAtlas.Binomial.Normalize
 import WittCarryAtlas.Binomial.Precision
 import WittCarryAtlas.Binomial.Examples
+import WittCarryAtlas.Binomial.Block
+import WittCarryAtlas.Binomial.Return
+import WittCarryAtlas.Binomial.Iterate
+import WittCarryAtlas.Binomial.Seed
+import WittCarryAtlas.Binomial.Families

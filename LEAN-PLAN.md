@@ -4,7 +4,7 @@ This is a work queue for Codex. Place this file at the repository root. The plan
 
 **The original roadmap concludes with [10.3](lean/STATUS.md#milestone-103-results).** The initial prompts below are retained for context. Independent research, including 08.8, remains outside the realization proof.
 
-**[12.1 complete](lean/STATUS.md#milestone-121-results)** · The next dependency is [12.2 — Six-digit return on genuine words](#122--six-digit-return-on-genuine-words). Keep 08.8 deferred.
+**[12.2 complete](lean/STATUS.md#milestone-122-results)** · The next dependencies are safe slope seeds and finishing operations in 12.3. The identity classification in 12.4 is separate. Keep 08.8 deferred.
 
 ## First request
 
@@ -171,19 +171,19 @@ Optional application of step 1. The [common series](ratios/common-series/common-
 
 ## 12 · Signed binomial cancellation
 
-**12.1a–d proved in Lean.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` is the source proposal. The six-digit return, universal construction and nonempty identity exclusion remain open in Lean.
+**12.1a–d and 12.2a–d proved in Lean.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). Milestone 10.3 is complete. Keep 08.8 deferred. The [research argument](research/arithmetic/astra/binomial/README.md) at `e4187e83eb0498c4cf3c3872ed68baec3b04b73a` is the source proposal. The universal construction and nonempty identity exclusion remain open in Lean.
 
 ### Assignment for Astra Lean
 
-Proceed with **12.2 only**. Start at the [four checkpoints](#122--six-digit-return-on-genuine-words) below. Use a fresh `codex/lean-12-2` worktree based on the fetched, integrated `origin/main` containing 12.1 (`03799b0`). Record its SHA. The coordinator handles integration and publication. Keep 08.8 deferred.
+**12.2 complete, pending coordinator review.** The [verification record](lean/STATUS.md#milestone-122-results) covers both absolute agreements, arbitrary signed lists, the individual unit windows and both exact 8/7 families. The original [four checkpoints](#122--six-digit-return-on-genuine-words) follow below. The coordinator handles integration, publication and subsequent assignments. Keep 08.8 deferred.
 
-Read [AGENTS.md](AGENTS.md), the [12.1 verification record](lean/STATUS.md#milestone-121-results), [DISCOVERIES.md](DISCOVERIES.md#signed-binomial-cancellation) and the linked sources below. Independently check all estimates in the research argument. Use `lean/WittCarryAtlas/Binomial/`, reusing the existing Witt responses, order, sign and precision APIs. Keep previous signatures. Neither the [normalized-excess study](research/arithmetic/astra/normalized-excess/README.md) nor universal safety is a hypothesis.
+For 12.3, [Band.deep](lean/WittCarryAtlas/Binomial/Iterate.lean) takes a safe unit-ending seed with d < e < 2d, two nonzero output signs and independent lower bounds for depth and common gap. It preserves the ratio by cross multiplication. The [intermediate windows](lean/WittCarryAtlas/Binomial/Block.lean) at a zero require only the strict lower inequality on safe unit endings. Neither the [normalized-excess study](research/arithmetic/astra/normalized-excess/README.md) nor universal safety is a hypothesis.
 
 ### Completed assignment · 12.1
 
 **Completed 12.1 — Binomial order and Frobenius precision.** See the [proof map and verification record](lean/STATUS.md#milestone-121-results). The assignment below records the original scope.
 
-The polynomial API includes zero exponents and the optional common factor theorem. The [cutoff example](lean/WittCarryAtlas/Binomial/Precision.lean) shows why equality gives only a bound. The [word checks](lean/WittCarryAtlas/Binomial/Examples.lean) certify both excesses and the full empty identity. To use the API in 12.2, factor the signed monomials with `normalize`, apply `strip_iff` to the two absolute windows, then use `transfer` and `common_gap`. The two absolute windows still need genuine Witt proofs.
+The polynomial API includes zero exponents and the optional common factor theorem. The [cutoff example](lean/WittCarryAtlas/Binomial/Precision.lean) shows why equality gives only a bound. The [word checks](lean/WittCarryAtlas/Binomial/Examples.lean) certify both excesses and the full empty identity. To use the API in 12.2, factor the signed monomials with `normalize`, apply `strip_iff` to the two absolute windows, then use `transfer` and `common_gap`. The [two absolute windows](lean/WittCarryAtlas/Binomial/Return.lean) are now proved on genuine words.
 
 Synchronize with `origin/main`, preserve existing work and record the starting SHA. Follow [AGENTS.md](AGENTS.md) for a new `codex/lean-12-1` worktree. This assignment depends on the binomial research and this handoff. If still pending on `codex/astra-binomial`, wait for integration or agree explicitly on the published handoff commit as a different base. Keep the primary checkout on `main`.
 
@@ -220,6 +220,8 @@ Apply the shared verification rules above at each milestone. Update `lean/WittCa
 **Stop before 12.2.** Report the branch, base and commit SHAs, elaborated statements, axiom dependencies, checks and the precise interface still needed for 12.2.
 
 ### 12.2 · Six-digit return on genuine words
+
+**[12.2a–d verified](lean/STATUS.md#milestone-122-results).** The assignment below records the original scope.
 
 Requires 12.1. Review [§§2–3](research/arithmetic/astra/binomial/README.md), [five row windows](lean/WittCarryAtlas/Ternary/DivisibilityWindows.lean), [shift to C](exploration/scale-nine.md), [unit response](lean/WittCarryAtlas/Ternary/UnitResponse.lean) and [the signed witnesses](lean/WittCarryAtlas/Examples/ScalePairs.lean).
 
