@@ -218,3 +218,4 @@ import WittCarryAtlas.Binomial.Precision
 import WittCarryAtlas.Binomial.Examples
 import WittCarryAtlas.Binomial.Block
 import WittCarryAtlas.Binomial.Return
+import WittCarryAtlas.Binomial.Iterate
