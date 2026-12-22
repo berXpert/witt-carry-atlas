@@ -1,0 +1,14 @@
+-D1 inclusive 9
+-delta0 inclusive 13
+-delta1 inclusive 27
+-delta2 inclusive 40
+-delta3 inclusive 81
+-delta4 inclusive 121
+-delta5 inclusive 243
+Synthetic recurrence checks 738
+H 1 endpoint 2 a,b 0 0 samples [1, 0]
+H 2 endpoint 1 a,b 2 1 samples [0, 2, 1, 0, 0]
+H 3 endpoint 1 a,b 2 2 samples [0, 0, 0, 0, 1, 0, 0, 0]
+H 4 endpoint 1 a,b 1 1 samples [2, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0]
+H 5 endpoint 0 a,b 0 1 samples [2, 0, 2, 0, 1, 2, 0, 2, 1, 0, 0, 0, 0, 0]
+H 6 endpoint 2 samples [0, 1, 1, 2, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
