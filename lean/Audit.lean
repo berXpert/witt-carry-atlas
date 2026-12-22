@@ -1968,3 +1968,10 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binomial.order_off
 #print axioms WittCarryAtlas.Binomial.rise_iff
 #print axioms WittCarryAtlas.Binomial.order_mismatch
+#print axioms WittCarryAtlas.Binomial.unitPart
+#print axioms WittCarryAtlas.Binomial.normalize
+#print axioms WittCarryAtlas.Binomial.strip_iff
+#print axioms WittCarryAtlas.Binomial.excess
+#print axioms WittCarryAtlas.Binomial.order_normalized
+#print axioms WittCarryAtlas.Binomial.window_iff
+#print axioms WittCarryAtlas.Binomial.exact_iff
