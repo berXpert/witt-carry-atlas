@@ -22,7 +22,9 @@ Rows centered(std::string w, int cap) {
         U scalar=1;
         for (size_t j=1; j<=i; ++j) {
             U v=w[j-1]-'0', m=p[i-j+1];
-            for (size_t l=j; l<i; ++l) v=Wide(v)*v*v%m;
+            // Each product fits in 128 bits (m <= 3^30). The cube
+            // before reduction can already require 132 bits at m=3^28.
+            for (size_t l=j; l<i; ++l) v=(Wide(v)*v % m)*v % m;
             scalar=(scalar+p[j]*v)%mod;
         }
         for (size_t j=0; j<i; ++j) {

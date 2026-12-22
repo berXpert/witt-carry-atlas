@@ -43,6 +43,16 @@ def full():
             assert translate(shifted)==[c*(-1)**(i%2)%3 for i,c in enumerate(orig)]
     print(len(jobs),'complete A,B pairs through interior length 5: all three points agree.')
 
+def long_words():
+    # A leading 2 requires modular reduction inside constant cubing.
+    # Both formerly failed exact division before returning these rows.
+    for w,a,b,x,y in run([('2'+'0'*27,64),('1120'*7,64)]):
+        assert not any(b) and not any(y)
+        if w[0]=='2':
+            assert lead(a)==(2,1) and lead(x)==(2,2)
+        else:
+            assert not any(a) and not any(x)
+
 def tower():
     print('k  word                 d0    e0    d1    e1   d1/2   ord1(B-A^3)  sign')
     for k in range(args.max_k+1):
@@ -74,4 +84,5 @@ if __name__=='__main__':
     ap.add_argument('--max-k',type=int,choices=range(9),default=8)
     args=ap.parse_args()
     full()
+    long_words()
     tower()
