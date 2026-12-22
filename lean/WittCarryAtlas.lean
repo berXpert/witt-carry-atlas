@@ -212,3 +212,7 @@ import WittCarryAtlas.Ratios.Arithmetic
 import WittCarryAtlas.Ratios.FixedRatios
 import WittCarryAtlas.Ratios.FixedFamily
 import WittCarryAtlas.Ratios.ReciprocalFixed
+import WittCarryAtlas.Binomial.Order
+import WittCarryAtlas.Binomial.Normalize
+import WittCarryAtlas.Binomial.Precision
+import WittCarryAtlas.Binomial.Examples

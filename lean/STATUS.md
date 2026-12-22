@@ -1,5 +1,10 @@
 # Verification status
 
+**[Milestone 12.1 is proved](#milestone-121-results).** Signed binomial orders,
+normalization, common exponent factors and precision transfer are polynomial
+theorems. The empty identity and the distinct excesses at `121` and `122`
+are proved for genuine words. The general return is pending in 12.2.
+
 **[Milestone 10.3 completes the rational realization proof](#milestone-103-results).**
 For every rational $r\ge1$ a finite ternary word has positive finite orders
 with $e/d=r$. The [public statements](WittCarryAtlas/Ratios/Realization.lean)
@@ -240,6 +245,10 @@ All proved results have only the displayed hypotheses and no unresolved dependen
 | 10.3e | 10.3c–d and 04f | [Realization](WittCarryAtlas/Ratios/Realization.lean) | Proved |
 | 10.3f | 10.3e for arithmetic, 10.1 and 10.3a–d for the explicit suffix | [Arithmetic](WittCarryAtlas/Ratios/Arithmetic.lean) | Proved |
 | 10.3g | 10.3a–b, 10.3f and rational square reflection | [FixedRatios](WittCarryAtlas/Ratios/FixedRatios.lean), [FixedFamily](WittCarryAtlas/Ratios/FixedFamily.lean), [ReciprocalFixed](WittCarryAtlas/Ratios/ReciprocalFixed.lean) | Proved |
+| 12.1a | 01, 05.5 | [Order](WittCarryAtlas/Binomial/Order.lean) | Proved for polynomials |
+| 12.1b | 12.1a, 08.7 | [Normalize](WittCarryAtlas/Binomial/Normalize.lean) | Proved for polynomials |
+| 12.1c | 12.1b, mathlib | [Precision](WittCarryAtlas/Binomial/Precision.lean) | Proved for polynomials |
+| 12.1d | 04a, 04f, 06.3, 12.1b | [Examples](WittCarryAtlas/Binomial/Examples.lean) | Proved for Witt words |
 
 ## Scope and interpretation
 
@@ -3912,15 +3921,73 @@ The realization proof uses genuine normalized Witt responses, the qualified endp
 
 The code for constructing words and comparing polynomial pairs is separate from the proof. The unrestricted safety and missing-power conjectures, unrestricted divisibility, 08.8 and limiting-series research are independent.
 
+## Milestone 12.1 results
+
+### 12.1a · Orders and signed ties
+
+[Binomial §1](../research/arithmetic/astra/binomial/README.md) over the ternary polynomial ring. The exponents may be zero. The sign must be nonzero. The tie test includes an identically zero residual. Base `4e81fa06a83ca93407fb3e4b5e244aad2643095a` on `codex/lean-12-1`.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Order | `WittCarryAtlas.Binomial.residual` | Second power minus the signed first power, with sign embedded by C. | `Polynomial.C` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.order_off` | Two First witnesses and unequal weighted orders give their minimum. | `First.pow`, `First.scale`, `HasOrder.sub_of_ne` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.rise_iff` | Equal weights give strict rise iff the scaled low coefficients agree. | `First.pow`, `First.scale`, `HasOrder.lt_sub_iff` | Proved for polynomials |
+| Order | `WittCarryAtlas.Binomial.order_mismatch` | Equal weights and unmatched signs give exactly the common order. | `HasOrder.sub_of_coeff_ne` | Proved for polynomials |
+
+### 12.1b · Canonical normalization and strict windows
+
+The two applications of `normalize` are independent. The matched order equality lives in ℕ∞, including exact identities. No nonvanishing test on the difference is needed. The matching equation forces a nonzero sign.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Normalize | `WittCarryAtlas.Binomial.unitPart` | Divide by X to the given order and multiply by the inverse sign. | `Polynomial.divByMonic` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.normalize` | First gives a factorization and unit constant one. | `First.factor17`, `mul_divByMonic_cancel_left` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.strip_iff` | Cancelling a common nonzero signed monomial shifts the strict cutoff exactly. | `trailingDegree_mul` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.excess` | Order of the normalized difference, possibly infinite. | `Polynomial.trailingDegree` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.order_normalized` | First witnesses, tied weights and matching sign give absolute order as common order plus excess. | `normalize`, `trailingDegree_mul` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.window_iff` | Same hypotheses. Vanishing below ad+h iff unit powers agree below h. | `order_normalized`, `Van.eq`, `Van.of_eq` | Proved for polynomials |
+| Normalize | `WittCarryAtlas.Binomial.exact_iff` | Same hypotheses. Exact order ad+j iff agreement below j and disagreement at j. | `order_normalized`, `hasOrder_iff` | Proved for polynomials |
+
+### 12.1c · Common factors and the Frobenius cutoff
+
+The geometric sum on two units has constant term the exponent reduced modulo three. Removing the maximal power of three gives the exact multiplier even for infinite excess. The strict threshold is sharp for polynomials. For exponents one, replacing 1 and (1+X)¹⁸ by 1 and 1 at cutoff nine makes the excess infinite. No claim about reachability of those inputs is needed.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Precision | `WittCarryAtlas.Binomial.power_gain` | Unit constants and positive g give factor 3^v₃(g) on the order of the difference. | `geom_sum₂_mul`, `padicValNat_dvd_iff_le`, `sub_pow_char_pow` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.scale_excess` | Both exponents multiplied by positive g on units. | `power_gain` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.scale_residual` | Matched signed inputs with tied weights, exponents multiplied by g and sign raised to g. | `order_normalized`, `scale_excess` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.eighteen` | Eighteenth powers of units give nine times the excess. | `scale_excess` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.transfer` | Agreement with the powered units below L gives the minimum bound and equality strictly below L. New inputs need no constant condition. | `eighteen`, `order_sub_of_ne` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.common_gap` | Both inputs agree with one below h. Powered perturbations preserve agreement below min(9h,L), even for zero cutoffs. | `Van.frob`, `Van.trans` | Proved for polynomials |
+| Precision | `WittCarryAtlas.Binomial.boundary` | Unit example at equality with infinite new excess. | `Van.frob` | Proved for polynomials |
+
+### 12.1d · Genuine word excesses and the empty identity
+
+The [ghost checker](WittCarryAtlas/Certificates/Ghost.lean) verifies the three integer tables with kernel reduction. Reproduce the inputs in lean/ with `python3 tools/ghost_table.py '' --cutoff 8`, `python3 tools/ghost_table.py 121 --cutoff 14` and `python3 tools/ghost_table.py 122 --cutoff 15`. These cutoffs are inclusive. For the empty word both sides have degree eight. For the other two examples the first nonzero terms are inside the certificates. The generator and independent [research replay](../CHECKS.md#signed-binomial-cancellation) supply no proof assumptions.
+
+**Pending for 12.2.** For safe unit-ending inputs with d < e < 2d the two applications of the 0ii step still require safety and signed response windows. The required six-digit output has orders 18d and 18e with low coefficients −i and −c. Prove absolute agreement with −i A¹⁸ and −c B¹⁸ below 18d+L and 18e+L respectively for L = min(9(e−d),6(2d−e)). Since the old signs have eighteenth power one, `strip_iff` then gives exactly the hypotheses of `transfer`. The next cutoff must scale by 18. Iteration and the safe 10220011 certificate through relative degree one are pending. Neither universal safety nor D1 is an input to 12.1.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| Examples | `WittCarryAtlas.Binomial.empty_identity` | Empty input, B equals minus the fourth power of A in the full polynomial ring. | `A_coeff`, `B_coeff`, `square_prefix`, `A_top`, `B_top` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.witness_121` | First A at 6 and B at 12, both negative. B plus A squared starts at 14 with coefficient one. | `first_of_prefix`, `square_prefix`, `check_sound` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.witness_122` | Same signed orders. B plus A squared starts at 15 with coefficient one. | `first_of_prefix`, `square_prefix`, `check_sound` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.wordExcess` | Normalized excess for any genuine ternary word. | `unitPart`, `excess`, `depth`, `secondDepth` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.word_order` | Tied weights and matching sign, no safety assumption. Exact order including infinity. | `depth_first`, `second_first`, `order_normalized` | Proved for Witt words |
+| Examples | `WittCarryAtlas.Binomial.different_excess` | The normalized excesses at exponents two and one are 2 and 3 respectively. | `word_order`, `witness_121`, `witness_122` | Proved for Witt words |
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
 
 | Command | Observed result |
 |---|---|
-| `lake build` in `lean/` | Build completed successfully (2396 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
-| `lake env lean Audit.lean` in `lean/` | All 1510 public theorems and 406 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| `lake build` in `lean/` | Build completed successfully (2400 jobs). Lake reported 61 s for the degree-45 certificate in Small17. In 08.1, rebuilding the row engine and certificates with dependencies cached took 160.91 s wall time. Lake reported 3.1 s for degree 5, 80 s for degree 13 and 141 s for degree 15, with overlapping jobs. |
+| `lake env lean Audit.lean` in `lean/` | All 1530 public theorems and 410 definitions or abbreviations audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | `python3 check.py` at the repository root | Quick checks passed with Python 3.13.9. Both graph audits, ten examples and the certificate check (52 patterns, 32,768 itineraries) ran. These are independent computations. |
+| [12.1 regression commands](README.md#build-and-audit) | Python 3.13.9 with assertions. Quick checks, tripling, extended coverage, literal comparison, scale nine and 1,456 nonzero extensions passed. |
+| [12.1 binomial replay](../CHECKS.md#signed-binomial-cancellation) | C++17/GMP and Python reproduced [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Inclusive degree 256 for lengths 0–6 with 1,092 nonempty tests (relative caps 32 and 96), 1,264 double repeats on 316 stems including 132 strict cases through at most 1,080, 108 finishing and endpoint cases through at most 10,701. The 8/7 examples used caps 73, 1,305 and 23,409 and relative caps 1, 9 and 81. Finite evidence only. |
 | `python3 tools/zero_search.py` in `lean/` | Both predictions passed on 349 distinct selected words, with recomputation beyond graph overflow. |
 | `python3 exploration/symmetry.py --jobs 6 --length 9` at root | 960 sample prefixes and the exhaustive short-prefix search reported no symmetry failure. |
 | `python3 exploration/block_identity.py` with SymPy | Both signs passed through weights 21, 27 and 54. |
@@ -12094,4 +12161,110 @@ WittCarryAtlas.Ratios.Admissible.G_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCa
 
 WittCarryAtlas.Ratios.Admissible.D_ne {w : List (ZMod 3)} {k : ℕ} (hw : WittCarryAtlas.Ratios.Admissible w)
   (hk : 1 ≤ k) : WittCarryAtlas.Ratios.ratio (WittCarryAtlas.Ratios.D w k) ≠ WittCarryAtlas.Ratios.ratio w
+
+WittCarryAtlas.Binomial.residual (x y : Polynomial (ZMod 3)) (a b : ℕ) (s : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Binomial.order_off {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0)
+  (hne : b * e ≠ a * d) : WittCarryAtlas.HasOrder (WittCarryAtlas.Binomial.residual x y a b s) (min (b * e) (a * d))
+
+WittCarryAtlas.Binomial.rise_iff {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0)
+  (ht : b * e = a * d) : ↑(a * d) < (WittCarryAtlas.Binomial.residual x y a b s).trailingDegree ↔ s * α ^ a = β ^ b
+
+WittCarryAtlas.Binomial.order_mismatch {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (hs : s ≠ 0) (ht : b * e = a * d)
+  (hne : s * α ^ a ≠ β ^ b) : WittCarryAtlas.HasOrder (WittCarryAtlas.Binomial.residual x y a b s) (a * d)
+
+WittCarryAtlas.Binomial.unitPart (x : Polynomial (ZMod 3)) (d : ℕ) (α : ZMod 3) : Polynomial (ZMod 3)
+
+WittCarryAtlas.Binomial.normalize {x : Polynomial (ZMod 3)} {α : ZMod 3} {d : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) :
+  x = Polynomial.C α * Polynomial.X ^ d * WittCarryAtlas.Binomial.unitPart x d α ∧
+    (WittCarryAtlas.Binomial.unitPart x d α).coeff 0 = 1
+
+WittCarryAtlas.Binomial.strip_iff {u v : Polynomial (ZMod 3)} {s : ZMod 3} {d h : ℕ} (hs : s ≠ 0) :
+  WittCarryAtlas.Ternary.Van (Polynomial.C s * Polynomial.X ^ d * v - Polynomial.C s * Polynomial.X ^ d * u) (d + h) ↔
+    WittCarryAtlas.Ternary.Van (v - u) h
+
+WittCarryAtlas.Binomial.excess (u v : Polynomial (ZMod 3)) (a b : ℕ) : ℕ∞
+
+WittCarryAtlas.Binomial.order_normalized {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (ht : b * e = a * d)
+  (hs : s * α ^ a = β ^ b) :
+  (WittCarryAtlas.Binomial.residual x y a b s).trailingDegree =
+    ↑(a * d) +
+      WittCarryAtlas.Binomial.excess (WittCarryAtlas.Binomial.unitPart x d α) (WittCarryAtlas.Binomial.unitPart y e β) a
+        b
+
+WittCarryAtlas.Binomial.window_iff {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e h : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (ht : b * e = a * d)
+  (hs : s * α ^ a = β ^ b) :
+  WittCarryAtlas.Ternary.Van (WittCarryAtlas.Binomial.residual x y a b s) (a * d + h) ↔
+    ∀ i < h, (WittCarryAtlas.Binomial.unitPart y e β ^ b).coeff i = (WittCarryAtlas.Binomial.unitPart x d α ^ a).coeff i
+
+WittCarryAtlas.Binomial.exact_iff {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e j : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (ht : b * e = a * d)
+  (hs : s * α ^ a = β ^ b) :
+  WittCarryAtlas.HasOrder (WittCarryAtlas.Binomial.residual x y a b s) (a * d + j) ↔
+    (∀ i < j,
+        (WittCarryAtlas.Binomial.unitPart y e β ^ b).coeff i = (WittCarryAtlas.Binomial.unitPart x d α ^ a).coeff i) ∧
+      (WittCarryAtlas.Binomial.unitPart y e β ^ b).coeff j ≠ (WittCarryAtlas.Binomial.unitPart x d α ^ a).coeff j
+
+WittCarryAtlas.Binomial.power_gain {u v : Polynomial (ZMod 3)} {g : ℕ} (hu : u.coeff 0 = 1) (hv : v.coeff 0 = 1)
+  (hg : 0 < g) : (v ^ g - u ^ g).trailingDegree = 3 ^ padicValNat 3 g * (v - u).trailingDegree
+
+WittCarryAtlas.Binomial.scale_excess {u v : Polynomial (ZMod 3)} {a b g : ℕ} (hu : u.coeff 0 = 1) (hv : v.coeff 0 = 1)
+  (hg : 0 < g) :
+  WittCarryAtlas.Binomial.excess u v (g * a) (g * b) = 3 ^ padicValNat 3 g * WittCarryAtlas.Binomial.excess u v a b
+
+WittCarryAtlas.Binomial.scale_residual {x y : Polynomial (ZMod 3)} {α β s : ZMod 3} {a b d e g : ℕ}
+  (hx : WittCarryAtlas.Ternary.First x d α) (hy : WittCarryAtlas.Ternary.First y e β) (ht : b * e = a * d)
+  (hs : s * α ^ a = β ^ b) (hg : 0 < g) :
+  (WittCarryAtlas.Binomial.residual x y (g * a) (g * b) (s ^ g)).trailingDegree =
+    ↑(g * a * d) +
+      3 ^ padicValNat 3 g *
+        WittCarryAtlas.Binomial.excess (WittCarryAtlas.Binomial.unitPart x d α) (WittCarryAtlas.Binomial.unitPart y e β)
+          a b
+
+WittCarryAtlas.Binomial.eighteen {u v : Polynomial (ZMod 3)} {a b : ℕ} (hu : u.coeff 0 = 1) (hv : v.coeff 0 = 1) :
+  WittCarryAtlas.Binomial.excess (u ^ 18) (v ^ 18) a b = 9 * WittCarryAtlas.Binomial.excess u v a b
+
+WittCarryAtlas.Binomial.transfer {x y u v : Polynomial (ZMod 3)} {a b L : ℕ} (hu : u.coeff 0 = 1) (hv : v.coeff 0 = 1)
+  (hx : WittCarryAtlas.Ternary.Van (x - u ^ 18) L) (hy : WittCarryAtlas.Ternary.Van (y - v ^ 18) L) :
+  min (9 * WittCarryAtlas.Binomial.excess u v a b) ↑L ≤ WittCarryAtlas.Binomial.excess x y a b ∧
+    (9 * WittCarryAtlas.Binomial.excess u v a b < ↑L →
+      WittCarryAtlas.Binomial.excess x y a b = 9 * WittCarryAtlas.Binomial.excess u v a b)
+
+WittCarryAtlas.Binomial.common_gap {x y u v : Polynomial (ZMod 3)} {h L : ℕ} (hu : WittCarryAtlas.Ternary.Van (u - 1) h)
+  (hv : WittCarryAtlas.Ternary.Van (v - 1) h) (hx : WittCarryAtlas.Ternary.Van (x - u ^ 18) L)
+  (hy : WittCarryAtlas.Ternary.Van (y - v ^ 18) L) :
+  WittCarryAtlas.Ternary.Van (x - 1) (min (9 * h) L) ∧ WittCarryAtlas.Ternary.Van (y - 1) (min (9 * h) L)
+
+WittCarryAtlas.Binomial.boundary :
+  9 * WittCarryAtlas.Binomial.excess 1 (1 + Polynomial.X) 1 1 = 9 ∧
+    WittCarryAtlas.Ternary.Van (1 - (1 + Polynomial.X) ^ 18) 9 ∧ WittCarryAtlas.Binomial.excess 1 1 1 1 = ⊤
+
+WittCarryAtlas.Binomial.empty_identity : WittCarryAtlas.Witt.B [] = -WittCarryAtlas.Witt.A [] ^ 4
+
+WittCarryAtlas.Binomial.witness_121 :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A [1, 2, 1]) 6 (-1) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 1]) 12 (-1) ∧
+      WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 1] + WittCarryAtlas.Witt.A [1, 2, 1] ^ 2) 14 1
+
+WittCarryAtlas.Binomial.witness_122 :
+  WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.A [1, 2, 2]) 6 (-1) ∧
+    WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 2]) 12 (-1) ∧
+      WittCarryAtlas.Ternary.First (WittCarryAtlas.Witt.B [1, 2, 2] + WittCarryAtlas.Witt.A [1, 2, 2] ^ 2) 15 1
+
+WittCarryAtlas.Binomial.wordExcess (w : List (ZMod 3)) (a b : ℕ) : ℕ∞
+
+WittCarryAtlas.Binomial.word_order {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3}
+  (ht : b * WittCarryAtlas.Ternary.secondDepth w = a * WittCarryAtlas.Ternary.depth w)
+  (hs : s * WittCarryAtlas.Ternary.lowSign w ^ a = WittCarryAtlas.Ternary.secondSign w ^ b) :
+  (WittCarryAtlas.Binomial.residual (WittCarryAtlas.Witt.A w) (WittCarryAtlas.Witt.B w) a b s).trailingDegree =
+    ↑(a * WittCarryAtlas.Ternary.depth w) + WittCarryAtlas.Binomial.wordExcess w a b
+
+WittCarryAtlas.Binomial.different_excess :
+  WittCarryAtlas.Binomial.wordExcess [1, 2, 1] 2 1 = 2 ∧ WittCarryAtlas.Binomial.wordExcess [1, 2, 2] 2 1 = 3
 ```
