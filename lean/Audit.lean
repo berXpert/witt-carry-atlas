@@ -1975,3 +1975,10 @@ import WittCarryAtlas
 #print axioms WittCarryAtlas.Binomial.order_normalized
 #print axioms WittCarryAtlas.Binomial.window_iff
 #print axioms WittCarryAtlas.Binomial.exact_iff
+#print axioms WittCarryAtlas.Binomial.power_gain
+#print axioms WittCarryAtlas.Binomial.scale_excess
+#print axioms WittCarryAtlas.Binomial.scale_residual
+#print axioms WittCarryAtlas.Binomial.eighteen
+#print axioms WittCarryAtlas.Binomial.transfer
+#print axioms WittCarryAtlas.Binomial.common_gap
+#print axioms WittCarryAtlas.Binomial.boundary
