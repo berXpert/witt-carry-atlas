@@ -4,6 +4,19 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. Astra Lean is on hold.
 
+## Integrated research and next assignments
+
+| Research head | Result | Remaining review |
+|---|---|---|
+| [ad32472](https://github.com/berXpert/witt-carry-atlas/commit/ad32472fd326c06d5babdc5076bd0d6246e4d949) | [17/9 entrances](../exploration/frobenius-entrances.md) and alternating ties | Keep the [08.7 status](../exploration/ratio-seventeen.md) separate from individual entry tests |
+| [1e30f3f](https://github.com/berXpert/witt-carry-atlas/commit/1e30f3fec37cb6e0eee23faf93a1ebc1a77008a1) | [Three zeros](frobenius/astra/three-zeros/README.md) | Check the strict half-weight cutoff and weight-20 cancellation independently |
+| [76e506c](https://github.com/berXpert/witt-carry-atlas/commit/76e506c5ffc8a328e5fa266214b9c21d3e5f6892) | [Signed conjugacy](frobenius/conjugacy.md) | Independent $k=14$ comparison remains open |
+| codex/vela-hahn | [Direct Hahn substitution](frobenius/hahn.md) | Independently check both early feedback terms and the normalized degree-15 residue before extending to 123 |
+
+The integration run matched Astra's 1,348 archived rows and 12,590 certificate comparisons, regenerated the 369-row table, and reproduced the conjugacy logs with cached centered inputs. It reused the archived direct rows. The Hahn check used fresh centered words at $k=8,11$. Both symbolic identities passed for the 17/9 study and the default entrance check reproduced all 2,068 tie rows byte for byte. Its optional large ladders were outside this rerun. The study retains its historical hypotheses. No new Lean work entered this integration.
+
+Start the next assignment from the updated main in a fresh [worktree](../AGENTS.md). Preserve the integrated branch heads for traceability. The previous handoff below records the earlier independent experiment.
+
 ## Review checkpoint
 
 [Astra’s argument at 1411f4b](https://github.com/berXpert/witt-carry-atlas/tree/1411f4b49dd91dd7f1f9003cd2ffaebeff2dc035/research/frobenius/astra) passed [paper review](frobenius/astra-review.md). The 13,122-position forecast also passed a separate direct check. The next independent targets are the [nonlinear term](frobenius/next-coefficients.md) and the [single-change classification](frobenius/single-change.md). Keep a distinction between the normalized difference in Astra’s proof and the baseline-removed word discrepancy.
