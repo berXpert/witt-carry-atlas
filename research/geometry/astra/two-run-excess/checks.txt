@@ -1,0 +1,46 @@
+two-run-parity-extended.mjs --targeted (compact JSON)
+{"pairs":66,"equal":[[0,2,[12,-1],[12,-1]],[2,0,[12,1],[12,1]],[0,4,[36,1],[36,-1]],[2,4,[108,-1],[108,-1]],[4,2,[108,-1],[108,-1]],[6,0,[108,-1],[108,1]],[0,8,[324,-1],[324,-1]],[2,6,[324,1],[324,-1]],[4,4,[324,1],[324,-1]],[6,2,[324,1],[324,-1]],[8,0,[324,1],[324,1]],[0,10,[972,1],[972,-1]]],"targetedRows":[[5,3,[411,-1],[432,1]],[5,9,[10953,-1],[11664,1]],[11,3,[10953,-1],[11664,1]]]}
+
+two-run-gap-replay.cpp (origin controls)
+5 3: -t^411
+5 9: -t^10953
+11 3: -t^10953
+5 15: -t^295299
+11 9: -t^295299
+17 3: -t^295299
+
+research/frobenius/astra/direct.cpp (centered controls, column 3 is A)
+1111121112 432 432+ >432 >432
+1111121111111112 11664 11664+ >11664 >11664
+1111111111121112 11664 11664+ >11664 >11664
+1111121111111111111112 314928 314928+ >314928 >314928
+1111111111121111111112 314928 314928+ >314928 >314928
+1111111111111111121112 314928 314928+ >314928 >314928
+
+power-check.cpp
+79 inputs per power, 28 powers, 240800028 coefficients matched
+
+check.py scalar_windows added at 941ae19
+61190 scalar coefficients matched, both signs, indices 1 to 15
+
+check.py with driver and --large at 4a8a0df
+Seed rows use signed nonzero degrees. Profile endpoints are residues.
+1 5 -2 3 4 -5
+11 7 -5 6
+111 11 -6 8 10 11
+1111 17 -12 -14 -15 16 -17
+11111 29 -18 24 29
+111112 51 -45 47 48 -49 -50 51
+two long early-2 words matched schoolbook through 64 at both centers
+126 sign strings, 62 odd and 124 even update windows, 143060 positions matched
+profile 5 3 through 423 endpoint 0
+profile 5 9 through 10989 endpoint 2
+profile 11 3 through 10989 endpoint 0
+profile 5 15 through 295407 endpoint 1
+profile 11 9 through 295407 endpoint 2
+profile 17 3 through 295407 endpoint 2
+profile 5 21 through 7972101 endpoint 0
+profile 11 15 through 7972101 endpoint 1
+profile 17 9 through 7972101 endpoint 1
+profile 23 3 through 7972101 endpoint 1
+10 profiles, 32797036 positions matched
