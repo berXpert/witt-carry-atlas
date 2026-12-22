@@ -1,0 +1,7 @@
+Scalar checks passed
+Digit-rule arithmetic passed for b=0,1,2,3
+Closed formulas matching table {'even': 75, 'adjacent': 42}
+Arithmetic checks through k=40 197301 maximum and first witness (Fraction(466, 81), (4, 10, 14, 8, -1))
+Position reduction vs direct 1348
+Position reduction vs certificate to k=40 12590
+Digit rule b=2, cap 174960 old pair second terms (74358, 1) (169128, 1)
