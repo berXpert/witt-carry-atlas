@@ -746,3 +746,11 @@ The [operator connection](research/arithmetic/operator-bridge.md) encodes expone
 [Astra’s proof and the endpoint audit](research/frobenius/astra-review.md) confirm the general leading formula using a seed through degree 54. At $k=11$ separate centered ghosts reproduced the original 419 predicted nonzero coefficients and 12,703 predicted zeros. Larger values through 26 were checked with the sparse recurrence.
 
 The [next-coefficient derivation](research/frobenius/next-coefficients.md) identifies the second and third shifts and the first nonlinear term $s^{3q}U_k^6$. It predicts the first linear mismatch at shift 20,169 on the step from 8 to 11. All 32,805 positions agreed after correction. The [single-change law](research/frobenius/single-change.md) shows that changing any one of the initial ones to 0 or 2 destroys the excess. These extensions are research proofs awaiting independent review.
+
+## Exact signed binomial identities occur only on the empty word
+
+**[Proved in Lean](lean/WittCarryAtlas/Binomial/Identity.lean).** For any ternary word, $a\ge0$, $b>0$ and $\lambda\ne0$, the identity $B^b=\lambda A^a$ holds exactly for the empty word with $a=4b$ and $\lambda=(-1)^b$.
+
+Write $N=\deg A$, so $\deg B=3N+2$. Under an identity the multiplicities $m,r$ of any rational root of $A$ in $A,B$ satisfy $Nr=(3N+2)m$. Hence $N$ divides $2m$ and $r>2m$. The two roots $0,-1$ already account for the entire degree. Therefore $A(1)\ne0$. The [Witt carry at 1](lean/WittCarryAtlas/Binomial/IdentityValues.lean) survives exactly through ones.
+
+For a nonempty word of ones, put $k=\lfloor |w|/2\rfloor$. At odd length the first order is $2\cdot3^k$. At even length appending 1 doubles the first order because $e>2d$, and the resulting odd run has order $2\cdot3^k$. Either way $2d\le4\cdot3^k<N$, contradicting the root bound at zero. This proves the [classification](research/arithmetic/astra/binomial/README.md#exact-identity-is-exceptional) independently of reflection.

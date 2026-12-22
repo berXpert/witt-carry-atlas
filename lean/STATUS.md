@@ -4056,6 +4056,19 @@ No new ghost table is used. The earlier witnesses supply orders and leading coef
 
 **Interface for 12.3.** Supply a safe unit-ending seed in the strict band, two desired leading signs and two natural lower bounds to `Band.deep`. Its output includes the cross-product equality and separate unit windows via `Gap`. The construction of seeds on all interior rational slopes, finishing rules at and above the endpoints, and the general finite-order assertion remain open. No global safety assumption enters these results.
 
+## Milestone 12.4 results
+
+[Binomial §1, D9](../research/arithmetic/astra/binomial/README.md#exact-identity-is-exceptional), base `112eabd944c3e0ea41637e9ec197e55cb86e51ab` on `codex/lean-12-4`. Proof commits `3093be8` and `faeeb96`. No dependence on 12.3, coprimality, safety or reflection.
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| IdentityValues | `WittCarryAtlas.Binomial.A_eval_neg_one` | Every ternary word has A(−1) = 0. | Witt map, Teichmüller negation at −1 and disjoint addition | Proved for Witt words |
+| IdentityValues | `WittCarryAtlas.Binomial.A_eval_one` | A(1) is 1 exactly for words of ones, including the empty word, and 0 otherwise. | `verschiebung_zmod`, disjoint addition and induction on the digits | Proved for Witt words |
+| Identity | `WittCarryAtlas.Binomial.no_identity` | For w nonempty, a ≥ 0, b > 0 and s ≠ 0, Bᵇ ≠ sAᵃ. | `A_top`, `B_top`, values at ±1, root multiplicities, `d_eq_W_iff`, `H_odd`, `first_of_square_lt` | Proved for Witt words |
+| Identity | `WittCarryAtlas.Binomial.identity_iff` | For a ≥ 0, b > 0 and s ≠ 0, Bᵇ = sAᵃ iff w is empty, a = 4b and s = (−1)ᵇ. | `no_identity`, top degrees, `empty_identity`, `A_ne_zero` | Proved for Witt words |
+
+**Argument and scope.** The [reflection argument](../geometry/three-points.md#why-there-are-two-different-measurements) separates a symmetric sum of three Teichmüller terms from the zeroth digit. Adding that digit back to a vector with zeroth coordinate zero has disjoint support. The formal proof needs only the values at the two nonzero points. At each root of A, the identity forces N·r = (3N+2)·m for N = deg A and multiplicities m in A and r in B. Thus N divides 2m and r > 2m. The roots at 0 and −1 leave no room for 1. The carry test at 1 excludes every zero digit, which suffices to apply the odd run law to the word or its extension by 1. Both cases contradict 2d ≥ N at positive length. The empty case uses the degree-8 certificate from 12.1. The assumption b > 0 excludes a = b = 0 and s = 1, which gives an identity on every word. Reflection itself, its stopping bound and the normalized excess question remain outside this result.
+
 ## Verification
 
 [Build instructions and pins](README.md#build-and-audit) use Lean and mathlib v4.30.0.
@@ -4109,6 +4122,8 @@ No new ghost table is used. The earlier witnesses supply orders and leading coef
 | [10.3 numerical checks](../ratios/rational/word-ops.md#5-reproduction) in a disposable copy | The rational construction grid checked 12,177 targets. The word tests passed 3,528 constructor operations, 2,832 eligible short-input operations, 73 direct GMP words through order 26,784, 1,152 integer-tail rewrites, 17 fixed additions and 119 related-pair sums. The experiments also rejected an illegal G₁ and insufficient precision. |
 | Fixed-point cross-check using exact fractions | Forward order arithmetic for 10 repetitions at each E index 1–4 and F index 2–4 matched the factor 54·2^k. Both reciprocal square tests were negative at each index 1–100. These checks are independent of the all-index Lean proofs. |
 | Coverage and signatures | Every public declaration occurs once in the audit and map. The signature block matches the generated `#check` output. The source scan found no prohibited shortcuts. |
+| 12.4 build, audit and signatures | `lake build` passed (2,407 jobs). `lake env lean Audit.lean` reported only `propext`, `Classical.choice` and `Quot.sound`. All 1,982 public declarations occur once in the audit and map. Generated `#check` signatures retained all 1,978 prior entries. The shortcut scan was clean. |
+| [12.4 regressions](README.md#build-and-audit) and [binomial replay](../CHECKS.md#signed-binomial-cancellation) | Python 3.13.9 passed quick checks, tripling, extended coverage, table comparison, scale nine and 1,456 nonzero extensions. The C++17/GMP replay matched [checks.txt](../research/arithmetic/astra/binomial/checks.txt) byte for byte. Lengths 0–6 used inclusive cap 256 for the empty identity and 1,092 nonempty tests (relative caps 32 and 96). There were 1,264 returns on 316 stems (132 strict, cap ≤ 1,080), 108 endpoint and finishing tests (cap ≤ 10,701) and three 8/7 examples (caps 73, 1,305 and 23,409 with relative caps 1, 9 and 81). These finite checks supply no proof assumptions. |
 
 ## Exact signatures
 
@@ -12559,4 +12574,15 @@ WittCarryAtlas.Binomial.family_minus (n : ℕ) :
           WittCarryAtlas.Ternary.secondSign u = 1 ∧
             WittCarryAtlas.HasOrder (WittCarryAtlas.Witt.B u ^ 7 - WittCarryAtlas.Witt.A u ^ 8)
               (504 * 18 ^ (n + 1) + 9 ^ (n + 1))
+
+WittCarryAtlas.Binomial.A_eval_neg_one (w : List (ZMod 3)) : Polynomial.eval (-1) (WittCarryAtlas.Witt.A w) = 0
+
+WittCarryAtlas.Binomial.A_eval_one (w : List (ZMod 3)) :
+  Polynomial.eval 1 (WittCarryAtlas.Witt.A w) = if ∀ x ∈ w, x = 1 then 1 else 0
+
+WittCarryAtlas.Binomial.no_identity {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3} (hw : w ≠ []) (hb : 0 < b) (hs : s ≠ 0) :
+  WittCarryAtlas.Witt.B w ^ b ≠ Polynomial.C s * WittCarryAtlas.Witt.A w ^ a
+
+WittCarryAtlas.Binomial.identity_iff {w : List (ZMod 3)} {a b : ℕ} {s : ZMod 3} (hb : 0 < b) (hs : s ≠ 0) :
+  WittCarryAtlas.Witt.B w ^ b = Polynomial.C s * WittCarryAtlas.Witt.A w ^ a ↔ w = [] ∧ a = 4 * b ∧ s = (-1) ^ b
 ```

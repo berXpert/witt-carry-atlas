@@ -282,6 +282,8 @@ Requires 12.2 and the D1 construction. Review [§§2, 4 and 5](research/arithmet
 
 Independently review the [reflection argument](geometry/three-points.md) and §1 of the research note. Prove or correct the proposed exclusion of exact binomial identities on all nonempty words. Classify the empty exception with $a=4b$ and $\lambda=(-1)^b$. Do not assume the chapter 11 reflection result, unrestricted safety, insertion, missing powers, the proposed common series or any global ABC statement. The [fixed-pair termination argument](research/arithmetic/astra/normalized-excess/README.md) awaits independent review. A general bound on $J/d$ remains open.
 
+**[12.4 complete](lean/STATUS.md#milestone-124-results).** [Identity](lean/WittCarryAtlas/Binomial/Identity.lean) proves D9 for arbitrary natural a, positive b and every nonzero sign. The proof uses the degree ratio at each rational root, [evaluation at ±1](lean/WittCarryAtlas/Binomial/IdentityValues.lean) and the odd run law. It is independent of 12.3. Reflection and the proposed stopping bound remain outside this formal result.
+
 ## Open research
 
 Keep the unrestricted 3/2 zero-rise bound, the stronger 4/3 candidate, the unrestricted divisibility implication, universal exclusion of powers of three and general minimum-scale classification in OPEN-QUESTIONS.md until independently addressed. A verified implication with one of these as a hypothesis does not settle it.
