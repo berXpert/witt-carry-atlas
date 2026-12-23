@@ -2,7 +2,7 @@
 
 Reviewed snapshot: [2b601637](https://github.com/berXpert/witt-carry-atlas/commit/2b601637aff5cd1a9058403ebe41d9eea2968848), 23 December 2026.
 
-This is the corrective-action register, not the original audit or a new proof. The audit sampled selected hypotheses, formal signatures and numerical examples. It did not rebuild Lean at the merged revision. Do not upgrade the status of a research claim simply because its dependencies or a finite example passed.
+This is the corrective-action register, not the [original audit](audits/2026-12-23/README.md) or a new proof. The audit sampled selected hypotheses, formal signatures and numerical examples. It did not rebuild Lean at the merged revision. Do not upgrade the status of a research claim simply because its dependencies or a finite example passed.
 
 ## Documentation corrections
 
