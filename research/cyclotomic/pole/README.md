@@ -49,7 +49,7 @@ $$
  e_m(\theta_r(z),Y)=z^{\,\lambda_r(Y)},\qquad
  \lambda_r(aB_r)=(-1)^r\Re(a)\bmod m
 $$
-for the Weil pairing $e_m$. This is defined over $L_r$. The sign ensures $\lambda_{r+1}(Y)=3\lambda_r(Y)\bmod 3m$ for $Y\in E[m]$ since $B_r=-3B_{r+1}$. Pairing against this $Y$ gives $3\theta_{r+1}(z)=\theta_r(z^3)$ by Weil pairing compatibility.
+for the Weil pairing $e_m$. This is defined over $L_r$. The sign ensures $\lambda_{r+1}(Y)=3\lambda_r(Y)\bmod 3m$ for $Y\in E[m]$ under the injection $\mathbf Z/m\to\mathbf Z/(3m)$ given by multiplication by 3, since $B_r=-3B_{r+1}$. Pairing against this $Y$ gives $3\theta_{r+1}(z)=\theta_r(z^3)$ by Weil pairing compatibility.
 
 For $r\ge\max(n,1)$ form
 $$

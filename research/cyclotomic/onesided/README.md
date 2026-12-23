@@ -54,7 +54,7 @@ $$
 This extension is Galois and has degree prime to 3. The torsion image is in the Gaussian unit group modulo $D^2$, whose order is a power of two because 17 splits and $17-1=16$. The division fibers add only factors of 2 and 17. It is unramified at 3 by good reduction and finite étaleness. Prescribe the Frobenius at a chosen prime over $p_0=17233921$. The [seed check](seed.gp) gives
 $$
  E(\mathbf F_{p_0})\simeq C_{272}\times C_{272\cdot233},\qquad
- W=[466](Q-P)=(16865085,7417299).
+ W=466(Q-P)=(16865085,7417299).
 $$
 The order is 68, $[34]W=(34,0)$, and $[4]W$ is off the two CM eigenlines. Evaluating the exact polynomial $R(-Z)$ of 13.15 in [the script](split.py) shows **$-W$ is a pole**.
 
