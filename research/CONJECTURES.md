@@ -98,6 +98,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.29 | $A\equiv2R$ and $u\equiv2\bmod3^{54}$. | 🔵 [Moment lift and point prediction](cyclotomic/numerators/README.md#reproduce) · 🟣 [PARI/GP at two precisions](cyclotomic/numerators/crosscheck.gp) |
 | C13.30 | $G(K,K)=16dm$, equivalently $u=2$ under the comparisons and known first trit. | 🟡 [Open norm identity](cyclotomic/numerators/README.md) · [local Artin formulation](cyclotomic/reciprocity/README.md#what-remains-to-prove) |
 
+## Chapter 13.12 · Direct local Artin evaluation
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.31 | The Robert product rescales the derivative test by $1360$ up to sign. | 🟢 [CM ray sum and Wiles trace](cyclotomic/artin/README.md) under the stated period and twist conventions |
+| C13.32 | The unique power-test exponent satisfies $j^2=1360^2 t_n^2\bmod3^n$. | 🟢 [Local duality and projection](cyclotomic/local/README.md#from-the-artin-functional-to-a-power-test) with C13.31 and the 13.11 comparison |
+| C13.33 | Direct Artin squares are $1,7,16$ modulo $3,9,27$, agreeing with the regulator. | 🔵 [Local power replay](cyclotomic/local/replay.txt) · 🟣 [Independent unit coefficients and odd trace](cyclotomic/artin/replay.txt) |
+| C13.34 | $E_1,E_{58}$ supply a basis after division of the normalized difference by $T$. | 🟢 [Local basis and determinant argument](cyclotomic/norm/README.md) · 🔵 norm comparison via interpolation modulo 81 |
+| C13.35 | Two sparse rows suffice for the derivative square test modulo cyclic second differences. | ✅ [21 Lean results](cyclotomic/derivative/Artin.lean) given the arithmetic inputs |
+| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified only for $n=1,2,3$ |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |

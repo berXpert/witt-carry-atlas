@@ -1,0 +1,10 @@
+N 3 ramification 72 working modulus 9 series cutoff 144
+Lambda coefficients [1, 0, 0, 0, 2, 0, 2, 2, 1, 0, 0, 0, 2, 1, 0, 2, 0, 1, 2, 0, 1, 2, 1, 0, 1, 1, 1, 2, 1, 1, 2, 0, 1, 2, 0, 0, 2, 1, 2, 1, 2, 0, 0, 2, 0, 2, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 2, 2, 1, 0, 0, 2, 2, 1, 2, 2, 1, 1, 0, 1, 2, 2, 0, 2, 1, 1, 1, 2, 2, 2, 1, 1, 0, 1, 0, 0, 2, 2, 2, 1, 0, 2, 2, 1, 1, 1, 2, 1, 2, 1, 0, 1, 0, 2, 0, 0, 0, 1]
+cutoff 108 depths in exponent order [107, 117, 107]
+unique exponent 1 normalized square 1
+N 9 ramification 648 working modulus 27 series cutoff 1944
+cutoff 1620 depths in exponent order [969, 969, 1619, 969, 969, 1647, 969, 969, 1619]
+unique exponent 5 normalized square 7
+N 27 ramification 5832 working modulus 81 series cutoff 23328
+cutoff 20412 depths in exponent order [8739, 14577, 8739, 8739, 20411, 8739, 8739, 14577, 8739, 8739, 14577, 8739, 8739, 20415, 8739, 8739, 14577, 8739, 8739, 14577, 8739, 8739, 20411, 8739, 8739, 14577, 8739]
+unique exponent 13 normalized square 16

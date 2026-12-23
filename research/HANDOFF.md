@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.12 · Direct Artin evaluation
+
+All four worktrees began at fetched `ad8625069fdb78314b89516a20814e008f89e357`. Three parallel heads were reviewed, replayed and merged on `codex/vela-13-12`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-artin` · `4ee6379` | [Robert unit, Wiles normalization and direct odd lift modulo 3](cyclotomic/artin/README.md) |
+| Vela | `codex/vela-derivative-norm` · `04c6080` | [Auxiliary curves and exact ratio of cross derivatives](cyclotomic/norm/README.md) |
+| Astra Lean | `codex/lean-13-12` · `e93e086` | [Cyclic second differences and calibration precision](cyclotomic/derivative/README.md) |
+
+The coordinator contributed [the projection to a local power test](cyclotomic/local/README.md) and its evaluation modulo 3, 9 and 27 in `fa407c4`. The numerical calculation uses no analytic values. Interpreting it relies on the stated CM, height and reciprocity arguments. The norm result at 81 uses interpolation. The exact norm identity is open.
+
 ## Chapter 13.11 · The divided pairing
 
 The four worktrees started from fetched `fd73ce16bab64571479b93ccfae3dc4944597161`. The three commits were reviewed, checked and merged into `codex/vela-13-11`.
