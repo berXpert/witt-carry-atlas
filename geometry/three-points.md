@@ -2,7 +2,7 @@
 
 [Research map](../RESEARCH.md) · [Computation](three_points.py) · [Output](three-points-results.txt)
 
-**Research proof, pending formalization.** We usually measure a word at the origin. The same polynomial at the other two points of $\mathbb F_3$ reveals a reflection, a ramified point and a family with uniform multiplicity. The argument uses the verified scalar and word laws. Its new steps have not been checked in Lean.
+**Reflection is formalized; the remaining multiplicity claims are research results.** We usually measure a word at the origin. The same polynomial at the other two points of $\mathbb F_3$ reveals a reflection, a ramified point and a family with uniform multiplicity. Odd-prime reflection (G1) is [proved in Lean](../lean/WittCarryAtlas/Geometry/Reflection.lean) with boundary examples and the [recorded 11.1 verification](../lean/STATUS.md#milestone-111-results). The multiplicity calculations below, including G2, are not certified by that theorem.
 
 For the normalized sum $(1,w,0,\ldots)+[t]$, let $A_w$ be the coordinate at $n=|w|+1$ and $B_w=A_{w0}-A_w$. Digits are read from low to high, with $2=-1$ in the coefficient field. Write $o_a(P)=\operatorname{ord}_s P(a+s)$ and $(d_a,e_a)=(o_a(A_w),o_a(B_w))$. The Atlas pair is $(d_0,e_0)$.
 

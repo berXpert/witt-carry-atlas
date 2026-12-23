@@ -2,7 +2,7 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-**Current focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Lean proofs of signed binomial cancellation](../lean/STATUS.md#milestone-123-results) and [identity classification](../lean/STATUS.md#milestone-124-results) are complete. The Geometry and Frobenius questions below remain separate.
+**Current focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Lean proofs of signed binomial cancellation](../lean/STATUS.md#milestone-123-results) and [identity classification](../lean/STATUS.md#milestone-124-results) are complete. The Geometry and Frobenius questions below remain separate. [Audit follow-up](audit-followup.md) records claim-scope corrections and the acceptance criteria for the next research tasks.
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 
@@ -22,7 +22,7 @@ These are research topics. The separate [Lean plan](../LEAN-PLAN.md) records for
 
 | Topic | Scope | Current evidence |
 |---|---|---|
-| 11.1 | Odd-prime reflection | [Research proof](../geometry/three-points.md#why-there-are-two-different-measurements) |
+| 11.1 | Odd-prime reflection | [Lean theorem and verification record](../lean/STATUS.md#milestone-111-results) |
 | 11.2 | Ternary three-point multiplicity | [Single run](../geometry/three-points.md) and [two-run review](geometry/two-run-excess-review.md) |
 | 11.3 | Powers of three at the branch point of the quotient | [Geometric consequence](geometry/README.md) |
 | 11.4 | Offset cancellations and excess | [Independent derivations](frobenius/astra-review.md) of the leading term |

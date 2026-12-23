@@ -151,7 +151,7 @@ The conjugate rows have the same residues. Neither $1$ nor $-1$ belongs to the i
 
 ### Which field is enough?
 
-The polynomials $X^3-X\pm1$ have no root over $\mathbb F_9$, hence are irreducible cubics. Each surviving branch therefore needs and admits the cubic extension $\mathbb F_{9^3}$ at this boundary. The earlier real choice also requires an extension of degree divisible by three, since cubing $d-d^{1/3}=1$ gives $d^3-d=1$. Thus no smaller extension of $\mathbb F_9$ suffices overall. The six branches already give 18 distinct continuations through degree 15 over $\mathbb F_{729}$. This count excludes the earlier real branch after base extension. The general lifting argument extends every one of these continuations over the algebraic closure.
+The polynomials $X^3-X\pm1$ have no root over $\mathbb F_9$, hence are irreducible cubics. Each surviving branch therefore needs and admits the cubic extension $\mathbb F_{9^3}$ at this boundary. The earlier real choice also requires an extension of degree divisible by three, since cubing $d-d^{1/3}=1$ gives $d^3-d=1$. Thus no smaller extension of $\mathbb F_9$ suffices overall. The six branches already give 18 distinct continuations through degree 15 over $\mathbb F_{729}$. This count excludes the earlier real branch after base extension. The [subsequent real-branch calculation](hahn-real-branch.md) supplies nine additional continuations through degree 15 already over $\mathbb F_{27}$, so the complete count over $\mathbb F_{729}$ is 27. It does not evaluate the degree-123 obstruction. The general lifting argument extends every one of these continuations over the algebraic closure.
 
 ## 5. Reproduction and scope
 
@@ -175,4 +175,4 @@ $$
 \qquad h=3032,\qquad 1+m(h)=123.
 $$
 
-No term above 123 can compete by this cutoff. Between 15 and 123 every leading map is a single Frobenius power times a unit. Thus $\mathbb F_{729}$ already suffices **strictly below 123**. At 123 the new map is $a^{1/27}-a^{1/81}$. Taking the 81st power reduces the test to $a^3-a$. Computing its right-hand side on each branch remains open. No bound on the eventual coefficient field follows from degree 15 alone.
+No term above 123 can compete by this cutoff. Between 15 and 123 every leading map is a single Frobenius power times a unit. Thus $\mathbb F_{729}$ already suffices **strictly below 123**. At 123 the new map is $a^{1/27}-a^{1/81}$. Taking the 81st power reduces the test to $a^3-a$. The [trace reduction](hahn-trace-reduction.md) gives a finite test on the 18 original descendants; the three representative trace values remain uncomputed. The nine [real-branch descendants](hahn-real-branch.md) require separate degree-123 tests. No bound on the eventual coefficient field follows from degree 15 alone.
