@@ -1,0 +1,9 @@
+N 3 lower e 72 precision 7 C depth 135 c depth 63
+upper e 648 V0 depth 387 b depth 387 A valuation 648
+lower norm valuation 216 unit precision >= 3 rows 9 top 0
+N 9 lower e 648 precision 7 C depth 1215 c depth 567
+upper e 5832 V0 depth 3105 b depth 3105 A valuation 5832
+lower norm valuation 1944 unit precision >= 3 rows 130 top 2
+N 27 lower e 5832 precision 7 C depth 10935 c depth 5103
+upper e 52488 V0 depth 26811 b depth 26811 A valuation 52488
+lower norm valuation 17496 unit precision >= 3 rows 1467 top 2
