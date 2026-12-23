@@ -1,0 +1,10 @@
+modulus 81
+D 1 s0 1/4 signed rows (1, 70, 26) (1, 9, 50)
+D 10 s0 2 signed rows (1, 38, 0) (1, 58, 11)
+D 58 s0 2 signed rows (1, 31, 49) (1, 51, 74)
+Delta_10 60 Delta_58 52
+q lambda f 47 16 74
+target square 46 calibration square 4
+D 34 s0 0 signed rows (0, 0, 47) (0, 0, 69)
+cross derivative ratio 32
+square comparison passed via interpolation
