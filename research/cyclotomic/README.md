@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.10 result.** [Rational-point evaluation and global bounds](comparison/README.md) give $h_2\equiv2140\bmod3^7$ by reciprocal symbols and transport the existing 27-trit calculation. The [ordinary CM](seventeen/README.md) and [unit index](class17/README.md) arguments remove GRH at 17. All primary parts through 1000 vanish. The exact identity $u=2$ still needs a normalized comparison.
+
 **13.9 result.** [Independent calculation](independent/README.md) gives $A\equiv 2R\bmod3^{27}$. The exact unit remains open. The [good-prime sweep](primary/README.md) and earlier descents leave only 17 unresolved through 1000. At 17 the [CM bound](five/README.md) is unconditional on dimension, conditional on GRH for vanishing. [Lean](rigidity/README.md) separates sufficient height bounds from finite-digit evidence.
 
 **13.8 result.** [Independent 3-descent](selmer/README.md) and [2-descent](scalar/README.md) give trivial 3- and 2-primary parts of Sha. [Signed cancellation](precision/README.md) follows under the stated vector and height identifications. [Lean](transport/README.md) proves the all-precision carry criterion for integer streams. The arithmetic prefactor is 2, and the numerical scalar agrees through 24 trits. Its exact value remains open.
@@ -86,7 +88,8 @@ $$
 | 13.6–13.7 | Independent heights | [Heights](heights/README.md), [normalization](normalization/README.md) and [signed comparison](regulators/README.md) agree through ten trits. |
 | 13.8 | Common scalar | [Independent descents, signed carry criterion and common unit](precision/README.md). Audit the vector comparison and bound the remaining arithmetic factor. |
 | 13.9 | Exact unit and Sha | [Independent calculations and limits](independent/README.md). Evaluate the normalized elliptic-unit coordinate and address the residual prime 17. |
-| 13.10 | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
+| 13.10 | Points and arithmetic bounds | [Divided pairing, two proofs at 17 and a conditional global criterion](comparison/README.md). |
+| Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.
 

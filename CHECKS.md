@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.10 · Points, Sha at 17 and the global bound
+
+Run `sh research/cyclotomic/comparison/check.sh --gp "$(command -v gp)"` for the [full replay](research/cyclotomic/comparison/README.md#reproduce). The class number check uses PARI/GP 2.19.1 and `python-flint==0.9.0`. Set `FLINT_PYTHON` to the Python executable with that package. Without `--gp PATH` this runs the rational-point tests, Python symbols at 17, real interval bounds, 27-trit comparison from archived inputs and nine Lean checks.
+
 ## Chapter 13.9 · Unit and primary bounds
 
 Use `sh research/cyclotomic/independent/check.sh --gp "$(command -v gp)"` for the [full replay](research/cyclotomic/independent/README.md#reproduce), including certificates, two second-layer checks and the 27-trit PARI comparison. Omitting `--gp PATH` retains the pure Python moment calculation, finite layers through 13, C++ sweep, conditional inequalities and 18 Lean checks. For a short calculation run `python3 -B research/cyclotomic/independent/check.py --trits 7`.
