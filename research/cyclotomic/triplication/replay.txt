@@ -1,0 +1,12 @@
+N 3 e 72 field precision 27 cutoff 180 b 5
+rows 9 first 49 last 106 top 0 M' pivot 1
+candidate/top [(5, 0), (8, 1), (2, 2)]
+N 9 e 648 field precision 81 cutoff 2268 b 13
+rows 130 first 307 last 971 top 2 M' pivot 2
+candidate/top [(13, 2), (22, 1), (4, 0)]
+N 27 e 5832 field precision 243 cutoff 26244 b 14
+rows 1467 first 2377 last 8747 top 2 M' pivot 1
+candidate/top [(14, 2), (41, 0), (68, 1)]
+N 81 e 52488 field precision 729 cutoff 288684 b 229
+rows 14380 first 20251 last 78730 top 0 M' pivot 2
+candidate/top [(229, 0), (67, 2), (148, 1)]
