@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.12
+
+1. Can a distribution relation for the [projected Robert units](cyclotomic/local/README.md) and the functions of the rational point propagate the power test from $3^n$ to $3^{n+1}$? The unresolved digit is the new obstruction above the previous cutoff.
+2. Can the [auxiliary determinant](cyclotomic/norm/README.md) fix the cross-derivative norm through global arithmetic? A choice of local basis alone allows rescaling.
+3. Can the [cyclic second-difference certificates](cyclotomic/derivative/README.md) be constructed directly on the two candidate residual rows at unbounded precision?
+
 ## After 13.11
 
 1. Can the [weighted local Artin value](cyclotomic/reciprocity/README.md#what-remains-to-prove) be evaluated directly from a norm-compatible elliptic unit on the torsion field? Test the square against $(8q/(\lambda e(P)))^2$ without substituting interpolated values.

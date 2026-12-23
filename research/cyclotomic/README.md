@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.12 result.** The [direct Artin calculation](local/README.md) gives normalized squares $1,7,16$ modulo $3,9,27$, agreeing with the rational regulator. It uses an [explicit elliptic unit](artin/README.md). An [auxiliary basis](norm/README.md) and [Lean certificates](derivative/README.md) give further tests. An all-precision proof of $u=2$ remains open.
+
 **13.11 result.** The [point construction](divided/README.md) and [Kato derivative](reciprocity/README.md) give a [single height identity](numerators/README.md) equivalent to $u=2$ under the stated comparisons. The arithmetic prediction and two analytic methods agree modulo $3^{54}$. The [Lean criterion](orientation/README.md) needs a primitive null relation at arbitrarily high precisions. Exact equality remains open.
 
 **13.10 result.** [Rational-point evaluation and global bounds](comparison/README.md) give $h_2\equiv2140\bmod3^7$ by reciprocal symbols and transport the existing 27-trit calculation. The [ordinary CM](seventeen/README.md) and [unit index](class17/README.md) arguments remove GRH at 17. All primary parts through 1000 vanish. The exact identity $u=2$ still needs a normalized comparison.
@@ -92,6 +94,7 @@ $$
 | 13.9 | Exact unit and Sha | [Independent calculations and limits](independent/README.md). Evaluate the normalized elliptic-unit coordinate and address the residual prime 17. |
 | 13.10 | Points and arithmetic bounds | [Divided pairing, two proofs at 17 and a conditional global criterion](comparison/README.md). |
 | 13.11 | Divided pairing | [Regulator prediction, norm criterion and 54-trit replay](numerators/README.md). Prove the norm independently of interpolation. |
+| 13.12 | Local Artin evaluation | [Direct power tests through 27](local/README.md), explicit unit and rank-zero auxiliary basis. Establish the power criterion at unbounded levels. |
 | Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.
