@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.19 · Discrepancy and inversion
+
+Run `sh research/cyclotomic/character/check.sh "$(command -v gp)"` with Python 3.10+, `python-flint==0.9.0`, PARI/GP 2.19.1 and the pinned Lean toolchain. The [short replay](research/cyclotomic/character/README.md#reproduce) checks cubic Hilbert symbols in both orders, direction sums, 23 Lean results, finite group ring models and three saved split-prime tables. It recomputes all 40 point symbols at the new prime using PARI. Append `--full` to regenerate the new table through 59049 with C++17, threads and unsigned 128-bit integers. Set `FLINT_PYTHON` and `CXX` if needed.
+
 ## Chapter 13.18 · Root degrees and primitive directions
 
 Run `sh research/cyclotomic/ninth/check.sh "$(command -v gp)"` with Python 3.10+, `python-flint==0.9.0`, PARI/GP 2.19.1 and the pinned Lean toolchain. The short checks cover local breaks, direction polynomials, supplied split symbols at two primes and 26 Lean results. Append `--full` to rebuild both split-prime transcripts through 6561 and 19683 using C++17 with threads and unsigned 128-bit integers. Set `FLINT_PYTHON` and `CXX` if needed. See the [reproduction notes](research/cyclotomic/ninth/README.md#reproduce).

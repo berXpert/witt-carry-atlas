@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.19 · Discrepancy and inversion
+
+All four worktrees started at fetched `107d6b11277e9ec63fac897c750ac78231023453`. Reviewed, replayed and integrated in `codex/vela-13-19`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-vanishing` · `26c591d` | [Fixed Artin element, measure and cubic symbols](cyclotomic/vanishing/README.md) |
+| Vela | `codex/vela-direction-sums` · `f842e5e` | [Exact norms, joint nonvanishing and conditional density](cyclotomic/directionsums/README.md) |
+| Astra Lean | `codex/lean-annihilator` · `90a562d` | [Compatible integral annihilators and sharpness](cyclotomic/annihilator/README.md) |
+
+Coordinator `55641df` [identifies the order of the inverse class and the normalized second moment](cyclotomic/character/README.md). The [replay](cyclotomic/character/README.md#reproduce) checks the new split prime through 59049. The point witnesses came from the height prediction. PARI checks the point symbols independently of the Miller routine. The unbounded inversion identity, a coherent nonzero annihilator family and a uniform density lower bound all remain open.
+
 ## Chapter 13.18 · Kummer degree and primitive directions
 
 Four worktrees began at fetched `e1b743182bff06769c4e661ed84961404f71afc1`. The three independent histories were reviewed, replayed and merged on `codex/vela-13-18`.
