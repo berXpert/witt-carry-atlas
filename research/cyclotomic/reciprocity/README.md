@@ -68,7 +68,7 @@ $$
  \langle h_n,\operatorname{res}_n P\rangle_n=1,\qquad
  D_n=-\sum_{j=0}^{N-1} j\gamma^j.
 $$
-Points in a pairing mean their Kummer classes. Such a dual exists by [local duality](https://www.jmilne.org/math/Books/ADTnot.pdf#page=48). Indeed $P$ generates the local completion at 3, and restriction is injective by inflation–restriction since $E[3](F_n)=0$ (the degree-eight orbit). In the group ring $D_nT=\sum_j\gamma^j-N$. Hence
+Points in a pairing mean their Kummer classes. Such a dual exists by [local duality](https://www.jmilne.org/math/Books/ADTnot.pdf#page=48). Indeed $P$ generates the local completion at 3, and restriction is injective by inflation–restriction since $E(F_n)[3]=0$ by the [local degree-eight argument](../selmer/README.md#2-the-point-field-and-the-cohomological-injection). In the group ring $D_nT=\sum_j\gamma^j-N$. Hence
 $$
  D_n Z_n=\operatorname{res}_n k\bmod N,\qquad
  t_n:=\langle D_n^\# h_n,Z_n\rangle_n=z(k)/z(P)\bmod N ,

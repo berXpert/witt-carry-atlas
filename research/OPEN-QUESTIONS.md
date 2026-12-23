@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.11
+
+1. Can the [weighted local Artin value](cyclotomic/reciprocity/README.md#what-remains-to-prove) be evaluated directly from a norm-compatible elliptic unit on the torsion field? Test the square against $(8q/(\lambda e(P)))^2$ without substituting interpolated values.
+2. Can one prove $G(K,K)=16dm$ using a global pairing on the derived class? The [first two rows](cyclotomic/numerators/README.md#one-vector-in-all-three-calculations) determine the derivative. Its norm is the missing third row.
+3. Can the [paired modular-symbol moments](cyclotomic/numerators/README.md#an-equivalent-integer-congruence) be related to triplication of rational coordinates at unbounded levels? The next trit of the arithmetic approximation has a proof. Its agreement with fresh symbol data still needs one.
+
 ## After 13.10
 
 1. Can we compute [the divided elliptic-unit pairing on $P$](cyclotomic/points/README.md) arithmetically and prove $C(P)=-2r(P)R^+$? A comparison must retain the normalized generator.

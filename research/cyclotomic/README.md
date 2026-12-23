@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.11 result.** The [point construction](divided/README.md) and [Kato derivative](reciprocity/README.md) give a [single height identity](numerators/README.md) equivalent to $u=2$ under the stated comparisons. The arithmetic prediction and two analytic methods agree modulo $3^{54}$. The [Lean criterion](orientation/README.md) needs a primitive null relation at arbitrarily high precisions. Exact equality remains open.
+
 **13.10 result.** [Rational-point evaluation and global bounds](comparison/README.md) give $h_2\equiv2140\bmod3^7$ by reciprocal symbols and transport the existing 27-trit calculation. The [ordinary CM](seventeen/README.md) and [unit index](class17/README.md) arguments remove GRH at 17. All primary parts through 1000 vanish. The exact identity $u=2$ still needs a normalized comparison.
 
 **13.9 result.** [Independent calculation](independent/README.md) gives $A\equiv 2R\bmod3^{27}$. The exact unit remains open. The [good-prime sweep](primary/README.md) and earlier descents leave only 17 unresolved through 1000. At 17 the [CM bound](five/README.md) is unconditional on dimension, conditional on GRH for vanishing. [Lean](rigidity/README.md) separates sufficient height bounds from finite-digit evidence.
@@ -89,6 +91,7 @@ $$
 | 13.8 | Common scalar | [Independent descents, signed carry criterion and common unit](precision/README.md). Audit the vector comparison and bound the remaining arithmetic factor. |
 | 13.9 | Exact unit and Sha | [Independent calculations and limits](independent/README.md). Evaluate the normalized elliptic-unit coordinate and address the residual prime 17. |
 | 13.10 | Points and arithmetic bounds | [Divided pairing, two proofs at 17 and a conditional global criterion](comparison/README.md). |
+| 13.11 | Divided pairing | [Regulator prediction, norm criterion and 54-trit replay](numerators/README.md). Prove the norm independently of interpolation. |
 | Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.

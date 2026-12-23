@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.11 · The divided pairing
+
+The four worktrees started from fetched `fd73ce16bab64571479b93ccfae3dc4944597161`. The three commits were reviewed, checked and merged into `codex/vela-13-11`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Vela | `codex/vela-divided` · `fc74ff1` | [Point predicted by the regulator and a combined odd and even lift](cyclotomic/divided/README.md) |
+| Astra Researcher | `codex/astra-reciprocity` · `e927e65` | [Global Kato derivative, root heights and local Artin test](cyclotomic/reciprocity/README.md) |
+| Astra Lean | `codex/lean-13-11` · `0784ad2` | [Bordered height matrix, cofinal criterion and generator ambiguity](cyclotomic/orientation/README.md) |
+
+The coordinator connected the three vectors and added the [rational numerator correction and 54-trit comparison](cyclotomic/numerators/README.md) in `e2d721c`. The moment computation and the two GP precisions match the arithmetic prediction. The Artin evaluation has not been computed independently. A proof of its square at unbounded precisions would resolve the normalization.
+
 ## Chapter 13.10 · Rational points, 17 and a global bound
 
 All four worktrees started from fetched `a80cf82d8279d482973dc569573fae3e38f5813e`. The three independent commits were reviewed, replayed and merged on `codex/vela-13-10`.
