@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.14 · Descended Hilbert 90 norm
+
+Four worktrees began at fetched `e98306b34411354a2cc84910f47aca1ee18e3783`. The three parallel histories were reviewed, replayed and merged on `codex/vela-13-14`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-hilbert` · `ba729f9` | [Explicit cyclic solution, tame root and full norms](cyclotomic/hilbert/README.md) |
+| Vela | `codex/vela-strict-norm` · `2be7438` | [Signed height identity, rational recurrence and predictions](cyclotomic/strictnorm/README.md) |
+| Astra Lean | `codex/lean-13-14` · `bdf897f` | [Cubic resolvent, descent and calibration](cyclotomic/descent/README.md) |
+
+The coordinator independently [inverted the Witt transfer](cyclotomic/inverse/README.md) and proved [norm compatibility and the first depth formula](cyclotomic/inverse/tower.md) in `8cb3bf2`. All three methods agree on 6552 coordinates through the lift to 81. Each level tests one new trit. The next exponent 229 modulo 243 is a prediction. Commit `70a8d9e` constructs [corrected parent classes](cyclotomic/inverse/calibration.md) even before a height match. The unresolved task is an arithmetic proof of their norm compatibility.
+
 ## Chapter 13.13 · Inductive Artin lift
 
 All four branches started from fetched `a46de1d14c06f2a34e76f01c23368da5818e2d89`. Parallel commits were reviewed, replayed and merged on `codex/vela-13-13`.

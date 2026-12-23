@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.14
+
+1. Can the $2n+4$ coefficients in the [top-row sum](cyclotomic/inverse/README.md#what-is-proved-at-every-level) be related directly to the [rational triplication formula](cyclotomic/strictnorm/README.md#six-trits-per-rational-triplication) by evaluating the Robert divisor at the rational points?
+2. Prove norm compatibility of the [corrected parent classes](cyclotomic/inverse/calibration.md) directly. Their existence and cyclic difference equation are automatic. Each transition tests one balanced trit of the height error.
+3. Can one compute the next top digit in the degree-$8N$ fields alone? The height predicts $j_5=229\bmod243$ with carry zero. Check this independently of the rational prediction.
+
 ## After 13.13
 
 1. Can the [lower-field norm coordinate](cyclotomic/pivot/README.md#a-single-coordinate-in-the-lower-field) be computed directly from the fixed Robert divisor? Evaluate the Hilbert 90 norm separately at the first lifts and compare with the existing upper-field tests.

@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.14 · Descended norm and strict height
+
+Run `sh research/cyclotomic/inverse/check.sh "$(command -v gp)"` with Python 3.10+, PARI/GP 2.19.1, `python-flint==0.9.0` and the pinned Lean toolchain. Set `FLINT_PYTHON` to the interpreter containing python-flint if needed. The [parallel replay](research/cyclotomic/inverse/README.md#reproduce) checks three norm classes by two local calculations and an independent height prediction, the first tower transitions, a rational recurrence through 61 trits and 33 Lean results.
+
 ## Chapter 13.13 · Inductive Artin lift
 
 Run `sh research/cyclotomic/pivot/check.sh "$(command -v gp)"` with the 13.12 dependencies below. The [replay guide](research/cyclotomic/pivot/README.md#reproduce) covers two distribution lifts, 720 transfer rows, direct power tests through 81, a separate height comparison and 18 Lean results. Set `FLINT_PYTHON` if needed. The three computations run in parallel.
