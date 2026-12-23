@@ -4,6 +4,20 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.3 · Cyclotomic carries
+
+Three parallel investigations began at fetched `150b964d0c77206633adeeed0863145401716ccc`. The [chapter summary](cyclotomic/README.md) records the normalization, cutoffs and continuing research program.
+
+| Assignment | Local branch and research head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-cyclotomic` · `382104a` | [Extraction, sharp precision and extensions](cyclotomic/astra/README.md) |
+| Vela | `codex/vela-e34` · `b0bd663` | [Rank-two modular symbols and double zero](cyclotomic/vela/README.md) |
+| Astra Lean | `codex/lean-13-3` · `726ffd9` | [Standalone quadratic certificate](cyclotomic/lean/README.md), including the supplied triple from Vela |
+
+The coordinator used `codex/vela-chapter13` for the [Fourier replay](cyclotomic/fricke.py), [cross-check](cyclotomic/verify.py) and shared indexes. The exact and numerical paths agreed on all 9,840 entries after rounding. The Lean arithmetic was developed independently, then applied to the supplied triple. Replay with `sh research/cyclotomic/check.sh`. The earlier Cartier pilot is on its own branch.
+
+**Next review.** Check 13.4 against a separate exact backend at conductors 9 through 19,683. Keep the generator 4 and the least positive real period fixed. A change of normalization can change the trits. Neither the regulator comparison nor the classical BSD formula has been verified.
+
 ## Signed binomial cancellation after D1
 
 The [polynomial layer and small word certificates](../lean/STATUS.md#milestone-121-results) are verified in 12.1 at `03799b0`. The [signed return and two exact families](../lean/STATUS.md#milestone-122-results) passed review at `b6f63ae`. All 1,978 declarations passed the independent audit, including the 1,940 previous signatures. The [two assignments](../LEAN-PLAN.md#assignment-for-astra-lean) started from `112eabd`. The [identity classification](../lean/STATUS.md#milestone-124-results) at `664ea34` proves D9 without assuming reflection. Its [point evaluations](../lean/WittCarryAtlas/Binomial/IdentityValues.lean) may be useful for Chapter 11, where multiplicities remain a separate question. The [12.3 construction](../lean/WittCarryAtlas/Binomial/Prescribed.lean) at `a0803fa` proves D7 and establishes finiteness by degree independently of 12.4.

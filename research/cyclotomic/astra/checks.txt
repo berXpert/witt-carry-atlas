@@ -1,0 +1,6 @@
+Phi3 Phi27: D[:3] = [9, 90, 651] R=9 gives [0, 0, 249] and 249 mod 9 = 6
+boundary: r=18, delta=Phi27, trit corrected from 1 to 0
+rejected 4 incompatible or nonintegral inputs
+600 monic remainder, precision and representative checks
+150 sharp uniform precision witnesses
+400 nested extensions

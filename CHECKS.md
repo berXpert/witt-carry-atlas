@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.3 · Cyclotomic carries
+
+Run `sh research/cyclotomic/check.sh` from the root with the pinned Lean toolchain available. This [separate replay](research/cyclotomic/README.md#independent-replay) compares synthetic cases, exact modular symbols, the next-trit recurrence, the standalone integer certificate and a floating-point check of 9,840 inputs. It does not build the existing Lean project.
+
 ## Signed binomial cancellation
 
 The [research note](research/arithmetic/astra/binomial/README.md) gives the hypotheses and precision of each finite test. From the repository root with C++17, GMP and Python 3.10+ run the following in a shell. Set the GMP include and library paths for your installation if needed.

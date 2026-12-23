@@ -36,6 +36,17 @@ For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)
 
 The [forecast for $k=11$](frobenius/predicted-k11.csv) is a consequence of F2 and the measured input. All 13,122 positions matched [direct centered ghosts](frobenius/signed-results.txt).
 
+## Chapter 13.3 · Cyclotomic carries
+
+Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically integral coefficients. Write $R_j=[T^j]R$.
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.1 | For $T^r\mid F$, $[T^r]F\equiv[T^r](3^mR/D)\pmod{3^m}$. The sharp uniform input precision is $m+\lfloor r/\min_{i\in I}(2\cdot3^{i-1})\rfloor$ trits. | 🟢 [Argument](cyclotomic/astra/README.md) · 🔵 [Polynomial tests](cyclotomic/astra/checks.txt) |
+| C13.2 | Through degree two, the integer recurrence gives $F_2\equiv R_2-\mathbf1_{1\in I}R_0/3\pmod{3^m}$ when $3^{m+1}\mid F_0$. | ✅ [Standalone integer certificate](cyclotomic/lean/README.md) · identification with cyclotomic series external |
+| C13.3 | The normalized $E_{34}$ signed limits have double zeros and quadratic coefficients $(47,69)\bmod81$. | 🟢 [Hecke and Fricke argument](cyclotomic/vela/README.md) · 🔵 [Exact rows](cyclotomic/vela/results.txt) and [numerical replay](cyclotomic/replay.txt) · 🟠 signed L-function interpretation uses the stated interpolation and period |
+| C13.4 | The canonical quadratic term always suffices by itself. | 🔴 [Plus layer 3](cyclotomic/trits.txt) gives 5 instead of 2 modulo 9. [Lean](cyclotomic/lean/Carry.lean) checks the supplied triple under the integral relation. |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |

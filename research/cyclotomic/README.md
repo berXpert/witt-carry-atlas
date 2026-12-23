@@ -1,0 +1,90 @@
+# Chapter 13 · Cyclotomic carries on the rank-two curve $E_{34}$
+
+[Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
+
+**13.3 result.** For $y^2=x^3-1156x$ at $p=3$, the quadratic coefficients of the two signed series are **47 and 69 modulo 81**, in plus and minus order, with the conventions below. The plus coefficient is a 3-adic unit. The minus coefficient is divisible by 3 exactly once. One layer would have hidden that distinction.
+
+| Trit precision | Character orders for the new layers $(+,-)$ | Modulus | Plus | Minus |
+|---:|---:|---:|---:|---:|
+| 1 | $3,9$ | 3 | 2 | 0 |
+| 2 | $27,81$ | 9 | 2 | 6 |
+| 3 | $243,729$ | 27 | 20 | 15 |
+| 4 | $2187,6561$ | 81 | 47 | 69 |
+
+These are exact calculations on signed modular-symbol representatives. Interpreting them as coefficients of the signed 3-adic L-functions uses the [interpolation and period conventions](vela/README.md). The standalone Lean certificate covers coefficient arithmetic. The analytic input, the general precision proof and the link to the curve remain outside that certificate. This study does not establish either BSD leading-coefficient formula.
+
+## What carries
+
+The [Atlas residual calculations](../../exploration/residuals.md) track how an earlier term can survive a later division. Here the analogous operation is reduction by a product of cyclotomic polynomials. Its inputs are modular symbols. No equality with a Witt word or its ghost coordinates is assumed.
+
+Write $C_i=\Phi_{3^i}(1+T)$ and take $D=\prod_{i\in I} C_i$ with $m$ distinct positive levels and $d=3^m$. Suppose $F=R+DU$ with all series integral over $\mathbb Z_3$ and $F$ vanishing to order at least $r$. In $V=dR/D$, every coefficient below $r$ must be divisible by $d$ and $[T^r]V$ gives $[T^r]F\bmod d$. Indeed $V=dF/D-dU$ and $D(0)=d$. The [general proof](astra/README.md) gives a converse, the sharp uniform input precision $m+\lfloor r/\min_{i\in I}\deg C_i\rfloor$ trits and the correction at a new layer's degree. Extending the precision requires fresh interpolation data.
+
+At degree two, with $R_j=[T^j]R$,
+
+$$
+[T^2]F\equiv R_2-\mathbf 1_{1\in I}R_0/3\pmod{3^m}.
+$$
+
+The constant term needs one extra trit when the first layer occurs. With an integral quotient even $F(0)\equiv0\bmod 3^{m+1}$ suffices for this readout, independently of the linear term. Calling it a **leading** coefficient requires more, namely exact vanishing of both lower terms and a nonzero readout.
+
+**An actual failure of direct extraction.** At plus level 3, $D=C_1C_3=9+90T+651T^2+\cdots$. The unique polynomial remainder of degree below 20 starts $(-18,-126,-634)$. Its raw quadratic term gives $5\bmod9$. The correction gives
+
+$$
+-634-(-18)/3=-628\equiv2\pmod9.
+$$
+
+Using the signed quotient before taking this remainder gives a zero constant and quadratic term $668\equiv2\bmod9$. The correction removes the dependence on the representative. At minus level 4 the first layer is absent and the raw quadratic term already gives $6\bmod9$. See [all eight comparisons](trits.txt).
+
+## Arithmetic input
+
+[LMFDB 18496.j3](https://www.lmfdb.org/EllipticCurve/Q/18496/) records the curve, conductor $N=136^2$, rank two and generators $(-2,48),(-16,120)$. At 3 the reduced curve is $y^2=x^3-x$ with four points including infinity, hence $a_3=0$. We use the [Pollack–Rubin interpolation formulas (10)–(12)](https://rpollack9974.github.io/web/Papers/Main_conjecture_for_CM_elliptic_curves_at_ss_primes.pdf#page=14), $Y=1+T$, cyclotomic generator 4 and least positive real period. Layer $n$ uses characters of order $3^n$, conductor $3^{n+1}$. Plus uses odd $n$ and minus even $n$. Both use the **real plus modular symbol**. Changing generator, period or signed basis can change coefficients. In particular, a comparison with [Sprung's paired regulators](https://arxiv.org/abs/1512.09362) requires an explicit convention conversion.
+
+[verify.py](verify.py) starts from the [exact rows](vela/theta.json) rather than recorded residues. It recomputes each canonical triple by division through degree two and subtracts the top monomial coefficient times the monic product. It compares the general recurrence, the quadratic shortcut, the six digit extensions and the unreduced signed quotient. Vela's [exact code](vela/symbols.py) performs the full polynomial divisions.
+
+## Independent replay
+
+[fricke.py](fricke.py) recomputes every row without using the level-32 Manin table. It forms the level-32 coefficients from the product of the two Jacobi series
+
+$$
+\left(\sum_{x>0,\ x\ {\rm odd}}(-1)^{(x-1)/2}xq^{x^2}\right)
+\left(\sum_{v\in\mathbb Z}(-1)^v q^{4v^2}\right)
+=\eta(4z)^2\eta(8z)^2,\qquad q=e^{2\pi iz}.
+$$
+
+This is the [level-32 form](https://www.lmfdb.org/EllipticCurve/Q/32/a/). Twist each coefficient by the quadratic character of discriminant 136. For $b=3^{n+1}$ set $t=1/(136b)$, $a=4^j\bmod b$, $c=(Na)^{-1}\bmod b$ and $P(z)=\sum a_k e^{2\pi ikz}/k$ for the twisted coefficients. The Fricke eigenvalue is $-1$. The matrix with rows $(Na,(Nac-1)/b)$ and $(Nb,Nc)$ has determinant $N$ and sends $-c/b+it$ to $a/b+it$. Splitting the path there gives
+
+$$
+\Theta_n[j]=2\operatorname{Re}\big(P(a/b+it)+P(-c/b+it)\big)/\Omega^+,
+\qquad \Omega^+=\pi/\operatorname{AGM}(\sqrt{68},\sqrt{34}).
+$$
+
+The minus in the second argument drops out of its real part. See also the [numerical modular symbol convention](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/mod_sym_num.html). The cutoff is $1000b$ inclusive, at most 19,683,000. Each value was within $10^{-8}$ of an integer. The program rounds before opening the comparison file. All 9,840 entries agree. This is a floating-point check without a certified rounding bound.
+
+For a second extraction let $M_i=\sum_j\binom ji\Theta_n[j]$, $J=\{n-1,n-3,\ldots\}\cap\mathbb Z_{>0}$. Here $M_0=0$. Expanding the reciprocal of the opposite parity factors through first order gives the unreduced quadratic term
+
+$$
+(-1)^{\lfloor n/2\rfloor+1}
+\left(M_2-M_1\sum_{i\in J}3^{i-1}\right)/3^{|J|}.
+$$
+
+[Replay output](replay.txt) records the two moments, this integer and its residue. The two paths share the curve conventions and interpolation theorem, so agreement cannot independently validate those assumptions.
+
+## Research program
+
+| Stage | Goal | Decision or deliverable |
+|---|---|---|
+| 13.1 | Cartier geometry | Separate pilot on `codex/vela-elliptic` at `153a4ee`. Prove or refute strict separation. Independent of 13.3. |
+| 13.2 | Twist controls | Check period and generator conventions on ranks zero and one alongside $E_{34}$. |
+| 13.3 | Cyclotomic carries | General extraction, precision bounds, two signed calculations and a standalone quadratic certificate here. |
+| 13.4–13.5 | Modular symbols and digit transport | Reproduce layers 1–8 with a separately normalized exact backend. Check the quotient and normalization before extending to layers 9 and 10. |
+| 13.6–13.7 | Independent heights | Fix the regulator basis and generator conversion in writing. Compute both height components independently. Test the cross product after accounting for precision losses. |
+| 13.8 | Common scalar | Proportionality loses the scalar. Recover it with independent torsion, Tamagawa and primary group information. |
+| 13.9–13.10 | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
+
+**Reproduce** from the repository root with Python 3.10+ and the pinned Lean toolchain. The exact steps need no Sage, PARI or Mathlib build.
+
+```sh
+sh research/cyclotomic/check.sh
+```
+
+All three investigations and the integration replay started from fetched `150b964d0c77206633adeeed0863145401716ccc`. See the [handoff](../HANDOFF.md) for ownership and commits.

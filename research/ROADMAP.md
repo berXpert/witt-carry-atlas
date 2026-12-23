@@ -6,6 +6,10 @@
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 
+## Chapter 13 · Elliptic curves
+
+[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic research program](cyclotomic/README.md#research-program) with a rank-two example. The modular-symbol computation gives both signed quadratic residues through modulus 81. Next, check the period, generator and signed basis with an independent exact calculation before comparing 3-adic regulators.
+
 ## Five programs
 
 | Program | Priority | Current question | Next decision |
