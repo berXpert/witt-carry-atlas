@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.18 · Kummer degree and primitive directions](research/cyclotomic/ninth/README.md) verifies degree one through 19683. We give a one-prime degree test and an infinite-character growth law. The [conductor](research/cyclotomic/rootdegree/README.md) and [direction polynomials](research/cyclotomic/sublinear/README.md) provide two further ways to state the required unbounded estimate. That estimate remains open.
+
 [13.17 · Complementary denominators](research/cyclotomic/polecarry/README.md) recovers a cubic factor lost in ordinary residue tests and gives a [finite descent](research/cyclotomic/density/README.md) through 6561. The arithmetic lower bound on scaled mean success density reaches 6561. The proof of $u=2$ still needs unbounded growth.
 
 [13.16 · One-sided reciprocity](research/cyclotomic/inert/README.md) gives a [global power identity](research/cyclotomic/pole/README.md) and tests the predicted Artin multiplier at split and inert primes through 729 and 2187 respectively. A density formula quantifies the evidence needed to force equality at unbounded precision. That equality remains open.

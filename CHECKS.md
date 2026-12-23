@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.18 · Root degrees and primitive directions
+
+Run `sh research/cyclotomic/ninth/check.sh "$(command -v gp)"` with Python 3.10+, `python-flint==0.9.0`, PARI/GP 2.19.1 and the pinned Lean toolchain. The short checks cover local breaks, direction polynomials, supplied split symbols at two primes and 26 Lean results. Append `--full` to rebuild both split-prime transcripts through 6561 and 19683 using C++17 with threads and unsigned 128-bit integers. Set `FLINT_PYTHON` and `CXX` if needed. See the [reproduction notes](research/cyclotomic/ninth/README.md#reproduce).
+
 ## Chapter 13.17 · Complementary denominator reciprocity
 
 Run `sh research/cyclotomic/polecarry/check.sh "$(command -v gp)"` with Python 3.10+, `python-flint==0.9.0`, PARI/GP 2.19.1, C++17 with threads and unsigned 128-bit integers, and the pinned Lean toolchain. Set `FLINT_PYTHON` or `CXX` if needed. The [combined replay](research/cyclotomic/polecarry/README.md#reproduce) checks four split symbols through 6561, simultaneous poles through 81, the exact tame root and corrected symbols through 243, and 26 Lean results. The arguments for descent and the distribution of primes are outside Lean.

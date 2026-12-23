@@ -10,16 +10,12 @@ sys.path.insert(0, str(base))
 import onesided.split as s
 from triplication.strict import log_coordinate, strict_pair
 
-s.p = p = 26344908181
-s.i = 26344238955
-s.p0 = P = (p - 2, 48)
-s.q0 = Q = (p - 16, 120)
 
-
-def specialize(r, f, g):
+def specialize(r, f, g, *, level, cofactor, witnesses):
+    p, P, Q = s.p, s.p0, s.q0
     m = 3**r
     n = 3 * m
-    T = s.mul(68 * 3 ** (8 - r), P)
+    T = s.mul(cofactor * 3 ** (level - r), P)
     data = [m] + [int(poly[j]) % p for poly in (f, g) for j in range(257)]
     V = None
     for _ in range(n // 2):
@@ -42,8 +38,8 @@ def specialize(r, f, g):
     rows = [(s.miller(Z, P, m), s.miller(Z, Q, m)) for Z in (B, s.cm(B))]
     # A pair of integer witnesses. The proof needs no height matrix.
     sign = (-1) ** r
-    A = sign * 2460 % m
-    C = sign * 1717 % m
+    A = (-1) ** (level - r) * witnesses[0] % m
+    C = (-1) ** (level - r) * witnesses[1] % m
     x = log_coordinate(145, 12, r)
     a = log_coordinate(353, 60, r) * pow(x, -1, m) % m
     k = (A + C * a) % m
@@ -68,16 +64,24 @@ def specialize(r, f, g):
     )
 
 
-if __name__ == "__main__":
+def run(p, i, level, cofactor, witnesses):
     if not __debug__ or len(sys.argv) != 3:
-        raise SystemExit("usage: python3 -B verify.py /path/to/gp /path/to/paired")
+        raise SystemExit(
+            "usage: python3 -B " + sys.argv[0] + " /path/to/gp /path/to/paired"
+        )
     assert all(p % d for d in range(2, isqrt(p) + 1))
-    a, b = [s.mul(68 * 6561, X) for X in (P, Q)]
+    assert (i * i + 1) % p == 0
+    s.p, s.i = p, i
+    s.p0 = P = (p - 2, 48)
+    s.q0 = Q = (p - 16, 120)
+    m = 3**level
+    a, b = [s.mul(cofactor * m, X) for X in (P, Q)]
     assert a[0] != b[0] and all(s.mul(3, U) is None for U in (a, b))
-    assert (
-        s.mul(6561, s.add(P, s.R)) is not None
-        and s.mul(6561, s.add(Q, s.R)) is not None
-    )
+    assert all(s.mul(m, s.add(X, s.R)) is not None for X in (P, Q))
     f, g = s.orbit(s.data(sys.argv[1])[0])
-    for r in range(1, 9):
-        specialize(r, f, g)
+    for r in range(1, level + 1):
+        specialize(r, f, g, level=level, cofactor=cofactor, witnesses=witnesses)
+
+
+if __name__ == "__main__":
+    run(26344908181, 26344238955, 8, 68, (2460, 1717))

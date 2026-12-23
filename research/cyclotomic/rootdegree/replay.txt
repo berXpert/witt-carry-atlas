@@ -1,0 +1,10 @@
+j 1 degree 9 different 9 upper 1/8 cyclic upper 1 lower 1 cyclic different 4
+j 2 degree 81 different 162 upper 9/8 cyclic upper 17 lower 49 cyclic different 112
+j 3 degree 729 different 2187 upper 17/8 cyclic upper 161 lower 1345 cyclic different 3028
+j 4 degree 6561 different 26244 upper 25/8 cyclic upper 1457 lower 36337 cyclic different 81760
+j 5 degree 59049 different 295245 upper 33/8 cyclic upper 13121 lower 981121 cyclic different 2207524
+r 1 cyclic inertia models 3 all passed
+r 2 cyclic inertia models 9 all passed
+r 3 cyclic inertia models 27 all passed
+r 4 cyclic inertia models 81 all passed
+r 5 cyclic inertia models 243 all passed
