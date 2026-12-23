@@ -119,6 +119,18 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.40 | The fourth exponent is 14 and its normalized square is 43 modulo 81. | 🔵 [Direct computation](cyclotomic/pivot/replay.txt) · [height comparison](cyclotomic/pivot/comparison.txt) |
 | C13.41 | For the fixed unit the [lower-field coordinate](cyclotomic/pivot/README.md#exact-target) equals the prescribed height trit at every successful parent. | 🟡 Equivalent to C13.36 under the projection, height and sign inputs |
 
+## Chapter 13.14 · Descended Hilbert 90 norm
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.42 | Balanced blocks descend to the degree-$8N$ field and use one tame root for the whole tower. | 🟢 [Descent and cyclic difference](cyclotomic/hilbert/README.md) · 🔵 [tame base calculation](cyclotomic/hilbert/tame.py) |
+| C13.43 | The ordered blocks determine the norm via a cubic with a unique nonzero root under the stated field hypotheses. | ✅ [33 Lean theorems](cyclotomic/descent/Descent.lean) including the abstract digit criterion |
+| C13.44 | The norm classes are the unique compatible solution of $(\gamma-1)x_n=[W_n]$. Their first nonzero depth in $K_n$ is $3N^2+7N+1$. | 🟢 [Norm tower and ramification proof](cyclotomic/inverse/tower.md) given C13.42 and depth 49 at $N=3$ |
+| C13.45 | The rational recurrence computes $q/(\lambda e(P))$ modulo $3^{6t+7}$ after $t$ triplications. | 🟢 [Strict-height calculation](cyclotomic/strictnorm/README.md) · 🔵 [61-trit check](cyclotomic/strictnorm/replay.txt) |
+| C13.46 | The top norm digits are $0,2,2$ for $N=3,9,27$. | 🔵 [Explicit norm](cyclotomic/hilbert/replay.txt) · 🟣 [Independent inversion and full height comparison](cyclotomic/inverse/README.md) |
+| C13.47 | The sparse top-row expression gives $1-u/2$ modulo $3N$. Its vanishing for unbounded $N$ would prove C13.30. | 🟠 [Error identity](cyclotomic/inverse/README.md#what-is-proved-at-every-level) under the height and reciprocity comparisons · 🟡 uniform vanishing open |
+| C13.48 | The corrected parent classes always exist under the projection. Their norm defects are the balanced trits of the scaled height error times the first Miller class. | 🟠 [Corrected parent construction](cyclotomic/inverse/calibration.md) under the stated comparisons · 🟡 all-level compatibility open |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |
