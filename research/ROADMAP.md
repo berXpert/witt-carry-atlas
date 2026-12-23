@@ -8,7 +8,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 13 · Elliptic curves
 
-[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic research program](cyclotomic/README.md#research-program) with a rank-two example. The modular-symbol computation gives both signed quadratic residues through modulus 81. Next, check the period, generator and signed basis with an independent exact calculation before comparing 3-adic regulators.
+[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic program](cyclotomic/README.md#research-program). The [13.6–13.7 regulator comparison](cyclotomic/regulators/README.md) gives signed determinant zero modulo $3^{10}$ with independent finite layers through $3^5$. The next question is how to bound the remaining arithmetic factor independently.
 
 ## Five programs
 

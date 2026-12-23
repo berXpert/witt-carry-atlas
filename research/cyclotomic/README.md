@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.6–13.7 result.** The [independent regulator comparison](regulators/README.md) gives $A\equiv2R\bmod 3^{10}$ with vanishing signed determinant at that precision. A second exact modular-symbol backend checked the first five trits. The ten-trit calculation uses overconvergent derivatives. The [Lean certificate](cancellation/README.md) treats the residues as inputs.
+
 **13.3 result.** For $y^2=x^3-1156x$ at $p=3$, the quadratic coefficients of the two signed series are **47 and 69 modulo 81**, in plus and minus order, with the conventions below. The plus coefficient is a 3-adic unit. The minus coefficient is divisible by 3 exactly once. One layer would have hidden that distinction.
 
 | Trit precision | Character orders for the new layers $(+,-)$ | Modulus | Plus | Minus |
@@ -76,15 +78,15 @@ $$
 | 13.1 | Cartier geometry | Separate pilot on `codex/vela-elliptic` at `153a4ee`. Prove or refute strict separation. Independent of 13.3. |
 | 13.2 | Twist controls | Check period and generator conventions on ranks zero and one alongside $E_{34}$. |
 | 13.3 | Cyclotomic carries | General extraction, precision bounds, two signed calculations and a standalone quadratic certificate here. |
-| 13.4–13.5 | Modular symbols and digit transport | Reproduce layers 1–8 with a separately normalized exact backend. Check the quotient and normalization before extending to layers 9 and 10. |
-| 13.6–13.7 | Independent heights | Fix the regulator basis and generator conversion in writing. Compute both height components independently. Test the cross product after accounting for precision losses. |
-| 13.8 | Common scalar | Proportionality loses the scalar. Recover it with independent torsion, Tamagawa and primary group information. |
+| 13.4–13.5 | Modular symbols and digit transport | [PARI replay](regulators/inputs.gp) matched 9,840 archived entries and extended to layers 9 and 10. |
+| 13.6–13.7 | Independent heights | [Heights](heights/README.md), [normalization](normalization/README.md) and [signed comparison](regulators/README.md) agree through ten trits. |
+| 13.8 | Common scalar | Bound the remaining arithmetic factor independently. The finite scalar alone cannot determine it. |
 | 13.9–13.10 | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
-**Reproduce** from the repository root with Python 3.10+ and the pinned Lean toolchain. The exact steps need no Sage, PARI or Mathlib build.
+**Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.
 
 ```sh
 sh research/cyclotomic/check.sh
 ```
 
-All three investigations and the integration replay started from fetched `150b964d0c77206633adeeed0863145401716ccc`. See the [handoff](../HANDOFF.md) for ownership and commits.
+The three 13.3 investigations and their integration replay started from fetched `150b964d0c77206633adeeed0863145401716ccc`. See the [handoff](../HANDOFF.md) for ownership and commits for both cycles.

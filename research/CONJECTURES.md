@@ -47,6 +47,16 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.3 | The normalized $E_{34}$ signed limits have double zeros and quadratic coefficients $(47,69)\bmod81$. | 🟢 [Hecke and Fricke argument](cyclotomic/vela/README.md) · 🔵 [Exact rows](cyclotomic/vela/results.txt) and [numerical replay](cyclotomic/replay.txt) · 🟠 signed L-function interpretation uses the stated interpolation and period |
 | C13.4 | The canonical quadratic term always suffices by itself. | 🔴 [Plus layer 3](cyclotomic/trits.txt) gives 5 instead of 2 modulo 9. [Lean](cyclotomic/lean/Carry.lean) checks the supplied triple under the integral relation. |
 
+## Chapter 13.6–13.7 · Signed regulators
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.5 | With $F^2=-3$, the conversion from $(\omega,F\omega)$ coordinates to signed regulator coordinates has rows $(2,6),(2,-2)$ divided by $\log_3(4)^2$. | 🟢 [Normalization](cyclotomic/normalization/README.md) and [convention controls](cyclotomic/normalization/check.py) in the indicated basis |
+| C13.6 | On the specified $E_{34}$ lattice the signed regulator pair is $(3304,22269)\bmod59049$. | 🔵 [Bernardi and Frobenius](cyclotomic/heights/README.md) · 🟣 [Independent PARI check](cyclotomic/regulators/crosscheck.gp) |
+| C13.7 | Signed coefficients are $(47,69)\bmod243$ by finite layers and $(6608,44538)\bmod59049$ by overconvergent derivatives. | 🔵 [Two precision ranges](cyclotomic/regulators/results.txt) · 🟠 [Period, interpolation and derivative conventions](cyclotomic/regulators/README.md) |
+| C13.8 | For the supplied residues, $A^+R^- - A^-R^+\equiv0$ and the unique scalar in $A=cR$ is 2 modulo $3^{10}$. | ✅ [Finite integer theorem](cyclotomic/cancellation/Determinant.lean) · no proof of the inputs or exact 3-adic equality |
+| C13.9 | For these normalized signed series, the determinant vanishes in $\mathbb Z_3$. | 🟡 [Open beyond the tested precision](cyclotomic/cancellation/README.md) |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |

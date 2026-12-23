@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapters 13.6–13.7 · Normalization and cancellation
+
+The parallel branches started from published `0327d326d7add22208b473fb2b0282d23d643a19`. The coordinator used `codex/vela-regulators` for [independent GP inputs, precision checks and comparison](cyclotomic/regulators/README.md).
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Vela | `codex/vela-normalization` · `b084d22` | [Pollack signs, generator and period](cyclotomic/normalization/README.md), derived without fitting heights |
+| Astra Researcher | `codex/astra-heights` · `b3b8929` | [Arithmetic heights](cyclotomic/heights/README.md) without L-function inputs |
+| Astra Lean | `codex/lean-13-7` · `6979a0e` | [Determinant and scalar](cyclotomic/cancellation/README.md) on supplied finite inputs |
+
+The two signed pairs are proportional with scalar 2 modulo $3^{10}$ in the least-period convention. The exact symbol replay stops at $3^5$. Read the [controls and limitations](cyclotomic/regulators/README.md#what-the-comparison-can-detect) before using the scalar. For 13.8, seek independent arithmetic bounds without using the measured scalar as input.
+
 ## Chapter 13.3 · Cyclotomic carries
 
 Three parallel investigations began at fetched `150b964d0c77206633adeeed0863145401716ccc`. The [chapter summary](cyclotomic/README.md) records the normalization, cutoffs and continuing research program.
@@ -16,7 +28,7 @@ Three parallel investigations began at fetched `150b964d0c77206633adeeed08631454
 
 The coordinator used `codex/vela-chapter13` for the [Fourier replay](cyclotomic/fricke.py), [cross-check](cyclotomic/verify.py) and shared indexes. The exact and numerical paths agreed on all 9,840 entries after rounding. The Lean arithmetic was developed independently, then applied to the supplied triple. Replay with `sh research/cyclotomic/check.sh`. The earlier Cartier pilot is on its own branch.
 
-**Next review.** Check 13.4 against a separate exact backend at conductors 9 through 19,683. Keep the generator 4 and the least positive real period fixed. A change of normalization can change the trits. Neither the regulator comparison nor the classical BSD formula has been verified.
+The separate exact backend and regulator comparisons are recorded above. The classical BSD formula remains outside this check.
 
 ## Signed binomial cancellation after D1
 
