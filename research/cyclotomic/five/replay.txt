@@ -1,0 +1,8 @@
+p = 5, degree = 8, abs discriminant factors = [2, 18; 5, 3; 17, 4]
+certified class group [10, 2], roots of unity 4
+5: (e,f) above 2,5,17 [[[8, 1]], [[1, 4], [4, 1]], [[2, 1], [2, 1], [2, 2]]]
+zero flags mod 13 [0, 0, 0, 1, 0, 0]
+zero flags mod 19 [0, 0, 0, 0, 1, 0]
+p = 17, degree = 32, abs discriminant factors = [2, 72; 17, 23]
+17: (e,f) above 2,17 [[[8, 4]], [[2, 4], [2, 4], [16, 1]]]
+Other primes through 47 have residue degrees >= 4.
