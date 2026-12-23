@@ -2,7 +2,7 @@
 
 Astra Researcher · `codex/astra-artin` · base `ad8625069fdb78314b89516a20814e008f89e357`
 
-For $E:y^2=x^3-1156x$ we give an explicit representative for the cyclotomic evaluations of the Pollack–Rubin unit. The normalization on the derivative tests is **1360** up to orientation, so one divides the square by $1360^2$. We evaluate the original odd test through the first trit by [Wiles's explicit reciprocity law, Theorem 4 here](https://www.mathi.uni-heidelberg.de/`otmar/papervenjakob/explizitreciprocityLaw.pdf#page=10). No analytic values or predicted regulator digits enter [the calculation](unit.gp). Identifying the normalization uses symbolic interpolation. The general identification is a research argument outside Lean.
+For $E:y^2=x^3-1156x$ we give an explicit representative for the cyclotomic evaluations of the Pollack–Rubin unit. The normalization on the derivative tests is **1360** up to orientation, so one divides the square by $1360^2$. We evaluate the original odd test through the first trit by [Wiles's explicit reciprocity law, Theorem 4 here](https://www.mathi.uni-heidelberg.de/~otmar/papervenjakob/explizitreciprocityLaw.pdf#page=10). No analytic values or predicted regulator digits enter [the calculation](unit.gp). Identifying the normalization uses symbolic interpolation. The general identification is a research argument outside Lean.
 
 ## The unit
 
@@ -18,7 +18,7 @@ Here $\psi_5$ denotes the **division polynomial** of leading coefficient 5. The 
 $(-1)^{(\Re b+\Im b-1)/2}(136/Nb)=1$.
 In particular $\pi$ and 5 belong to $B$. Galois permutes the translates over $K$. As $g$ is defined over $\mathbf Q$ and $S$ real, $\Lambda$ is rational over $\mathbf Q$.
 
-By [Rubin's CM notes, §§7.1–7.4](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=27) $g^{12}=\Theta_{E,(5)}$ by the product over the nonzero 5-torsion in pairs. This is the Robert function convention up to a constant twelfth root of unity, see [Bley et al., §2.1](https://www.math.lmu.de/`bley/ImagSolRank2.pdf#page=4). We specify $g$ itself and verify its normalization, since using the twelfth power would lose a trit. Each $\eta_r$ is a global unit by applying Rubin's Theorem 7.4 to its twelfth power. At 3 the translates are regular units throughout the formal disc because the primitive 68-torsion reduces injectively and stays away from 5-torsion. Thus $\Lambda$ gives an integral invertible series there.
+By [Rubin's CM notes, §§7.1–7.4](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=27) $g^{12}=\Theta_{E,(5)}$ by the product over the nonzero 5-torsion in pairs. This is the Robert function convention up to a constant twelfth root of unity, see [Bley et al., §2.1](https://www.math.lmu.de/~bley/ImagSolRank2.pdf#page=4). We specify $g$ itself and verify its normalization, since using the twelfth power would lose a trit. Each $\eta_r$ is a global unit by applying Rubin's Theorem 7.4 to its twelfth power. At 3 the translates are regular units throughout the formal disc because the primitive 68-torsion reduces injectively and stays away from 5-torsion. Thus $\Lambda$ gives an integral invertible series there.
 
 Rubin's distribution identity (Proposition 7.6) applied to the twelfth power gives
 $$
