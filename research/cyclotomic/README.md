@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.17 result.** [Finite descent](density/README.md) gives $j_8=1229\bmod6561$ and a lower bound on the scaled mean success density. The [pole multiplicity calculation](complement/README.md) and [corrected symbol](polecarry/README.md) distinguish the action of one selected factor from the action of the complementary integer. The [Lean counting criterion](densityformal/README.md) still needs an unbounded arithmetic estimate.
+
 **13.16 result.** The [pole product descends globally](pole/README.md) to the strict-orthogonal point line. Under the comparison hypotheses the [inert tests](inert/README.md) give $j_6=500\bmod729$ and $j_7=958\bmod2187$. The [split computation](onesided/README.md) verifies both point coefficients through 729. The [Lean criterion](poleformal/README.md) and [prime density formula](inert/README.md#exact-density-of-successful-tests) leave the unbounded comparison open.
 
 **13.15 result.** The [direct local lift](compatibility/README.md) gives $229\bmod243$ and normalized square $124$. The [odd Robert quotient](robertnorm/README.md) gives $218$, with $20\cdot218\equiv229\bmod243$. Both agree with the [rational prediction](triplication/README.md). The [formal tripling criterion](parent/README.md) isolates the cube condition needed for each corrected norm transition. Proving it for every level remains open.
@@ -107,6 +109,7 @@ $$
 | 13.14 | Descended norm | [Two evaluations and an all-level error formula](inverse/README.md). Prove that the top coordinate agrees with the strict height. |
 | 13.15 | Corrected norm transitions | [Lift through 243 and single denominator criterion](compatibility/README.md). Prove the denominator action agrees with the torsion exponent at unbounded levels. |
 | 13.16 | One-sided reciprocity | [Global reduction and auxiliary tests through 2187](inert/README.md). Prove the residue identity at unbounded orders. |
+| 13.17 | Complementary action | [Cubic correction and density comparison](polecarry/README.md). Bound the Kummer degree by a sublinear function of the modulus along an unbounded sequence. |
 | Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.

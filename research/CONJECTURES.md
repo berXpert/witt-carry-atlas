@@ -107,7 +107,7 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.33 | Direct Artin squares are $1,7,16$ modulo $3,9,27$, agreeing with the regulator. | 🔵 [Local power replay](cyclotomic/local/replay.txt) · 🟣 [Independent unit coefficients and odd trace](cyclotomic/artin/replay.txt) |
 | C13.34 | $E_1,E_{58}$ supply a basis after division of the normalized difference by $T$. | 🟢 [Local basis and determinant argument](cyclotomic/norm/README.md) · 🔵 norm comparison via interpolation modulo 81 |
 | C13.35 | Two sparse rows suffice for the derivative square test modulo cyclic second differences. | ✅ [21 Lean results](cyclotomic/derivative/Artin.lean) given the arithmetic inputs |
-| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified directly through $n=5$ in [13.15](cyclotomic/compatibility/README.md) and through $n=7$ via [13.16](cyclotomic/inert/README.md) under C13.56 |
+| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified directly through $n=5$ in [13.15](cyclotomic/compatibility/README.md) and through $n=8$ via [13.17 finite descent](cyclotomic/density/README.md) |
 
 ## Chapter 13.13 · Inductive Artin lift
 
@@ -140,7 +140,7 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.51 | The rebalanced tripling test is equivalent to a corrected norm transition under the abstract hypotheses. A single transition can fail for abstract inputs. | ✅ [Lean criterion and countermodel](cyclotomic/parent/Parent.lean) |
 | C13.52 | A finite initial segment of the child series modulo 3 suffices for the block quotient modulo cubes. At $N=81$ the bound is 115013 coefficients. | 🟢 [Ramification bound](cyclotomic/compatibility/precision.md) · 🔵 full series replay through 243 |
 | C13.53 | $j_5=229$, $k_5=218$ and $(j_5/1360)^2=124\bmod243$. The norm agrees with every row of the height prediction. | 🔵 [Both local lifts](cyclotomic/compatibility/README.md) · 🟣 [Independent prediction](cyclotomic/triplication/norm4.json) and [exact denominator](cyclotomic/compatibility/exact.txt) |
-| C13.54 | The pole denominator satisfies $d_r^{c_r}\equiv(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$. | 🟡 [Equivalent to $u=2$](cyclotomic/compatibility/README.md#a-single-reduced-denominator) under the comparisons · 🔵 direct through $r=5$ · 🟠 [auxiliary comparison](cyclotomic/inert/README.md) through $r=7$ |
+| C13.54 | The pole denominator satisfies $d_r^{c_r}\equiv(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$. | 🟡 [Equivalent to $u=2$](cyclotomic/compatibility/README.md#a-single-reduced-denominator) under the comparisons · 🔵 direct through $r=5$ · 🟠 [finite descent](cyclotomic/density/README.md) through $r=8$ |
 
 ## Chapter 13.16 · One-sided divisor reciprocity
 
@@ -152,6 +152,16 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.58 | The two split symbols agree through 729 and the inert symbols through 2187, yielding $j_6=500$ and $j_7=958$. | 🔵 [Split](cyclotomic/onesided/replay.txt) · 🟣 [inert](cyclotomic/inert/replay.txt) · 🟠 interpretation via C13.56 |
 | C13.59 | Relative orders eventually triple unless $u=2$. Common torsion of unbounded order suffices for equality. | ✅ [26 Lean results](cyclotomic/poleformal/Pole.lean) given the arithmetic inputs |
 | C13.60 | The conditional success density satisfies $3^r\delta_r=3^{\min(r,v_3(u-2))}$. | 🟠 [Inert density argument](cyclotomic/inert/README.md#exact-density-of-successful-tests) · 🟡 unboundedness open |
+
+## Chapter 13.17 · Complementary denominators
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.61 | The ordinary Miller order times the order of the selected prime's Artin contribution divides $m$. Varying the strict lift can concentrate the entire complementary action at 196927. | 🟢 [Order and multiplicity arguments](cyclotomic/complement/README.md) · 🔵 [simultaneous poles through 81](cyclotomic/complement/replay.txt) |
+| C13.62 | At $m=6561$ the four split symbols certify point coefficients $(2460,1717)$, $k_8=3670$, $j_8=1229$ and normalized square 6199. | 🔵 [Residue computation](cyclotomic/density/replay.txt) · 🟢 [finite global descent](cyclotomic/density/README.md#two-projections-at-a-single-level) using the stated Selmer and projection inputs |
+| C13.63 | The mean success density is the reciprocal of the Kummer root degree over the strict division field and $3^r\bar\delta_r\ge3^{\min(8,r)}$. | 🟢 [Arithmetic density argument](cyclotomic/density/README.md#density-from-the-root-degree) · 🟠 identification with C13.60 via C13.56 |
+| C13.64 | For $v_3(p+1)=r$ the distinguished correction recovers the lost trit and gives the same mean success density. | 🟢 [Correction and density](cyclotomic/polecarry/README.md) · 🟠 exponent criterion via C13.56 · 🔵 [five poles](cyclotomic/polecarry/replay.txt) |
+| C13.65 | For $s$ distinct coordinates and at most $t$ normalized discrepancy values, $s\le t\,3^r\delta_r$. | ✅ [26 Lean results](cyclotomic/densityformal/Density.lean) on coordinate counts under the stated inputs · 🟡 unbounded $s/t$ open |
 
 ## Operator and matrix study
 

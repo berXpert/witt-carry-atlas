@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.17
+
+1. Can one prove $[J(\Delta^{1/m}):J]=o(m)$ along an unbounded sequence using the [finite projections and strict division field](cyclotomic/density/README.md#density-from-the-root-degree)? A fixed saving, even 6561, is insufficient.
+2. Can the [corrected cubic identity](cyclotomic/polecarry/README.md#complementary-residue-test) be proved by computing the contribution of the other factors independently? The [fixed pole](cyclotomic/complement/README.md) can receive any prescribed share, so a choice of multiplicity alone gives no proof.
+3. Are the discrepancy symbols for primitive test directions roots of a common nonzero polynomial of degree sublinear in $m$? The [Lean argument](cyclotomic/densityformal/README.md#a-polynomial-target-at-one-prime-per-level) turns that bound into the scalar conclusion.
+
 ## After 13.16
 
 1. For a [split pole prime](cyclotomic/onesided/README.md#a-pole-prime-with-a-primitive-residue-test-at-every-level), can the Artin action of the other denominator factors be read from the [exchanged function](cyclotomic/pole/README.md#weil-exchange-with-just-the-pole-orbit)? The chosen prime contributes the identity.

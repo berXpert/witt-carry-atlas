@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.17 · Complementary denominator reciprocity
+
+Four worktrees started at fetched `93e8aaa5fd9a2f0eadaea4ba577f2d59802ed893`. Three parallel histories were reviewed, replayed and merged into `codex/vela-13-17`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-complement` · `82b4417` | [Ordinary order bound and concentration at a fixed pole](cyclotomic/complement/README.md) |
+| Vela | `codex/vela-density` · `cba9b77` | [Finite descent through 6561 and the mean density via a field degree](cyclotomic/density/README.md) |
+| Astra Lean | `codex/lean-13-17` · `2a9e1c4` | [Counting via equal discrepancies and the level-eight lower bound](cyclotomic/densityformal/README.md) |
+
+Coordinator `f5ecce9` [recovered the missing trit](cyclotomic/polecarry/README.md) at five nontrivially acting pole primes and related the corrected density to the same field degree. The [replay](cyclotomic/polecarry/README.md#reproduce) checks all four investigations. The four split symbols establish $k_8=3670$ and $j_8=1229$ under finite descent. Neither moving multiplicities nor changing prime families makes the lower bound grow beyond its fixed value. Prove an unbounded saving in the Kummer degree or a sublinear bound on the number of discrepancy values.
+
 ## Chapter 13.16 · One-sided divisor reciprocity
 
 All four worktrees started at fetched `0ff702ff3d9c44141d284bf26650112d2352547f`. The three independent commits were reviewed and replayed, then merged on `codex/vela-13-16`.
