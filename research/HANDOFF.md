@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.18 · Kummer degree and primitive directions
+
+Four worktrees began at fetched `e1b743182bff06769c4e661ed84961404f71afc1`. The three independent histories were reviewed, replayed and merged on `codex/vela-13-18`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-root-degree` · `8dd0f96` | [Unramified intersection, conductor and comparison family](cyclotomic/rootdegree/README.md) |
+| Vela | `codex/vela-sublinear` · `045bcb5` | [Exact polynomial sizes, detector density and orbit sums](cyclotomic/sublinear/README.md) |
+| Astra Lean | `codex/lean-13-18` · `6ae8de9` | [Degree growth and integral coefficient criteria](cyclotomic/degreeformal/README.md) |
+
+Coordinator `bdc9940` [proved a split-prime degree criterion and the infinite-character growth law](cyclotomic/ninth/README.md). The [combined replay](cyclotomic/ninth/README.md#reproduce) includes the new 19683 calculation and the earlier split prime through 6561. The candidate point coefficients came from the height calculation. Four symbol tests verify the finite relation independently. The remaining problem is to rule out a first nontrivial degree for this specific elliptic unit. No uniform nonvanishing or sublinear estimate is claimed.
+
 ## Chapter 13.17 · Complementary denominator reciprocity
 
 Four worktrees started at fetched `93e8aaa5fd9a2f0eadaea4ba577f2d59802ed893`. Three parallel histories were reviewed, replayed and merged into `codex/vela-13-17`.

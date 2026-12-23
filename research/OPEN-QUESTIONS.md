@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.18
+
+1. Can one prove that the [infinite discrepancy character](cyclotomic/ninth/README.md#passing-to-the-infinite-tower-loses-no-order) vanishes on the strict division field using the Robert function itself? The [comparison family](cyclotomic/rootdegree/README.md#a-discriminant-criterion-and-its-limitation) matches the first nine levels but has linear growth.
+2. Can one prove [nonvanishing of two direction sums](cyclotomic/sublinear/README.md#a-nonvanishing-target) on more than a third of detecting primes at unbounded levels? With local matching, nonvanishing of the positive sum on such a proportion suffices.
+3. Can the divisor identities produce [integral annihilators](cyclotomic/degreeformal/README.md#arbitrary-degree-annihilators) with small coefficient mass and derivative prime to three? High degree is allowed. The mass condition may use several coprime detectors with the same polynomial.
+
 ## After 13.17
 
 1. Can one prove $[J(\Delta^{1/m}):J]=o(m)$ along an unbounded sequence using the [finite projections and strict division field](cyclotomic/density/README.md#density-from-the-root-degree)? A fixed saving, even 6561, is insufficient.
