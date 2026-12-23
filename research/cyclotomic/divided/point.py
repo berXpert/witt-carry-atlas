@@ -89,7 +89,7 @@ def frobenius(digits):
     return c
 
 
-def compute(digits):
+def compute(digits, details=None):
     m = 3**digits
     (l,a),(t,b),(plus,d),(minus,f) = [
         height(U,digits) for U in (P,Q,add(P,Q),add(P,(Q[0],-Q[1])))]
@@ -155,6 +155,8 @@ def compute(digits):
             print("predicted C on P Q P+Q P-Q strict",*rows)
     assert (predicted[0]+3*predicted[1]) % m == joint
     print("predicted combined pairing on P",H(J,(1,0)))
+    if details is not None:
+        details.update({"eq": t, "H": (a,h,b), "lambda": lam, "J": J, "c_F": c})
     return l,H(J,(1,0)),predicted
 
 
