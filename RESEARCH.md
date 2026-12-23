@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.13 · Lifting the Artin test](research/cyclotomic/pivot/README.md) reduces the next exponent to one ternary digit by elliptic-unit distribution and Witt coordinates. The fourth local square is $43\bmod81$. The all-level comparison with the rational height is open.
+
 [13.12 · Direct local Artin evaluation](research/cyclotomic/local/README.md) obtains the normalized derivative squares $1,7,16$ modulo $3,9,27$ from an explicit elliptic unit. The [two auxiliary curves](research/cyclotomic/norm/README.md) give an independent local basis. A uniform proof of the derivative norm identity remains open.
 
 [13.11 · Divided pairing and 54 trits](research/cyclotomic/numerators/README.md) connects the rational-point regulator, the normalized Kato derivative and a bordered height matrix. Two analytic backends agree with the point prediction modulo $3^{54}$. The missing exact comparison is a height identity for the derivative.

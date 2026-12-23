@@ -1,0 +1,4 @@
+N 3 j 1 signed height 1 square 1 carry -
+N 9 j 5 signed height 5 square 7 carry 2
+N 27 j 13 signed height 13 square 16 carry 2
+N 81 j 14 signed height 14 square 43 carry 1

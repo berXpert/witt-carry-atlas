@@ -9,20 +9,12 @@ from pathlib import Path
 
 from flint import nmod_poly
 
-if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("1", "2", "3"):
-    raise SystemExit("usage: python3 local.py /path/to/gp 1|2|3 (assertions required)")
-n = int(sys.argv[2])
-N = 3**n
-e = 8 * N * N
-mod = 3 * N
-
 
 def P(a):
     return nmod_poly(a, mod)
 
 
 A = -1156
-order = e * (n + 1)
 
 
 class R:
@@ -92,14 +84,23 @@ class R:
         return out
 
 
-s = R(P([0, 1]))
-i = R(0, 1)
+def configure(level):
+    """Initialize a single field for the command-line replays."""
+    global n, N, e, mod, order, s, i
+    assert 1 <= level <= 4
+    n = level
+    N = 3**n
+    e = 8 * N * N
+    mod = 3 * N
+    order = e * (n + 1)
+    s = R(P([0, 1]))
+    i = R(0, 1)
 
 
 def W(z):
     v = 1 + A * z**4
     a = R(1)
-    for _ in range(13):
+    for _ in range((order - 1).bit_length() - 2):
         a = (a + v / a) * ((mod + 1) // 2)
     assert a * a == v
     return a
@@ -311,6 +312,11 @@ def test(z, f):
 
 
 if __name__ == "__main__":
+    if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("1", "2", "3"):
+        raise SystemExit(
+            "usage: python3 local.py /path/to/gp 1|2|3 (assertions required)"
+        )
+    configure(int(sys.argv[2]))
     F, psi = map(
         json.loads,
         subprocess.check_output(

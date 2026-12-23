@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.13 · Inductive Artin lift
+
+Run `sh research/cyclotomic/pivot/check.sh "$(command -v gp)"` with the 13.12 dependencies below. The [replay guide](research/cyclotomic/pivot/README.md#reproduce) covers two distribution lifts, 720 transfer rows, direct power tests through 81, a separate height comparison and 18 Lean results. Set `FLINT_PYTHON` if needed. The three computations run in parallel.
+
 ## Chapter 13.12 · Direct local Artin calculation
 
 Run `sh research/cyclotomic/local/check.sh "$(command -v gp)"` with PARI/GP 2.19.1, the pinned Lean toolchain and `python-flint==0.9.0`. Set `FLINT_PYTHON` to an interpreter with that package if it differs from `python3`. The [replay](research/cyclotomic/local/README.md#reproduce) checks the Wiles trace, regenerates three local power tests, compares the results with the regulator, and runs the auxiliary determinant calculation and Lean checks.

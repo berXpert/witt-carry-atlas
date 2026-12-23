@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.13 result.** The [one-digit lift](pivot/README.md) combines [Robert distribution](distribution/README.md) with a [Witt transfer formula](witt/README.md). The direct power test gives $j_4=14$ and square $43\bmod81$. The [Lean criterion](lifting/README.md) identifies the missing arithmetic condition for $u=2$.
+
 **13.12 result.** The [direct Artin calculation](local/README.md) gives normalized squares $1,7,16$ modulo $3,9,27$, agreeing with the rational regulator. It uses an [explicit elliptic unit](artin/README.md). An [auxiliary basis](norm/README.md) and [Lean certificates](derivative/README.md) give further tests. An all-precision proof of $u=2$ remains open.
 
 **13.11 result.** The [point construction](divided/README.md) and [Kato derivative](reciprocity/README.md) give a [single height identity](numerators/README.md) equivalent to $u=2$ under the stated comparisons. The arithmetic prediction and two analytic methods agree modulo $3^{54}$. The [Lean criterion](orientation/README.md) needs a primitive null relation at arbitrarily high precisions. Exact equality remains open.
@@ -95,6 +97,7 @@ $$
 | 13.10 | Points and arithmetic bounds | [Divided pairing, two proofs at 17 and a conditional global criterion](comparison/README.md). |
 | 13.11 | Divided pairing | [Regulator prediction, norm criterion and 54-trit replay](numerators/README.md). Prove the norm independently of interpolation. |
 | 13.12 | Local Artin evaluation | [Direct power tests through 27](local/README.md), explicit unit and rank-zero auxiliary basis. Establish the power criterion at unbounded levels. |
+| 13.13 | Inductive lift | [One digit per level and a direct check modulo 81](pivot/README.md). Compare the descended norm with the strict height uniformly. |
 | Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.

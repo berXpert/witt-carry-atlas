@@ -1,7 +1,7 @@
-\\ Exact orbit polynomials over Q(sqrt(17)), then coefficients modulo 81.
+\\ Exact orbit polynomials over Q(sqrt(17)), then coefficients modulo 243.
 coords(q)={
   my(h=liftall(q));
-  vector(2,i,lift(Mod(polcoef(h,i-1,y),81)))
+  vector(2,i,lift(Mod(polcoef(h,i-1,y),243)))
 };
 run()={
   my(E=ellinit([-1156,0]),f=elldivpol(E,17),K=nfinit(y^2-17));
