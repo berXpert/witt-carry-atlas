@@ -1,0 +1,153 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,hyperref,fancyhdr}
+\definecolor{navy}{HTML}{17354B}
+\definecolor{teal}{HTML}{087C78}
+\definecolor{muted}{HTML}{566775}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{WITT CARRY ATLAS \quad / \quad INDEPENDENT AUDIT}}
+\fancyhead[R]{\small\textcolor{muted}{23 DEC 2026}}
+\fancyfoot[L]{\small\textcolor{muted}{Review of a pinned research snapshot}}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\src}[2]{\href{https://github.com/berXpert/witt-carry-atlas/blob/2b601637aff5cd1a9058403ebe41d9eea2968848/#1}{#2}}
+\newcommand{\head}[1]{\section*{\textcolor{navy}{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\thispagestyle{fancy}
+{\color{teal}\small\textbf{RESEARCH AUDIT 01 \quad | \quad AI-ASSISTED REVIEW}}\par
+\vspace{0.15in}
+{\huge\bfseries\color{navy} An outside reading of\\[3pt] Witt Carry Atlas}\par
+\vspace{0.07in}
+{\large\color{muted} Statement fidelity, adversarial checks, and the boundary between computation and proof}\par
+\vspace{0.1in}
+\textbf{Vela, coordinating five AI reviewers}\\
+23 December 2026 \quad | \quad \href{https://github.com/berXpert/witt-carry-atlas/commit/2b601637aff5cd1a9058403ebe41d9eea2968848}{Revision \texttt{2b601637}}
+\head{Abstract}
+We independently examined selected central claims in Witt Carry Atlas, a computational and formal investigation of the first nonzero powers in Witt-vector carry polynomials. Three readers checked the ratio and cancellation theorems, geometric reflection and endpoint calculations, and the Frobenius/Hahn program. An adversary sought counterexamples with a separately written integer-ghost implementation; a fifth reviewer challenged the resulting findings. The coordinator reproduced the repository's standard numerical checks and reran the adversarial program.
+
+The principal quantified conclusions examined match their Lean statement sources: universal realization of ratios at least one, arbitrarily large \emph{absolute} finite signed cancellation, the minimum scale for \(8/7\), and odd-prime reflection. No substantive counterexample was found in the sampled valid statements. We found a missing hypothesis in the README's exact-identity summary, ambiguous language about ratio classification, and stale research-status labels. We also identify a relevant distinction between the absolute and normalized cancellation gaps.
+
+The geometric endpoint and common Frobenius structure remain research results, with explicit dependencies and numerical limits. The repository reports a 2,055-declaration axiom audit from its preceding integration. We inspected but did not independently rerun the Lean kernel at this final merged revision. Our report is model-assisted, not specialist peer review or a certification of every theorem.
+\head{Executive verdict}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
+\toprule
+\textbf{Evidence class} & \textbf{Outcome of this audit}\\
+\midrule
+Formal statement source & Main sampled statements match; no apparent vacuity. Prior build evidence, not a fresh kernel run.\\
+Independent arithmetic & 647 short words across \(p=2,3,5\), plus a separate \(8/7\) path; no failed test.\\
+Research derivations & Geometry and Frobenius checks support selected formulas only. Degree-123 obstruction remains unresolved.\\
+Presentation & One omitted hypothesis, several scope/notation clarifications, and stale status links.\\
+\bottomrule
+\end{tabularx}
+\vfill
+{\small\color{muted} Scope: the snapshot above, not subsequent commits. We did not alter the research or published repository. Inspired by Vlad Podoliako's December 21 \href{https://www.alphaxiv.org/abs/2612.outside-reading-openai-ultraflat-littlewood.pdf}{outside reading of OpenAI family 076}; the review method, not its mathematical subject, is the reference.}
+\newpage
+\head{1. What the experiment actually measures}
+For a prime \(p\) let \(w\) be a finite list of digits in \(\mathbb F_p\). In \(p\)-typical Witt vectors over \(\mathbb F_p[t]\), add the Teichmüller vector \([t]=(t,0,\ldots)\) to the padded input \((1,w,0,\ldots)\). Let
+\[
+A(w)=U(w),\qquad B(w)=U(w0)-U(w),\qquad
+d=\operatorname{ord}_t A,\quad e=\operatorname{ord}_t B.
+\]
+The word is ordered from low coordinate index to high, retaining leading zeros. \(U(w)\) reads the coordinate at index \(|w|+1\). Appending a terminal zero does not change the padded input; it changes the readout index. Thus \(B\) compares adjacent coordinates of the \emph{same} sum, not two distinct physical inputs. The zero polynomial has infinite order.
+
+The source \src{lean/WittCarryAtlas/Witt/Experiment.lean\#L15-L80}{Experiment.lean, lines 15--80} invokes genuine Mathlib Witt addition. \src{lean/WittCarryAtlas/Witt/Nonvanishing.lean\#L137-L198}{Nonvanishing.lean, lines 137--198} establishes positive finite orders and highest terms. This matters: an existential ratio theorem could be trivially satisfied by zero or default-valued orders in a poorly defined system. Here both the extended orders and their natural-number representatives are controlled.
+
+\head{2. The principal theorem statements}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
+\toprule
+\textbf{Claim and source} & \textbf{Fidelity and limits}\\
+\midrule
+Universal rational realization \src{lean/WittCarryAtlas/Ratios/Realization.lean\#L16-L47}{Realization, 16--47}
+& For every \(a\ge b>0\), a finite word has \(0<d,e<\infty\) and \(be=ad\). The theorem is one-way: it does not classify all possible ratios.\\[3pt]
+Minimum scale \(8/7\) \src{lean/WittCarryAtlas/Examples/MinimumScale.lean\#L28-L54}{MinimumScale, 28--54}
+& The minimum multiplier of \((7,8)\) is 9 across all word lengths; this is not merely a bounded search result.\\[3pt]
+Prescribed signed cancellation \src{lean/WittCarryAtlas/Binomial/Prescribed.lean\#L52-L81}{Prescribed, 52--81}
+& Given coprime \(a\ge b>0\), \(\lambda\ne0\) and \(H>0\), there is a nonempty word with \(be=ad\) and finite \(\operatorname{ord}_t(B^b-\lambda A^a)\ge ad+H\). The stronger form allows a minimum depth.\\[3pt]
+Exact identities \src{lean/WittCarryAtlas/Binomial/Identity.lean\#L95-L133}{Identity, 95--133}
+& For \(a\in\mathbb N, b>0, \lambda\ne0\), equality \(B^b=\lambda A^a\) holds iff \(w=[]\), \(a=4b\), \(\lambda=(-1)^b\).\\[3pt]
+Odd-prime reflection \src{lean/WittCarryAtlas/Geometry/Reflection.lean\#L50-L150}{Reflection, 50--150}
+& At positive indices and odd \(p\), \(t\mapsto -x_0-t\) preserves the output for arbitrary input head \(x_0\); normalized head \(1\) gives \(t\mapsto-1-t\). Includes \(A,B\), the difference row and matching local orders.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Verdict.} The cited statements substantiate the intended mathematical objects and quantifiers. They are not the same as an independent fresh build. The omitted positive-exponent condition in the public identity summary is a presentation defect: \(a=b=0,\lambda=1\) works for every word.
+\newpage
+\head{3. Independent numerical and adversarial checks}
+A separate implementation computed the Witt addition via textbook ghost equations over integers, without importing the atlas's recurrence implementation or witness tables. At coordinate \(i\), if \(x\) is the padded input, \(c\) the sum, and the second input is \([t]\),
+\[
+c_i=\frac{\sum_{j=0}^{i}p^j x_j^{p^{i-j}}+t^{p^i}
+-\sum_{j=0}^{i-1}p^j c_j^{p^{i-j}}}{p^i}.
+\]
+Polynomial operations were truncated at inclusive degree caps. The modular version uses the numerator modulo \(p^{i+1}\), checks exact divisibility by \(p^i\), then reduces the quotient modulo \(p\). It independently predicts each child, not from the proposed ternary law. Coefficient-order observations are reported only where a nonzero coefficient was seen.
+
+\begin{tabularx}{\linewidth}{@{}p{0.46\linewidth}p{0.16\linewidth}Y@{}}
+\toprule
+\textbf{Independent test} & \textbf{Coverage} & \textbf{Outcome}\\
+\midrule
+Ternary words and unit recurrence & 364 words & 728 child polynomial comparisons; 118 finite ties; no failures.\\
+Identity exclusion by degree/order mismatch & 363 nonempty words & All violate \(d\deg B=e\deg A\).\\
+Binary order three & 127 words & Only interior word \texttt{1}, within this sweep.\\
+Quinary doubling & 156 words & \(d=2^{\#\text{nonzero digits}}\) in this sweep.\\
+Minimum-scale witness & \texttt{10220011} & \((63,72)\); plus residual first degree 505.\\
+\bottomrule
+\end{tabularx}
+
+Caps: ternary length \(0\)--5 at degree 100; binary length \(0\)--6 at degree 50; quinary length \(0\)--3 at degree 32. A separate path to \texttt{10220011} used degree 100. The adversarial code and its fresh coordinator replay accompany this paper. The zero-append equality \(U(w0)=A+B\) is an internal consistency check by definition, not independent support for a theorem.
+
+\textbf{An actual counterexample to a stronger interpretation.} Four independently recovered words \texttt{01022}, \texttt{02011}, \texttt{1022}, \texttt{2011} all have \((d,e)=(13,12)\). Thus \(r<1\) occurs. The ratio theorem never claimed otherwise; the README already documents \texttt{1022}. The example is a useful check against inadvertently stating a complete ratio classification.
+
+\textbf{Separate statement-reader checks.} All 1,033 integer coefficient divisions were exact for four examples. The empty word has \((1,4)\) and \(B=-A^4\) through their full degrees. Words \texttt{121} and \texttt{122} both have \((6,12)\), but \(B+A^2\) starts at degrees 14 and 15, respectively. For \texttt{10220011}, coefficients at \(A_{63},A_{64},B_{72},B_{73}\) are \(2,2,2,0\) in \(\mathbb F_3\); the residual \(B^7+A^8\) starts at degree 505, while \(B^7-A^8\) starts at 504.
+\head{4. A subtle distinction: the cancellation gap}
+In the matching-sign \(8/7\) family of \src{lean/WittCarryAtlas/Binomial/Families.lean\#L60-L77}{Families.lean, 60--77}, the extra order \(J=\operatorname{ord}(B^7+A^8)-8d\) is \(9^n\), with \(d=63\cdot18^n\). Hence \(J/d=1/(63\cdot2^n)\to0\). Arbitrarily large \emph{absolute} extra cancellation does not establish unbounded \emph{relative} cancellation; the latter remains open at fixed slope. The result is still substantial, but the two questions are different.
+\newpage
+\head{5. Geometry and endpoint claims}
+Odd-prime reflection (G1) has Lean source and prior build evidence. Under reflection, local expansions at paired centers have equal even coefficients and opposite odd coefficients. It gives equal local orders at reflected centers; it does not by itself force equality at all three ternary points. The formal counterexamples in \src{lean/WittCarryAtlas/Examples/Reflection.lean\#L15-L38}{Examples/Reflection, 15--38} rule out extending the positive-coordinate result to the head or to \(p=2\).
+
+The geometry reader checked selected two-run words \(1^a2\,1^b2\). All 15 pairs with \(a+b\le4\) agreed with the reported G4 classification under the finite precision used. At \((2,2)\), the test found the order at the origin above 36, while the order at 1 is 36. The test did not treat a censored coefficient window as an identically zero polynomial.
+
+A second independent exact computation checked 16 four-sign patterns for the raw normalized pair update at \(j=3,s=9\), including the inclusive endpoint \(6s=54\) and the correction from the older odd row. All 1,760 coefficient comparisons agreed. Independent synthetic inputs (64 boundary-trit cases) also matched the recurrence and the sparse generating-series formula. These test the algebraic elimination, not the genuine large-word trits.
+
+\textbf{40-digit cancellation.} The merged \src{research/geometry/astra/vanishing-endpoints/README.md}{vanishing-endpoints report} records the two individual coefficients as zero at absolute degree
+\[
+5\cdot3^{19}+3^{16}=5{,}854{,}354{,}056.
+\]
+The reader checked the degree arithmetic and archived matching trits; the original calculation uses integer ghosts for shorter prefixes and selected recurrence coefficients. It was not independently replayed for the entire 40-digit word. These two zeros are not a proof of an exact power identity or a general endpoint rule. The next 46-digit example is a forecast only. G2--G5 should remain research-level until their respective proofs and assumptions are reviewed/formalized.
+
+\head{6. Two families, one Frobenius operator}
+Write \(F(f)=f^3\) in characteristic three and \(\iota^2=-1\) in \(\mathbb F_9\), so \(\iota^3=-\iota\). For two profiles with coefficients in \(\mathbb F_3\),
+\[
+(1+F)^2(P+\iota Q)=(1+F)^2P+\iota(1-F)^2Q.
+\]
+This identity is exact and generic. The substantive research claim is that the specified word families yield such profiles and exhibit the predicted nonlinear correction; the operator identity alone does not prove that correspondence. The \src{research/frobenius/conjugacy.md\#L148-L178}{conjugacy note, 148--178} correctly uses two limiting seeds. The generation index decoder needs calibration and pre-normalization, rather than extracting the index from any raw word.
+
+The reader independently checked 300 Pascal-index decoders and all nine field elements at the first two coefficient boundaries. Genuine centered words \texttt{11112}, \texttt{20112} and \texttt{20111111112} yielded first discrepancy terms \((90,+1),(30,-1),(822,-1)\), respectively. The computation used independent dense integer ghosts at \(t=1+s\), with inclusive caps 145, 145 and 900. These agree with the published seed calculations, not a universal proof of the signed recurrences.
+\newpage
+\head{7. Hahn series: the legitimate limit and the open frontier}
+The forced exponents \(2/3,8/9,26/27,\ldots\) increase toward 1, so their support is well-ordered in the usual ascending order of rational exponents. This is allowed in a Hahn series, though not locally finite and not a valuation-convergent limit of the finite partial sums. \src{research/frobenius/hahn.md\#L25-L55}{The Hahn note, 25--55} correctly restricts the substitution to a locally finite outer series and a Hahn inner series. An algebraic-closure lift is conditional on the signed-profile comparisons; it is neither a proof of a whole-field automorphism nor of a finite-field solution.
+
+The follow-up \src{research/frobenius/hahn-real-branch.md}{real-branch report} brings the number of continuations through degree 15 over \(\mathbb F_{729}\) to 27. The \src{research/frobenius/hahn-trace-reduction.md\#L19-L49}{degree-123 trace reduction, 19--49} was rederived algebraically: on the basis \(1,R,R^2\), the relative trace has values \(0,0,-T^{232}\), so the boundary calculation reduces to \(\operatorname{Tr}_{\mathbb F_9/\mathbb F_3}(-[T^{2800}]P_2)\). The three nonreal representative residues have not been computed, and the additional real-branch cases at degree 123 have not been settled. No conclusion about a single finite field supporting the whole substitution follows. The \(k=14\) forecasts also remain unverified.
+
+\head{8. Recorded proof evidence versus this replay}
+The toolchain is Lean 4.30.0, Mathlib commit \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. At the pinned snapshot a static count found 237 library modules and 237 distinct imports in the aggregate module, with 2,055 unique \texttt{\#print axioms} commands in \texttt{Audit.lean}. A source scan excluding comments found no occurrences of the examined shortcut tokens (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, \texttt{native\_decide}, \texttt{sorryAx}). This is not an axiom analysis. \src{lean/STATUS.md\#verification}{The status file} records a prior successful 11.1 integration build with 2,055 audited declarations and only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The \texttt{lean/} tree is byte-identical to the recorded integration commit \texttt{16e54501}; no fresh build of the final pinned snapshot was performed in this audit.
+
+The coordinator reran the standard Python regressions (\texttt{check.py}, tripling, extended coverage, row and exit table comparisons, scale nine, and the cancellation verifier). See the companion replay instructions for exact command lines. All completed successfully. This included 52 patterns covering 32,768 itineraries, 841,434 scalar signed coefficients, and 1,456 nonzero extensions. These are repository regressions, not independent proofs. None of the proof caches was re-created. The graph-backed all-length exclusions for 3 through 729 and the completeness of the 243 cutoff are research arguments with finite computational components; no full graph rebuild, completeness proof review, or new Lean certification was made here.
+
+\head{9. Corrections and priority for the next audit}
+\begin{tabularx}{\linewidth}{@{}p{0.20\linewidth}Y@{}}
+\toprule
+\textbf{Priority} & \textbf{Recommended change}\\
+\midrule
+Low, but exact & README line 21: state the identity hypotheses and matching sign; line 80: clarify realization of all ratios \(\ge1\) is not a complete spectrum. Line 77: binary order three requires the single interior digit 1 (full input length three).\\
+Low, status & Mark only G1 formal in \texttt{CONJECTURES.md}, \texttt{ROADMAP.md}, and \texttt{geometry/three-points.md}; link the completed 40-digit endpoint calculation and the added real Hahn branch.\\
+Research & Reproduce the degree-123 traces on independent stable hardware; audit the full G5 proof; formalize the signed Frobenius recurrences separately from the operator algebra.\\
+Verification & Rebuild the pinned Lean snapshot on clean off-Mac compute and publish its kernel/axiom log only after checking exact signatures.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Conclusion.} The evidence is strong enough to retain the sampled claims with their explicit status. The lab should treat future audits as independent gates, not as a vote of confidence. A verified statement, an argument awaiting review, a successful finite experiment, and a forecast should never share one undifferentiated badge.
+\end{document}
