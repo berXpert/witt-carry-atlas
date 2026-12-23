@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.8 · Descent and signed cancellation](research/cyclotomic/precision/README.md) gives trivial 2- and 3-primary parts of Sha, a [formal carry criterion](research/cyclotomic/transport/README.md), and a projective comparison using vector leading terms. The common scalar agrees with 2 modulo $3^{24}$. Its exact value is open.
+
 The [roadmap](research/ROADMAP.md) covers geometry, Frobenius, missing powers, arithmetic and topology. The [claim register](research/CONJECTURES.md) separates research arguments, finite checks and formal results. The current review concerns [two growth rates](research/frobenius/two-rates.md) and [rescaled 3-adic profiles](research/frobenius/profiles.md).
 
 The [silver and Frobenius comparison](research/arithmetic/operator-bridge.md) separates a common exponent action from an intrinsic [projective generation result](research/arithmetic/projective-blocks.md) for two legal ternary suffixes.

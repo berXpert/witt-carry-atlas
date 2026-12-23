@@ -1,0 +1,9 @@
+Point field y^8 - 1734*y^4 - 250563, discriminant -47883334975488
+Signatures (field, fixed field) = [[2, 3], [2, 1]], certified class group [6]
+Prime (e,f) above 2,3,17 = [[[8, 1]], [[8, 1]], [[2, 4]]]
+Depths (u, v, uv, uv/(1+z^3)^3) = [7, 7, 9, 11]
+Local cube flags (u, w, uw, u/w) = [0, 0, 0, 0]
+Group orders at 3,11,23 = [4, 12, 24]
+Annihilation flags at 11 (P, Q, P+Q, P-Q) = [0, 0, 1, 0]
+Annihilation flags at 23 (P, Q, P+Q, P-Q) = [1, 0, 0, 0]
+All descent inputs verified.
