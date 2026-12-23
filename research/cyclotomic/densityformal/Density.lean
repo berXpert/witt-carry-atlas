@@ -329,6 +329,27 @@ theorem primitive_samples (h : ∀ C : Nat, ∃ r, 1 ≤ r ∧ ∃ s : Sample t 
   have h₃ : s.colors * 3^(n-1) < 3^(r-1) := Nat.lt_of_mul_lt_mul_right small
   omega
 
+set_option exponentiation.threshold 3800 in
+theorem eighth_action : (19683:Int) ∣ 7270 - (-2)^3670 := by decide
+
+theorem eight (action : t.d 8 ^ t.c 8 % 19683 = 7270)
+    (torsion : t.k 8 = 3670) (hr : 8 ≤ r) :
+    6561 ≤ (successes t r).length := by
+  apply lower (by decide) hr
+  apply (t.exact_level (by decide : 1 ≤ 8)).mp
+  rw [torsion]
+  have h : (3:Int)^9 ∣ t.d 8 ^ t.c 8 - 7270 := by
+    rw [Int.dvd_iff_emod_eq_zero, ← Int.emod_eq_emod_iff_emod_sub_eq_zero]
+    exact action
+  exact (Pole.replace h).mpr eighth_action
+
+set_option exponentiation.threshold 3100 in
+theorem eighth_rational : (11779:Int)^256 % 19683 = 2482 ∧
+    (2482:Int)^3040 % 19683 = 7270 := by decide
+
+#print axioms eighth_rational
+#print axioms eighth_action
+#print axioms eight
 #print axioms primitive_samples
 #print axioms remove
 #print axioms residual

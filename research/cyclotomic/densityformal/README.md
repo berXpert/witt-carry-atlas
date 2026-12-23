@@ -32,7 +32,8 @@ Write $C_r$ for the number of successful coordinates. Under the [conditional Che
 * `threshold` proves $C_r>3^{n-1}$ if and only if $3^n\mid u-2$ for $1\le n\le r$. If $n$ digits match then all $3^n$ multiples of $3^{r-n}$ work. If digit $n+1$ fails, `sharp` gives exactly $3^n$ successes at all levels $r\ge n+1$.
 * A `Sample` consists of distinct coordinates, their complementary factors and a labeling using $t$ possible labels. Equal labels must certify equal discrepancies. If $3^n\nmid u-2$, `separation` shows that same-label coordinates must coincide modulo $3^{r-n+1}$. Thus the label and the high $n-1$ trits determine the coordinate. `packing` makes this a finite injection, giving $s\le t\,3^{n-1}$ in `cap`.
 * `density` proves $s\le t C_r$ without prior knowledge of the first missed digit. `force` proves agreement through $n$ whenever $s>t\,3^{n-1}$. `unbounded` turns the resulting family of bounds into $u=2$.
-* `last_two` checks $709\equiv(-2)^{25}\bmod2187$ and $1786\equiv(-2)^{704}\bmod6561$. Given the [supplied level-seven inputs](../inert/replay.txt), `seven` gives $C_r\ge2187$ for every $r\ge7$. This constant alone is insufficient.
+* `last_two` checks $709\equiv(-2)^{25}\bmod2187$ and $1786\equiv(-2)^{704}\bmod6561$. Given the [supplied level-seven inputs](../inert/replay.txt), `seven` gives $C_r\ge2187$ for every $r\ge7$.
+* At level eight the [strict ladder](../triplication/strict.py) supplies $x=2954$, $a=5209$ and $X_2=11779$ from `exponent(8)`. The [pole formula](../compatibility/README.md#a-single-reduced-denominator) gives $d_8\equiv\pm2482\bmod19683$ and $c_8=3040$. `eighth_rational` and `eighth_action` check the arithmetic $11779^{256}\equiv2482$ and $2482^{3040}\equiv7270\equiv(-2)^{3670}$ modulo $19683$. Given that action and $k_8=3670$ from the [split computation](../density/replay.txt), `eight` gives $C_r\ge6561$ for every $r\ge8$. This constant alone is insufficient.
 
 ## A polynomial target at one prime per level
 
@@ -50,4 +51,4 @@ Run from the repository root with the pinned Lean toolchain.
 sh research/cyclotomic/densityformal/check.sh
 ```
 
-The runner compiles the 13.16 dependency in a temporary directory and checks 23 new results with warnings treated as errors. No project library files change.
+The runner compiles the 13.16 dependency in a temporary directory and checks 26 new results with warnings treated as errors. No project library files change.
