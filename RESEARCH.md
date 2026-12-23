@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.17 · Complementary denominators](research/cyclotomic/polecarry/README.md) recovers a cubic factor lost in ordinary residue tests and gives a [finite descent](research/cyclotomic/density/README.md) through 6561. The arithmetic lower bound on scaled mean success density reaches 6561. The proof of $u=2$ still needs unbounded growth.
+
 [13.16 · One-sided reciprocity](research/cyclotomic/inert/README.md) gives a [global power identity](research/cyclotomic/pole/README.md) and tests the predicted Artin multiplier at split and inert primes through 729 and 2187 respectively. A density formula quantifies the evidence needed to force equality at unbounded precision. That equality remains open.
 
 [13.15 · Corrected parent classes](research/cyclotomic/compatibility/README.md) independently recovers $229\bmod243$ from the Robert product and from an odd quotient of degree 512. The same quotient evaluated at a strict rational point gives a single denominator to compare with the torsion exponent. The uniform comparison is open.

@@ -1,0 +1,10 @@
+r 1 p 16319 a 1 n 10885 pole quotient 14311
+field 2 own 4 other 1 k 2 other k 0 digit 1 L 8865*z^3 + 6748 M 8865*z^3 + 6748
+r 2 p 97919 a 7 n 10 pole quotient 18604
+field 4 own 10 other 25 k 7 other k 1 digit 1 L 17146*z^3 + 57985 M 70592*z^3 + 47694
+r 3 p 15657407 a 25 n 13338325 pole quotient 7513146
+field 2 own 28 other 58 k 2 other k 11 digit 1 L 3892864*z^3 + 7428511 M 7219562*z^3 + 7260847
+r 4 p 33488639 a 106 n 22325950 pole quotient 22160471
+field 2 own 163 other 61 k 25 other k 79 digit 2 L 18310968*z^3 + 1457603 M 2737605*z^3 + 14638588
+r 5 p 1644732863 a 106 n 142131187 pole quotient 1590320609
+field 5 own 244 other 85 k 218 other k 56 digit 1 L 491154858*z^3 + 273288113 M 1052511795*z^3 + 559429240
