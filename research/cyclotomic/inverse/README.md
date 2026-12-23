@@ -43,7 +43,11 @@ $$
 $$
 The denominator is a unit by the [Miller pivot](../witt/README.md#an-unconditional-pivot-for-the-point-function). The actual exponents alternate in sign under reduction. Their squares and the first trit give $j_{n+1}=(u/2)b_{n+1}$, so the identity requires no prior height match. Vanishing at unbounded $n$ would prove the equality by separation in $\mathbf Z_3$.
 
-**Where the proof stops.** All non-top rows can be recovered from the parent by projection off the Miller line. Their agreement checks the computations without providing further digits of $u$. The top row is different. A single added Miller class is $\gamma$-invariant modulo cubes. It preserves the difference equation at one level, but its norm down one step is trivial. The uniqueness theorem therefore needs compatibility at the next level as well. Constructing the proposed classes by taking $N$th roots of $U(M')^{b_{n+1}}$ throughout the tower would already require every parent match. A noncircular route would derive the displayed numerator's vanishing from the fixed Robert divisor and the rational height, or construct compatible classes on the height side without presupposing these roots.
+**A criterion without assuming the parent match.** The [corrected parent construction](calibration.md) subtracts the balanced lower residue before taking a root. The resulting classes $[Y_n]$ always exist under the projection. If $z_n$ is the balanced trit at $3^n$ of $(1-u/2)1360\cdot8q/(\lambda e(P))$ then
+$$
+ \mathrm N_{D_{n+1}/D_n}[Y_{n+1}]-[Y_n]=z_n[M_1].
+$$
+Thus $u=2$ is equivalent to compatibility of these classes for every $n\ge1$. Their single-level difference equation holds even for an incorrect prediction. The missing proof must establish the transitions. All non-top rows can already be recovered from the parent by projection off the Miller line. Their agreement checks the computations without providing further digits of $u$.
 
 ## Inverting the transfer
 
