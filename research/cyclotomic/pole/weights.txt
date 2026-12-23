@@ -1,0 +1,5 @@
+m 3 terms 72 degree 0 sum (0, 0)
+m 9 terms 648 degree 0 sum (0, 0)
+m 27 terms 5832 degree 0 sum (0, 0)
+m 81 terms 52488 degree 0 sum (0, 0)
+m 243 terms 472392 degree 0 sum (0, 0)
