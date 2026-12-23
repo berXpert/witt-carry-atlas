@@ -1,0 +1,19 @@
+modulus 9 digits [2, 1] pivot 1 observed top 0
+candidates [(2, 2), (5, 0), (8, 1)]
+unique exponent 5 normalized square 7
+matching rows 72 nonzero 9
+modulus 27 digits [1, 1, 1] pivot 2 observed top 2
+candidates [(4, 0), (13, 2), (22, 1)]
+unique exponent 13 normalized square 16
+matching rows 648 nonzero 130
+norm transition 2 to 1 verified with pivot controls
+modulus 81 digits [2, 1, 1, 0] pivot 1 observed top 2
+candidates [(14, 2), (41, 0), (68, 1)]
+unique exponent 14 normalized square 43
+matching rows 5832 nonzero 1467
+norm transition 3 to 2 verified with pivot controls
+modulus 243 digits [1, 1, 1, 2, 2] pivot 2 observed top 0
+candidates [(67, 2), (148, 1), (229, 0)]
+unique exponent 229 normalized square 124
+matching rows 52488 nonzero 14380
+norm transition 4 to 3 verified with pivot controls

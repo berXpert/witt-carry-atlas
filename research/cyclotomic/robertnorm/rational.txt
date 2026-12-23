@@ -1,0 +1,4 @@
+degrees 256 253 top [-69101056, -10880, 1] [-1474117586944, 905564160, 1331712]
+t 0 trits 5 raw 229 corrected 13
+t 1 trits 9 raw 8761 corrected 15565
+t 2 trits 13 raw 269257 corrected 684787

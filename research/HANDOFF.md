@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.15 · Corrected parent classes
+
+All four branches began at fetched `dba9095d9b0ac66b18387f2b5b94b87ba8572814`. The three parallel investigations were reviewed, replayed and merged on `codex/vela-13-15`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-robert-norm` · `7ad00a9` | [Robert distribution, odd quotient and height from triplicates](cyclotomic/robertnorm/README.md) |
+| Vela | `codex/vela-triplication` · `21abe1e` | [Strict numerator, Artin action and independent parent prediction](cyclotomic/triplication/README.md) |
+| Astra Lean | `codex/lean-13-15` · `9ab90c6` | [Balanced correction, tripling criterion and countermodel](cyclotomic/parent/README.md) |
+
+Coordinator `0142d4a` [recovered both local exponents](cyclotomic/compatibility/README.md) and evaluated the denominator of the same odd quotient at the strict point. The short and full Robert series agree, as do all 52488 rows of the fourth parent prediction. [Reproduction](cyclotomic/compatibility/README.md#reproduce) covers the rational checks, field calculations and 33 Lean results. The abstract tripling criterion leaves one cube condition at each level. Its uniform proof for the fixed divisor remains open.
+
 ## Chapter 13.14 · Descended Hilbert 90 norm
 
 Four worktrees began at fetched `e98306b34411354a2cc84910f47aca1ee18e3783`. The three parallel histories were reviewed, replayed and merged on `codex/vela-13-14`.

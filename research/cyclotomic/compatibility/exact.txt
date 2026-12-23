@@ -1,0 +1,5 @@
+r 1 a 1 den bits 6106 residue 2 power 8 action 4
+r 2 a 7 den bits 171938 residue 25 power 16 action 7
+r 3 a 25 den bits 2273237 residue 29 power 92 action 4
+r 4 a 25 den bits 2273237 residue 191 power 124 action 223
+r 5 a 106 den bits 41499134 residue 434 power 848 action 328

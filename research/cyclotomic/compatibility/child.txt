@@ -1,0 +1,8 @@
+child 9 E 648 cutoff 972 ancestors [2, 0, 2, 2, 1, 0] norm top 0
+nonzero 9 first 49 last 106
+child 27 E 5832 cutoff 8748 ancestors [0, 2, 1, 1, 0, 1, 0, 1] norm top 2
+nonzero 130 first 307 last 971
+child 81 E 52488 cutoff 78732 ancestors [2, 0, 2, 0, 2, 0, 0, 0, 2, 0] norm top 2
+nonzero 1467 first 2377 last 8747
+child 243 E 472392 cutoff 708588 ancestors [0, 2, 1, 0, 0, 1, 2, 2, 2, 1, 0, 2] norm top 0
+nonzero 14380 first 20251 last 78730
