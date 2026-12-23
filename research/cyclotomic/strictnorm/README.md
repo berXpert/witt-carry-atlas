@@ -92,7 +92,7 @@ This proves (3). Its correction divided by $3D$ is 1 modulo 3. Also $X_S\equiv(1
 | 9 | 13 | 130 | 307 | 2 | [JSON](norm2.json) |
 | 27 | 14 | 1467 | 2377 | 2 | [JSON](norm3.json) |
 
-The first two dictionaries agree entry for entry with the [independently constructed Hilbert 90 norms](../hilbert/README.md). The local series and Miller conventions are shared. No construction of the norm at arbitrary levels is assumed to prove the agreement.
+All three dictionaries agree entry for entry with the [independently constructed Hilbert 90 norms](../hilbert/README.md). The local series and Miller conventions are shared. No construction of the norm at arbitrary levels is assumed to prove the agreement.
 
 ### Reproduce
 

@@ -1,0 +1,6 @@
+W0 is a cube in K1
+n 1 gamma difference and invariant pivot passed
+norm transition 2 to 1 passed
+n 2 gamma difference and invariant pivot passed
+norm transition 3 to 2 passed
+n 3 gamma difference and invariant pivot passed
