@@ -1,0 +1,8 @@
+N 3 j 1 root depth 1629 required > 1620
+omit R, cube depths [913, 913, 913] required > 972 digits []
+include R, cube depths [971, 971, 975] required > 972 digits [2]
+new exponent 5
+N 9 j 5 root depth 20421 required > 20412
+omit R, cube depths [8083, 8083, 8083] required > 8748 digits []
+include R, cube depths [8747, 8747, 8749] required > 8748 digits [2]
+new exponent 13
