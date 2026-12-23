@@ -74,8 +74,18 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.15 | $u\equiv2\bmod3^{27}$ and $A\equiv2R$ there. | 🔵 [Moment lift with precision bounds](cyclotomic/independent/README.md) · 🟣 [PARI](cyclotomic/independent/crosscheck.gp) and [exact symbols through seven plus trits](cyclotomic/unit/README.md) |
 | C13.16 | $\mathrm{Sha}[p^\infty]=0$ for all good primes $5\le p\le1000$. | 🟢 [Kim–Kurihara inclusion and exact moment sweep](cyclotomic/primary/README.md) · 🟣 [CM descent at 5](cyclotomic/five/README.md) |
 | C13.17 | $\dim\mathrm{Sha}[p]\le c_p-1$ for $p\ge5$ with the indicated CM multiplicity. At 17 the dimension is at most 15. | 🟢 [Class group argument and field checks](cyclotomic/five/README.md) |
-| C13.18 | $\mathrm{Sha}[17^\infty]=0$. | 🟠 [Conditional on Dedekind GRH for the specified extensions](cyclotomic/five/README.md#the-ramified-prime-17) |
+| C13.18 | $\mathrm{Sha}[17^\infty]=0$. | 🟢 [Ordinary CM argument](cyclotomic/seventeen/README.md) · 🟣 [Independent class number certificate](cyclotomic/class17/README.md) in 13.10 supersede the [GRH condition](cyclotomic/five/README.md#the-ramified-prime-17) |
 | C13.19 | Adjacent small cross products force an exact scalar stream. Finite prime exclusions allow arbitrary further digit blocks among twice odd squares. | ✅ [Lean stream and flexible](cyclotomic/rigidity/Unit.lean) · size hypothesis open for this curve |
+
+## Chapter 13.10 · Rational points, 17 and the global comparison
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.20 | The divided functional gives $C(S)=r(S)h_2$ and a sharp layer $2k-1$ in the specified odd tower for unit $r(S)$. | 🟢 [Point construction using explicit reciprocity](cyclotomic/points/README.md) |
+| C13.21 | $h_2\equiv3819565190320\bmod3^{27}$ and the three point tests agree with $-2r(S)R^+$ there. | 🔵 [Transport of C13.15](cyclotomic/comparison/README.md) · [direct seven-trit check](cyclotomic/points/replay.txt) |
+| C13.22 | $v_{17}(h_L)=1$ for the degree-32 point field. Thus C13.18 holds unconditionally and every primary part through 1000 vanishes. | 🟢 [Unit index and analytic class number](cyclotomic/class17/README.md) with C13.10, the [2-descent](cyclotomic/scalar/README.md) and C13.16–17 |
+| C13.23 | The real quotient differs from 1 by less than $10^{-30}$. | 🟢 [Interval argument](cyclotomic/global/README.md) using the stated newform and basis inputs |
+| C13.24 | A common rational realization with denominator at most $3^{27}10^{30}$ forces $u=2$. | ✅ [Integer implication and sharpness](cyclotomic/global/Diagonal.lean) · 🟠 [Application and algebraic criterion](cyclotomic/global/README.md) pending common realization and height bound |
 
 ## Operator and matrix study
 

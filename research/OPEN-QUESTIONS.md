@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.10
+
+1. Can we compute [the divided elliptic-unit pairing on $P$](cyclotomic/points/README.md) arithmetically and prove $C(P)=-2r(P)R^+$? A comparison must retain the normalized generator.
+2. Do the [real and 3-adic quotients](cyclotomic/global/README.md) arise from a common algebraic number with the stated height bound? The integer implications and the sharp rational cutoff have been checked in Lean.
+3. Can the [two proofs at 17](cyclotomic/comparison/README.md) be independently audited, and can the good-prime bound be made uniform above 1000?
+
 ## After 13.9
 
 1. Can the [normalized elliptic-unit coefficient](cyclotomic/unit/README.md#an-exact-target-for-the-unit) be calculated from rational points in the second augmentation quotient? Multiplication by an arbitrary unit preserves the characteristic ideal.

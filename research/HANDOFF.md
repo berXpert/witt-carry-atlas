@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.10 · Rational points, 17 and a global bound
+
+All four worktrees started from fetched `a80cf82d8279d482973dc569573fae3e38f5813e`. The three independent commits were reviewed, replayed and merged on `codex/vela-13-10`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Vela | `codex/vela-point-unit` · `0f69bb6` | [Odd cyclotomic points, divided functional and seven-trit test](cyclotomic/points/README.md) |
+| Astra Researcher | `codex/astra-sha-seventeen` · `209e496` | [Two-variable ordinary CM argument at 17](cyclotomic/seventeen/README.md) |
+| Astra Lean | `codex/lean-13-10` · `4a8400f` | [Real leading coefficient, global criteria and nine Lean results](cyclotomic/global/README.md) |
+
+The coordinator added [an independent regulator certificate at 17](cyclotomic/class17/README.md), [27-trit point comparison and combined replay](cyclotomic/comparison/README.md) in `f836792`. Both arguments at 17 are research proofs. The remaining task is to fix the normalized unit exactly, either directly on $P$ or by proving the missing arithmetic comparison and bound.
+
 ## Chapter 13.9 · The normalized unit and remaining primes
 
 All assignments started from fetched `090bb26da61645a82955aaa117df5be81a965ad0`. The three independent commits were merged on `codex/vela-13-9`.

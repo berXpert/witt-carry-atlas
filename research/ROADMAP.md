@@ -8,7 +8,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 13 · Elliptic curves
 
-[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic program](cyclotomic/README.md#research-program). The [13.6–13.7 regulator comparison](cyclotomic/regulators/README.md) gives signed determinant zero modulo $3^{10}$ with independent finite layers through $3^5$. [13.8](cyclotomic/precision/README.md) proves vanishing of the 2- and 3-primary parts of Sha by descent, analyzes the vector argument for cancellation, and tests the scalar 2 through 24 trits. [13.9](cyclotomic/independent/README.md) gives an independent 27-trit calculation and excludes all primes through 1000 from Sha except 17. Resolve [the tame branch at 17](cyclotomic/primary/README.md) and determine the exact elliptic-unit coefficient independently.
+[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic program](cyclotomic/README.md#research-program). The [13.6–13.7 regulator comparison](cyclotomic/regulators/README.md) gives signed determinant zero modulo $3^{10}$ with independent finite layers through $3^5$. [13.8](cyclotomic/precision/README.md) proves vanishing of the 2- and 3-primary parts of Sha by descent, analyzes the vector argument for cancellation, and tests the scalar 2 through 24 trits. [13.9](cyclotomic/independent/README.md) gives an independent 27-trit calculation and excludes all primes through 1000 from Sha except 17. [13.10](cyclotomic/comparison/README.md) removes the remaining GRH condition at 17 and tests the divided pairing on rational points. The next target is the exact evaluation on $P$ or a global comparison satisfying the [two-place bound](cyclotomic/global/README.md).
 
 ## Five programs
 
