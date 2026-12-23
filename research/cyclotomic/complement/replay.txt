@@ -1,0 +1,17 @@
+fixed pole 196927 (43607, 30405)
+r 1 a 1 n 80571607 p 2222783 pole (1419200, 686948)
+action 4 k 2 U (1111391, 901283) M (1111391, 901283)
+q valuation carrying full action 1
+distinct q actions 3
+r 2 a 13057 n 418500055 p 23941439 pole (22550878, 22561911)
+action 7 k 7 U (14974524, 8638450) M (6103933, 23447799)
+q valuation carrying full action 7
+distinct q actions 9
+r 3 a 62017 n 4220195095 p 194674751 pole (71327827, 185592418)
+action 4 k 2 U (119417218, 18607974) M (48523860, 164153835)
+q valuation carrying full action 16
+distinct q actions 27
+r 4 a 91393 n 63255467863 p 1630456127 pole (105669600, 87627990)
+action 223 k 25 U (766419772, 1614692936) M (1396366019, 400740735)
+q valuation carrying full action 70
+distinct q actions 81
