@@ -65,7 +65,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.11 | $\mathrm{Sha}[2^\infty]=0$, $P,Q$ give a full basis modulo torsion and the least-period prefactor is 2. | 🟢 [2-descent, height bound and local calculation](cyclotomic/scalar/README.md) |
 | C13.12 | For coherent streams starting at $(2,0,1,0)$ cancellation at all levels is equivalent to $j\equiv C_n+2l\bmod3$ at each step. | ✅ [Integer recurrence and sharpness](cyclotomic/transport/Carry.lean), curve identification external |
 | C13.13 | A finite cancelling prefix, trace, augmentation and reflection force cancellation at later levels. | 🔴 [Synthetic perturbations](cyclotomic/precision/README.md#a-limitation-even-with-reflection-and-trace) preserving the stated data |
-| C13.14 | The signed scalar equals 2 in $\mathbb Z_3$. | 🟡 Exact value open · 🔵 [GP test modulo $3^{24}$](cyclotomic/precision/README.md#testing-the-scalar-further) · 🟠 [Conditional odd-square gap](cyclotomic/scalar/README.md#what-the-scalar-measures) |
+| C13.14 | The signed scalar equals 2 in $\mathbb Z_3$. | 🟡 Exact value open · 🔵 [Independent test modulo $3^{27}$](cyclotomic/independent/README.md) · 🟠 [Conditional odd-square gap](cyclotomic/scalar/README.md#what-the-scalar-measures) |
+
+## Chapter 13.9 · Unit and primary bounds
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.15 | $u\equiv2\bmod3^{27}$ and $A\equiv2R$ there. | 🔵 [Moment lift with precision bounds](cyclotomic/independent/README.md) · 🟣 [PARI](cyclotomic/independent/crosscheck.gp) and [exact symbols through seven plus trits](cyclotomic/unit/README.md) |
+| C13.16 | $\mathrm{Sha}[p^\infty]=0$ for all good primes $5\le p\le1000$. | 🟢 [Kim–Kurihara inclusion and exact moment sweep](cyclotomic/primary/README.md) · 🟣 [CM descent at 5](cyclotomic/five/README.md) |
+| C13.17 | $\dim\mathrm{Sha}[p]\le c_p-1$ for $p\ge5$ with the indicated CM multiplicity. At 17 the dimension is at most 15. | 🟢 [Class group argument and field checks](cyclotomic/five/README.md) |
+| C13.18 | $\mathrm{Sha}[17^\infty]=0$. | 🟠 [Conditional on Dedekind GRH for the specified extensions](cyclotomic/five/README.md#the-ramified-prime-17) |
+| C13.19 | Adjacent small cross products force an exact scalar stream. Finite prime exclusions allow arbitrary further digit blocks among twice odd squares. | ✅ [Lean stream and flexible](cyclotomic/rigidity/Unit.lean) · size hypothesis open for this curve |
 
 ## Operator and matrix study
 
