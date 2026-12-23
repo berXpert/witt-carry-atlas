@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.15 result.** The [direct local lift](compatibility/README.md) gives $229\bmod243$ and normalized square $124$. The [odd Robert quotient](robertnorm/README.md) gives $218$, with $20\cdot218\equiv229\bmod243$. Both agree with the [rational prediction](triplication/README.md). The [formal tripling criterion](parent/README.md) isolates the cube condition needed for each corrected norm transition. Proving it for every level remains open.
+
 **13.14 result.** The [direct Hilbert 90 norm](hilbert/README.md) and [inverse Witt transfer](inverse/README.md) agree with the [strict-height prediction](strictnorm/README.md) at the three lifts through 81. The [tower argument](inverse/tower.md) gives the first nonzero depth $3N^2+7N+1$ for every $N=3^n$, $n\ge1$. The [Lean results](descent/README.md) cover the norm algebra and calibration criterion. Proving the top digit uniformly remains open.
 
 **13.13 result.** The [one-digit lift](pivot/README.md) combines [Robert distribution](distribution/README.md) with a [Witt transfer formula](witt/README.md). The direct power test gives $j_4=14$ and square $43\bmod81$. The [Lean criterion](lifting/README.md) identifies the missing arithmetic condition for $u=2$.
@@ -101,6 +103,7 @@ $$
 | 13.12 | Local Artin evaluation | [Direct power tests through 27](local/README.md), explicit unit and rank-zero auxiliary basis. Establish the power criterion at unbounded levels. |
 | 13.13 | Inductive lift | [One digit per level and a direct check modulo 81](pivot/README.md). Compare the descended norm with the strict height uniformly. |
 | 13.14 | Descended norm | [Two evaluations and an all-level error formula](inverse/README.md). Prove that the top coordinate agrees with the strict height. |
+| 13.15 | Corrected norm transitions | [Lift through 243 and single denominator criterion](compatibility/README.md). Prove the denominator action agrees with the torsion exponent at unbounded levels. |
 | Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.

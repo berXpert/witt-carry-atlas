@@ -107,7 +107,7 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.33 | Direct Artin squares are $1,7,16$ modulo $3,9,27$, agreeing with the regulator. | 🔵 [Local power replay](cyclotomic/local/replay.txt) · 🟣 [Independent unit coefficients and odd trace](cyclotomic/artin/replay.txt) |
 | C13.34 | $E_1,E_{58}$ supply a basis after division of the normalized difference by $T$. | 🟢 [Local basis and determinant argument](cyclotomic/norm/README.md) · 🔵 norm comparison via interpolation modulo 81 |
 | C13.35 | Two sparse rows suffice for the derivative square test modulo cyclic second differences. | ✅ [21 Lean results](cyclotomic/derivative/Artin.lean) given the arithmetic inputs |
-| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified through $n=4$ in [13.13](cyclotomic/pivot/README.md) |
+| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified through $n=5$ in [13.15](cyclotomic/compatibility/README.md) |
 
 ## Chapter 13.13 · Inductive Artin lift
 
@@ -130,6 +130,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.46 | The top norm digits are $0,2,2$ for $N=3,9,27$. | 🔵 [Explicit norm](cyclotomic/hilbert/replay.txt) · 🟣 [Independent inversion and full height comparison](cyclotomic/inverse/README.md) |
 | C13.47 | The sparse top-row expression gives $1-u/2$ modulo $3N$. Its vanishing for unbounded $N$ would prove C13.30. | 🟠 [Error identity](cyclotomic/inverse/README.md#what-is-proved-at-every-level) under the height and reciprocity comparisons · 🟡 uniform vanishing open |
 | C13.48 | The corrected parent classes always exist under the projection. Their norm defects are the balanced trits of the scaled height error times the first Miller class. | 🟠 [Corrected parent construction](cyclotomic/inverse/calibration.md) under the stated comparisons · 🟡 all-level compatibility open |
+
+## Chapter 13.15 · Corrected parent classes
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.49 | The odd quotient $h$ of degree 512 removes the auxiliary five and gives $j_r=20k_r\bmod 3^r$. | 🟢 [Divisor and distribution identities](cyclotomic/robertnorm/README.md) under the stated projection |
+| C13.50 | One strict rational numerator determines the height prediction via $4^B\equiv X_2^{2720x_r}\bmod3^{r+1}$. | 🟢 [Triplication argument](cyclotomic/triplication/README.md) · 🔵 [61-level calculation](cyclotomic/triplication/strict.txt) |
+| C13.51 | The rebalanced tripling test is equivalent to a corrected norm transition under the abstract hypotheses. A single transition can fail for abstract inputs. | ✅ [Lean criterion and countermodel](cyclotomic/parent/Parent.lean) |
+| C13.52 | A finite initial segment of the child series modulo 3 suffices for the block quotient modulo cubes. At $N=81$ the bound is 115013 coefficients. | 🟢 [Ramification bound](cyclotomic/compatibility/precision.md) · 🔵 full series replay through 243 |
+| C13.53 | $j_5=229$, $k_5=218$ and $(j_5/1360)^2=124\bmod243$. The norm agrees with every row of the height prediction. | 🔵 [Both local lifts](cyclotomic/compatibility/README.md) · 🟣 [Independent prediction](cyclotomic/triplication/norm4.json) and [exact denominator](cyclotomic/compatibility/exact.txt) |
+| C13.54 | The pole denominator satisfies $d_r^{c_r}\equiv(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$. | 🟡 [Equivalent to $u=2$](cyclotomic/compatibility/README.md#a-single-reduced-denominator) under the comparisons · 🔵 checked through $r=5$ |
 
 ## Operator and matrix study
 

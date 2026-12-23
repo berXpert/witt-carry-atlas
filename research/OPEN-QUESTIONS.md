@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.15
+
+1. Can reciprocity for the [one-sided pole divisor](cyclotomic/compatibility/README.md#a-single-reduced-denominator) identify $d_r^{c_r}$ with $(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$? This would prove $u=2$ under the stated comparisons.
+2. Which property of the actual Robert divisor forces the [rebalanced root](cyclotomic/parent/README.md) to be a cube? The abstract countermodel shows why the distribution and correction equations alone leave a free trit.
+3. Can the [finite input bound modulo 3](cyclotomic/compatibility/precision.md) be combined with rational triplication to compute that trit uniformly? The direct lift through 243 already agrees with the point calculation.
+
 ## After 13.14
 
 1. Can the $2n+4$ coefficients in the [top-row sum](cyclotomic/inverse/README.md#what-is-proved-at-every-level) be related directly to the [rational triplication formula](cyclotomic/strictnorm/README.md#six-trits-per-rational-triplication) by evaluating the Robert divisor at the rational points?
