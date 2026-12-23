@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapters 13.6–13.7 · Signed regulators
+
+Run `sh research/cyclotomic/regulators/check.sh` for the arithmetic, convention checks, Lean certificate and comparison with archived GP inputs. With PARI/GP installed run `sh research/cyclotomic/regulators/check.sh --gp "$(command -v gp)"` for the [full replay](research/cyclotomic/regulators/README.md#reproduction), including the two new exact layers and the ten-trit derivative comparison.
+
 ## Chapter 13.3 · Cyclotomic carries
 
 Run `sh research/cyclotomic/check.sh` from the root with the pinned Lean toolchain available. This [separate replay](research/cyclotomic/README.md#independent-replay) compares synthetic cases, exact modular symbols, the next-trit recurrence, the standalone integer certificate and a floating-point check of 9,840 inputs. It does not build the existing Lean project.

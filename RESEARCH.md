@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers four ternary digits of the signed quadratic coefficients for the rank-two curve $E_{34}$. The [exact modular symbols](research/cyclotomic/vela/README.md) and [standalone Lean certificate](research/cyclotomic/lean/README.md) have separate scopes.
+[Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
 The [roadmap](research/ROADMAP.md) covers geometry, Frobenius, missing powers, arithmetic and topology. The [claim register](research/CONJECTURES.md) separates research arguments, finite checks and formal results. The current review concerns [two growth rates](research/frobenius/two-rates.md) and [rescaled 3-adic profiles](research/frobenius/profiles.md).
 
