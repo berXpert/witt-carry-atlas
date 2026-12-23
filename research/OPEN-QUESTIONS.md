@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.16
+
+1. For a [split pole prime](cyclotomic/onesided/README.md#a-pole-prime-with-a-primitive-residue-test-at-every-level), can the Artin action of the other denominator factors be read from the [exchanged function](cyclotomic/pole/README.md#weil-exchange-with-just-the-pole-orbit)? The chosen prime contributes the identity.
+2. Can the actual residue products give a lower bound making $3^r\delta_r$ unbounded for the [inert family](cyclotomic/inert/README.md#exact-density-of-successful-tests)? Infinitely many successful primes at fixed levels without any order condition do not suffice.
+3. Can one construct [common torsion points of unbounded order](cyclotomic/poleformal/README.md#a-geometric-sufficient-condition) without assuming exact agreement at the full precision of each layer?
+
 ## After 13.15
 
 1. Can reciprocity for the [one-sided pole divisor](cyclotomic/compatibility/README.md#a-single-reduced-denominator) identify $d_r^{c_r}$ with $(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$? This would prove $u=2$ under the stated comparisons.

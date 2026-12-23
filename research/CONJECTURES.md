@@ -107,7 +107,7 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.33 | Direct Artin squares are $1,7,16$ modulo $3,9,27$, agreeing with the regulator. | 🔵 [Local power replay](cyclotomic/local/replay.txt) · 🟣 [Independent unit coefficients and odd trace](cyclotomic/artin/replay.txt) |
 | C13.34 | $E_1,E_{58}$ supply a basis after division of the normalized difference by $T$. | 🟢 [Local basis and determinant argument](cyclotomic/norm/README.md) · 🔵 norm comparison via interpolation modulo 81 |
 | C13.35 | Two sparse rows suffice for the derivative square test modulo cyclic second differences. | ✅ [21 Lean results](cyclotomic/derivative/Artin.lean) given the arithmetic inputs |
-| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified through $n=5$ in [13.15](cyclotomic/compatibility/README.md) |
+| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified directly through $n=5$ in [13.15](cyclotomic/compatibility/README.md) and through $n=7$ via [13.16](cyclotomic/inert/README.md) under C13.56 |
 
 ## Chapter 13.13 · Inductive Artin lift
 
@@ -140,7 +140,18 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.51 | The rebalanced tripling test is equivalent to a corrected norm transition under the abstract hypotheses. A single transition can fail for abstract inputs. | ✅ [Lean criterion and countermodel](cyclotomic/parent/Parent.lean) |
 | C13.52 | A finite initial segment of the child series modulo 3 suffices for the block quotient modulo cubes. At $N=81$ the bound is 115013 coefficients. | 🟢 [Ramification bound](cyclotomic/compatibility/precision.md) · 🔵 full series replay through 243 |
 | C13.53 | $j_5=229$, $k_5=218$ and $(j_5/1360)^2=124\bmod243$. The norm agrees with every row of the height prediction. | 🔵 [Both local lifts](cyclotomic/compatibility/README.md) · 🟣 [Independent prediction](cyclotomic/triplication/norm4.json) and [exact denominator](cyclotomic/compatibility/exact.txt) |
-| C13.54 | The pole denominator satisfies $d_r^{c_r}\equiv(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$. | 🟡 [Equivalent to $u=2$](cyclotomic/compatibility/README.md#a-single-reduced-denominator) under the comparisons · 🔵 checked through $r=5$ |
+| C13.54 | The pole denominator satisfies $d_r^{c_r}\equiv(-2)^{k_r}\bmod3^{r+1}$ for unbounded $r$. | 🟡 [Equivalent to $u=2$](cyclotomic/compatibility/README.md#a-single-reduced-denominator) under the comparisons · 🔵 direct through $r=5$ · 🟠 [auxiliary comparison](cyclotomic/inert/README.md) through $r=7$ |
+
+## Chapter 13.16 · One-sided divisor reciprocity
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.55 | The weighted divisor $J$ is principal and the odd product is the inverse square of the pole evaluation $\Psi$. | 🟢 [Weil exchange](cyclotomic/pole/README.md#weil-exchange-with-just-the-pole-orbit) · 🔵 [sums through 243](cyclotomic/pole/weights.txt) |
+| C13.56 | Globally $\Psi^2=M_{B,W}^{k_r}$ modulo $m$th powers for the normalized rational point vector $W$ and the actual local exponent. | 🟠 [Tower and Bockstein argument](cyclotomic/pole/README.md) under the stated inputs |
+| C13.57 | An equivalent strict lift can have a split pole prime detecting the exponent at each level. Its own Artin action is trivial. | 🟢 [Joint Kummer and Chebotarev construction](cyclotomic/onesided/README.md) |
+| C13.58 | The two split symbols agree through 729 and the inert symbols through 2187, yielding $j_6=500$ and $j_7=958$. | 🔵 [Split](cyclotomic/onesided/replay.txt) · 🟣 [inert](cyclotomic/inert/replay.txt) · 🟠 interpretation via C13.56 |
+| C13.59 | Relative orders eventually triple unless $u=2$. Common torsion of unbounded order suffices for equality. | ✅ [26 Lean results](cyclotomic/poleformal/Pole.lean) given the arithmetic inputs |
+| C13.60 | The conditional success density satisfies $3^r\delta_r=3^{\min(r,v_3(u-2))}$. | 🟠 [Inert density argument](cyclotomic/inert/README.md#exact-density-of-successful-tests) · 🟡 unboundedness open |
 
 ## Operator and matrix study
 

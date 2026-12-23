@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.16 · One-sided divisor reciprocity
+
+All four worktrees started at fetched `0ff702ff3d9c44141d284bf26650112d2352547f`. The three independent commits were reviewed and replayed, then merged on `codex/vela-13-16`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-pole` · `4097cd7` | [Weil exchange and global specialization onto the rational point line](cyclotomic/pole/README.md) |
+| Vela | `codex/vela-onesided` · `e203b7f` | [Two split residue symbols through 729 and a pole prime construction](cyclotomic/onesided/README.md) |
+| Astra Lean | `codex/lean-13-16` · `a360b2b` | [Relative Artin order growth and common torsion criterion](cyclotomic/poleformal/README.md) |
+
+Coordinator `828b99f` [tested the pole action at inert primes](cyclotomic/inert/README.md) through 2187. The [full replay](cyclotomic/inert/README.md#reproduce) includes all three agent checks. The global descent and the interpretation as a local exponent use the stated arithmetic inputs outside Lean. The next challenge is to bound the success density from the actual residue products or to relate the remaining denominator factors to the exchanged function. The multiplier $u=2$ is still open.
+
 ## Chapter 13.15 · Corrected parent classes
 
 All four branches began at fetched `dba9095d9b0ac66b18387f2b5b94b87ba8572814`. The three parallel investigations were reviewed, replayed and merged on `codex/vela-13-15`.
