@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers four ternary digits of the signed quadratic coefficients for the rank-two curve $E_{34}$. The [exact modular symbols](research/cyclotomic/vela/README.md) and [standalone Lean certificate](research/cyclotomic/lean/README.md) have separate scopes.
+
 The [roadmap](research/ROADMAP.md) covers geometry, Frobenius, missing powers, arithmetic and topology. The [claim register](research/CONJECTURES.md) separates research arguments, finite checks and formal results. The current review concerns [two growth rates](research/frobenius/two-rates.md) and [rescaled 3-adic profiles](research/frobenius/profiles.md).
 
 The [silver and Frobenius comparison](research/arithmetic/operator-bridge.md) separates a common exponent action from an intrinsic [projective generation result](research/arithmetic/projective-blocks.md) for two legal ternary suffixes.
