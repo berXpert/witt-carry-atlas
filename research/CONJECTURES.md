@@ -55,7 +55,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.6 | On the specified $E_{34}$ lattice the signed regulator pair is $(3304,22269)\bmod59049$. | 🔵 [Bernardi and Frobenius](cyclotomic/heights/README.md) · 🟣 [Independent PARI check](cyclotomic/regulators/crosscheck.gp) |
 | C13.7 | Signed coefficients are $(47,69)\bmod243$ by finite layers and $(6608,44538)\bmod59049$ by overconvergent derivatives. | 🔵 [Two precision ranges](cyclotomic/regulators/results.txt) · 🟠 [Period, interpolation and derivative conventions](cyclotomic/regulators/README.md) |
 | C13.8 | For the supplied residues, $A^+R^- - A^-R^+\equiv0$ and the unique scalar in $A=cR$ is 2 modulo $3^{10}$. | ✅ [Finite integer theorem](cyclotomic/cancellation/Determinant.lean) · no proof of the inputs or exact 3-adic equality |
-| C13.9 | For these normalized signed series, the determinant vanishes in $\mathbb Z_3$. | 🟡 [Open beyond the tested precision](cyclotomic/cancellation/README.md) |
+
+## Chapter 13.8 · Descent and all-precision transport
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.9 | For the normalized signed series, the determinant vanishes in $\mathbb Z_3$. | 🟠 [Projective deduction](cyclotomic/precision/README.md#the-projective-argument) using Perrin-Riou, Kato, signed interpolation and the Bernardi height dictionary. The Bernardi identification on translated models is an external input. |
+| C13.10 | The 3-Selmer dimension is two and $\mathrm{Sha}[3^\infty]=0$. | 🟢 [Computer-assisted 3-descent](cyclotomic/selmer/README.md) with [certified field data](cyclotomic/selmer/replay.txt), independent of BSD |
+| C13.11 | $\mathrm{Sha}[2^\infty]=0$, $P,Q$ give a full basis modulo torsion and the least-period prefactor is 2. | 🟢 [2-descent, height bound and local calculation](cyclotomic/scalar/README.md) |
+| C13.12 | For coherent streams starting at $(2,0,1,0)$ cancellation at all levels is equivalent to $j\equiv C_n+2l\bmod3$ at each step. | ✅ [Integer recurrence and sharpness](cyclotomic/transport/Carry.lean), curve identification external |
+| C13.13 | A finite cancelling prefix, trace, augmentation and reflection force cancellation at later levels. | 🔴 [Synthetic perturbations](cyclotomic/precision/README.md#a-limitation-even-with-reflection-and-trace) preserving the stated data |
+| C13.14 | The signed scalar equals 2 in $\mathbb Z_3$. | 🟡 Exact value open · 🔵 [GP test modulo $3^{24}$](cyclotomic/precision/README.md#testing-the-scalar-further) · 🟠 [Conditional odd-square gap](cyclotomic/scalar/README.md#what-the-scalar-measures) |
 
 ## Operator and matrix study
 

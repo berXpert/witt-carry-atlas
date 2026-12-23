@@ -1,0 +1,29 @@
+strict form on (t,-l)/3 mod 9 6
+n carry next-minus-analytic next-minus-regulator
+1 0 2 1
+2 0 1 2
+3 10 2 2
+4 -11 0 1
+5 -11 0 1
+6 -11 1 0
+7 -399 2 1
+8 -2586 0 0
+9 0 2 1
+10 0 2 1
+11 0 1 2
+12 62353 0 1
+13 158182 0 1
+14 1752505 1 0
+15 -2561376 2 1
+16 -16910283 1 2
+17 -31728278 0 1
+18 -31728278 0 1
+19 355692211 2 2
+20 975256588 1 0
+21 0 2 1
+22 0 2 1
+23 -44785500123 2 1
+modulus 282429536481 scalar 2, first compatible odd square > 1 319065772306360321307521
+retained layers 2 first failing modulus 9
+retained layers 4 first failing modulus 27
+retained layers 6 first failing modulus 81

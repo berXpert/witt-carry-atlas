@@ -8,7 +8,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 13 · Elliptic curves
 
-[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic program](cyclotomic/README.md#research-program). The [13.6–13.7 regulator comparison](cyclotomic/regulators/README.md) gives signed determinant zero modulo $3^{10}$ with independent finite layers through $3^5$. The next question is how to bound the remaining arithmetic factor independently.
+[13.3 · Cyclotomic carries](cyclotomic/README.md) starts the [elliptic program](cyclotomic/README.md#research-program). The [13.6–13.7 regulator comparison](cyclotomic/regulators/README.md) gives signed determinant zero modulo $3^{10}$ with independent finite layers through $3^5$. [13.8](cyclotomic/precision/README.md) proves vanishing of the 2- and 3-primary parts of Sha by descent, analyzes the vector argument for cancellation, and tests the scalar 2 through 24 trits. The exact unit and other primary parts remain open.
 
 ## Five programs
 

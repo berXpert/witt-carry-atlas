@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.8 · Descent, common scalar and transport
+
+All four worktrees started from fetched `fbad094348bf6ee1baacd4371e45fe3d5f1919c1`. The three parallel commits were integrated on `codex/vela-13-8`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-three-selmer` · `625ccd5` | [3-descent](cyclotomic/selmer/README.md) using certified class group and local units |
+| Vela | `codex/vela-common-scalar` · `24dd7f6` | [Real and finite factors, 2-descent, basis and scalar ambiguity](cyclotomic/scalar/README.md) |
+| Astra Lean | `codex/lean-13-8` · `12dc342` | [Necessary and sufficient condition for coherent integer lifts](cyclotomic/transport/README.md) |
+
+The [integration study](cyclotomic/precision/README.md) checks the strict height, derives the projective comparison using external vector theorems, constructs synthetic rows defeating a carry-only inference and repeats the scalar check at 24 trits. Both primary subgroups vanish by descent. Vela reviewed the operator, signs, carry and perturbation. The integration note includes the growth argument identified in that review. The Bernardi identification remains external. Determining the exact common unit requires information beyond proportionality.
+
 ## Chapters 13.6–13.7 · Normalization and cancellation
 
 The parallel branches started from published `0327d326d7add22208b473fb2b0282d23d643a19`. The coordinator used `codex/vela-regulators` for [independent GP inputs, precision checks and comparison](cyclotomic/regulators/README.md).
@@ -14,7 +26,7 @@ The parallel branches started from published `0327d326d7add22208b473fb2b0282d23d
 | Astra Researcher | `codex/astra-heights` · `b3b8929` | [Arithmetic heights](cyclotomic/heights/README.md) without L-function inputs |
 | Astra Lean | `codex/lean-13-7` · `6979a0e` | [Determinant and scalar](cyclotomic/cancellation/README.md) on supplied finite inputs |
 
-The two signed pairs are proportional with scalar 2 modulo $3^{10}$ in the least-period convention. The exact symbol replay stops at $3^5$. Read the [controls and limitations](cyclotomic/regulators/README.md#what-the-comparison-can-detect) before using the scalar. For 13.8, seek independent arithmetic bounds without using the measured scalar as input.
+The two signed pairs are proportional with scalar 2 modulo $3^{10}$ in the least-period convention. The exact symbol replay stops at $3^5$. Read the [controls and limitations](cyclotomic/regulators/README.md#what-the-comparison-can-detect) before using the scalar. The independent descents in 13.8 address the primary parts at 2 and 3.
 
 ## Chapter 13.3 · Cyclotomic carries
 

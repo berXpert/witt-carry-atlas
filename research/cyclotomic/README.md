@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.8 result.** [Independent 3-descent](selmer/README.md) and [2-descent](scalar/README.md) give trivial 3- and 2-primary parts of Sha. [Signed cancellation](precision/README.md) follows under the stated vector and height identifications. [Lean](transport/README.md) proves the all-precision carry criterion for integer streams. The arithmetic prefactor is 2, and the numerical scalar agrees through 24 trits. Its exact value remains open.
+
 **13.6–13.7 result.** The [independent regulator comparison](regulators/README.md) gives $A\equiv2R\bmod 3^{10}$ with vanishing signed determinant at that precision. A second exact modular-symbol backend checked the first five trits. The ten-trit calculation uses overconvergent derivatives. The [Lean certificate](cancellation/README.md) treats the residues as inputs.
 
 **13.3 result.** For $y^2=x^3-1156x$ at $p=3$, the quadratic coefficients of the two signed series are **47 and 69 modulo 81**, in plus and minus order, with the conventions below. The plus coefficient is a 3-adic unit. The minus coefficient is divisible by 3 exactly once. One layer would have hidden that distinction.
@@ -80,7 +82,7 @@ $$
 | 13.3 | Cyclotomic carries | General extraction, precision bounds, two signed calculations and a standalone quadratic certificate here. |
 | 13.4–13.5 | Modular symbols and digit transport | [PARI replay](regulators/inputs.gp) matched 9,840 archived entries and extended to layers 9 and 10. |
 | 13.6–13.7 | Independent heights | [Heights](heights/README.md), [normalization](normalization/README.md) and [signed comparison](regulators/README.md) agree through ten trits. |
-| 13.8 | Common scalar | Bound the remaining arithmetic factor independently. The finite scalar alone cannot determine it. |
+| 13.8 | Common scalar | [Independent descents, signed carry criterion and common unit](precision/README.md). Audit the vector comparison and bound the remaining arithmetic factor. |
 | 13.9–13.10 | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.
@@ -89,4 +91,4 @@ $$
 sh research/cyclotomic/check.sh
 ```
 
-The three 13.3 investigations and their integration replay started from fetched `150b964d0c77206633adeeed0863145401716ccc`. See the [handoff](../HANDOFF.md) for ownership and commits for both cycles.
+The three 13.3 investigations and their integration replay started from fetched `150b964d0c77206633adeeed0863145401716ccc`. See the [handoff](../HANDOFF.md) for ownership and commits for all cycles.
