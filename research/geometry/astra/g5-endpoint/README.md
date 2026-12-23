@@ -48,6 +48,8 @@ The weights are $(-1,-1,-1,1,1,1)$ and the samples are $(-1,0,-1,0,1,-1)$. Their
 
 **Prediction from the prefix.** For every $M\ge6$, $5<J\le M$, the coefficient at $N$ vanishes when $H=5$. The first test is the pair $(6,5,6)$ at shift $43\,046\,721$. I did not compute these 40-digit final words. [The second prefix calculation](cross.py) verified every one of the 1,594,324 normalized coefficients through the largest sample using a signed double step and a separate raw update. The two calculations share the same 25- and 26-digit integer inputs and the weight-18 identity.
 
+**Subsequent check:** the [40-digit separate-coefficient replay](../vanishing-endpoints/README.md#separate-test-of-the-40-digit-pair) found both requested coefficients zero. This hybrid exact computation uses shorter integer ghosts plus shared raw row identities; it is not a full integer-ghost replay or a general proof of the endpoint law.
+
 ## Finite checks and dependencies
 
 [Scalar and row controls](checks.txt) · [Full placement log](results.txt) · [Precision proof](precision.md)
@@ -78,4 +80,4 @@ Here I used `--reference` with the [Vela replay](../../vela/two-run/README.md) r
 
 ## Open tests
 
-First target $(6,5,6)$ with a separate calculation of the endpoint alone. The current row driver stops at 17 pairs and the integer driver caps degree at 8,600,000. Raising the pair limit alone would leave the starting rows unavailable. For general $H$, a recurrence for the samples in (D) could determine which placements cancel without generating the full prefix. The five values above do not establish any periodicity.
+The original target $(6,5,6)$ has since received the [separate coefficient check](../vanishing-endpoints/README.md). The next new target $(7,6,7)$ remains an unverified 46-digit forecast; the original row driver does not cover it. The original row driver stopped at 17 pairs and the integer driver capped degree at 8,600,000. For general $H$, a recurrence for the samples in (D) could determine which placements cancel without generating the full prefix. The five values above do not establish any periodicity.

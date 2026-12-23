@@ -1,6 +1,6 @@
 # Arbitrarily deep binomial cancellation on every D1 ray
 
-**Research proof, awaiting independent review and Lean verification.** Base `d59c29b1382b631816a6e07f705669aae80b333f`. The [D1 theorem](../../../../lean/WittCarryAtlas/Ratios/Realization.lean) and the cited carry estimates are formalized. The deductions here, including the sign choices, are new arguments in this note. No priority claim is intended.
+**Original research note; updated verification status.** Base `d59c29b1382b631816a6e07f705669aae80b333f`. The [D1 theorem](../../../../lean/WittCarryAtlas/Ratios/Realization.lean), the [prescribed signed cancellation statement](../../../../lean/WittCarryAtlas/Binomial/Prescribed.lean), the [signed 8/7 families](../../../../lean/WittCarryAtlas/Binomial/Families.lean) and the [exact identity classification](../../../../lean/WittCarryAtlas/Binomial/Identity.lean) are formalized; see [milestones 12.1–12.4](../../../../lean/STATUS.md#milestone-123-results) for precise coverage and recorded build evidence. Other arguments and examples in this note retain their stated research/finite scope. No priority claim is intended.
 
 ## Statement
 
@@ -10,7 +10,7 @@ Use the [normalized experiment](../../../../lean/WittCarryAtlas/Witt/Experiment.
 $$
 be=ad,\qquad ad+H\ \le\ o(B^b-\lambda A^a)\ <\infty .
 $$
-In particular we can hold the polynomial, the sign and the reduced slope fixed while the *additional* order grows without bound. The scale of $(d,e)$ varies. This leaves the exact set of attainable excesses and its behavior at a prescribed scale open.
+In particular we can hold the binomial exponent pair $(a,b)$ and sign $\lambda$ fixed while varying the Witt word so the *absolute additional* order grows without bound. This does not imply unbounded relative excess $J/d$. The scale of $(d,e)$ varies. This leaves the exact set of attainable excesses and its behavior at a prescribed scale open.
 
 The main construction on $1<e/d<2$ appends `0ii0cc`, where $i,c$ independently equal $1$ or $-1$ (digit `2`). It multiplies both orders by 18. Up to a quantified cutoff it raises the two normalized units to the 18th power, so small excesses multiply by **9**. Sections 4–5 give other constructions at the endpoints and above two.
 
@@ -34,6 +34,8 @@ $$
 with the matching sign raised to $g$. This follows from Frobenius and the nonzero linear term of a power prime to three, as in the [common series note](../../../../ratios/common-series/common-series.md). For an even common factor only $+1$ can cancel. For an odd common factor either sign can be prescribed using the claim.
 
 ### Exact identity is exceptional
+
+Assume natural $a,b$ with $b>0$ and $\lambda\in\mathbb F_3^\times$. Without these restrictions, $a=b=0$, $\lambda=1$ is an identity on every word. See the [formal classification](../../../../lean/WittCarryAtlas/Binomial/Identity.lean).
 
 Let $n=|w|+1$, $D=(3^n-1)/2$, $E=3D+1$. The [top terms](../../../../lean/WittCarryAtlas/Witt/Nonvanishing.lean) have degrees $2D,2E$ and coefficients $-1$. By [reflection](../../../../geometry/three-points.md), $A,B$ are invariant under $t\mapsto-1-t$. Indeed $[1]+[t]-[1+t]=[1]+[t]+[-1-t]$ is invariant, and adding back $[1+t]$ inserts only coordinate zero after the fixed tail has been included. Thus the orders at $-1$ are $d,e$ too. In particular $d\le D$ and $e\le E$.
 

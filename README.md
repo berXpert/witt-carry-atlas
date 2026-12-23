@@ -14,11 +14,11 @@ The proof combines [block transformations](lean/STATUS.md#milestone-101-results)
 
 ### Prescribing cancellation
 
-For coprime $a\ge b>0$, fix either sign $\lambda$ and any $H>0$. [Lean proves](lean/WittCarryAtlas/Binomial/Prescribed.lean) that some nonempty word realizes $be=ad$ and
+For coprime integers $a\ge b>0$, fix either sign $\lambda\in\{1,-1\}\subset\mathbb F_3$ and any positive integer $H$. [Lean proves](lean/WittCarryAtlas/Binomial/Prescribed.lean) that some nonempty word realizes $be=ad$ and
 $$
 ad+H\le \operatorname{ord}_t(B^b-\lambda A^a)<\infty .
 $$
-The scale can grow. For example, [appending `011011` repeatedly](lean/WittCarryAtlas/Binomial/Families.lean) to `10220011` multiplies the orders by 18 and the extra cancellation by 9 at each step. [Exact identities](lean/WittCarryAtlas/Binomial/Identity.lean) occur only on the empty word.
+The scale can grow. For example, [appending `011011` repeatedly](lean/WittCarryAtlas/Binomial/Families.lean) to `10220011` gives $\operatorname{ord}_t(B^7+A^8)=504\cdot18^n+9^n$ after $n$ blocks. Both orders multiply by 18 and the absolute excess $J=\operatorname{ord}_t(B^7+A^8)-8d$ by 9 at each step; the relative excess $J/d=1/(63\cdot2^n)$ decreases. Replacing the last block with `011022` gives the corresponding minus family for $n\ge1$. Unbounded relative excess at a fixed slope remains open. [Exact identities](lean/WittCarryAtlas/Binomial/Identity.lean) $B^b=\lambda A^a$ for natural $a,b$ with $b>0$ and $\lambda\ne0$ occur exactly when $w=[]$, $a=4b$ and $\lambda=(-1)^b$.
 
 ## Try the first example
 
@@ -41,12 +41,12 @@ w=10220011 ('63', '72')
 
 ## The experiment
 
-Add the Teichmüller vector $[t]=(t,0,\ldots)$ to $(1,w,0)$ using ordinary $p$-typical Witt addition over $\mathbb F_p[t]$. Keep $t$ formal. Read the interior word $w$ from low to high coordinate index and keep leading zeros. Write $U(w)$ for the final coordinate of the sum. The two orders measure different changes.
+Add the Teichmüller vector $[t]=(t,0,\ldots)$ to $(1,w,0)$ using ordinary $p$-typical Witt addition over $\mathbb F_p[t]$. Keep $t$ formal. Read the interior word $w$ from low to high coordinate index and keep leading zeros. Write $U(w)$ for the final coordinate of the sum. Appending zero preserves the padded Witt vector but moves the readout one coordinate higher. The two orders measure different changes.
 
 | Quantity | What it measures |
 |---|---|
 | $d(w)=\operatorname{ord}_t U(w)$ | The first nonzero power of $t$ in the response |
-| $e(w)=\operatorname{ord}_t(U(w0)-U(w))$ | The first power affected by appending a zero |
+| $e(w)=\operatorname{ord}_t(U(w0)-U(w))$ | The first nonzero power in the difference between successive output coordinates of the same Witt sum |
 | $r(w)=e(w)/d(w)$ | The ratio of those two orders |
 
 For $p=3$ the two nonzero digits represent $b=1,-1$. With $A=U(w)$ and $B=U(w0)-A$, the next response is $B-bA^2$. If $e=2d$, one choice cancels the leading term. The next surviving coefficient can send two words with the same pair in different directions.
@@ -74,10 +74,10 @@ The atlas includes Lean proofs, research drafts and computational results. The t
 
 | Question | Current result | Evidence |
 |---|---|---|
-| How do primes differ? | For $p\ge5$, $d=2^k$ for $k$ nonzero interior digits. Binary order three occurs only at length three. | [Lean proof and coefficient counts](lean/STATUS.md#milestone-09-results) · [Argument](foundations/witt-response-proof.md) · [Binary proof and experiments](foundations/binary-witt-notes.md) |
+| How do primes differ? | For $p\ge5$, $d=2^k$ for $k$ nonzero interior digits. Binary order three occurs only for the normalized interior word `1` (full length-three inputs `110` and `111` in low-to-high coordinate order). | [Lean proof and coefficient counts](lean/STATUS.md#milestone-09-results) · [Argument](foundations/witt-response-proof.md) · [Binary proof and experiments](foundations/binary-witt-notes.md) |
 | When do terms cancel? | The run lengths and signs determine whether the predicted leading term survives. | [Run law](ternary/orders/run-law.md) · [Carry analysis](ternary/cancellation/cancellation.md) |
 | Are powers of three missing? | The calculations exclude $3,9,27,81,243,729$ as first orders at every word length. The general statement remains open. | [Classification and exclusions](ternary/pairs/witt-pair-classification.md) |
-| Which ratios can occur? | Every rational $r\ge1$, with a unit-ending witness below 3. | [Lean realization theorem](lean/STATUS.md#milestone-103-results) · [Construction](ratios/rational/rational-witt.md) |
+| Which ratios $r\ge1$ can occur? | Every rational $r\ge1$, with a unit-ending witness below 3. This is not a full spectrum classification; for example, `1022` has $r=12/13$. | [Lean realization theorem](lean/STATUS.md#milestone-103-results) · [Construction](ratios/rational/rational-witt.md) |
 | Which second orders occur? | All even integers from 4 and all odd integers from 15, with either second sign possible for each even order. | [Lean classification](lean/STATUS.md#milestone-083-results) |
 | At $3e=5d$, how often does the second order rise above $5d$ after two zeros? | Exactly half of safe unit-ending words at fixed length and orders, even with zero positions prescribed. | [Sign balance](lean/STATUS.md#milestone-084-results) |
 | Can the normalized discrepancy weight approach zero? | Yes. Starting at `110101102` each of eight six-digit returns halves it. After n blocks the weight is $1/(3\cdot2^n)$. | [Construction and counts](lean/STATUS.md#milestone-085-results) |
