@@ -1,0 +1,18 @@
+N 3 e 72 precision 144 cutoff 108
+power 3 base 0 defect 1 pivot 2 digit 1
+final candidates [1, 0, 2] j 1 square 1
+N 9 e 648 precision 1944 cutoff 1620
+power 3 base 0 defect 1 pivot 1 digit 2
+power 9 base 2 defect 2 pivot 1 digit 1
+final candidates [2, 0, 1] j 5 square 7
+N 27 e 5832 precision 23328 cutoff 20412
+power 3 base 0 defect 1 pivot 2 digit 1
+power 9 base 1 defect 1 pivot 2 digit 1
+power 27 base 4 defect 1 pivot 2 digit 1
+final candidates [1, 0, 2] j 13 square 16
+N 81 e 52488 precision 262440 cutoff 236196
+power 3 base 0 defect 1 pivot 1 digit 2
+power 9 base 2 defect 2 pivot 1 digit 1
+power 27 base 5 defect 2 pivot 1 digit 1
+power 81 base 14 defect 0 pivot 1 digit 0
+final candidates [0, 1, 2] j 14 square 43

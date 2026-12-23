@@ -8,6 +8,7 @@ if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("2", "3"):
     raise SystemExit("usage: python3 check.py /path/to/gp 2|3 (assertions required)")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "local"))
 import local as L
+L.configure(int(sys.argv[2]))
 from local import P, R, s, i, act, add, tr, cut
 
 N = L.N // 3

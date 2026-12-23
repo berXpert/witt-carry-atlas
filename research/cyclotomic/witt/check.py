@@ -9,7 +9,11 @@ from pathlib import Path
 
 base = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(base / "local"))
-import local as L  # also checks assertions and CLI arguments
+import local as L
+
+if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("1", "2", "3"):
+    raise SystemExit("usage: python3 check.py /path/to/gp 1|2|3 (assertions required)")
+L.configure(int(sys.argv[2]))
 
 e, n, N = L.e, L.n, L.N
 top = 3 * e // 2 - 1

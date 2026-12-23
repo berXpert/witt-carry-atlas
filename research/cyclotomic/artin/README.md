@@ -20,7 +20,7 @@ In particular $\pi$ and 5 belong to $B$. Galois permutes the translates over $K$
 
 By [Rubin's CM notes, §§7.1–7.4](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=27) $g^{12}=\Theta_{E,(5)}$ by the product over the nonzero 5-torsion in pairs. This is the Robert function convention up to a constant twelfth root of unity, see [Bley et al., §2.1](https://www.math.lmu.de/~bley/ImagSolRank2.pdf#page=4). We specify $g$ itself and verify its normalization, since using the twelfth power would lose a trit. Each $\eta_r$ is a global unit by applying Rubin's Theorem 7.4 to its twelfth power. At 3 the translates are regular units throughout the formal disc because the primitive 68-torsion reduces injectively and stays away from 5-torsion. Thus $\Lambda$ gives an integral invertible series there.
 
-Rubin's distribution identity (Proposition 7.6) applied to the twelfth power gives
+Rubin's distribution identity ([Theorem 7.6](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=30)) applied to the twelfth power gives
 $$
  \prod_{V\in E[3]}\Lambda(Z+V)=\Lambda([\pi]Z).
 $$
