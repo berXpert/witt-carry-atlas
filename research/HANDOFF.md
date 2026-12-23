@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.9 · The normalized unit and remaining primes
+
+All assignments started from fetched `090bb26da61645a82955aaa117df5be81a965ad0`. The three independent commits were merged on `codex/vela-13-9`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-sha-bounds` · `a932768` | [CM field bounds, 5-descent and conditional result at 17](cyclotomic/five/README.md) |
+| Vela | `codex/vela-exact-unit` · `19c4841` | [Exact finite layers, denominator heights and normalized elliptic unit](cyclotomic/unit/README.md) |
+| Astra Lean | `codex/lean-13-9` · `108fa5e` | [Rigidity under height bounds and arbitrary continuations](cyclotomic/rigidity/README.md) |
+
+The coordinator added the [independent moment lift and 27-trit replay](cyclotomic/independent/README.md) and [Fitting ideal argument through 1000](cyclotomic/primary/README.md). The other agents' computations did not depend on these. The exact value of the unit remains open. The next useful targets are the normalized elliptic-unit coefficient and an unconditional comparison at the bad prime 17.
+
 ## Chapter 13.8 · Descent, common scalar and transport
 
 All four worktrees started from fetched `fbad094348bf6ee1baacd4371e45fe3d5f1919c1`. The three parallel commits were integrated on `codex/vela-13-8`.

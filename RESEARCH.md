@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.9 · Independent unit and primary bounds](research/cyclotomic/independent/README.md) gives $u\equiv2\bmod3^{27}$ by moment lifting and a separate PARI run. [Exact Mazur–Tate moments](research/cyclotomic/primary/README.md) exclude every good prime through 1000 from Sha. At 17 see the [conditional and unconditional results](research/cyclotomic/five/README.md#the-ramified-prime-17). The exact unit remains open.
+
 [13.8 · Descent and signed cancellation](research/cyclotomic/precision/README.md) gives trivial 2- and 3-primary parts of Sha, a [formal carry criterion](research/cyclotomic/transport/README.md), and a projective comparison using vector leading terms. The common scalar agrees with 2 modulo $3^{24}$. Its exact value is open.
 
 The [roadmap](research/ROADMAP.md) covers geometry, Frobenius, missing powers, arithmetic and topology. The [claim register](research/CONJECTURES.md) separates research arguments, finite checks and formal results. The current review concerns [two growth rates](research/frobenius/two-rates.md) and [rescaled 3-adic profiles](research/frobenius/profiles.md).

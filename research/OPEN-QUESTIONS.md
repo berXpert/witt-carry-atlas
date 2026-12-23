@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.9
+
+1. Can the [normalized elliptic-unit coefficient](cyclotomic/unit/README.md#an-exact-target-for-the-unit) be calculated from rational points in the second augmentation quotient? Multiplication by an arbitrary unit preserves the characteristic ideal.
+2. Does the [quadratic character calculation for the good twist at 17](cyclotomic/primary/README.md) admit the needed Fitting inclusion and local comparison? The existing [conditional argument](cyclotomic/five/README.md#the-ramified-prime-17) uses Dedekind GRH.
+3. Can one control the [successive rational heights](cyclotomic/rigidity/README.md#rigidity-from-varying-approximations) or exclude larger primes globally? Finite prime exclusions alone leave all finite continuations possible.
+
 ## After the Frobenius review
 
 The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. The [signed correction](frobenius/next-coefficients.md) identifies the first linear error, and Astra's degree-54 seed removes the need for the larger seed to prove the leading law.
