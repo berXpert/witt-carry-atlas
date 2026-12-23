@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 13.13 · Inductive Artin lift
+
+All four branches started from fetched `a46de1d14c06f2a34e76f01c23368da5818e2d89`. Parallel commits were reviewed, replayed and merged on `codex/vela-13-13`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-unit-lift` · `9eaf88b` | [Distribution, power lift and cyclic norm descent](cyclotomic/distribution/README.md) |
+| Vela | `codex/vela-artin-carry` · `1280722` | [Witt pivot, transfer and full coordinate checks](cyclotomic/witt/README.md) |
+| Astra Lean | `codex/lean-13-13` · `03d68f5` | [Weighted derivative correction, induction and unrestricted abstract towers](cyclotomic/lifting/README.md) |
+
+The coordinator combined the two arithmetic arguments and extended the [direct computation through 81](cyclotomic/pivot/README.md) in `f6fd194`. The new exponent gives between-level carry 1 after 2 and 2. The finite tests use upper-field products. Evaluating the descended Hilbert 90 norm separately and relating it to the strict height at every level remain open.
+
 ## Chapter 13.12 · Direct Artin evaluation
 
 All four worktrees began at fetched `ad8625069fdb78314b89516a20814e008f89e357`. Three parallel heads were reviewed, replayed and merged on `codex/vela-13-12`.

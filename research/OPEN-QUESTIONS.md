@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.13
+
+1. Can the [lower-field norm coordinate](cyclotomic/pivot/README.md#a-single-coordinate-in-the-lower-field) be computed directly from the fixed Robert divisor? Evaluate the Hilbert 90 norm separately at the first lifts and compare with the existing upper-field tests.
+2. Can the [strict height on the two rational points](cyclotomic/divided/README.md) supply a reciprocity formula for this coordinate, including the quotient carried from the parent? The [required trit](cyclotomic/pivot/README.md#exact-target) would close the induction.
+3. Which extra normalization condition excludes the [arbitrary abstract row carries](cyclotomic/lifting/README.md) and the power rescaling of a norm-compatible family?
+
 ## After 13.12
 
 1. Can a distribution relation for the [projected Robert units](cyclotomic/local/README.md) and the functions of the rational point propagate the power test from $3^n$ to $3^{n+1}$? The unresolved digit is the new obstruction above the previous cutoff.

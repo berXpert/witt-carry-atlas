@@ -15,19 +15,21 @@ In particular a constant carry of 2 would give $-13+2\cdot27=41$. That exponent 
 
 ## The induction
 
-Take $N=3^n$, $n\ge1$, prime for the child, $[-3]T'=T$, $K=\mathbf Q_3(s(T))$ and $e=8N^2$. Use the [13.12 projection](../local/README.md#from-the-artin-functional-to-a-power-test), with $U$ the two-coset Robert product and $M$ the Miller quotient at the rational point. Start from $UM^j=y^N$ in $K$. The three independent parts are as follows.
+Write $N=3^n$ with $n\ge1$ and use primes for the child. Take $[-3]T'=T$, $K=\mathbf Q_3(s(T))$ and $e=8N^2$. Use the [13.12 projection](../local/README.md#from-the-artin-functional-to-a-power-test), with $U$ the two-coset Robert product and $M$ the Miller quotient at the rational point. Start from $UM^j=y^N$ in $K$. Three calculations contribute to the lift.
 
-1. [Distribution](../distribution/README.md) groups the nine translates using [Rubin, Theorem 7.6](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=30) and the [fixed twelfth root](../artin/README.md#the-unit). With centered weights and compatible point functions it gives $U'=U R^N$, $M'=M^{-1} F^N$. The factor $R$ records the three cyclotomic blocks of the fiber. The divisor of the point function accounts for the sign. Thus
+[Distribution](../distribution/README.md) groups the nine translates using [Rubin, Theorem 7.6](https://swc-math.github.io/notes/files/99RubinCM.pdf#page=30) and the [fixed twelfth root](../artin/README.md#the-unit). With centered weights and compatible point functions it gives $U'=U R^N$, $M'=M^{-1} F^N$. The factor $R$ records the three cyclotomic blocks of the fiber. The divisor of the point function accounts for the sign. Thus
 $$
  U'(M')^{-j+Nd}=(y R F^{-j}(M')^d)^N .
 $$
-2. [Witt coordinates](../witt/README.md) give a top row $\ell_n$ on principal units modulo cubes at depth $3e/2-1$. The Miller class is supported just on that row, with coefficient $(-1)^n$. The argument proves this for every $n$ by explicit cube removals. Existence of the child exponent from the projection forces $y R F^{-j}$ modulo cubes onto the line of $M'$. Hence the unique lift is
+
+[Witt coordinates](../witt/README.md) give a top row $\ell_n$ on principal units modulo cubes at depth $3e/2-1$. The Miller class is supported just on that row, with coefficient $(-1)^n$. The argument proves this for every $n$ by explicit cube removals. Existence of the child exponent from the projection forces $y R F^{-j}$ modulo cubes onto the line of $M'$. Hence the unique lift is
 $$
  \boxed{j'=-j+Nd\bmod 3N,\qquad
  d=(-1)^n\left(\sum_m\kappa_n(m)w_m(y)+\ell_{n+1}(R)-j\ell_{n+1}(F)\right)\bmod3.}
 $$
-Here $\kappa_n$ is the [divisor sum](../witt/README.md#which-lower-rows-feed-the-next-pivot). The sum is over $1\le m<3e/2$ prime to 3. The Witt note calls $R,F$ there $C,H$. Dropping $R$ makes all three candidates fail for each of the first two lifts. Even the transfer of $y$ alone uses more than the previous top row.
-3. [Lean](../lifting/README.md) verifies the three-block derivative arithmetic and a conditional induction through all levels. For integer rows $z$ and $y_{\rm row}$, a fiber sum $z_i+Nr_i$ contributes a correction $D_N(r)$ to the derivative carry. Exact fiber sums and fixed augmentation still allow any sequence of derivative carries in abstract rows. Lean takes the projection and calibration as external inputs.
+Here $\kappa_n$ is the [divisor sum](../witt/README.md#which-lower-rows-feed-the-next-pivot). The sum is over $1\le m<3e/2$ prime to 3. The Witt note denotes $R,F$ by $C,H$, respectively. Dropping $R$ makes all three candidates fail for each of the first two lifts. Even the transfer of $y$ alone uses more than the previous top row.
+
+[Lean](../lifting/README.md) verifies the three-block derivative arithmetic and a conditional induction through all levels. For integer rows $z$ and $y_{\rm row}$, a fiber sum $z_i+Nr_i$ contributes a correction $D_N(r)$ to the derivative carry. Exact fiber sums and fixed augmentation still allow any sequence of derivative carries in abstract rows. Lean takes the projection and calibration as external inputs.
 
 ### A single coordinate in the lower field
 

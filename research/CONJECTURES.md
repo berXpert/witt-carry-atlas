@@ -107,7 +107,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.33 | Direct Artin squares are $1,7,16$ modulo $3,9,27$, agreeing with the regulator. | 🔵 [Local power replay](cyclotomic/local/replay.txt) · 🟣 [Independent unit coefficients and odd trace](cyclotomic/artin/replay.txt) |
 | C13.34 | $E_1,E_{58}$ supply a basis after division of the normalized difference by $T$. | 🟢 [Local basis and determinant argument](cyclotomic/norm/README.md) · 🔵 norm comparison via interpolation modulo 81 |
 | C13.35 | Two sparse rows suffice for the derivative square test modulo cyclic second differences. | ✅ [21 Lean results](cyclotomic/derivative/Artin.lean) given the arithmetic inputs |
-| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified only for $n=1,2,3$ |
+| C13.36 | At unbounded levels one of the two prescribed local units is a $3^n$-th power. | 🟡 [Equivalent to C13.30](cyclotomic/local/README.md#what-would-finish-the-proof) under the comparisons, verified through $n=4$ in [13.13](cyclotomic/pivot/README.md) |
+
+## Chapter 13.13 · Inductive Artin lift
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.37 | The lift $j'=-j+3^nd$ reduces to a cube test with the top Robert block and admits cyclic norm descent. | 🟢 [Distribution and descent](cyclotomic/distribution/README.md) using C13.32 · 🔵 two upper-field lifts with negative controls |
+| C13.38 | The top Miller coordinate modulo cubes is $(-1)^n$ and all other rows vanish modulo cubes. A divisor sum transfers the lower coordinates. | 🟢 [Witt proof](cyclotomic/witt/README.md) · 🔵 720 transfer checks |
+| C13.39 | The derivative lift has a representative correction. Exact abstract fiber sums and augmentation alone allow arbitrary carry sequences. | ✅ [18 Lean results](cyclotomic/lifting/Lift.lean) with signed arithmetic identification outside Lean |
+| C13.40 | The fourth exponent is 14 and its normalized square is 43 modulo 81. | 🔵 [Direct computation](cyclotomic/pivot/replay.txt) · [height comparison](cyclotomic/pivot/comparison.txt) |
+| C13.41 | For the fixed unit the [lower-field coordinate](cyclotomic/pivot/README.md#exact-target) equals the prescribed height trit at every successful parent. | 🟡 Equivalent to C13.36 under the projection, height and sign inputs |
 
 ## Operator and matrix study
 
