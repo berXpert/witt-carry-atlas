@@ -1,0 +1,5 @@
+Smoothing through degree 143 modulo 9
+N 3 k 2 j 1
+N 9 k 7 j 5
+N 27 k 2 j 13
+N 81 k 25 j 14
