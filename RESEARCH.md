@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.16 · One-sided reciprocity](research/cyclotomic/inert/README.md) gives a [global power identity](research/cyclotomic/pole/README.md) and tests the predicted Artin multiplier at split and inert primes through 729 and 2187 respectively. A density formula quantifies the evidence needed to force equality at unbounded precision. That equality remains open.
+
 [13.15 · Corrected parent classes](research/cyclotomic/compatibility/README.md) independently recovers $229\bmod243$ from the Robert product and from an odd quotient of degree 512. The same quotient evaluated at a strict rational point gives a single denominator to compare with the torsion exponent. The uniform comparison is open.
 
 [13.14 · Descended norm and strict height](research/cyclotomic/inverse/README.md) evaluates the Hilbert 90 norm by two routes, with agreement across all rows of the three height predictions through modulus 81. Norm compatibility determines the first nonzero depth at every level. The final height digit remains open in general.

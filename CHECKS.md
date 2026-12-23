@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 13.16 · One-sided divisor reciprocity
+
+Run `sh research/cyclotomic/inert/check.sh "$(command -v gp)"` with Python 3.10+, `python-flint==0.9.0`, PARI/GP 2.19.1, C++17 with unsigned 128-bit integers and the pinned Lean toolchain. Set `FLINT_PYTHON` and `CXX` if needed. This checks both auxiliary prime calculations through 729, the divisor sums through 243 and 26 Lean results. Append `--full` to include the inert calculation through 2187. The [scope and reproduction notes](research/cyclotomic/inert/README.md#reproduce) distinguish the residue checks from the global comparison.
+
 ## Chapter 13.15 · Corrected parent classes
 
 Run `sh research/cyclotomic/compatibility/check.sh "$(command -v gp)"` with Python 3.10+, PARI/GP 2.19.1, `python-flint==0.9.0` and the pinned Lean toolchain. Use `FLINT_PYTHON` for the interpreter containing python-flint. This recomputes the rational tests, checks the Lean results and compares the saved field outputs through 243. Append `--fields` to regenerate the two local exponent sequences and compare all 52488 rows at the fourth parent. Use `--full` instead to also compare the truncated Robert calculation with the full series. See the [precision proof](research/cyclotomic/compatibility/precision.md) and [scope](research/cyclotomic/compatibility/README.md#reproduce).
