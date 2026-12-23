@@ -1,0 +1,12 @@
+Nine-preimage polynomial identity verified over Z.
+Cubic Hilbert input, index 3, inverse class order 1.
+Smith models 3 inverse orders [1]
+Smith models 9 inverse orders [3, 1]
+Smith models 27 inverse orders [9, 3, 1]
+Smith models 81 inverse orders [27, 9, 3, 1]
+Orbit models 3 cases 3
+Orbit models 9 cases 5
+Orbit models 27 cases 5
+Orbit models 81 cases 11
+Orbit models 243 cases 11
+Orbit models 729 cases 29

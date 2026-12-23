@@ -1,0 +1,9 @@
+actual 3 p 251 terms 72 trace (3, 0)
+model 3 pairs 9 nonzero 3 norm-one 3
+actual 9 p 10691 terms 648 trace (9, 0)
+model 9 pairs 81 nonzero 9 norm-one 9
+actual 27 p 135431 terms 5832 trace (27, 0)
+model 27 pairs 729 nonzero 63 norm-one 9
+model 81 pairs 6561 nonzero 549 norm-one 9
+model 243 pairs 243 nonzero 27 norm-one 0
+model 729 pairs 729 nonzero 81 norm-one 0

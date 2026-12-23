@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 13.19
+
+1. Can the actual Robert divisor and rational pole action give an [integral convolution expressing the inverse class](cyclotomic/character/README.md#exact-order-of-the-inverse-class)? Inverting the point leaves its norm index unchanged. The required symmetry reverses that index.
+2. Can one prove unbounded [normalized second moments](cyclotomic/character/README.md#a-second-moment-without-the-local-comparison) on the full image, or [joint nonvanishing](cyclotomic/directionsums/README.md) on more than a third of detecting primes at unbounded levels? The two averages have different sampling conditions.
+3. Can the [compatible annihilator criterion](cyclotomic/annihilator/README.md) be realized by sufficiently small primitive annihilators with a nonzero limiting measure? The Hilbert symbol measure is nonzero. No proof that its coefficients annihilate the primitive residues is known.
+
 ## After 13.18
 
 1. Can one prove that the [infinite discrepancy character](cyclotomic/ninth/README.md#passing-to-the-infinite-tower-loses-no-order) vanishes on the strict division field using the Robert function itself? The [comparison family](cyclotomic/rootdegree/README.md#a-discriminant-criterion-and-its-limitation) matches the first nine levels but has linear growth.
