@@ -1,0 +1,4 @@
+Independent series agree through degree 107 mod 3
+modulus 3 Artin square 1 regulator target 1 auxiliary dual square 1
+modulus 9 Artin square 7 regulator target 7 auxiliary dual square 1
+modulus 27 Artin square 16 regulator target 16 auxiliary dual square 19
