@@ -87,6 +87,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.23 | The real quotient differs from 1 by less than $10^{-30}$. | 🟢 [Interval argument](cyclotomic/global/README.md) using the stated newform and basis inputs |
 | C13.24 | A common rational realization with denominator at most $3^{27}10^{30}$ forces $u=2$. | ✅ [Integer implication and sharpness](cyclotomic/global/Diagonal.lean) · 🟠 [Application and algebraic criterion](cyclotomic/global/README.md) pending common realization and height bound |
 
+## Chapter 13.11 · The divided pairing
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.25 | The combined odd and even lift gives $\widetilde C(S)=e(S)(A^++3A^-)/2$. The regulator predicts $H(J,S)$ without a Frobenius correction. | 🟢 [Trace and reciprocity argument](cyclotomic/divided/README.md) · equality to the prediction remains open |
+| C13.26 | For the height-normalized Kato derivative $K$, $C^+(S)=G(S,K)$ and $H(S,K)=\lambda\widetilde C(S)$. | 🟠 [Root comparison](cyclotomic/numerators/README.md#one-vector-in-all-three-calculations) using the [stated BKS, height and reciprocity identifications](cyclotomic/reciprocity/README.md) |
+| C13.27 | Primitive null relations for the bordered height matrix at unbounded precisions force $u=2$ under the given unit, sign and coherence inputs. | ✅ [18 Lean results](cyclotomic/orientation/Orientation.lean) · analytic inputs and existence of the relations outside Lean |
+| C13.28 | The rational numerator expression $V_t$ needs exactly $2\cdot3^{2t+2}$ as correction modulo $3^{2t+3}$ for $16\det H/\lambda^2$. | 🟢 [Triplication and height argument](cyclotomic/numerators/README.md#a-rational-coordinate-formula-and-its-next-digit) |
+| C13.29 | $A\equiv2R$ and $u\equiv2\bmod3^{54}$. | 🔵 [Moment lift and point prediction](cyclotomic/numerators/README.md#reproduce) · 🟣 [PARI/GP at two precisions](cyclotomic/numerators/crosscheck.gp) |
+| C13.30 | $G(K,K)=16dm$, equivalently $u=2$ under the comparisons and known first trit. | 🟡 [Open norm identity](cyclotomic/numerators/README.md) · [local Artin formulation](cyclotomic/reciprocity/README.md#what-remains-to-prove) |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |

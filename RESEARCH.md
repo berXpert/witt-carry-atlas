@@ -6,6 +6,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
+[13.11 · Divided pairing and 54 trits](research/cyclotomic/numerators/README.md) connects the rational-point regulator, the normalized Kato derivative and a bordered height matrix. Two analytic backends agree with the point prediction modulo $3^{54}$. The missing exact comparison is a height identity for the derivative.
+
 [13.10 · Rational points, 17 and a global bound](research/cyclotomic/comparison/README.md) removes GRH at 17 by two methods. The divided pairing agrees with the point prediction through seven freshly computed trits and 27 using archived inputs. The [real interval and arithmetic criteria](research/cyclotomic/global/README.md) isolate the missing common algebraic realization and size bound.
 
 [13.9 · Independent unit and primary bounds](research/cyclotomic/independent/README.md) gives $u\equiv2\bmod3^{27}$ by moment lifting and a separate PARI run. [Exact Mazur–Tate moments](research/cyclotomic/primary/README.md) exclude every good prime through 1000 from Sha. At 17 see the [conditional and unconditional results](research/cyclotomic/five/README.md#the-ramified-prime-17). The exact unit remains open.
