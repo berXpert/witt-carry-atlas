@@ -1,0 +1,19 @@
+N 3 e 72 top 107 cutoff 108
+M rows 1 M top [-1]
+U rows 1 U top [1] j 1
+unsigned choice 2
+signed target 1 last digits (-1,0,+1) [1, 0, -1]
+N 9 e 648 top 971 cutoff 1620
+two removals 969 971
+transfer rows 72 nonzero {11: -1, 107: 1}
+M rows 9 M top [1, -1]
+U rows 9 U top [1, 0] j 5
+unsigned choice 5
+signed target 5 last digits (-1,0,+1) [-1, 0, 1]
+N 27 e 5832 top 8747 cutoff 20412
+two removals 8745 8747
+transfer rows 648 nonzero {5: 1, 7: -1, 11: -1, 35: 1, 107: -1, 971: 1}
+M rows 72 M top [-1, 1, 1]
+U rows 72 U top [1, 0, -1] j 13
+unsigned choice 14
+signed target 13 last digits (-1,0,+1) [1, 0, -1]
