@@ -30,7 +30,7 @@ No alternating sign is needed at one level. Restrict $\operatorname{Cor}_{\mathb
 $$
  (\gamma-1)DZ=\operatorname{res}\operatorname{Cor}Z-m Z=0 .
 $$
-Thus $DZ$ descends to $\mathbf Q$ by inflation–restriction, since $E[m](\mathbf Q_r)=0$ by the scalar $-1$. Its descent is unramified outside the same set since the layer is unramified elsewhere. By the global argument it too is a point class. Consequently the two weighted residue tests at that place determine a **global** relation
+Thus $DZ$ descends to $\mathbf Q$ by inflation–restriction, since $E[m]^{G_{\mathbf Q_r}}=0$ by the scalar $-1$. Its descent is unramified outside the same set since the layer is unramified elsewhere. By the global argument it too is a point class. Consequently the two weighted residue tests at that place determine a **global** relation
 $$
  U_T M_{B,P}^{A}M_{B,Q}^{C}=1\quad\bmod L^{\times m}
 $$

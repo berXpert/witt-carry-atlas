@@ -70,9 +70,9 @@ For the first choice put $E=e_0+j$ and let $\ell_r$ be defined by $(-2)^{\ell_r}
 ### A compatible sequence of concentrating valuations
 
 The required multiplicities, modulo $m$, come from a single 3-adic unit. In the [strict height notation](../pole/README.md#global-direction-and-normalization) put $D=H(Q-tP,Q-tP)$ with $H$ the Bernardi height divided by three. Then
-$
+$$
  \boxed{\qquad E\equiv E_\infty=\frac{3072D}{\log_3 q}\pmod m .\qquad}
-$
+$$
 Indeed the [strict numerator formula](../triplication/README.md#one-numerator-for-the-height) yields $4^B\equiv X_2^{2720x}\bmod N$ with $B=10880xD/\lambda$ and $\lambda=\log_3(4)/3$. Taking logarithms gives $\log_3 X_2\equiv12D\bmod N$. Monicity gives $\log_3 d(Z)\equiv256\log_3 X_2\bmod N$ for the basic lift, and the same logarithm for each allowed lift by invariance of $A$ and $3\nmid c$. As $v_3(\log_3 q)=1$, division loses exactly one trit. Thus this gives an explicit sequence of target **valuations**, requiring no factorization. It uses only rational height data.
 
 ## Two actual poles in one test
