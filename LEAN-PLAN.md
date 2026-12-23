@@ -169,6 +169,12 @@ Requires the relevant carry and zero-gap rules. Read ratios/pairs/ratio-pairs.md
 
 Optional application of step 1. The [common series](ratios/common-series/common-series.md) and [period law](ratios/common-series/period.md) give a proposed signed comparison for the E and F families from 121. The abstract shift argument can be separated from the two weighted polynomial identities and the seed certificates. This research is independent of the rational descent and finite covering certificate.
 
+## 11 · Geometry
+
+**[11.1 complete](lean/STATUS.md#milestone-111-results).** The [odd-prime reflection theorem](lean/WittCarryAtlas/Geometry/Reflection.lean) holds for every commutative coefficient ring and every Witt input $x$. At every positive coordinate the two perturbations $t$ and $-x_0-t$ give equal outputs. For normalized words this fixes both readouts and the whole difference row under $X\mapsto-1-X$. At reflected centers the coefficient of local degree $i$ changes by $(-1)^i$. The orders agree even for the zero polynomial.
+
+The [boundary checks](lean/WittCarryAtlas/Examples/Reflection.lean) show why both hypotheses matter. Reflection does not compare the fixed point with the orbit of zero. [11.2](research/ROADMAP.md#proposed-chapter-11) still needs the centered multiplicity calculation. The remaining geometric topics and 08.8 stay separate.
+
 ## 12 · Signed binomial cancellation
 
 **Milestone 12 is complete.** Chapter 11 retains its [research numbering](research/ROADMAP.md#proposed-chapter-11). The [binomial note](research/arithmetic/astra/binomial/README.md) at `e4187e8` supplied the research argument. The original assignments below record the proof obligations and checks.

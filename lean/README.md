@@ -117,6 +117,8 @@ proves that iterating E₁ at 28/15 gives distinct words of that ratio.
 
 ## Signed binomial cancellation
 
+[11.1](WittCarryAtlas/Geometry/Reflection.lean) proves odd-prime reflection for positive Witt coordinates, both readouts and the full difference row. `Geometry.orderAt a f` is the trailing degree of the Taylor polynomial at a, with infinity allowed. [Boundary checks](WittCarryAtlas/Examples/Reflection.lean) cover the binary and coordinate-zero exclusions.
+
 After D1, [12.1](WittCarryAtlas/Binomial/Precision.lean) controls common powers and [12.2](WittCarryAtlas/Binomial/Iterate.lean) iterates signed six-digit returns. The public [12.3 theorem](WittCarryAtlas/Binomial/Prescribed.lean) is `WittCarryAtlas.Binomial.prescribed_orders`. Its stronger form `prescribed_sign` also accepts a minimum first order. Independently, [12.4](WittCarryAtlas/Binomial/Identity.lean) proves `identity_iff` for arbitrary natural first exponent, positive second exponent and a nonzero sign. See the [verification record](STATUS.md#milestone-123-results) for the hypotheses and exact signatures.
 
 ## Build and audit
