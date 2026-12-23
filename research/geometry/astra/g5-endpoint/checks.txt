@@ -1,0 +1,8 @@
+Inclusive scalar coefficients 61220
+Unrolled endpoint residuals 240
+Transitions at j 3 sign patterns 16
+Transitions at j 4 sign patterns 32
+Transitions at j 5 sign patterns 64
+Raw coordinate positions 185984
+H=5 prefix compared by two methods through 1594323
+degrees [1594323, 531441, 177147, 59049, 19683, 6561] P factors [2, 2, 2, 1, 1, 1] T coefficients [2, 0, 2, 0, 1, 2] net 0
