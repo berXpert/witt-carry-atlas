@@ -9,7 +9,10 @@
 using namespace std;
 using U = uint64_t;
 using V = __uint128_t;
-#ifdef LEVEL_NINE
+#if defined(LEVEL_TEN)
+constexpr U p = 2133912762001ULL, i = 1600433065751ULL, limit = 59049;
+constexpr int jobs = 8;
+#elif defined(LEVEL_NINE)
 constexpr U p = 27894039013ULL, i = 27893802818ULL, limit = 19683;
 constexpr int jobs = 8;
 #else
@@ -18,8 +21,11 @@ constexpr int jobs = 4;
 #endif
 constexpr U r64 = (V(1) << 64) % p;
 
+// A block sums at most 17 products below p^2. This also covers
+// single products with unreduced operands (each below 3p).
+constexpr V blockBound = V(17)*p*p;
+static_assert((blockBound >> 64)*r64 + p < (V(1)<<64));
 U reduce87(V z) {
-    // z < 2^87, p < 2^35, so second sum fits in 64 bits.
     return (U(z) % p + U(z >> 64) * r64) % p;
 }
 U mul(U a,U b) { return reduce87(V(a)*b); }
