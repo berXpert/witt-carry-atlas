@@ -91,7 +91,7 @@ For $N=81$ the [full prediction](norm4.json) has 14380 nonzero rows starting at 
 | 67 | 2 |
 | 148 | 1 |
 
-The prediction contains no child Robert unit and needs an independent computation of the norm or child exponent. Only one new trit is at issue.
+The prediction uses no child Robert unit. The [independent child calculation](../compatibility/README.md) now agrees in every row. Only one new trit is at issue.
 
 ## Reproduce
 
