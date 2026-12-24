@@ -2,7 +2,7 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
-**14.9.7–9 · Proposed work.** [Review the single-curve bounds](../manuscript/prior-work.md), [test local specialization](../manuscript/specialization.md) and [measure excess over the forced degrees](../ROADMAP.md).
+**14.9.7–9 · Single-curve bounds, local rank and excess.** The [audit](boundsreview/README.md) gives an exact algebraic excess formula. The [local refinement](localrank/README.md) preserves rational rank two for prescribed multiplicative primes. The [analytic test](lowered/README.md) uses residual symbols at lower level, including a rank-two example at conductor 6838. [Four additional Hesse witnesses](excess/README.md) illustrate the range of excesses. Bounded excess along an infinite exact-rank-two sequence remains open.
 
 **14.9.6 · Unbounded finite degrees at rational rank two.** [Nonvanishing on both signs](nonvanish/README.md) completes the earlier lower bound. The [manuscript](../manuscript/README.md) includes the signed Selmer comparison and prior work. [A second Hesse construction](hessepair/README.md) realizes equal degrees up to 109418989134999143610 in seven examples.
 

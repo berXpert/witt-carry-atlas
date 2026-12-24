@@ -4,7 +4,7 @@
 
 The source revision for the original evidence is `9fba8c5a6219760303123c3d2a2ce391f744de02`, the fetched base of `codex/vela-13bc`. This edition merges the earlier draft `56f43d5` with the arithmetic manuscript on main. New claims C13.92–95 belong to this edition. See the [current claim register](../CONJECTURES.md) for their evidence. The [earlier register](https://github.com/berXpert/witt-carry-atlas/blob/9fba8c5a6219760303123c3d2a2ce391f744de02/research/CONJECTURES.md) records the preceding 150 claims. The [handoff](../HANDOFF.md) records individual branches and reviews. Later results should be dated and assigned new claims before this snapshot is advanced.
 
-The [literature comparison](prior-work.md) revises attribution within this inventory. The [model identifications and proposed specialization test](specialization.md) separate exact substitutions from an open refinement. Run `python3 research/manuscript/models.py` to check the substitutions on seven Hesse rows, eleven prime triples and additional scaling and local examples. This adds no rank or Selmer certificate.
+The 14.9.7–9 revision starts from `f27e13dd830b8142d7ea38a6f8234d732b185cb8` and adds C14.60–70 to the 154-claim edition. The [literature comparison](prior-work.md) revises attribution within this inventory. The [model identifications](specialization.md) and [local rank argument](../signed/localrank/README.md) separate the substitutions from the specialization proof. Run `python3 research/manuscript/models.py` to check the substitutions on seven Hesse rows, eleven prime triples and additional scaling and local examples. This adds no rank or Selmer certificate.
 
 ## Statement index
 
@@ -43,6 +43,10 @@ Each range assigns a group of claims to its main discussion or supporting append
 | 14E | C14.51–53 | [Single-curve bound, family and finite witness](../signed/fixedrank/README.md), [prime lemma](../signed/fixedrank/primes.md). The rank model is Zywina's. The weak Fitting step uses surjectivity. |
 | 14E | C14.55–58 | [Theorem A and signed Selmer comparison](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups), [seven prime pairs](../signed/hessepair/README.md). He–Yan supplies finiteness. The separate prime-pair infinitude claim is conditional. |
 | 14D | C14.59 | [Cubic specialization](../signed/sha97/README.md). The full group calculation uses the stated lattice input. |
+| 14E–F | C14.60–62 | [Selmer audit](../signed/boundsreview/README.md). The signed upper comparison needs the stated image and analytic inputs. |
+| 14E–F | C14.63–64 | [Local specialization](../signed/localrank/README.md) and [prime-triple review](../signed/localrank/triples.md). |
+| 14F | C14.65–66 | [Level lowering and excess](../signed/lowered/README.md). The finite replay covers conductor 6838. |
+| 14F | C14.67–70 | [Sharpness, parity, generic rank and the open sequence](../signed/excess/README.md). Rank retention for the forced shifts remains open. |
 
 ## Reproducing the draft
 

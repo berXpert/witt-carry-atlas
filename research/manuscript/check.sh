@@ -8,6 +8,10 @@ case ${2:-} in
   *) echo "usage: sh $0 /path/to/gp [--full]" >&2; exit 1 ;;
 esac
 sh research/signed/fixedrank/check.sh "$gp"
+sh research/signed/boundsreview/check.sh "$gp"
+sh research/signed/localrank/check.sh "$gp"
+sh research/signed/lowered/check.sh "$gp"
+sh research/signed/excess/check.sh "$gp"
 sh research/signed/nonvanish/check.sh
 sh research/signed/hessepair/check.sh "$gp"
 sh research/signed/earlylayers/check.sh "$gp"

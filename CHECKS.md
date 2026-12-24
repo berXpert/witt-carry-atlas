@@ -10,6 +10,17 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
+The combined driver includes the [14.9.7 audit](research/signed/boundsreview/README.md), [14.9.8 specialization](research/signed/localrank/README.md), [14.9.9 ledger](research/signed/excess/README.md) and [lowered-level symbol](research/signed/lowered/README.md). For just these four checks, run
+
+~~~sh
+set -eu
+for part in boundsreview localrank excess lowered; do
+  sh "research/signed/$part/check.sh" "$(command -v gp)"
+done
+~~~
+
+These checks cover six residual Frobenius lifts, 14,742 block partitions, four specializations with two marked primes, 18 exact Hesse rows, 11 prime-triple bounds, six quadratic base changes and the comparison of levels 526 and 6838. The manuscript index now includes 165 claims, including open questions.
+
 Run `sh research/manuscript/check.sh "$(command -v gp)" --full` with PARI/GP 2.19.1, Python 3.10+ with `python-flint==0.9.0` and [Lean 4.30.0 with pinned Mathlib](research/cyclotomic/interpolationformal/README.md#replay). Use `FLINT_PYTHON` for the Python executable with FLINT and `LEAN_PROJECT` for an absolute populated Lean project if separate. Allow a 1024M GP stack.
 
 This [manuscript replay](research/manuscript/README.md) checks the prime-triple examples, 320 Hecke cases and two cusp pairs, seven Hesse specializations, early dimensions, stable-rank certificates, [cubic values](research/signed/sha97/README.md) and the [13B–C checks](research/manuscript/evidence.md#verification-of-13bc). The latter replay 58,621 precision cases, 1,092 paired symbols by direct Fourier expansion and the five Lean modules with 115 named axiom reports plus 347 declaration checks. Omitting `--full` reuses the two cubic Fourier records. Both modes use the earlier rank data, which the previous full cycle below regenerates. The sieve, Iwasawa and global duality proofs require mathematical review.

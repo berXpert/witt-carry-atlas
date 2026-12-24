@@ -4,6 +4,19 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.9.7–9 · Local conditions and signed excess
+
+The integrated revision `f27e13dd830b8142d7ea38a6f8234d732b185cb8` was published and fetched before creating four fresh worktrees. Vela reviewed the three parallel heads in `codex/vela-signed-audit`.
+
+| Assignment | Branch and result | Evidence |
+|---|---|---|
+| Astra Researcher · 14.9.7 | `codex/astra-bounds-review` · `a48e6ea` | [C14.51 and C14.57 audit, Tamagawa correction, finite tests](signed/boundsreview/README.md) |
+| Vela Researcher · 14.9.8 | `codex/vela-local-rank` · `721a9ce` | [Local specialization over the rationals](signed/localrank/README.md) and [independent triple review](signed/localrank/triples.md) |
+| Astra Researcher · 14.9.9 | `codex/astra-excess` · `73fa222` | [29-row ledger, parity and generic Hesse rank](signed/excess/README.md) |
+| Vela coordinator | `codex/vela-signed-audit` · `083eec5` | [Residual analytic excess and the conductor-6838 example](signed/lowered/README.md) |
+
+The [manuscript](manuscript/README.md) leads with the local specialization and level-lowering proof of A. The [combined full replay](../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation) passed all four new checks, 165 claim mappings, 94 vector comparisons, 115 Lean axiom reports and 347 declaration checks. C14.60–70 distinguish the arithmetic arguments and the unresolved infinite sequence from finite computations. No Lean files changed. The proofs require external review and no priority claim is made.
+
 ## Theorem A · Literature review and revised research program
 
 Vela started `codex/vela-theorem-a-context` at fetched `cddb7777d2e5485c39e2c8236bf4fbc05bc3c671`. Revision `ec1db7f` places simultaneous analytic growth at exact rank two first. The [comparison](manuscript/prior-work.md) credits Kim for the splitting contribution and Hesse precedent, Zywina for the rank model and He–Yan for nonvanishing. The [specialization note](manuscript/specialization.md) includes local conditions for a possible shorter argument. The rank-preserving refinement is open and the prime-triple argument remains in place.

@@ -2,7 +2,15 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-## Theorem A · Research priorities after the literature review
+## Theorem A · Results and priorities
+
+| Investigation | Result | Next test |
+|---|---|---|
+| [14.9.7](signed/boundsreview/README.md) | Both estimates pass internal review. Algebraic excess over the full Tamagawa weight equals an unramified signed dimension. | Compare that dimension with the [lowered analytic order](signed/lowered/README.md) without presuming characteristic equality. |
+| [14.9.8](signed/localrank/README.md) | A rational version of the specialization proof permits prescribed local opens and the exact set of 3-divisible Tamagawa primes. | Review the paired isogeny argument and the orientation of the multiplicative fibres externally. |
+| [14.9.9](signed/excess/README.md) | Exact witnesses, two finite excess tests and a generic rank-two family with prescribed shifts. | Resolve [C14.70](OPEN-QUESTIONS.md). The Hesse route needs rank retention over the rationals. The prime triples require positive odd excess. |
+
+### Original acceptance criteria
 
 The [revised paper](manuscript/README.md) asks how large both signed **analytic** degrees can be at exact rational rank two. The [literature comparison](manuscript/prior-work.md) treats the splitting weight, both underlying families and the nonvanishing input as prior work. The next investigations have explicit stopping points.
 
@@ -12,7 +20,7 @@ The [revised paper](manuscript/README.md) asks how large both signed **analytic*
 | 14.9.8 | Test rank preservation in Zywina's proof | Follow the [specialization checklist](manuscript/specialization.md) for one marked prime, then a finite set. Prove the local refinement or exhibit an obstruction. Separately review the existing prime correlations and descent. If the refinement works, shorten the existence proof and retain the triples as explicit examples. |
 | 14.9.9 | Measure how sharp the lower bound is | For each curve record the marked set $S$, every other eligible prime, $H_S=\sum_{\ell\in S}h_\ell$ and both $\lambda^s-H_S$. Require a surviving unit with certified precision for an exact value. Keep lower bounds separate. Seek a sequence with $H_S\to\infty$ and bounded excess on both signs at exact rank two. |
 
-Begin 14.9.7 and 14.9.8 independently. Before making a priority claim, try to derive A from existing results with all hypotheses instantiated. If this succeeds, describe A as a synthesis and isolate any stronger quantitative estimate. Keep the original CM twist problem, cubic Sha and Chapter 13 normalization on their own tracks.
+The independent investigations led to the [synthesis and quantitative refinements](manuscript/prior-work.md). Keep the original CM twist problem, cubic Sha and Chapter 13 normalization on their own tracks.
 
 **Geometry and Frobenius focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Lean proofs of signed binomial cancellation](../lean/STATUS.md#milestone-123-results) and [identity classification](../lean/STATUS.md#milestone-124-results) are complete. The Geometry and Frobenius questions below remain separate. [Audit follow-up](audit-followup.md) records claim-scope corrections and the acceptance criteria for the next research tasks.
 
