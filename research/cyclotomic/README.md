@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**Signed reconstruction and rank three.** [Quotient.lean](quotientformal/README.md) identifies the trace law with reconstruction by a unique pair of signed power series. [Six new twists](atlasextension/README.md) extend the arithmetic atlas to 94 curves.
+
 **13.22 and 13.24.** The [arithmetic twist atlas](twistatlas/README.md) verifies 88 vector predictions modulo $3^{10}$. The [Lean precision theorem](sharpformal/README.md) determines the cost of extracting a coefficient even when compatibility is promised.
 
 **Resume with [13.20–13.26](continuation/README.md).** The [Chapter 14 experiments](../signed/README.md) extend the signed calculations across twists. The [seven rank controls](rankcontrols/README.md) include [two generator proofs and the descent on 82](controlproof/README.md). [Universal carry laws in Lean](universalformal/README.md) and [six further twist tests](universal/README.md) separate coefficient extraction from arithmetic proportionality.
@@ -122,9 +124,9 @@ $$
 | 13.19 | Discrepancy character | [Inversion and primitive sums](character/README.md). Seek the integral relation for the corrected measure at unbounded levels. |
 | 13.20 | Cartier geometry | [Resume the strict separation pilot](continuation/cartier.md). |
 | 13.21 | Reference curves | [Rank-zero, one and two controls](rankcontrols/README.md). |
-| 13.22 | Quadratic twists | [Point lattices, 2-primary Sha and signed comparisons for 88 curves](twistatlas/README.md). |
+| 13.22 | Quadratic twists | [Point lattices, 2-primary Sha and signed comparisons for 88 curves](twistatlas/README.md) and [six rank-three additions](atlasextension/README.md). |
 | 13.23 | Universal identities | [Lean power series and signed tests](universalformal/README.md) · [Arithmetic predictions](universal/README.md). |
-| 13.24 | Lean formalization | [Sharp power-series precision](sharpformal/README.md) and [remaining targets](continuation/formal.md). |
+| 13.24 | Lean formalization | [Sharp power-series precision](sharpformal/README.md) and [signed quotient compatibility](quotientformal/README.md). |
 | 13.25 | Hilbert-measure inversion | [Test cross-twist constraints on the actual divisor](continuation/README.md#how-to-resume). |
 | 13.26 | Research manuscript | [Assemble statements, proofs, evidence and remaining hypotheses](continuation/formal.md#verification-and-manuscript-handoff). |
 

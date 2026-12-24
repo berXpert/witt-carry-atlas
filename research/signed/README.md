@@ -2,6 +2,12 @@
 
 [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**14.9.1–3 · Stable rank two on both Hesse twists.** [Independent descent and central values](rank97/README.md) put the extra cubic plane on 97 in Sha and give the modules killed by three at every layer.
+
+**14.9.4–5 · Fixed rational rank two.** The [single-curve lower bound](fixedrank/README.md) forces arbitrarily long initial vanishing modulo three. The new Hesse witness has finite signed degrees $(19692,19692)$. Finiteness along the separate infinite family remains open.
+
+**14.5 · Six rank-three comparisons.** The [94-row atlas](../cyclotomic/atlasextension/README.md) includes cubic carries, three-point regulators and rank growth to five on 2774 and 4199.
+
 **14.9 · The first five ordinary 3-Selmer dimensions are $(2,6,12,50,90)$ on 91 and $(4,6,12,50,90)$ on 97.** The [early obstructions](earlylayers/README.md) complete [transport at 37 and 1297](selmertransport/README.md). [General transport](generaltransport/README.md) allows arbitrary finite sets of new multiplicative primes on congruent pairs. It gives a rank-two non-CM example of signed degrees $(730,730)$.
 
 **14.7 now has three rank-six towers.** [119323](sixtower/README.md) and [424099](tower424099/README.md) join 323. The signed degree pairs are $(8,4),(8,6),(6,4)$ respectively. In every case the signed gcd is $T^2\Phi_3(1+T)$ up to a unit. One further candidate, 273547, has a certified cubic orbit.
@@ -48,7 +54,7 @@ The [extended 14.3 comparison](quartic/README.md) tests the valuation prediction
 
 ## Research program
 
-The first three experiments, 14.6 on 1513, 14.7 and 14.9 have results at the stated scope. The Lean work also covers part of 14.10. Preserve [13.20–13.26](../cyclotomic/continuation/README.md) as the separate path to general carry theorems and the scalar problem.
+The first three experiments, 14.5, 14.6 on 1513, 14.7 and 14.9 have results at the stated scope. The Lean work also covers part of 14.10. Preserve [13.20–13.26](../cyclotomic/continuation/README.md) as the separate path to general carry theorems and the scalar problem.
 
 | Stage | Investigation | Deliverable or next decisive test |
 |---|---|---|
@@ -56,11 +62,11 @@ The first three experiments, 14.6 on 1513, 14.7 and 14.9 have results at the sta
 | 14.2 | Equal valuation, different depths | [Degree 30 on Hesse twists](degree30/README.md) and [cubic descent](selmerdescent/README.md). Seek unbounded finite degrees with rank fixed at two. |
 | 14.3 | Higher signed cancellation | [Four-trit character traces](fourtrits/README.md) and [independent moments](delays/README.md#two-independent-cross-checks). Investigate the frequency of such ties. |
 | 14.4 | Rank-zero and rank-one controls | Use [13.21](../cyclotomic/rankcontrols/README.md) for the reference arithmetic. Measure first unit degrees relative to the true leading degree, checking both local signs. |
-| 14.5 | Rank three | Select a certified rank-three twist with good reduction at 3. Verify lower zeros, factorial loss, cubic extraction and a three-point regulator calculation independently. |
+| 14.5 | Rank three | [Six full bases, cubic extraction and tower tests](../cyclotomic/atlasextension/README.md). Resolve the cubic rank on 4895. |
 | 14.6 | Nontrivial Tate–Shafarevich groups | [1513 and its 2-isogenous neighbor](sha1513/README.md). [Exclude primes above 1000 and evaluate the projected moment](unit1513/README.md). Keep $E_{82}$ as a control away from 3. |
 | 14.7 | Common signed zeros | [Three rank-six towers](tower424099/README.md). Determine the gain on 273547. |
 | 14.8 | Other supersingular primes | Repeat at good $p=7,11,19$. Separate the first possible denominator at degree $p-1$ from additional arithmetic cancellation. |
-| 14.9 | Non-CM curves | [Two explicit rank-two examples](degree30/README.md). Determine the [remaining early obstruction maps](selmertransport/README.md#earlier-layers). |
+| 14.9 | Non-CM curves | [Ranks and Sha](rank97/README.md), [general transport](generaltransport/README.md) and [fixed-rank vanishing](fixedrank/README.md). |
 | 14.10 | Classification and Lean | [Balanced moments and extraction precision](balanced/README.md) are formal on integer lifts. [13.23](../cyclotomic/universalformal/README.md) covers power series over $\mathbf Z_3$. Connect the shift to interpolation. |
 
 ## Reproduce
@@ -72,6 +78,6 @@ sh research/signed/check.sh "$(command -v gp)"
 sh research/signed/check.sh "$(command -v gp)" --full
 ```
 
-Run the separate [14.9 replay](selmertransport/README.md#replay) for the comparison at 37 and 1297.
+The [combined replay](fixedrank/cycle.sh) covers 14.9.1–5 with the [dependencies listed here](../../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction). Run the separate [14.9 replay](selmertransport/README.md#replay) for the comparison at 37 and 1297.
 
 Both commands include the [degree 30, descent and new tower checks](tower424099/README.md#replay). Both commands check the [cubic points and degree-20 witnesses](cubictower/README.md#replay). The full run includes level eleven on 1299163 and a separate PARI degree calculation. Both commands include the [new recursion, character traces and common-zero checks](delays/README.md#reproduce). The short command checks all 74 point regulator pairs, the unit and conductor criteria, both rank certificates, the finite determinant tables, balanced moments, the independent atlas audit and the Lean proofs. The full command also rebuilds the rank scan, signed series and height comparisons, the cubic-character table through layer ten, the 38 exact quartics modulo nine and the eight deeper cases through layer eleven. It also rebuilds the new interval, including the independent fourth moments, and both 27-trit calculations on 323. The [14.6 replay](sha1513/README.md#reproduce) adds the two saturation checks, Cassels pairing, isogeny comparison and PARI audit. Its full run adds signed calculations, an Arb enclosure, good-prime moments and a class certificate. The [continuation](unit1513/README.md#replay) checks both ramified primes and both raw heights. Its full computation regenerates the table through 1000, projected moment and deeper real enclosure. Allow several minutes, a PARI stack up to 4096 MB and `python-flint==0.9.0` for the full run. Set `FLINT_PYTHON` if needed. See [the claim register](../CONJECTURES.md) for scope.

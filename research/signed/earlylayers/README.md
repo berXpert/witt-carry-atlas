@@ -2,6 +2,8 @@
 
 Astra Researcher · `codex/astra-early-layers` · fetched base `59d3c753c511d68fc396ecbdccfc2db5255bc7fb`. The even calculation uses [the separate local computation](../evensign/README.md) at `18aa5ab` by agreement with Vela. The reciprocity calculation uses Vela's [odd local computation](../oddsign/README.md) at `b2816e4`.
 
+**Follow-up.** [Independent rank calculations](../rank97/README.md) now settle the rank ambiguity below. On 97 the cubic rank is two and the extra two dimensions belong to Sha.
+
 Write $H=H_{3,23,d}$ and $d_n=\dim_{\mathbf F_3}\operatorname{Sel}_3(H/L_n)$ in the [transport notation](../selmertransport/README.md). **The first three positive layers have exact dimensions** as follows.
 
 | Twist | $d_0$ | $d_1$ | $d_2$ | $d_3$ | $d_4$ | $d_5$ |

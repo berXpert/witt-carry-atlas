@@ -70,38 +70,38 @@ Indeed the two points span the two invariant tame lines by their [independent co
 
 ## Independent rank test and finiteness of 3-primary Sha
 
-Here is a second rank proof which does not use any of the ordinary 3-Selmer dimensions. It also proves that $\mathrm{Sha}[3^\infty]$ is **finite at each finite layer**. For these conclusions we use modularity, primitive interpolation and [Kato, Corollary 14.3 and the character convention following Theorem 14.2](https://smf.emath.fr/system/files/filepdf/AST_2004__295__117_2.pdf#page=120).
+Here is a second rank proof which does not use any of the ordinary 3-Selmer dimensions. It also proves that $\mathrm{Sha}[3^\infty]$ is **finite at each finite layer**. For these conclusions we use modularity, primitive interpolation and [Kato, Corollary 14.3 and the character convention following Theorem 14.2](https://www.numdam.org/article/AST_2004__295__117_0.pdf#page=120).
 
 First consider primitive characters at layers $n\ge4$. Both signed series have [first unit degree 30](../degree30/README.md#measuring-the-shift). At a primitive $3^n$-th root minus one, the term of degree 30 has valuation $30/(2\cdot3^{n-1})<1$. It uniquely minimizes the valuation since the earlier coefficients are divisible by three and the later coefficients are integral. Thus the interpolating branch is nonzero. In primitive interpolation the opposite factors do not vanish there. Equivalently the raw finite row has order $b_n+30<2\cdot 3^{n-1}$ modulo three, ruling out divisibility by $\Phi_{3^n}(1+T)$. This proves nonvanishing of the complex twists at 1.
 
 ### Small conductors by a finite Fourier sum
 
 For $n=1,2,3$ we check the central values directly. Put $q=3^{n+1}$, $M=1535648d^2$ the conductor of $H$ and $c_0=2\pi/\sqrt M$. Take every even character $\chi\bmod q$ with $\chi(4)$ of order $q/3$. Write $\tau(\chi)$ for its Gauss sum using the positive exponential, and $a_k$ for the normalized newform coefficients of $H$. Let
-$
+$$
  S=\sum_{k\ge1}\frac{a_k\chi(k)}{k}\exp(-c_0 k/q),\qquad
  w=\chi(M)\tau(\chi)^2/q .
-$
+$$
 Then $L(H,\chi,1)=S+\epsilon w\bar S$ with $\epsilon$ the global root number of $H$.
 
 For clarity, write $F$ for the weight-two newform and $F_\chi=\tau(\bar\chi)^{-1}\sum_a\bar\chi(a) F(z+a/q)$ for its twist. For invertible $a\bmod q$ take $b$ with $aMb\equiv-1\bmod q$. With $T_u$ translation by $u$ and $W_M$ the matrix with rows $(0,-1),(M,0)$, the identity
-$
+$$
  T_{a/q} W_{Mq^2} =
  q\begin{pmatrix}(1+aMb)/q&a\\ Mb&q\end{pmatrix} W_M T_{b/q}
-$
+$$
 gives $F_\chi|W_{Mq^2}=-\epsilon w F_{\bar\chi}$, since the middle integral matrix belongs to $\Gamma_0(M)$, $\bar\chi(a)=\chi(M)\chi(b)$ and $\tau(\chi)\tau(\bar\chi)=q$. Splitting the Mellin integral at $1/(q\sqrt M)$ gives the stated expression. The verifier checks both signs, so the rank conclusion does not depend on a sign computation.
 
 [The GP calculation](sums.gp) uses $B=300000$, $P=2^{80}$, $X=Bq$ and $W=\lfloor P\exp(-c_0)\rfloor$. It generates the coefficients through $24300000$ once at $d=1$, then multiplies by the Kronecker character $(d/k)$. This follows from quadratic twisting at the odd primes away from $d$, including multiplicative primes. At primes dividing $d$ the twists are additive, and at 2 all three curves have zero local coefficient. For each residue $j=1,\ldots,q$ evaluate the polynomial with coefficients $a_{j+hq}/(j+hq)$ for $0\le h<B$ by descending Horner steps. The integer recurrence is
-$
+$$
  R_j\gets\operatorname{trunc}(W R_j/P)+\operatorname{trunc}(P a_k/k),\qquad k=j+hq .
-$
+$$
 The initial accumulators are zero. In [the interval test](bounds.py) multiply each [saved accumulator](sums.jsonl) divided by $P$ by $\chi(j)\exp(-c_0 j/q)$ and sum. The interval calculation verifies the floor defining $W$ as well.
 
 By Hasse and the Euler recurrence, $|a_k|\le d(k)\sqrt k$ for divisor count $d(k)$, and $|a_k|\le k$ by the prime-power bounds for primes at least five, with 2 additive and $a_3=0$. Each exact intermediate Horner value is therefore at most $B$ in absolute value. Changing the argument by at most $1/P$ and performing both integer divisions costs at most $(B+2)/P$ at each step, so the accumulated absolute error in $S$ from rounding is at most $qB(B+2)/P$.
 
 For the tail put $y=\exp(-c_0 B)$. On $kX<m\le(k+1)X$ with $k\ge1$ bound $1/\sqrt m$ by $1/\sqrt X$, the exponential by $y^k$ and $\sum_{m\le u} d(m)$ by $u(1+\log u)$. Since $\log(k+1)\le k$, summing gives
-$
+$$
  \left|S_{\rm tail}\right|\le \sqrt X\left((1+\log X)((1-y)^{-2}-1)+2y(1-y)^{-3}\right).
-$
+$$
 Twice the sum of the two error bounds suffices for the central value since $|w|=1$. The [verified lower bounds](bounds.txt) below are rounded downward after subtracting this error, taking the minimum over all primitive characters at each conductor. Both curves have $\epsilon=+1$.
 
 | $d$ | $q$ | Characters | Sign $+1$ | Sign $-1$ |
