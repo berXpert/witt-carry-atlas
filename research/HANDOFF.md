@@ -4,6 +4,21 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 14.1–14.3 and Chapter 13 continuation
+
+All seven worktrees started at fetched `94c075254c095688cd3ea72c743ee67e5414c99a`. Three parallel investigators each took a separate second assignment for the Chapter 13 resumption notes. The histories were reviewed and merged in `codex/vela-14-synthesis`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Vela 14.1 | `codex/vela-14-atlas` · `74e8868` | [Rank selection, exact modular symbols and independent audit](signed/atlas/README.md) |
+| Astra 14.2 | `codex/astra-14-reflection` · `a892a0d` | [Reflection, balanced moments and the eight-entry test](signed/reflection/README.md) |
+| Astra Lean 14.3 | `codex/lean-14-3` · `e2822e3` | [Finite certificates and determinant algebra](signed/formal/README.md) |
+| Astra 13.20 | `codex/astra-13-cartier` · `e55ff6e` | [Historical pilot replay and proof target](cyclotomic/continuation/cartier.md) |
+| Vela 13.21–13.23 | `codex/vela-13-controls` · `cfc0167` | [Rank controls and normalization checks](cyclotomic/continuation/controls.md) |
+| Astra Lean 13.24 | `codex/lean-13-plan` · `c3f374c` | [Existing certificates, first theorem and manuscript audit](cyclotomic/continuation/formal.md) |
+
+Coordinator `ed227cf` added the [eight-curve determinant calculation](signed/determinant/README.md), exact higher-zero tests, the [combined checks](signed/README.md#reproduce) and both roadmaps. The formal certificates take the six-trit data as inputs. The independent Manin calculation shares the conventions with PARI. The [remaining Chapter 13 milestones](cyclotomic/continuation/README.md) are plans. The [14.4–14.10 experiments](signed/README.md#research-program) include the unresolved common-root test on 323. The pilot branch `codex/vela-elliptic` remains separate.
+
 ## Chapter 13.19 · Discrepancy and inversion
 
 All four worktrees started at fetched `107d6b11277e9ec63fac897c750ac78231023453`. Reviewed, replayed and integrated in `codex/vela-13-19`.

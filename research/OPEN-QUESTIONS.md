@@ -2,6 +2,15 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 14.1–14.3
+
+1. Why do both signs have positive quadratic valuation on $323,674,866$? The [degree table](signed/atlas/README.md) distinguishes three different outcomes. Compute arithmetic controls outside this discovery sample.
+2. When the [four balanced differences](signed/reflection/README.md) vanish, which additional entries control the next possible first degree? Is there a bound on the delays when $d$ varies?
+3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
+4. Does $F^-_{323}(\zeta_3-1)$ vanish? Its [current lower valuation bound](signed/determinant/README.md#a-simultaneous-delay-at-a-cubic-character) is six. A zero to the full precision cutoff does not settle the question.
+
+See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.
+
 ## After 13.19
 
 1. Can the actual Robert divisor and rational pole action give an [integral convolution expressing the inverse class](cyclotomic/character/README.md#exact-order-of-the-inverse-class)? Inverting the point leaves its norm index unchanged. The required symmetry reverses that index.

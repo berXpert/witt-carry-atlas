@@ -1,0 +1,17 @@
+# unresolved 113 [0, 2] central 16
+# unresolved 337 [0, 2] central 16
+# unresolved 409 [0, 2] central 16
+# unresolved 482 [0, 2] central 32
+# unresolved 521 [0, 2] central 16
+# unresolved 569 [0, 2] central 16
+# unresolved 577 [0, 2] central 16
+# unresolved 593 [0, 2] central 16
+# unresolved 706 [0, 2] central 32
+# unresolved 802 [0, 2] central 32
+# unresolved 809 [0, 2] central 16
+# unresolved 857 [0, 2] central 16
+# unresolved 881 [0, 2] central 16
+# unresolved 898 [0, 2] central 32
+# unresolved 953 [0, 2] central 16
+# tested 456 rank intervals [[0, 0], [0, 2], [1, 1], [2, 2]] counts [170, 15, 233, 38]
+# completed 38 pairs at layers 3,5 and 4,6

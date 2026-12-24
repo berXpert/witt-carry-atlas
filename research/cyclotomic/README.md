@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**Resume with [13.20–13.26](continuation/README.md).** The [Chapter 14 experiments](../signed/README.md) extend the signed calculations across twists. Use the rank controls and general carry identities before returning to the exact scalar.
+
 **13.19 result.** The [tenth-level calculation](character/README.md) gives $k_{10}=43036$, $j_{10}=34034\bmod59049$. The [local Hilbert measure](vanishing/README.md), [integral annihilator chains](annihilator/README.md) and [two direction sums](directionsums/README.md) give exact tests for the discrepancy. Its infinite vanishing remains open.
 
 **13.18 result.** The [split calculation](ninth/README.md) gives $k_9=16013$ and $j_9=5332\bmod19683$. The Kummer degree stays one or eventually triples at every step. The [local conductor](rootdegree/README.md), [direction polynomials](sublinear/README.md) and [Lean coefficient test](degreeformal/README.md) isolate possible approaches. The little-o bound along unbounded levels remains open.
@@ -116,7 +118,13 @@ $$
 | 13.17 | Complementary action | [Cubic correction and density comparison](polecarry/README.md). Bound the Kummer degree by a sublinear function of the modulus along an unbounded sequence. |
 | 13.18 | Root degree growth | [Ninth level and infinite descent](ninth/README.md). Rule out a first nontrivial degree using the actual Robert product. |
 | 13.19 | Discrepancy character | [Inversion and primitive sums](character/README.md). Seek the integral relation for the corrected measure at unbounded levels. |
-| Future | Generality and formalization | Repeat across twists. Formalize the series-to-integer reduction and then its interpolation hypotheses. |
+| 13.20 | Cartier geometry | [Resume the strict separation pilot](continuation/cartier.md). |
+| 13.21 | Reference curves | [Rank-zero, one and two controls](continuation/controls.md). |
+| 13.22 | Quadratic twists | Add independent arithmetic data to the [analytic census](../signed/atlas/README.md). |
+| 13.23 | Universal identities | [Separate arithmetic predictions from formal transport](continuation/controls.md#1323--identify-what-transports). |
+| 13.24 | Lean formalization | [General extraction and precision plan](continuation/formal.md). |
+| 13.25 | Hilbert-measure inversion | [Test cross-twist constraints on the actual divisor](continuation/README.md#how-to-resume). |
+| 13.26 | Research manuscript | [Assemble statements, proofs, evidence and remaining hypotheses](continuation/formal.md#verification-and-manuscript-handoff). |
 
 **Reproduce 13.3** from the repository root with Python 3.10+ and the pinned Lean toolchain. The original replay needs no Sage, PARI or Mathlib build. [13.6–13.7 replay options](regulators/README.md#reproduction) include a separate full GP check.
 
