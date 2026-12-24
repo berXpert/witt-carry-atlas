@@ -1,0 +1,4 @@
+'Manuscript13.finite_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manuscript13.branch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manuscript13.budget_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manuscript13.carry_from_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
