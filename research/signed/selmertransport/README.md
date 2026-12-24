@@ -2,6 +2,8 @@
 
 Astra Researcher · `codex/astra-14-9` · fetched base `8bc0bc51c0b0faeafdf96f6c5669141868a5282b`
 
+**Follow-up.** The [exact dimensions](../earlylayers/README.md) in the three intervals below are $2,6,12$ on 91 and $4,6,12$ on 97. The [general argument](../generaltransport/README.md) treats any finite collection of new multiplicative primes. The original bounds and proof follow.
+
 **The two rank-two Hesse examples have ordinary 3-Selmer dimensions 50 and 90 at layers four and five respectively.** For $d=91,97$ let $E=E_d$ be the old CM curve and $H=H_{3,23,d}$ the [new curve](../degree30/README.md#the-rank-two-witnesses). Use the degree $N=3^n$ layer $L_n$ of the cyclotomic tower, $\gamma=4$, $T=\gamma-1$, $R_j=\mathbf F_3[T]/T^j$ with $R_0=0$, and
 $$
  b=b_n=\sum_{1\le i\le n,\ i\not\equiv n\bmod2}2\cdot3^{i-1}
@@ -100,7 +102,7 @@ On the old summand the obstruction at 37 vanishes since $b\le N/3$ and the last 
 * All 37 signed lifts descend one step, so have zero obstruction at 37. At 1297 their obstruction has length at most two because their invariant line comes from a rational point class with zero obstruction. Thus it can be canceled.
 * Take the length-$(b+1)$ submodule $T^{N-b-1}R_N$ of the 1297 signed lifts. Its 37 obstruction vanishes by equivariance since $N-b-1\ge3$. Its obstruction at 1297 has length at most $b$, again because the invariant line is rational. It too can be canceled.
 
-These independent tame coordinates prove the lower bound $3+b+1$. Exact dimensions at layers one through three require further information on the unramified maps.
+These independent tame coordinates prove the lower bound $3+b+1$. The [later calculation](../earlylayers/README.md) supplies the missing unramified maps.
 
 ## Ranks and Sha
 

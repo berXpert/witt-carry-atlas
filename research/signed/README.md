@@ -2,7 +2,7 @@
 
 [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
-**14.9 · The Hesse Selmer dimensions are 50 and 90 at layers four and five.** [Transport at 37 and 1297](selmertransport/README.md) adds blocks of lengths 3 and 27 to the old ordinary 3-Selmer module starting at layer four. Both twists stabilize in rank by layer three. The earlier Selmer dimensions remain open at layers one through three.
+**14.9 · The first five ordinary 3-Selmer dimensions are $(2,6,12,50,90)$ on 91 and $(4,6,12,50,90)$ on 97.** The [early obstructions](earlylayers/README.md) complete [transport at 37 and 1297](selmertransport/README.md). [General transport](generaltransport/README.md) allows arbitrary finite sets of new multiplicative primes on congruent pairs. It gives a rank-two non-CM example of signed degrees $(730,730)$.
 
 **14.7 now has three rank-six towers.** [119323](sixtower/README.md) and [424099](tower424099/README.md) join 323. The signed degree pairs are $(8,4),(8,6),(6,4)$ respectively. In every case the signed gcd is $T^2\Phi_3(1+T)$ up to a unit. One further candidate, 273547, has a certified cubic orbit.
 

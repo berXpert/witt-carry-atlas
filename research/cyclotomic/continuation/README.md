@@ -2,7 +2,7 @@
 
 [Chapter index](../README.md) · [Claim register](../../CONJECTURES.md#chapter-1319--discrepancy-and-inversion) · [Chapter 14](../../signed/README.md)
 
-**Prioritize generalization before returning to $u=2$.** The original 13.9 and 13.10 goals were generalization and Lean formalization. The published installments with those numbers instead pursued the common scalar. Keep their citations stable and track the remaining work here. 13.21 and 13.23 now have results. The original resumption notes retain the initial tests.
+**Prioritize generalization before returning to $u=2$.** The original 13.9 and 13.10 goals were generalization and Lean formalization. The published installments with those numbers instead pursued the common scalar. Keep their citations stable and track the remaining work here. 13.21 through 13.24 now have results. The original resumption notes retain the initial tests.
 
 ## Where the calculation stops
 
@@ -14,9 +14,9 @@ For $E_{34}$, signed proportionality and the value of the common scalar are sepa
 |---|---|---|
 | 13.20 | Cartier geometry and strict separation | [Resume the separate pilot](cartier.md). Prove the strict inequality for every eligible word or exhibit a counterexample with both first unequal coefficient pairs. Record the independent review. |
 | 13.21 | Rank-zero, one and two reference curves | [Seven controls](../rankcontrols/README.md) with opposite local signs, [two generators and the factor four](../controlproof/README.md). |
-| 13.22 | Systematic quadratic-twist atlas | Reuse [14.1](../../signed/atlas/README.md) for degree data. Extend the records with the rank controls, point lattices, local factors, regulator coordinates, precision losses and source provenance. Report unresolved rows. |
+| 13.22 | Systematic quadratic-twist atlas | [88 certified point lattices](../twistatlas/README.md), four nontrivial 2-primary Sha groups and 88 ten-trit vector comparisons. |
 | 13.23 | Universal carry identities | [Power series and determinant proofs](../universalformal/README.md) · [Six additional twists and nine simultaneous delays](../universal/README.md). |
-| 13.24 | General Lean formalization | Build on [arbitrary-degree extraction](../universalformal/README.md). Prove sharp input precision, connect the finite compatible quotients to the signed series, and list external hypotheses in the library audit. |
+| 13.24 | General Lean formalization | [Sharp uniform precision and weighted sufficiency](../sharpformal/README.md). Connect compatible quotients to signed series and audit the interpolation hypotheses. |
 | 13.25 | Hilbert-measure inversion across twists | Return to the fixed $E_{34}$ divisor with a constraint learned from the controls. Seek integral inversion, or an unbounded saving on the required multipliers. Test it against the rescaling obstruction below. |
 | 13.26 | Synthesis and research manuscript | Produce a manuscript, crosswalk from statements to claim IDs, independent replay package and [Lean inventory](formal.md#existing-standalone-results). Separate conditional and unconditional results and document any remaining BSD gap. |
 

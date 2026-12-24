@@ -1,0 +1,59 @@
+default(recover,0);
+require(ok,msg)=if(!ok,error(msg));
+setup(d0)={
+ d=d0;
+ a=Mod(y,y^8-216*d^2*y^4-3888*d^4);
+ w=Mod(x-1,subst(x^3-3*x+1,x,subst(x^3-3*x,x,(x-1)^3-3*(x-1))));
+ t=w^3-3*w;
+ u=a^2/(6*d); xt=2*d*u/(u^2-3); yt=d*a/3;
+ h=(3*xt^2-d^2)/(2*yt);
+};
+tangent(z)=(1+d^2*z^4-d^4*z^8)*(1+h*z)+(yt-h*xt)*z^3;
+term(k)={my(i=7*k%8,j=17*k%27);a^i*(1+w)^j*3^((k-135*i-8*j)/216)};
+digit(v,k)={
+ my(i=7*k%8,j=17*k%27,e=(k-135*i-8*j)/216);
+ Mod(polcoef(polcoef(liftall(v),j,x),i,y)*3^(-e),3)
+};
+ks=select(i->i%3,[1..108]);
+basis1(k)={
+  my(i=(5*k)%8,j=(8*k)%9);
+  1+a^i*(1+t)^j*3^((k-45*i-8*j)/72)
+};
+init()={
+ E=vector(324,k,if(k%3,1+term(k),(1+term(k/3))^3));
+ L=vector(324,k,digit(E[k]-1,k));
+ for(k=1,324,require(L[k]!=0,"filtration pivot"));
+};
+trim(v)={
+ my(c=liftall(v),den=denominator(c,1),r=3^valuation(den,3));
+ Mod(subst(centerlift(Mod(c*den,9*r)/(den/r))/r,y,a),component(w,1))
+};
+clog(v)={
+ my(out=vector(324),z);
+ for(k=1,324,
+  z=lift(-digit(v-1,k)/L[k]);
+  if(z,v*=E[k]^z);
+  if(k%3,out[k]=-z);if(k%30==0,v=trim(v))
+ );
+ Mod(out~,3)
+};
+orbit(j)={my(s=w); vector(27,i,my(r=clog(tangent((s+1)^j)));s=s^2-2;r)};
+delta(V)=vector(#V-1,i,V[i+1]-V[i]);
+test(d0)={
+ setup(d0);init();
+ require((t^3-3*t)^3-3*(t^3-3*t)+1==0,"layer");
+ my(V=orbit(4),B=Mat(apply(k->clog(basis1(k)),ks)),A=List());
+ require(matrank(Mat(V))==19 && matrank(B)==72,"ranks");
+ for(i=1,10,V=delta(V));
+ for(i=1,9,
+   my(v=matinverseimage(B,V[1]));
+   require(B*v==V[1],"descent");
+   listput(A,v);
+   print(Vec(lift(v)));
+   V=delta(V)
+ );
+ require(matrank(Mat(V))==0 && matrank(Mat(Vec(A)))==9,"odd block")
+};
+test(91);
+test(97);
+quit
