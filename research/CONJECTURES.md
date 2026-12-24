@@ -186,6 +186,19 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.77 | $d_{10}=1$, $k_{10}=43036$, $j_{10}=34034$, normalized square $6199\bmod59049$. | 🔵 [Split symbols](cyclotomic/character/replay.txt) · 🟣 [overlap and PARI point checks](cyclotomic/character/compare.py) · 🟢 interpretation via C13.66 |
 | C13.78 | The corrected measure generates an inversion-stable ideal at unbounded levels. | 🟡 [Equivalent to vanishing](cyclotomic/character/README.md#exact-order-of-the-inverse-class) under the point comparison. Neither C13.72 nor finite agreement proves this. |
 
+## Chapter 14 · Signed vanishing and higher cancellation
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C14.1 | The 456 positive squarefree twists through 1000 prime to three give 38 curves with matching rank bounds of two. | 🔵 [Selection and exact tables](signed/atlas/README.md) · 🟣 [Independent low-layer audit](signed/atlas/audit.py) checks the signed degrees and the 15 unresolved intervals' central sums, without repeating descent. |
+| C14.2 | At least one signed quadratic coefficient is a unit for every rank-two twist in this family. | 🔴 [Counterexamples](signed/atlas/atlas.csv) at $323,674,866$ with first degrees $(6,4),(4,4),(4,6)$. |
+| C14.3 | Equal plus quadratic valuation determines the first plus unit degree. | 🔴 [Three focus curves](signed/reflection/README.md). Even the residue $3\bmod27$ occurs with degrees $4,6,8$ on $674,793,257$. |
+| C14.4 | Even signed reflection forces even finite first unit degrees. With the lower row zero modulo three, four top-digit differences detect the first plus degree through ten. | 🟢 [Reflection and balanced moments](signed/reflection/README.md) under the specified interpolation conditions · 🔵 [three curves and 81 synthetic rows](signed/reflection/replay.txt) |
+| C14.5 | At a leading tie the raw cubic is forced. The centered arithmetic quartic has valuations $0,1,2$ for $299,154,257$. | ✅ [Lean implications on supplied inputs](signed/formal/README.md) · 🔵 [Two working precisions and finite-symbol checks](signed/determinant/replay.txt) |
+| C14.6 | After dividing the centered analytic determinant by $W^2$, the three focus curves have respectively zero, one and two additional zeros in the open $W$ disk. | 🟠 [Exact finite layers and preparation](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) using bounded signed interpolation. These zeros concern the determinant. |
+| C14.7 | The gcd of the signed series is $T^2$ up to a unit for 37 listed twists. | 🟠 [Unit coordinates and disjoint root valuations](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) under the same inputs. The case $323$ remains undecided. |
+| C14.8 | On $323$ the plus series vanishes at $t=\zeta_3-1$, and the minus series vanishes there modulo $3^6$. | 🟠 [Cubic-character test](signed/determinant/README.md#a-simultaneous-delay-at-a-cubic-character) · 🔵 [Layers through ten](signed/determinant/contact.txt) · 🟡 Exact minus vanishing remains open. |
+
 ## Operator and matrix study
 
 | ID | Statement | Status and evidence |

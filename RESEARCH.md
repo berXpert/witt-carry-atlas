@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Chapter 14 · Signed vanishing and higher cancellation](research/signed/README.md) covers 38 rank-two twists. Both signed quadratic coefficients vanish modulo three for three of them. [Eight modular-symbol entries](research/signed/reflection/README.md) distinguish first plus degrees $4,6,8$ for $299,154,257$. The [centered quartic comparison](research/signed/determinant/README.md) gives valuations $0,1,2$. See [the remaining Chapter 13 program](research/cyclotomic/continuation/README.md) for the rank controls, formalization and return to the exact scalar.
+
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.
 
 [13.19 · The discrepancy character and inversion](research/cyclotomic/character/README.md) verifies vanishing modulo 59049. The order of the reflected Hilbert measure after subtracting the rational pole action is exactly the Kummer degree in a finite quotient, under the point comparison. The [direction sums](research/cyclotomic/directionsums/README.md) and [integral annihilators](research/cyclotomic/annihilator/README.md) give further sufficient conditions. Vanishing on the infinite strict division field is open.
