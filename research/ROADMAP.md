@@ -8,7 +8,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
-[14.1–14.3](signed/README.md) cover the [twist census](signed/atlas/atlas.csv), balanced moment test, higher determinants and finite certificates. The [remaining experiments](signed/README.md#research-program) begin with independent lower-rank controls and rank-three extraction. A concrete common-zero question is whether the minus series for $E_{323}$ vanishes at a primitive cubic character.
+[14.1–14.3](signed/README.md) cover the twist census, [38 centered quartics](signed/quartic/README.md) and [formal moment and precision tests](signed/balanced/README.md). [14.7](signed/cubic/README.md) resolves the common zero on 323 by cubic rank growth. The [next tests](OPEN-QUESTIONS.md) concern further twists and an exact height comparison.
 
 [13.20–13.26](cyclotomic/continuation/README.md) retain the separate Cartier question, then prioritize cross-twist comparisons and general algebra before returning to the inversion identity. Chapter 14 provides inputs for this plan.
 

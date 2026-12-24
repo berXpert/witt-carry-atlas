@@ -6,6 +6,10 @@
 
 Use Pollack's plus and minus series at $p=3$, with generator 4 and the least real period, as in the [Chapter 13 normalization](../cyclotomic/normalization/README.md). Here $\lambda^\pm$ denotes the first degree with a coefficient nonzero modulo three. A delay means $\lambda^\pm>2$. In particular the delay is measured after reduction, even when the series has a nonzero quadratic coefficient over $\mathbf Q_3$. These statements concern the [bounded signed series](https://arxiv.org/pdf/math/0509604#page=14) under the specified interpolation conventions. A change to sharp and flat coordinates requires a separately checked comparison.
 
+**14.7 resolves the exceptional common zero.** On $E_{323}$ the [two cubic orbits](cubic/README.md) and the CM signed main theorem give rank six over $\mathbf Q(\zeta_9)^+$, with no further cyclotomic rank growth. Write $\Phi=T^2+3T+3$. Under the Atlas interpolation conventions $F^+$ and $F^-$ are unit multiples of $T^2\Phi^2$ and $T^2\Phi$. The gcd is $T^2\Phi$ here and $T^2$ for the other 37 twists. A [second rank certificate and centered factorization](contact/README.md) show why $[W^2]Q$ has valuation two.
+
+The [extended 14.3 comparison](quartic/README.md) tests the valuation prediction on 20 twists with a unique unit coordinate after making the regulator primitive. It fails at **371, 386 and 731**. The other 18 have two unit entries. The [new Lean proofs](balanced/README.md) cover the eight-entry criterion and arbitrary-degree precision transport on integer lifts.
+
 ## Three different comparisons
 
 | Question | Curves in order | Result |
@@ -22,20 +26,20 @@ Use Pollack's plus and minus series at $p=3$, with generator 4 and the least rea
 
 ## Research program
 
-The first three milestones are completed experiments at the stated cutoffs. The later rows are a plan. Preserve [13.20–13.26](../cyclotomic/continuation/README.md) as the separate path to general carry theorems and the scalar problem.
+The first three experiments and 14.7 have results at the stated scope. The Lean work also covers part of 14.10. Preserve [13.20–13.26](../cyclotomic/continuation/README.md) as the separate path to general carry theorems and the scalar problem.
 
 | Stage | Investigation | Deliverable or next decisive test |
 |---|---|---|
 | 14.1 | Signed vanishing atlas | [38 rows](atlas/atlas.csv) and a reproducible sample definition. Validate proposed extrapolations on a new interval. |
 | 14.2 | Equal valuation, different depths | [Moment formula and three examples](reflection/README.md). Test the next block when all four differences vanish. |
-| 14.3 | Higher signed cancellation | [Eight comparisons](determinant/replay.txt), exact focal residues and [formal checks](formal/README.md). Test whether any higher coefficient has a derived-height interpretation. |
+| 14.3 | Higher signed cancellation | [38 comparisons](quartic/valuations.csv) and [exact finite analytic valuations](contact/README.md#exact-finite-quartics). Test whether the extra cancellation has a height interpretation. |
 | 14.4 | Rank-zero and rank-one controls | Use [13.21](../cyclotomic/continuation/controls.md) for the reference arithmetic. Measure first unit degrees relative to the true leading degree, checking both local signs. |
 | 14.5 | Rank three | Select a certified rank-three twist with good reduction at 3. Verify lower zeros, factorial loss, cubic extraction and a three-point regulator calculation independently. |
 | 14.6 | Nontrivial Tate–Shafarevich groups | Use independently bounded primary groups and saturated point lattices. Compare common signed divisibility after removing regulator and local factors. Keep $E_{82}$ as a control for factors away from 3. |
-| 14.7 | Common signed zeros | Begin with [the cubic character on 323](determinant/README.md#a-simultaneous-delay-at-a-cubic-character). Test the factor $\Phi_3(1+T)$ using a proof of rank growth or a nonzero residue below the precision cutoff. Compare with [Sprung, §5](https://arxiv.org/pdf/1512.09362#page=11). |
+| 14.7 | Common signed zeros | [Rank and common factor for 323](cubic/README.md). Look for a second example outside the discovery interval. |
 | 14.8 | Other supersingular primes | Repeat at good $p=7,11,19$. Separate the first possible denominator at degree $p-1$ from additional arithmetic cancellation. |
 | 14.9 | Non-CM curves | Match rank and trace first. For $a_3=\pm3$ derive the full signed matrix change before comparing degrees. |
-| 14.10 | Classification and Lean | State the exact rank, prime, sign and integrality hypotheses for each result. Formalize the general parity and moment implications and isolate all external arithmetic inputs. |
+| 14.10 | Classification and Lean | [Balanced moments and extraction precision](balanced/README.md) are formal on integer lifts. Connect the shift to interpolation and the convolution to power series over $\mathbf Z_3$. |
 
 ## Reproduce
 
@@ -46,4 +50,4 @@ sh research/signed/check.sh "$(command -v gp)"
 sh research/signed/check.sh "$(command -v gp)" --full
 ```
 
-The first command recomputes the reflection and finite Lean inputs, checks both transcripts against each other and runs the independent Python atlas audit. The second additionally rebuilds the full rank scan, the height and signed series calculations, and the $E_{323}$ contact table through layer ten. It requests up to 2048 MB of PARI stack and can take several minutes. See [the claim register](../CONJECTURES.md) for the scope of each assertion.
+The short command checks both rank certificates, the finite determinant tables, balanced moments, the independent atlas audit and the Lean proofs. The full command also rebuilds the rank scan, signed series and height comparisons, the cubic-character table through layer ten, the 38 exact quartics modulo nine and the eight deeper cases through layer eleven. Allow several minutes and a PARI stack up to 3072 MB. See [the claim register](../CONJECTURES.md) for scope.

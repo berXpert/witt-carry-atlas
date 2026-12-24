@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Chapter 14.7 and the 14.3 extension
+
+All four worktrees started at fetched `ac9c6a9a70d801f1b69ff1357145b1d71a28786f`. Vela reviewed and integrated the parallel commits in `codex/vela-14-7`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-14-7` · `ede4793` | [Cubic points, signed ideals and rank](signed/cubic/README.md) |
+| Vela | `codex/vela-quartic` · `b38103c` | [All 38 quartics and three exceptions](signed/quartic/README.md) |
+| Astra Lean | `codex/lean-balanced` · `bb477ed` | [Eight-entry test and precision transport](signed/balanced/README.md) |
+
+The [integration note](signed/contact/README.md) adds the rank check modulo five, the centered determinant factorization and deeper finite checks on the eight rows with analytic quartic divisible by nine. Use the [combined replay](signed/README.md#reproduce). The height tie on 323 and the scalar problem on 34 remain separate open questions.
+
 ## Chapter 14.1–14.3 and Chapter 13 continuation
 
 All seven worktrees started at fetched `94c075254c095688cd3ea72c743ee67e5414c99a`. Three parallel investigators each took a separate second assignment for the Chapter 13 resumption notes. The histories were reviewed and merged in `codex/vela-14-synthesis`.

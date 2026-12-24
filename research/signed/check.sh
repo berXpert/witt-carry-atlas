@@ -20,4 +20,7 @@ if [ "${2:-}" = --full ]; then
     "$gp" -fq -s 2048M "$d/determinant/contact.gp" > "$tmp/contact" 2>&1
     diff -u "$d/determinant/contact.txt" "$tmp/contact"
 fi
+sh "$d/balanced/check.sh"
+sh "$d/quartic/check.sh" "$gp" "${2:-}"
+sh "$d/contact/check.sh" "$gp" "${2:-}"
 echo "Signed twist checks passed."
