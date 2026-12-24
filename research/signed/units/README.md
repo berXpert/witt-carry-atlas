@@ -74,7 +74,7 @@ These statements use [bounded interpolation](../atlas/README.md#how-finite-layer
 
 Put $L(y)=g_2y+9g_3y^2+81g_4y^3$. The last two columns solve $q+L(y)=0$ and $q+L(y)+yL'(y)=0$ modulo 243. Higher terms have factors at least $9^3$. The [transcript](higher.txt) also includes $k_d$, the difference $v-\ell$ and the descending coefficient vector of $L$ reduced modulo 243.
 
-If the checked leading congruence holds, replacing $f(0)$ by $R^+/R^-$ moves each of the two roots $0,\rho$ of $f-f(0)$ by an element of $3^{11-n}\mathbf Z_3$. Indeed set $W=3^n z$ and divide the equation by $3^{2n}$. The two simple residual roots remain unchanged through $11-2n$ trits by Hensel lifting. This is a conditional precision bound. The height comparison does not prove an exact leading tie or saturation of the point lattice.
+If the checked leading congruence holds, replacing $f(0)$ by $R^+/R^-$ moves each of the two roots $0,\rho$ of $f-f(0)$ by an element of $3^{11-n}\mathbf Z_3$. Indeed set $W=3^n z$ and divide the equation by $3^{2n}$. The two simple residual roots remain unchanged through $11-2n$ trits by Hensel lifting. This is a conditional precision bound. The [separate vector argument](../unit-tests/README.md#the-height-tie-on-both-samples) gives the exact tie on these lattices under the cited identifications. The numerical comparison alone leaves it and global saturation undetermined.
 
 ## Reproduce
 

@@ -46,7 +46,7 @@ $$
  D_R=[C,R]=3W(W+3)B(W),\qquad
  B=(W+3)U R^-/3 - V R^+/3,\qquad B(0)=\delta/9.
 $$
-Modulo three, $B$ is $WU R^-/3$, where $R^-/3$ is a unit. Preparation gives one simple root $w_*$ in $3\mathbf Z_3$, with $v_3(w_*)=v_3(\delta)-2$ including infinity for zero. The [six-trit height comparison](../quartic/replay.txt) gives $\delta\equiv0\bmod729$, hence $w_*\equiv0\bmod81$ on that input. The common cubic zero survives regardless. An exact quadratic tie is equivalent to $w_*=0$ and is still open in this argument. Neither the point certificate nor the factorization determines the common leading unit.
+Modulo three, $B$ is $WU R^-/3$, where $R^-/3$ is a unit. Preparation gives one simple root $w_*$ in $3\mathbf Z_3$, with $v_3(w_*)=v_3(\delta)-2$ including infinity for zero. The [six-trit height comparison](../quartic/replay.txt) gives $\delta\equiv0\bmod729$, hence $w_*\equiv0\bmod81$ on that input. The common cubic zero survives regardless. An exact quadratic tie is equivalent to $w_*=0$ and follows from the subsequent [leading-vector argument](../height323/README.md). Neither the point certificate nor the factorization determines the common leading unit.
 
 ## Exact finite quartics
 

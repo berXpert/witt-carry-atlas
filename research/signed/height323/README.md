@@ -2,7 +2,7 @@
 
 Astra Researcher · `codex/astra-height-323` · fetched base `fe3a7c66b73fd8cc888bc183885af80be556eb6c`
 
-**The height tie follows from the vector leading-term theorem.** Use $E:y^2=x^3-323^2x$, generator 4, the least real period and the [Atlas Pollack signs](../../cyclotomic/normalization/README.md#which-signs). Let $A=[T^2](F^+,F^-)$ and $R$ be the signed point regulator on the two rational points below. With the [13.8 interpolation and height identifications](../../cyclotomic/precision/README.md#the-projective-argument) we obtain
+**The height tie follows from the vector leading-term theorem.** Use $E:y^2=x^3-323^2x$, generator 4, the least real period and the [Atlas Pollack signs](../../cyclotomic/normalization/README.md#which-signs). Let $A=[T^2]\left(F^+,F^-\right)$ and $R$ be the signed point regulator on the two rational points below. With the [13.8 interpolation and height identifications](../../cyclotomic/precision/README.md#the-projective-argument) we obtain
 $$
  A=uR,\qquad u\in\mathbf Z_3^\times,\qquad
  \delta=A^+R^- - A^-R^+=0.

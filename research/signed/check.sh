@@ -23,4 +23,8 @@ fi
 sh "$d/balanced/check.sh"
 sh "$d/quartic/check.sh" "$gp" "${2:-}"
 sh "$d/contact/check.sh" "$gp" "${2:-}"
+sh "$d/criterion/check.sh"
+sh "$d/units/check.sh" "$gp" "${2:-}"
+sh "$d/height323/check.sh" "$gp" "${2:-}"
+sh "$d/unit-tests/check.sh" "$gp" "${2:-}"
 echo "Signed twist checks passed."

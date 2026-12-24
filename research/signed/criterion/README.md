@@ -6,7 +6,7 @@ Astra Researcher · `codex/astra-quartic-rule` · fetched base `fe3a7c66b73fd8cc
 
 ## The conductor comparison
 
-Use the [Atlas normalization](../determinant/README.md#two-comparisons) with generator 4. Put $A=(a,b)=[T^2]F$, $J=(x,y)=[T^4]F$ and $C=[W^2](Y^{-H_i/2}F^i)_i$ in plus, minus order. Write $Q=[C,A]$, $[u,v]=u^+v^- - u^-v^+$, and $v=v_3$. Here $N$ is the conductor, $4^h=\pm1/N$ in $1+3\mathbf Z_3$, $H_+=h+3/4$, $H_-=h+1/4$. Work under bounded signed interpolation and the double zero of each branch.
+Use the [Atlas normalization](../determinant/README.md#two-comparisons) with generator 4. Put $A=(a,b)=[T^2]F$, $J=(x,y)=[T^4]F$ and $C=[W^2]\left(Y^{-H_i/2}F^i\right)_i$ in plus, minus order. Write $Q=[C,A]$, $[u,v]=u^+v^- - u^-v^+$, and $v=v_3$. Here $N$ is the conductor, $4^h=\pm1/N$ in $1+3\mathbf Z_3$, $H_+=h+3/4$, $H_-=h+1/4$. Work under bounded signed interpolation and the double zero of each branch.
 
 Subtract the two centering terms $(H_i-2)(H_i-4)/8$. The quadratic in $h$ cancels, giving
 $$
@@ -72,7 +72,7 @@ For $D=[C,R]$, $\delta=[A,R]$, take a sign $p$ attaining both minima $s=\min_i v
 $$
  A_pD=R_pQ+C_p\delta
 $$
-shows that $v(C_p)+v(\delta)>r+q$ suffices for $v(D/3^r)=q-s$. Thus only $\max(0,r+q+1-v(C_p))$ vanishing trits of $\delta$ are required. This holds for the supplied height rows and uses the plus sign first if both qualify. In particular four trits suffice on 386 and three on 731. Equality of the two term valuations in this transfer would require another unit comparison. The argument supplies no exact leading tie.
+shows that $v(C_p)+v(\delta)>r+q$ suffices for $v(D/3^r)=q-s$. Thus only $\max(0,r+q+1-v(C_p))$ vanishing trits of $\delta$ are required. This holds for the supplied height rows and uses the plus sign first if both qualify. In particular four trits suffice on 386 and three on 731. Equality of the two term valuations in this transfer would require another unit comparison. An exact tie follows separately from the [leading-vector comparison](../unit-tests/README.md#the-height-tie-on-both-samples) under its external inputs.
 
 ## Reproduce
 

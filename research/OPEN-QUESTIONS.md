@@ -2,13 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.7 and the extended quartic comparison
+## After the unit comparison and the 323 height tie
 
 1. On 323 the [cubic factors](signed/cubic/README.md) force both delays. What accounts for 674 and 866, whose nontrivial zeros are disjoint? Search for a second example with two cubic orbits beyond the original interval.
 2. When the [four balanced differences](signed/reflection/README.md) vanish, which additional entries control the next possible first degree? Is there a bound on the delays when $d$ varies?
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
-4. Can we prove that the [remaining height root](signed/contact/README.md) is zero for 323? Its vanishing is equivalent to the exact quadratic tie. The shared cubic zero alone gives no such equality.
-5. Which arithmetic data predict agreement of the normalized quartic products on [386 and 731](signed/quartic/README.md)? Their degrees and four entry valuations coincide. Test the narrower plus prediction on new examples with regulator valuations $(1,0)$.
+4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
+5. The [conductor test](signed/criterion/README.md) separates 386 and 731. Can we predict the four extra trits on 265 and 1003 from lower character data?
+6. Investigate [1513](signed/unit-tests/README.md#new-interval) by checking the full point lattice and bounding 2-primary Sha independently. What accounts for the factor four beyond the local prediction?
 
 See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.
 
