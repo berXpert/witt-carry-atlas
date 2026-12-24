@@ -4,6 +4,12 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Theorem A · Literature review and revised research program
+
+Vela started `codex/vela-theorem-a-context` at fetched `cddb7777d2e5485c39e2c8236bf4fbc05bc3c671`. Revision `ec1db7f` places simultaneous analytic growth at exact rank two first. The [comparison](manuscript/prior-work.md) credits Kim for the splitting contribution and Hesse precedent, Zywina for the rank model and He–Yan for nonvanishing. The [specialization note](manuscript/specialization.md) includes local conditions for a possible shorter argument. The rank-preserving refinement is open and the prime-triple argument remains in place.
+
+Run `python3 check.py` and `sh research/manuscript/check.sh "$(command -v gp)" --full` with the [manuscript dependencies](../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). The replay passed, including the new [model checks](manuscript/models.py) on 7 Hesse and 11 prime-triple rows, all 94 arithmetic comparisons, 115 axiom reports and 347 kernel declarations. No Lean statement changed. The [14.9.7–9 agenda](ROADMAP.md) calls for independent reviews of both single-curve estimates and rank specialization, then a quantitative test of sharpness. The review does not establish priority or certify the arithmetic proofs.
+
 ## 13B–C · Sharp extraction and primitive interpolation
 
 The coordinator and three parallel reviewers started from fetched `9fba8c5a6219760303123c3d2a2ce391f744de02`. On `codex/vela-13bc`, merge `01c44f0` combined the earlier manuscript `56f43d5` with the fixed-rank manuscript, retaining the signed Selmer argument and cubic specialization.
