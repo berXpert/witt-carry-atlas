@@ -11,7 +11,7 @@
 
 The [Cartier pilot](../cyclotomic/continuation/cartier.md) measured the two individual responses. For the **difference**, in the order displayed, the [reconstruction pilot](baseline/check_reconstruction.py) finds highest term $+t^{19644}$. These readings give the first cycle a common example and three different questions.
 
-**Cycle one reviewed.** The [local heads and evidence](review/README.md) share fetched `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. Reconstruction is formalized. The contact and Cartier arguments are research proofs. For the displayed difference the orders at $0,-1,1,\infty$ are $(132,132,126,38)$ and the residual degree is 19254. [Chapters 13–14](../manuscript/README.md) are unchanged.
+**Cycle one integrated.** The [reviewed heads](review/README.md#reviewed-heads) share fetched `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. Reconstruction is formalized. The contact and Cartier arguments are research proofs. For the displayed difference the orders at $0,-1,1,\infty$ are $(132,132,126,38)$ and the residual degree is 19254. [Chapters 13–14](../manuscript/README.md) are unchanged.
 
 ## Shared conventions
 
@@ -80,7 +80,7 @@ the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-c
 
 ## After the first cycle
 
-[Cycle two recommendation](review/README.md#cycle-two-decision) · prioritize one known erasure after integration.
+[Cycle two recommendation](review/README.md#cycle-two-decision) · prioritize one known erasure.
 
 | Direction | Decision before committing a new cycle |
 |---|---|

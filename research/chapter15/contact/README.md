@@ -228,8 +228,10 @@ $\deg S\ge6$ and $\deg_tR\ge12$, completing the equality classification.
 candidates. For example `01001` and `01002` pass that test with $a=2$
 modulo 9. Even at sixteen coefficients there are eight matches allowing
 $\deg H=6$. A match in this window does not exhibit a word pair with
-that residual degree. The first minimum outside this census is
-$(n,i)=(6,1)$. Determining exact minima at arbitrary $(n,i)$ remains open.
+that residual degree. The [independent review](../review/residual.md) extends the bound to 28
+and the [complete census](../review/full.txt) through $n=6$. The first
+unenumerated minimum is $(n,i)=(7,1)$. Determining exact minima at
+arbitrary $(n,i)$ remains open.
 
 ## Reproduction
 

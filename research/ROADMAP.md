@@ -12,7 +12,7 @@
 | 15.2 · Vela Researcher | Five equality pairs. The [review](chapter15/review/residual.md) gives residual degree at least 28 for $n\ge5$. | Determine sharp minima beyond $n=6$. |
 | 15.3 · Astra Researcher | [Strict Cartier separation](chapter15/review/cartier.md) on the eligible two-run domain | Recover the placement or find a joint collision beyond $k=10$. |
 
-**Recommended next assignment.** [15.4, one known erasure](chapter15/review/README.md#cycle-two-decision), after integration. Preserve the following Theorem A work for review.
+**Recommended next assignment.** [15.4, one known erasure](chapter15/review/README.md#cycle-two-decision). Preserve the following Theorem A work for review.
 
 ## Theorem A · Results and priorities
 

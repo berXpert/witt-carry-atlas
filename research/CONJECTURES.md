@@ -16,15 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 15
 
-See the [cycle review and local source revisions](chapter15/review/README.md#reviewed-heads).
-The proof module and the two research assignments are on separate branches pending integration.
+See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
+[combined checks](../CHECKS.md#chapter-15-cycle-one). Only C15.1–2 are formalized in Lean.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
-| C15.1 | The first differing slot $i$ determines the top term $(-1)^{n-i}(w_i-v_i)t^{D(n,i)}$ and $r_\infty=p^i-1+(p-1)(n-i)$ for every prime. | ✅ `7dc5354` · `first_difference` and `infinity_order` · 🟣 [Integral proof at infinity](chapter15/review/reconstruction.md) |
-| C15.2 | At known length $n-1$ the selected coefficients are bijective and attain the lower bound for injective fixed-size field transcripts. | ✅ `7dc5354` · `recover_digit`, `selected_bijective` and `transcript_lower_bound` · [Query model](chapter15/review/reconstruction.md#what-the-probes-determine) |
-| C15.3 | For nonzero ternary differences $2r_0+r_1+r_\infty=N-\deg_t R$. Exactly five unordered pairs have constant residual. | 🟢 `83ff569` · 🟣 [Independent classification and stronger bound](chapter15/review/residual.md) · 🔵 [Full census through $n=6$](chapter15/review/full.txt) |
-| C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟢 `0dd322b` · 🟣 [Derivative argument reviewed](chapter15/review/cartier.md) · [Replay](../CHECKS.md#chapter-15-cycle-one) |
+| C15.1 | The first differing slot $i$ determines the top term $(-1)^{n-i}(w_i-v_i)t^{D(n,i)}$ and $r_\infty=p^i-1+(p-1)(n-i)$ for every prime. | ✅ [`7dc5354`](../lean/WittCarryAtlas/Geometry/Reconstruction.lean) · `first_difference` and `infinity_order` · 🟣 [Integral proof at infinity](chapter15/review/reconstruction.md) |
+| C15.2 | At known length $n-1$ the selected coefficients are bijective and attain the lower bound for injective fixed-size field transcripts. | ✅ [`7dc5354`](../lean/WittCarryAtlas/Geometry/Reconstruction.lean) · `recover_digit`, `selected_bijective` and `transcript_lower_bound` · [Query model](chapter15/review/reconstruction.md#what-the-probes-determine) |
+| C15.3 | For nonzero ternary differences $2r_0+r_1+r_\infty=N-\deg_t R$. Exactly five unordered pairs have constant residual. | 🟢 [`83ff569`](chapter15/contact/README.md) · 🟣 [Independent classification and stronger bound](chapter15/review/residual.md) · 🔵 [Full census through $n=6$](chapter15/review/full.txt) |
+| C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟢 [`0dd322b`](chapter15/cartier/proof.md) · 🟣 [Derivative argument reviewed](chapter15/review/cartier.md) · [Replay](../CHECKS.md#chapter-15-cycle-one) |
 | C15.5 | For distinct ternary words and $n\ge5$, $\deg_t R\ge28$. | 🟢 [26-coefficient proof with finite calculation](chapter15/review/residual.md) · 🟣 Separate state closure confirmed the computation · Sharpness open |
 | C15.6 | At fixed eligible $k$ the pair $(c_0,c_1)$ determines $h$. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [33 eligible placements through $k=10$](chapter15/review/cartier.md#independent-finite-test) · 🔴 $c_0$ alone fails at $k=4$ |
 

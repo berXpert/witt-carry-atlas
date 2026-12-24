@@ -22,68 +22,51 @@ For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/
 
 ## Chapter 15 cycle one
 
-The [review](research/chapter15/review/README.md) records the results, base,
-local source revisions and evidence limits. Run each block from the
-specified checkout. Keep assertions enabled. The coordinator checks use
-Python 3.10+ with the standard library, C++17 and GMP. Adjust the include
-and library paths for a different GMP installation.
-
-In `witt-vela-15-review`, with the two research commits available locally,
-run the following to check the census, the uniform bound and 55 Cartier
-placements. Omit the final argument of each Python command that reads a
-worker file to run without that comparison.
+Run the combined replay from the integrated repository root. The
+[review](research/chapter15/review/README.md) records the four heads and
+the evidence limits. Use Python 3.10+ with assertions enabled, the
+[pinned Lean project](lean/README.md#build-and-audit), C++17, GMP and
+`xargs`. Adjust `GMP_PREFIX` for your installation. Only the separate
+historical pilot above needs an additional Git object.
 
 ~~~sh
 set -eu
-R=research/chapter15/review
+C=research/chapter15
 T=$(mktemp -d)
-git show 83ff569:research/chapter15/contact/pairs.tsv > "$T/pairs.tsv"
-git show 0dd322b:research/chapter15/cartier/rows.txt > "$T/rows.txt"
-python3 -B "$R/check.py" "$T/pairs.tsv"
-python3 -B "$R/periodic.py"
-c++ -O3 -std=c++17 -I/opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib \
-  research/geometry/vela/two-run/ghosts.cpp -lgmp -o "$T/ghosts"
-python3 -B "$R/centers.py" "$T/ghosts" "$T/rows.txt" > "$T/centers.txt"
-diff -u "$R/centers.txt" "$T/centers.txt"
-~~~
-
-Expect all 3,631 ledger rows to match, then 754 initial states, 32,960
-normalized readings, a lower bound of 28 and an empty diff. For the
-[residual proof](research/chapter15/review/residual.md) the retained
-relative degrees are 0 through 25. For the [Cartier check](research/chapter15/review/cartier.md)
-the two centers use $8\cdot3^k$ inclusive through $k=10$.
-
-In `witt-lean-15-1` use the pinned Lake project. The full build, audit
-and targeted kernel replay have different scopes.
-
-~~~sh
-set -eu
+export GMP_PREFIX="${GMP_PREFIX:-/opt/homebrew/opt/gmp}"
 python3 -B check.py
-out=$(mktemp)
-cd lean
-lake build
-lake env lean ../research/chapter15/formal/Audit.lean > "$out"
-diff -u ../research/chapter15/formal/audit.txt "$out"
-lake env leanchecker --verbose WittCarryAtlas.Geometry.Reconstruction
+python3 -B "$C/baseline/check_reconstruction.py"
+(
+  cd lean
+  lake build
+  lake env lean ../research/chapter15/formal/Audit.lean > "$T/audit.txt"
+  diff -u ../research/chapter15/formal/audit.txt "$T/audit.txt"
+  lake env leanchecker --verbose WittCarryAtlas.Geometry.Reconstruction
+  lake env lean Audit.lean > "$T/historical.txt"
+)
+python3 -B "$C/contact/contact.py"
+python3 -B "$C/contact/obstruction.py"
+python3 -B "$C/review/check.py" "$C/contact/pairs.tsv"
+python3 -B "$C/review/periodic.py"
+python3 -B "$C/cartier/seeds.py"
+python3 -B "$C/cartier/check.py" --archive
+sh "$C/cartier/check.sh"
+c++ -O3 -std=c++17 -I"$GMP_PREFIX/include" -L"$GMP_PREFIX/lib" \
+  research/geometry/vela/two-run/ghosts.cpp -lgmp -o "$T/ghosts"
+python3 -B "$C/review/centers.py" "$T/ghosts" "$C/cartier/rows.txt" > "$T/centers.txt"
+diff -u "$C/review/centers.txt" "$T/centers.txt"
 ~~~
 
-In `witt-vela-15-contact` run the complete short census and the
-16-coefficient proof.
-
-~~~sh
-python3 -B research/chapter15/contact/contact.py
-python3 -B research/chapter15/contact/obstruction.py
-~~~
-
-In `witt-astra-15-cartier` check the four seed classes through 145 and
-all placements through $k=9$. The shell replay uses C++17, GMP and
-`xargs`. Set `GMP_PREFIX` if needed.
-
-~~~sh
-python3 -B research/chapter15/cartier/seeds.py
-python3 -B research/chapter15/cartier/check.py --archive
-sh research/chapter15/cartier/check.sh
-~~~
+* [Reconstruction](research/chapter15/formal/README.md) has 11 public declarations
+  in the chapter audit and a separate module kernel replay. The historical
+  audit checks 2,055 declarations. Both file comparisons above should be silent.
+* [Contact](research/chapter15/contact/README.md) checks 3,631 ledger rows
+  and the 16-coefficient bound of 12. The [26-coefficient calculation](research/chapter15/review/residual.md)
+  gives 754 initial states, 32,960 normalized readings and a bound of 28.
+* [Cartier separation](research/chapter15/cartier/README.md) checks seeds
+  through degree 145 and 45 placements through $k=9$. The [second engine](research/chapter15/review/cartier.md)
+  compares the shared rows and reproduces 55 placements through $k=10$,
+  using inclusive degree $8\cdot3^k$ at each center.
 
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 

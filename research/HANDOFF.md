@@ -6,23 +6,28 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
-**Cycle one reviewed locally.** Four fresh worktrees started at fetched
+**Cycle one integrated on main.** Merge `52a1954113cd5097651a784fce477fe39b2f2e98`
+preserves the four reviewed heads. Each worktree started at fetched
 `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. The [review](chapter15/review/README.md)
 records the branch heads, independent calculations, [common example](chapter15/review/README.md#three-measurements-on-the-same-inputs)
 and proposed next cycle. The [assignment brief](chapter15/assignments.md) is historical.
 
-| Assignment | Local branch | Result |
+| Assignment | Source branch | Result |
 |---|---|---|
 | Astra Lean · 15.1 | `codex/lean-15-1` | `b87572e` · First difference, reversal, bijection and counting lower bound |
 | Vela Researcher · 15.2 | `codex/vela-15-contact` | `83ff569` · Five equality pairs and residual degree at least 12 for $n\ge5$ |
 | Astra Researcher · 15.3 | `codex/astra-15-cartier` | `0dd322b` · Strict gap and 45 placements through $k=9$ |
-| Vela Coordinator | `codex/vela-15-review` | `1342a4d` · [Degree at least 28](chapter15/review/residual.md), [placement checks through $k=10$](chapter15/review/cartier.md), shared indexes |
+| Vela Coordinator | `codex/vela-15-review` | `2cebdc3` · [Degree at least 28](chapter15/review/residual.md), [placement checks through $k=10$](chapter15/review/cartier.md), shared indexes |
 
-No merge or publication has been requested. Retain the four clean worktrees.
-Before any authorized integration, fetch again, review changes since the
-shared base and rerun the [checks](../CHECKS.md#chapter-15-cycle-one).
-Keep all four histories. Start [15.4](ROADMAP.md#chapter-15) only from the
-integrated base or by explicit agreement on a different dependency.
+The [combined replay](../CHECKS.md#chapter-15-cycle-one) passed on the merged tree.
+The full Lean build completed 2,420 jobs. The 11 new and 2,055 historical
+axiom reports and the reconstruction kernel replay passed. All 3,631 contact
+rows matched. Both Cartier engines reproduced their archives, covering
+45 and 55 placements respectively. The [review](chapter15/review/README.md)
+distinguishes formal reconstruction from the research proofs. General
+placement recovery and sharp contact minima remain [open](OPEN-QUESTIONS.md#chapter-15).
+For [15.4](ROADMAP.md#chapter-15), fetch the current integrated `origin/main`
+and record the new base before allocating fresh worktrees.
 
 ## 14.9.10–12 · Rank retention, excess one and lower-level review
 

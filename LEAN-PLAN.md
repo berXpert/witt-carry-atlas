@@ -6,7 +6,7 @@ This is a work queue for Codex. Place this file at the repository root. The plan
 
 **[Milestones 12.1–12.4 complete](lean/STATUS.md#milestone-123-results).** Signed cancellation at every reduced rational slope and the [exact identity classification](lean/STATUS.md#milestone-124-results) are proved. Keep 08.8 deferred.
 
-**[15.1 Reconstruction at infinity](research/chapter15/review/README.md#reviewed-heads)** is verified on the local Astra Lean branch. The [independent proof](research/chapter15/review/reconstruction.md) covers the same first difference. The original requests remain for reference.
+**[15.1 Reconstruction at infinity](research/chapter15/formal/README.md)** is verified in the integrated [Lean library](lean/WittCarryAtlas/Geometry/Reconstruction.lean). The [independent proof](research/chapter15/review/reconstruction.md) covers the same first difference. The original requests remain for reference.
 
 ## First request
 

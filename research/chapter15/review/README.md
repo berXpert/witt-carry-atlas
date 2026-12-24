@@ -14,16 +14,16 @@ remains open.
 Each worktree started at fetched `origin/main`
 `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. The change since the planning
 base `08d0b96` was the integrated Chapter 15 brief, indexes and pilot.
-The results are local and separate pending integration and publication
-instructions. Source paths in the table refer to the indicated head.
-The worktree name is `../witt-` followed by the suffix after `codex/`.
+Merge `52a1954113cd5097651a784fce477fe39b2f2e98` includes the base
+and all four heads as direct parents. The [combined checks](../../../CHECKS.md#chapter-15-cycle-one)
+run from a single checkout.
 
 | Owner | Branch and head | Source |
 |---|---|---|
-| Astra Lean | `codex/lean-15-1` · `b87572e525bd1f3b2588b4521f56bd1e0cbf0192` | `lean/WittCarryAtlas/Geometry/Reconstruction.lean` and `research/chapter15/formal/` |
-| Vela Researcher | `codex/vela-15-contact` · `83ff56966b0d14a5a588eef93668f0d4374b1094` | `research/chapter15/contact/README.md`, proof and complete ledger |
-| Astra Researcher | `codex/astra-15-cartier` · `0dd322b083ad524cc273d0b8fd49e80121f4ec1d` | `research/chapter15/cartier/proof.md`, seeds and census |
-| Vela Coordinator | `codex/vela-15-review` · this record | [Integral proof](reconstruction.md), [contact extension](residual.md), [Cartier review](cartier.md) |
+| Astra Lean | `codex/lean-15-1` · `b87572e525bd1f3b2588b4521f56bd1e0cbf0192` | [Reconstruction](../../../lean/WittCarryAtlas/Geometry/Reconstruction.lean) and [verification](../formal/README.md) |
+| Vela Researcher | `codex/vela-15-contact` · `83ff56966b0d14a5a588eef93668f0d4374b1094` | [Contact proof](../contact/README.md) and [ledger](../contact/pairs.tsv) |
+| Astra Researcher | `codex/astra-15-cartier` · `0dd322b083ad524cc273d0b8fd49e80121f4ec1d` | [Cartier proof](../cartier/proof.md), [seeds](../cartier/seeds.py) and [census](../cartier/rows.txt) |
+| Vela Coordinator | `codex/vela-15-review` · `2cebdc30676daff1162c994e519ca93dfdda443a` | [Integral proof](reconstruction.md), [contact extension](residual.md), [Cartier review](cartier.md) |
 
 The proof commit `7dc53542cc97bc3f18d59dccf8390eb1865f7679` contains the
 formal statements. To inspect a local source without changing branches,

@@ -16,8 +16,8 @@ $$
 $$
 
 It uses the reviewed run bounds, the scalar ghost windows and a small
-[integer calculation](seeds.py) through degree 145. It awaits independent
-review and has no Lean certificate. The proof follows the derivative at
+[integer calculation](seeds.py) through degree 145. It passed [internal mathematical review](../review/cartier.md)
+and has no Lean certificate. The proof follows the derivative at
 each prefix. At zero a cancellation can bring an older derivative back
 into the leading term. Keeping only the immediately preceding derivative
 would miss that case.
@@ -46,7 +46,7 @@ excluded cases. At each eligible $k$ the groups with a common $(c_0,c_1)$
 are singletons. This is a finite result. The prediction for $c_0$ alone
 cannot give injectivity. For example at $k=4$, $h=1,3$ both give 137,
 with $c_1=173,161$ respectively. At $k=9$, $h=4,7$ both give 33570,
-with $c_1=39759,38733$. Joint recovery is open, starting with $k=10$.
+with $c_1=39759,38733$. The [independent replay](../review/cartier.md#independent-finite-test) also separates all nine eligible placements at $k=10$. Joint recovery remains open, with $k=12$ the next eligible shell.
 
 | $k$ | Eligible placements | Distinct pairs | Minimum $c_1-c_0$ | Inclusive $L$ | Largest supported test $j$ |
 |---|---:|---:|---:|---:|---:|
