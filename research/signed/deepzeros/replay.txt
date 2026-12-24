@@ -1,0 +1,16 @@
+d, projections at 11 and 59 1745 [[[5, 1], [5, 1]], [[0], [53, 42]]]
+P1 / T^2 -54
+layer, first unit, residue 3 8 2
+layer, first unit, residue 4 4 1
+layer, modulus, quadratic, centered quartic mod 9 5 27 9 3
+layer, modulus, quadratic, centered quartic mod 9 6 27 9 4
+quartic determinant mod 27 18
+minus W mod 27 18
+d, projections at 11 and 59 1858 [[[4, 7], [0]], [[19, 5], [19, 5]]]
+P1 / T^2 -6
+layer, first unit, residue 3 4 2
+layer, first unit, residue 4 4 1
+layer, modulus, quadratic, centered quartic mod 9 7 81 9 8
+layer, modulus, quadratic, centered quartic mod 9 8 81 18 1
+quartic determinant mod 81 54
+plus and minus W mod 81 9 63

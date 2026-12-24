@@ -1,0 +1,23 @@
+scaled first layer 323 [0, 0, 0]
+scaled first layer 674 [24, 24, -48]
+scaled first layer 866 [-192, 96, 96]
+scaled first layer 1195 [96, 96, -192]
+scaled first layer 1217 [-12, -12, 24]
+scaled first layer 1633 [-96, 48, 48]
+scaled first layer 1649 [-48, -48, 96]
+scaled first layer 1745 [-108, 216, -108]
+scaled first layer 1858 [-24, 48, -24]
+primitive zeros in 74 twists, order 3 [299, 323, 731, 1073, 1178] order 9 []
+d, v(a), v(b), s, v(q2) 323 2 1 1 2
+d, v(a), v(b), s, v(q2) 674 1 2 1 1
+d, v(a), v(b), s, v(q2) 866 2 1 1 1
+d, v(a), v(b), s, v(q2) 1195 1 1 1 1
+d, v(a), v(b), s, v(q2) 1217 1 2 1 1
+d, v(a), v(b), s, v(q2) 1633 1 1 1 1
+d, v(a), v(b), s, v(q2) 1649 3 1 1 1
+d, v(a), v(b), s, v(q2) 1745 2 2 2 2
+d, v(a), v(b), s, v(q2) 1858 2 2 2 3
+d, centered slopes mod 243 265 211 130
+d, centered slopes mod 243 1003 60 222
+d, Y, Z mod 4782969 1745 4390929 45198 valuations 4 6
+d, Y, Z mod 4782969 1858 2144313 579069 valuations 4 5

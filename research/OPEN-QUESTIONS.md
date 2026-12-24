@@ -2,13 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.6 on 1513
+## After the 74-twist common-zero test
 
-1. On 323 the [cubic factors](signed/cubic/README.md) force both delays. What accounts for 674 and 866, whose nontrivial zeros are disjoint? Search for a second example with two cubic orbits beyond the original interval.
-2. When the [four balanced differences](signed/reflection/README.md) vanish, which additional entries control the next possible first degree? Is there a bound on the delays when $d$ varies?
+1. On 299, 731, 1073 and 1178, does the [vanishing cubic character](signed/delays/README.md#which-twists-can-gain-rank) give a rank gain of two? Search for a second example like 323 with two cubic orbits outside the 74 twists.
+2. Which [recursive top rows](signed/recursive/README.md) are realized by rank-two twists? Seek degree 20 and arithmetic constraints on the delays beyond the observed $\lambda^+=28$.
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
 4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
-5. The [conductor test](signed/criterion/README.md) separates 386 and 731. Can we predict the four extra trits on 265 and 1003 from lower character data?
+5. How often do the [normalized slopes](signed/fourtrits/README.md) agree for four or more trits? Can arithmetic invariants predict the number of extra determinant roots before evaluating the character traces?
 6. On [1513](signed/unit1513/README.md), can one exclude the primes above 1000 uniformly? Can one prove $S=1024(Y/9)$ by evaluating the projected moment on the rational basis, or establish the bounded common polynomial criterion without assuming BSD?
 
 See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.

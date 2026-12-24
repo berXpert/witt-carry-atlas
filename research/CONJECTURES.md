@@ -217,6 +217,12 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.25 | Every odd prime through 1000 has trivial primary Sha on 1513. | 🟠 C14.23–24 and [156 good-prime certificates](signed/good1513/README.md). No uniform theorem above 1000. |
 | C14.26 | The projected ratio equals 16 modulo $3^{70}$ and the real ratio differs from 16 by less than $10^{-88}$. | 🔵 [Moment and raw determinant](signed/unit1513/README.md#one-projected-moment-suffices) · 🟣 [Arb enclosure](signed/unit1513/real.txt). |
 | C14.27 | The common signed scalar is exactly 16 on 1513. | 🟡 [Equivalent moment identity and sufficient algebraic bound](signed/unit1513/README.md). A bounded common polynomial remains unproved. |
+| C14.28 | The rotated signed rows have an integral two-level recurrence detecting every finite first unit degree with the new top rows supplied. | 🟢 [Derivation](signed/recursive/README.md) · 🔵 All 19,683 level-three top rows. No uniform bound across twists. |
+| C14.29 | The plus degrees on 22466, 25987, 9170, 160906 and 115426 are 12, 14, 16, 18 and 28. | 🔵 [Continued fractions](signed/recursive/replay.txt) · 🟣 [Independent PARI evaluation](signed/delays/degrees.txt). |
+| C14.30 | Character traces and one quadratic input recover the four trits on 265 and 1003. The extra determinant roots have valuations 4 and 3,1 respectively. | 🟠 [Trace and Newton polygons](signed/fourtrits/README.md) · 🟣 [Log moments through degree ten](signed/delays/higher.txt). |
+| C14.31 | On 1745 and 1858 the rank stays two up the tower and the residual signed ideals have lengths four and six. | 🟠 [Exact layers, reductions and Pollack–Rubin](signed/deepzeros/README.md). |
+| C14.32 | Among the two samples only 323 has extra common zeros. Rank is constant on at least 69 of the 74 towers. | 🟠 [Residual ideals and primitive character evaluations](signed/delays/README.md). Four cubic gains remain undecided. |
+| C14.33 | The rational 3-primary Sha vanishes on all 74 twists. | 🟠 [Signed control, strict heights and Castella’s Theorem A](signed/delays/README.md#rational-3-primary-groups). No conclusion about other primary parts. |
 
 ## Operator and matrix study
 

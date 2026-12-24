@@ -1,0 +1,18 @@
+d, A+ mod 729, A- mod 243 265 145 142
+modulus, layers, C2, normalized, det 3 [1, 2] [1, 1] [1, 1] 0
+modulus, layers, C2, normalized, det 9 [3, 4] [4, 1] [4, 4] 0
+modulus, layers, C2, normalized, det 27 [5, 6] [4, 19] [22, 22] 0
+modulus, layers, C2, normalized, det 81 [7, 8] [58, 73] [49, 49] 0
+modulus, layers, C2, normalized, det 243 [9, 10] [220, 235] [211, 130] 81
+det W^2 through W^5 [81, 28, 5, 2]
+ratio W^0 through W^4 [13, 81, 43, 25, 6]
+old raw and conductor terms mod 243 70 11
+d, A+ mod 729, A- mod 243 1003 73 7
+modulus, layers, C2, normalized, det 3 [1, 2] [0, 0] [0, 0] 0
+modulus, layers, C2, normalized, det 9 [3, 4] [6, 6] [6, 6] 0
+modulus, layers, C2, normalized, det 27 [5, 6] [6, 15] [6, 6] 0
+modulus, layers, C2, normalized, det 81 [7, 8] [6, 15] [60, 60] 0
+modulus, layers, C2, normalized, det 243 [9, 10] [6, 96] [60, 222] 81
+det W^2 through W^5 [81, 57, 23, 8]
+ratio W^0 through W^4 [184, 81, 21, 26, 5]
+old raw and conductor terms mod 243 94 230

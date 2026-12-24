@@ -14,6 +14,8 @@ Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3
 
 The same commands include the [unit comparison](research/signed/units/README.md), [adaptive precision test](research/signed/criterion/README.md), [height tie and descent](research/signed/height323/README.md) and [second interval](research/signed/unit-tests/README.md). The short version recomputes 74 point regulators. The full version adds both 27-trit calculations and the new fourth moments. Each directory also has its own `check.sh`.
 
+Run the [14.2, 14.3 and 14.7 checks](research/signed/delays/README.md#reproduce) separately with `sh research/signed/delays/check.sh "$(command -v gp)"`. Append `--full` for the uncached character trace inputs, tenth log moments and independent PARI checks of the larger twists. Both modes are also part of the corresponding chapter command.
+
 For the first [14.6 investigation on 1513](research/signed/sha1513/README.md#reproduce) alone, run `sh research/signed/sha1513/check.sh "$(command -v gp)"`. Append `--full` for the two 27-trit signed calculations, interval check, good-prime moments and class certification. The [continuation](research/signed/unit1513/README.md#replay) runs separately with `sh research/signed/unit1513/check.sh "$(command -v gp)"`. It includes both CM twists, the new good-prime table and the 70-trit comparison. Append `--full` to regenerate the complete sweep, real enclosure and analytic projection. The combined chapter script includes both parts. Full interval checks require `python-flint==0.9.0`. Set `FLINT_PYTHON` to that Python executable if needed.
 
 ## Chapter 13.19 · Discrepancy and inversion
