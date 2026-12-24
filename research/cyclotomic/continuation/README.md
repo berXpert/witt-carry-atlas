@@ -18,7 +18,7 @@ For $E_{34}$, signed proportionality and the value of the common scalar are sepa
 | 13.23 | Universal carry identities | [Power series and determinant proofs](../universalformal/README.md) · [Six additional twists and nine simultaneous delays](../universal/README.md). |
 | 13.24 | General Lean formalization | [Sharp uniform precision and weighted sufficiency](../sharpformal/README.md). [Trace and unique signed reconstruction](../quotientformal/README.md). Arithmetic interpolation remains external. |
 | 13.25 | Hilbert-measure inversion across twists | Return to the fixed $E_{34}$ divisor with a constraint learned from the controls. Seek integral inversion, or an unbounded saving on the required multipliers. Test it against the rescaling obstruction below. |
-| 13.26 | Synthesis and research manuscript | Produce a manuscript, crosswalk from statements to claim IDs, independent replay package and [Lean inventory](formal.md#existing-standalone-results). Separate conditional and unconditional results and document any remaining BSD gap. |
+| 13.26 | Synthesis and research manuscript | [Chapter 13–14 working draft](../../manuscript/README.md), [claim map and replay](../../manuscript/evidence.md) and [Lean inventory](formal.md#existing-standalone-results). Complete the proof appendices, bibliography and independent replay package. |
 
 ## How to resume
 

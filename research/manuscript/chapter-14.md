@@ -1,0 +1,100 @@
+# 14 · Signed vanishing, rank and the Tate–Shafarevich group
+
+[Contents](README.md) · [Chapter 13](chapter-13.md) · [Claims and sources](evidence.md)
+
+## 14A. Equal valuations, different delays
+
+Write $F^\pm=\sum_j a_j^\pm T^j$ in the conventions of Chapter 13. Define
+$$
+ \lambda_*^\pm=\min\{j:a_j^\pm\not\equiv0\bmod3\},
+ \qquad \min\varnothing=+\infty.
+$$
+This definition tests the original integral series. Dividing out a positive power of three first would answer a different question. A rank-two series may have a nonzero quadratic term over $\mathbf Q_3$ and its first unit much later.
+
+**Counterexample 14A (C14.2–5).** The following three twists have identical ordered quadratic valuations. Their first plus units occur at three successive even degrees. The final column measures a determinant defined in 14B.
+
+| $d$ | $(v_3(a_2^+),v_3(a_2^-))$ | $(\lambda_*^+,\lambda_*^-)$ | $v_3([W^2]Q)$ |
+|---:|---:|---:|---:|
+| 299 | (1,0) | (4,2) | 0 |
+| 154 | (1,0) | (6,2) | 1 |
+| 257 | (1,0) | (8,2) | 2 |
+
+Even fixing $a_2^+\equiv3\bmod27$ permits degrees $4,6,8$ on $674,793,257$. On $323,674,866$ both signs are delayed. These examples motivate using the full row.
+
+**How to locate the first unit.** Under [signed reflection](../signed/reflection/README.md), rotating each row to its center makes the first and last thirds reversals of one another. Let $X_n$ be the rotated signed quotient, $L=3^{n+1}$, $U$ the last block at layer $n+2$ and $U^*=Y^{L-1}U(Y^{-1})$. The trace fixes the middle block. Substitution gives the [two-level recurrence](../signed/recursive/README.md)
+$$
+ X_{n+2}=Y^L X_n+\epsilon_{n+2}TD_n
+ \big(U-U^*+(Y^L-1)U\big).
+$$
+Rotation is a unit and $TD_n$ reduces to $T^{3^n-\deg B_n}$. Thus a nonzero reduced quotient identifies the first unit within this range. A zero quotient gives only a lower bound. Each step uses new entries of $U$. The [eight-entry Lean test](../signed/balanced/README.md) covers the specified level-three hypotheses through degree ten. The general row recurrence is a research argument.
+
+## 14B. Removing the forced cubic
+
+For conductor $N$, take $4^h=\pm N^{-1}$ with the sign chosen in $1+3\mathbf Z_3$. Write $H_+=h+3/4$ and $H_-=h+1/4$. Reflection with a double zero gives $a_3^\pm=(H_\pm/2-1)a_2^\pm$. Even when the quadratic determinant vanishes, the two different multipliers can leave a cubic. We therefore compare the centered series in the coordinate $W$.
+$$
+ W=Y+Y^{-1}-2=T^2/Y,\qquad C^\pm(W)=Y^{-H_\pm/2}F^\pm(T).
+$$
+With $A=(a,b)=(a_2^+,a_2^-)$ put $Q=[C,A]$ and $D_R=[C,R]$. The coefficient $[W]Q=[A,A]$ vanishes identically. The assertion $[W]D_R=0$ uses the arithmetic comparison. If $A=uR$ then $Q=uD_R$.
+
+**Criterion 14B (C14.14–15, C14.30).** With $(x,y)=(a_4^+,a_4^-)$, subtracting the two binomial corrections in the centered series gives
+$$
+ [W^2]Q=(xb-ya)+(5-2h)ab/16.
+$$
+Unequal valuations select the smaller one. At a tie, divide both terms by the common power of three and add their unit parts until the first nonzero trit. The [conductor calculation](../signed/criterion/README.md) gives valuations three and two on $386$ and $731$ even though both degree pairs are $(6,2)$. On $265$ and $1003$ the two terms cancel for four extra trits. A [character trace](../signed/fourtrits/README.md) accounts for those digits. A zero of this determinant expresses dependence of two vectors. A common zero of both signed series imposes two equations.
+
+## 14C. Common zeros and rank
+
+Let $L_n/\mathbf Q$ be the layer of degree $3^n$ in the cyclotomic $\mathbf Z_3$-extension. The two original rank-two samples have **74** twists, a subset of the 94 arithmetic comparisons. Explicit points give lower bounds. The cited CM signed main theorem, interpolation and control supply upper bounds in the [tower arguments](../signed/cubictower/README.md).
+
+| Twists within the 74 | Count | Rank on every positive layer | Signed gcd up to a unit |
+|---|---:|---:|---|
+| Remaining twists | 69 | 2 | $T^2$ |
+| $299,731,1073,1178$ | 4 | 4 | $T^2$ |
+| $323$ | 1 | 6 | $T^2\phi_1$ |
+
+The middle row shows why the gcd alone misses a cubic rank gain. On [323](../signed/cubic/README.md) the individual ideals have generators $T^2\phi_1^2$ and $T^2\phi_1$. Two further rank-six towers, [119323 and 424099](../signed/tower424099/README.md), lie outside the 74. Among the rank-three additions, [2774 and 4199](../cyclotomic/atlasextension/README.md) reach five. At this snapshot the cubic rank on 4895 is three or five.
+
+**Finite threshold for the CM family (C14.37).** Write $d_n=\dim_{\mathbf F_3}\operatorname{Sel}_3(E/L_n)$ for the ordinary Selmer group and $b_n=\deg B_n=(3^n-2+(-1)^n)/4$. Under the [CM and finite Fitting inputs](../signed/unbounded/README.md), for rational rank two, $n\ge1$ and $0\le j\le3^n+1-2b_n$,
+$$
+ \lambda_*^{s(n)}\ge j\quad\Longleftrightarrow\quad d_n\ge b_n+j .
+$$
+For instance $b_5=60$ and the cutoff is 124. A plus degree of exactly 30 requires $d_5=90$, by applying the test at 30 and 31. The non-CM examples below require a separate argument.
+
+## 14D. Two curves with the same signed degrees
+
+Use the [Hesse pencil](../signed/degree30/README.md)
+$$
+ H_{a,b,d}:\quad y^2=x^3-d^2(b^4+18a^2b^2-27a^4)x+4d^3ab(b^4+27a^4).
+$$
+Here $a,b$ are pencil parameters. Take $(a,b)=(3,23)$ and $d=91,97$. The common flexes identify the residual representations with those of the corresponding CM twists. Under the absolute modular-symbol transfer hypotheses, the two new split primes $37,1297$ contribute $3,27$ to both degrees. Thus both curves have $(30,30)$.
+
+**Tower comparison (C14.45–50).** The [early obstruction computations](../signed/earlylayers/README.md) give the first three dimensions. [Selmer transport](../signed/selmertransport/README.md) gives blocks of lengths $b_n,3,27$ from layer four. The [independent rank argument](../signed/rank97/README.md) gives rank two throughout. Since there is no $3$-torsion over these layers, the Kummer exact sequence subtracts two from each ordinary dimension to give the dimension of $\mathrm{Sha}[3]$.
+
+| Layer $n$ | Selmer 91 | Selmer 97 | $\mathrm{Sha}[3]$ 91 | $\mathrm{Sha}[3]$ 97 |
+|---:|---:|---:|---:|---:|
+| 1 | 2 | 4 | 0 | 2 |
+| 2 | 6 | 6 | 4 | 4 |
+| 3 | 12 | 12 | 10 | 10 |
+| 4 | 50 | 50 | 48 | 48 |
+| 5 | 90 | 90 | 88 | 88 |
+| $n\ge4$ | $b_n+30$ | $b_n+30$ | $b_n+28$ | $b_n+28$ |
+
+Thus fixing both signed degrees and the entire rank sequence still leaves room for different cubic $3$-torsion dimensions in Sha. Independent character nonvanishing and Kato's theorem give finiteness of the $3$-primary part at each finite layer under the [stated inputs](../signed/rank97/README.md#independent-rank-test-and-finiteness-of-3-primary-sha). The table measures the subgroup killed by three. It leaves higher exponents undetermined.
+
+## 14E. How long can both signs vanish?
+
+**A finite example (C14.53).** On $H_{270,137,1}$ the old signed degrees are zero. The split primes $4967,3070547$ contribute $9,19683$, and the nonsplit prime $11$ contributes zero. The [transfer calculation](../signed/fixedrank/README.md#finite-witness) gives
+$$
+ 34454-14762=63978-44286=19692
+$$
+at layers ten and eleven respectively. Both reduced rows have a surviving coefficient. The curve has rational rank two.
+
+**An infinite family (C14.51–52).** Let $H$ have good trace-zero reduction at three. Select split multiplicative primes $\ell\ne3$ with $3\mid v_\ell(\Delta_{\min})$ and put $h_\ell=3^{v_3(\ell^2-1)-1}$. Once $3^{n-1}\ge\max h_\ell$, the [single-curve lower bound](../signed/fixedrank/README.md#a-lower-bound-without-an-old-curve) gives
+$$
+ d_n\ge\min\left(3^{n-1},\,b_n+\sum_\ell h_\ell\right).
+$$
+With surjective $3$-adic representation the weak Fitting inclusion yields $\lambda_*^\pm\ge\sum h_\ell$ by taking arbitrarily large layers of both parities. The [prime construction](../signed/fixedrank/primes.md) and two-isogeny descent produce rank-two examples with both series zero modulo $(3,T^{3^k})$ for every prescribed $k$.
+
+**Open question.** Can one choose curves with growing $k$ on which both reductions are nonzero as power series? The zero series satisfies every prefix test. With rank unrestricted, [a separate Hesse argument](../signed/degree30/README.md#unbounded-finite-degrees-with-unrestricted-rank) gives unbounded finite degrees. The fixed-rank and original CM questions remain separate.
+
+[Evidence and appendix plan](evidence.md)

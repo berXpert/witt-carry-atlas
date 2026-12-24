@@ -1,6 +1,6 @@
 # Chapter 14 · Signed vanishing and higher cancellation
 
-[Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
+[Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
 **14.9.1–3 · Stable rank two on both Hesse twists.** [Independent descent and central values](rank97/README.md) put the extra cubic plane on 97 in Sha and give the modules killed by three at every layer.
 
