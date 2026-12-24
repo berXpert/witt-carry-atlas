@@ -15,4 +15,6 @@ for name in eight layer points; do
   "$gp" -fq -s 1024M "$d/$name.gp" >> "$tmp/actual" 2>&1
 done
 diff -u "$tmp/expected" "$tmp/actual"
-echo "Arithmetic 3-descent checks passed on E34 and E323."
+"$gp" -fq "$d/cutoff.gp" > "$tmp/actual" 2>&1
+diff -u "$d/cutoff.txt" "$tmp/actual"
+echo "Cubic 3-descent on E34 and E323 and four cutoff checks passed."

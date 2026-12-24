@@ -67,6 +67,12 @@ By inflation–restriction the $G$-fixed subspace of $\operatorname{Sel}_3(E_{32
 
 On both curves the lower bounds are point classes and exhaust the Selmer group. Thus the Kummer sequence gives vanishing of the 3-primary part of Sha in the cubic field.
 
+## Four direct tests at the cutoff
+
+For 299, 731, 1073 and 1178, [cutoff.gp](cutoff.gp) verifies four independent Kummer classes over $K$ for each curve. Take the rational point pairs from the [first](../quartic/replay.txt) and [second](../unit-tests/replay.txt) samples, then $P,\sigma P$ from the [cubic points](../cubictower/points.txt). The equations are checked again. For each good prime $p\equiv-1\bmod9$, $p\equiv3\bmod4$ up to 500 with unit denominators, try every root of the cubic modulo $p$ until the matrix has rank four. As on 323, multiply by the reduction order divided by three. This projects onto a group killed by three and factors through reduction of classes modulo three. The [rows](cutoff.txt) give the twist, prime, group order, root, order-three basis point and four trits. Only 71, 107 and 251 were needed.
+
+Thus $d_1\ge4$ on all four. This verifies the entire threshold test $1\le j\le4$ there against the [measured](../atlas/atlas.csv) [degrees](../unit-tests/comparison.csv) $4,6,4,4$ respectively. In particular the cutoff test treats the degree-six curve 731 just like the three degree-four curves. The reductions supply lower bounds only. The earlier binary independence tests would not by themselves certify independence modulo three of these particular columns.
+
 ## Replay
 
 From the repository root using PARI/GP 2.19.1 run
