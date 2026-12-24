@@ -121,6 +121,29 @@ c++ -std=c++17 -pthread -O3 "$D/five.cpp" -o "$T/five"
 cmp "$D/five.txt" "$T/five.txt"
 ~~~
 
+## Chapter 15 cycle three
+
+The [bounds review](research/chapter15/boundsreview/review.md) and
+[six-bit construction](research/chapter15/boundsreview/README.md) need
+Python 3.10+ with assertions enabled. Allow several minutes for the two
+ghost calculations. Run from the repository root.
+
+~~~sh
+set -eu
+D=research/chapter15/boundsreview
+T=$(mktemp -d)
+python3 -B "$D/windows.py" > "$T/windows.txt"
+cmp "$D/windows.txt" "$T/windows.txt"
+python3 -B "$D/crosscheck.py"
+python3 -B "$D/odd.py"
+~~~
+
+The first check compares 144 earlier witnesses, verifies the ternary
+three-digit classification and regenerates the binary table. The second
+uses the earlier integral engine and binary polynomial arithmetic to check
+247 sets. The last tests the local formulas for 5, 7, 11 and 13. The
+[cycle-two replay](#chapter-15-cycle-two) covers the short whole words.
+
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
 The combined driver includes the [14.9.7 audit](research/signed/boundsreview/README.md), [14.9.8 specialization](research/signed/localrank/README.md), [14.9.9 ledger](research/signed/excess/README.md) and [lowered-level symbol](research/signed/lowered/README.md). For just these four checks, run
