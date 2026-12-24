@@ -208,6 +208,11 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.16 | On 323 the height tie is exact and the 3-primary Sha over the rationals is trivial. | 🟠 [Vector theorem and separate cubic descent](signed/height323/README.md) using the stated identifications and C14.9 · 🟡 Exact $u=4$ remains open. |
 | C14.17 | The exact height line extends to both samples, with an individual unit for each point pair. | 🟠 [Rank and order argument](signed/unit-tests/README.md#the-height-tie-on-both-samples) · 🟣 [Independent arithmetic](signed/unit-tests/heights.py) verifies all 74 regulator pairs through six trits. |
 | C14.18 | The local prefactor alone predicts the leading vector modulo 729 on all new rows. | 🔴 [1513](signed/unit-tests/README.md#new-interval) gives $16R$ instead of $4R$. The scalar test does not determine Sha. |
+| C14.19 | On 1513 the listed two points give a full rank-two basis modulo torsion. | 🟢 [Saturation by two methods](signed/lattice1513/README.md) and [descent rank bound](signed/descent1513/README.md). |
+| C14.20 | The 2-primary Sha on 1513 has order four and exponent two. | 🟢 [Two explicit classes and the Cassels pairing](signed/descent1513/README.md) · 🟣 [PARI audit](signed/sha1513/audit.txt). |
+| C14.21 | The 2-isogenous curve has trivial 2-primary Sha. The two local prefactors times 2-primary orders both equal 16. | 🟢 [Dual Selmer group, isogeny and component counts](signed/factor1513/README.md). |
+| C14.22 | The signed scalar on 1513 is 16 modulo $3^{27}$ and the corresponding complex ratio differs from 16 by less than $10^{-34}$. | 🔵 [Two signed implementations](signed/factor1513/comparison.txt) · 🟣 [Independent enclosure](signed/sha1513/README.md#central-derivative-and-error-bound) · 🟡 Exact scalar open. |
+| C14.23 | All good odd primes through 31 have trivial primary Sha on 1513. | 🟠 [Finite-layer Fitting theorem and certified CM descent at 5](signed/sha1513/README.md#odd-primary-checks). The bad primes 17 and 89 remain open. |
 
 ## Operator and matrix study
 

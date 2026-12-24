@@ -46,7 +46,7 @@ The [six-trit transcript](replay.txt) uses the [quartic column order](../quartic
 
 Among the twelve new ties the gains are zero on five, one on three, two on three and four on 1003. Thus even four extra trits occur again. The conductor correction wins outright on none of these new rows. The test uses an algebraic identity and a precision rule. It requires no fitted parameters.
 
-**A failed scalar extrapolation.** The original check $A\equiv kR\bmod729$, $k=2\prod c_v/\#E(\mathbf Q)_{\rm tors}^2$, failed on 1513. The original sweep retains its assertion. For the new sample we test the determinant first and report the scalar separately. On this row $k=4$, $R=(241,570)$ and $A=(211,372)\equiv16R\bmod729$. The factor four beyond $k$ warrants an independent arithmetic investigation. No Sha order follows from the residue. The other 35 rows agree with $k$ to the available precision.
+**A failed scalar extrapolation.** The original check $A\equiv kR\bmod729$, $k=2\prod c_v/\#E(\mathbf Q)_{\rm tors}^2$, failed on 1513. The original sweep retains its assertion. For the new sample we test the determinant first and report the scalar separately. On this row $k=4$, $R=(241,570)$ and $A=(211,372)\equiv16R\bmod729$. The [subsequent 14.6 investigation](../sha1513/README.md) proves index one and 2-primary Sha of order four independently. No Sha order follows from the residue. The other 35 rows agree with $k$ to the available precision.
 
 ## The height tie on both samples
 

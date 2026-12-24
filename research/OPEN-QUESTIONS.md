@@ -2,14 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After the unit comparison and the 323 height tie
+## After 14.6 on 1513
 
 1. On 323 the [cubic factors](signed/cubic/README.md) force both delays. What accounts for 674 and 866, whose nontrivial zeros are disjoint? Search for a second example with two cubic orbits beyond the original interval.
 2. When the [four balanced differences](signed/reflection/README.md) vanish, which additional entries control the next possible first degree? Is there a bound on the delays when $d$ varies?
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
 4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
 5. The [conductor test](signed/criterion/README.md) separates 386 and 731. Can we predict the four extra trits on 265 and 1003 from lower character data?
-6. Investigate [1513](signed/unit-tests/README.md#new-interval) by checking the full point lattice and bounding 2-primary Sha independently. What accounts for the factor four beyond the local prediction?
+6. On [1513](signed/sha1513/README.md), bound the bad primary groups at 17 and 89. Can one exclude the good odd primes above 31 uniformly? Does the [isogeny comparison](signed/factor1513/README.md) suggest a constraint on the common unit beyond the 27 measured trits?
 
 See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.
 

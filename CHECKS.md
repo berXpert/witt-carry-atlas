@@ -8,11 +8,13 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
-## Chapter 14.1–14.3 and 14.7 · Signed twists
+## Chapter 14.1–14.3, 14.6 and 14.7 · Signed twists
 
-Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3.10+, PARI/GP 2.19.1 and the pinned Lean toolchain. The [combined checks](research/signed/README.md#reproduce) include both cubic rank witnesses, all 38 quartic rows, independent low-layer checks, the original Lean certificates and [balanced moments and precision transport](research/signed/balanced/README.md). Append `--full` for the complete scan, height and analytic computations, cubic-character contact and [higher finite layers](research/signed/contact/README.md). Allow several minutes and a 3072 MB PARI stack. The [13.20–13.26 handoff](research/cyclotomic/continuation/README.md) links the separate historical checks.
+Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3.10+, PARI/GP 2.19.1 and the pinned Lean toolchain. The [combined checks](research/signed/README.md#reproduce) include both cubic rank witnesses, all 38 quartic rows, independent low-layer checks, the original Lean certificates and [balanced moments and precision transport](research/signed/balanced/README.md). Append `--full` for the complete scan, height and analytic computations, cubic-character contact and [higher finite layers](research/signed/contact/README.md). Allow several minutes and a 4096 MB PARI stack. The [13.20–13.26 handoff](research/cyclotomic/continuation/README.md) links the separate historical checks.
 
 The same commands include the [unit comparison](research/signed/units/README.md), [adaptive precision test](research/signed/criterion/README.md), [height tie and descent](research/signed/height323/README.md) and [second interval](research/signed/unit-tests/README.md). The short version recomputes 74 point regulators. The full version adds both 27-trit calculations and the new fourth moments. Each directory also has its own `check.sh`.
+
+For [14.6 on 1513](research/signed/sha1513/README.md#reproduce) alone, run `sh research/signed/sha1513/check.sh "$(command -v gp)"`. Append `--full` for the two 27-trit signed calculations, interval check, good-prime moments and class certification. Both full Chapter 14 commands now require `python-flint==0.9.0`. Set `FLINT_PYTHON` to that Python executable if needed.
 
 ## Chapter 13.19 · Discrepancy and inversion
 

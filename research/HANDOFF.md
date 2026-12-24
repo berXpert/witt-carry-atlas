@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.6 on 1513
+
+All four worktrees started at fetched `91a9ee126f16b72e66a891d3548e9e6d184257b2`. Vela integrated the parallel commits in `codex/vela-14-6`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-lattice-1513` · `a864879` | [Point index by area and exhaustive search](signed/lattice1513/README.md) |
+| Astra Researcher | `codex/astra-sha-1513` · `d7be383` | [Rank and 2-primary Sha by tangent pairing](signed/descent1513/README.md) |
+| Vela | `codex/vela-factor-1513` · `3df0ff1` | [Isogeny, signed regulators and scalar](signed/factor1513/README.md) |
+
+The first two investigations establish independent bounds. The isogeny argument uses both results for the full basis and the exponent of Sha. The [integration note](signed/sha1513/README.md) adds a PARI audit, interval calculation and good-prime checks through 31. The exact signed scalar and the full odd-primary contribution remain open.
+
 ## Unit cancellation and the height line
 
 All four worktrees started at fetched `fe3a7c66b73fd8cc888bc183885af80be556eb6c`. Vela integrated the three parallel commits in `codex/vela-quartic-units`.
