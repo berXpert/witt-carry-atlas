@@ -8,6 +8,18 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 15 baselines
+
+The [opening example and targets](research/chapter15/README.md) use two pilot calculations. Run the preserved pre-cycle reconstruction check from the root with assertions enabled.
+
+~~~sh
+python3 -B research/chapter15/baseline/check_reconstruction.py
+~~~
+
+The checker constructs integral ghost components, checks each division and reduces modulo the prime. For $p=2,3,5,7$ the inclusive interior lengths start at one and end at $5,4,2,2$, respectively. Expect 268 words, 5,788 unordered same-length comparisons and distinct selected coefficient vectors at each fixed prime and length. A separate reversal through degree 39 inclusive checks the leading term $+t^{19644}$ of `11211112` minus `11112112`. The internal reversal uses exponent $3^9$ and the contact convention uses $3^9-1$, giving order 38. This is finite evidence for C15.1–2.
+
+For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/cartier.md#replay-without-switching-branches). It needs the historical Git object, a C++17 compiler and GMP. The 36 placements through $k=8$ include 16 eligible cases. New computations and the Chapter 15 Lean build are separate assignments.
+
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
 The combined driver includes the [14.9.7 audit](research/signed/boundsreview/README.md), [14.9.8 specialization](research/signed/localrank/README.md), [14.9.9 ledger](research/signed/excess/README.md) and [lowered-level symbol](research/signed/lowered/README.md). For just these four checks, run

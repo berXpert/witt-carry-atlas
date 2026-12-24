@@ -2,7 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
-Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
+Bernardino sets the direction. Vela coordinates review and the shared research indexes.
+
+## Chapter 15
+
+**Ready for a new thread.** Read the [plan](chapter15/README.md), then use the [coordinator prompt and assignments](chapter15/assignments.md#start-a-new-thread). Preparation started at fetched `08d0b962a5f8402497bd1df8c0791301d833b43a` on `codex/vela-chapter15`. Fetch again and record the actual shared research base before allocating worktrees.
+
+Astra Lean takes [15.1 reconstruction](chapter15/assignments.md#astra-lean), Vela Researcher takes [15.2 local–global contact](chapter15/assignments.md#vela-researcher) and Astra Researcher takes [15.3 Cartier separation](chapter15/assignments.md#astra-researcher). No research head has been assigned yet. Keep the [manuscript](manuscript/README.md) and historical worktrees intact. The Cartier pilot is referenced by commit in the [13.20 replay](cyclotomic/continuation/cartier.md).
 
 ## 14.9.10–12 · Rank retention, excess one and lower-level review
 

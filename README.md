@@ -4,6 +4,8 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
+**[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. See the [first assignments](research/chapter15/assignments.md).
+
 ## Universal rational realization
 
 **Every rational $r\ge 1$ occurs as $e(w)/d(w)$ for a finite ternary Witt word.** The [Lean theorem](lean/WittCarryAtlas/Ratios/Realization.lean) uses genuine Witt addition over $\mathbb F_3[t]$. Both orders are finite and positive. For $1\le r<3$ the word can end in a nonzero digit. For $r\ge3$ the construction uses trailing zeros.

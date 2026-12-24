@@ -2,6 +2,18 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
+## Chapter 15
+
+[Research plan](chapter15/README.md) · [Assignments and new thread](chapter15/assignments.md) · [Claims](CONJECTURES.md#chapter-15)
+
+| First cycle | Evidence needed |
+|---|---|
+| 15.1 · Astra Lean | Prove the degree and sign of the first difference for every prime, then derive coefficient injectivity. |
+| 15.2 · Vela Researcher | Measure contact of differences at the four rational points over $\mathbb F_3$. Separate the universal degree bound from restrictions on Witt words. |
+| 15.3 · Astra Researcher | Prove or refute strict Cartier separation for the eligible two-run words. Check placement recovery independently. |
+
+The first cycle can run in parallel. Later priorities depend on the first proofs and counterexamples. Preserve the following Theorem A work for review.
+
 ## Theorem A · Results and priorities
 
 | Investigation | Result | Next test |
