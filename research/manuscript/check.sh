@@ -12,6 +12,10 @@ sh research/signed/boundsreview/check.sh "$gp"
 sh research/signed/localrank/check.sh "$gp"
 sh research/signed/lowered/check.sh "$gp"
 sh research/signed/excess/check.sh "$gp"
+sh research/signed/retention/check.sh "$gp"
+sh research/signed/excessone/check.sh "$gp" "${2:-}"
+sh research/signed/sectiondivision/check.sh "$gp"
+sh research/signed/lowerreview/check.sh
 sh research/signed/nonvanish/check.sh
 sh research/signed/hessepair/check.sh "$gp"
 sh research/signed/earlylayers/check.sh "$gp"

@@ -19,7 +19,20 @@ for part in boundsreview localrank excess lowered; do
 done
 ~~~
 
-These checks cover six residual Frobenius lifts, 14,742 block partitions, four specializations with two marked primes, 18 exact Hesse rows, 11 prime-triple bounds, six quadratic base changes and the comparison of levels 526 and 6838. The manuscript index now includes 165 claims, including open questions.
+These checks cover six residual Frobenius lifts, 14,742 block partitions, four specializations with two marked primes, 18 exact Hesse rows, 11 prime-triple bounds, six quadratic base changes and the comparison of levels 526 and 6838. The manuscript index now includes 174 claims, including open questions.
+
+For 14.9.10–12 the driver also checks [ten rational fibres](research/signed/retention/README.md), [two rank-two examples](research/signed/excessone/README.md), [section division](research/signed/sectiondivision/README.md) and [independent Manin relations](research/signed/lowerreview/README.md). To run only these checks with the dependencies below, use
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/signed/retention/check.sh "$gp"
+sh research/signed/excessone/check.sh "$gp" --full
+sh research/signed/sectiondivision/check.sh "$gp"
+sh research/signed/lowerreview/check.sh
+~~~
+
+Omitting `--full` reuses the saved Fourier accumulators for the two Zywina examples. The interval replay presupposes the stated period lattice. These tests do not certify the external arithmetic inputs.
 
 Run `sh research/manuscript/check.sh "$(command -v gp)" --full` with PARI/GP 2.19.1, Python 3.10+ with `python-flint==0.9.0` and [Lean 4.30.0 with pinned Mathlib](research/cyclotomic/interpolationformal/README.md#replay). Use `FLINT_PYTHON` for the Python executable with FLINT and `LEAN_PROJECT` for an absolute populated Lean project if separate. Allow a 1024M GP stack.
 

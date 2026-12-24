@@ -6,6 +6,8 @@ The source revision for the original evidence is `9fba8c5a6219760303123c3d2a2ce3
 
 The 14.9.7–9 revision starts from `f27e13dd830b8142d7ea38a6f8234d732b185cb8` and adds C14.60–70 to the 154-claim edition. The [literature comparison](prior-work.md) revises attribution within this inventory. The [model identifications](specialization.md) and [local rank argument](../signed/localrank/README.md) separate the substitutions from the specialization proof. Run `python3 research/manuscript/models.py` to check the substitutions on seven Hesse rows, eleven prime triples and additional scaling and local examples. This adds no rank or Selmer certificate.
 
+The 14.9.10–12 revision starts from `c19b0708e1b7d53667692ff9f2bcc5122490d327`. C14.71–79 extend the inventory to 174 claims. The [generated tables](tables.md) retain both repeated fibres to display all twelve targets. The Zywina trits refer to doubled paired differences. These two exact analytic examples use the period input of Theorem B. The prime-triple obstruction and level-lowering audit do not depend on this input.
+
 ## Statement index
 
 Each range assigns a group of claims to its main discussion or supporting appendix. An assignment includes failed tests and open questions. It does not assign a single proof status to the whole range.
@@ -46,7 +48,11 @@ Each range assigns a group of claims to its main discussion or supporting append
 | 14E–F | C14.60–62 | [Selmer audit](../signed/boundsreview/README.md). The signed upper comparison needs the stated image and analytic inputs. |
 | 14E–F | C14.63–64 | [Local specialization](../signed/localrank/README.md) and [prime-triple review](../signed/localrank/triples.md). |
 | 14F | C14.65–66 | [Level lowering and excess](../signed/lowered/README.md). The finite replay covers conductor 6838. |
-| 14F | C14.67–70 | [Sharpness, parity, generic rank and the open sequence](../signed/excess/README.md). Rank retention for the forced shifts remains open. |
+| 14F | C14.67–70 | [Sharpness, parity, generic rank and the open sequence](../signed/excess/README.md). Rank retention for unbounded shifts remains open. |
+| 14F | C14.71–73 | [Hesse rank certificates and uniform bounds](../signed/retention/README.md). |
+| 14F | C14.74–75 | [Prime-triple obstruction and two exact witnesses](../signed/excessone/README.md). |
+| 14F | C14.76–77 | [Division of the sections and finiteness](../signed/sectiondivision/README.md). |
+| 14F | C14.78–79 | [Independent lower-level audit and second rank test](../signed/lowerreview/README.md). |
 
 ## Reproducing the draft
 

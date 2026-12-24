@@ -4,6 +4,19 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.9.10–12 · Rank retention, excess one and lower-level review
+
+All four worktrees started from fetched `c19b0708e1b7d53667692ff9f2bcc5122490d327`. Vela reviewed and merged the three parallel heads on `codex/vela-signed-twelve`.
+
+| Assignment | Branch and result | Evidence |
+|---|---|---|
+| Astra Researcher · 14.9.10 | `codex/astra-retention` · `769a395` | [Ten rank-two fibres, obstruction matrix and sieve](signed/retention/README.md) |
+| Vela Researcher · 14.9.11 | `codex/vela-excess-one` · `34bfc5a` | [Prime triples and two interval certificates](signed/excessone/README.md) |
+| Astra Researcher · 14.9.12 | `codex/astra-lower-review` · `5380dab` | [Independent eigenline review, Manin edges and Fitting test](signed/lowerreview/README.md) |
+| Vela coordinator · 14.9.11 | `codex/vela-signed-twelve` · `d6429bd` | [Division of sections and Siegel finiteness](signed/sectiondivision/README.md) |
+
+The [combined replay](../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation) passed all four new checks, 174 claim mappings, 94 vector comparisons, 115 axiom reports and 347 Lean kernel declarations. C14.71–79 distinguish the proofs from the finite certificates. The two Zywina degree calculations use Chi–Liu–Nie v2. The internal review of C14.65–66 is independent of that input. The arithmetic arguments await external review. Lean is unchanged. [C14.70 remains open](OPEN-QUESTIONS.md).
+
 ## 14.9.7–9 · Local conditions and signed excess
 
 The integrated revision `f27e13dd830b8142d7ea38a6f8234d732b185cb8` was published and fetched before creating four fresh worktrees. Vela reviewed the three parallel heads in `codex/vela-signed-audit`.

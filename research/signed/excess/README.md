@@ -34,7 +34,7 @@ Use the notation and residue assumptions of [14.9.5](../fixedrank/README.md#an-i
 * At $\ell$ the split $I_3$ contributes $-1$. At $p$ and $r$ the types are $I_1$ and $I_2$. The tangent square classes are $10$ at $p$ and $5$ at $r$. Indeed the first node is at $45q/2$ with $729q\equiv16n^2\bmod p$. The other is at zero with $81q\equiv-n^2\bmod r$, and its tangent square is $-45q$. In each case $n$ is a unit since the primes are distinct.
 * We have $p\equiv3\bmod8$ and $r\equiv3\ell^3p\bmod5$. Hence $(10/p)=-(p/5)$ and $(5/r)=(r/5)=(p/5)$. Exactly one of $p,r$ is split.
 
-Including the real place gives $w(E)=+1$. Thus for the two finite degrees supplied by [Theorem A](../../manuscript/README.md), **both** $\lambda^s-h_\ell$ belong to $\{1,3,5,\ldots\}$. Zero excess is impossible on this sequence. The smallest open target there is simultaneous excess one.
+Including the real place gives $w(E)=+1$. Thus for the two finite degrees supplied by [Theorem A](../../manuscript/README.md), **both** $\lambda^s-h_\ell$ belong to $\{1,3,5,\ldots\}$. Zero excess is impossible on this sequence. The [later two-section test](../excessone/README.md) excludes one on both signs and raises the smallest open target there to simultaneous excess three.
 
 ## New exact rank-two witnesses
 

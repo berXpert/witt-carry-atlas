@@ -112,6 +112,15 @@ The [local specialization](../signed/localrank/README.md) prescribes the full el
 | $H_{54,59,34}$ | 82 | (84,86) | (2,4) |
 | [Conductor 6838](../signed/lowered/README.md#a-rank-two-test-without-a-lower-elliptic-partner) | 1 | (2,2) | (1,1) |
 
-The [Hesse and prime-triple ledger](../signed/excess/ledger.csv) records the precision and unit on each exact row separately from eleven lower bounds. The last example above uses a separate calculation at level 526, which has no rational weight-two cuspidal eigenform. For the prime triples both excesses are positive odd integers. [Generic rank two and exact equality on the Hesse surfaces](../signed/excess/README.md) leave the rational rank constraint to be met on an unbounded sequence.
+The [Hesse and prime-triple ledger](../signed/excess/ledger.csv) records the precision and unit on each exact row separately from eleven lower bounds. The last example above uses a separate calculation at level 526, which has no rational weight-two cuspidal eigenform. The [independent Manin calculation](../signed/lowerreview/README.md) recovers both levels and proves $d_0=d_1=2$ at conductor 6838.
+
+| Family | Full weight | Excesses | Evidence |
+|---|---:|---:|---|
+| Original prime triples | $h_\ell$ | both odd and at least 3 | [Two local tests](../signed/excessone/README.md) |
+| Zywina, conductor 602329208 | 1 | $(3,3)$ | [Period input and interval check](../signed/excessone/README.md#certifying-the-surviving-units) |
+| Zywina, conductor 232530200 | 3 | $(3,7)$ | Same period input |
+| Marked Hesse surface, $k=12$ | 1,594,328 | $(0,0)$ | [Four primes and a rank-two minor](../signed/retention/README.md#exact-fibres) |
+
+On the full-image Zywina family [the section argument](../signed/sectiondivision/README.md) excludes an infinite one-mark sequence of excess one. On the [Hesse surfaces](../signed/excess/README.md) ten rational fibres now realize the generic rank two through $k=12$. The [uniform bound](../signed/retention/README.md#two-applications-of-the-sieve) leaves a rank interval for unbounded $k$.
 
 [Evidence and appendix plan](evidence.md)

@@ -8,7 +8,10 @@
 |---|---|---|
 | [14.9.7](signed/boundsreview/README.md) | Both estimates pass internal review. Algebraic excess over the full Tamagawa weight equals an unramified signed dimension. | Compare that dimension with the [lowered analytic order](signed/lowered/README.md) without presuming characteristic equality. |
 | [14.9.8](signed/localrank/README.md) | A rational version of the specialization proof permits prescribed local opens and the exact set of 3-divisible Tamagawa primes. | Review the paired isogeny argument and the orientation of the multiplicative fibres externally. |
-| [14.9.9](signed/excess/README.md) | Exact witnesses, two finite excess tests and a generic rank-two family with prescribed shifts. | Resolve [C14.70](OPEN-QUESTIONS.md). The Hesse route needs rank retention over the rationals. The prime triples require positive odd excess. |
+| [14.9.9](signed/excess/README.md) | Exact witnesses, two finite excess tests and a generic rank-two family with prescribed shifts. | Resolve [C14.70](OPEN-QUESTIONS.md). The Hesse route needs rank retention over the rationals. The prime triples require odd excess at least three. |
+| [14.9.10](signed/retention/README.md) | Ten rank-two fibres cover $k=1,\dots,12$. With unbounded weights the parent line supports some fixed rank at most 24. | Control the obstruction matrix on the remaining primes after sieving. |
+| [14.9.11](signed/excessone/README.md) | Each prime-triple excess is at least three. Two other rank-two examples give $(3,3),(3,7)$ with a period input. | Test $(3,3)$ on the triples. For excess one, resolve the [remaining division cases](signed/sectiondivision/README.md). |
+| [14.9.12](signed/lowerreview/README.md) | C14.65–66 pass internal review. Independent computations agree on 11,088 edges. | Seek external review of the Hecke actions and period normalization, then compare the two excess formulas. |
 
 ### Original acceptance criteria
 
