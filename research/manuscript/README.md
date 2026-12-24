@@ -1,14 +1,16 @@
-# Cyclotomic carries and signed vanishing at three
+# Simultaneous unboundedness of signed analytic Iwasawa invariants at Mordell–Weil rank two
 
-**Witt Carry Atlas · Chapters 13–14 · Working manuscript**
+**Witt Carry Atlas · Chapters 13–14 · Working manuscript at $p=3$**
+
+[Prior work and scope](prior-work.md) · [Known families and specialization](specialization.md)
 
 [13B–C theorem section (PDF)](../../output/pdf/13bc.pdf) · [Chapter 13](chapter-13.md) · [Chapter 14](chapter-14.md) · [Claim map and replay](evidence.md) · [Numerical tables](tables.md)
 
 ## Abstract
 
-We recover a signed coefficient by exact division of its cyclotomic representative and prove a sharp uniform precision bound. A ternary trace law determines both series, including their constant terms. On 94 quadratic twists of $y^2=x^3-x$, the leading vectors agree with a prediction from rational-point heights, local factors and 2-primary Sha modulo $3^{10}$. The exact BSD scalar remains open.
+We give an argument that both signed analytic Iwasawa $\lambda$-invariants at 3 can grow arbitrarily large together on non-CM elliptic curves over $\mathbf Q$ of Mordell–Weil rank exactly two. Each curve has good trace-zero reduction and both $\mu$-invariants vanish. Kim previously obtained simultaneous algebraic growth without a rank constraint. We specialize Zywina's rank-two family with a split multiplicative prime that has many places above it in the cyclotomic tower. Two Selmer comparisons on a single curve relate that count to both analytic degrees. We use He–Yan for nonvanishing.
 
-In the cyclotomic $\mathbf Z_3$-extension of $\mathbf Q$, both signed analytic first unit degrees can be arbitrarily large simultaneously among elliptic curves of rational rank two. We combine a construction by two-isogeny descent with a contribution to each residual signed Selmer group from split multiplicative reduction. A modular-symbol argument detects a unit on both branches. For two other curves, comparing the cubic specialization with a norm kernel determines the full 3-primary Tate–Shafarevich group over the first layer. We separate the arithmetic arguments from a formal result identifying the signed pair by convergent character values.
+The companion results concern exact coefficient extraction, sharp precision and reconstruction from primitive characters. On 94 twists of $y^2=x^3-x$ the leading vectors agree with an arithmetic prediction modulo $3^{10}$. The exact BSD scalar remains open. For two Hesse twists we also determine the cubic 3-primary Tate–Shafarevich groups subject to the period input in §4.
 
 This draft gives the statements, connecting arguments and proof locations. The [claim register](../CONJECTURES.md) tracks their different kinds of evidence. The arithmetic proofs still need external mathematical review.
 
@@ -38,20 +40,24 @@ The formal implication takes these two symbol laws, exact roots and the specifie
 
 ## 2. Nonvanishing and prior work
 
-For good reduction at 3 and $a_3=0$, both analytic $\mu$-invariants vanish. This case of [Pollack's Conjecture 6.3](https://math.bu.edu/people/rpollack/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=26) is already covered by [He–Yan, Corollary 3.12 and Conjecture 3.11(2)](https://arxiv.org/pdf/2612.21606#page=40). Their condition at $p=3$ requires no joint distribution conjecture. We make no priority claim for nonvanishing.
+[Kim (2009)](https://homepages.ecs.vuw.ac.nz/~bdkim/Lambda.pdf#page=6) already counts places above a prime in comparing both signed Selmer groups of congruent curves. His construction uses the same Rubin–Silverberg pencil as our Hesse examples. The proof of A uses a different family, [Zywina's rank-two model](https://arxiv.org/pdf/2602.10865#page=20). We give the [two changes of variables](specialization.md). Our question is whether one can force both **analytic** degrees to grow while keeping rational rank exactly two. The [comparison with prior results](prior-work.md) identifies the hypotheses that still need checking for a direct deduction from the literature. We make no priority claim.
+
+For good reduction at 3 and $a_3=0$, both analytic $\mu$-invariants vanish. This case of [Pollack's Conjecture 6.3](https://math.bu.edu/people/rpollack/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=26) is already covered by [He–Yan, Corollary 3.12 and Conjecture 3.11(2)](https://arxiv.org/pdf/2612.21606#page=40). Their condition at $p=3$ requires no joint distribution conjecture.
 
 The [alternative argument](../signed/nonvanish/README.md) represents a primitive period modulo three by two cusps whose denominator exponents are $k,k+2j$. The prime lemma allows ten generators, avoiding the need to produce a single prescribed primitive root. Taking $k=2,3$ detects the two signs because the units are exhausted by $\pm4^i$. The [320 Hecke checks and two cusp pairs](../signed/nonvanish/replay.txt) illustrate these steps. They do not establish the prime lemma.
 
 ## 3. Fixed rank and a second proof via signed Selmer groups
 
-**Theorem A.** For every $k\ge1$ there are non-CM curves over $\mathbf Q$ of exact rational rank two and good trace-zero reduction at 3 satisfying
+For $s\in\{+,-\}$ let $\mu^s$ be the minimum 3-adic valuation of the coefficients of the signed analytic series and $\lambda^s$ the first index attaining that minimum when the series is nonzero. The first **unit** index coincides with $\lambda^s$ when $\mu^s=0$ and is infinite if no coefficient is a unit.
+
+**Theorem A.** For every $k\ge1$ there are non-CM curves over $\mathbf Q$ of Mordell–Weil rank exactly two and good reduction at 3 with $a_3=0$ satisfying
 $$
- 3^k\le\min(\lambda^+,\lambda^-)\le\max(\lambda^+,\lambda^-)<\infty .
+ \mu^+=\mu^-=0,\qquad 3^k\le\min(\lambda^+,\lambda^-)\le\max(\lambda^+,\lambda^-)<\infty .
 $$
 
-First use the [prime triple lemma](../signed/fixedrank/primes.md) and [two-isogeny descent](../signed/fixedrank/README.md#an-infinite-rank-two-family). The prime $\ell$ is fixed before taking the limit in the prime lemma. The constructed curve has split reduction of type $I_3$ there and $h_\ell=3^{v_3(\ell^2-1)-1}\ge3^k$. The [ordinary Selmer lower bound and finite Fitting inclusion](../signed/fixedrank/README.md#a-lower-bound-without-an-old-curve) give both inequalities from below. Section 2 excludes an infinite first unit index on either sign. This proves A. The quantifier ranges over curves, with no assertion about a single twist family or the exact first unit index for each triple.
+**Proof via finite layers.** In Zywina's family use the [prime triple lemma](../signed/fixedrank/primes.md) and [two-isogeny descent](../signed/fixedrank/README.md#an-infinite-rank-two-family). The prime $\ell$ is fixed before taking the limit in the prime lemma. The constructed curve has split reduction of type $I_3$ there and $h_\ell=3^{v_3(\ell^2-1)-1}\ge3^k$. The [ordinary Selmer lower bound and finite Fitting inclusion](../signed/fixedrank/README.md#a-lower-bound-without-an-old-curve) give both inequalities from below. Section 2 excludes an infinite first unit index on either sign. This proves A. The quantifier ranges over curves, with no assertion about a single twist family or the exact first unit index for each triple.
 
-Here is a separate comparison directly on the two signed groups. Write $S_s$ for signed Selmer with $E[3^\infty]$ coefficients at infinity and $X_s=S_s^\vee$. For a finite set of split multiplicative primes $\ell\ne3$ with minimal discriminant valuation divisible by three we have
+**Proof via signed Selmer groups.** Retain the same specialization and the nonvanishing input of §2. We replace the finite-layer Fitting argument by a comparison directly on the two signed groups. Write $S_s$ for signed Selmer with $E[3^\infty]$ coefficients at infinity and $X_s=S_s^\vee$. For a finite set of split multiplicative primes $\ell\ne3$ with minimal discriminant valuation divisible by three we have
 $$
  \sum_\ell h_\ell\ \le\ \dim_{\mathbf F_3} S_s[3].
 $$
@@ -63,7 +69,7 @@ For the prime triples we also have
 $$
  \dim_{\mathbf F_3} S_s[3]\le\lambda^s<\infty .
 $$
-Indeed the [full 3-adic image](../signed/fixedrank/README.md#an-infinite-rank-two-family) supplies a determinant-one elementary unipotent with upper entry 1. Its lift fixes the cyclotomic tower and has free rank-one coinvariants, verifying (im) in [Theorem 9.21](https://arxiv.org/pdf/2409.01350#page=84). Thus [Theorem 10.4](https://arxiv.org/pdf/2409.01350#page=87) gives **integral** signed characteristic divisibility. By section 2 there is no factor 3 in the characteristic generator. The structure theorem gives finite generation over $\mathbf Z_3$ of rank at most $\lambda^s$. [Kim's no-finite-submodule theorem](https://arxiv.org/pdf/1607.03612#page=2) excludes the finite torsion subgroup, so reduction of $X_s$ modulo three has that same dimension. This gives a second path to A. The upper bound uses analytic nonvanishing and cannot by itself establish it.
+Indeed the [full 3-adic image](../signed/fixedrank/README.md#an-infinite-rank-two-family) supplies a determinant-one elementary unipotent with upper entry 1. Its lift fixes the cyclotomic tower and has free rank-one coinvariants, verifying (im) in [Theorem 9.21](https://arxiv.org/pdf/2409.01350#page=84). Thus [Theorem 10.4](https://arxiv.org/pdf/2409.01350#page=87) gives **integral** signed characteristic divisibility. By section 2 there is no factor 3 in the characteristic generator. The structure theorem gives finite generation over $\mathbf Z_3$ of rank at most $\lambda^s$. [Kim's no-finite-submodule theorem, as stated by Kitajima–Otsuki, Theorem 1.1](https://arxiv.org/pdf/1607.03612#page=2) excludes the finite torsion subgroup, so reduction of $X_s$ modulo three has that same dimension. This gives a second path to A. The upper bound uses analytic nonvanishing and cannot by itself establish it.
 
 ### A comparison family with computable degrees
 
@@ -80,7 +86,7 @@ The [stable rank and residual calculation](../signed/rank97/README.md) supplies 
 | Statement | Claim IDs | Remaining audit before submission |
 |---|---|---|
 | Reconstruction, precision and primitive evaluation | C13.81, C13.87–88, C13.90–95 | The [five-module audit](lean/README.md) and [arithmetic comparison](normalization/README.md) cover different inputs. A curve-specific Lean instantiation remains open. |
-| Theorem A | C14.51–52, C14.55–57 | Review the scaled prime correlations, descent and two Selmer comparisons independently. Compare fixed-rank results in the literature before asserting novelty. |
+| Theorem A | C14.51–52, C14.55–57 | Audit the [two single-curve bounds](prior-work.md) and the prime correlations and descent. Test the [local refinement of specialization](specialization.md) separately. |
 | Hesse sections | C14.58 | Review the absolute-symbol transfer assumptions separately from the seven GP examples. |
 | Theorem B | C14.45–46, C14.49–50, C14.59 | Check the six localizations, support of the dual obstruction and period lattice independently. |
 | [94 arithmetic comparisons](../cyclotomic/atlasextension/README.md) | C13.85–86, C13.89 | Retain the finite precisions. The leading scalar and an unconditional BSD identity remain separate issues. |

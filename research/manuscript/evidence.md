@@ -4,6 +4,8 @@
 
 The source revision for the original evidence is `9fba8c5a6219760303123c3d2a2ce391f744de02`, the fetched base of `codex/vela-13bc`. This edition merges the earlier draft `56f43d5` with the arithmetic manuscript on main. New claims C13.92–95 belong to this edition. See the [current claim register](../CONJECTURES.md) for their evidence. The [earlier register](https://github.com/berXpert/witt-carry-atlas/blob/9fba8c5a6219760303123c3d2a2ce391f744de02/research/CONJECTURES.md) records the preceding 150 claims. The [handoff](../HANDOFF.md) records individual branches and reviews. Later results should be dated and assigned new claims before this snapshot is advanced.
 
+The [literature comparison](prior-work.md) revises attribution within this inventory. The [model identifications and proposed specialization test](specialization.md) separate exact substitutions from an open refinement. Run `python3 research/manuscript/models.py` to check the substitutions on seven Hesse rows, eleven prime triples and additional scaling and local examples. This adds no rank or Selmer certificate.
+
 ## Statement index
 
 Each range assigns a group of claims to its main discussion or supporting appendix. An assignment includes failed tests and open questions. It does not assign a single proof status to the whole range.
@@ -35,11 +37,11 @@ Each range assigns a group of claims to its main discussion or supporting append
 | 13D–E, Appendix B | C14.18–27 | [1513 descent](../signed/descent1513/README.md), [isogeny](../signed/factor1513/README.md), [odd primes through 1000](../signed/good1513/README.md) and [70-trit projection](../signed/unit1513/README.md). |
 | 14C | C14.31–34, C14.36, C14.42–44, C14.54 | [Delay survey](../signed/delays/README.md), [cubic gains](../signed/cubictower/README.md), [degree-20 roots](../signed/degree20/README.md), [other towers](../signed/tower424099/README.md), [rank three](../cyclotomic/atlasextension/README.md). |
 | 14C, Appendix C | C14.37–38, C14.41 | [CM threshold](../signed/unbounded/README.md) and [independent cubic descent](../signed/selmerdescent/README.md). The cubic cutoff is four. |
-| 14D–E | C14.39–40 | [Absolute modular symbols and Hesse family](../signed/degree30/README.md). Unbounded finite degrees here allow rank to vary. |
+| 14D–E | C14.39–40 | [Absolute modular symbols and Hesse family](../signed/degree30/README.md). Kim's pencil and algebraic growth precedent allow rank to vary. |
 | 14D, Appendix C | C14.45–48 | [Transport](../signed/selmertransport/README.md), [early layers](../signed/earlylayers/README.md), [finite set theorem](../signed/generaltransport/README.md) and degree 730. Check local conditions in each application. |
 | 14D | C14.49–50 | [Independent 2-descent and analytic argument](../signed/rank97/README.md). Finiteness by layer leaves higher exponents open. |
-| 14E | C14.51–53 | [Single-curve bound, family and finite witness](../signed/fixedrank/README.md), [prime lemma](../signed/fixedrank/primes.md). The weak Fitting step uses surjectivity. |
-| 14E | C14.55–58 | [Theorem A and signed Selmer comparison](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups), [seven prime pairs](../signed/hessepair/README.md). The separate prime-pair infinitude claim is conditional. |
+| 14E | C14.51–53 | [Single-curve bound, family and finite witness](../signed/fixedrank/README.md), [prime lemma](../signed/fixedrank/primes.md). The rank model is Zywina's. The weak Fitting step uses surjectivity. |
+| 14E | C14.55–58 | [Theorem A and signed Selmer comparison](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups), [seven prime pairs](../signed/hessepair/README.md). He–Yan supplies finiteness. The separate prime-pair infinitude claim is conditional. |
 | 14D | C14.59 | [Cubic specialization](../signed/sha97/README.md). The full group calculation uses the stated lattice input. |
 
 ## Reproducing the draft

@@ -2,6 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Theorem A after comparison with prior work
+
+1. Does either [single-curve estimate](manuscript/prior-work.md) follow from known results without a congruent partner? Audit the shared local assumptions even if both proofs give the same lower bound.
+2. Does [Zywina’s proof allow the prescribed local opens](manuscript/specialization.md) at exact rank two? Can one prescribe several split primes at once?
+3. Can both analytic degrees stay within an absolute constant of the same marked sum as it grows? Compare with the full sum over all eligible primes to detect omitted local contributions.
+
+The [roadmap](ROADMAP.md) gives the review criteria for 14.9.7–9. The questions below retain their earlier context.
+
 ## After signed nonvanishing and cubic specialization
 
 1. Review the [fixed-rank theorem](manuscript/README.md) independently. Can the excess over the forced split shift be bounded on an explicit sequence? The [two Hesse sections](signed/hessepair/README.md) give exact degrees but simultaneous prime values for unbounded shifts remain conjectural. Unboundedness in the original CM twist family is separate.

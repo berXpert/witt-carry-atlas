@@ -14,6 +14,7 @@ sh research/signed/earlylayers/check.sh "$gp"
 sh research/signed/rank97/check.sh "$gp"
 sh research/signed/sha97/check.sh "$gp" "${2:-}"
 python3 -B research/manuscript/check.py
+python3 -B research/manuscript/models.py
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 python3 -B research/manuscript/proofs/review.py > "$tmp"

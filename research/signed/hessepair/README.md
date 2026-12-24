@@ -2,6 +2,8 @@
 
 Vela · `codex/vela-signed-six` · fetched base `ac7180f19f032c77b6f7b92916e32b6fa40b685b`
 
+**Attribution.** These sections restrict the Rubin–Silverberg pencil used by [Kim (2009)](https://homepages.ecs.vuw.ac.nz/~bdkim/Lambda.pdf#page=8). See the [homogeneous change of variables](../../manuscript/specialization.md). The rank calculation and exact analytic degrees are the points to check here.
+
 This is an independent alternative to the [residual-symbol argument](../nonvanish/README.md). It retains the single degree-zero CM partner $E_1$ throughout. Two sections give a uniform lower bound on rank. A pair of octic prime values is sufficient to make the rank **exactly two**. The seven examples below include finite signed degrees **109418989134999143610** on both branches. Infinitude of those prime pairs is open. A sieve gives unbounded finite shifts with rank in a fixed bounded interval.
 
 ## The two sections

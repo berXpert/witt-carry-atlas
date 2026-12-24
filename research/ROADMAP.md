@@ -2,7 +2,19 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
-**Current focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Lean proofs of signed binomial cancellation](../lean/STATUS.md#milestone-123-results) and [identity classification](../lean/STATUS.md#milestone-124-results) are complete. The Geometry and Frobenius questions below remain separate. [Audit follow-up](audit-followup.md) records claim-scope corrections and the acceptance criteria for the next research tasks.
+## Theorem A · Research priorities after the literature review
+
+The [revised paper](manuscript/README.md) asks how large both signed **analytic** degrees can be at exact rational rank two. The [literature comparison](manuscript/prior-work.md) treats the splitting weight, both underlying families and the nonvanishing input as prior work. The next investigations have explicit stopping points.
+
+| Order | Investigation | Evidence needed |
+|---|---|---|
+| 14.9.7 | Audit C14.51 and C14.57 separately | Check residual local conditions for both determinant classes modulo 3, including the identity and unipotent cases at determinant one, descent at the first stable layer and the truncated block bound. For the signed route verify restriction, saturation, the direction and integrality of divisibility and the finite-submodule hypothesis. Give proofs with minimal assumptions or identify the first gap. Compare each step to [prior work](manuscript/prior-work.md). |
+| 14.9.8 | Test rank preservation in Zywina's proof | Follow the [specialization checklist](manuscript/specialization.md) for one marked prime, then a finite set. Prove the local refinement or exhibit an obstruction. Separately review the existing prime correlations and descent. If the refinement works, shorten the existence proof and retain the triples as explicit examples. |
+| 14.9.9 | Measure how sharp the lower bound is | For each curve record the marked set $S$, every other eligible prime, $H_S=\sum_{\ell\in S}h_\ell$ and both $\lambda^s-H_S$. Require a surviving unit with certified precision for an exact value. Keep lower bounds separate. Seek a sequence with $H_S\to\infty$ and bounded excess on both signs at exact rank two. |
+
+Begin 14.9.7 and 14.9.8 independently. Before making a priority claim, try to derive A from existing results with all hypotheses instantiated. If this succeeds, describe A as a synthesis and isolate any stronger quantitative estimate. Keep the original CM twist problem, cubic Sha and Chapter 13 normalization on their own tracks.
+
+**Geometry and Frobenius focus** — Review [Astra’s three-zero classification](frobenius/astra/three-zeros/README.md) and [Vela’s Hahn substitution](frobenius/hahn.md). The finite-field question now starts at degree 123. See the [integration record](HANDOFF.md) and [branch conventions](../AGENTS.md). The [Lean proofs of signed binomial cancellation](../lean/STATUS.md#milestone-123-results) and [identity classification](../lean/STATUS.md#milestone-124-results) are complete. The Geometry and Frobenius questions below remain separate. [Audit follow-up](audit-followup.md) records claim-scope corrections and the acceptance criteria for the next research tasks.
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 

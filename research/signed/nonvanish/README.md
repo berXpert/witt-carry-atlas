@@ -16,7 +16,8 @@ sieve arguments have no Lean certificate. They require no hypothesis on
 Artin primitive roots or on zeros of $L$-functions.
 
 **Prior work.** [He–Yan, Corollary 3.12](https://arxiv.org/pdf/2612.21606#page=40)
-also gives both signed $\mu$-invariants zero at three. The argument below
+provides the simultaneous $\mu=0$ input in [Theorem A](../../manuscript/prior-work.md).
+The alternative proof below
 uses a linear sieve to produce a pair of cusps. See the
 [manuscript](../../manuscript/README.md) for the signed Selmer bounds.
 
