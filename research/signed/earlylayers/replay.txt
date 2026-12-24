@@ -1,0 +1,20 @@
+91 two tame ideal tests and three units
+signs [3, 3, 5]
+odd
+adjust [2, 2; 1, 2; 0, 1; 0, 2; 2, 2; 2, 2]
+obstructions [0, 0; 0, 1; 0, 2; 0, 0; 2, 0; 1, 0]
+rank 4 self order capped at three 3
+even
+adjust [1, 0; 1, 1; 0, 0; 0, 1; 2, 1; 0, 1]
+obstructions [0, 2; 0, 0; 0, 1; 2, 0; 1, 2; 0, 1]
+rank 4 self order capped at three 1
+97 two tame ideal tests and three units
+signs [3, 3, 5]
+odd
+adjust [1, 0; 1, 0; 2, 0; 2, 2; 2, 1; 2, 1]
+obstructions [0, 0; 1, 0; 2, 0; 0, 0; 0, 0; 0, 0]
+rank 2 self order capped at three 3
+even
+adjust [1, 2; 0, 2; 0, 1; 2, 2; 1, 0; 1, 1]
+obstructions [0, 1; 2, 2; 1, 0; 1, 0; 0, 2; 2, 1]
+rank 4 self order capped at three 1
