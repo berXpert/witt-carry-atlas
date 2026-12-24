@@ -228,6 +228,12 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.36 | The signed gcd on each degree-20 example is $T^2$ and the residual lengths are four and ten. | 🟠 [Centered root separation](signed/degree20/README.md#common-roots-and-tower-ranks) under signed interpolation. |
 | C14.37 | For the matching parity, $k\ge j$ iff $d_n\ge b_n+j$ when $j\le3^n+1-2b_n$. | 🟠 [Ordinary 3-Selmer dimensions](signed/unbounded/README.md) via signed CM theory and finite Fitting ideals. |
 | C14.38 | Finite signed delays are unbounded on rational rank-two twists. | 🟡 [Equivalent Selmer excess question](signed/unbounded/README.md#the-finite-layer-test). Degree 28 is a lower bound for the plus supremum. |
+| C14.39 | The rank-two Hesse twists with parameters $(3,23,91)$ and $(3,23,97)$ have both signed degrees 30. | 🟠 [Modular-symbol transfer](signed/degree30/README.md) · 🔵 [Explicit points, ranks and orders](signed/degree30/replay.txt). Outside the original CM family. |
+| C14.40 | Finite signed degrees are unbounded for a family of supersingular non-CM curves with unrestricted rank. | 🟠 [Hesse pencil, multiplicity one and split primes](signed/degree30/README.md#unbounded-finite-degrees-with-unrestricted-rank). C14.38 remains open. |
+| C14.41 | Cubic ordinary 3-Selmer dimensions are 2 on 34 and 6 on 323. Four more twists have dimension at least four. | 🟣 [Explicit 3-descent and Kummer reductions](signed/selmerdescent/README.md) independent of signed theory. The cubic cutoff is four. |
+| C14.42 | On 119323 and 424099 the rational rank is two and every positive layer has rank six. | 🟢 [Cubic points](signed/sixtower/README.md) and [2-descent](signed/tower424099/README.md) · 🟠 Higher layers by primitive nonvanishing. |
+| C14.43 | Both new signed gcds are $T^2\Phi_3(1+T)$ up to units. On 424099 the two remaining centered roots differ with valuation two. | 🟠 [Divisibility and finite precision](signed/tower424099/README.md#separating-the-remaining-signed-roots) · 🔵 [Layer-nine and layer-ten checks](signed/tower424099/quotient.txt). |
+| C14.44 | On 119323 and 424099 the rational and cubic 3-primary Sha vanish. At the degree-nine layer the 3-torsion dimensions are zero and two respectively. | 🟠 [Signed control, heights and finite Selmer bounds](signed/tower424099/README.md#arithmetic-comparison). |
 
 ## Operator and matrix study
 

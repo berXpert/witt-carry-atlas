@@ -4,8 +4,8 @@
 
 ## After the 74-twist common-zero test
 
-1. Can we find a second rank-six cubic tower like 323 outside [the 74 classified twists](signed/cubictower/README.md)? What predicts one new orbit versus two?
-2. Are finite signed delays unbounded across rank-two twists? The next plus target beyond 28 is $d_5=90$ for degree 30 by the [Selmer criterion](signed/unbounded/README.md). For the [degree-20 examples](signed/degree20/README.md), find an independent second point on 1208395.
+1. Is 273547 another [rank-six tower](signed/tower424099/README.md)? One cubic orbit is known. Seek a second orbit or an obstruction to its existence.
+2. Can finite signed degrees grow without bound at rank two? [Degree 30](signed/degree30/README.md) occurs on two non-CM twists. For the original family seek $d_5=90$ by the [Selmer criterion](signed/unbounded/README.md). Extend the [independent cubic descent](signed/selmerdescent/README.md) to an exact dimension on 299. A second independent point on 1208395 would strengthen its [rank evidence](signed/degree20/README.md).
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
 4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
 5. How often do the [normalized slopes](signed/fourtrits/README.md) agree for four or more trits? Can arithmetic invariants predict the number of extra determinant roots before evaluating the character traces?

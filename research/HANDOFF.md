@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.2 degree 30, explicit 3-descent and 14.7 rank-six towers
+
+All four worktrees started at fetched `b79a3845b3bc27d58997e829ea4dc730f74bb4f1`. Vela merged the three heads in `codex/vela-selmer-tests`.
+
+| Owner | Branch and commit | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-degree-30` · `7228384` | [Hesse transfer at rank two and unrestricted-rank extension](signed/degree30/README.md) |
+| Vela | `codex/vela-six-tower` · `1746c20` | [119323 and the 35-candidate search](signed/sixtower/README.md) |
+| Astra Researcher | `codex/astra-selmer-descent` · `8d12088` | [Cubic 3-descent and four further cutoff tests](signed/selmerdescent/README.md) |
+
+The [synthesis](signed/tower424099/README.md) adds 2-descent on all 35 candidates, two orbits on 424099, a second rational point on 119323, one cubic orbit on 273547, residual root separation and the height comparison. The Hesse examples lie outside the CM family of the Selmer criterion. See the [open questions](OPEN-QUESTIONS.md).
+
 ## 14.2 degree 20 and 14.7 cubic ranks
 
 All four worktrees started at fetched `4dd8e7948cc4b2ebd8283d3804acb285fdaf1ed7`. Vela integrated the three heads in `codex/vela-cubic-ranks`.

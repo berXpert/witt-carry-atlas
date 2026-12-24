@@ -1,0 +1,4 @@
+424099 B, Z modulo 4782969 1367847 4711284 valuations 5 5
+minimum 2
+119323 B, Z modulo 4782969 4293 462834 valuations 4 4
+minimum 1

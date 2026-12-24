@@ -1,0 +1,6 @@
+2 degree 6
+3 degree 8
+9 centered 189 9 33
+9 quotient 21 5 1 root 21
+10 centered 144 54 5
+10 quotient 21 2 1 root 12
