@@ -89,6 +89,7 @@ def moments(n):
     stride=n+1
     index={s:i*stride for i,s in enumerate(states)}
     sources=[]
+    transforms={}
     x,y=[],[]
     for s,g in states.items():
         a,b,c,d=g
@@ -97,7 +98,9 @@ def moments(n):
         start=index[s]
         for j in range(3):
             for sign,k,h in pieces(g,j,states):
-                sources.append((start,index[k],sign,list(matrices(h,n,mod))))
+                if h not in transforms:
+                    transforms[h]=list(matrices(h,n,mod))
+                sources.append((start,index[k],sign,h))
     # Mass coordinates x0=3M(D), y0=-M(3D). Confirm U_eigen on every edge.
     for off in index.values():
         assert x[off]==-sum(sgn*y[j] for row,j,sgn,_ in sources if row==off)
@@ -106,10 +109,15 @@ def moments(n):
     def step(data,div):
         z=[a*w//div for a,w in zip(data,weights*len(states))]
         ans=[0]*len(z)
-        for off,j,sgn,rows in sources:
-            v=z[j:j+stride]
-            for t,row in enumerate(rows,1):
-                ans[off+t]+=sgn*sum(map(int.__mul__,v,row))
+        # A transformed input edge may contribute to many output edges.
+        # Preserve every sign and multiplicity, and reset the cache on each step.
+        images={}
+        for off,j,sgn,h in sources:
+            if (j,h) not in images:
+                v=z[j:j+stride]
+                images[j,h]=[sum(map(int.__mul__,v,row)) for row in transforms[h]]
+            for t,value in enumerate(images[j,h],1):
+                ans[off+t]+=sgn*value
         for off in index.values():
             for k in range(1,stride):
                 data0=ans[off+k]

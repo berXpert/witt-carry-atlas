@@ -212,7 +212,11 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.20 | The 2-primary Sha on 1513 has order four and exponent two. | 🟢 [Two explicit classes and the Cassels pairing](signed/descent1513/README.md) · 🟣 [PARI audit](signed/sha1513/audit.txt). |
 | C14.21 | The 2-isogenous curve has trivial 2-primary Sha. The two local prefactors times 2-primary orders both equal 16. | 🟢 [Dual Selmer group, isogeny and component counts](signed/factor1513/README.md). |
 | C14.22 | The signed scalar on 1513 is 16 modulo $3^{27}$ and the corresponding complex ratio differs from 16 by less than $10^{-34}$. | 🔵 [Two signed implementations](signed/factor1513/comparison.txt) · 🟣 [Independent enclosure](signed/sha1513/README.md#central-derivative-and-error-bound) · 🟡 Exact scalar open. |
-| C14.23 | All good odd primes through 31 have trivial primary Sha on 1513. | 🟠 [Finite-layer Fitting theorem and certified CM descent at 5](signed/sha1513/README.md#odd-primary-checks). The bad primes 17 and 89 remain open. |
+| C14.23 | All good odd primes through 31 have trivial primary Sha on 1513. | 🟠 [Finite-layer Fitting theorem and certified CM descent at 5](signed/sha1513/README.md#odd-primary-checks). |
+| C14.24 | On 1513 the 17- and 89-primary groups vanish. | 🟠 [17](signed/at17/README.md) and [89](signed/at89/README.md) via ordinary CM twists and exact primitive moments. |
+| C14.25 | Every odd prime through 1000 has trivial primary Sha on 1513. | 🟠 C14.23–24 and [156 good-prime certificates](signed/good1513/README.md). No uniform theorem above 1000. |
+| C14.26 | The projected ratio equals 16 modulo $3^{70}$ and the real ratio differs from 16 by less than $10^{-88}$. | 🔵 [Moment and raw determinant](signed/unit1513/README.md#one-projected-moment-suffices) · 🟣 [Arb enclosure](signed/unit1513/real.txt). |
+| C14.27 | The common signed scalar is exactly 16 on 1513. | 🟡 [Equivalent moment identity and sufficient algebraic bound](signed/unit1513/README.md). A bounded common polynomial remains unproved. |
 
 ## Operator and matrix study
 
