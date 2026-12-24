@@ -14,6 +14,8 @@ Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3
 
 The same commands include the [unit comparison](research/signed/units/README.md), [adaptive precision test](research/signed/criterion/README.md), [height tie and descent](research/signed/height323/README.md) and [second interval](research/signed/unit-tests/README.md). The short version recomputes 74 point regulators. The full version adds both 27-trit calculations and the new fourth moments. Each directory also has its own `check.sh`.
 
+Run `sh research/signed/tower424099/check.sh "$(command -v gp)"` for [the new rank-six towers](research/signed/tower424099/README.md#replay), [degree 30](research/signed/degree30/README.md) and [cubic 3-descent](research/signed/selmerdescent/README.md#replay). Append `--full` for unconditional class certification, direct twist sums and the residual root check through layer ten.
+
 Run `sh research/signed/cubictower/check.sh "$(command -v gp)"` for [14.2 and 14.7](research/signed/cubictower/README.md#replay). This checks degree 20, finite Selmer formulas, cubic searches and independent point reductions. Append `--full` for layer eleven on 1299163 and a direct PARI evaluation of the plus degree. These checks also run inside the signed driver at the corresponding depth.
 
 Run the [14.2, 14.3 and 14.7 checks](research/signed/delays/README.md#reproduce) separately with `sh research/signed/delays/check.sh "$(command -v gp)"`. Append `--full` for the uncached character trace inputs, tenth log moments and independent PARI checks of the larger twists. Both modes are also part of the corresponding chapter command.

@@ -52,7 +52,7 @@ $$
 $$
 On differentials the two pullbacks give $A=f(z)$ and $B=\ell f(\ell z)$, with $U_\ell A=a_\ell A-B$ and $U_\ell B=\ell A$. Thus $A-\epsilon_\ell B$ is an eigenvector modulo three of eigenvalue $\epsilon_\ell$. The other Hecke operators commute with raising at $\ell$. The resulting absolute class therefore has the new system of eigenvalues modulo three, provided it is nonzero.
 
-The corresponding real eigenspace is one-dimensional by [Agashe, Proposition 1.3](https://arxiv.org/pdf/0810.5176#page=3). Indeed this is the full Hecke algebra, the characteristic is odd and prime to the level, and the residual representation is irreducible. To pass from Jacobian multiplicity one to cohomology use $H^1(X_0(M),\mathbf F_3)=J_0(M)[3](-1)$ under comparison and Kummer. Dual Hecke actions are conjugate by the full Fricke involution. Complex conjugation splits the two-dimensional space into lines since the representation is odd. Hence the raised class, once nonzero, differs from the new real class by a single nonzero scalar modulo three.
+The corresponding real eigenspace is one-dimensional by [Agashe, Proposition 1.3](https://arxiv.org/pdf/0810.5176#page=3). Indeed this is the full Hecke algebra, the characteristic is odd and prime to the level, and the residual representation is irreducible. To pass from Jacobian multiplicity one to cohomology use $H^1(X_0(M),\mathbf F_3)=J_0(M)[3]\left(-1\right)$ under comparison and Kummer. Dual Hecke actions are conjugate by the full Fricke involution. Complex conjugation splits the two-dimensional space into lines since the representation is odd. Hence the raised class, once nonzero, differs from the new real class by a single nonzero scalar modulo three.
 
 ## Measuring the shift
 
@@ -109,3 +109,13 @@ PYTHONPATH=research/signed/atlas python3 -B -c 'from audit import solve; print(*
 ~~~
 
 Among 34,189 candidates the only score at least 11 was 15 on 115426. Its [fifth-layer check](../recursive/README.md#twist-witnesses) gives degree 28. A vanished third layer alone is insufficient for degree 30.
+
+The complementary odd screen took the same heuristic with $5\le d\le2600000$. It passed 18,566 candidates at $d\equiv1\bmod8$ and 11,371 at $d\equiv3\bmod8$ to the third-layer test. Neither run gave a score at least 11. To repeat after compiling the screen above use
+
+~~~sh
+for tag in 1 3; do
+    PYTHONPATH=research/signed/atlas python3 -B -c 'from audit import solve; print(*solve())' | "$tmp/screen" 5 2600000 "$tag" 1
+done
+~~~
+
+Across all three runs, 64,126 candidates passed the initial filter. The search did not produce a degree-30 witness in the original CM family. These counts refer to the screen, without a separate rank computation on each input. The [finite Selmer threshold](../unbounded/README.md#the-finite-layer-test) $d_5=90$ for plus degree 30 was derived for the CM twists. Transferring that threshold to the Hesse examples would require new arithmetic input.

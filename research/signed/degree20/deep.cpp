@@ -1,9 +1,10 @@
-// Twist the odd level-32 symbol by 101 before twisting by 19*677.
+// Twist the odd level-32 symbol by 101 before twisting by 19*677 or 13*17*19.
 #include <algorithm>
 #include <atomic>
 #include <cassert>
 #include <iostream>
 #include <thread>
+#include <string>
 #include <vector>
 using namespace std;
 constexpr int L=10201, S=L+101;
@@ -49,7 +50,9 @@ int eval(long long a,long long b){
   }
   return v;
 }
-int main(){
+int main(int argc, char** argv){
+  bool cubic = argc==2 && string(argv[1])=="424099";
+  if(argc!=1 && !cubic)return 1;
   for(auto& c:cache)c.store(0);
   for(int c=0;c<32;c++)for(int d=0;d<32;d++)if(c%2||d%2){
     int v=1;while(v*(c%2?c:d)%32!=1)v+=2;
@@ -62,12 +65,14 @@ int main(){
   }
   for(int i=1;i<101;i++)c101[i]=character(i,101);
   for(int i=0;i<32;i++)for(int j=0;j<32;j++)if(!(cin>>edge[i][j]))return 1;
-  int D=19*677;
+  int D=cubic?13*17*19:19*677;
   vector<int> nums,weights;
-  for(int i=1;i<D;i++)if(i%19 && i%677){
-    nums.push_back(i);weights.push_back(character(i%19,19)*character(i%677,677));
+  for(int i=1;i<D;i++)if(i%19 && (cubic?(i%17 && i%13):i%677!=0)){
+    nums.push_back(i);
+    int weight=cubic?character(i%17,17)*character(i%13,13):character(i%677,677);
+    weights.push_back(character(i%19,19)*weight);
   }
-  for(int j=1,m=3;j<=11;j++,m*=3){
+  for(int j=1,m=3;j<=(cubic?10:11);j++,m*=3){
     vector<int> r(m),t(m);t[0]=1;
     for(int k=1;k<m;k++)t[k]=4*t[k-1]%(3*m);
     vector<thread> workers;

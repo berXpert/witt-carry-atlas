@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.7 · Two more rank-six towers](research/signed/tower424099/README.md) adds 119323 and 424099. [14.2 · Arithmetic descent](research/signed/selmerdescent/README.md) checks all cubic Selmer thresholds on six twists. [14.2 and 14.9 · Hesse curves](research/signed/degree30/README.md) realizes degree 30 in both signs at rank two outside the original family.
+
 [14.7 · Cubic ranks](research/signed/cubictower/README.md) completes the 74 towers. Four gain two ranks and one gains four. [14.2 · Degree 20](research/signed/degree20/README.md) finds both leading trits. [A finite Selmer test](research/signed/unbounded/README.md) gives a criterion for unbounded delays across rank-two twists.
 
 [14.7 · Signed ideals across 74 twists](research/signed/delays/README.md) finds rank two throughout the cyclotomic tower on 1745 and 1858. Only 323 has a common cubic factor. [14.2](research/signed/recursive/README.md) gives a recursive moment test and a degree-28 witness. [14.3](research/signed/fourtrits/README.md) explains four matching trits on 265 and 1003.

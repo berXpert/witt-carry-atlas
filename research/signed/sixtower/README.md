@@ -2,7 +2,7 @@
 
 Vela · `codex/vela-six-tower` · fetched base `b79a3845b3bc27d58997e829ea4dc730f74bb4f1`
 
-**The twist $E_{119323}$ has rank two over $\mathbf Q$ and rank six in every positive layer of the cyclotomic $\mathbf Z_3$-extension.** Its signed degrees are $(8,4)$, whereas [323](../cubic/README.md) has $(6,4)$. The unit gcd after removing $T^2\Phi_3(1+T)$ follows here from the minus degree alone. On 424099 the degrees are $(8,6)$, leaving more room for a residual factor. These are research arguments outside Lean. No BSD formula is used.
+**The twist $E_{119323}$ has rank two over $\mathbf Q$ and rank six in every positive layer of the cyclotomic $\mathbf Z_3$-extension.** Its signed degrees are $(8,4)$, whereas [323](../cubic/README.md) has $(6,4)$. The unit gcd after removing $T^2\Phi_3(1+T)$ follows here from the minus degree alone. The [independent descent and residual roots on 424099](../tower424099/README.md) settle that case too. These are research arguments outside Lean. No BSD formula is used.
 
 ## Point certificates
 
@@ -41,7 +41,7 @@ We use $x=dX/Y$ and check both cubic points by exact extraction of roots in $K$.
 
 For the two points $P,Q$ take the four columns $(\sigma-1)(P,\sigma P,Q,\sigma Q)$. Each has trace zero. The [matrix](points.txt) evaluates the Kummer coordinates $(x,x+d)$ modulo squares at the three roots $13,40,74$ above 127. All values are units and the binary matrix has rank four. All 2-torsion is rational, so the trace kernel has no 2-torsion. Dividing any dependence modulo torsion by common powers of two proves independence. Rational and trace-zero parts are disjoint after tensoring with $\mathbf Q$, giving rank at least six over $K$.
 
-On 273547 we also record a [nonrational cubic point](points.gp). Its difference with its conjugate is nonzero and trace zero. Torsion over $K$ has order four by the two split primes 71 and 163, with reduction orders 72 and 164. Each prime-to-residue-characteristic component injects, and neither residue characteristic divides the other order. Thus the difference has infinite order. Its orbit gives at least two new ranks by irreducibility of $x^2+x+1$ over $\mathbf Q$.
+On 273547 we also record a [nonrational cubic point](points.gp). Its difference with its conjugate is nonzero and trace zero. Torsion over $K$ has order four by the two split primes 71 and 163, with reduction orders 72 and 164. Each prime-to-residue-characteristic component injects, and neither residue characteristic divides the other order. Thus the difference has infinite order. Its orbit gives at least two new ranks by irreducibility of $x^2+x+1$ over $\mathbf Q$. For a second orbit, 22 lattices from the chosen affine slopes and seeds gave no hit through coefficient sup norm 26 in the reduced bases. Two further square-class choices were tried through 19. This leaves the possibility of a second orbit open.
 
 ## Search through one million
 
@@ -68,7 +68,7 @@ The [seventh layer](layer7.txt) uses [staged twisting](layers.cpp) as [on 129916
 
 ## Upper bounds and comparison
 
-For 119323 the degrees $(8,4)$ force a gain at most four, so equality holds. In particular the minus series is a unit times $T^2\Phi$ and the plus series is divisible by $T^2\Phi^2$. The gcd is $T^2\Phi$ up to units. On 424099 the degrees $(8,6)$ alone allow a gain of six, so an independent upper bound is needed. On all eight the order-nine row is nonzero. After opposite division it has degree at most six and vanishes at 1, so cannot vanish at a primitive ninth root. Higher primitive factors have degree at least 18. By the [primitive character argument](../delays/README.md#which-twists-can-gain-rank) there is no further rank growth. The arithmetic deductions use the Pollack–Rubin CM theorem and the stated interpolation conventions.
+For 119323 the degrees $(8,4)$ force a gain at most four, so equality holds. In particular the minus series is a unit times $T^2\Phi$ and the plus series is divisible by $T^2\Phi^2$. The gcd is $T^2\Phi$ up to units. On 424099 the degrees $(8,6)$ alone allow a gain of six, and the [trace-zero 2-descent](../tower424099/README.md#a-trace-zero-2-descent) bounds it by four. On all eight the order-nine row is nonzero. After opposite division it has degree at most six and vanishes at 1, so cannot vanish at a primitive ninth root. Higher primitive factors have degree at least 18. By the [primitive character argument](../delays/README.md#which-twists-can-gain-rank) there is no further rank growth. The arithmetic deductions use the Pollack–Rubin CM theorem and the stated interpolation conventions.
 
 ## Replay
 
