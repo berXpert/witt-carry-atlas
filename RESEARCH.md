@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.7 · Cubic ranks](research/signed/cubictower/README.md) completes the 74 towers. Four gain two ranks and one gains four. [14.2 · Degree 20](research/signed/degree20/README.md) finds both leading trits. [A finite Selmer test](research/signed/unbounded/README.md) gives a criterion for unbounded delays across rank-two twists.
+
 [14.7 · Signed ideals across 74 twists](research/signed/delays/README.md) finds rank two throughout the cyclotomic tower on 1745 and 1858. Only 323 has a common cubic factor. [14.2](research/signed/recursive/README.md) gives a recursive moment test and a degree-28 witness. [14.3](research/signed/fourtrits/README.md) explains four matching trits on 265 and 1003.
 
 [14.6 · The extra factor of four on 1513](research/signed/sha1513/README.md) establishes rank two, a full point basis and $\mathrm{Sha}[2^\infty]\simeq(\mathbf Z/2)^2$. The [2-isogeny comparison](research/signed/factor1513/README.md) explains the arithmetic product 16 on both curves. The [continuation](research/signed/unit1513/README.md) excludes all odd-primary Sha through 1000 and gives the signed scalar $16\bmod3^{70}$. Exact equality is open.

@@ -221,8 +221,13 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.29 | The plus degrees on 22466, 25987, 9170, 160906 and 115426 are 12, 14, 16, 18 and 28. | 🔵 [Continued fractions](signed/recursive/replay.txt) · 🟣 [Independent PARI evaluation](signed/delays/degrees.txt). |
 | C14.30 | Character traces and one quadratic input recover the four trits on 265 and 1003. The extra determinant roots have valuations 4 and 3,1 respectively. | 🟠 [Trace and Newton polygons](signed/fourtrits/README.md) · 🟣 [Log moments through degree ten](signed/delays/higher.txt). |
 | C14.31 | On 1745 and 1858 the rank stays two up the tower and the residual signed ideals have lengths four and six. | 🟠 [Exact layers, reductions and Pollack–Rubin](signed/deepzeros/README.md). |
-| C14.32 | Among the two samples only 323 has extra common zeros. Rank is constant on at least 69 of the 74 towers. | 🟠 [Residual ideals and primitive character evaluations](signed/delays/README.md). Four cubic gains remain undecided. |
+| C14.32 | Among the two samples only 323 has extra common zeros. Rank is constant on at least 69 of the 74 towers. | 🟠 [Residual ideals and primitive character evaluations](signed/delays/README.md). See C14.34 for all four gains. |
 | C14.33 | The rational 3-primary Sha vanishes on all 74 twists. | 🟠 [Signed control, strict heights and Castella’s Theorem A](signed/delays/README.md#rational-3-primary-groups). No conclusion about other primary parts. |
+| C14.34 | The 74 eventual ranks are 69 twos, four fours and one six. | 🟠 [Cubic witnesses and signed upper bounds](signed/cubictower/README.md) · 🟣 [Six independent square classes per new orbit](signed/cubictower/proof.txt). |
+| C14.35 | The plus degree is 20 with trits 1 and 2 on 1208395 and 1299163 respectively. | 🔵 [Full twists](signed/degree20/replay.txt) · 🟣 [Independent PARI check on 1299163](signed/cubictower/degree.txt). |
+| C14.36 | The signed gcd on each degree-20 example is $T^2$ and the residual lengths are four and ten. | 🟠 [Centered root separation](signed/degree20/README.md#common-roots-and-tower-ranks) under signed interpolation. |
+| C14.37 | For the matching parity, $k\ge j$ iff $d_n\ge b_n+j$ when $j\le3^n+1-2b_n$. | 🟠 [Ordinary 3-Selmer dimensions](signed/unbounded/README.md) via signed CM theory and finite Fitting ideals. |
+| C14.38 | Finite signed delays are unbounded on rational rank-two twists. | 🟡 [Equivalent Selmer excess question](signed/unbounded/README.md#the-finite-layer-test). Degree 28 is a lower bound for the plus supremum. |
 
 ## Operator and matrix study
 

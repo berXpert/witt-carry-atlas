@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.2 degree 20 and 14.7 cubic ranks
+
+All four worktrees started at fetched `4dd8e7948cc4b2ebd8283d3804acb285fdaf1ed7`. Vela integrated the three heads in `codex/vela-cubic-ranks`.
+
+| Owner | Branch and commit | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-degree-20` · `d87797c` | [Two witnesses and centered root separation](signed/degree20/README.md) |
+| Astra Researcher | `codex/astra-unbounded` · `587264a` | [Selmer excess and unboundedness](signed/unbounded/README.md) |
+| Vela | `codex/vela-cubic-gains` · `c4ad960` | [Conic witnesses on 731, 1073 and 1178](signed/cubicgains/README.md) |
+
+The [synthesis](signed/cubictower/README.md) adds the point on 299, independent checks of all four ranks, direct modular symbols and a second rational point on 1299163. The integration uses both rational point classes to sharpen the finite threshold to $3^n+1-2b_n$. The 74 tower ranks are resolved. Unboundedness and a second independent point on 1208395 remain [open](OPEN-QUESTIONS.md).
+
 ## 14.7 deep delays, 14.2 recursion and 14.3 four-trit ties
 
 All four worktrees started at fetched `feb4bd5e4042de4f76478a8ae7033e3a222709a5`. Vela integrated the three heads in `codex/vela-double-delays`.

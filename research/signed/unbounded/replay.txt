@@ -1,0 +1,11 @@
+finite graph dimension checks 13608
+22466 primitive witnesses [[0, 3888, -1944, -1944], [0, -376, -1096, -2416]] degrees 12 2
+Sha[3] dimensions from theorem, n=1..5 [2, 2, 16, 20, 70]
+25987 primitive witnesses [[0, 1152, -576, -576], [0, 136, -1136, -152]] degrees 14 2
+Sha[3] dimensions from theorem, n=1..5 [2, 2, 18, 20, 72]
+9170 primitive witnesses [[0, -360, -360, 720], [0, 440, -88, 8]] degrees 16 2
+Sha[3] dimensions from theorem, n=1..5 [2, 2, 20, 20, 74]
+160906 primitive witnesses [[0, 288, -576, 288], [0, -1280, -1856, 2848]] degrees 18 2
+Sha[3] dimensions from theorem, n=1..5 [2, 2, 20, 20, 76]
+115426 primitive witnesses [[0, -2088, -2088, 4176], [0, 4656, -1128, -1440]] degrees 28 2
+Sha[3] dimensions from theorem, n=1..5 [2, 2, 20, 20, 86]
