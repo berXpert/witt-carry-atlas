@@ -19,7 +19,7 @@ def add(P1, P2):
     return X, Y
 
 
-def height(T):
+def height(T, steps=80):
     x, y = T
     assert y*y == x**3-D*D*x
     U = add(T,T)
@@ -28,10 +28,10 @@ def height(T):
     assert A > D*B and gcd(A, D)==1 and (A+B)%2
     z = arb(D*B)/A
     s = arb(A).log()
-    for k in range(1, 81):
+    for k in range(1, steps+1):
         s += 2*(1+z*z).log()/4**k
         z = 4*z*(1-z*z)/(1+z*z)**2
-    return (s+arb(0,1)/4**80)/16
+    return (s+arb(0,1)/4**steps)/16
 
 
 def coefficients(limit):
@@ -56,9 +56,8 @@ def coefficients(limit):
             yield k, a
 
 
-def leading():
+def leading(limit=125000, order=440, error="1e-35"):
     c = 2*arb.pi()/arb(32*D*D).sqrt()
-    limit, order = 125000, 440
     b = [0]
     t = 1
     for j in range(1,order+1):
@@ -77,22 +76,24 @@ def leading():
         total += 2*ak*w/k
     assert zmax > 1
     tail = 4*(-c*(limit+1)).exp()/(1-(-c).exp())
-    assert tail+4*limit*remainder < arb("1e-35")
-    return total + arb("0 +/- 1e-35")
+    assert tail+4*limit*remainder < arb(error)
+    return total + arb("0 +/- "+error)
 
 
-def main():
-    a, b, s, t = map(height,(P,Q,add(P,Q),add(P,(Q[0],-Q[1]))))
+def main(deep=False):
+    if deep:
+        ctx.prec = 900
+    a, b, s, t = map(lambda T: height(T, 180 if deep else 80),(P,Q,add(P,Q),add(P,(Q[0],-Q[1]))))
     assert (s+t-2*(a+b)).contains(0)
     reg = a*b-((s-t)/4)**2
     period = (arb(1)/4).gamma()*arb.pi().sqrt()/(2*arb(D).sqrt()*(arb(3)/4).gamma())
-    L = leading()
+    L = leading(310000, 1050, "1e-89") if deep else leading()
     ratio = L/(period*reg)
     for name, v in [("least period",period),("regulator",reg),("L''(1)/2",L),
                     ("least-period ratio",ratio),("BSD quotient",ratio/4)]:
-        print(name, v.str(36))
+        print(name, v.str(90 if deep else 36))
     assert reg > 0 and L > 0
-    assert ratio.contains(16) and abs(ratio-16) < arb("1e-34")
+    assert ratio.contains(16) and abs(ratio-16) < arb("1e-88" if deep else "1e-34")
 
 
 if __name__ == "__main__":

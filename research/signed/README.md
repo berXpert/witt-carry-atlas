@@ -2,6 +2,8 @@
 
 [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**14.6 continued.** On $E_{1513}$ the [17](at17/README.md) and [89](at89/README.md) descents and [good-prime sweep](good1513/README.md) now exclude all odd-primary Sha through 1000 together with the earlier calculation at 5. The [projected moment](unit1513/README.md) gives $u\equiv16\bmod3^{70}$ and the classical ratio lies within $10^{-88}$ of 16. Exact equality remains open.
+
 **14.6 explains the factor four on 1513.** The [rank and descent proof](descent1513/README.md) gives $\mathrm{Sha}[2^\infty]\simeq(\mathbf Z/2)^2$ and the [point lattice](lattice1513/README.md) has index one. The local prefactor times the 2-primary order is $4\cdot4=16$ here and $16\cdot1=16$ on the [2-isogenous curve](factor1513/README.md). The [independent comparison](sha1513/README.md) checks the classical ratio within $10^{-34}$ and the signed scalar modulo $3^{27}$. The exact common unit remains open.
 
 **Unit cancellation on 386 and 731.** After removing the common factor nine, the [two products](units/README.md) agree for one trit on 386 and disagree immediately on 731. The [conductor criterion](criterion/README.md) gives quartic valuations three and two. It passes on 38 original and [36 additional twists](unit-tests/README.md), with a separate fourth-moment calculation on the new interval.
@@ -41,7 +43,7 @@ The first three experiments, 14.6 on 1513 and 14.7 have results at the stated sc
 | 14.3 | Higher signed cancellation | [Conductor test](criterion/README.md) and [cubic-character comparison](units/README.md). Investigate the four extra trits at 265 and 1003. |
 | 14.4 | Rank-zero and rank-one controls | Use [13.21](../cyclotomic/continuation/controls.md) for the reference arithmetic. Measure first unit degrees relative to the true leading degree, checking both local signs. |
 | 14.5 | Rank three | Select a certified rank-three twist with good reduction at 3. Verify lower zeros, factorial loss, cubic extraction and a three-point regulator calculation independently. |
-| 14.6 | Nontrivial Tate–Shafarevich groups | [1513 and its 2-isogenous neighbor](sha1513/README.md). Bound the remaining odd-primary parts. Keep $E_{82}$ as a control away from 3. |
+| 14.6 | Nontrivial Tate–Shafarevich groups | [1513 and its 2-isogenous neighbor](sha1513/README.md). [Exclude primes above 1000 and evaluate the projected moment](unit1513/README.md). Keep $E_{82}$ as a control away from 3. |
 | 14.7 | Common signed zeros | [Rank and common factor](cubic/README.md) and [exact height line](height323/README.md) for 323. Test the new double delays. |
 | 14.8 | Other supersingular primes | Repeat at good $p=7,11,19$. Separate the first possible denominator at degree $p-1$ from additional arithmetic cancellation. |
 | 14.9 | Non-CM curves | Match rank and trace first. For $a_3=\pm3$ derive the full signed matrix change before comparing degrees. |
@@ -49,11 +51,11 @@ The first three experiments, 14.6 on 1513 and 14.7 have results at the stated sc
 
 ## Reproduce
 
-Use Python 3.10+, PARI/GP 2.19.1 and the repository's pinned Lean 4.30.0. Run from the repository root.
+Use Python 3.10+, C++17, PARI/GP 2.19.1 and the repository's pinned Lean 4.30.0. Run from the repository root.
 
 ```sh
 sh research/signed/check.sh "$(command -v gp)"
 sh research/signed/check.sh "$(command -v gp)" --full
 ```
 
-The short command checks all 74 point regulator pairs, the unit and conductor criteria, both rank certificates, the finite determinant tables, balanced moments, the independent atlas audit and the Lean proofs. The full command also rebuilds the rank scan, signed series and height comparisons, the cubic-character table through layer ten, the 38 exact quartics modulo nine and the eight deeper cases through layer eleven. It also rebuilds the new interval, including the independent fourth moments, and both 27-trit calculations on 323. The [14.6 replay](sha1513/README.md#reproduce) adds the two saturation checks, Cassels pairing, isogeny comparison and PARI audit. Its full run adds signed calculations, an Arb enclosure, good-prime moments and a class certificate. Allow several minutes, a PARI stack up to 4096 MB and `python-flint==0.9.0` for the full run. Set `FLINT_PYTHON` if needed. See [the claim register](../CONJECTURES.md) for scope.
+The short command checks all 74 point regulator pairs, the unit and conductor criteria, both rank certificates, the finite determinant tables, balanced moments, the independent atlas audit and the Lean proofs. The full command also rebuilds the rank scan, signed series and height comparisons, the cubic-character table through layer ten, the 38 exact quartics modulo nine and the eight deeper cases through layer eleven. It also rebuilds the new interval, including the independent fourth moments, and both 27-trit calculations on 323. The [14.6 replay](sha1513/README.md#reproduce) adds the two saturation checks, Cassels pairing, isogeny comparison and PARI audit. Its full run adds signed calculations, an Arb enclosure, good-prime moments and a class certificate. The [continuation](unit1513/README.md#replay) checks both ramified primes and both raw heights. Its full computation regenerates the table through 1000, projected moment and deeper real enclosure. Allow several minutes, a PARI stack up to 4096 MB and `python-flint==0.9.0` for the full run. Set `FLINT_PYTHON` if needed. See [the claim register](../CONJECTURES.md) for scope.

@@ -9,7 +9,7 @@
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
 4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
 5. The [conductor test](signed/criterion/README.md) separates 386 and 731. Can we predict the four extra trits on 265 and 1003 from lower character data?
-6. On [1513](signed/sha1513/README.md), bound the bad primary groups at 17 and 89. Can one exclude the good odd primes above 31 uniformly? Does the [isogeny comparison](signed/factor1513/README.md) suggest a constraint on the common unit beyond the 27 measured trits?
+6. On [1513](signed/unit1513/README.md), can one exclude the primes above 1000 uniformly? Can one prove $S=1024(Y/9)$ by evaluating the projected moment on the rational basis, or establish the bounded common polynomial criterion without assuming BSD?
 
 See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.
 

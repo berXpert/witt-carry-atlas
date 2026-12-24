@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.6 continued on 1513
+
+The three investigations and Vela integration started from fetched `e8d3ec12333632d215caee0f56f977004af35f87`. Vela merged the following heads in `codex/vela-1513-unit`.
+
+| Owner | Branch and commit | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-1513-at17` · `33d559a` | [17-primary descent](signed/at17/README.md) |
+| Astra Researcher | `codex/astra-1513-at89` · `fd00f13` | [89-primary descent](signed/at89/README.md) |
+| Vela | `codex/vela-1513-good` · `3f079f9` | [156 further good primes](signed/good1513/README.md) |
+
+The [synthesis and replay](signed/unit1513/README.md) use the earlier descent at 5. The projection uses the previous full basis and vector comparison. Primes above 1000 and the exact scalar remain open. The bounded polynomial condition is sufficient and has no established arithmetic input yet.
+
 ## 14.6 on 1513
 
 All four worktrees started at fetched `91a9ee126f16b72e66a891d3548e9e6d184257b2`. Vela integrated the parallel commits in `codex/vela-14-6`.

@@ -19,7 +19,7 @@ $$
 $$
 Multiplication by the index squared cannot explain the observation on the recorded basis. The odd-primary parts agree by the dual isogenies.
 
-**What is still open.** Under the [projective comparison](../unit-tests/README.md#the-height-tie-on-both-samples) the signed scalar is a unit. Its value is $u\equiv16\bmod3^{27}$, by independent computations. An exact signed BSD formula with finite Sha would give $u=16\cdot\#\mathrm{Sha}_{\rm odd}$. The congruence alone does not prove $u=16$. Nor have we proved triviality of every odd-primary part or the exact classical leading-coefficient formula.
+**Scope of the first comparison.** Under the [projective comparison](../unit-tests/README.md#the-height-tie-on-both-samples) the signed scalar is a unit. Its value is $u\equiv16\bmod3^{27}$, by independent computations. An exact signed BSD formula with finite Sha would give $u=16\cdot\#\mathrm{Sha}_{\rm odd}$. The congruence alone does not prove $u=16$. Nor have we proved triviality of every odd-primary part or the exact classical leading-coefficient formula.
 
 ## Independent descent and complex checks
 
@@ -67,7 +67,7 @@ For every **good odd prime up to 31** the primary group is trivial. This additio
 
 For clarity, the same descent applies because each bad local group at $2,17,89$ is 5-divisible by additive reduction and the component indices above. Restrict to $\mathbf Q(i)$ and pair with one eigenline by the Weil pairing. This is injective on classes from $\mathbf Q$ since conjugation exchanges the lines. Restriction to $L$ stays injective by degree prime to five. The Kummer valuations vanish modulo five away from 5 by unramifiedness at good primes and local divisibility at bad ones. Above 5 each stabilizer has order four, so no nonzero valuation functional on the faithful line is invariant. Its character occurs once in the free units modulo fifth powers by the regular representation minus the trivial representation, never in the four roots of unity, and at most once in the 5-class group. Hence the 5-Selmer dimension is at most two, exhausted by rational points. The class-group check requires `bnfcertify` to succeed. No GRH assumption remains.
 
-The bad primes 17 and 89 and all good primes above 31 remain unclassified here.
+The [continuation](../unit1513/README.md) resolves 17 and 89, excludes all good primes through 1000 and increases the scalar precision to 70 trits. Its [replay](../unit1513/README.md#replay) supplements the original checks below.
 
 ## Reproduce
 
