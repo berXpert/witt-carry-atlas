@@ -99,4 +99,19 @@ With surjective $3$-adic representation the weak Fitting inclusion yields $\lamb
 
 **Finite degrees at fixed rank (C14.55–58).** A zero series passes every prefix test. [He–Yan, Corollary 3.12](https://arxiv.org/pdf/2612.21606#page=40) supplies $\mu^+=\mu^-=0$. The [cusp calculation](../signed/nonvanish/README.md) gives an alternative argument. Combining it with the preceding construction proves [Theorem A](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups) at the level of a research argument. Both first unit degrees can be finite and arbitrarily large simultaneously at rational rank two. The [two-section Hesse family](../signed/hessepair/README.md) achieves $3^{20}+3^{42}=109418989134999143610$ in one example. Infinitely many suitable prime pairs in that family and unboundedness in the original CM twist family remain open.
 
+## 14F. How close is the lower bound?
+
+The [local specialization](../signed/localrank/README.md) prescribes the full eligible set at exact rank two. The [Selmer audit](../signed/boundsreview/README.md) and [lowered symbol proof](../signed/lowered/README.md) give separate finite tests for algebraic and analytic excess. Here $S$ includes **every** eligible prime.
+
+| Rank-two example | $H_S$ | $(\lambda^+,\lambda^-)$ | Excess |
+|---|---:|---:|---:|
+| $H_{270,137,1}$ | 19692 | (19692,19692) | (0,0) |
+| $H_{15,101,5}$ | 729 | (730,730) | (1,1) |
+| $H_{39,115,13}$ | 83 | (86,84) | (3,1) |
+| $H_{18,1,14}$ | 243 | (244,246) | (1,3) |
+| $H_{54,59,34}$ | 82 | (84,86) | (2,4) |
+| [Conductor 6838](../signed/lowered/README.md#a-rank-two-test-without-a-lower-elliptic-partner) | 1 | (2,2) | (1,1) |
+
+The [Hesse and prime-triple ledger](../signed/excess/ledger.csv) records the precision and unit on each exact row separately from eleven lower bounds. The last example above uses a separate calculation at level 526, which has no rational weight-two cuspidal eigenform. For the prime triples both excesses are positive odd integers. [Generic rank two and exact equality on the Hesse surfaces](../signed/excess/README.md) leave the rational rank constraint to be met on an unbounded sequence.
+
 [Evidence and appendix plan](evidence.md)
