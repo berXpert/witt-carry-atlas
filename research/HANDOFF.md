@@ -6,9 +6,23 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
-**Ready for a new thread.** Read the [plan](chapter15/README.md), then use the [coordinator prompt and assignments](chapter15/assignments.md#start-a-new-thread). Preparation started at fetched `08d0b962a5f8402497bd1df8c0791301d833b43a` on `codex/vela-chapter15`. Fetch again and record the actual shared research base before allocating worktrees.
+**Cycle one reviewed locally.** Four fresh worktrees started at fetched
+`ab77e8d99a9894a47e1c21fc389733509bce8e9e`. The [review](chapter15/review/README.md)
+records the branch heads, independent calculations, [common example](chapter15/review/README.md#three-measurements-on-the-same-inputs)
+and proposed next cycle. The [assignment brief](chapter15/assignments.md) is historical.
 
-Astra Lean takes [15.1 reconstruction](chapter15/assignments.md#astra-lean), Vela Researcher takes [15.2 local–global contact](chapter15/assignments.md#vela-researcher) and Astra Researcher takes [15.3 Cartier separation](chapter15/assignments.md#astra-researcher). No research head has been assigned yet. Keep the [manuscript](manuscript/README.md) and historical worktrees intact. The Cartier pilot is referenced by commit in the [13.20 replay](cyclotomic/continuation/cartier.md).
+| Assignment | Local branch | Result |
+|---|---|---|
+| Astra Lean · 15.1 | `codex/lean-15-1` | `b87572e` · First difference, reversal, bijection and counting lower bound |
+| Vela Researcher · 15.2 | `codex/vela-15-contact` | `83ff569` · Five equality pairs and residual degree at least 12 for $n\ge5$ |
+| Astra Researcher · 15.3 | `codex/astra-15-cartier` | `0dd322b` · Strict gap and 45 placements through $k=9$ |
+| Vela Coordinator | `codex/vela-15-review` | `1342a4d` · [Degree at least 28](chapter15/review/residual.md), [placement checks through $k=10$](chapter15/review/cartier.md), shared indexes |
+
+No merge or publication has been requested. Retain the four clean worktrees.
+Before any authorized integration, fetch again, review changes since the
+shared base and rerun the [checks](../CHECKS.md#chapter-15-cycle-one).
+Keep all four histories. Start [15.4](ROADMAP.md#chapter-15) only from the
+integrated base or by explicit agreement on a different dependency.
 
 ## 14.9.10–12 · Rank retention, excess one and lower-level review
 

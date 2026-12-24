@@ -1,6 +1,6 @@
 # Chapter 15 · The geometry of arithmetic information in Witt carries
 
-[Assignments and thread starters](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Reproduction](../../CHECKS.md#chapter-15-baselines) · [Handoff](../HANDOFF.md#chapter-15)
+[Original assignments](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Reproduction](../../CHECKS.md#chapter-15-cycle-one) · [Handoff](../HANDOFF.md#chapter-15)
 
 **Which measurements of a single Witt response recover its input digits?** Start with two equal-length ternary words. The three finite multiplicities agree. A Cartier operation distinguishes the words, and a high coefficient of their difference records their first unequal digit.
 
@@ -11,7 +11,7 @@
 
 The [Cartier pilot](../cyclotomic/continuation/cartier.md) measured the two individual responses. For the **difference**, in the order displayed, the [reconstruction pilot](baseline/check_reconstruction.py) finds highest term $+t^{19644}$. These readings give the first cycle a common example and three different questions.
 
-**Status.** Planning base `08d0b962a5f8402497bd1df8c0791301d833b43a` on fetched `origin/main`. The experiments predate the assignments. No Chapter 15 formal theorem or independent review is claimed. Preserve [Chapters 13–14](../manuscript/README.md) for review. Only the finite-field Cartier question moves into this cycle.
+**Cycle one reviewed.** The [local heads and evidence](review/README.md) share fetched `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. Reconstruction is formalized. The contact and Cartier arguments are research proofs. For the displayed difference the orders at $0,-1,1,\infty$ are $(132,132,126,38)$ and the residual degree is 19254. [Chapters 13–14](../manuscript/README.md) are unchanged.
 
 ## Shared conventions
 
@@ -30,17 +30,17 @@ Coordinates start at zero. The [top coefficient theorem](../../lean/WittCarryAtl
 
 ## 15.1 Reconstruction at infinity
 
-**Target C15.1.** Suppose $w,v$ first differ at $1\le i<n$. Set
+**C15.1 · Lean theorem at `7dc5354`.** Suppose $w,v$ first differ at $1\le i<n$. Set
 $$
 D(n,i)=p^n-p^i-(p-1)(n-i).
 $$
-Prove or refute the prediction
+The top term is given by
 $$
 \deg\Delta=D(n,i),\qquad [t^{D(n,i)}]\Delta=(-1)^{n-i}(w_i-v_i).
 $$
-It would give $r_\infty=p^i-1+(p-1)(n-i)$. In the opening example $p=3,n=9,i=3$, so $N=19682$ and $r_\infty=38$. The checker uses $u^{p^n}$ internally and therefore reads degree **39**.
+This gives $r_\infty=p^i-1+(p-1)(n-i)$. In the opening example $p=3,n=9,i=3$, so $N=19682$ and $r_\infty=38$. The checker uses $u^{p^n}$ internally and therefore reads degree **39**.
 
-**Proposed route, for audit.** Lift equal digits identically to integers. For integral output coordinates $X_j,Y_j$ let $\delta_j=X_j-Y_j$. Earlier differences vanish and $\delta_i$ is constant. The subtracted ghosts for $k>i$ give
+**[Independent proof](review/reconstruction.md).** Lift equal digits identically to integers. For integral output coordinates $X_j,Y_j$ let $\delta_j=X_j-Y_j$. Earlier differences vanish and $\delta_i$ is constant. The subtracted ghosts for $k>i$ give
 $$
 p^k\delta_k = b_k-\sum_{j=i}^{k-1}p^j(X_j^{p^{k-j}}-Y_j^{p^{k-j}}),
 $$
@@ -49,9 +49,9 @@ $$
 (p^h-1)(p^j-1)+D(j,i)
 =D(k,i)-\big(p^h-1-h(p-1)\big).
 $$
-Only $h=1$ has zero deficit. Check the leading coefficient after cancelling $p^k$ over the integers and reducing, especially at $p=2$. Ghost injectivity over the residue field would be invalid.
+Only $h=1$ has zero deficit. The integral multiplier $-(-1)^{p-1}$ becomes $-1$ in the field, including at $p=2$. Cancellation of $p^k$ takes place over the integers.
 
-**Consequence to check, C15.2.** At known length, sample the $n-1$ coefficients indexed by $D(n,i)$. For each $i$, form $b$ with the recovered prefix and zeros thereafter. Subtract the same coefficient of $A_b$ and multiply by $(-1)^{n-i}$. Strict decrease of $D(n,i)$ must also handle the case $w_i=0$. If correct, this attains the counting lower bound for single $\mathbb F_p$-valued queries among $p^{n-1}$ words. Query count, truncation degree and running time are separate costs.
+**C15.2 · Lean theorem at `7dc5354`.** At known length, sample the $n-1$ coefficients indexed by $D(n,i)$. For each $i$, form $b$ with the recovered prefix and zeros thereafter. Subtract the same coefficient of $A_b$ and multiply by $(-1)^{n-i}$. If $w_i=0$, strict decrease of $D(n,i)$ makes this reading zero as well. This attains the counting lower bound for single $\mathbb F_p$-valued queries among $p^{n-1}$ words. Query count, truncation degree and running time are separate costs.
 
 ## 15.2 Local–global contact
 
@@ -60,9 +60,9 @@ $$
 \Delta=t^{r_0}(t+1)^{r_0}(t-1)^{r_1}R,\qquad
 2r_0+r_1+r_\infty+\deg R=N.
 $$
-Here $R(0)R(-1)R(1)\ne0$. This identity follows from degree accounting. Equality in $2r_0+r_1+r_\infty\le N$ means $R$ is constant. It is valid without C15.1. Distinct words with identical responses would refute C15.1 and must be reported before any filtering.
+Here $R(0)R(-1)R(1)\ne0$. This is degree accounting. Equality in $2r_0+r_1+r_\infty\le N$ means $R$ is constant. The identity is independent of C15.1, which excludes collisions of distinct words.
 
-**Research question.** For fixed $n,i$, how small can $\deg R$ be for genuine pairs? Which pairs attain zero? Use the [reflection quotient](../geometry/README.md) to distinguish consequences of symmetry from restrictions imposed by Witt addition. Include invariant controls with the same degree. Test whether first disagreement alone predicts the remaining degree, keeping counterexamples. Substituting $D(n,i)$ for $\deg\Delta$ is conditional on C15.1. Measure it directly in every finite test.
+**C15.3 and C15.5 · Research proofs.** [Exactly five unordered pairs](review/residual.md) have constant $R$. For $n\ge5$ the residual degree is at least 28. Symmetry alone allows a constant residual at the same degree. The [complete measurements](review/full.txt) through $n=6$ scan the differences directly. At $n=2$ the pairs `0,1` and `0,2` give residual degrees 2 and 0 at the same first disagreement.
 
 ## 15.3 Cartier separation
 
@@ -76,9 +76,11 @@ w=1^{2h}2\,1^{2(k-h)}2,\qquad 1\le h<k,\quad k\equiv0,1\pmod3,
 $$
 the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-criterion) gives $d_0=d_{-1}=d_1=4\cdot3^k$.
 
-**Target C15.4.** Prove $c_0<c_1$ on this domain or exhibit a certified counterexample. Separately test whether the pair $(c_0,c_1)$ can also distinguish placements $h$ at fixed $k$. A collision of placements and a failure of the strict inequality answer different questions. Keep `1122` and `112112` as out-of-domain controls.
+**C15.4 · Research proof.** The [reviewed derivative argument](review/cartier.md) gives $c_0<c_1$ on this domain. Outside it, `1122` reverses the inequality and `112112` ties. At fixed eligible $k$, the pair $(c_0,c_1)$ separates placements through $k=10$. General joint recovery remains open (C15.6).
 
 ## After the first cycle
+
+[Cycle two recommendation](review/README.md#cycle-two-decision) · prioritize one known erasure after integration.
 
 | Direction | Decision before committing a new cycle |
 |---|---|

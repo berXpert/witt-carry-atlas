@@ -18,7 +18,72 @@ python3 -B research/chapter15/baseline/check_reconstruction.py
 
 The checker constructs integral ghost components, checks each division and reduces modulo the prime. For $p=2,3,5,7$ the inclusive interior lengths start at one and end at $5,4,2,2$, respectively. Expect 268 words, 5,788 unordered same-length comparisons and distinct selected coefficient vectors at each fixed prime and length. A separate reversal through degree 39 inclusive checks the leading term $+t^{19644}$ of `11211112` minus `11112112`. The internal reversal uses exponent $3^9$ and the contact convention uses $3^9-1$, giving order 38. This is finite evidence for C15.1–2.
 
-For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/cartier.md#replay-without-switching-branches). It needs the historical Git object, a C++17 compiler and GMP. The 36 placements through $k=8$ include 16 eligible cases. New computations and the Chapter 15 Lean build are separate assignments.
+For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/cartier.md#replay-without-switching-branches). It needs the historical Git object, a C++17 compiler and GMP. The 36 placements through $k=8$ include 16 eligible cases. The [cycle review](research/chapter15/review/README.md) distinguishes the new results from these pilots.
+
+## Chapter 15 cycle one
+
+The [review](research/chapter15/review/README.md) records the results, base,
+local source revisions and evidence limits. Run each block from the
+specified checkout. Keep assertions enabled. The coordinator checks use
+Python 3.10+ with the standard library, C++17 and GMP. Adjust the include
+and library paths for a different GMP installation.
+
+In `witt-vela-15-review`, with the two research commits available locally,
+run the following to check the census, the uniform bound and 55 Cartier
+placements. Omit the final argument of each Python command that reads a
+worker file to run without that comparison.
+
+~~~sh
+set -eu
+R=research/chapter15/review
+T=$(mktemp -d)
+git show 83ff569:research/chapter15/contact/pairs.tsv > "$T/pairs.tsv"
+git show 0dd322b:research/chapter15/cartier/rows.txt > "$T/rows.txt"
+python3 -B "$R/check.py" "$T/pairs.tsv"
+python3 -B "$R/periodic.py"
+c++ -O3 -std=c++17 -I/opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib \
+  research/geometry/vela/two-run/ghosts.cpp -lgmp -o "$T/ghosts"
+python3 -B "$R/centers.py" "$T/ghosts" "$T/rows.txt" > "$T/centers.txt"
+diff -u "$R/centers.txt" "$T/centers.txt"
+~~~
+
+Expect all 3,631 ledger rows to match, then 754 initial states, 32,960
+normalized readings, a lower bound of 28 and an empty diff. For the
+[residual proof](research/chapter15/review/residual.md) the retained
+relative degrees are 0 through 25. For the [Cartier check](research/chapter15/review/cartier.md)
+the two centers use $8\cdot3^k$ inclusive through $k=10$.
+
+In `witt-lean-15-1` use the pinned Lake project. The full build, audit
+and targeted kernel replay have different scopes.
+
+~~~sh
+set -eu
+python3 -B check.py
+out=$(mktemp)
+cd lean
+lake build
+lake env lean ../research/chapter15/formal/Audit.lean > "$out"
+diff -u ../research/chapter15/formal/audit.txt "$out"
+lake env leanchecker --verbose WittCarryAtlas.Geometry.Reconstruction
+~~~
+
+In `witt-vela-15-contact` run the complete short census and the
+16-coefficient proof.
+
+~~~sh
+python3 -B research/chapter15/contact/contact.py
+python3 -B research/chapter15/contact/obstruction.py
+~~~
+
+In `witt-astra-15-cartier` check the four seed classes through 145 and
+all placements through $k=9$. The shell replay uses C++17, GMP and
+`xargs`. Set `GMP_PREFIX` if needed.
+
+~~~sh
+python3 -B research/chapter15/cartier/seeds.py
+python3 -B research/chapter15/cartier/check.py --archive
+sh research/chapter15/cartier/check.sh
+~~~
 
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 

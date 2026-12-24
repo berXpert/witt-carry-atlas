@@ -4,15 +4,15 @@
 
 ## Chapter 15
 
-[Research plan](chapter15/README.md) · [Assignments and new thread](chapter15/assignments.md) · [Claims](CONJECTURES.md#chapter-15)
+[Cycle review](chapter15/review/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Checks](../CHECKS.md#chapter-15-cycle-one)
 
-| First cycle | Evidence needed |
-|---|---|
-| 15.1 · Astra Lean | Prove the degree and sign of the first difference for every prime, then derive coefficient injectivity. |
-| 15.2 · Vela Researcher | Measure contact of differences at the four rational points over $\mathbb F_3$. Separate the universal degree bound from restrictions on Witt words. |
-| 15.3 · Astra Researcher | Prove or refute strict Cartier separation for the eligible two-run words. Check placement recovery independently. |
+| Cycle one | Result | Next question |
+|---|---|---|
+| 15.1 · Astra Lean | Formal reconstruction and optimal fixed-size transcript at every prime | What survives loss of a known reading? |
+| 15.2 · Vela Researcher | Five equality pairs. The [review](chapter15/review/residual.md) gives residual degree at least 28 for $n\ge5$. | Determine sharp minima beyond $n=6$. |
+| 15.3 · Astra Researcher | [Strict Cartier separation](chapter15/review/cartier.md) on the eligible two-run domain | Recover the placement or find a joint collision beyond $k=10$. |
 
-The first cycle can run in parallel. Later priorities depend on the first proofs and counterexamples. Preserve the following Theorem A work for review.
+**Recommended next assignment.** [15.4, one known erasure](chapter15/review/README.md#cycle-two-decision), after integration. Preserve the following Theorem A work for review.
 
 ## Theorem A · Results and priorities
 

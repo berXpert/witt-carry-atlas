@@ -1,0 +1,50 @@
+WittCarryAtlas.Geometry.Reconstruction.D (p n i : ℕ) : ℕ
+WittCarryAtlas.Geometry.Reconstruction.D_succ_lt {p : ℕ} [hp : Fact (Nat.Prime p)] {n i : ℕ} (hi : 0 < i)
+  (hin : i < n) : D p n (i + 1) < D p n i
+WittCarryAtlas.Geometry.Reconstruction.integral_difference {p : ℕ} [hp : Fact (Nat.Prime p)] (w v : List ℤ) {i n : ℕ}
+  (hi : 0 < i) (hin : i ≤ n) (hpre : ∀ j < i, (1 :: w)[j]?.getD 0 = (1 :: v)[j]?.getD 0) :
+  have δ :=
+    (integralInput p w + (WittVector.teichmuller p) X).coeff n -
+      (integralInput p v + (WittVector.teichmuller p) X).coeff n;
+  δ.natDegree ≤ D p n i ∧ δ.coeff (D p n i) = (-(-1) ^ (p - 1)) ^ (n - i) * ((1 :: w)[i]?.getD 0 - (1 :: v)[i]?.getD 0)
+WittCarryAtlas.Geometry.Reconstruction.integral_degree {p : ℕ} [hp : Fact (Nat.Prime p)] (w v : List ℤ) {i n : ℕ}
+  (hi : 0 < i) (hin : i ≤ n) (hpre : ∀ j < i, (1 :: w)[j]?.getD 0 = (1 :: v)[j]?.getD 0)
+  (hne : (1 :: w)[i]?.getD 0 ≠ (1 :: v)[i]?.getD 0) :
+  ((integralInput p w + (WittVector.teichmuller p) X).coeff n -
+        (integralInput p v + (WittVector.teichmuller p) X).coeff n).natDegree =
+    D p n i
+WittCarryAtlas.Geometry.Reconstruction.prefix_coefficient {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) :
+  have d := D p (w.length + 1) (k + 1);
+  (A w - A v).natDegree ≤ d ∧ (A w - A v).coeff d = (-1) ^ (w.length - k) * (w[k] - v[k])
+WittCarryAtlas.Geometry.Reconstruction.recover_digit {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hz : v[k] = 0) :
+  have d := D p (w.length + 1) (k + 1);
+  w[k] = (-1) ^ (w.length - k) * ((A w).coeff d - (A v).coeff d)
+WittCarryAtlas.Geometry.Reconstruction.first_difference {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hne : w[k] ≠ v[k]) :
+  have d := D p (w.length + 1) (k + 1);
+  (A w - A v).natDegree = d ∧ (A w - A v).coeff d = (-1) ^ (w.length - k) * (w[k] - v[k]) ∧ A w - A v ≠ 0
+WittCarryAtlas.Geometry.Reconstruction.infinity_order {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hne : w[k] ≠ v[k]) :
+  HasOrder (reflect (p ^ (w.length + 1) - 1) (A w - A v)) (p ^ (k + 1) - 1 + (p - 1) * (w.length - k))
+WittCarryAtlas.Geometry.Reconstruction.selected_injective {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length)
+  (h : ∀ k < w.length, (A w).coeff (D p (w.length + 1) (k + 1)) = (A v).coeff (D p (w.length + 1) (k + 1))) : w = v
+WittCarryAtlas.Geometry.Reconstruction.selected_bijective {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ) :
+  Function.Bijective fun (w : Fin m → ZMod p) (k : Fin m) => (A (List.ofFn w)).coeff (D p (m + 1) (↑k + 1))
+WittCarryAtlas.Geometry.Reconstruction.transcript_lower_bound {p : ℕ} [hp : Fact (Nat.Prime p)] {m q : ℕ}
+  (f : (Fin m → ZMod p) → Fin q → ZMod p) (hf : Function.Injective f) : m ≤ q
+'WittCarryAtlas.Geometry.Reconstruction.D' depends on axioms: [propext]
+'WittCarryAtlas.Geometry.Reconstruction.D_succ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.integral_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.integral_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.prefix_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.recover_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.infinity_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.selected_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.selected_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Geometry.Reconstruction.transcript_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

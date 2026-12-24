@@ -234,4 +234,5 @@ import WittCarryAtlas.Binomial.Prescribed
 import WittCarryAtlas.Binomial.IdentityValues
 import WittCarryAtlas.Binomial.Identity
 import WittCarryAtlas.Geometry.Reflection
+import WittCarryAtlas.Geometry.Reconstruction
 import WittCarryAtlas.Examples.Reflection
