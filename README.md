@@ -4,7 +4,7 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
-**[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. See the [cycle one results and proofs](research/chapter15/review/README.md).
+**[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. See the [cycle one results and proofs](research/chapter15/review/README.md) and the [reviewed bounds for one known erasure](research/chapter15/README.md#154-one-known-erasure).
 
 ## Universal rational realization
 

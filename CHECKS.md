@@ -125,8 +125,8 @@ cmp "$D/five.txt" "$T/five.txt"
 
 The [bounds review](research/chapter15/boundsreview/review.md) and
 [six-bit construction](research/chapter15/boundsreview/README.md) need
-Python 3.10+ with assertions enabled. Allow several minutes for the two
-ghost calculations. Run from the repository root.
+Python 3.10+ with assertions enabled. The [independent binary review](research/chapter15/binaryreview/README.md)
+also needs C++17. Allow several minutes. Run from the repository root.
 
 ~~~sh
 set -eu
@@ -136,13 +136,21 @@ python3 -B "$D/windows.py" > "$T/windows.txt"
 cmp "$D/windows.txt" "$T/windows.txt"
 python3 -B "$D/crosscheck.py"
 python3 -B "$D/odd.py"
+B=research/chapter15/binaryreview
+c++ -std=c++17 -O3 -Wall -Wextra -Werror "$B/direct.cpp" -o "$T/direct"
+"$T/direct" > "$T/direct.txt"
+python3 -B "$B/check.py" "$T/direct.txt" "$D/windows.txt" > "$T/audit.txt"
+cmp "$B/audit.txt" "$T/audit.txt"
 ~~~
 
 The first check compares 144 earlier witnesses, verifies the ternary
 three-digit classification and regenerates the binary table. The second
 uses the earlier integral engine and binary polynomial arithmetic to check
-247 sets. The last tests the local formulas for 5, 7, 11 and 13. The
-[cycle-two replay](#chapter-15-cycle-two) covers the short whole words.
+247 sets. The odd-prime test covers 5, 7, 11 and 13. The independent
+calculation checks the six-lag transition through level 381, the original
+128-step witness lookup and the separate [64-step schedule](research/chapter15/binaryreview/audit.txt).
+It checks every deletion on all 496 binary words of lengths 4–8.
+See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 

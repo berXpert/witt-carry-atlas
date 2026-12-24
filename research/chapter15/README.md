@@ -1,6 +1,6 @@
 # Chapter 15 · The geometry of arithmetic information in Witt carries
 
-[Original assignments](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Reproduction](../../CHECKS.md#chapter-15-cycle-one) · [Handoff](../HANDOFF.md#chapter-15)
+[Original assignments](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Cycle one](../../CHECKS.md#chapter-15-cycle-one) · [Cycle two](../../CHECKS.md#chapter-15-cycle-two) · [Cycle three](../../CHECKS.md#chapter-15-cycle-three) · [Handoff](../HANDOFF.md#chapter-15)
 
 **Which measurements of a single Witt response recover its input digits?** Start with two equal-length ternary words. The three finite multiplicities agree. A Cartier operation distinguishes the words, and a high coefficient of their difference records their first unequal digit.
 
@@ -104,14 +104,17 @@ unbalanced columns. Eight probes suffice.
 gives $q_D(2,m)\le 2m-2$ for $m\ge4$ including two short cases, and
 $2m-3$ on 19 classes of $n=m+1$ modulo 64 with early exceptions.
 The prefix minimum assumes the six original pivots and a 120-coefficient
-window. The whole-word bounds await separate review.
-[Reproduction](../../CHECKS.md#chapter-15-cycle-three)
+window. The [independent calculation](binaryreview/README.md) confirms the
+whole-word upper bounds and the 64-step cost rule. The [original offsets](boundsreview/windows.txt)
+repeat after 128 levels. Use the [alternative offsets](binaryreview/audit.txt)
+for a 64-step lookup starting at level 52. Each table has its own
+[lookup rule](binaryreview/README.md#auditing-the-costs-and-offsets).
 
 ## Further directions
 
 | Direction | Decision before committing a new cycle |
 |---|---|
-| 15.4 Robust reconstruction | Review the new binary bound and classify when $m+1$ probes suffice. Keep unknown errors separate. |
+| 15.4 Robust reconstruction | Determine the remaining whole-word minima and classify when $m+1$ probes suffice. Keep unknown errors separate. |
 | 15.5 [Missing powers](../missing-powers/README.md) | Seek an obstruction at zero that invariant control polynomials fail to satisfy. |
 | 15.6 [Normalized cancellation](../arithmetic/astra/normalized-excess/README.md) | Compare growth of excess with the scale of the original order on the same words. |
 | 15.7–8 [Frobenius profiles](../frobenius/conjugacy.md) and [arithmetic](../../ratios/common-series/arithmetic.md) | Specify calibration, the generation index versus $9e/d$, and the cost of returning to genuine words. |

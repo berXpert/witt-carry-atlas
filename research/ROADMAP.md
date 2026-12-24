@@ -4,7 +4,7 @@
 
 ## Chapter 15
 
-[Cycle review](chapter15/review/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Checks](../CHECKS.md#chapter-15-cycle-one)
+[Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 
 | Cycle one | Result | Next question |
 |---|---|---|
@@ -15,7 +15,9 @@
 **Cycle three · [15.4, bounds review](chapter15/boundsreview/review.md).**
 The [six-bit construction](chapter15/boundsreview/README.md) gives
 $2m-2$ binary readings for $m\ge4$ and $2m-3$ on selected levels.
-Review C15.13 and determine sharp minima in the [remaining cases](OPEN-QUESTIONS.md#chapter-15).
+The [C15.13 review](chapter15/binaryreview/README.md) confirms both bounds
+and gives a second schedule with a shorter period. Determine sharp
+whole-word minima in the [remaining cases](OPEN-QUESTIONS.md#chapter-15).
 
 **Cycle two · [15.4, one known erasure](chapter15/erasure/README.md).** The original coefficient set can cost more to protect than a replacement set. The [uniform bounds](chapter15/erasure/bounds.md) were reviewed in cycle three. The [independent checks](chapter15/minima/README.md) confirm the finite prefix tables and two exact minima. The [three-digit prefix classification](chapter15/minima/ternary.md) gives an improved bound. The [five-digit search](chapter15/minima/five.md) narrows where to look for seven probes. Preserve the following Theorem A work for review.
 

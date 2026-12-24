@@ -14,7 +14,8 @@ $$
 For $n\ge7$ the bound improves to $2m-3$ on the levels specified below.
 The exact classification concerns a six-digit prefix subject to a window
 and six required pivots. Both whole-word inequalities are upper bounds.
-The new result awaits separate review. No Lean claim is made.
+The [independent review](../binaryreview/README.md) confirms both bounds
+and gives an alternative schedule. No Lean claim is made.
 
 ## The six-digit window
 

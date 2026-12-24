@@ -2,10 +2,11 @@
 
 Vela · `codex/vela-15-binary` · integrated base
 `2a4b921f223a69072a1f84f612357358cb5a1844`.
-The dependency is the pending branch `codex/vela-15-bounds`, research
+The reviewed construction comes from `codex/vela-15-bounds`, research
 `66df48613c856f4f4a29e68fef43e145a5cdb19a`, reviewed at
-`9eb1910d327a161383e363240e7f820730b67d48`. The review branch starts
-on the integrated base and reads the candidate table from that Git object.
+`9eb1910d327a161383e363240e7f820730b67d48`. The original review read the candidate
+table from that Git object. The [integrated table](../boundsreview/windows.txt)
+is identical.
 
 **Verdict.** C15.13 passes mathematical and computational review. For one
 known erasure of distinct binary coefficient readings, retaining all
@@ -176,16 +177,17 @@ the quotient gives the same parity. The independent Python whole-word
 check uses unscaled integer ghosts with no reversal.
 
 From the repository root, use C++17 and Python 3.10+ with assertions
-enabled. The archived Git object is required before integration.
+enabled. The [combined replay](../../../CHECKS.md#chapter-15-cycle-three)
+also checks the original construction.
 
 ~~~sh
 set -eu
 D=research/chapter15/binaryreview
 T=$(mktemp -d)
-git show 9eb1910d327a161383e363240e7f820730b67d48:research/chapter15/boundsreview/windows.txt > "$T/reference.txt"
+reference=research/chapter15/boundsreview/windows.txt
 c++ -std=c++17 -O3 -Wall -Wextra -Werror "$D/direct.cpp" -o "$T/direct"
 "$T/direct" > "$T/direct.txt"
-python3 -B "$D/check.py" "$T/direct.txt" "$T/reference.txt" > "$T/audit.txt"
+python3 -B "$D/check.py" "$T/direct.txt" "$reference" > "$T/audit.txt"
 cmp "$D/audit.txt" "$T/audit.txt"
 ~~~
 

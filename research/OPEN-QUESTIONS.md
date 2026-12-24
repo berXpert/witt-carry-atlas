@@ -5,7 +5,7 @@
 ## Chapter 15
 
 1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [three intervals](chapter15/erasure/README.md#cost-in-the-measured-range) starting with $(p,m)=(3,5),(2,6),(2,7)$.
-   * Check the [six-bit window proof](chapter15/boundsreview/README.md). Can $2m-3$ readings retaining the pivots suffice for every sufficiently large binary length? At $m=7$ the whole-word construction already beats the window bound.
+   * Can $2m-3$ readings retaining the pivots suffice for every sufficiently large binary length? At $m=7$ the whole-word construction already beats the [reviewed window bound](chapter15/binaryreview/README.md#from-the-window-to-all-lengths).
    * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with at most two degrees above 484 and at most four balanced columns?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?

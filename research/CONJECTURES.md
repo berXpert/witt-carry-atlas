@@ -16,8 +16,9 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 15
 
-See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
-[combined checks](../CHECKS.md#chapter-15-cycle-one). Only C15.1–2 are formalized in Lean.
+See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
+[cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
+checks. Only C15.1–2 are formalized in Lean.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -33,7 +34,7 @@ See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
 | C15.10 | For distinct probes and one known erasure, $q_*(2,5)=8$ and $q_*(3,4)=6$. | 🔵 [Exhaustive lower bounds and witnesses](chapter15/minima/README.md#two-exact-minima) using the cycle-one integral baseline |
 | C15.11 | In the first 72 variable ternary coefficients, protecting the first three digits costs five with pivots and four on the specified levels with replacement, five otherwise. Thus $q_D(3,m)\le2m-1$ for $m\ge3$ and $q_*(3,m)\le2m-2$ on those levels. | 🟢 [Finite-state proof](chapter15/minima/ternary.md) · [Direct ghost check](chapter15/boundsreview/review.md#finite-windows) · 🔵 [Return and exact searches](chapter15/minima/prefix_three.txt) |
 | C15.12 | A ternary five-digit seven-set surviving one known erasure would have at most two degrees above 484 and at most four balanced columns. | 🔵 [Two exhaustive restricted searches](chapter15/minima/five.md) · $7\le q_*(3,5)\le8$ |
-| C15.13 | For $m\ge4$, $q_D(2,m)\le 2m-2$. For $n=m+1\ge7$ on the specified levels, $q_D(2,m)\le 2m-3$. | 🟢 [Six-bit window proof](chapter15/boundsreview/README.md) pending review · 🔵 [247 witnesses](chapter15/boundsreview/windows.txt) and [distance check](chapter15/boundsreview/crosscheck.py) |
+| C15.13 | For $m\ge4$, $q_D(2,m)\le 2m-2$. For $n=m+1\ge7$ on the specified levels, $q_D(2,m)\le 2m-3$. | 🟢 [Six-bit window proof](chapter15/boundsreview/README.md) · 🟣 [Independent implementation and review](chapter15/binaryreview/README.md) · 🔵 [247 witnesses](chapter15/boundsreview/windows.txt) and [alternate 64-step schedule](chapter15/binaryreview/audit.txt) |
 
 ## Current claims
 

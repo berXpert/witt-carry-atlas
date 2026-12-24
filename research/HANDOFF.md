@@ -6,21 +6,29 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
-**Cycle three · 15.4.** Vela started `codex/vela-15-bounds` in
-`../witt-vela-15-bounds` at fetched `2a4b921f223a69072a1f84f612357358cb5a1844`.
-Commit `66df48613c856f4f4a29e68fef43e145a5cdb19a` contains the
-[internal review of C15.8 and C15.11](chapter15/boundsreview/review.md).
-The direct ghost calculation covers all four prefix returns.
-[New binary bounds](chapter15/boundsreview/README.md) retain every pivot
-and save at least one reading over C15.8 from length four onward.
-[Replay](../CHECKS.md#chapter-15-cycle-three) checks the 247 binary sets
-and the exceptional large-prime offsets. No Lean or manuscript changes.
+**Cycle three integrated on main · 15.4.** Both branches started at fetched
+`2a4b921f223a69072a1f84f612357358cb5a1844`. The review read the proposed
+table at the bounds head. The [combined replay](../CHECKS.md#chapter-15-cycle-three)
+now uses the identical table on main.
 
-**Next review.** Check C15.13 independently, especially the six-lag
-closure starting at level 125 and the distinction between the 128-step
-witness return and the 64-step cost rule. The unrestricted minima at
-binary lengths six and seven and ternary length five remain
-[open](OPEN-QUESTIONS.md#chapter-15).
+| Work | Head | Merge |
+|---|---|---|
+| [Bounds and six-bit construction](chapter15/boundsreview/README.md) · `codex/vela-15-bounds` | `9eb1910d327a161383e363240e7f820730b67d48` | `cc6e8a98ed553f9f34dbcf669c9a73725fb3c881` |
+| [Independent C15.13 review](chapter15/binaryreview/README.md) · `codex/vela-15-binary` | `6f7895a86cdff8bdf4bd90e91c8fd5add3a55746` | `0f8f55241b87722c3b247e682ce108451433e4e9` |
+
+Research commit `66df486` includes the [review of C15.8 and C15.11](chapter15/boundsreview/review.md).
+The combined checks reproduced both saved tables and verified all 247
+binary sets. The six-lag state returns after 128 levels. The cost repeats
+after 64 from level 52. Use the [original offsets](chapter15/boundsreview/windows.txt)
+with the 128-step rule or the [alternative offsets](chapter15/binaryreview/audit.txt)
+with the 64-step rule. Reusing the original sets after 64 fails in 63 of
+128 tests. The whole-word upper bounds pass research review. Lean and the
+Chapter 13–14 manuscript are unchanged.
+
+**Open questions.** Determine the unrestricted minima at binary lengths
+six and seven and ternary length five. Can every sufficiently long binary
+word be protected with $2m-3$ readings retaining all pivots? See the
+[remaining problems](OPEN-QUESTIONS.md#chapter-15).
 
 **Cycle two integrated on main.** Merge `59728282e804841e8da1877e9f0df7444f9ae96a`
 preserves the erasure head `31db3ac` and the minima review head `2e21843`.

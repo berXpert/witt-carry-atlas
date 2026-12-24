@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. See the [review of reconstruction, contact and Cartier separation](research/chapter15/review/README.md). The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
+[Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. The [initial review](research/chapter15/review/README.md) covers reconstruction, contact and Cartier separation. The [one-erasure study](research/chapter15/erasure/README.md) and [binary review](research/chapter15/binaryreview/README.md) compare the cost of protecting coefficient readings. The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
 
 ## Chapters 13–14
 
