@@ -1,0 +1,4 @@
+eight probes (716, 712, 696, 644, 484, 473, 638, 688) deletion sizes [243, 243, 243, 243, 243, 243, 243, 243]
+prefix construction (716, 712, 692, 683, 644, 643, 484, 483) deletion sizes [243, 243, 243, 243, 243, 243, 243, 243]
+six-probe candidate cliques excluded 21064
+PASS both ghost engines agree through degree 728 on 243 words

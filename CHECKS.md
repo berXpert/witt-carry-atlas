@@ -20,6 +20,49 @@ The checker constructs integral ghost components, checks each division and reduc
 
 For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/cartier.md#replay-without-switching-branches). It needs the historical Git object, a C++17 compiler and GMP. The 36 placements through $k=8$ include 16 eligible cases. The [cycle review](research/chapter15/review/README.md) distinguishes the new results from these pilots.
 
+### Independent minima and prefix checks
+
+From the root with Python 3.10+ and assertions enabled, use the [review](research/chapter15/minima/README.md) to interpret the scope.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/minima.py" > "$T/minima.txt"
+python3 -B "$D/prefixes.py" research/chapter15/erasure/bounds.txt > "$T/prefixes.txt"
+cmp "$D/minima.txt" "$T/minima.txt"
+cmp "$D/prefixes.txt" "$T/prefixes.txt"
+~~~
+
+### Ternary search and period
+
+The [three-digit proof](research/chapter15/minima/ternary.md) uses Python 3.10+
+with assertions enabled. The state and the cost have different return lengths.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/prefix_three.py" > "$T/prefix_three.txt"
+cmp "$D/prefix_three.txt" "$T/prefix_three.txt"
+~~~
+
+For the [five-digit exclusions](research/chapter15/minima/five.md) use
+Python 3.10+ and Clang or GCC with C++17. The search uses four CPU threads
+and can take several minutes. The binary input is generated in a temporary
+directory. Compare both outputs before interpreting the exclusions.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/five.py" "$T/rows" > "$T/five_input.txt"
+cmp "$D/five_input.txt" "$T/five_input.txt"
+c++ -std=c++17 -pthread -O3 "$D/five.cpp" -o "$T/five"
+"$T/five" < "$T/rows" > "$T/five.txt"
+cmp "$D/five.txt" "$T/five.txt"
+~~~
+
 ## Chapter 15 cycle one
 
 Run the combined replay from the integrated repository root. The
@@ -67,6 +110,16 @@ diff -u "$C/review/centers.txt" "$T/centers.txt"
   through degree 145 and 45 placements through $k=9$. The [second engine](research/chapter15/review/cartier.md)
   compares the shared rows and reproduces 55 placements through $k=10$,
   using inclusive degree $8\cdot3^k$ at each center.
+
+## Chapter 15 cycle two
+
+Follow the [15.4 replay](research/chapter15/erasure/README.md#replay) with
+Python 3.10+ and assertions enabled. The standard-library scripts reproduce
+the [19-case search](research/chapter15/erasure/finite.txt), the binary and
+ternary [prefix certificates](research/chapter15/erasure/bounds.txt) and
+the [large-prime regression windows](research/chapter15/erasure/large-primes.txt).
+The last checks sample the [algebraic proof](research/chapter15/erasure/bounds.md).
+Run the root quick checks and the construction baseline above separately.
 
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 

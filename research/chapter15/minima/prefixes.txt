@@ -1,0 +1,4 @@
+direct ghosts 2 through level 65 width 91 prefixes 16 rows 60
+direct ghosts 3 through level 87 width 194 prefixes 9 rows 84
+matched all 144 published rows
+PASS distance, stability windows, lagged returns and next steps
