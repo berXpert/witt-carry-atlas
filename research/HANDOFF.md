@@ -6,7 +6,11 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
-**Independent minima review.** [Two exact costs and prefix checks](chapter15/minima/README.md) on `codex/vela-15-minima` start at the agreed pending head `31db3ac`. The [replay](../CHECKS.md#chapter-15-cycle-two) includes the 144 finite prefix rows.
+**Cycle two integrated on main.** Merge `59728282e804841e8da1877e9f0df7444f9ae96a`
+preserves the erasure head `31db3ac` and the minima review head `2e21843`.
+The [replay](../CHECKS.md#chapter-15-cycle-two) reproduced all eight saved
+outputs, including [two exact minima and 144 prefix rows](chapter15/minima/README.md),
+the ternary period and both restricted five-digit searches.
 
 **Cycle-two follow-up.** Review commit `68a85e3` covers C15.10. The
 [periodic prefix calculation](chapter15/minima/ternary.md) at `c044bf5`
