@@ -1,0 +1,3 @@
+degree, signature, discriminant, class number [9, [9, 0], 3758894451776552705856, 1]
+projected units, signs, surviving dyadic rank [6, 4, 2]
+97 two local points, combined dyadic rank [2, 4]
