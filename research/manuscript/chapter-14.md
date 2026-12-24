@@ -83,18 +83,20 @@ Thus fixing both signed degrees and the entire rank sequence still leaves room f
 
 ## 14E. How long can both signs vanish?
 
+[Kim's construction](https://homepages.ecs.vuw.ac.nz/~bdkim/Lambda.pdf#page=8) already allows simultaneous growth of signed Selmer invariants at 3 in this pencil with rank unrestricted. We distinguish exact analytic degrees in that comparison family from the fixed-rank existence argument in [Zywina's family](specialization.md). See the [scope of the two Selmer bounds](prior-work.md).
+
 **A finite example (C14.53).** On $H_{270,137,1}$ the old signed degrees are zero. The split primes $4967,3070547$ contribute $9,19683$, and the nonsplit prime $11$ contributes zero. The [transfer calculation](../signed/fixedrank/README.md#finite-witness) gives
 $$
  34454-14762=63978-44286=19692
 $$
-at layers ten and eleven respectively. Both reduced rows have a surviving coefficient. The curve has rational rank two.
+at layers ten and eleven respectively. Both reduced rows have a surviving coefficient. The curve has rational rank two. With $S=\{4967,3070547\}$, the excess $\lambda^s-H_S$ is $19692-(9+19683)=0$ for each sign. This gives a benchmark for the [sharpness question](../OPEN-QUESTIONS.md). A single equality does not provide a sequence with bounded excess.
 
 **An infinite family (C14.51–52).** Let $H$ have good trace-zero reduction at three. Select split multiplicative primes $\ell\ne3$ with $3\mid v_\ell(\Delta_{\min})$ and put $h_\ell=3^{v_3(\ell^2-1)-1}$. Once $3^{n-1}\ge\max h_\ell$, the [single-curve lower bound](../signed/fixedrank/README.md#a-lower-bound-without-an-old-curve) gives
 $$
  d_n\ge\min\left(3^{n-1},\,b_n+\sum_\ell h_\ell\right).
 $$
-With surjective $3$-adic representation the weak Fitting inclusion yields $\lambda_*^\pm\ge\sum h_\ell$ by taking arbitrarily large layers of both parities. The [prime construction](../signed/fixedrank/primes.md) and two-isogeny descent produce rank-two examples with both series zero modulo $(3,T^{3^k})$ for every prescribed $k$.
+With surjective $3$-adic representation the weak Fitting inclusion yields $\lambda_*^\pm\ge\sum h_\ell$ by taking arbitrarily large layers of both parities. The [prime construction](../signed/fixedrank/primes.md) and two-isogeny descent on Zywina's model produce rank-two examples with both series zero modulo $(3,T^{3^k})$ for every prescribed $k$.
 
-**Finite degrees at fixed rank (C14.55–58).** A zero series passes every prefix test. The [nonvanishing argument](../signed/nonvanish/README.md) supplies the additional step for both signs. Combining it with the preceding construction proves [Theorem A](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups) at the level of a research argument. Both first unit degrees can be finite and arbitrarily large simultaneously at rational rank two. The [two-section Hesse family](../signed/hessepair/README.md) achieves $3^{20}+3^{42}=109418989134999143610$ in one example. Infinitely many suitable prime pairs in that family and unboundedness in the original CM twist family remain open.
+**Finite degrees at fixed rank (C14.55–58).** A zero series passes every prefix test. [He–Yan, Corollary 3.12](https://arxiv.org/pdf/2612.21606#page=40) supplies $\mu^+=\mu^-=0$. The [cusp calculation](../signed/nonvanish/README.md) gives an alternative argument. Combining it with the preceding construction proves [Theorem A](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups) at the level of a research argument. Both first unit degrees can be finite and arbitrarily large simultaneously at rational rank two. The [two-section Hesse family](../signed/hessepair/README.md) achieves $3^{20}+3^{42}=109418989134999143610$ in one example. Infinitely many suitable prime pairs in that family and unboundedness in the original CM twist family remain open.
 
 [Evidence and appendix plan](evidence.md)

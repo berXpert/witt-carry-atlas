@@ -2,6 +2,8 @@
 
 Vela · `codex/vela-fixed-rank` · fetched base `03ee2f7d911dc697013311dc94ff2c8f24119bba`
 
+**Attribution.** The prime triples specialize [Zywina’s rank-two family, §6.3](https://arxiv.org/pdf/2602.10865#page=20). The [model calculation](../../manuscript/specialization.md) separates this identification from the local prescriptions. [Kim’s comparison](../../manuscript/prior-work.md) already weights primes by the number of places. Here we seek a finite-layer estimate for one curve.
+
 **Follow-up.** [14.9.6](../nonvanish/README.md) resolves the finiteness issue posed below. See also the [signed Selmer comparison](../../manuscript/README.md) and the [two-section Hesse family](../hessepair/README.md).
 
 **The Hesse curve $H_{270,137,1}$ has rational rank two and both finite signed degrees equal to 19692.** A separate infinite family proves that for every $k$ there are rank-two curves of good trace-zero reduction at 3 for which **both** signed series vanish modulo $(3,T^{3^k})$. We prove the second statement via a lower bound on ordinary Selmer dimensions, with no old curve required.

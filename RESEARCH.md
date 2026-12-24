@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Theorem A in context](research/manuscript/prior-work.md) compares the fixed-rank claim with Kim, Zywina and He–Yan. The [next investigations](research/ROADMAP.md) prioritize the two single-curve bounds, [rank with local conditions](research/manuscript/specialization.md) and sharpness.
+
 [14.9.6 · Unbounded finite degrees](research/signed/nonvanish/README.md) gives both signs at rational rank two, with a [separate Hesse construction](research/signed/hessepair/README.md). [14.6 · Cubic Sha](research/signed/sha97/README.md) gives exponent three on twist 97. [13.24 / 14.10 · Lean](research/cyclotomic/interpolationformal/README.md) connects primitive values to unique signed reconstruction. The [13.26 manuscript draft](research/manuscript/README.md) records the dependencies, prior work and outstanding review.
 
 [14.9.1–3 · Rank and Sha](research/signed/rank97/README.md) fixes both Hesse ranks at two throughout the tower. [14.9.4–5 · Fixed rank](research/signed/fixedrank/README.md) reaches finite degree 19692 in each sign and forces arbitrarily long initial vanishing modulo three in a separate rank-two family. [Six rank-three twists](research/cyclotomic/atlasextension/README.md) extend the atlas to 94 rows. [Lean](research/cyclotomic/quotientformal/README.md) proves signed quotient compatibility and unique reconstruction from trace.

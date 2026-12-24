@@ -2,6 +2,8 @@
 
 Astra Researcher · `codex/astra-degree-30` · fetched base `b79a3845b3bc27d58997e829ea4dc730f74bb4f1`
 
+**Attribution.** [Kim (2009)](https://homepages.ecs.vuw.ac.nz/~bdkim/Lambda.pdf#page=8) uses the same Rubin–Silverberg family for simultaneous growth of algebraic signed invariants without fixed rank. See the [coefficient identification](../../manuscript/specialization.md) and [comparison with the analytic argument](../../manuscript/prior-work.md).
+
 **Two rank-two curves have $(\lambda^+,\lambda^-)=(30,30)$.** They are quadratic twists of a single non-CM elliptic curve, so these are also 14.9 examples. They lie outside the original congruent-number family $E_d:y^2=x^3-d^2x$. Finding degree 30 within that family remains open here. The same construction gives unbounded finite signed degrees without a rank constraint in a larger family.
 
 These are research arguments outside Lean using [signed interpolation and the least real period](../../cyclotomic/vela/README.md#which-series). The computation transfers exact modular symbols modulo three. It uses neither BSD nor a non-CM signed main conjecture.
