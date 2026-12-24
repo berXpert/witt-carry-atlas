@@ -1,0 +1,5 @@
+Universal passes with 82 kernel declarations including 62 theorem declarations
+Sharp passes with 52 kernel declarations including 47 theorem declarations
+Quotient passes with 111 kernel declarations including 86 theorem declarations
+Interpolation passes with 88 kernel declarations including 69 theorem declarations
+Prefix passes with 14 kernel declarations including 13 theorem declarations
