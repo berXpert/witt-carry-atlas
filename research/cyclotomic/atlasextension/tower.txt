@@ -1,0 +1,8 @@
+primitive test 2605 [0, -192, 192]
+primitive test 2774 [0, 0, 0]
+primitive test 3502 [1056, -1056, 0]
+primitive test 4199 [0, 0, 0]
+primitive test 4669 [180, -180, 0]
+primitive test 4895 [0, 0, 0]
+cubic point 2774 [1227*y^2 + 423*y - 532, -7579*y^2 - 2150*y - 40897] orders [72, 164]
+cubic point 4199 [5508*y^2 + 5610*y - 4709, -460666*y^2 - 775676*y + 158372] orders [72, 164]
