@@ -2,9 +2,13 @@
 
 [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**14.9.6 · Unbounded finite degrees at rational rank two.** [Nonvanishing on both signs](nonvanish/README.md) completes the earlier lower bound. The [manuscript](../manuscript/README.md) includes the signed Selmer comparison and prior work. [A second Hesse construction](hessepair/README.md) realizes equal degrees up to 109418989134999143610 in seven examples.
+
+**14.6 · Cubic Sha.** The [norm-kernel argument and interval certificate](sha97/README.md) give $(\mathbf Z/3)^2$ on twist 97 and zero on 91 for the full 3-primary groups. The exact lattice step uses a preprint.
+
 **14.9.1–3 · Stable rank two on both Hesse twists.** [Independent descent and central values](rank97/README.md) put the extra cubic plane on 97 in Sha and give the modules killed by three at every layer.
 
-**14.9.4–5 · Fixed rational rank two.** The [single-curve lower bound](fixedrank/README.md) forces arbitrarily long initial vanishing modulo three. The new Hesse witness has finite signed degrees $(19692,19692)$. Finiteness along the separate infinite family remains open.
+**14.9.4–5 · Fixed rational rank two.** The [single-curve lower bound](fixedrank/README.md) forces arbitrarily long initial vanishing modulo three. The new Hesse witness has finite signed degrees $(19692,19692)$. For finiteness see 14.9.6 above.
 
 **14.5 · Six rank-three comparisons.** The [94-row atlas](../cyclotomic/atlasextension/README.md) includes cubic carries, three-point regulators and rank growth to five on 2774 and 4199.
 
@@ -59,15 +63,15 @@ The first three experiments, 14.5, 14.6 on 1513, 14.7 and 14.9 have results at t
 | Stage | Investigation | Deliverable or next decisive test |
 |---|---|---|
 | 14.1 | Signed vanishing atlas | [Original 38](atlas/atlas.csv) plus [36 additional rank-two twists](unit-tests/comparison.csv) with matching PARI rank bounds. |
-| 14.2 | Equal valuation, different depths | [Degree 30 on Hesse twists](degree30/README.md) and [cubic descent](selmerdescent/README.md). Seek unbounded finite degrees with rank fixed at two. |
+| 14.2 | Equal valuation, different depths | [Degree 30 on Hesse twists](degree30/README.md) and [cubic descent](selmerdescent/README.md). See [14.9.6](nonvanish/README.md) for unboundedness outside the CM family. |
 | 14.3 | Higher signed cancellation | [Four-trit character traces](fourtrits/README.md) and [independent moments](delays/README.md#two-independent-cross-checks). Investigate the frequency of such ties. |
 | 14.4 | Rank-zero and rank-one controls | Use [13.21](../cyclotomic/rankcontrols/README.md) for the reference arithmetic. Measure first unit degrees relative to the true leading degree, checking both local signs. |
 | 14.5 | Rank three | [Six full bases, cubic extraction and tower tests](../cyclotomic/atlasextension/README.md). Resolve the cubic rank on 4895. |
-| 14.6 | Nontrivial Tate–Shafarevich groups | [1513 and its 2-isogenous neighbor](sha1513/README.md). [Exclude primes above 1000 and evaluate the projected moment](unit1513/README.md). Keep $E_{82}$ as a control away from 3. |
+| 14.6 | Nontrivial Tate–Shafarevich groups | [1513 and its 2-isogenous neighbor](sha1513/README.md). [Exclude primes above 1000 and evaluate the projected moment](unit1513/README.md). [Cubic 3-primary groups on 91 and 97](sha97/README.md). Keep $E_{82}$ as a control away from 3. |
 | 14.7 | Common signed zeros | [Three rank-six towers](tower424099/README.md). Determine the gain on 273547. |
 | 14.8 | Other supersingular primes | Repeat at good $p=7,11,19$. Separate the first possible denominator at degree $p-1$ from additional arithmetic cancellation. |
 | 14.9 | Non-CM curves | [Ranks and Sha](rank97/README.md), [general transport](generaltransport/README.md) and [fixed-rank vanishing](fixedrank/README.md). |
-| 14.10 | Classification and Lean | [Balanced moments and extraction precision](balanced/README.md) are formal on integer lifts. [13.23](../cyclotomic/universalformal/README.md) covers power series over $\mathbf Z_3$. Connect the shift to interpolation. |
+| 14.10 | Classification and Lean | [Balanced moments and extraction precision](balanced/README.md) are formal on integer lifts. [13.23](../cyclotomic/universalformal/README.md) covers power series over $\mathbf Z_3$. [Primitive interpolation](../cyclotomic/interpolationformal/README.md) now recovers the unique signed pair. |
 
 ## Reproduce
 

@@ -2,6 +2,8 @@
 
 Astra Lean · `codex/lean-quotient-compat` · fetched base `03ee2f7d911dc697013311dc94ff2c8f24119bba`
 
+**Follow-up.** [Primitive interpolation](../interpolationformal/README.md) derives the trace law from a periodic symbol satisfying $T_3=0$ and identifies the unique reconstructed pair by its character values.
+
 **A sequence of integral rows satisfies the trace congruence if and only if a unique pair of integral power series reconstructs all the rows.** [Quotient.lean](Quotient.lean) proves this in $\mathbf Z_3[[X]]$ as `SignedQuotient.signed_pair_iff`. The signed quotients converge coefficientwise. Their compatibility even preserves augmentation. The proof follows [the quotient construction](../vela/README.md#why-the-double-zero-holds-at-all-levels) and uses the [13.23 extraction](../universalformal/README.md) and [13.24 coefficient bounds](../sharpformal/README.md).
 
 ## Rows and signs
