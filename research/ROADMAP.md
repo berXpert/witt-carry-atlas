@@ -8,6 +8,8 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
+[14.6 on 1513](signed/sha1513/README.md) explains the exceptional fourfold factor by a saturated point lattice, a nontrivial Cassels pairing and a 2-isogeny. The remaining questions concern the odd-primary groups and the exact unit.
+
 [14.1–14.3](signed/README.md) now include [74 quartic comparisons](signed/unit-tests/README.md), [unit cancellation](signed/units/README.md), a [conductor criterion](signed/criterion/README.md) and [formal moment and precision tests](signed/balanced/README.md). [14.7](signed/cubic/README.md) resolves the common zero on 323 by cubic rank growth. The [height tie](signed/height323/README.md) follows from equality of orders. See the [next questions](OPEN-QUESTIONS.md) on 1513 and the remaining units.
 
 [13.20–13.26](cyclotomic/continuation/README.md) retain the separate Cartier question, then prioritize cross-twist comparisons and general algebra before returning to the inversion identity. Chapter 14 provides inputs for this plan.

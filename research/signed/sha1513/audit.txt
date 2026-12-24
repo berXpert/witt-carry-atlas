@@ -1,0 +1,6 @@
+a4=-2289169 rank bounds and pairing rank [2, 2, 2] covers 6
+Reg * 10^15 rounded 32536970054763487 L''/2 * 10^15 rounded 35092947485726716
+BSD quotient * 10^15 rounded 4000000000000000
+a4=9156676 rank bounds and pairing rank [2, 2, 0] covers 3
+Reg * 10^15 rounded 32536970054763487 L''/2 * 10^15 rounded 35092947485726716
+BSD quotient * 10^15 rounded 1000000000000000

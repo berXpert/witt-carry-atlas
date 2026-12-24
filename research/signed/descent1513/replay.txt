@@ -1,0 +1,5 @@
+supported, real, parity at 2, normalized: 256 128 64 16
+normalized P,Q: (17, 1513, 89) (1513, 1513, 1)
+dimensions of spans (T0,Tn,P,Q), (+A,B): 4 6
+tangents at 17: (15, 3, 9) product: 10 symbol: -1
+tangents at 17: (5, 8, 9) product: 11 symbol: -1
