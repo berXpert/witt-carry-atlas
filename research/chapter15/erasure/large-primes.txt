@@ -1,0 +1,12 @@
+5 stable through 18 and verified every drift through i*l+2
+7 stable through 38 and verified every drift through i*l+2
+11 stable through 102 and verified every drift through i*l+2
+13 stable through 146 and verified every drift through i*l+2
+5 1 5 reversal through 31 shifts [4, 6]
+5 1 25 reversal through 111 shifts [4, 6]
+5 2 5 reversal through 55 shifts [5]
+5 2 25 reversal through 135 shifts [8, 10]
+7 1 7 reversal through 57 shifts [6, 8]
+7 1 49 reversal through 309 shifts [6, 8]
+7 2 7 reversal through 105 shifts [7]
+7 2 49 reversal through 357 shifts [12, 14]
