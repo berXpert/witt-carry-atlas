@@ -1,6 +1,6 @@
 # Chapter 14 · Signed vanishing and higher cancellation
 
-[Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
+[Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
 **14.9.6 · Unbounded finite degrees at rational rank two.** [Nonvanishing on both signs](nonvanish/README.md) completes the earlier lower bound. The [manuscript](../manuscript/README.md) includes the signed Selmer comparison and prior work. [A second Hesse construction](hessepair/README.md) realizes equal degrees up to 109418989134999143610 in seven examples.
 

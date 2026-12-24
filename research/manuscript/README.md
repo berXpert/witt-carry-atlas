@@ -1,12 +1,30 @@
-# Signed cyclotomic degrees at rational rank two
+# Cyclotomic carries and signed vanishing at three
 
-**13.26 · Working manuscript for Chapters 13–14** · Vela · `codex/vela-signed-six` · fetched base `ac7180f19f032c77b6f7b92916e32b6fa40b685b`
+**Witt Carry Atlas · Chapters 13–14 · Working manuscript**
+
+[Chapter 13](chapter-13.md) · [Chapter 14](chapter-14.md) · [Claim map and replay](evidence.md) · [Numerical tables](tables.md)
 
 ## Abstract
+
+We recover a signed coefficient by exact division of its cyclotomic representative and prove a sharp uniform precision bound. A ternary trace law determines both series, including their constant terms. On 94 quadratic twists of $y^2=x^3-x$, the leading vectors agree with a prediction from rational-point heights, local factors and 2-primary Sha modulo $3^{10}$. The exact BSD scalar remains open.
 
 In the cyclotomic $\mathbf Z_3$-extension of $\mathbf Q$, both signed analytic first unit degrees can be arbitrarily large simultaneously among elliptic curves of rational rank two. We combine a construction by two-isogeny descent with a contribution to each residual signed Selmer group from split multiplicative reduction. A modular-symbol argument detects a unit on both branches. For two other curves, comparing the cubic specialization with a norm kernel determines the full 3-primary Tate–Shafarevich group over the first layer. We separate the arithmetic arguments from a formal result identifying the signed pair by convergent character values.
 
 This draft gives the statements, connecting arguments and proof locations. The [claim register](../CONJECTURES.md) tracks their different kinds of evidence. The mathematical proofs still need external review.
+
+## Reading order
+
+| Section | Question | Main exhibit |
+|---|---|---|
+| [13A–B](chapter-13.md#13a-a-coefficient-that-changes) | Which coefficient survives a change of representative? | The correction $5\mapsto2\bmod9$ on $E_{34}$ and a sharpness witness |
+| [13C](chapter-13.md#13c-from-trace-to-two-series) | When do the signed rows describe a unique pair? | Trace, exact division and coefficientwise limits |
+| [13D–E](chapter-13.md#13d-an-arithmetic-prediction) | How much of a leading vector is determined? | The 94-row comparison and the unresolved unit on $E_{34}$ |
+| [14A–B](chapter-14.md#14a-equal-valuations-different-delays) | When do equal valuations mask different cancellations? | The three focus curves and the centered quartic |
+| [14C](chapter-14.md#14c-common-zeros-and-rank) | How do rank gains appear in the two signs? | The 74 CM towers and a finite Selmer threshold |
+| [14D](chapter-14.md#14d-two-curves-with-the-same-signed-degrees) | What can vary even with both degrees and rank fixed? | The cubic layer of the Hesse pair |
+| [14E](chapter-14.md#14e-how-long-can-both-signs-vanish) | Which unboundedness assertion follows? | A finite witness, an infinite family and the nonvanishing argument |
+
+Letters mark manuscript sections. Decimal numbers in the [research roadmap](../ROADMAP.md) track the order of discovery. Identifiers such as C14.49 refer to the [claim register](../CONJECTURES.md).
 
 ## 1. Periods, rows and interpolation
 
