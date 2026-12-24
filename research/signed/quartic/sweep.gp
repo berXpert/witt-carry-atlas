@@ -16,7 +16,7 @@ jet(s,L)={
   for(j=0,1,require(valuation(polcoef(s,j),3)>=9,"lower coefficients"));
   3*sum(j=0,2,polcoef(s,j+2)*x^j)/L
 };
-compare(d,P,n,mp,lp,lm)={
+compare(d,P,n,mp,lp,lm,{checkscalar=1})={
   my(E=ellinit([-d^2,0]),red=ellglobalred(E),D=quaddisc(d),e=kronecker(D,3));
   my(g=log(4+O(3^n)),h=-log(red[1]+O(3^n))/g,H=[h+3/4,h+1/4]);
   my(R,S,F,A,B,C,J,k);
@@ -32,7 +32,7 @@ compare(d,P,n,mp,lp,lm)={
   require(valuation(vector(2,i,2*B[i]-(H[i]-2)*A[i]),3)>=6,"cubic");
   require(valuation(det2(A,R),3)>=6,"leading line");
   k=2*red[3]/elltors(E)[1]^2;
-  require(valuation(k,3)==0 && valuation(A-k*R,3)>=6,"arithmetic comparison");
+  require(valuation(k,3)==0 && (!checkscalar || valuation(A-k*R,3)>=6),"arithmetic comparison");
   [d,k,pair(H),pair(A),pair(R),pair(J),pair(C),res(det2(C,R)),res(det2(C,A)),res(det2(B,R))]
 };
 run()={

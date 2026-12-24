@@ -1,0 +1,9 @@
+Tr(P)-(A-B),Tr(Q)+A = [0],[0, 0]
+q=11 projected A,B = [0],[5, 10]
+q=23 projected A,B = [2, 12],[0]
+mod 3^31 log(P),log(S),B11,B12,B22 = 452968251637716 181566982639905 421391135101455 241201155212973 523395296952624
+B((t,-l),(t,-l)) mod 3^31 = 479786072879970
+raw regulator omega,eta mod 3^31 = 134260733886687 137887323403977
+Fomega / (3 eta) mod 3^27 = 3980392760894
+signed regulator mod 3^27 = [4583101750038, 655925838]
+relative-sign control mod 729 = [351, 516]

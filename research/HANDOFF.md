@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Unit cancellation and the height line
+
+All four worktrees started at fetched `fe3a7c66b73fd8cc888bc183885af80be556eb6c`. Vela integrated the three parallel commits in `codex/vela-quartic-units`.
+
+| Assignment | Branch and head | Scope |
+|---|---|---|
+| Vela | `codex/vela-units-386` · `15ffc71` | [Cubic-character test, units and critical points](signed/units/README.md) |
+| Astra Researcher | `codex/astra-quartic-rule` · `1d3b580` | [Conductor criterion and sharp independent budgets](signed/criterion/README.md) |
+| Astra Researcher | `codex/astra-height-323` · `39e80d0` | [Exact height line and 3-primary descent](signed/height323/README.md) |
+
+The [integration study](signed/unit-tests/README.md) adds independent fourth moments, point regulators and 36 new rows. It extends the projective comparison to both samples. The [combined checks](signed/README.md#reproduce) run the four replays. Older statements about open height ties record the previous state.
+
 ## Chapter 14.7 and the 14.3 extension
 
 All four worktrees started at fetched `ac9c6a9a70d801f1b69ff1357145b1d71a28786f`. Vela reviewed and integrated the parallel commits in `codex/vela-14-7`.

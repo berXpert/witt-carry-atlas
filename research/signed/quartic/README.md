@@ -48,7 +48,7 @@ Put $x=C^+R_*^-$, $y=C^-R_*^+$ and $t=\min(v_3(x),v_3(y))$. If the valuations di
 | 386 | (6,2) | (72,448) | (225,650) | 2 | (4,7) | 54 | 108 |
 | 731 | (6,2) | (207,355) | (63,139) | 2 | (1,2) | 153 | 612 |
 
-For 386 and 731 the first extra factor already occurs in both products. Only 386 gains a further factor upon subtraction. A follow-up test should separate the depth of the two products from agreement of their unit parts.
+For 386 and 731 the first extra factor already occurs in both products. Only 386 gains a further factor upon subtraction. The [unit comparison](../units/README.md) and [conductor criterion](../criterion/README.md) now distinguish the two mechanisms.
 
 ## Two computational routes
 

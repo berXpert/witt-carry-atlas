@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Unit cancellation and the refined quartic criterion](research/signed/criterion/README.md) explain the split between 386 and 731. The [fourth-moment comparison](research/signed/unit-tests/README.md) includes 36 more curves. The [height line on 323](research/signed/height323/README.md) follows from equality of vector orders. The common unit remains undetermined beyond the measured digits.
+
 [14.7 · Common signed zeros](research/signed/cubic/README.md) gives the rank-six argument on $E_{323}$ over the first cubic layer. The [centered determinant](research/signed/contact/README.md) has the same nontrivial zero there. [All 38 quartics](research/signed/quartic/README.md) distinguish three counterexamples to the valuation extrapolation. [Lean](research/signed/balanced/README.md) certifies the balanced-moment test and precision transport on integer lifts.
 
 [Chapter 14 · Signed vanishing and higher cancellation](research/signed/README.md) covers 38 rank-two twists. Both signed quadratic coefficients vanish modulo three for three of them. [Eight modular-symbol entries](research/signed/reflection/README.md) distinguish first plus degrees $4,6,8$ for $299,154,257$. The [centered quartic comparison](research/signed/determinant/README.md) gives valuations $0,1,2$. See [the remaining Chapter 13 program](research/cyclotomic/continuation/README.md) for the rank controls, formalization and return to the exact scalar.
