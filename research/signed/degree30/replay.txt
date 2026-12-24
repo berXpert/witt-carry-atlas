@@ -1,0 +1,10 @@
+d, minimal curve, conductor, j [91, [0, 0, 0, -3008917912, 58657761668688], 12716701088, 1295228611054895616/110515985422669]
+[11, 12, [4, 2], [4, 9]]
+[23, 24, [2, 14], [0]]
+d, minimal curve, conductor, j [97, [0, 0, 0, -3418778968, 71042218072944], 14448912032, 1295228611054895616/110515985422669]
+[23, 24, [13, 15], [13, 15]]
+[83, 78, [4, 63], [0]]
+91 4 old order 20 shift 48 order 23 shift 27 order 50 signed degree 30
+91 5 old order 60 shift 129 order 63 shift 27 order 90 signed degree 30
+97 4 old order 20 shift 48 order 23 shift 27 order 50 signed degree 30
+97 5 old order 60 shift 129 order 63 shift 27 order 90 signed degree 30
