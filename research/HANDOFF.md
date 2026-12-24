@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.7 deep delays, 14.2 recursion and 14.3 four-trit ties
+
+All four worktrees started at fetched `feb4bd5e4042de4f76478a8ae7033e3a222709a5`. Vela integrated the three heads in `codex/vela-double-delays`.
+
+| Owner | Branch and commit | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-1745-1858` · `992f669` | [Deep delays and tower ranks](signed/deepzeros/README.md) |
+| Astra Researcher | `codex/astra-recursive-moments` · `7f0744d` | [Recursion and degree-28 witness](signed/recursive/README.md) |
+| Vela | `codex/vela-265-1003` · `46cb1c1` | [Finite traces and determinant zeros](signed/fourtrits/README.md) |
+
+The [synthesis](signed/delays/README.md) checks all 74 residual ideals, the new degree witnesses and the trace predictions independently. It uses the two point reductions from the first investigation and the earlier Bernardi heights to sharpen the rational 3-primary bound. The five large-degree twists are outside the 74-row sample. See [the remaining questions](OPEN-QUESTIONS.md).
+
 ## 14.6 continued on 1513
 
 The three investigations and Vela integration started from fetched `e8d3ec12333632d215caee0f56f977004af35f87`. Vela merged the following heads in `codex/vela-1513-unit`.

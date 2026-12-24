@@ -8,6 +8,8 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
+The [74-twist comparison](signed/delays/README.md) resolves all nine double delays. [14.2](signed/recursive/README.md) now reaches degree 28, and [14.3](signed/fourtrits/README.md) separates 265 and 1003 by their higher determinant coefficients. Four single-sign cubic zeros need arithmetic rank tests.
+
 [14.6 on 1513](signed/sha1513/README.md) explains the exceptional fourfold factor by a saturated point lattice, a nontrivial Cassels pairing and a 2-isogeny. The [continuation](signed/unit1513/README.md) leaves primes above 1000 and the exact projected identity $S=1024(Y/9)$ open.
 
 [14.1–14.3](signed/README.md) now include [74 quartic comparisons](signed/unit-tests/README.md), [unit cancellation](signed/units/README.md), a [conductor criterion](signed/criterion/README.md) and [formal moment and precision tests](signed/balanced/README.md). [14.7](signed/cubic/README.md) resolves the common zero on 323 by cubic rank growth. The [height tie](signed/height323/README.md) follows from equality of orders. See the [next questions](OPEN-QUESTIONS.md) on 1513 and the remaining units.
