@@ -1,0 +1,15 @@
+All six Frobenius lifts mod 3 checked, (det, #W, #W after cubic) [(1, 3, 9), (1, 9, 9), (2, 3, 3)]
+Block and first stable-step identities checked for n=0..20 and h=3^0..3^19
+Truncation checked on 14742 partitions of sizes 0..27
+Prime triples checked at 2, l, p, q, r. [l, H, improved rank-two lower bound]
+[13, 1, 2]
+[37, 3, 4]
+[757, 9, 10]
+[2917, 243, 244]
+[411157, 729, 730]
+[603613, 2187, 2188]
+[866053, 6561, 6562]
+[2598157, 19683, 19684]
+[4960117, 59049, 59050]
+[19131877, 1594323, 1594324]
+[401769397, 4782969, 4782970]
