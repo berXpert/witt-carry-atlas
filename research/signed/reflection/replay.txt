@@ -1,0 +1,13 @@
+D 299 N 2860832 h mod 27 19 fixed index 23
+differences (2, 1, 0, 0) tests (1, 2, 0, 0) predict 4
+level 3 a2 mod 9 = 3 c2 mod 3 = 1 degree 4
+level 2 a2 mod 3 = 1 c2 mod 3 = 1 degree 2
+D 154 N 379456 h mod 27 22 fixed index 11
+differences (2, 0, 0, 1) tests (0, 1, 1, 2) predict 6
+level 3 a2 mod 9 = 6 c2 mod 3 = 0 degree 6
+level 2 a2 mod 3 = 1 c2 mod 3 = 2 degree 2
+D 257 N 2113568 h mod 27 21 fixed index 24
+differences (0, 1, 1, 2) tests (0, 0, 1, 0) predict 8
+level 3 a2 mod 9 = 3 c2 mod 3 = 0 degree 8
+level 2 a2 mod 3 = 2 c2 mod 3 = 2 degree 2
+Synthetic rows (4, 6, 8, 10, zero) 54 18 6 2 1
