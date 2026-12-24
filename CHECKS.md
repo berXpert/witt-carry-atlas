@@ -8,6 +8,12 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Sections 14.9.1–5, rank-three twists and signed reconstruction
+
+Run `sh research/signed/fixedrank/cycle.sh "$(command -v gp)"` with PARI/GP 2.19.1, Python 3.10+, `python-flint==0.9.0` and the [pinned Lean dependencies](research/cyclotomic/quotientformal/README.md#replay). Set `FLINT_PYTHON` to a Python executable with FLINT and `LEAN_PROJECT` to the absolute path of a matching populated project when using separate environments.
+
+The driver checks the [early dimensions](research/signed/earlylayers/README.md), [cubic rank and rigorous central-value intervals](research/signed/rank97/README.md#replay), [general transport](research/signed/generaltransport/README.md), [rank-two witnesses](research/signed/fixedrank/README.md#replay), [94 atlas rows](research/cyclotomic/atlasextension/README.md#replay) and 72 Lean axiom reports. Append `--full` to certify the degree-nine class number, regenerate 24.3 million Fourier coefficients and the analytic tables, and run the additional local unit check. Allow several minutes and a 3072M PARI stack. The infinite family uses a [separate prime argument](research/signed/fixedrank/primes.md).
+
 ## Chapters 14.9, 13.22 and 13.24 · Early layers, twist atlas and sharp precision
 
 Run `sh research/signed/generaltransport/cycle.sh "$(command -v gp)"` with PARI/GP 2.19.1, Python 3.10+ and the [pinned Lean dependencies](research/cyclotomic/sharpformal/README.md#reproduce). Set `LEAN_PROJECT` to an absolute matching Lean project path if reusing a cache. This checks the [even](research/signed/evensign/README.md) and [odd](research/signed/oddsign/README.md) local blocks, [global obstruction maps](research/signed/earlylayers/README.md), [four transport examples](research/signed/generaltransport/README.md), the [88 arithmetic rows](research/cyclotomic/twistatlas/README.md) and 36 Lean axiom reports. Append `--full` for the independent degree-72 unit computation and regeneration of analytic inputs, allowing a 3072M PARI stack.

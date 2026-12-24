@@ -2,9 +2,11 @@
 
 Astra Lean · `codex/lean-13-plan` · fetched base `94c075254c095688cd3ea72c743ee67e5414c99a`
 
+**Signed reconstruction.** [Quotient.lean](../quotientformal/README.md) proves integral divisibility, compatibility and coefficientwise convergence from the trace relation. The arithmetic trace identity and analytic interpolation remain external.
+
 **13.24 update.** [Sharp.lean](../sharpformal/README.md) proves that $m+\lfloor r/e\rfloor$ trits are necessary and sufficient for extraction on successful inputs for nonempty products of distinct layers. Testing success alone needs $m+\lfloor(r-1)/e\rfloor$ for $r>0$ and zero for $r=0$.
 
-**13.23 update.** [Universal.lean](../universalformal/README.md) proves extraction over power series, including $\mathbf Z_3$, the ternary factor shape, next-trit boundary, inversion and signed determinant tests. Use its standalone replay separately from the fourteen earlier certificates. The remaining targets include construction of compatible representatives and interpolation.
+**13.23 update.** [Universal.lean](../universalformal/README.md) proves extraction over power series, including $\mathbf Z_3$, the ternary factor shape, next-trit boundary, inversion and signed determinant tests. Use its standalone replay separately from the fourteen earlier certificates. The quotient follow-up above now supplies compatible representatives from trace.
 
 **Original plan.** Begin with the [arbitrary-degree extraction argument](../astra/README.md#extraction-and-compatibility). It applies to every twist and does not require a resolution of $u=2$. The fourteen standalone certificates below already check specific consequences of finite inputs and conditional arithmetic hypotheses. They are separate from the [Atlas library audit](../../../lean/STATUS.md#verification).
 

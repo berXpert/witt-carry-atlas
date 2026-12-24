@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.9.1–5, rank-three twists and signed reconstruction
+
+All four worktrees started from fetched `03ee2f7d911dc697013311dc94ff2c8f24119bba`. Vela reviewed and merged the three parallel heads in `codex/vela-fixed-rank`.
+
+| Owner | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-rank97` · `7541f3a` | [Cubic descent on 97, both stable ranks and finite-layer Sha](signed/rank97/README.md) |
+| Vela | `codex/vela-atlas89` · `2fa9554` | [Six rank-three lattices, cubic tests and 94-row atlas](cyclotomic/atlasextension/README.md) |
+| Astra Lean | `codex/lean-quotient-compat` · `9308135` | [Trace, signed quotient compatibility, convergence and unique reconstruction](cyclotomic/quotientformal/README.md) |
+
+The coordinator added [the single-curve lower bound and degree-19692 Hesse witness](signed/fixedrank/README.md) in `c766fa0`. The new family has exact rational rank two and arbitrarily long initial vanishing in both signs. Proving that both reductions stay nonzero on an unbounded subsequence would give unbounded **finite** degrees. See the [combined replay](../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction) and [remaining questions](OPEN-QUESTIONS.md).
+
 ## 14.9 early layers and general transport, 13.22 twist atlas and 13.24 precision
 
 The four worktrees started from fetched `59d3c753c511d68fc396ecbdccfc2db5255bc7fb`. Vela integrated the three parallel heads in `codex/vela-selmer-general`.

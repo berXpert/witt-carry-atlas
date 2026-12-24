@@ -2,7 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.9, 13.22 and 13.24
+## After 14.9.1–5 and the rank-three comparisons
+
+1. Can the two signed reductions be proved nonzero on a sequence of [rank-two prime triples](signed/fixedrank/README.md#an-infinite-rank-two-family) with growing shifts? This would turn the long initial vanishing into unbounded finite degrees. In the original CM family the observed maximum remains 28.
+2. Determine the higher 3-power structure beyond the [modules killed by three](signed/rank97/README.md#higher-layers-and-the-sha-modules), starting with the cubic Sha on 97.
+3. Does [4895](cyclotomic/atlasextension/README.md) have cubic rank three or five? Can the other rank-three cubic carries be predicted from the arithmetic inputs?
+4. Connect the arithmetic trace formula and interpolation to the [formal signed pair](cyclotomic/quotientformal/README.md) and audit the external hypotheses.
+
+## Earlier targets after 14.9, 13.22 and 13.24
 
 1. Does the [Hesse twist at 97](signed/earlylayers/README.md) gain rank in the cubic layer, or is its extra 3-Selmer plane in Sha? Can the sufficient [transport cutoff](signed/generaltransport/README.md) be sharpened using the old localization maps?
 2. Can split contributions grow without bound at **rank two** beyond the [degree-730 witness](signed/generaltransport/README.md)? In the original CM family the observed maximum is still 28.
