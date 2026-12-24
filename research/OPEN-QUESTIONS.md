@@ -2,6 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 15
+
+1. Does the first unequal input slot determine the exact highest differing coefficient for every prime? Can [15.1](chapter15/README.md#151-reconstruction-at-infinity) recover the word using one predetermined coefficient per digit?
+2. Which genuine ternary pairs exhaust the [four-point degree bound](chapter15/README.md#152-localglobal-contact)? What constraints remain after accounting for reflection?
+3. For [15.3](chapter15/README.md#153-cartier-separation), does the strict Cartier gap persist for every eligible placement? Can distinct placements share the same pair of orders?
+
+See the [cycle assignments](chapter15/assignments.md). The following Chapter 13–14 questions remain on record for later review.
+
 ## After the single-curve and specialization audits
 
 1. Establish or refute C14.70. The [Hesse certificates](signed/retention/README.md) cover $k=1,\ldots,12$. Can one force a nonsingular minor omitting just two eligible primes for unbounded $k$? Positive upper density of rank-two fibres on the original line would also suffice.

@@ -4,6 +4,10 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. Begin with [reconstruction at infinity, local–global contact and Cartier separation](research/chapter15/assignments.md). The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
+
+## Chapters 13–14
+
 [Hesse rank retention](research/signed/retention/README.md) gives ten exact rational examples and a bounded rank interval for unbounded weights. [The prime-triple obstruction](research/signed/excessone/README.md) and [division of sections](research/signed/sectiondivision/README.md) constrain excess one on Zywina’s family. The [independent level-lowering review](research/signed/lowerreview/README.md) includes a separate calculation at both levels.
 
 [Theorem A](research/manuscript/README.md) now uses [local specialization at exact rank two](research/signed/localrank/README.md) and [level lowering](research/signed/lowered/README.md). The [single-curve audit](research/signed/boundsreview/README.md) identifies the unramified part of the signed group. The [sharpness study](research/signed/excess/README.md) separates generic rank and rational specialization. See [prior work](research/manuscript/prior-work.md) and the [open sequence problem](research/OPEN-QUESTIONS.md).

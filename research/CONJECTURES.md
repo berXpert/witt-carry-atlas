@@ -14,6 +14,17 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 15
+
+Use the [chapter conventions](chapter15/README.md#shared-conventions). The three kinds of measurement have separate meanings.
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C15.1 | For equal-length words first differing in slot $i$, the top term of $A_w-A_v$ is $(-1)^{n-i}(w_i-v_i)t^{D(n,i)}$ for every prime. | 🟡 [Proposed induction](chapter15/README.md#151-reconstruction-at-infinity) · 🔵 [5,788 pairs and one longer example](../CHECKS.md#chapter-15-baselines) |
+| C15.2 | At known length, the $n-1$ coefficients indexed by $D(n,i)$ recover the word with the minimum number of individual field-valued queries. | 🟠 [Triangular deduction from C15.1](chapter15/README.md#151-reconstruction-at-infinity) · 🔵 Injectivity checked on the same short word sets |
+| C15.3 | For nonzero ternary differences, $2r_0+r_1+r_\infty=N-\deg R$, where $R$ remains after removing the rational roots. | 🟢 [Degree accounting using G1](chapter15/README.md#152-localglobal-contact) · Classification of equality open |
+| C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟡 [Cartier target](chapter15/README.md#153-cartier-separation) · 🔵 [16 eligible cases through $k=8$](cyclotomic/continuation/cartier.md#evidence-and-limits) |
+
 ## Current claims
 
 For the centered family write $w_k=1^{2k}2$, $q=3^k$, $s=t-1$, $R_k=B_{w_k}(1+s)-A_{w_k}(1+s)^3$.
