@@ -1,0 +1,3 @@
+d, coefficients of 1 and zeta_3, pi-valuation, Sha lower and upper orders
+91 432 432 6 1 1
+97 0 162 8 9 9
