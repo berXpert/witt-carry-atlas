@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.9 · Selmer transport](research/signed/selmertransport/README.md) gives dimensions 50 and 90 at layers four and five on both Hesse twists. [13.21 · Rank controls](research/cyclotomic/rankcontrols/README.md) and the [point and Sha proofs](research/cyclotomic/controlproof/README.md) establish the lower-rank reference cases. [13.23 · Universal carry laws](research/cyclotomic/universalformal/README.md) separates the Lean theorems from [six new twist comparisons](research/cyclotomic/universal/README.md).
+
 [14.7 · Two more rank-six towers](research/signed/tower424099/README.md) adds 119323 and 424099. [14.2 · Arithmetic descent](research/signed/selmerdescent/README.md) checks all cubic Selmer thresholds on six twists. [14.2 and 14.9 · Hesse curves](research/signed/degree30/README.md) realizes degree 30 in both signs at rank two outside the original family.
 
 [14.7 · Cubic ranks](research/signed/cubictower/README.md) completes the 74 towers. Four gain two ranks and one gains four. [14.2 · Degree 20](research/signed/degree20/README.md) finds both leading trits. [A finite Selmer test](research/signed/unbounded/README.md) gives a criterion for unbounded delays across rank-two twists.

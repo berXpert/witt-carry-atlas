@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapters 14.9, 13.21 and 13.23 · Selmer transport and universal carries
+
+Prepare the [pinned Mathlib dependencies](research/cyclotomic/universalformal/README.md#reproduce) and run `sh research/cyclotomic/universal/check.sh "$(command -v gp)"`. The [combined replay](research/cyclotomic/universal/README.md#replay) uses PARI/GP 2.19.1 and checks both Hesse twists, the seven controls, six further twists, the 74 archived rank-two rows and 17 Lean axiom reports. Append `--full` for the GP rank, height and derivative tables, allowing a 3072M stack. The [14.9 replay](research/signed/selmertransport/README.md#replay) also runs separately.
+
 ## Chapter 14.1–14.3, 14.6 and 14.7 · Signed twists
 
 Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3.10+, C++17, PARI/GP 2.19.1 and the pinned Lean toolchain. The [combined checks](research/signed/README.md#reproduce) include both cubic rank witnesses, all 38 quartic rows, independent low-layer checks, the original Lean certificates and [balanced moments and precision transport](research/signed/balanced/README.md). Append `--full` for the complete scan, height and analytic computations, cubic-character contact and [higher finite layers](research/signed/contact/README.md). Allow several minutes and a 4096 MB PARI stack. The [13.20–13.26 handoff](research/cyclotomic/continuation/README.md) links the separate historical checks.

@@ -118,4 +118,4 @@ for tag in 1 3; do
 done
 ~~~
 
-Across all three runs, 64,126 candidates passed the initial filter. The search did not produce a degree-30 witness in the original CM family. These counts refer to the screen, without a separate rank computation on each input. The [finite Selmer threshold](../unbounded/README.md#the-finite-layer-test) $d_5=90$ for plus degree 30 was derived for the CM twists. Transferring that threshold to the Hesse examples would require new arithmetic input.
+Across all three runs, 64,126 candidates passed the initial filter. The search did not produce a degree-30 witness in the original CM family. These counts refer to the screen, without a separate rank computation on each input. The [finite Selmer threshold](../unbounded/README.md#the-finite-layer-test) $d_5=90$ for plus degree 30 was derived for the CM twists. The subsequent [14.9 Selmer comparison](../selmertransport/README.md) independently obtains 90 on these two Hesse twists. The general non-CM criterion remains open.

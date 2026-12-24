@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.9 Selmer transport, 13.21 controls and 13.23 carry laws
+
+All four worktrees started at fetched `8bc0bc51c0b0faeafdf96f6c5669141868a5282b`. Vela reviewed, replayed and merged the three parallel heads in `codex/vela-carry-laws`.
+
+| Owner | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-14-9` · `000e89f` | [Selmer transport at 37 and 1297](signed/selmertransport/README.md) |
+| Vela | `codex/vela-13-21` · `98f1e47` | [Seven signed controls](cyclotomic/rankcontrols/README.md) |
+| Astra Lean | `codex/lean-13-23` · `93c6611` | [Power series, inversion and signed tests](cyclotomic/universalformal/README.md) |
+
+The coordinator added [split descent and the two generator proofs](cyclotomic/controlproof/README.md) in `9440631` and [six further twists and the combined replay](cyclotomic/universal/README.md#replay) in `759060b`. The Selmer dimensions at layers one through three remain bounded intervals. The universal algebra leaves the interpolation, arithmetic inputs and exact scalar separate. See the [next questions](OPEN-QUESTIONS.md).
+
 ## 14.2 degree 30, explicit 3-descent and 14.7 rank-six towers
 
 All four worktrees started at fetched `b79a3845b3bc27d58997e829ea4dc730f74bb4f1`. Vela merged the three heads in `codex/vela-selmer-tests`.
