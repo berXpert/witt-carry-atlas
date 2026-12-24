@@ -6,6 +6,22 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
+**Cycle three · 15.4.** Vela started `codex/vela-15-bounds` in
+`../witt-vela-15-bounds` at fetched `2a4b921f223a69072a1f84f612357358cb5a1844`.
+Commit `66df48613c856f4f4a29e68fef43e145a5cdb19a` contains the
+[internal review of C15.8 and C15.11](chapter15/boundsreview/review.md).
+The direct ghost calculation covers all four prefix returns.
+[New binary bounds](chapter15/boundsreview/README.md) retain every pivot
+and save at least one reading over C15.8 from length four onward.
+[Replay](../CHECKS.md#chapter-15-cycle-three) checks the 247 binary sets
+and the exceptional large-prime offsets. No Lean or manuscript changes.
+
+**Next review.** Check C15.13 independently, especially the six-lag
+closure starting at level 125 and the distinction between the 128-step
+witness return and the 64-step cost rule. The unrestricted minima at
+binary lengths six and seven and ternary length five remain
+[open](OPEN-QUESTIONS.md#chapter-15).
+
 **Cycle two integrated on main.** Merge `59728282e804841e8da1877e9f0df7444f9ae96a`
 preserves the erasure head `31db3ac` and the minima review head `2e21843`.
 The [replay](../CHECKS.md#chapter-15-cycle-two) reproduced all eight saved
@@ -14,7 +30,7 @@ the ternary period and both restricted five-digit searches.
 
 **Cycle-two follow-up.** Review commit `68a85e3` covers C15.10. The
 [periodic prefix calculation](chapter15/minima/ternary.md) at `c044bf5`
-gives C15.11, pending independent review. [Five ternary digits](chapter15/minima/five.md)
+gives C15.11, reviewed above. [Five ternary digits](chapter15/minima/five.md)
 still cost seven or eight. Any seven-set lies outside both exclusions of
 C15.12. Replay the [two searches](../CHECKS.md#ternary-search-and-period)
 before extending those filters. No Lean or manuscript changes.
@@ -28,12 +44,6 @@ prefix certificates and large-prime checks reproduced their saved data.
 The [replay](../CHECKS.md#chapter-15-cycle-two) also covers the degree-20
 ternary counterexample. C15.7–9 distinguish that example, the research proof
 and the unresolved universal question. No new Lean theorem is claimed.
-
-**Next review.** Check the transition from level 32, the power-difference
-cutoffs and the exceptional large-prime offsets independently. The
-[open questions](OPEN-QUESTIONS.md#chapter-15) include binary lengths six and
-seven and ternary length five. The original contact and Cartier questions
-remain separate.
 
 **Cycle one integrated on main.** Merge `52a1954113cd5097651a784fce477fe39b2f2e98`
 preserves the four reviewed heads. Each worktree started at fetched

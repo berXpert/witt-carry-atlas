@@ -80,7 +80,7 @@ the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-c
 
 ## 15.4 One known erasure
 
-**Cycle two · research proof pending independent review.** At known length $m=n-1\ge1$
+**Cycle two · [reviewed constructions](boundsreview/review.md).** At known length $m=n-1\ge1$
 choose distinct ordinary coefficient degrees in advance. The erased reading's index
 is given. For two ternary digits the [exact minimum](erasure/README.md#ternary-counterexample-and-replacement)
 is three. Degrees 11, 14 and 20 suffice. Keeping both original degrees 16 and 20
@@ -100,11 +100,18 @@ whole words remain open. A [seven-set at five ternary digits](minima/five.md)
 would need at least five degrees at or below 484 and at least three
 unbalanced columns. Eight probes suffice.
 
+**Cycle three · C15.13.** The [binary six-digit window](boundsreview/README.md)
+gives $q_D(2,m)\le 2m-2$ for $m\ge4$ including two short cases, and
+$2m-3$ on 19 classes of $n=m+1$ modulo 64 with early exceptions.
+The prefix minimum assumes the six original pivots and a 120-coefficient
+window. The whole-word bounds await separate review.
+[Reproduction](../../CHECKS.md#chapter-15-cycle-three)
+
 ## Further directions
 
 | Direction | Decision before committing a new cycle |
 |---|---|
-| 15.4 Robust reconstruction | Review the distinct-degree bounds and classify when $m+1$ probes suffice. Keep unknown errors separate. |
+| 15.4 Robust reconstruction | Review the new binary bound and classify when $m+1$ probes suffice. Keep unknown errors separate. |
 | 15.5 [Missing powers](../missing-powers/README.md) | Seek an obstruction at zero that invariant control polynomials fail to satisfy. |
 | 15.6 [Normalized cancellation](../arithmetic/astra/normalized-excess/README.md) | Compare growth of excess with the scale of the original order on the same words. |
 | 15.7–8 [Frobenius profiles](../frobenius/conjugacy.md) and [arithmetic](../../ratios/common-series/arithmetic.md) | Specify calibration, the generation index versus $9e/d$, and the cost of returning to genuine words. |

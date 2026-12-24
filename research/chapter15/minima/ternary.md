@@ -6,7 +6,7 @@
 question is harder. The two-digit and four-digit savings alone do not
 give a rule by parity. We give the exact prefix result first, then the
 consequences and limitations for the original probe model. This is a
-research argument with a finite calculation, pending independent review.
+research argument with a finite calculation. See the [cycle-three review](../boundsreview/review.md#finite-windows).
 
 ## The first three digits
 

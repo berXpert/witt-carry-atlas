@@ -10,7 +10,7 @@ one coefficient to the 15.1 set $\{20,16\}$ fails. Choosing $\{20,14,11\}$
 instead achieves the information bound. The best extension of the original
 set costs four probes. The [general construction](bounds.md) supplies distinct
 degrees for every prime and length except two impossible binary cases.
-These are research results awaiting independent review. Lean is unchanged.
+See the [cycle-three review](../boundsreview/review.md) and [improved binary bound](../boundsreview/README.md). Lean is unchanged.
 
 **Ternary refinement.** [The three-digit prefix calculation](../minima/ternary.md)
 improves the bound retaining all pivots to $2m-1$ for $m\ge3$. In a
@@ -173,6 +173,5 @@ cutoffs. These are regressions for the algebraic proof.
 
 **Open.** Determine whether any $m\ge2$ admits a single addition to the
 15.1 degrees, classify when a replacement reaches $m+1$, and close the
-three intervals above. General distinct-probe bounds await independent
-review. The ternary replacement shows why the two searches must remain
+three intervals above. The ternary replacement shows why the two searches must remain
 separate.
