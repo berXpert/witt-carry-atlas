@@ -1,0 +1,6 @@
+E1513 projections 1019 [[193, 933], [0]]
+E1513 projections 3331 [[0], [1159, 2667]]
+E89 trace 2
+Tame row [28, -8, -88, -8, 28, 16, 36, 0, -4, 4, -28, -28, 4, -4, 0, 36, 16]
+Moments [0, 408, 3640]
+All 16 primitive wild values have v17 = 2/16.
