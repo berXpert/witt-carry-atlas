@@ -1,0 +1,16 @@
+height 5 L B -L^2 mod 4782969 4395153 4459875 3993318 c mod 59049 40661
+height 7 L B -L^2 mod 4782969 2014512 3845112 4504914 c mod 59049 38441
+layers 1 [2, 2, 5, 5] inverse final [5, 5]
+compare 1 s 1/4 A [29525, 29525] R [2, 2] det 0 u 44287 local 1/4
+layers 10 [1, 1, 4, 4] inverse final [4, 4]
+compare 10 s 2 A [4, 4] R [2, 2] det 0 u 2 local 2
+layers 58 [1, 1, 4, 4] inverse final [4, 4]
+compare 58 s 2 A [4, 4] R [2, 2] det 0 u 2 local 2
+layers 82 [1, 1, 7, 7] inverse final [7, 7]
+compare 82 s 8 A [16, 16] R [2, 2] det 0 u 8 local 2
+layers 5 [1, 2, 1, 2, 10, 2, 10, 2, 172, 83] inverse final [71, 160]
+compare 5 s 0 A [58249, 5429] R [58249, 5429] det 0 u 1 local 1
+layers 7 [1, 2, 1, 5, 19, 5, 46, 5, 127, 167] inverse final [116, 76]
+compare 7 s 0 A [34633, 15719] R [34633, 15719] det 0 u 1 local 1
+layers 34 [2, 0, 2, 6, 20, 15, 47, 69] inverse final [47, 69]
+compare 34 s 0 A [6608, 44538] R [3304, 22269] det 0 u 2 local 2
