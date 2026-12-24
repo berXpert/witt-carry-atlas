@@ -47,7 +47,7 @@ def graph_test():
         assert q-b == (3**n + 2 - (-1)**n)//2
         for k in range(2,250,2):
             degree = k if n%2 else 2
-            assert min(q-b,degree)<=selmer(n,k)-b<=degree
+            assert min(q+1-b,degree)<=selmer(n,k)-b<=degree
 
 
 def run_rows():

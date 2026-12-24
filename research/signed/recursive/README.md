@@ -88,7 +88,7 @@ The following examples have $\Theta_1=0\bmod3$ and all four differences zero. Va
 | 160906 | $(0,1,1,0,1)$ | $(18,2)$ | $(2,2)$ |
 | 115426 | $(0,0,0,0,0)$ | $(28,2)$ | $(1,1)$ |
 
-For $115426$ the whole level-three row vanishes modulo three. At level five $b_5=60$, $q_3=21$ and $L=81$. The difference row has first surviving index $7=1+2\cdot3$, with weight $xy^2$ on the two lowest digits. The unrotated binomial check gives order $88=81+7$, confirming $\lambda^+=88-60=28$. Degree 20 is permitted by the model but no arithmetic witness is asserted here. The two Chapter 14.7 cases 1745 and 1858 have degrees $(8,4)$ and $(4,4)$, so their plus tests already stop in the difference block.
+For $115426$ the whole level-three row vanishes modulo three. At level five $b_5=60$, $q_3=21$ and $L=81$. The difference row has first surviving index $7=1+2\cdot3$, with weight $xy^2$ on the two lowest digits. The unrotated binomial check gives order $88=81+7$, confirming $\lambda^+=88-60=28$. [Two subsequent witnesses](../degree20/README.md) realize both leading trits at degree 20. The two Chapter 14.7 cases 1745 and 1858 have degrees $(8,4)$ and $(4,4)$, so their plus tests already stop in the difference block.
 
 ## Reproduce
 

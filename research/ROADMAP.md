@@ -8,7 +8,7 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
-The [74-twist comparison](signed/delays/README.md) resolves all nine double delays. [14.2](signed/recursive/README.md) now reaches degree 28, and [14.3](signed/fourtrits/README.md) separates 265 and 1003 by their higher determinant coefficients. Four single-sign cubic zeros need arithmetic rank tests.
+The [74-twist comparison](signed/delays/README.md) resolves all nine double delays. [14.2](signed/recursive/README.md) now reaches degree 28, and [14.3](signed/fourtrits/README.md) separates 265 and 1003 by their higher determinant coefficients. [Four cubic point certificates](signed/cubictower/README.md) complete the 74 ranks. [Both degree-20 trits](signed/degree20/README.md) occur. Apply the [finite Selmer criterion](signed/unbounded/README.md) to the question of unbounded delays.
 
 [14.6 on 1513](signed/sha1513/README.md) explains the exceptional fourfold factor by a saturated point lattice, a nontrivial Cassels pairing and a 2-isogeny. The [continuation](signed/unit1513/README.md) leaves primes above 1000 and the exact projected identity $S=1024(Y/9)$ open.
 

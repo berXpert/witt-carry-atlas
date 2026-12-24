@@ -4,8 +4,8 @@
 
 ## After the 74-twist common-zero test
 
-1. On 299, 731, 1073 and 1178, does the [vanishing cubic character](signed/delays/README.md#which-twists-can-gain-rank) give a rank gain of two? Search for a second example like 323 with two cubic orbits outside the 74 twists.
-2. Which [recursive top rows](signed/recursive/README.md) are realized by rank-two twists? Seek degree 20 and arithmetic constraints on the delays beyond the observed $\lambda^+=28$.
+1. Can we find a second rank-six cubic tower like 323 outside [the 74 classified twists](signed/cubictower/README.md)? What predicts one new orbit versus two?
+2. Are finite signed delays unbounded across rank-two twists? The next plus target beyond 28 is $d_5=90$ for degree 30 by the [Selmer criterion](signed/unbounded/README.md). For the [degree-20 examples](signed/degree20/README.md), find an independent second point on 1208395.
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
 4. The [height root on 323](signed/height323/README.md) is zero under the vector comparison. What can constrain $u$ beyond $4\bmod3^{26}$ independently of the exact BSD formula?
 5. How often do the [normalized slopes](signed/fourtrits/README.md) agree for four or more trits? Can arithmetic invariants predict the number of extra determinant roots before evaluating the character traces?

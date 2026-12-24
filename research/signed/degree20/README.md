@@ -2,7 +2,7 @@
 
 Astra Researcher · `codex/astra-degree-20` · fetched base `4dd8e7948cc4b2ebd8283d3804acb285fdaf1ed7`
 
-The last possible plus degree visible at layer three occurs with **both nonzero leading trits**. We use the [Atlas normalization](../atlas/README.md#how-finite-layers-detect-the-first-unit) for $E_d:y^2=x^3-d^2x$, generator 4, least real period and $p=3$. The rank-two inputs are the PARI/GP 2.19.1 `ellrank` bounds $[2,2]$ with one supplied non-torsion point each, checked in [rank.gp](rank.gp). We make no claim to have obtained a two-point basis. In particular the initial unseeded run on 1208395 gave $[0,2]$ before a positive-effort search supplied the point.
+The last possible plus degree visible at layer three occurs with **both nonzero leading trits**. We use the [Atlas normalization](../atlas/README.md#how-finite-layers-detect-the-first-unit) for $E_d:y^2=x^3-d^2x$, generator 4, least real period and $p=3$. The rank-two inputs are the PARI/GP 2.19.1 `ellrank` bounds $[2,2]$ with one supplied non-torsion point each, checked in [rank.gp](rank.gp). The [independent rank check](../cubictower/README.md#independent-checks-on-degree-20) gives two independent points on 1299163. On 1208395 the rational rank input relies on the PARI bounds. In particular the initial unseeded run on 1208395 gave $[0,2]$ before a positive-effort search supplied the point.
 
 | $d$ | $(\lambda^+,\lambda^-)$ | Leading trits | Residual ideal | Length |
 |---|---|---|---|---:|

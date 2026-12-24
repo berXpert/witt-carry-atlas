@@ -21,13 +21,15 @@ For odd $n$ take $k=\lambda^+$, and for even $n$ take $k=\lambda^-$. These denot
 
 For $n\ge1$ we obtain
 $$
- \boxed{\min(k,q_n-b_n)\le d_n-b_n\le k.}
+ \boxed{\min(k,q_n+1-b_n)\le d_n-b_n\le k.}
 $$
-In particular **for every $j\le q_n-b_n$, $k\ge j$ iff $d_n\ge b_n+j$.** For fixed parity $d_n-b_n$ eventually equals $k$ if finite and tends to infinity otherwise. To test a proposed threshold choose the first positive layer of the correct parity with $q_n-b_n\ge j$. One can then ask a single finite Selmer question. The upper bound on the first unit degree furnished by nonzero signed residues and the lower bounds from vanishing can be used in either direction.
+In particular **for every $j\le q_n+1-b_n$, $k\ge j$ iff $d_n\ge b_n+j$.** For fixed parity $d_n-b_n$ eventually equals $k$ if finite and tends to infinity otherwise. To test a proposed threshold choose the first positive layer of the correct parity with $q_n+1-b_n\ge j$. One can then ask a single finite Selmer question. The upper bound on the first unit degree furnished by nonzero signed residues and the lower bounds from vanishing can be used in either direction.
+
+For example, a rank-two twist with $\lambda^+\ge30$ is equivalent to one with $d_5\ge90$, since $b_5=60$ and $q_5-b_5=123$. This is the next even threshold after [28](../recursive/README.md#twist-witnesses). Requiring $d_5=90$ detects degree 30 exactly by also testing 31.
 
 This separates three quantifiers.
 
-1. Over twists having a finite first unit degree in the chosen sign, unbounded delays are equivalent to unbounded $d_n-b_n$ on that parity over those twists. A family-wide bound $k\le B$ is equivalent to $d_n<b_n+B+1$ for every twist at **one** such layer with $q_n-b_n\ge B+1$.
+1. Over twists having a finite first unit degree in the chosen sign, unbounded delays are equivalent to unbounded $d_n-b_n$ on that parity over those twists. A family-wide bound $k\le B$ is equivalent to $d_n<b_n+B+1$ for every twist at **one** such layer with $q_n+1-b_n\ge B+1$.
 2. Without the finite-degree qualification a single identically zero reduction would make the supremum infinite. We do not assume a family-wide $\mu=0$ theorem.
 3. Even for a fixed twist with bounded degrees the ordinary dimensions themselves grow. Subtracting $b_n$ is essential.
 
@@ -56,9 +58,9 @@ Write $B=\bigcup_n\operatorname{Sel}_3(E/L_n)$ under restriction and $\ell$ for 
 
 Write $S_s=\ker(\ell_{\bar s}:B\to J_{\bar s})$. This is precisely the signed Selmer group over the infinite tower killed by three, since its local condition is $A_s$ and the global and local restriction identifications hold. Put $\kappa_s=\dim S_s$, allowing infinity.
 
-The inverse image $D$ of $J_{\bar s}[b_n]$ under $\ell_{\bar s}$ has dimension $\kappa_s+b_n$. Indeed, if $\kappa_s$ is finite the image is infinite, hence is all of $J_{\bar s}$ by uniqueness of its finite blocks. If $\kappa_s$ is infinite the dimension statement just means infinite. Every Selmer class at $n$ lies in $D$. Conversely any $\Omega$-submodule of $D$ of dimension at most $q_n-1$ meets the descent criterion. An improvement of one works by adding a rational class to the count. Namely, $D$ contains a nonzero $\Gamma$-fixed line $R$ of rational point classes, killed by $\ell$. Take a submodule containing $R$ of dimension $\min(q_n,\dim D)$. It exists by successively taking fixed lines in the quotient, since each element lies in a finite 3-group representation. It is killed by $T^{q_n}$ and its localization by $T^{q_n-1}$. Thus
+The inverse image $D$ of $J_{\bar s}[b_n]$ under $\ell_{\bar s}$ has dimension $\kappa_s+b_n$. Indeed, if $\kappa_s$ is finite the image is infinite, hence is all of $J_{\bar s}$ by uniqueness of its finite blocks. If $\kappa_s$ is infinite the dimension statement just means infinite. Every Selmer class at $n$ lies in $D$. Conversely any $\Omega$-submodule of $D$ of dimension at most $q_n-1$ meets the descent criterion. Both rational ranks sharpen the bound. The two-dimensional subspace $P$ of rational point classes injects under restriction, is killed by $T$ and maps to zero under $\ell$. In particular $P\subseteq D$. Take a submodule containing $P$ of dimension $\min(q_n+1,\dim D)$. It exists by successively taking fixed lines in the quotient, since each element lies in a finite 3-group representation. Its quotient by $P$ has length at most $q_n-1$, so its localization is killed by $T^{q_n-1}$ and the submodule itself by $T^{q_n}$, with $q_n\le3^n$. Thus
 $$
- \min(q_n,\kappa_s+b_n)\le d_n\le\kappa_s+b_n.
+ \min(q_n+1,\kappa_s+b_n)\le d_n\le\kappa_s+b_n.
 $$
 This proves the limit along each parity with $\kappa_s$ on the right.
 
@@ -81,13 +83,13 @@ The two local bounds therefore allow a block of length exactly $\min(r,u+k-2)$. 
 
 ## A sharper count with two finite degrees
 
-Put $r=q_n-1$ and $u=b_n$. Write $k$ for the degree admitting the top layer, $k'$ for the other. If both are finite and $\min(r,u)\ge\min(k,k')$, then
-$
+Put $r=q_n-1$ and $u=b_n$. Write $k$ for the degree admitting the top layer, $k'$ for the other. If both are finite and $\min(r,u)\ge\min(k,k')-2$, then
+$$
  d_n=\min(r+k',u+k).
-$
-Here is a useful sufficient condition even when both signs are delayed. Put $h=\dim\ker\ell\le\min(k,k')$. Label the two local coordinates 1 and 2 so that $k_2=\min(k,k')$, and let their available block lengths be $r_1,r_2$. Projection onto coordinate 1 is surjective with kernel of dimension $k_2$. The second projection of this kernel is exactly the length-$(k_2-h)$ block in coordinate 2. Modulo that block, coordinate 2 is a homomorphism of coordinate 1, with kernel the length-$(k_1-h)$ block. Thus the image of the length-$j$ block has length $\max(0,j-k_1+h)$ in that quotient. The available second block contains the kernel image and allows length $r_2-k_2+h$ in the quotient. Consequently the largest permitted $j$ is $\min(r_1,r_2+k_1-k_2)$. The entire preimage has dimension $j+k_2$, at most $r_1+r_2=3^n-1$, hence already descends by nilpotence. This proves the formula without knowing $h$.
+$$
+Here is a useful sufficient condition even when both signs are delayed. Put $2\le h=\dim\ker\ell\le\min(k,k')$ by the rational plane. Label the two local coordinates 1 and 2 so that $k_2=\min(k,k')$, and let their available block lengths be $r_1,r_2$. Projection onto coordinate 1 is surjective with kernel of dimension $k_2$. The second projection of this kernel is exactly the length-$(k_2-h)$ block in coordinate 2. Modulo that block, coordinate 2 is a homomorphism of coordinate 1, with kernel the length-$(k_1-h)$ block. Thus the image of the length-$j$ block has length $\max(0,j-k_1+h)$ in that quotient. The available second block contains the kernel image and allows length $r_2-k_2+h$ in the quotient. Consequently the largest permitted $j$ is $\min(r_1,r_2+k_1-k_2)$. The entire preimage has dimension $j+k_2$, at most $r_1+r_2+2=3^n+1$ since $r_2\ge k_2-2$. It contains $P$, so its quotient by $P$ has length at most $3^n-1$ and the preimage is killed by $T^{3^n}$. Thus it descends. This proves the formula without knowing $h$.
 
-For example a twist of degrees $(20,6)$ gives $d_3,d_4,d_5=26,26,80$, and one of degrees $(20,4)$ gives $24,24,80$. If the rank stays two, subtract two for the corresponding 3-torsion dimensions in Sha. In particular fifth-layer dimensions alone need not distinguish the opposite degree.
+For example a twist of degrees $(20,6)$ gives $d_3,d_4,d_5=26,26,80$, and one of degrees $(20,4)$ gives $24,24,80$. The latter also has $d_2=6$ since the available lengths are six and two. If the rank stays two, subtract two for the corresponding 3-torsion dimensions in Sha. In particular fifth-layer dimensions alone need not distinguish the opposite degree.
 
 ## Finite consequences for the new examples
 
