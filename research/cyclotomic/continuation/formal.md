@@ -2,7 +2,7 @@
 
 Astra Lean · `codex/lean-13-plan` · fetched base `94c075254c095688cd3ea72c743ee67e5414c99a`
 
-**Signed reconstruction.** [Quotient.lean](../quotientformal/README.md) proves integral divisibility, compatibility and coefficientwise convergence from the trace relation. The arithmetic trace identity and analytic interpolation remain external.
+**Signed reconstruction.** [Quotient.lean](../quotientformal/README.md) proves integral divisibility, compatibility and coefficientwise convergence from the trace relation. [Interpolation.lean](../interpolationformal/README.md) now derives trace from the two symbol laws and proves the equivalence with field-valued primitive interpolation. The specific analytic formulas remain external.
 
 **13.24 update.** [Sharp.lean](../sharpformal/README.md) proves that $m+\lfloor r/e\rfloor$ trits are necessary and sufficient for extraction on successful inputs for nonempty products of distinct layers. Testing success alone needs $m+\lfloor(r-1)/e\rfloor$ for $r>0$ and zero for $r=0$.
 

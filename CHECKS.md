@@ -8,6 +8,12 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Signed nonvanishing, cubic Sha and primitive interpolation
+
+Run `sh research/manuscript/check.sh "$(command -v gp)" --full` with PARI/GP 2.19.1, Python 3.10+ with `python-flint==0.9.0` and [Lean 4.30.0 with pinned Mathlib](research/cyclotomic/interpolationformal/README.md#replay). Use `FLINT_PYTHON` for the Python executable with FLINT and `LEAN_PROJECT` for an absolute populated Lean project if separate. Allow a 1024M GP stack.
+
+This [manuscript replay](research/manuscript/README.md) checks the prime-triple examples, 320 Hecke cases and two cusp pairs, seven Hesse specializations, early dimensions, stable-rank certificates, [cubic values](research/signed/sha97/README.md) and four Lean modules with 111 axiom reports. Omitting `--full` reuses the two cubic Fourier records. Both modes use the earlier rank data, which the previous full cycle below regenerates. The sieve, Iwasawa and global duality proofs require mathematical review.
+
 ## Sections 14.9.1–5, rank-three twists and signed reconstruction
 
 Run `sh research/signed/fixedrank/cycle.sh "$(command -v gp)"` with PARI/GP 2.19.1, Python 3.10+, `python-flint==0.9.0` and the [pinned Lean dependencies](research/cyclotomic/quotientformal/README.md#replay). Set `FLINT_PYTHON` to a Python executable with FLINT and `LEAN_PROJECT` to the absolute path of a matching populated project when using separate environments.

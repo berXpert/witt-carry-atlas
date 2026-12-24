@@ -2,6 +2,8 @@
 
 Vela · `codex/vela-fixed-rank` · fetched base `03ee2f7d911dc697013311dc94ff2c8f24119bba`
 
+**Follow-up.** [14.9.6](../nonvanish/README.md) resolves the finiteness issue posed below. See also the [signed Selmer comparison](../../manuscript/README.md) and the [two-section Hesse family](../hessepair/README.md).
+
 **The Hesse curve $H_{270,137,1}$ has rational rank two and both finite signed degrees equal to 19692.** A separate infinite family proves that for every $k$ there are rank-two curves of good trace-zero reduction at 3 for which **both** signed series vanish modulo $(3,T^{3^k})$. We prove the second statement via a lower bound on ordinary Selmer dimensions, with no old curve required.
 
 Write $\lambda_s^*$ for the first index of a unit coefficient, with value $+\infty$ if there is none. The result makes $\min(\lambda_+^*,\lambda_-^*)$ unbounded in this extended sense. The remaining issue for **unbounded finite degrees** is simultaneous nonvanishing modulo three on a sequence with growing shifts. Positive $\mu$ would make our lower bound automatic without providing a finite first unit degree. We do not identify $\lambda_s^*$ with the usual Weierstrass degree when $\mu_s>0$. Both constructions are outside the original CM twist family. These are research arguments using the cited inputs, separate from the [Lean quotient theorem](../../cyclotomic/quotientformal/README.md).

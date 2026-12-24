@@ -2,6 +2,8 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
+**13.24 / 14.10 · Primitive interpolation.** [Interpolation.lean](interpolationformal/README.md) proves the evaluation kernel, derives trace from the symbol laws and determines the signed pair from primitive values. See the [13.26 manuscript](../manuscript/README.md).
+
 **Signed reconstruction and rank three.** [Quotient.lean](quotientformal/README.md) identifies the trace law with reconstruction by a unique pair of signed power series. [Six new twists](atlasextension/README.md) extend the arithmetic atlas to 94 curves.
 
 **13.22 and 13.24.** The [arithmetic twist atlas](twistatlas/README.md) verifies 88 vector predictions modulo $3^{10}$. The [Lean precision theorem](sharpformal/README.md) determines the cost of extracting a coefficient even when compatibility is promised.

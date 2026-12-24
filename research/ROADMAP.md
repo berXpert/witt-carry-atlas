@@ -8,6 +8,8 @@ The [operator investigation](arithmetic/operator-bridge.md) connects programs B 
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
+[14.9.6](signed/nonvanish/README.md) gives unbounded finite degrees in both signs at rank two outside the original CM family. [14.6](signed/sha97/README.md) determines the cubic 3-primary Sha for Hesse twists 91 and 97. The [manuscript](manuscript/README.md) connects the signed Selmer bounds, the [two-section comparison](signed/hessepair/README.md) and [Lean interpolation](cyclotomic/interpolationformal/README.md).
+
 [14.9.1–3](signed/rank97/README.md) resolves both stable ranks and the contribution of Sha. [14.9.4–5](signed/fixedrank/README.md) gives finite degrees 19692 in both signs and a lower bound for a separate rank-two family. The [rank-three atlas](cyclotomic/atlasextension/README.md) now covers 14.5.
 
 [14.9](signed/selmertransport/README.md) recovers the excess 30 for both Hesse twists at every layer from four onward. [Early-layer reciprocity](signed/earlylayers/README.md) gives $2,6,12$ and $4,6,12$. The [arbitrary-prime comparison](signed/generaltransport/README.md) also gives a rank-two witness of degree 730 on both branches.

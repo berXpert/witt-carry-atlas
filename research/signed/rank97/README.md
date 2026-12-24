@@ -2,6 +2,8 @@
 
 Astra Researcher · `codex/astra-rank97` · fetched base `03ee2f7d911dc697013311dc94ff2c8f24119bba`
 
+**Follow-up.** [14.6](../sha97/README.md) determines the full cubic 3-primary groups. The higher-layer module statements here concern the part killed by three.
+
 **Both Hesse curves have Mordell–Weil rank two throughout the tower.** In particular the two extra Selmer dimensions on 97 at the first layer belong to Sha. A degree-nine 2-descent settles the outstanding cubic rank on 97. It does not use any 3-Selmer dimensions. A second proof by central-value nonvanishing works on every layer, independently of 3-Selmer dimensions, and proves finiteness of 3-primary Sha at each finite layer.
 
 Let $H=H_{3,23,d}$ for $d=91,97$ as in [the rank-two witnesses](../degree30/README.md#the-rank-two-witnesses). Keep $L_n$, $R_j$ and $b_n=(3^n-2+(-1)^n)/4$ from [finite transport](../selmertransport/README.md). These are research arguments outside Lean.

@@ -16,9 +16,9 @@ For $E_{34}$, signed proportionality and the value of the common scalar are sepa
 | 13.21 | Rank-zero, one and two reference curves | [Seven controls](../rankcontrols/README.md) with opposite local signs, [two generators and the factor four](../controlproof/README.md). |
 | 13.22 | Systematic quadratic-twist atlas | [88 certified point lattices](../twistatlas/README.md), four nontrivial 2-primary Sha groups and [six rank-three additions](../atlasextension/README.md) give 94 ten-trit vector comparisons. |
 | 13.23 | Universal carry identities | [Power series and determinant proofs](../universalformal/README.md) · [Six additional twists and nine simultaneous delays](../universal/README.md). |
-| 13.24 | General Lean formalization | [Sharp uniform precision and weighted sufficiency](../sharpformal/README.md). [Trace and unique signed reconstruction](../quotientformal/README.md). Arithmetic interpolation remains external. |
+| 13.24 | General Lean formalization | [Sharp precision](../sharpformal/README.md), [unique reconstruction](../quotientformal/README.md) and [primitive interpolation from the symbol laws](../interpolationformal/README.md). The curve-specific analytic inputs remain external. |
 | 13.25 | Hilbert-measure inversion across twists | Return to the fixed $E_{34}$ divisor with a constraint learned from the controls. Seek integral inversion, or an unbounded saving on the required multipliers. Test it against the rescaling obstruction below. |
-| 13.26 | Synthesis and research manuscript | Produce a manuscript, crosswalk from statements to claim IDs, independent replay package and [Lean inventory](formal.md#existing-standalone-results). Separate conditional and unconditional results and document any remaining BSD gap. |
+| 13.26 | Synthesis and research manuscript | [Working manuscript, claim crosswalk and replay](../../manuscript/README.md). Continue the independent audit and [Lean inventory](formal.md#existing-standalone-results). |
 
 ## How to resume
 

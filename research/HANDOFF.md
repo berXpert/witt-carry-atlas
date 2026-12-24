@@ -4,6 +4,19 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## Signed nonvanishing, cubic Sha and primitive interpolation
+
+All four assignments started at fetched `ac7180f19f032c77b6f7b92916e32b6fa40b685b`. Vela reviewed the three parallel heads and merged them into `codex/vela-signed-six`.
+
+| Owner | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-nonvanish` · `3393b0f` | [Same-parity cusps and both signed degrees](signed/nonvanish/README.md) |
+| Vela Researcher | `codex/vela-sha97` · `f604963` | [Norm kernel, exact cubic values and full cubic 3-primary Sha](signed/sha97/README.md) |
+| Astra Lean | `codex/lean-interpolation` · `9679c6d` | [Convergent evaluation, Hecke trace and unique interpolation](cyclotomic/interpolationformal/README.md) |
+| Vela coordinator | `codex/vela-signed-six` · `5bc5988` | [Two sections, seven pairs and a bounded-rank sieve](signed/hessepair/README.md) |
+
+The [manuscript](manuscript/README.md) adds the signed Selmer dimension comparison, the domain check for the Lean symbol and the prior-work comparison with He–Yan. The [combined full replay](../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation) passed, including both regenerated cubic values and all 111 axiom reports. Arithmetic proofs and the preprint input to the Sha certificate remain outside Lean. See [review priorities](OPEN-QUESTIONS.md).
+
 ## 14.9.1–5, rank-three twists and signed reconstruction
 
 All four worktrees started from fetched `03ee2f7d911dc697013311dc94ff2c8f24119bba`. Vela reviewed and merged the three parallel heads in `codex/vela-fixed-rank`.

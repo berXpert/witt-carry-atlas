@@ -2,7 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.9.1–5 and the rank-three comparisons
+## After signed nonvanishing and cubic specialization
+
+1. Review the [fixed-rank theorem](manuscript/README.md) independently. Can the excess over the forced split shift be bounded on an explicit sequence? The [two Hesse sections](signed/hessepair/README.md) give exact degrees but simultaneous prime values for unbounded shifts remain conjectural. Unboundedness in the original CM twist family is separate.
+2. Extend the [cubic norm calculation](signed/sha97/README.md) to the next layer. Determine the exponents on the two four-dimensional residual Sha groups. Check the cubic calculation independently by pairing or descent.
+3. Instantiate the [formal interpolation theorem](cyclotomic/interpolationformal/README.md) for a specific curve, including the maps, roots and normalized analytic character formula. Continue the [manuscript audit](manuscript/README.md#5-proof-and-review-inventory).
+4. Return to integral Hilbert-measure inversion, the cubic rank on 4895 and the unresolved orbit on 273547.
+
+## Earlier targets after 14.9.1–5 and the rank-three comparisons
 
 1. Can the two signed reductions be proved nonzero on a sequence of [rank-two prime triples](signed/fixedrank/README.md#an-infinite-rank-two-family) with growing shifts? This would turn the long initial vanishing into unbounded finite degrees. In the original CM family the observed maximum remains 28.
 2. Determine the higher 3-power structure beyond the [modules killed by three](signed/rank97/README.md#higher-layers-and-the-sha-modules), starting with the cubic Sha on 97.

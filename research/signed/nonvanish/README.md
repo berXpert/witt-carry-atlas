@@ -15,6 +15,11 @@ research proof using classical external theorems. The arithmetic and
 sieve arguments have no Lean certificate. They require no hypothesis on
 Artin primitive roots or on zeros of $L$-functions.
 
+**Prior work.** [He–Yan, Corollary 3.12](https://arxiv.org/pdf/2612.21606#page=40)
+also gives both signed $\mu$-invariants zero at three. The argument below
+uses a linear sieve to produce a pair of cusps. See the
+[manuscript](../../manuscript/README.md) for the signed Selmer bounds.
+
 The key is to detect a nonzero **absolute** period by a difference of
 two symbols with denominators powers of three of the **same parity of
 exponent**. We can prescribe the smaller exponent. The two signs then
@@ -228,7 +233,7 @@ For clarity, the Hecke identity at $4^i/3^{n+2}$ gives the three-term
 fiber sum of row $n+2$ equal to the negative of the corresponding
 entry of row $n$. The three lifts of $4^i$ modulo $3^{n+2}$ are
 $4^{i+u3^{n+1}}$ for $u=0,1,2$ modulo $3^{n+3}$.
-Hence the [signed reconstruction](../../cyclotomic/quotientformal/README.md)
+Hence the [signed reconstruction](../../cyclotomic/interpolationformal/README.md)
 gives integral series $F^\pm$ satisfying
 $$
  \Theta_n\equiv (-1)^{\lfloor n/2\rfloor+1}B_n F^s

@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.9.6 · Unbounded finite degrees](research/signed/nonvanish/README.md) gives both signs at rational rank two, with a [separate Hesse construction](research/signed/hessepair/README.md). [14.6 · Cubic Sha](research/signed/sha97/README.md) gives exponent three on twist 97. [13.24 / 14.10 · Lean](research/cyclotomic/interpolationformal/README.md) connects primitive values to unique signed reconstruction. The [13.26 manuscript draft](research/manuscript/README.md) records the dependencies, prior work and outstanding review.
+
 [14.9.1–3 · Rank and Sha](research/signed/rank97/README.md) fixes both Hesse ranks at two throughout the tower. [14.9.4–5 · Fixed rank](research/signed/fixedrank/README.md) reaches finite degree 19692 in each sign and forces arbitrarily long initial vanishing modulo three in a separate rank-two family. [Six rank-three twists](research/cyclotomic/atlasextension/README.md) extend the atlas to 94 rows. [Lean](research/cyclotomic/quotientformal/README.md) proves signed quotient compatibility and unique reconstruction from trace.
 
 [14.9 · Early Selmer dimensions](research/signed/earlylayers/README.md) gives $(2,6,12)$ on 91 and $(4,6,12)$ on 97. [Transport at any finite set of new multiplicative primes](research/signed/generaltransport/README.md) gives a rank-two example of degree 730 in both signs. [13.22 · The twist atlas](research/cyclotomic/twistatlas/README.md) compares 88 arithmetic predictions with the signed coefficients. [13.24 · Lean](research/cyclotomic/sharpformal/README.md) proves the least uniform precision for extracting a coefficient and for deciding compatibility.
