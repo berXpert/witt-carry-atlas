@@ -18,3 +18,13 @@ even
 adjust [1, 2; 0, 2; 0, 1; 2, 2; 1, 0; 1, 1]
 obstructions [0, 1; 2, 2; 1, 0; 1, 0; 0, 2; 2, 1]
 rank 4 self order capped at three 1
+91 rational flex class, valuations [0, -2, -2, 2, 0, 2, 2, -2]
+three units and one principal ideal, tame logs [3, 10, 23, 13]
+norm, signed local, with units ranks [12, 6, 9]
+signed coordinates [0, 0, 0, 0, 0, 2, 2, 2, 1]
+Frobenius obstruction 2
+97 rational flex class, valuations [0, 28, -2, 2, 0, -28, 2, -2]
+three units and one principal ideal, tame logs [21, 26, 11, 10]
+norm, signed local, with units ranks [12, 6, 9]
+signed coordinates [0, 0, 0, 0, 0, 2, 1, 0, 2]
+Frobenius obstruction 2
