@@ -20,6 +20,20 @@ The checker constructs integral ghost components, checks each division and reduc
 
 For C15.4 follow the [archived Cartier replay](research/cyclotomic/continuation/cartier.md#replay-without-switching-branches). It needs the historical Git object, a C++17 compiler and GMP. The 36 placements through $k=8$ include 16 eligible cases. The [cycle review](research/chapter15/review/README.md) distinguishes the new results from these pilots.
 
+### Independent minima and prefix checks
+
+From the root with Python 3.10+ and assertions enabled, use the [review](research/chapter15/minima/README.md) to interpret the scope.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/minima.py" > "$T/minima.txt"
+python3 -B "$D/prefixes.py" research/chapter15/erasure/bounds.txt > "$T/prefixes.txt"
+cmp "$D/minima.txt" "$T/minima.txt"
+cmp "$D/prefixes.txt" "$T/prefixes.txt"
+~~~
+
 ## Chapter 15 cycle one
 
 Run the combined replay from the integrated repository root. The

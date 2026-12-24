@@ -30,6 +30,7 @@ See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
 | C15.7 | One extra coefficient always protects the 15.1 degrees against one known erasure. | 🔴 [Two ternary digits](chapter15/erasure/README.md#ternary-counterexample-and-replacement) require two additions, although replacing the set attains three probes. |
 | C15.8 | With distinct degrees, the binary lengths 1 and 2 are impossible. Otherwise $2m-1$ readings suffice for $p=2$, $2m$ for $p=3$ and $2m+1$ for $p\ge5$. | 🟢 [Construction and finite prefix proof](chapter15/erasure/bounds.md) pending independent review · 🔵 [19 cases](chapter15/erasure/finite.txt) |
 | C15.9 | For every $m\ge2$, a single added degree fails to protect the 15.1 set. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [All 14 tested multi-digit cases](chapter15/erasure/README.md#cost-in-the-measured-range) |
+| C15.10 | For distinct probes and one known erasure, $q_*(2,5)=8$ and $q_*(3,4)=6$. | 🔵 [Exhaustive lower bounds and witnesses](chapter15/minima/README.md#two-exact-minima) using the cycle-one integral baseline |
 
 ## Current claims
 

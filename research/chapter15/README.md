@@ -84,7 +84,7 @@ the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-c
 choose distinct ordinary coefficient degrees in advance. The erased reading's index
 is given. For two ternary digits the [exact minimum](erasure/README.md#ternary-counterexample-and-replacement)
 is three. Degrees 11, 14 and 20 suffice. Keeping both original degrees 16 and 20
-raises the minimum to four.
+raises the minimum to four. [Independent finite checks](minima/README.md) also show a saving at four ternary digits ($6$ versus $7$), and equality at five binary digits (both $8$).
 
 The [construction](erasure/bounds.md) retains the original degrees and uses at
 most $2m-1$ probes in binary for $m\ge3$, $2m$ in ternary and $2m+1$ for

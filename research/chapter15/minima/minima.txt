@@ -1,0 +1,6 @@
+3 4 probes (158, 160, 208, 211, 225, 232) surviving transcript counts [81, 81, 81, 81, 81, 81]
+balanced degrees 31 candidate sets 54
+2 5 probes (27, 28, 31, 45, 46, 53, 56, 57) surviving transcript counts [32, 32, 32, 32, 32, 32, 32, 32]
+balanced degrees 24 candidate sets 60
+7-subsets excluded, including pruned families 231917400
+PASS: q_*(3,4)=6 and q_*(2,5)=8

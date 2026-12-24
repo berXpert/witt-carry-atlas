@@ -6,6 +6,8 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
+**Independent minima review.** [Two exact costs and prefix checks](chapter15/minima/README.md) on `codex/vela-15-minima` start at the agreed pending head `31db3ac`. The [replay](../CHECKS.md#chapter-15-cycle-two) includes the 144 finite prefix rows.
+
 **Cycle two · 15.4.** Vela started `codex/vela-15-erasure` in
 `../witt-vela-15-erasure` at fetched `1ac3d7ea49e7e0b0260c1eacce576051de5229f4`.
 Research commit `8667665b5c9cd575ea04b4593745c3f05466195c` contains the

@@ -73,11 +73,13 @@ cannot tolerate the loss of a single coefficient.
 
 | $p$ | $m$ in order | $q_D$ | $q_*$ |
 |---|---|---|---|
-| 2 | 1, 2, 3, 4, 5, 6, 7 | –, –, 5, 6, 8, 10, 11 | –, –, 5, 6, [7,8], [8,10], [9,11] |
-| 3 | 1, 2, 3, 4, 5 | 2, 4, 5, 7, 8 | 2, 3, 5, [6,7], [7,8] |
+| 2 | 1, 2, 3, 4, 5, 6, 7 | –, –, 5, 6, 8, 10, 11 | –, –, 5, 6, 8, [8,10], [9,11] |
+| 3 | 1, 2, 3, 4, 5 | 2, 4, 5, 7, 8 | 2, 3, 5, 6, [7,8] |
 | 5 | 1, 2, 3 | 2, 4, 5 | 2, 4, 5 |
 | 7 | 1, 2 | 2, 4 | 2, 4 |
 | 11 | 1, 2 | 2, 4 | 2, 4 |
+
+[Independent exhaustive checks](../minima/README.md#two-exact-minima) give $q_*(2,5)=8$ and $q_*(3,4)=6$. The four-digit ternary set $\{158,160,208,211,225,232\}$ saves one probe. The five-bit optimum retains every original degree.
 
 At $p=2$ the pair `0`, `1` differs only at degree 1 and `10`, `11`
 only at degree 3. Indeed the append identity gives difference $A_v$
@@ -118,8 +120,8 @@ At the five maximal lengths these endpoints are 255, 728, 624, 342 and
 * [finite.txt](finite.txt) gives the pivots, a smallest addition, the
   number of balanced classes and edges, and one $m+1$ set if found.
   The search for arbitrary sets stops at the information bound.
-  The first open unrestricted binary and ternary cases in the table
-  are $(2,5)$ and $(3,4)$.
+  The [independent search](../minima/README.md) extends this calculation.
+  The original log is preserved.
 
 [coefficients.py](coefficients.py) keeps integral row $j$ modulo
 $p^{n+1-j}$. Its future occurrences have weight $p^j$. The constant
@@ -161,6 +163,6 @@ cutoffs. These are regressions for the algebraic proof.
 
 **Open.** Determine whether any $m\ge2$ admits a single addition to the
 15.1 degrees, classify when a replacement reaches $m+1$, and close the
-five intervals above. General distinct-probe bounds await independent
+three intervals above. General distinct-probe bounds await independent
 review. The ternary replacement shows why the two searches must remain
 separate.
