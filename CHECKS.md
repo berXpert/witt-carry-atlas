@@ -47,6 +47,22 @@ python3 -B "$D/prefix_three.py" > "$T/prefix_three.txt"
 cmp "$D/prefix_three.txt" "$T/prefix_three.txt"
 ~~~
 
+For the [five-digit exclusions](research/chapter15/minima/five.md) use
+Python 3.10+ and Clang or GCC with C++17. The search uses four CPU threads
+and can take several minutes. The binary input is generated in a temporary
+directory. Compare both outputs before interpreting the exclusions.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/five.py" "$T/rows" > "$T/five_input.txt"
+cmp "$D/five_input.txt" "$T/five_input.txt"
+c++ -std=c++17 -pthread -O3 "$D/five.cpp" -o "$T/five"
+"$T/five" < "$T/rows" > "$T/five.txt"
+cmp "$D/five.txt" "$T/five.txt"
+~~~
+
 ## Chapter 15 cycle one
 
 Run the combined replay from the integrated repository root. The

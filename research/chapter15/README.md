@@ -96,7 +96,9 @@ A [three-digit prefix calculation](minima/ternary.md) improves the ternary
 bound retaining every original probe to $2m-1$ for $m\ge3$. It classifies
 a periodic advantage in the leading 72 coefficients and gives a $2m-2$
 whole-word construction on those levels. General strict savings for
-whole words remain open.
+whole words remain open. A [seven-set at five ternary digits](minima/five.md)
+would need at least five degrees at or below 484 and at least three
+unbalanced columns. Eight probes suffice.
 
 ## Further directions
 

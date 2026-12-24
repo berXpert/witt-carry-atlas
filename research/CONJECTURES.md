@@ -32,6 +32,7 @@ See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
 | C15.9 | For every $m\ge2$, a single added degree fails to protect the 15.1 set. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [All 14 tested multi-digit cases](chapter15/erasure/README.md#cost-in-the-measured-range) |
 | C15.10 | For distinct probes and one known erasure, $q_*(2,5)=8$ and $q_*(3,4)=6$. | 🔵 [Exhaustive lower bounds and witnesses](chapter15/minima/README.md#two-exact-minima) using the cycle-one integral baseline |
 | C15.11 | In the first 72 variable ternary coefficients, protecting the first three digits costs five with pivots and four on the specified levels with replacement, five otherwise. Thus $q_D(3,m)\le2m-1$ for $m\ge3$ and $q_*(3,m)\le2m-2$ on those levels. | 🟢 [Finite-state proof](chapter15/minima/ternary.md) pending review · 🔵 [Return and exact searches](chapter15/minima/prefix_three.txt) |
+| C15.12 | A ternary five-digit seven-set surviving one known erasure would have at most two degrees above 484 and at most four balanced columns. | 🔵 [Two exhaustive restricted searches](chapter15/minima/five.md) · $7\le q_*(3,5)\le8$ |
 
 ## Current claims
 

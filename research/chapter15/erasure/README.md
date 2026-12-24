@@ -87,6 +87,10 @@ cannot tolerate the loss of a single coefficient.
 
 [Independent exhaustive checks](../minima/README.md#two-exact-minima) give $q_*(2,5)=8$ and $q_*(3,4)=6$. The four-digit ternary set $\{158,160,208,211,225,232\}$ saves one probe. The five-bit optimum retains every original degree.
 
+At $(3,5)$ a [seven-probe solution](../minima/five.md) would have at most
+two degrees above 484 and at most four balanced columns. In particular it
+could not contain any five-column bijection. The interval stays $[7,8]$.
+
 At $p=2$ the pair `0`, `1` differs only at degree 1 and `10`, `11`
 only at degree 3. Indeed the append identity gives difference $A_v$
 when the final bit changes, with $A_{\varnothing}=t$ and $A_1=t^3$.

@@ -1,0 +1,5 @@
+balanced 58 five-subsets 4582116 with at least two candidates 544977
+2 low probes: 964656 four-subsets
+3 low probes: 4442800 four-subsets
+4 low probes: 6379245 four-subsets
+PASS no seven probes with at least five balanced or at least three high

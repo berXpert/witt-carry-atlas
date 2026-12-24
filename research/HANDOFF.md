@@ -8,6 +8,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 **Independent minima review.** [Two exact costs and prefix checks](chapter15/minima/README.md) on `codex/vela-15-minima` start at the agreed pending head `31db3ac`. The [replay](../CHECKS.md#chapter-15-cycle-two) includes the 144 finite prefix rows.
 
+**Cycle-two follow-up.** Review commit `68a85e3` covers C15.10. The
+[periodic prefix calculation](chapter15/minima/ternary.md) at `c044bf5`
+gives C15.11, pending independent review. [Five ternary digits](chapter15/minima/five.md)
+still cost seven or eight. Any seven-set lies outside both exclusions of
+C15.12. Replay the [two searches](../CHECKS.md#ternary-search-and-period)
+before extending those filters. No Lean or manuscript changes.
+
 **Cycle two · 15.4.** Vela started `codex/vela-15-erasure` in
 `../witt-vela-15-erasure` at fetched `1ac3d7ea49e7e0b0260c1eacce576051de5229f4`.
 Research commit `8667665b5c9cd575ea04b4593745c3f05466195c` contains the
@@ -20,8 +27,8 @@ and the unresolved universal question. No new Lean theorem is claimed.
 
 **Next review.** Check the transition from level 32, the power-difference
 cutoffs and the exceptional large-prime offsets independently. The
-[open questions](OPEN-QUESTIONS.md#chapter-15) include exact costs beyond the
-first ternary replacement. The original contact and Cartier questions
+[open questions](OPEN-QUESTIONS.md#chapter-15) include binary lengths six and
+seven and ternary length five. The original contact and Cartier questions
 remain separate.
 
 **Cycle one integrated on main.** Merge `52a1954113cd5097651a784fce477fe39b2f2e98`
