@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.7 · Common signed zeros](research/signed/cubic/README.md) gives the rank-six argument on $E_{323}$ over the first cubic layer. The [centered determinant](research/signed/contact/README.md) has the same nontrivial zero there. [All 38 quartics](research/signed/quartic/README.md) distinguish three counterexamples to the valuation extrapolation. [Lean](research/signed/balanced/README.md) certifies the balanced-moment test and precision transport on integer lifts.
+
 [Chapter 14 · Signed vanishing and higher cancellation](research/signed/README.md) covers 38 rank-two twists. Both signed quadratic coefficients vanish modulo three for three of them. [Eight modular-symbol entries](research/signed/reflection/README.md) distinguish first plus degrees $4,6,8$ for $299,154,257$. The [centered quartic comparison](research/signed/determinant/README.md) gives valuations $0,1,2$. See [the remaining Chapter 13 program](research/cyclotomic/continuation/README.md) for the rank controls, formalization and return to the exact scalar.
 
 [Chapter 13 · Cyclotomic carries](research/cyclotomic/README.md) recovers the signed quadratic coefficients for $E_{34}$. [Independent heights and normalization](research/cyclotomic/regulators/README.md) give determinant cancellation through ten ternary digits. The [standalone Lean certificate](research/cyclotomic/cancellation/README.md) checks the finite implication from the supplied inputs.

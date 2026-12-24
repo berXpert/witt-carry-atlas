@@ -8,9 +8,9 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
-## Chapter 14.1–14.3 · Signed twists
+## Chapter 14.1–14.3 and 14.7 · Signed twists
 
-Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3.10+, PARI/GP 2.19.1 and the pinned Lean toolchain. The [checks](research/signed/README.md#reproduce) include an independent first-unit audit on 38 curves, balanced ternary moments, 24 standalone Lean results, determinant expansions and the stored cubic-character sums. Append `--full` to rebuild the rank scan, analytic and arithmetic tables and the layer-ten contact test. Allow several minutes and a 2048 MB PARI stack. The [13.20–13.26 handoff](research/cyclotomic/continuation/README.md) links separate checks of the historical Cartier pilot, rank controls and existing formal results.
+Run `sh research/signed/check.sh "$(command -v gp)"` from the root with Python 3.10+, PARI/GP 2.19.1 and the pinned Lean toolchain. The [combined checks](research/signed/README.md#reproduce) include both cubic rank witnesses, all 38 quartic rows, independent low-layer checks, the original Lean certificates and [balanced moments and precision transport](research/signed/balanced/README.md). Append `--full` for the complete scan, height and analytic computations, cubic-character contact and [higher finite layers](research/signed/contact/README.md). Allow several minutes and a 3072 MB PARI stack. The [13.20–13.26 handoff](research/cyclotomic/continuation/README.md) links the separate historical checks.
 
 ## Chapter 13.19 · Discrepancy and inversion
 

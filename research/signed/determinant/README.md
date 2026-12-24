@@ -90,6 +90,8 @@ For the analytic side, take `mspadicseries` on the twisted level-32 symbol. Writ
 
 The script checks the lower two coefficients are zero to at least ten trits before putting in the theoretical double zero. It truncates the logarithm factors at the working precision. For $i>n$, the coefficient of degree $1\le j\le8$ of the normalized factor has valuation at least $n-1-v_3(j)$ by the binomial formula. In this range only the factors for $i=1,2$ can have nonintegral coefficients and each occurrence costs at least two degrees. Inverting the products through degree eight therefore costs at most four more trits. This leaves ample margin for the displayed cutoffs. The two PARI routes share the base symbol. The numerical precision check does not certify the PARI implementation. The [independent Python audit](../atlas/audit.py) uses a separate Manin solver.
 
+**Follow-up.** The [38-curve comparison](../quartic/README.md) tests the earlier extrapolation. The [14.7 argument](../cubic/README.md) resolves the two precision ties recorded below and finishes the gcd classification.
+
 ## A simultaneous delay at a cubic character
 
 The same calculation raises a specific question for 14.7. On $E_{323}$ the entire level-one row is zero. Put $z^2+z+1=0$ and $t=z-1$, so $W(t)=-3$ and $v_3(t)=1/2$. The layer congruence gives $F^+(t)=0$ exactly. Do the two signs share this zero?

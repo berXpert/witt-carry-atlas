@@ -59,7 +59,7 @@ For the three misses, take the nonpivot sign one layer of the same parity deeper
 $$
  (Q_{371},Q_{386},Q_{731})\equiv (18,0,18)\pmod{27}.
 $$
-This gives analytic valuations $2,\ge3,2$ independently of the height computation. The value 3 on 386 uses the higher-precision numerical replay. The finite test alone makes no assertion about $R$.
+This gives analytic valuations $2,\ge3,2$ independently of the height computation. A [deeper exact calculation](../contact/README.md#exact-finite-quartics) gives 27 modulo 81 on 386, confirming valuation three. The finite test alone makes no assertion about $R$.
 
 ## Reproduce from the repository root
 

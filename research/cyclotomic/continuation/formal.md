@@ -4,6 +4,8 @@ Astra Lean · `codex/lean-13-plan` · fetched base `94c075254c095688cd3ea72c743e
 
 **Plan for later work.** Begin with the [arbitrary-degree extraction argument](../astra/README.md#extraction-and-compatibility). It applies to every twist and does not require a resolution of $u=2$. The fourteen standalone certificates below already check specific consequences of finite inputs and conditional arithmetic hypotheses. They are separate from the [Atlas library audit](../../../lean/STATUS.md#verification).
 
+**14.7 update.** [Transport.lean](../../signed/balanced/Transport.lean) proves prefix existence, uniqueness, attainable residues and the sufficient precision formula below for integer coefficient sequences at all degrees. [The proof notes](../../signed/balanced/README.md) specify the factor assumptions. The bridge to power series over $\mathbf Z_3$, the cyclotomic input and general sharpness remain work for 13.24.
+
 ## First theorem to implement
 
 Proposed `extract_iff`. Work over $\mathbf Z_3$ with coefficient sequences $D,R$, $D_0=d=3^m$ and $m\ge1$. Given an index $r\ge0$, start with the empty list and at each $j\le r$ compute

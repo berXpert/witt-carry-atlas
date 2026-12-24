@@ -2,12 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.1–14.3
+## After 14.7 and the extended quartic comparison
 
-1. Why do both signs have positive quadratic valuation on $323,674,866$? The [degree table](signed/atlas/README.md) distinguishes three different outcomes. Compute arithmetic controls outside this discovery sample.
+1. On 323 the [cubic factors](signed/cubic/README.md) force both delays. What accounts for 674 and 866, whose nontrivial zeros are disjoint? Search for a second example with two cubic orbits beyond the original interval.
 2. When the [four balanced differences](signed/reflection/README.md) vanish, which additional entries control the next possible first degree? Is there a bound on the delays when $d$ varies?
 3. Do the [higher zeros of the centered analytic determinant](signed/determinant/README.md#exact-finite-layers-and-higher-zeros) have an independent height interpretation? Keep them distinct from common zeros of the signed branches.
-4. Does $F^-_{323}(\zeta_3-1)$ vanish? Its [current lower valuation bound](signed/determinant/README.md#a-simultaneous-delay-at-a-cubic-character) is six. A zero to the full precision cutoff does not settle the question.
+4. Can we prove that the [remaining height root](signed/contact/README.md) is zero for 323? Its vanishing is equivalent to the exact quadratic tie. The shared cubic zero alone gives no such equality.
+5. Which arithmetic data predict agreement of the normalized quartic products on [386 and 731](signed/quartic/README.md)? Their degrees and four entry valuations coincide. Test the narrower plus prediction on new examples with regulator valuations $(1,0)$.
 
 See the [Chapter 13 continuation](cyclotomic/continuation/README.md) and [Chapter 14 plan](signed/README.md#research-program) for assignments to resume.
 
