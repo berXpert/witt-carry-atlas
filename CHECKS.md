@@ -34,6 +34,19 @@ cmp "$D/minima.txt" "$T/minima.txt"
 cmp "$D/prefixes.txt" "$T/prefixes.txt"
 ~~~
 
+### Ternary search and period
+
+The [three-digit proof](research/chapter15/minima/ternary.md) uses Python 3.10+
+with assertions enabled. The state and the cost have different return lengths.
+
+~~~sh
+set -eu
+D=research/chapter15/minima
+T=$(mktemp -d)
+python3 -B "$D/prefix_three.py" > "$T/prefix_three.txt"
+cmp "$D/prefix_three.txt" "$T/prefix_three.txt"
+~~~
+
 ## Chapter 15 cycle one
 
 Run the combined replay from the integrated repository root. The

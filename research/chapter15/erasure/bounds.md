@@ -21,6 +21,11 @@ The two shorter binary lengths admit no such distinct set, even after
 discarding all the original probes. The small-prime proof uses a finite
 calculation. The argument for $p\ge5$ is algebraic.
 
+**Later refinement.** The [three-digit prefix argument](../minima/ternary.md)
+gives $2m-1$ ternary readings retaining every pivot for $m\ge3$, and $2m-2$
+with replacement on the stated levels. The two-digit construction below
+remains the one implemented by `bounds.py`.
+
 ## Reversed ghosts
 
 Let $l=p-1$, $D_i=p^n-p^i-l(n-i)$. For first disagreement at $i$,

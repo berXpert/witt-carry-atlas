@@ -92,6 +92,12 @@ $p\ge5$. Binary lengths one and two require repetitions. See the
 [19-case search](erasure/README.md#cost-in-the-measured-range), [replay](erasure/README.md#replay)
 and [open questions](../OPEN-QUESTIONS.md#chapter-15).
 
+A [three-digit prefix calculation](minima/ternary.md) improves the ternary
+bound retaining every original probe to $2m-1$ for $m\ge3$. It classifies
+a periodic advantage in the leading 72 coefficients and gives a $2m-2$
+whole-word construction on those levels. General strict savings for
+whole words remain open.
+
 ## Further directions
 
 | Direction | Decision before committing a new cycle |

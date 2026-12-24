@@ -5,6 +5,8 @@ Vela · `codex/vela-15-minima` · local cycle-two base
 Fetched `origin/main` was `1ac3d7ea49e7e0b0260c1eacce576051de5229f4`.
 [Model and updated table](../erasure/README.md#cost-in-the-measured-range) · [Checks](../../../CHECKS.md#chapter-15-cycle-two)
 
+[Periodic prefix advantage and improved ternary bounds](ternary.md)
+
 ## Two exact minima
 
 Use all words of the specified length, distinct predetermined coefficient

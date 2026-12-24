@@ -12,6 +12,12 @@ set costs four probes. The [general construction](bounds.md) supplies distinct
 degrees for every prime and length except two impossible binary cases.
 These are research results awaiting independent review. Lean is unchanged.
 
+**Ternary refinement.** [The three-digit prefix calculation](../minima/ternary.md)
+improves the bound retaining all pivots to $2m-1$ for $m\ge3$. In a
+specified leading window replacement saves one probe on 11 residue classes
+modulo 81 after an initial exception. The whole-word comparison is open
+in general. The earlier scripts and certificate remain reproducible.
+
 ## Measurement model
 
 Let $m=n-1\ge1$ be known, with all $p^m$ inputs allowed, including zero
