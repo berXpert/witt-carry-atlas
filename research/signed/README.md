@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**14.9.10–12 · Rational rank and sharpness.** [Ten Hesse fibres](retention/README.md) retain rank two through $k=12$. The [prime triples](excessone/README.md) have excess at least three on both signs. [Division of the sections](sectiondivision/README.md) further restricts excess one on the larger family. The [level-lowering review](lowerreview/README.md) also recovers the upper degrees at 6838 independently.
+
 **14.9.7–9 · Single-curve bounds, local rank and excess.** The [audit](boundsreview/README.md) gives an exact algebraic excess formula. The [local refinement](localrank/README.md) preserves rational rank two for prescribed multiplicative primes. The [analytic test](lowered/README.md) uses residual symbols at lower level, including a rank-two example at conductor 6838. [Four additional Hesse witnesses](excess/README.md) illustrate the range of excesses. Bounded excess along an infinite exact-rank-two sequence remains open.
 
 **14.9.6 · Unbounded finite degrees at rational rank two.** [Nonvanishing on both signs](nonvanish/README.md) completes the earlier lower bound. The [manuscript](../manuscript/README.md) includes the signed Selmer comparison and prior work. [A second Hesse construction](hessepair/README.md) realizes equal degrees up to 109418989134999143610 in seven examples.

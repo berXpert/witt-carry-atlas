@@ -98,7 +98,17 @@ Both excesses admit tests whose layer depends only on the proposed bound $C$.
 | Algebraic $\kappa_s-H_P$ | Over any $L_m$ with $3^m>C$, impose unramified conditions away from 3 and the invariant signed block at 3. Test dimension at most $C$. |
 | Analytic $\lambda^s-H_S$ for any eligible set $S$ | At conductor divided by $\prod_{\ell\in S}\ell$, take one [residual row](../signed/lowered/README.md#a-bounded-test-for-bounded-excess) with $3^n-b_n>C$ of the required parity. Test for a nonzero coefficient in degrees $b_n$ through $b_n+C$. |
 
-For $C=0$ each test separately gives simultaneous equality if either sign attains equality. The bridge from an algebraic upper bound to an analytic upper bound still needs additional input. On the original prime triples $P=S=\{\ell\}$ and rank two gives $\kappa_s\ge h_\ell+1$. [Fricke parity](../signed/excess/README.md#the-parity-obstruction) forces both analytic excesses to be odd. The corresponding smallest target is $(1,1)$, tested at the lowered levels by just the rows of lengths three and nine. The size of the lower level can still grow.
+For $C=0$ each test separately gives simultaneous equality if either sign attains equality. An algebraic upper bound still needs extra input to give an analytic upper bound. The [independent review](../signed/lowerreview/README.md) checks the Hecke normalization and the two precisions underlying the analytic test. One primitive value at layer $n>0$ gives length $2\cdot3^{n-1}-b_n$. Compatibility across layers gives the longer prefix in the table. At levels 526 and 6838 independent Manin calculations agree after transfer on all 11,088 upper edges up to a common unit.
+
+### Why the prime triples miss excess one
+
+On the original prime triples $P=S=\{\ell\}$. The two sections are independent modulo three by [local tests at 2 and 3](../signed/excessone/README.md) and reduce smoothly at the mark. Thus $\kappa_s\ge h_\ell+2$. By [Fricke parity](../signed/excess/README.md#the-parity-obstruction) we have
+$$
+ \lambda^s-h_\ell\in\{3,5,7,\ldots\}.
+$$
+The first remaining target on these triples is $(3,3)$. One can test it at the lowered level using the odd row of length 27 and the even row of length 9. The lower level itself can grow. In the wider Zywina family, conductors 602329208 and 232530200 give excesses $(3,3)$ and $(3,7)$ at exact rank two, using the period input of `4.
+
+On the smooth $F_T$ model with good trace zero and full 3-adic image, write $S_*$ for the complete eligible set. [Division of the sections](../signed/sectiondivision/README.md) gives $\lambda^s-H_{S_*}\ge1$ everywhere and at least two when $v_3(T+16)=6$. Outside finitely many parameters, excess one in either sign requires eligible primes $p>5$ dividing $T$ and $T+25$ respectively. The proof applies Siegel's theorem to the four division covers. It leaves open the case with marks from both fibres and $v_3(T+16)\ge10$.
 
 ### A comparison family with computable degrees
 
@@ -106,11 +116,13 @@ The [two Hesse sections](../signed/hessepair/README.md) force rank at least two 
 
 The [quadratic parameter changes](../signed/excess/README.md#a-reduction-to-unchanged-rank-on-explicit-surfaces) preserve **generic** rank two while every rational fibre has both degrees equal to the full eligible sum and at least $3^k$. One rational fibre retaining rank two for unboundedly many of these changes would suffice. Establishing bounded excess on an infinite sequence of exact-rank-two rational specializations remains open.
 
+A [tame obstruction matrix](../signed/retention/README.md) certifies ten such fibres covering $1\le k\le12$. On each the rational 3-Selmer dimension is two, hence rational 3-primary Sha vanishes. For example $k=12$ gives both degrees $1{,}594{,}328$ with four eligible primes. For every $k$, forcing a nonsingular four-prime minor before sieving gives infinitely many specializations of weight at least $3^k$ with rank in $[2,24]$ on the original line and $[2,41]$ on each marked surface. Thus some fixed rank in $[2,24]$ supports unbounded weight with zero excess. One route to rank two would control the remaining obstruction entries.
+
 ## 4. Cubic specialization
 
 **Theorem B, with the period input below.** For the Hesse curves $H_{3,23,d}$ over $L_1=\mathbf Q(\zeta_9)^+$ the full 3-primary Sha is zero for $d=91$ and $(\mathbf Z/3)^2$ for $d=97$.
 
-The [stable rank and residual calculation](../signed/rank97/README.md) supplies finiteness and lower orders 1 and 9. In the [norm-kernel argument](../signed/sha97/README.md) the available lengths 6 and 8 must accommodate two point directions and four local directions before Sha. This leaves 0 and 2, respectively. In this calculation the residual comparison already excludes algebraic $\mu>0$, so divisibility after inverting 3 suffices. The exact lattice rounding invokes [Chi–Liu–Nie, Theorem 1.1, v2](https://arxiv.org/pdf/2610.25672v2#page=2), a preprint input confined here to B. A 3-adic unit normalization alone would leave the complex rounding unjustified. No explicit Cassels–Tate matrix or higher-layer exponent is inferred from the two residual dimensions.
+The [stable rank and residual calculation](../signed/rank97/README.md) supplies finiteness and lower orders 1 and 9. In the [norm-kernel argument](../signed/sha97/README.md) the available lengths 6 and 8 must accommodate two point directions and four local directions before Sha. This leaves 0 and 2, respectively. In this calculation the residual comparison already excludes algebraic $\mu>0$, so divisibility after inverting 3 suffices. The exact lattice rounding invokes [Chi–Liu–Nie, Theorem 1.1, v2](https://arxiv.org/pdf/2610.25672v2#page=2), a preprint input also used for the two numerical Zywina examples in `3. Theorem A is independent of this rounding step. A 3-adic unit normalization alone would leave the complex rounding unjustified. No explicit Cassels–Tate matrix or higher-layer exponent is inferred from the two residual dimensions.
 
 ## 5. Proof and review inventory
 
@@ -118,11 +130,11 @@ The [stable rank and residual calculation](../signed/rank97/README.md) supplies 
 |---|---|---|
 | Reconstruction, precision and primitive evaluation | C13.81, C13.87–88, C13.90–95 | The [five-module audit](lean/README.md) and [arithmetic comparison](normalization/README.md) cover different inputs. A curve-specific Lean instantiation remains open. |
 | Theorem A | C14.51–52, C14.55–57, C14.60–65 | [Internal audit](../signed/boundsreview/README.md) completed. Check the local specialization and the lower eigenline externally. |
-| Sharpness | C14.66–70 | Review the finite witnesses, rank over the function field and the unresolved passage to rational fibres. |
+| Sharpness | C14.66–79 | Review the division covers, obstruction matrix, sieve and period lattice. Infinite rank-two retention remains open. |
 | Hesse sections | C14.58 | Review the absolute-symbol transfer assumptions separately from the seven GP examples. |
 | Theorem B | C14.45–46, C14.49–50, C14.59 | Check the six localizations, support of the dual obstruction and period lattice independently. |
 | [94 arithmetic comparisons](../cyclotomic/atlasextension/README.md) | C13.85–86, C13.89 | Retain the finite precisions. The leading scalar and an unconditional BSD identity remain separate issues. |
 
 ### Reproduction
 
-Run `sh research/manuscript/check.sh "$(command -v gp)" --full` from the repository root with [these dependencies](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). This regenerates the cubic specialization data and checks 115 Lean axiom reports and all 347 declarations of the five manuscript modules. It uses the existing stable-rank interval data. To regenerate those earlier inputs as well use [the prior full cycle](../../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction). See [the handoff](../HANDOFF.md) for bases and branch heads.
+Run `sh research/manuscript/check.sh "$(command -v gp)" --full` from the repository root with [these dependencies](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). This regenerates the two Zywina Fourier calculations and the cubic specialization data and checks 115 Lean axiom reports and all 347 declarations of the five manuscript modules. It uses the existing stable-rank interval data. To regenerate those earlier inputs as well use [the prior full cycle](../../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction). See [the handoff](../HANDOFF.md) for bases and branch heads.

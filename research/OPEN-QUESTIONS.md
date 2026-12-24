@@ -4,9 +4,9 @@
 
 ## After the single-curve and specialization audits
 
-1. Establish or refute C14.70. On the [Hesse surfaces](signed/excess/README.md#a-reduction-to-unchanged-rank-on-explicit-surfaces), find one rational fibre of rank two per unbounded sequence of forced shifts. Positive upper density of rank-two fibres in the original integer family would also suffice.
-2. In [Zywina's family](signed/localrank/README.md), can the local choices force a nonzero period at the lowered level with two marks? With one marked prime and no additional 3-divisible Tamagawa primes, the [rank correction](signed/boundsreview/README.md) forces excess at least one. For the original prime triples, test simultaneous excess one using the [two lowered rows](signed/lowered/README.md#a-bounded-test-for-bounded-excess).
-3. Compare the two excesses under weaker hypotheses. When does the unramified signed dimension equal the lowered analytic order? Distinguish additive Tamagawa contributions and any omitted eligible primes. Obtain external review of the [specialization proof](signed/localrank/README.md) and [absolute-symbol argument](signed/lowered/README.md).
+1. Establish or refute C14.70. The [Hesse certificates](signed/retention/README.md) cover $k=1,\ldots,12$. Can one force a nonsingular minor omitting just two eligible primes for unbounded $k$? Positive upper density of rank-two fibres on the original line would also suffice.
+2. Can the [original prime triples](signed/excessone/README.md) attain simultaneous excess three infinitely often with unbounded weights? For excess one in the full-image Zywina family, determine the possible [division parameters](signed/sectiondivision/README.md) with $v_3(T+16)\ge10$. Bound the finite exceptional set when marks from one direction are absent.
+3. Compare the two excesses under weaker hypotheses. When does the unramified signed dimension equal the lowered analytic order? Distinguish additive Tamagawa contributions and any omitted eligible primes. Obtain external review of the [specialization proof](signed/localrank/README.md) and [absolute-symbol argument](signed/lowered/README.md) after the [independent internal check](signed/lowerreview/README.md).
 
 ## Earlier targets for Theorem A after comparison with prior work
 

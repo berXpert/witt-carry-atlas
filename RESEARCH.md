@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Hesse rank retention](research/signed/retention/README.md) gives ten exact rational examples and a bounded rank interval for unbounded weights. [The prime-triple obstruction](research/signed/excessone/README.md) and [division of sections](research/signed/sectiondivision/README.md) constrain excess one on Zywina’s family. The [independent level-lowering review](research/signed/lowerreview/README.md) includes a separate calculation at both levels.
+
 [Theorem A](research/manuscript/README.md) now uses [local specialization at exact rank two](research/signed/localrank/README.md) and [level lowering](research/signed/lowered/README.md). The [single-curve audit](research/signed/boundsreview/README.md) identifies the unramified part of the signed group. The [sharpness study](research/signed/excess/README.md) separates generic rank and rational specialization. See [prior work](research/manuscript/prior-work.md) and the [open sequence problem](research/OPEN-QUESTIONS.md).
 
 [14.9.6 · Unbounded finite degrees](research/signed/nonvanish/README.md) gives both signs at rational rank two, with a [separate Hesse construction](research/signed/hessepair/README.md). [14.6 · Cubic Sha](research/signed/sha97/README.md) gives exponent three on twist 97. [13.24 / 14.10 · Lean](research/cyclotomic/interpolationformal/README.md) connects primitive values to unique signed reconstruction. The [13.26 manuscript draft](research/manuscript/README.md) records the dependencies, prior work and outstanding review.
