@@ -2,13 +2,15 @@
 
 Astra Lean · `codex/lean-13-plan` · fetched base `94c075254c095688cd3ea72c743ee67e5414c99a`
 
-**Plan for later work.** Begin with the [arbitrary-degree extraction argument](../astra/README.md#extraction-and-compatibility). It applies to every twist and does not require a resolution of $u=2$. The fourteen standalone certificates below already check specific consequences of finite inputs and conditional arithmetic hypotheses. They are separate from the [Atlas library audit](../../../lean/STATUS.md#verification).
+**13.23 update.** [Universal.lean](../universalformal/README.md) proves extraction over power series, including $\mathbf Z_3$, the ternary factor shape, next-trit boundary, inversion and signed determinant tests. Use its standalone replay separately from the fourteen earlier certificates. The remaining targets include sharp precision on power series, construction of compatible representatives and interpolation.
 
-**14.7 update.** [Transport.lean](../../signed/balanced/Transport.lean) proves prefix existence, uniqueness, attainable residues and the sufficient precision formula below for integer coefficient sequences at all degrees. [The proof notes](../../signed/balanced/README.md) specify the factor assumptions. The bridge to power series over $\mathbf Z_3$, the cyclotomic input and general sharpness remain work for 13.24.
+**Original plan.** Begin with the [arbitrary-degree extraction argument](../astra/README.md#extraction-and-compatibility). It applies to every twist and does not require a resolution of $u=2$. The fourteen standalone certificates below already check specific consequences of finite inputs and conditional arithmetic hypotheses. They are separate from the [Atlas library audit](../../../lean/STATUS.md#verification).
+
+**14.7 update.** [Transport.lean](../../signed/balanced/Transport.lean) proves prefix existence, uniqueness, attainable residues and the sufficient precision formula below for integer coefficient sequences at all degrees. [The proof notes](../../signed/balanced/README.md) specify the factor assumptions. The 13.23 update above covers the extraction and layer steps over power series.
 
 ## First theorem to implement
 
-Proposed `extract_iff`. Work over $\mathbf Z_3$ with coefficient sequences $D,R$, $D_0=d=3^m$ and $m\ge1$. Given an index $r\ge0$, start with the empty list and at each $j\le r$ compute
+The original target was `extract_iff`. Work over $\mathbf Z_3$ with coefficient sequences $D,R$, $D_0=d=3^m$ and $m\ge1$. Given an index $r\ge0$, start with the empty list and at each $j\le r$ compute
 $$
 b_j=R_j-\sum_{i=1}^{j}D_i q_{j-i}.
 $$
@@ -25,7 +27,7 @@ The input is one representative modulo the **product** $D$. Separate congruences
 
 | Stage | Certificate | Boundary to preserve |
 |---|---|---|
-| 13.3 | [Carry](../lean/Carry.lean) | Quadratic triples with the layer recurrence supplied. General series extraction is pending. |
+| 13.3 | [Carry](../lean/Carry.lean) | Quadratic triples with the layer recurrence supplied. General extraction follows in 13.23. |
 | 13.4–13.7 | [Determinant](../cancellation/Determinant.lean) | Matrix, lift and scalar checks on supplied residues. Modular symbols and heights are external. |
 | 13.8 | [Carry](../transport/Carry.lean) | All-level determinant recurrence for coherent integer streams. Identification with the analytic streams needs proof. |
 | 13.9 | [Unit](../rigidity/Unit.lean) | Scalar rigidity under size bounds. No construction of the bounded rational lifts. |

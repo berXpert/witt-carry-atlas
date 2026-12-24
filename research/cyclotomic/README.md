@@ -2,7 +2,7 @@
 
 [Claim register](../CONJECTURES.md) · [General proof](astra/README.md) · [Exact calculation](vela/README.md) · [Lean certificate](lean/README.md) · [Independent replay](#independent-replay)
 
-**Resume with [13.20–13.26](continuation/README.md).** The [Chapter 14 experiments](../signed/README.md) extend the signed calculations across twists. Use the rank controls and general carry identities before returning to the exact scalar.
+**Resume with [13.20–13.26](continuation/README.md).** The [Chapter 14 experiments](../signed/README.md) extend the signed calculations across twists. The [seven rank controls](rankcontrols/README.md) include [two generator proofs and the descent on 82](controlproof/README.md). [Universal carry laws in Lean](universalformal/README.md) and [six further twist tests](universal/README.md) separate coefficient extraction from arithmetic proportionality.
 
 **13.19 result.** The [tenth-level calculation](character/README.md) gives $k_{10}=43036$, $j_{10}=34034\bmod59049$. The [local Hilbert measure](vanishing/README.md), [integral annihilator chains](annihilator/README.md) and [two direction sums](directionsums/README.md) give exact tests for the discrepancy. Its infinite vanishing remains open.
 
@@ -119,9 +119,9 @@ $$
 | 13.18 | Root degree growth | [Ninth level and infinite descent](ninth/README.md). Rule out a first nontrivial degree using the actual Robert product. |
 | 13.19 | Discrepancy character | [Inversion and primitive sums](character/README.md). Seek the integral relation for the corrected measure at unbounded levels. |
 | 13.20 | Cartier geometry | [Resume the strict separation pilot](continuation/cartier.md). |
-| 13.21 | Reference curves | [Rank-zero, one and two controls](continuation/controls.md). |
+| 13.21 | Reference curves | [Rank-zero, one and two controls](rankcontrols/README.md). |
 | 13.22 | Quadratic twists | Add independent arithmetic data to the [analytic census](../signed/atlas/README.md). |
-| 13.23 | Universal identities | [Separate arithmetic predictions from formal transport](continuation/controls.md#1323--identify-what-transports). |
+| 13.23 | Universal identities | [Lean power series and signed tests](universalformal/README.md) · [Arithmetic predictions](universal/README.md). |
 | 13.24 | Lean formalization | [General extraction and precision plan](continuation/formal.md). |
 | 13.25 | Hilbert-measure inversion | [Test cross-twist constraints on the actual divisor](continuation/README.md#how-to-resume). |
 | 13.26 | Research manuscript | [Assemble statements, proofs, evidence and remaining hypotheses](continuation/formal.md#verification-and-manuscript-handoff). |

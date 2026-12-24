@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## After 14.9, 13.21 and 13.23
+
+1. Determine [the Hesse 3-Selmer dimensions](signed/selmertransport/README.md#earlier-layers) at $n=1,2,3$ by computing the remaining unramified obstruction maps. Can the stable rank be determined independently?
+2. In 13.22, complete the point lattice and arithmetic factor records across twists. Can the [exceptional factors on 82 and 1513](cyclotomic/universal/README.md#the-two-older-samples) be distinguished before evaluating the series?
+3. In 13.24, prove the compatibility of the signed quotient rows in Lean and sharpen the input precision theorem for the [power series extraction](cyclotomic/universalformal/README.md). Interpolation and arithmetic proportionality remain separate inputs.
+
 ## After the 74-twist common-zero test
 
 1. Is 273547 another [rank-six tower](signed/tower424099/README.md)? One cubic orbit is known. Seek a second orbit or an obstruction to its existence.

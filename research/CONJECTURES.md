@@ -186,6 +186,17 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.77 | $d_{10}=1$, $k_{10}=43036$, $j_{10}=34034$, normalized square $6199\bmod59049$. | 🔵 [Split symbols](cyclotomic/character/replay.txt) · 🟣 [overlap and PARI point checks](cyclotomic/character/compare.py) · 🟢 interpretation via C13.66 |
 | C13.78 | The corrected measure generates an inversion-stable ideal at unbounded levels. | 🟡 [Equivalent to vanishing](cyclotomic/character/README.md#exact-order-of-the-inverse-class) under the point comparison. Neither C13.72 nor finite agreement proves this. |
 
+## Chapters 13.21 and 13.23 · Rank controls and universal carries
+
+| ID | Statement | Status and evidence |
+|---|---|---|
+| C13.79 | The free generators on 5 and 7 are $(-4,6)$ and $(25,120)$. On 82 the rank is zero and $\mathrm{Sha}[2^\infty]\simeq(\mathbf Z/2)^2$. | 🟢 [Split descent, pairing at 41 and height bounds](cyclotomic/controlproof/README.md) |
+| C13.80 | In order 1, 10, 58, 82 the signed constants on both branches are $1/2,4,4,16$. On 5 and 7 the linear pairs equal the signed heights through ten trits. | 🟠 [Constants by interpolation](cyclotomic/rankcontrols/README.md#exact-layers-and-inversion) · 🔵 [Derivatives and independent heights](cyclotomic/rankcontrols/replay.txt), exact layers through five trits at rank one |
+| C13.81 | Successful extraction characterizes vanishing lifts and gives the full attainable coset. A new shifted ternary factor includes the boundary correction at equality. Inversion scales the residue by $(-1)^r$. | ✅ [Power series theorems and 3-adic specialization](cyclotomic/universalformal/Universal.lean) |
+| C13.82 | Signed extraction preserves the determinant test at common precision. A primitive regulator gives the scalar criterion. | ✅ [Signed laws](cyclotomic/universalformal/README.md#generator-and-signed-coordinates) under the stated hypotheses |
+| C13.83 | On six additional twists the local prefactor times the supplied regulator matches both coefficients modulo 729. | 🔵 [Six finite tests](cyclotomic/universal/replay.txt) |
+| C13.84 | The local prefactor alone always gives the scalar on a full point basis. | 🔴 [Counterexamples on 82 and 1513](cyclotomic/universal/README.md#the-two-older-samples) |
+
 ## Chapter 14 · Signed vanishing and higher cancellation
 
 | ID | Statement | Status and evidence |
@@ -234,6 +245,7 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.42 | On 119323 and 424099 the rational rank is two and every positive layer has rank six. | 🟢 [Cubic points](signed/sixtower/README.md) and [2-descent](signed/tower424099/README.md) · 🟠 Higher layers by primitive nonvanishing. |
 | C14.43 | Both new signed gcds are $T^2\Phi_3(1+T)$ up to units. On 424099 the two remaining centered roots differ with valuation two. | 🟠 [Divisibility and finite precision](signed/tower424099/README.md#separating-the-remaining-signed-roots) · 🔵 [Layer-nine and layer-ten checks](signed/tower424099/quotient.txt). |
 | C14.44 | On 119323 and 424099 the rational and cubic 3-primary Sha vanish. At the degree-nine layer the 3-torsion dimensions are zero and two respectively. | 🟠 [Signed control, heights and finite Selmer bounds](signed/tower424099/README.md#arithmetic-comparison). |
+| C14.45 | For the two Hesse twists of C14.39, ordinary 3-Selmer over $L_n$ has blocks of lengths $b_n,3,27$ for $n\ge4$. The rank stabilizes by layer three. | 🟢 [Finite transport and rank argument](signed/selmertransport/README.md) using the old CM rank-zero theorem, Honda theory, signed local blocks and global duality · 🔵 [Local inputs and layer arithmetic through 12](signed/selmertransport/replay.txt) |
 
 ## Operator and matrix study
 
