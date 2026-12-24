@@ -1,0 +1,51 @@
+\\ Project away the rational summand in 2-descent over the real cubic field.
+default(recover,0);
+need(ok,msg)=if(!ok,error(msg));
+A=x^3-x^2-107*x+381;
+g=x^3-3*x+1;
+[F,c,t,q]=polcompositum(A,g,3);
+B=bnfinit(F,1);
+need(polisirreducible(F) && B.sign==[9,0] && B.no==1,"descent field");
+need(B.disc==2^6*3^12*37^3*1297^3,"discriminant");
+if(full,need(bnfcertify(B,1)==1,"unconditional class number"));
+print("degree, signature, discriminant, class number ",[poldegree(F),B.sign,B.disc,B.no]);
+r=(-32*c^2-266*c)/3+794;
+need(r^3-363352*r+77839728==0,"root");
+sig=t^2-2+q*c;
+act(z)=nfgaloisapply(B,sig,z);
+need(act(t)==t^2-2 && act(c)==c && act(act(act(t)))==t,"order three");
+for(i=1,4,my(p=[2,7,13,97][i]);need(polisirreducible(Mod(1,p)*g),"inert prime"));
+for(i=1,2,my(p=[37,1297][i]);need(#polrootsmod(g,p)==3,"split prime"));
+need(#polrootsmod(A,97)==1 && poldisc(A)%97,"fixed primes");
+J=idealprimedec(B,2)[1];
+need(J.e==3 && J.f==3,"dyadic extension");
+bid=idealstar(B,idealpow(B,J,7),1,2);
+need(bid.cyc==vector(10,i,2),"unit square class group");
+lg(z)=Mod(ideallog(B,z,bid),2);
+W=apply(z->z/act(z),B.fu);
+for(i=1,#W,need(idealhnf(B,W[i])==matid(9),"global unit"));
+\\ The three rows of the sign table are grouped by the root r.
+need(nfeltsign(B,r)==[-1,-1,-1,1,1,1,1,1,1],"negative root");
+need(nfeltsign(B,t)==concat(vector(3,i,[-1,1,1])),"first embedding");
+need(nfeltsign(B,t-1)==concat(vector(3,i,[-1,-1,1])),"third embedding");
+signs(z)=(vector(9,i,1)-nfeltsign(B,z))/2;
+realtest(v)=concat(v[1..3],v[1..3]+v[4..6]+v[7..9])~;
+S=Mat(apply(z->realtest(signs(z)),W))*Mod(1,2);
+L=Mat(apply(lg,W));
+K=matker(S);
+dims=[matrank(matconcat([S;L])),matrank(S),matrank(L*K)];
+need(dims==[6,4,2],"unit and sign ranks");
+print("projected units, signs, surviving dyadic rank ",dims);
+test(d)={
+  my(f=x^3-363352*d^2*x+77839728*d^3);
+  need(poldisc(f)==2^8*37^3*1297^3*d^6 && subst(f,x,d*r)==0,"model");
+  for(i=1,2,my(p=[37,1297][i]);need(#polrootsmod(f,p)==2,"simple and double root"));
+  my(X=[t+2,t^2]);
+  need(act(act(t))^2==t+2 && valuation(f-x^3,2)>=3,"dyadic points");
+  for(j=1,2,need(idealval(B,X[j],J)==0 && idealval(B,X[j]-d*r,J)==0,"dyadic units"));
+  my(V=Mat(apply(z->lg(z-d*r),X)),ranks=[matrank(V),matrank(concat(L*K,V))]);
+  need(ranks==[2,4],"local obstruction");
+  print(d," two local points, combined dyadic rank ",ranks);
+};
+test(97);
+quit
