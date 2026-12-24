@@ -68,6 +68,16 @@ diff -u "$C/review/centers.txt" "$T/centers.txt"
   compares the shared rows and reproduces 55 placements through $k=10$,
   using inclusive degree $8\cdot3^k$ at each center.
 
+## Chapter 15 cycle two
+
+Follow the [15.4 replay](research/chapter15/erasure/README.md#replay) with
+Python 3.10+ and assertions enabled. The standard-library scripts reproduce
+the [19-case search](research/chapter15/erasure/finite.txt), the binary and
+ternary [prefix certificates](research/chapter15/erasure/bounds.txt) and
+the [large-prime regression windows](research/chapter15/erasure/large-primes.txt).
+The last checks sample the [algebraic proof](research/chapter15/erasure/bounds.md).
+Run the root quick checks and the construction baseline above separately.
+
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
 The combined driver includes the [14.9.7 audit](research/signed/boundsreview/README.md), [14.9.8 specialization](research/signed/localrank/README.md), [14.9.9 ledger](research/signed/excess/README.md) and [lowered-level symbol](research/signed/lowered/README.md). For just these four checks, run

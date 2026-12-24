@@ -6,6 +6,22 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 15
 
+**Cycle two · 15.4.** Vela started `codex/vela-15-erasure` in
+`../witt-vela-15-erasure` at fetched `1ac3d7ea49e7e0b0260c1eacce576051de5229f4`.
+Research commit `8667665b5c9cd575ea04b4593745c3f05466195c` contains the
+[one-erasure model and finite search](chapter15/erasure/README.md) and
+[distinct-probe bounds](chapter15/erasure/bounds.md). The 19-case search,
+prefix certificates and large-prime checks reproduced their saved data.
+The [replay](../CHECKS.md#chapter-15-cycle-two) also covers the degree-20
+ternary counterexample. C15.7–9 distinguish that example, the research proof
+and the unresolved universal question. No new Lean theorem is claimed.
+
+**Next review.** Check the transition from level 32, the power-difference
+cutoffs and the exceptional large-prime offsets independently. The
+[open questions](OPEN-QUESTIONS.md#chapter-15) include exact costs beyond the
+first ternary replacement. The original contact and Cartier questions
+remain separate.
+
 **Cycle one integrated on main.** Merge `52a1954113cd5097651a784fce477fe39b2f2e98`
 preserves the four reviewed heads. Each worktree started at fetched
 `ab77e8d99a9894a47e1c21fc389733509bce8e9e`. The [review](chapter15/review/README.md)
@@ -26,8 +42,6 @@ rows matched. Both Cartier engines reproduced their archives, covering
 45 and 55 placements respectively. The [review](chapter15/review/README.md)
 distinguishes formal reconstruction from the research proofs. General
 placement recovery and sharp contact minima remain [open](OPEN-QUESTIONS.md#chapter-15).
-For [15.4](ROADMAP.md#chapter-15), fetch the current integrated `origin/main`
-and record the new base before allocating fresh worktrees.
 
 ## 14.9.10–12 · Rank retention, excess one and lower-level review
 

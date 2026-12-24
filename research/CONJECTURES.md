@@ -27,6 +27,9 @@ See the [reviewed revisions](chapter15/review/README.md#reviewed-heads) and
 | C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟢 [`0dd322b`](chapter15/cartier/proof.md) · 🟣 [Derivative argument reviewed](chapter15/review/cartier.md) · [Replay](../CHECKS.md#chapter-15-cycle-one) |
 | C15.5 | For distinct ternary words and $n\ge5$, $\deg_t R\ge28$. | 🟢 [26-coefficient proof with finite calculation](chapter15/review/residual.md) · 🟣 Separate state closure confirmed the computation · Sharpness open |
 | C15.6 | At fixed eligible $k$ the pair $(c_0,c_1)$ determines $h$. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [33 eligible placements through $k=10$](chapter15/review/cartier.md#independent-finite-test) · 🔴 $c_0$ alone fails at $k=4$ |
+| C15.7 | One extra coefficient always protects the 15.1 degrees against one known erasure. | 🔴 [Two ternary digits](chapter15/erasure/README.md#ternary-counterexample-and-replacement) require two additions, although replacing the set attains three probes. |
+| C15.8 | With distinct degrees, the binary lengths 1 and 2 are impossible. Otherwise $2m-1$ readings suffice for $p=2$, $2m$ for $p=3$ and $2m+1$ for $p\ge5$. | 🟢 [Construction and finite prefix proof](chapter15/erasure/bounds.md) pending independent review · 🔵 [19 cases](chapter15/erasure/finite.txt) |
+| C15.9 | For every $m\ge2$, a single added degree fails to protect the 15.1 set. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [All 14 tested multi-digit cases](chapter15/erasure/README.md#cost-in-the-measured-range) |
 
 ## Current claims
 

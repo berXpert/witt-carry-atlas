@@ -4,7 +4,7 @@
 
 ## Chapter 15
 
-1. For $m\ge1$ digits, can the [optimal coefficient set](chapter15/review/reconstruction.md) be extended by one coefficient to survive any one known erasure? Which lengths and primes require a different set?
+1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [five intervals](chapter15/erasure/README.md#cost-in-the-measured-range) starting with $(p,m)=(2,5),(3,4)$. Independently review the [general bounds](chapter15/erasure/bounds.md), especially the two short prefix recurrences and the $i=p-1$ cancellation.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
 3. Does $(c_0,c_1)$ recover $h$ at every eligible $k$? [The strict inequality](chapter15/review/cartier.md) is proved at research level. The next eligible placement comparison is $k=12$. The first component alone already fails at $k=4$.
 

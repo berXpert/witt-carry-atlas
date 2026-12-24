@@ -78,13 +78,25 @@ the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-c
 
 **C15.4 · Research proof.** The [reviewed derivative argument](review/cartier.md) gives $c_0<c_1$ on this domain. Outside it, `1122` reverses the inequality and `112112` ties. At fixed eligible $k$, the pair $(c_0,c_1)$ separates placements through $k=10$. General joint recovery remains open (C15.6).
 
-## After the first cycle
+## 15.4 One known erasure
 
-[Cycle two recommendation](review/README.md#cycle-two-decision) · prioritize one known erasure.
+**Cycle two · research proof pending independent review.** At known length $m=n-1\ge1$
+choose distinct ordinary coefficient degrees in advance. The erased reading's index
+is given. For two ternary digits the [exact minimum](erasure/README.md#ternary-counterexample-and-replacement)
+is three. Degrees 11, 14 and 20 suffice. Keeping both original degrees 16 and 20
+raises the minimum to four.
+
+The [construction](erasure/bounds.md) retains the original degrees and uses at
+most $2m-1$ probes in binary for $m\ge3$, $2m$ in ternary and $2m+1$ for
+$p\ge5$. Binary lengths one and two require repetitions. See the
+[19-case search](erasure/README.md#cost-in-the-measured-range), [replay](erasure/README.md#replay)
+and [open questions](../OPEN-QUESTIONS.md#chapter-15).
+
+## Further directions
 
 | Direction | Decision before committing a new cycle |
 |---|---|
-| 15.4 Robust reconstruction | Fix the permitted coefficient probes, distinguish erasures from unknown errors and test the cost of losing one reading. |
+| 15.4 Robust reconstruction | Review the distinct-degree bounds and classify when $m+1$ probes suffice. Keep unknown errors separate. |
 | 15.5 [Missing powers](../missing-powers/README.md) | Seek an obstruction at zero that invariant control polynomials fail to satisfy. |
 | 15.6 [Normalized cancellation](../arithmetic/astra/normalized-excess/README.md) | Compare growth of excess with the scale of the original order on the same words. |
 | 15.7–8 [Frobenius profiles](../frobenius/conjugacy.md) and [arithmetic](../../ratios/common-series/arithmetic.md) | Specify calibration, the generation index versus $9e/d$, and the cost of returning to genuine words. |
