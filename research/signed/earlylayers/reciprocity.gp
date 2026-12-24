@@ -88,6 +88,8 @@ Y=Mod(concat(rhs,grhs[1..3])/9,3);
 ans=matinverseimage(X,Y);
 require(matrank(X)==9 && X*ans==Y,"signed solution");
 print("norm, signed local, with units ranks ",[#rows,matrank(Mod(lhs,3)),matrank(X)]);
+\\ Columns of S decrease in length. Applying T^3 moves each down three places.
+require(Mod(lift(S[,4..9]),3)*ans[1..6]==Mod(lift(R),3),"rational restriction");
 print("signed coordinates ",lift(ans~));
 ob=lift(Mod(grhs[4]/9,3)-glhs[4,]*ans);
 require(ob!=0,"third-order coefficient");

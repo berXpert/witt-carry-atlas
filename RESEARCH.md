@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[14.9 · Early Selmer dimensions](research/signed/earlylayers/README.md) gives $(2,6,12)$ on 91 and $(4,6,12)$ on 97. [Transport at any finite set of new multiplicative primes](research/signed/generaltransport/README.md) gives a rank-two example of degree 730 in both signs. [13.22 · The twist atlas](research/cyclotomic/twistatlas/README.md) compares 88 arithmetic predictions with the signed coefficients. [13.24 · Lean](research/cyclotomic/sharpformal/README.md) proves the least uniform precision for extracting a coefficient and for deciding compatibility.
+
 [14.9 · Selmer transport](research/signed/selmertransport/README.md) gives dimensions 50 and 90 at layers four and five on both Hesse twists. [13.21 · Rank controls](research/cyclotomic/rankcontrols/README.md) and the [point and Sha proofs](research/cyclotomic/controlproof/README.md) establish the lower-rank reference cases. [13.23 · Universal carry laws](research/cyclotomic/universalformal/README.md) separates the Lean theorems from [six new twist comparisons](research/cyclotomic/universal/README.md).
 
 [14.7 · Two more rank-six towers](research/signed/tower424099/README.md) adds 119323 and 424099. [14.2 · Arithmetic descent](research/signed/selmerdescent/README.md) checks all cubic Selmer thresholds on six twists. [14.2 and 14.9 · Hesse curves](research/signed/degree30/README.md) realizes degree 30 in both signs at rank two outside the original family.

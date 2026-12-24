@@ -2,7 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
-## After 14.9, 13.21 and 13.23
+## After 14.9, 13.22 and 13.24
+
+1. Does the [Hesse twist at 97](signed/earlylayers/README.md) gain rank in the cubic layer, or is its extra 3-Selmer plane in Sha? Can the sufficient [transport cutoff](signed/generaltransport/README.md) be sharpened using the old localization maps?
+2. Can split contributions grow without bound at **rank two** beyond the [degree-730 witness](signed/generaltransport/README.md)? In the original CM family the observed maximum is still 28.
+3. Can one predict the odd-primary corrections beyond the precision of the [88 comparisons](cyclotomic/twistatlas/README.md)? Distinguish the arithmetic predictions from exact equality of the signed scalar.
+4. Construct integral representatives of the signed quotient rows in Lean and prove compatibility across levels. The [sharp precision theorem](cyclotomic/sharpformal/README.md) concerns inputs already given as power series.
+
+## Earlier targets after 14.9, 13.21 and 13.23
 
 1. Determine [the Hesse 3-Selmer dimensions](signed/selmertransport/README.md#earlier-layers) at $n=1,2,3$ by computing the remaining unramified obstruction maps. Can the stable rank be determined independently?
 2. In 13.22, complete the point lattice and arithmetic factor records across twists. Can the [exceptional factors on 82 and 1513](cyclotomic/universal/README.md#the-two-older-samples) be distinguished before evaluating the series?

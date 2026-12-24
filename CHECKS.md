@@ -8,6 +8,10 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapters 14.9, 13.22 and 13.24 · Early layers, twist atlas and sharp precision
+
+Run `sh research/signed/generaltransport/cycle.sh "$(command -v gp)"` with PARI/GP 2.19.1, Python 3.10+ and the [pinned Lean dependencies](research/cyclotomic/sharpformal/README.md#reproduce). Set `LEAN_PROJECT` to an absolute matching Lean project path if reusing a cache. This checks the [even](research/signed/evensign/README.md) and [odd](research/signed/oddsign/README.md) local blocks, [global obstruction maps](research/signed/earlylayers/README.md), [four transport examples](research/signed/generaltransport/README.md), the [88 arithmetic rows](research/cyclotomic/twistatlas/README.md) and 36 Lean axiom reports. Append `--full` for the independent degree-72 unit computation and regeneration of analytic inputs, allowing a 3072M PARI stack.
+
 ## Chapters 14.9, 13.21 and 13.23 · Selmer transport and universal carries
 
 Prepare the [pinned Mathlib dependencies](research/cyclotomic/universalformal/README.md#reproduce) and run `sh research/cyclotomic/universal/check.sh "$(command -v gp)"`. The [combined replay](research/cyclotomic/universal/README.md#replay) uses PARI/GP 2.19.1 and checks both Hesse twists, the seven controls, six further twists, the 74 archived rank-two rows and 17 Lean axiom reports. Append `--full` for the GP rank, height and derivative tables, allowing a 3072M stack. The [14.9 replay](research/signed/selmertransport/README.md#replay) also runs separately.

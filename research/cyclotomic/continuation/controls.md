@@ -2,7 +2,7 @@
 
 Vela · `codex/vela-13-controls` · shared fetched base `94c075254c095688cd3ea72c743ee67e5414c99a`
 
-**13.21 and 13.23 follow-up.** See [the completed controls](../rankcontrols/README.md), [generator and Sha proofs](../controlproof/README.md), [carry laws in Lean](../universalformal/README.md) and [cross-twist tests](../universal/README.md). The preliminary computations and original completion tests follow. 13.22 remains separate.
+**13.21 and 13.23 follow-up.** See [the completed controls](../rankcontrols/README.md), [generator and Sha proofs](../controlproof/README.md), [carry laws in Lean](../universalformal/README.md) and [cross-twist tests](../universal/README.md). The preliminary computations and original completion tests follow. [13.22](../twistatlas/README.md) extends the comparisons to 88 twists and certifies their point lattices and 2-primary Sha groups.
 
 ## 13.21 · Fix the rank controls
 

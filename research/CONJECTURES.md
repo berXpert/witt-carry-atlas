@@ -196,6 +196,9 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C13.82 | Signed extraction preserves the determinant test at common precision. A primitive regulator gives the scalar criterion. | ✅ [Signed laws](cyclotomic/universalformal/README.md#generator-and-signed-coordinates) under the stated hypotheses |
 | C13.83 | On six additional twists the local prefactor times the supplied regulator matches both coefficients modulo 729. | 🔵 [Six finite tests](cyclotomic/universal/replay.txt) |
 | C13.84 | The local prefactor alone always gives the scalar on a full point basis. | 🔴 [Counterexamples on 82 and 1513](cyclotomic/universal/README.md#the-two-older-samples) |
+| C13.85 | All 88 listed point lattices have index one. The 2-primary part of Sha has order four and exponent two on 82, 1513, 2329 and 3026 and is trivial on the other 84. | 🟢 [Lattice and descent arguments](cyclotomic/twistatlas/README.md) · 🔵 [Arithmetic records](cyclotomic/twistatlas/arithmetic.csv) |
+| C13.86 | The signed vector agrees with the local prefactor times the 2-primary Sha order and regulator modulo $3^{10}$ in all 88 cases. Scalar precision ranges from eight through ten trits. | 🔵 [Finite comparisons](cyclotomic/twistatlas/atlas.csv) |
+| C13.87 | For a nonempty product of $m$ distinct ternary layers of minimum degree $e$, the least uniform precision for degree $r$ on compatible inputs is $m+\lfloor r/e\rfloor$. For compatibility alone it is zero at $r=0$ and $m+\lfloor(r-1)/e\rfloor$ otherwise. | ✅ [Sharp.lean](cyclotomic/sharpformal/Sharp.lean) · [Scope and audit](cyclotomic/sharpformal/README.md) |
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
@@ -246,6 +249,9 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.43 | Both new signed gcds are $T^2\Phi_3(1+T)$ up to units. On 424099 the two remaining centered roots differ with valuation two. | 🟠 [Divisibility and finite precision](signed/tower424099/README.md#separating-the-remaining-signed-roots) · 🔵 [Layer-nine and layer-ten checks](signed/tower424099/quotient.txt). |
 | C14.44 | On 119323 and 424099 the rational and cubic 3-primary Sha vanish. At the degree-nine layer the 3-torsion dimensions are zero and two respectively. | 🟠 [Signed control, heights and finite Selmer bounds](signed/tower424099/README.md#arithmetic-comparison). |
 | C14.45 | For the two Hesse twists of C14.39, ordinary 3-Selmer over $L_n$ has blocks of lengths $b_n,3,27$ for $n\ge4$. The rank stabilizes by layer three. | 🟢 [Finite transport and rank argument](signed/selmertransport/README.md) using the old CM rank-zero theorem, Honda theory, signed local blocks and global duality · 🔵 [Local inputs and layer arithmetic through 12](signed/selmertransport/replay.txt) |
+| C14.46 | The ordinary 3-Selmer dimensions at layers one through three are $2,6,12$ for the Hesse twist at 91 and $4,6,12$ at 97. | 🟢 [Cubic obstructions and reciprocity](signed/earlylayers/README.md) with [even](signed/evensign/README.md) and [odd local data](signed/oddsign/README.md) |
+| C14.47 | Under the stated local comparison hypotheses, if $T^t$ kills the old Selmer group and $t+\max h_\ell\le 3^{n-1}$ for $n\ge1$, the new group is an extension of the sum of the split permutation blocks by the old group. | 🟢 [Finite set theorem and signed refinement](signed/generaltransport/README.md) |
+| C14.48 | The non-CM Hesse curve at $(129,80,1)$ has rank two and 3-Selmer dimensions 1276 and 2370 at layers seven and eight. The two signed degrees are 730. | 🟢 [Arithmetic argument](signed/generaltransport/README.md#a-rank-two-witness-of-degree-730) · 🟠 [Analytic transfer hypotheses](signed/degree30/README.md#transfer-on-absolute-modular-symbols) · 🔵 [Four examples](signed/generaltransport/replay.txt) |
 
 ## Operator and matrix study
 

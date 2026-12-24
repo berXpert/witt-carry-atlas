@@ -141,7 +141,7 @@ The matrix of the 36 local norm rows modulo three has rank 12. Choose 12 indepen
 $$
  (0,0,0,0,0,2,2,2,1),\qquad (0,0,0,0,0,2,1,0,2).
 $$
-Finally reciprocity on the last element gives in both cases
+As a consistency check, $T^3$ shifts the coordinates three positions to the right, dropping the last three since the basis consists of consecutive differences. In both solutions this leaves twice the last column, which the verifier compares on every probe with $R_*\bmod 3$. Finally reciprocity on the last element gives in both cases
 $$
  9\beta_A(\mathrm{Frob})=\phi_3(z)+F(z)=18\bmod27 .
 $$

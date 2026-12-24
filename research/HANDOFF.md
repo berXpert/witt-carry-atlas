@@ -4,6 +4,20 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 14.9 early layers and general transport, 13.22 twist atlas and 13.24 precision
+
+The four worktrees started from fetched `59d3c753c511d68fc396ecbdccfc2db5255bc7fb`. Vela integrated the three parallel heads in `codex/vela-selmer-general`.
+
+| Owner | Branch and head | Scope |
+|---|---|---|
+| Astra Researcher | `codex/astra-early-layers` · `022514a` | [Cubic matrices and global reciprocity](signed/earlylayers/README.md) give $(2,6,12)$ on 91 and $(4,6,12)$ on 97. |
+| Vela | `codex/vela-13-22` · `a2bbe76` | [88 full lattices, 2-primary Sha and signed comparisons](cyclotomic/twistatlas/README.md). |
+| Astra Lean | `codex/lean-13-24` · `c62ecd7` | [Sharp uniform bounds and weighted sufficiency](cyclotomic/sharpformal/README.md). |
+
+The coordinator proved [transport at finite sets of multiplicative primes](signed/generaltransport/README.md) and found the rank-two example with both signed degrees 730 in `a3e6570`. The agreed inputs for Astra's global calculation were the [even block](signed/evensign/README.md) at `18aa5ab` and the [odd block and Hilbert symbols](signed/oddsign/README.md) at `b2816e4`. The latter uses the rational witnesses in `022514a`. The resulting checks are self-contained on the merged tree.
+
+[Replay the cycle](../CHECKS.md#chapters-149-1322-and-1324--early-layers-twist-atlas-and-sharp-precision) with the pinned dependencies. Reversing the order of the local probes and coordinates in the linear solve also gave Frobenius value two on each twist. The [next questions](OPEN-QUESTIONS.md) include the cubic rank on 97, unboundedness at rank two and signed interpolation.
+
 ## 14.9 Selmer transport, 13.21 controls and 13.23 carry laws
 
 All four worktrees started at fetched `8bc0bc51c0b0faeafdf96f6c5669141868a5282b`. Vela reviewed, replayed and merged the three parallel heads in `codex/vela-carry-laws`.
