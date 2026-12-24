@@ -1,5 +1,7 @@
 # Verification status
 
+**[Milestone 15.1 is proved](#milestone-151-results).** At every prime, the first unequal digit of two equal-length words determines the exact top term of their difference. At fixed length the selected coefficients form a bijection and attain the field-value counting bound.
+
 **[Milestone 11.1 is proved](#milestone-111-results).** At odd primes the
 [reflection theorem](WittCarryAtlas/Geometry/Reflection.lean) fixes positive
 coordinates and the entire difference row. Local orders at reflected
@@ -4216,6 +4218,26 @@ Use the unhalved top degree M of A. The top degree of B is 3M+2. An identity for
 | Identity | `WittCarryAtlas.Binomial.identity_iff` | For a ≥ 0, b > 0 and s ≠ 0, Bᵇ = sAᵃ iff w is empty, a = 4b and s = (−1)ᵇ. | `no_identity`, top degrees, `empty_identity`, `A_ne_zero` | Proved for Witt words |
 
 **Argument and scope.** The [reflection argument](../geometry/three-points.md#why-there-are-two-different-measurements) separates a symmetric sum of three Teichmüller terms from the zeroth digit. Adding that digit back to a vector with zeroth coordinate zero has disjoint support. The formal proof needs only the values at the two nonzero points. At each root of A, the identity forces N·r = (3N+2)·m for N = deg A and multiplicities m in A and r in B. Thus N divides 2m and r > 2m. The roots at 0 and −1 leave no room for 1. The carry test at 1 excludes every zero digit, which suffices to apply the odd run law to the word or its extension by 1. Both cases contradict 2d ≥ N at positive length. The empty case uses the degree-8 certificate from 12.1. The assumption b > 0 excludes a = b = 0 and s = 1, which gives an identity on every word. Reflection itself, its stopping bound and the normalized excess question remain outside this result.
+
+## Milestone 15.1 results
+
+[Chapter 15 §15.1](../research/chapter15/README.md#151-reconstruction-at-infinity), base `ab77e8d99a9894a47e1c21fc389733509bce8e9e` on `codex/lean-15-1`. Proof commit `7dc53542cc97bc3f18d59dccf8390eb1865f7679`. [Reconstruction](WittCarryAtlas/Geometry/Reconstruction.lean) uses Witt slot $i=k+1$ for zero-based list index $k$ and terminal slot $n=|w|+1$. The [verification record](../research/chapter15/formal/README.md) includes the [elaborated signatures and axiom reports](../research/chapter15/formal/audit.txt).
+
+| Source | Lean declaration | Hypotheses and scope | Key dependencies | Status |
+|---|---|---|---|---|
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.D` | Natural indices, $p^n-p^i-(p-1)(n-i)$ | Natural subtraction | Definition |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.D_succ_lt` | Prime $p$, $0<i<n$, strictly decreasing in slot | Degree accounting | Proved |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.integral_difference` | Prime $p$, $0<i≤n$, normalized integer inputs agree below $i$. Degree bound and coefficient with integral sign | `integral_response_top`, ghost coefficients and telescoping | Proved for integral Witt sums |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.integral_degree` | Same hypotheses, unequal at $i$. Exact degree | `integral_difference` | Proved for integral Witt sums |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.prefix_coefficient` | Equal lengths over any prime field, agreement below a valid list index $k$. Degree bound and signed coefficient, including equal letters | Integral difference and reduction | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.recover_digit` | Same prefix and length, reference digit zero. Formula recovering the next digit | `prefix_coefficient` | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.first_difference` | First difference at $k$, common length, any prime. Exact degree, coefficient and nonvanishing | `prefix_coefficient` | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.infinity_order` | Same hypotheses, exact order after reflection at $p^n-1$ | `first_difference`, coefficient reversal | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.selected_injective` | Equal lengths over any prime field, equality at every selected index implies word equality | `prefix_coefficient`, strong induction | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.selected_bijective` | Any fixed length $m$, including zero. Selected coefficients permute the space of $m$-tuples | `selected_injective`, finiteness | Proved for Witt words |
+| 15.1 | `WittCarryAtlas.Geometry.Reconstruction.transcript_lower_bound` | Any injection from $m$-tuples to $q$-tuples over a prime field forces $m≤q$ | Finite cardinalities | Proved for fixed-size transcripts |
+
+The full build passed with 2,420 jobs. The module kernel replay and all 2,066 signature comparisons passed. The [Chapter 15 audit](../research/chapter15/formal/Audit.lean) covers the eleven new public declarations separately from the historical audit below. Query cost here counts field values. Computing coefficients and handling noisy readings are outside this proof.
 
 ## Verification
 
@@ -13118,4 +13140,64 @@ WittCarryAtlas.Examples.head_not_reflected {p : ℕ} [Fact (Nat.Prime p)] (w : L
 WittCarryAtlas.Examples.binary_not_reflected (w : List (ZMod 2)) :
   ((WittCarryAtlas.Witt.input w + (WittVector.teichmuller 2) Polynomial.X).coeff 1).comp (-1 - Polynomial.X) ≠
     (WittCarryAtlas.Witt.input w + (WittVector.teichmuller 2) Polynomial.X).coeff 1
+
+WittCarryAtlas.Geometry.Reconstruction.D (p n i : ℕ) : ℕ
+
+WittCarryAtlas.Geometry.Reconstruction.D_succ_lt {p : ℕ} [hp : Fact (Nat.Prime p)] {n i : ℕ} (hi : 0 < i)
+  (hin : i < n) : WittCarryAtlas.Geometry.Reconstruction.D p n (i + 1) < WittCarryAtlas.Geometry.Reconstruction.D p n i
+
+WittCarryAtlas.Geometry.Reconstruction.integral_difference {p : ℕ} [hp : Fact (Nat.Prime p)] (w v : List ℤ) {i n : ℕ}
+  (hi : 0 < i) (hin : i ≤ n) (hpre : ∀ j < i, (1 :: w)[j]?.getD 0 = (1 :: v)[j]?.getD 0) :
+  have δ :=
+    (WittCarryAtlas.Witt.integralInput p w + (WittVector.teichmuller p) Polynomial.X).coeff n -
+      (WittCarryAtlas.Witt.integralInput p v + (WittVector.teichmuller p) Polynomial.X).coeff n;
+  δ.natDegree ≤ WittCarryAtlas.Geometry.Reconstruction.D p n i ∧
+    δ.coeff (WittCarryAtlas.Geometry.Reconstruction.D p n i) =
+      (-(-1) ^ (p - 1)) ^ (n - i) * ((1 :: w)[i]?.getD 0 - (1 :: v)[i]?.getD 0)
+
+WittCarryAtlas.Geometry.Reconstruction.integral_degree {p : ℕ} [hp : Fact (Nat.Prime p)] (w v : List ℤ) {i n : ℕ}
+  (hi : 0 < i) (hin : i ≤ n) (hpre : ∀ j < i, (1 :: w)[j]?.getD 0 = (1 :: v)[j]?.getD 0)
+  (hne : (1 :: w)[i]?.getD 0 ≠ (1 :: v)[i]?.getD 0) :
+  ((WittCarryAtlas.Witt.integralInput p w + (WittVector.teichmuller p) Polynomial.X).coeff n -
+        (WittCarryAtlas.Witt.integralInput p v + (WittVector.teichmuller p) Polynomial.X).coeff n).natDegree =
+    WittCarryAtlas.Geometry.Reconstruction.D p n i
+
+WittCarryAtlas.Geometry.Reconstruction.prefix_coefficient {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) :
+  have d := WittCarryAtlas.Geometry.Reconstruction.D p (w.length + 1) (k + 1);
+  (WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v).natDegree ≤ d ∧
+    (WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v).coeff d = (-1) ^ (w.length - k) * (w[k] - v[k])
+
+WittCarryAtlas.Geometry.Reconstruction.recover_digit {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hz : v[k] = 0) :
+  have d := WittCarryAtlas.Geometry.Reconstruction.D p (w.length + 1) (k + 1);
+  w[k] = (-1) ^ (w.length - k) * ((WittCarryAtlas.Witt.A w).coeff d - (WittCarryAtlas.Witt.A v).coeff d)
+
+WittCarryAtlas.Geometry.Reconstruction.first_difference {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hne : w[k] ≠ v[k]) :
+  have d := WittCarryAtlas.Geometry.Reconstruction.D p (w.length + 1) (k + 1);
+  (WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v).natDegree = d ∧
+    (WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v).coeff d = (-1) ^ (w.length - k) * (w[k] - v[k]) ∧
+      WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v ≠ 0
+
+WittCarryAtlas.Geometry.Reconstruction.infinity_order {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length) {k : ℕ} (hk : k < w.length) (hpre : ∀ j < k, w[j]? = v[j]?) (hne : w[k] ≠ v[k]) :
+  WittCarryAtlas.HasOrder
+    (Polynomial.reflect (p ^ (w.length + 1) - 1) (WittCarryAtlas.Witt.A w - WittCarryAtlas.Witt.A v))
+    (p ^ (k + 1) - 1 + (p - 1) * (w.length - k))
+
+WittCarryAtlas.Geometry.Reconstruction.selected_injective {p : ℕ} [hp : Fact (Nat.Prime p)] {w v : List (ZMod p)}
+  (hl : w.length = v.length)
+  (h :
+    ∀ k < w.length,
+      (WittCarryAtlas.Witt.A w).coeff (WittCarryAtlas.Geometry.Reconstruction.D p (w.length + 1) (k + 1)) =
+        (WittCarryAtlas.Witt.A v).coeff (WittCarryAtlas.Geometry.Reconstruction.D p (w.length + 1) (k + 1))) :
+  w = v
+
+WittCarryAtlas.Geometry.Reconstruction.selected_bijective {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ) :
+  Function.Bijective fun w k =>
+    (WittCarryAtlas.Witt.A (List.ofFn w)).coeff (WittCarryAtlas.Geometry.Reconstruction.D p (m + 1) (↑k + 1))
+
+WittCarryAtlas.Geometry.Reconstruction.transcript_lower_bound {p : ℕ} [hp : Fact (Nat.Prime p)] {m q : ℕ}
+  (f : (Fin m → ZMod p) → Fin q → ZMod p) (hf : Function.Injective f) : m ≤ q
 ```
