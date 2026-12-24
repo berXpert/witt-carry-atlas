@@ -4,11 +4,11 @@
 
 ## Chapter 15
 
-1. Does the first unequal input slot determine the exact highest differing coefficient for every prime? Can [15.1](chapter15/README.md#151-reconstruction-at-infinity) recover the word using one predetermined coefficient per digit?
-2. Which genuine ternary pairs exhaust the [four-point degree bound](chapter15/README.md#152-localglobal-contact)? What constraints remain after accounting for reflection?
-3. For [15.3](chapter15/README.md#153-cartier-separation), does the strict Cartier gap persist for every eligible placement? Can distinct placements share the same pair of orders?
+1. For $m\ge1$ digits, can the [optimal coefficient set](chapter15/review/reconstruction.md) be extended by one coefficient to survive any one known erasure? Which lengths and primes require a different set?
+2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
+3. Does $(c_0,c_1)$ recover $h$ at every eligible $k$? [The strict inequality](chapter15/review/cartier.md) is proved at research level. The next eligible placement comparison is $k=12$. The first component alone already fails at $k=4$.
 
-See the [cycle assignments](chapter15/assignments.md). The following Chapter 13–14 questions remain on record for later review.
+See the [cycle decision](chapter15/review/README.md#cycle-two-decision). The following Chapter 13–14 questions remain on record for later review.
 
 ## After the single-curve and specialization audits
 

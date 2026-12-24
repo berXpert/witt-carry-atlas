@@ -2,7 +2,7 @@
 
 [Research plan and notation](README.md) · [Working agreements](../../AGENTS.md) · [Claims](../CONJECTURES.md#chapter-15) · [Checks](../../CHECKS.md#chapter-15-baselines)
 
-**Ready to assign.** These are proposed branch and sibling worktree names. No research worktree has been allocated by this handoff. Vela coordinates integration and the shared documentation. Each worker commits only inside the stated scope.
+**Historical brief.** All three assignments have been run in the listed worktrees. See the [cycle review](review/README.md) before reusing the prompts. Vela coordinates integration and the shared documentation. Each worker commits only inside the stated scope.
 
 | Owner | Assignment | Branch | Worktree |
 |---|---|---|---|

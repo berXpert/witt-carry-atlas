@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. Begin with [reconstruction at infinity, local–global contact and Cartier separation](research/chapter15/assignments.md). The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
+[Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. See the [review of reconstruction, contact and Cartier separation](research/chapter15/review/README.md). The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
 
 ## Chapters 13–14
 

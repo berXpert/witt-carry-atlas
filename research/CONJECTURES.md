@@ -16,14 +16,17 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 15
 
-Use the [chapter conventions](chapter15/README.md#shared-conventions). The three kinds of measurement have separate meanings.
+See the [cycle review and local source revisions](chapter15/review/README.md#reviewed-heads).
+The proof module and the two research assignments are on separate branches pending integration.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
-| C15.1 | For equal-length words first differing in slot $i$, the top term of $A_w-A_v$ is $(-1)^{n-i}(w_i-v_i)t^{D(n,i)}$ for every prime. | 🟡 [Proposed induction](chapter15/README.md#151-reconstruction-at-infinity) · 🔵 [5,788 pairs and one longer example](../CHECKS.md#chapter-15-baselines) |
-| C15.2 | At known length, the $n-1$ coefficients indexed by $D(n,i)$ recover the word with the minimum number of individual field-valued queries. | 🟠 [Triangular deduction from C15.1](chapter15/README.md#151-reconstruction-at-infinity) · 🔵 Injectivity checked on the same short word sets |
-| C15.3 | For nonzero ternary differences, $2r_0+r_1+r_\infty=N-\deg R$, where $R$ remains after removing the rational roots. | 🟢 [Degree accounting using G1](chapter15/README.md#152-localglobal-contact) · Classification of equality open |
-| C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟡 [Cartier target](chapter15/README.md#153-cartier-separation) · 🔵 [16 eligible cases through $k=8$](cyclotomic/continuation/cartier.md#evidence-and-limits) |
+| C15.1 | The first differing slot $i$ determines the top term $(-1)^{n-i}(w_i-v_i)t^{D(n,i)}$ and $r_\infty=p^i-1+(p-1)(n-i)$ for every prime. | ✅ `7dc5354` · `first_difference` and `infinity_order` · 🟣 [Integral proof at infinity](chapter15/review/reconstruction.md) |
+| C15.2 | At known length $n-1$ the selected coefficients are bijective and attain the lower bound for injective fixed-size field transcripts. | ✅ `7dc5354` · `recover_digit`, `selected_bijective` and `transcript_lower_bound` · [Query model](chapter15/review/reconstruction.md#what-the-probes-determine) |
+| C15.3 | For nonzero ternary differences $2r_0+r_1+r_\infty=N-\deg_t R$. Exactly five unordered pairs have constant residual. | 🟢 `83ff569` · 🟣 [Independent classification and stronger bound](chapter15/review/residual.md) · 🔵 [Full census through $n=6$](chapter15/review/full.txt) |
+| C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟢 `0dd322b` · 🟣 [Derivative argument reviewed](chapter15/review/cartier.md) · [Replay](../CHECKS.md#chapter-15-cycle-one) |
+| C15.5 | For distinct ternary words and $n\ge5$, $\deg_t R\ge28$. | 🟢 [26-coefficient proof with finite calculation](chapter15/review/residual.md) · 🟣 Separate state closure confirmed the computation · Sharpness open |
+| C15.6 | At fixed eligible $k$ the pair $(c_0,c_1)$ determines $h$. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [33 eligible placements through $k=10$](chapter15/review/cartier.md#independent-finite-test) · 🔴 $c_0$ alone fails at $k=4$ |
 
 ## Current claims
 
