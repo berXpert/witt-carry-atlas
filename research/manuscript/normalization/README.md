@@ -6,7 +6,7 @@ Vela · independent review · `codex/vela-13bc-period` · fetched base `9fba8c5a
 $$
  (F^+,F^-)=2\big(L_3^+(E,T),L_3^-(E,T)\big)
 $$
-when the right side uses the period in [Pollack, `5.2.1, pp. 541–542](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=19). With the least positive real period on both sides, the factor becomes one. This comparison uses Pollack's analytic construction and integrality theorem. The abstract reconstruction has a [separate Lean proof](../../cyclotomic/interpolationformal/README.md).
+when the right side uses the period in [Pollack, section 5.2.1, pp. 541–542](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=19). With the least positive real period on both sides, the factor becomes one. This comparison uses Pollack's analytic construction and integrality theorem. The abstract reconstruction has a [separate Lean proof](../../cyclotomic/interpolationformal/README.md).
 
 ## The real period and the paired symbol
 
@@ -22,7 +22,7 @@ $$
  I(x)=2\pi i\int_{i\infty}^{x}g(z)\,dz,\qquad
  s(x)=\operatorname{Re} I(x)/\Omega,\qquad f(x)=2s(x).
 $$
-By the reality of the Fourier coefficients, $I(-x)=\overline{I(x)}$. Pollack's [positive modular symbol, `2.2](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=7) averages these two values before dividing by his period. Thus $[x]^+_{\rm P}=s(x)/2=f(x)/4$. This plus refers to complex conjugation. Both supersingular signs below use this same real symbol.
+By the reality of the Fourier coefficients, $I(-x)=\overline{I(x)}$. Pollack's [positive modular symbol, section 2.2](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=7) averages these two values before dividing by his period. Thus $[x]^+_{\rm P}=s(x)/2=f(x)/4$. This plus refers to complex conjugation. Both supersingular signs below use this same real symbol.
 
 The group of units modulo $b=3^{n+1}$ consists of $\pm4^j$, $0\le j<3^n$, since $v_3(4^{3^i}-1)=i+1$. Put
 $$
@@ -48,7 +48,7 @@ In [Interpolation.lean](../../cyclotomic/interpolationformal/Interpolation.lean)
 
 ## Primitive interpolation and signs
 
-Let $n>0$, $\chi(4)=\zeta$ of order $3^n$ and $\chi(-1)=1$. Its conductor is $b$, one power larger than the order. Let $\alpha^2=-3$. The distribution in [Pollack, ``2.2–2.3, pp. 530–531](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=8) assigns to $a+b\mathbf Z_3$ the mass
+Let $n>0$, $\chi(4)=\zeta$ of order $3^n$ and $\chi(-1)=1$. Its conductor is $b$, one power larger than the order. Let $\alpha^2=-3$. The distribution in [Pollack, sections 2.2–2.3, pp. 530–531](https://rpollack9974.github.io/web/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf#page=8) assigns to $a+b\mathbf Z_3$ the mass
 $$
  \alpha^{-n-1}[a/b]^+_{\rm P}
  -\alpha^{-n-2}[3a/b]^+_{\rm P}.
@@ -75,7 +75,7 @@ $$
  =(-1)^{\lfloor n/2\rfloor+1}\frac{\Theta_n(\zeta)}{B_n(\zeta)},
  \qquad s(2h+1)=+,\quad s(2h)=- .
 $$
-This agrees with the parity and exponents in [Pollack–Rubin, `7, (10)–(11)](https://arxiv.org/pdf/math/0509604#page=14) after fixing the period and conductor explicitly. It is exactly the pair of primitive equations in `Symbol.field_interpolation`, with branch indices $0,1$ respectively. Uniqueness proves the proposition.
+This agrees with the parity and exponents in [Pollack–Rubin, section 7, (10)–(11)](https://arxiv.org/pdf/math/0509604#page=14) after fixing the period and conductor explicitly. It is exactly the pair of primitive equations in `Symbol.field_interpolation`, with branch indices $0,1$ respectively. Uniqueness proves the proposition.
 
 As a check at augmentation, the Hecke equation at $0$ and $1/3$ gives $\Theta_0(1)=\Theta_1(1)=-2s(0)$. The signs at levels zero and one are both negative, so $F^+(0)=F^-(0)=2s(0)$. This matches [Pollack–Rubin (12)](https://arxiv.org/pdf/math/0509604#page=14) for $p=3$ in the least-period convention. Since $s(0)=0$ on this curve, this check alone cannot detect a common scaling error.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Recheck the arithmetic inputs and all four Lean modules.
+# Recheck the arithmetic inputs and the five manuscript modules.
 set -eu
 cd "$(dirname "$0")/../.."
 gp=${1:-gp}
@@ -13,4 +13,11 @@ sh research/signed/hessepair/check.sh "$gp"
 sh research/signed/earlylayers/check.sh "$gp"
 sh research/signed/rank97/check.sh "$gp"
 sh research/signed/sha97/check.sh "$gp" "${2:-}"
-sh research/cyclotomic/interpolationformal/check.sh
+python3 -B research/manuscript/check.py
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+python3 -B research/manuscript/proofs/review.py > "$tmp"
+diff -u research/manuscript/proofs/replay.txt "$tmp"
+cat "$tmp"
+sh research/manuscript/normalization/check.sh "$gp"
+sh research/manuscript/lean/check.sh

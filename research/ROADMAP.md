@@ -6,6 +6,10 @@
 
 The [operator investigation](arithmetic/operator-bridge.md) connects programs B and D. Its [two-suffix theorem](arithmetic/projective-blocks.md) can be reviewed independently of the centered-word proof.
 
+## Chapters 13B–C · Cyclotomic carries and signed reconstruction
+
+The [theorem section](../output/pdf/13bc.pdf) and [manuscript](manuscript/chapter-13.md) distinguish precision with exact augmentation from precision after reduction. The [finite Lean theorem](manuscript/lean/README.md) uses exact primitive identities on just one parity. The [period comparison](manuscript/normalization/README.md) and [independent proof review](manuscript/proofs/README.md) record the arithmetic inputs and scope.
+
 ## Chapter 14 · Signed vanishing and higher cancellation
 
 [14.9.6](signed/nonvanish/README.md) gives unbounded finite degrees in both signs at rank two outside the original CM family. [14.6](signed/sha97/README.md) determines the cubic 3-primary Sha for Hesse twists 91 and 97. The [manuscript](manuscript/README.md) connects the signed Selmer bounds, the [two-section comparison](signed/hessepair/README.md) and [Lean interpolation](cyclotomic/interpolationformal/README.md).

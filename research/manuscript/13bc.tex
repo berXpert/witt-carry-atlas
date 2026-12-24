@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs,microtype,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=27mm]{geometry}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,bookmarks=false]{hyperref}
+\pagestyle{empty}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[2]{{\sffamily\bfseries\small\color{accent}#1\par}\vspace{3pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{v_3}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sg}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\Lambda}
+\newcommand{\sm}[1]{\textsf{\small #1}}
+\begin{document}
+\head{13B \quad EXTRACTION}{Cyclotomic carries and signed reconstruction}
+A finite row of modular symbols determines a power series only up to a cyclotomic modulus. If all coefficients below a given degree vanish, how many digits of the next coefficient does the row determine? We give an exact extraction rule, prove its optimal uniform precision and identify the two series determined by a ternary trace law. One primitive value per positive level suffices. For a single coefficient, a finite set of values gives a certificate at prescribed precision. We illustrate the distinction on the rank-two curve $E_{34}$.
+
+\lead{Notation.} Set $\A=\Z_3[[T]]$, $Y=1+T$ and $v=\ord$, with $v(3)=1$ and $v(0)=+\infty$. For $i\ge1$ put
+\[
+ \phi_i=\Phi_{3^i}(Y)=1+Y^{3^{i-1}}+Y^{2\cdot3^{i-1}},
+ \qquad e_i=2\cdot3^{i-1}.
+\]
+Take a nonempty finite set $I$ of positive indices. Write $D=\prod_{i\in I}\phi_i$, $m=|I|$, $d=D(0)=3^m$ and $e=\min_{i\in I}e_i$. A trit of input precision means one digit in base three. A series $R$ represents the class $R+D\A$.
+
+\lead{Theorem 13B.1 (the attainable coefficient).} Fix an integer $r\ge0$. Write $R_j=[T^j]R$, $d_i=[T^i]D$. Starting with an empty prefix, form
+\begin{equation}
+ b_j=R_j-\sum_{i=1}^{j}d_i q_{j-i},\qquad
+ q_j=b_j/d\quad(0\le j<r). \tag{1}
+\end{equation}
+Stop at the first nonintegral division. Success is equivalent to the existence of $F\in R+D\A$ divisible by $T^r$. On success compute $b_r$ by the same subtraction and stop \emph{before} division. The attainable values of $[T^r]F$ are exactly $b_r+d\Z_3$.
+
+\begin{proof}
+Write $F=R-Dq$. Its coefficients below $r$ vanish precisely when (1) holds there. Multiplication by $d$ is injective, so the prefix is forced. Extend it by zeros to obtain one lift. Varying $q_r$ changes the next coefficient by every multiple of $d$ without affecting that prefix. This proves both directions, including $r=0$.
+\end{proof}
+
+\lead{Theorem 13B.2 (sharp input precision).} The least uniform precisions on coefficients through degree $r$ are as follows.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+Task & Input trits\\\midrule
+Return $b_r\bmod 3^m$ on successful inputs & $m+\fl{r/e}$\\
+Decide success alone for $r>0$ & $m+\fl{(r-1)/e}$\\
+Decide success alone for $r=0$ & $0$\\\bottomrule
+\end{tabular*}
+\end{center}
+For the joint task of testing success and returning the residue on success, it suffices to know $R_i$ to $m+\fl{(r-i)/e}$ trits for each $0\le i\le r$. The bound concerns arbitrary integral representatives. A row with known augmentation carries additional information, as Corollary 13B.3 makes precise.
+
+\newpage
+\head{13B \quad PRECISION}{Why the smallest layer sets the cost}
+\lead{Proof of Theorem 13B.2.} Work temporarily over $\Q_3$. Write
+\[
+ U=D/d=\sum_{i\ge0}u_iT^i,\qquad
+ Z=U^{-1}=\sum_{j\ge0}z_jT^j.
+\]
+Each factor $\phi_i$ reduces to $T^{e_i}$ modulo three. In $\phi_i/3$ the constant term is one, the top coefficient is $1/3$, and the other coefficients are integral. Give a nonzero monomial $cT^j$ weight $e\,v(c)+j$. Weights add under multiplication. Only the constant terms and the top term of the unique smallest factor have weight zero. Hence
+\[
+ e\,v(u_i)+i\ge0,\qquad u_0=1,\qquad 3u_e\equiv1\pmod3,
+\]
+with strict inequality outside $i=0,e$. The recurrence $z_j=-\sum_{i=1}^j u_i z_{j-i}$ for $j>0$ now gives
+\begin{equation}
+ v(z_j)\ge-\fl{j/e},\qquad 3^h z_{he}\equiv(-1)^h\pmod3\quad(h\ge0). \tag{2}
+\end{equation}
+Indeed $z_0=1$ and at $j=he>0$ only $i=e$ can retain weight zero. All terms of positive weight at that degree vanish after multiplication by $3^h$ and reduction modulo three.
+
+The quotient over $\Q_3$ is $R/D=ZR/d$. Thus success means $[T^j]ZR\in d\Z_3$ for $j<r$. At the first undecided index $j$ the convolution gives $[T^j]ZR=b_j$, since all earlier quotient entries equal those in (1). If an error $E_i$ in $R_i$ has valuation at least $m+\fl{(r-i)/e}$, (2) puts every $[T^j]ZE$ for $j\le r$ in $d\Z_3$. The weighted and uniform upper bounds follow. Stop at $r-1$ to test success alone.
+
+\lead{Sharpness.} Write $r=he+j$ with $0\le j<e$. Compare zero with $R=3^{m+h-1}T^j$. Before degree $r$ every coefficient of $ZR$ is divisible by $d$. At $r$ it is $(-1)^h3^{m-1}$ modulo $d$. Both inputs succeed and agree at one trit less than the uniform bound. They return different residues. Applying this example at $r-1$ instead gives a failed last division when testing success through the prefix of length $r$.\hfill$\square$
+
+\lead{Corollary 13B.3 (retained augmentation).} Suppose the class is given modulo $TD$, $P(0)=0$ and $r\ge1$. For lifts in $P+TD\A$, divide by $T$ and apply Theorem 13B.2 to $P/T$ at $r-1$. The least uniform precision on the remaining coefficients for successful inputs is $m+\fl{(r-1)/e}$. Multiplying the sharpness witnesses by $T$ proves necessity on this domain. A smaller collection of arithmetic rows need not attain this worst case. The saving is one trit exactly at positive multiples of $e$.
+
+\lead{Individual coefficients.} The weighted bound for the joint task is also optimal one coordinate at a time. Fix $i\le r$, take $h=\fl{(r-i)/e}$ and perturb zero only by $3^{m+h-1}T^i$. The first nonzero residue in the product with $Z$ occurs at $i+he$. If this is below $r$ the success flag changes. If it equals $r$ the residue changes. The first alternative is unavailable when success is promised. Thus one must specify the task before claiming a necessary precision for an individual entry.
+
+\newpage
+\head{13C \quad RECONSTRUCTION}{From trace to two integral series}
+Set $\omega_n=Y^{3^n}-1=TB_nD_n$ for $n\ge0$. In $D_n$ take the factors $\phi_i$ with $1\le i\le n$ and $i\equiv n\bmod2$. In $B_n$ take the remaining factors. Empty products are one. Put $\eps_n=(-1)^{\fl{n/2}+1}$, and let $\sg(n)$ be $+$ for odd $n$ and $-$ for even $n$.
+
+\lead{Theorem 13C.1 (trace and reconstruction).} For rows $\Theta_n\in\A$ the trace law
+\begin{equation}
+ \Theta_{n+2}+\phi_{n+1}\Theta_n\equiv0\pmod{\omega_{n+1}}\qquad(n\ge0) \tag{3}
+\end{equation}
+is equivalent to the existence of a unique pair $F^+,F^-\in\A$ satisfying
+\begin{equation}
+ \Theta_n\equiv\eps_n B_n F^{\sg(n)}\pmod{\omega_n}\qquad(n\ge0). \tag{4}
+\end{equation}
+On each parity the integral quotients $P_n=\eps_n\Theta_n/B_n$ converge coefficientwise to the corresponding series, with $F^{\sg(n)}\equiv P_n\bmod TD_n$.
+
+\begin{proof}
+Since $B_0=B_1=1$, induction using $B_{n+2}=B_n\phi_{n+1}$ and $\omega_{n+1}=TB_{n+2}D_n$ gives $B_n\mid\Theta_n$. Cancel $B_{n+2}$ in (3) and use $\eps_{n+2}=-\eps_n$ to obtain
+\[
+ P_{n+2}-P_n\in TD_n\A.
+\]
+These congruences persist along the branch because $D_n\mid D_{n+2}$. Altering $\Theta_n$ by a multiple of $\omega_n$ changes $P_n$ by a multiple of $TD_n$.
+
+Each $\phi_i$ belongs to $(3,T)$. A multiple of a product of $k$ such factors has degree-$j$ coefficient divisible by $3^{\max(0,k-j)}$. The quotients on each branch are therefore Cauchy in every coefficient. Completeness gives an integral limit. For fixed $n$, the series
+\[
+ V_j=(P_{n+2j}-P_n)/(TD_n),\qquad j\ge0,
+\]
+are also Cauchy coefficientwise, since $V_{j+1}-V_j$ is divisible by $D_{n+2j}/D_n$, a product of $j$ factors. Passing to the limit in $P_{n+2j}=P_n+TD_nV_j$ retains the whole congruence. Multiplication by $\eps_n B_n$ proves (4). The same coefficient bound forces uniqueness after cancellation of $B_n$.
+
+Conversely the representatives $\eps_n B_n F^{\sg(n)}$ satisfy (3) with zero left side. Changes by multiples of $\omega_{n+2}$ and $\phi_{n+1}\omega_n$ preserve (3), proving the assertion for every lift.
+\end{proof}
+
+In particular $F^-(0)=P_0(0)$ and $F^+(0)=P_1(0)$. A single congruence modulo $D_n$ alone would retain these constants only modulo $3^{\ceil{n/2}}$.
+
+\lead{Why trace matters.} If $\Theta_1=\phi_1$ and all other rows are zero, every positive-level primitive value is zero. But (3) at $n=1$ would require $\omega_2\mid\phi_2\phi_1$, impossible at $T=0$. Thus primitive interpolation alone does not reconstruct arbitrary rows.
+
+\newpage
+\head{13C \quad PRIMITIVE VALUES}{What a finite set of characters determines}
+Let $S$ be a complete Hausdorff topological integral domain with a basis of open ideals at zero and a continuous unital map $\Z_3\to S$. To divide, use a continuous embedding into a Hausdorff topological field $K$. For example take the integers in a complete extension of $\Q_3$ and its fraction field. At each required level $n>0$ choose $\zeta_n\in S$ of order $3^n$, independently, and set $t_n=\zeta_n-1$.
+
+\lead{Lemma 13C.2 (evaluation kernel).} For $H\in\A$, evaluation at $t_n$ converges in $S$ and $H(t_n)=0$ precisely when $\phi_n\mid H$ in $\A$.
+
+\begin{proof}
+Modulo three, $t_n^{3^n}=0$. Each open ideal contains some $3^k$ by continuity, so evaluation reduces to a finite sum there. Completeness and separation give a homomorphism. Exact order gives $\phi_n(t_n)=0$ and $t_n\ne0$.
+
+If $H(t_n)=0$, the constant term of $H$ cannot be a unit, since otherwise $H$ would be invertible. Write $H(0)=3u_0$. Then $H=\phi_nu_0+TH_1$ with $H_1(t_n)=0$ by cancellation. Repetition gives $H=\phi_n\sum_{j\ge0}u_jT^j$ by agreement in each degree. The reverse implication follows by evaluation.
+\end{proof}
+
+\lead{Theorem 13C.3 (primitive interpolation).} Assume (3). The pair (4) is uniquely specified by the identities in $K$
+\begin{equation}
+ F^{\sg(n)}(t_n)=\eps_n\Theta_n(t_n)/B_n(t_n)\qquad(n>0). \tag{5}
+\end{equation}
+For one sign, suppose a candidate $F\in\A$ satisfies (5) on that branch only through level $n$. Then $D_n\mid F-P_n$. In particular if $T^r\mid F$ and $m=\ceil{n/2}$, set $e=2$ on plus and $e=6$ on minus. Take any $P\equiv P_n\bmod D_n$ and any $R\in\A$ satisfying
+\[
+ v([T^i](R-P))\ge m+\fl{(r-i)/e}\qquad(0\le i\le r).
+\]
+Then (1) on $R$ at $D_n$ succeeds and returns $[T^r]F\bmod3^m$.
+
+\begin{proof}
+Every factor of $B_n$ has smaller index, hence $B_n(t_n)\ne0$. Equation (4) gives (5). Conversely, (5) and the lemma yield $\phi_n\mid F-P_n$. Join the factors by induction. By trace, $D_{n-2}\mid F-P_n$ if the previous step holds. Write $F-P_n=\phi_n U$. Since $D_{n-2}\mid Y^{3^{n-1}}-1$, we have $\phi_n\equiv3\bmod D_{n-2}$. Thus $D_{n-2}\mid3U$. If $3U=D_{n-2}V$, reduction modulo three forces $3\mid V$, since $\overline D_{n-2}$ is a nonzero monomial. Cancelling three gives $D_{n-2}\mid U$. The first positive level of either parity has only one factor. This proves the finite assertion without a Chinese remainder assumption. Apply 13B for extraction. For all levels, uniqueness follows from the coefficient bound in 13C.1 applied to the growing $D_n$.
+\end{proof}
+
+\lead{Two limits on the conclusion.} The precision bound is on the representative, with the field identities exact. Even exact finite data leave the series undetermined beyond the cutoff. For instance $T\phi_1\phi_3$ and zero give identical plus rows through level three. Conversely, for uniqueness alone an unbounded subsequence of levels of each parity suffices. By the lemma the difference on each branch reduces modulo three to a multiple of arbitrarily high powers of $T$. Divide it by three and repeat, using saturation of each factor as above.
+\newpage
+\head{13C \quad ARITHMETIC INPUT}{From the Hecke relation to the signed values}
+\lead{Proposition 13C.4.} Suppose $f:\Z[1/3]\to\Z_3$ is periodic of period one and
+\[
+ \sum_{u=0}^{2} f((x+u)/3)=-f(3x).
+\]
+Put $a_{n,j}=f(4^j/3^{n+1})$ and $\Theta_n=\sum_{0\le j<3^n}a_{n,j}Y^j$. Then (3) holds, and the numerator in (5) before the sign is $\sum_j a_{n,j}\zeta_n^j$.
+
+\begin{proof}
+Successive cubing gives $4^{3^k}\equiv1+3^{k+1}\bmod 3^{k+2}$ from $4=1+3$. Put $M=3^{n+1}$ and $x=4^i/3^{n+2}$, $0\le i<M$. The three arguments on the left equal $4^{i+uM}/3^{n+3}$ modulo one because $4^i\equiv1\bmod3$. The right side is $-a_{n,i\bmod 3^n}$. Folding the upper row modulo $Y^M-1$ repeats the negative lower row three times, giving $-\phi_{n+1}\Theta_n$. Evaluation sends $Y$ to $\zeta_n$.
+\end{proof}
+
+\lead{Analytic convention.} Let $E/\Q$ have good reduction with $a_3=0$, and let $\Omega$ be the least positive real period of a minimal differential. For its normalized newform $g$ take
+\[
+ s(x)=\Omega^{-1}\operatorname{Re}\left(2\pi i\int_{i\infty}^x g(z)\,dz\right),
+ \qquad f(x)=2s(x).
+\]
+Integrating the weight-two equation $3g(3z)+\frac13\sum_{u=0}^2g((z+u)/3)=0$ from infinity gives the required relation. Periodicity follows from the Fourier expansion. We require integrality at three on the ternary cusps. Extension by zero off $\Z[1/3]$ preserves both equations on $\Q$. Evenness pairs the residues $\pm4^j$ modulo $b=3^{n+1}$. For the even primitive character $\chi(4)=\zeta_n$, summing the Fourier primitive against $\chi$ gives
+\[
+ \Theta_n(t_n)=\tau(\chi)L(E,\bar\chi,1)/\Omega,\qquad
+ \tau(\chi)=\sum_{a\bmod b}\chi(a)e^{2\pi ia/b}.
+\]
+Indeed the character sum of the $j$th Fourier exponential is $\bar\chi(j)\tau(\chi)$. Apply this at positive height and take the cusp limit. Evenness identifies the complex primitive sum with its real-symbol sum. Transport the resulting algebraic identity to the chosen $3$-adic embedding. The Gauss sum is at conductor $b$, whereas the order is $3^n$.
+
+\lead{Checking the signs.} Use Pollack's splitting [1, Thm.~5.6] rescaled to $\Omega$, with $\alpha^2=-3$. In $L_\alpha=F^+\log^++\alpha F^-\log^-$ the logarithms are $\frac13\prod_i(\phi_i/3)$ on even and odd positive indices respectively. At $t_n$ only the logarithm of sign $\sg(n)$ survives, with value $B_n(t_n)/3^{1+\fl{n/2}}$. The primitive value of $L_\alpha$ is $\alpha^{-(n+1)}\Theta_n(t_n)$ [1, \S\S2.2--2.3]. For odd $n=2k+1$ division gives $(-1)^{k+1}/B_n(t_n)$ times the row. For even $n=2k$ the extra divisor $\alpha$ gives exactly the same factor. This recovers (5) with signs $-,+,+,-$ at levels one through four.
+
+\lead{Constant terms.} At $0$ and $1/3$ the Hecke relation gives $\Theta_0(0)=\Theta_1(0)=-2s(0)$. Hence $F^+(0)=F^-(0)=2s(0)$. On $y^2=x^3-x$ the least-period ratio $s(0)=1/4$ [2] makes this a check of absolute scale even when the curve of interest has central value zero.
+
+\newpage
+\head{13C \quad APPLICATION}{The two representatives on \(\boldsymbol{E_{34}}\)}
+Take $E_{34}:y^2=x^3-1156x$, with $\omega=dx/(2y)$ and generator $4$. The curve has four points over $\F_3$, hence $a_3=0$. The three real roots give two real components. Pollack's positive period [1, \S5.2.1] is $2\Omega$ here. For the same orientation and trivial tame character, $F^\pm=2L^\pm_{3,\mathrm{Pollack}}$. This period change is independent of pairing $\pm4^j$.
+
+\lead{Lower zeros.} The exact modular-symbol computation [2] gives $s(0)=0$ and $2s(1/9)=16$. The Hecke law at $0,1/3$ gives $\Theta_0(0)=\Theta_1(0)=0$ in the $T$ coordinate. For conductor $N=18496\equiv1\bmod9$ the Fricke involution gives $s(a/b)=-w_Ns(k/b)$ for $k\equiv-(Na)^{-1}\bmod b$. Indeed choose $Ab-Nka=1$ and compose the matrix with rows $(A,a),(Nk,b)$ with the Fricke involution. It sends the path $k/b\to\infty$ to $\infty\to a/b$. The value at $1/9$ and evenness force $-w_N=1$. Thus $a_{n,j}=a_{n,h-j}$ with indices modulo $3^n$ and $4^h\equiv\pm N^{-1}\bmod b$. Summing weighted indices gives $2\Theta_n'(0)\equiv h\Theta_n(0)=0\bmod3^n$. Since $B_n(0)=3^{\fl{n/2}}$, both limits vanish through degree one.
+
+\lead{Layer three.} Here $D_3=\phi_1\phi_3=9+90T+651T^2+O(T^3)$. The two rows below represent the same class modulo $D_3$. Only the first retains the augmentation in (4).
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrcc@{}}
+\toprule
+Representative & $[T^0]$ & $[T]$ & $[T^2]$ & $(q_0,q_1)$ & $b_2\bmod9$\\\midrule
+$P_3$ & 0 & 54 & 668 & $(0,6)$ & 2\\
+$R=P_3-2D_3$ & $-18$ & $-126$ & $-634$ & $(-2,6)$ & 2\\\bottomrule
+\end{tabular*}
+\end{center}
+Both subtractions give $b_2=128$. Reading the reduced representative directly gives $-634\equiv5\bmod9$. The sharp uniform budgets for these two input domains are two and three trits, respectively. Through levels seven and eight the extracted quadratic coefficients are $(47,69)\bmod81$ [2], so each order is exactly two.
+
+\lead{Scope.} Lean covers 13B.1--2, trace reconstruction, the evaluation kernel and finite extraction from exact field identities for symbols on $\Q$ satisfying both laws. Retained augmentation, coordinatewise sharpness and sparse uniqueness are paper refinements. The curve's modular symbols, periods and lower zeros are separate arithmetic arguments. Extraction does not determine a BSD scalar.
+
+\small
+\textbf{References}\par
+[1] R. Pollack, \href{https://math.bu.edu/people/rpollack/Papers/On_the_padic_Lfunction_of_a_modular_form_at_a_ss_prime.pdf}{On the $p$-adic $L$-function of a modular form at a supersingular prime}, \emph{Duke Math. J.} 118 (2003), 523--558. See especially pp.~529--531 and 541--543.\par
+[2] Witt Carry Atlas, \href{https://github.com/berXpert/witt-carry-atlas/tree/9fba8c5a6219760303123c3d2a2ce391f744de02/research/cyclotomic/vela}{Exact signed coefficients for $E_{34}$ at 3}, \S\S2--4, archived rows and Manin-symbol computation. See also the \href{https://github.com/berXpert/witt-carry-atlas/tree/main/research/manuscript}{proof review, normalization appendix and Lean audit}.
+\end{document}

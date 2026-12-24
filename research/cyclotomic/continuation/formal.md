@@ -2,6 +2,8 @@
 
 Astra Lean · `codex/lean-13-plan` · fetched base `94c075254c095688cd3ea72c743ee67e5414c99a`
 
+**13B–C manuscript audit.** [Finite primitive interpolation](../../manuscript/lean/README.md) combines weighted precision with exact character values on one parity. The [period comparison](../../manuscript/normalization/README.md) and [additional sharpness arguments](../../manuscript/proofs/README.md) are outside Lean. See the [theorem section](../../../output/pdf/13bc.pdf) for the combined result.
+
 **Signed reconstruction.** [Quotient.lean](../quotientformal/README.md) proves integral divisibility, compatibility and coefficientwise convergence from the trace relation. [Interpolation.lean](../interpolationformal/README.md) now derives trace from the two symbol laws and proves the equivalence with field-valued primitive interpolation. The specific analytic formulas remain external.
 
 **13.24 update.** [Sharp.lean](../sharpformal/README.md) proves that $m+\lfloor r/e\rfloor$ trits are necessary and sufficient for extraction on successful inputs for nonempty products of distinct layers. Testing success alone needs $m+\lfloor(r-1)/e\rfloor$ for $r>0$ and zero for $r=0$.

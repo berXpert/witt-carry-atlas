@@ -2,7 +2,7 @@
 
 [Contents](README.md) · [Chapter 13](chapter-13.md) · [Chapter 14](chapter-14.md) · [Tables](tables.md)
 
-The source revision for the original evidence is `9fba8c5a6219760303123c3d2a2ce391f744de02`, the fetched base of `codex/vela-13bc`. This edition merges the earlier draft `56f43d5` with the arithmetic manuscript on main. The [claim register at that revision](https://github.com/berXpert/witt-carry-atlas/blob/9fba8c5a6219760303123c3d2a2ce391f744de02/research/CONJECTURES.md) gives each statement's status. The [handoff](../HANDOFF.md) records individual branches and reviews. Later results should be dated and assigned new claims before this snapshot is advanced.
+The source revision for the original evidence is `9fba8c5a6219760303123c3d2a2ce391f744de02`, the fetched base of `codex/vela-13bc`. This edition merges the earlier draft `56f43d5` with the arithmetic manuscript on main. New claims C13.92–95 belong to this edition. See the [current claim register](../CONJECTURES.md) for their evidence. The [earlier register](https://github.com/berXpert/witt-carry-atlas/blob/9fba8c5a6219760303123c3d2a2ce391f744de02/research/CONJECTURES.md) records the preceding 150 claims. The [handoff](../HANDOFF.md) records individual branches and reviews. Later results should be dated and assigned new claims before this snapshot is advanced.
 
 ## Statement index
 
@@ -14,6 +14,10 @@ Each range assigns a group of claims to its main discussion or supporting append
 | 13B, 13D | C13.81–82 | [Universal.lean](../cyclotomic/universalformal/README.md) covers attainable residues, inversion, determinant and pivot tests on supplied inputs. |
 | 13B | C13.87 | [Sharp.lean](../cyclotomic/sharpformal/README.md) gives the least **uniform** precision. The weighted schedule is sufficient. |
 | 13C | C13.88 | [Quotient.lean](../cyclotomic/quotientformal/README.md) proves `signed_pair_iff`. [Arithmetic input](../cyclotomic/vela/README.md) stays separate. |
+| 13C | C13.90–91 | [Primitive evaluation and reconstruction](../cyclotomic/interpolationformal/README.md). Exact roots, continuous maps and Hecke law required. |
+| 13C | C13.92 | [Finite extraction in Lean](lean/README.md). The budget applies to the representative, assuming exact character identities. |
+| 13B–C | C13.93, C13.95 | [Independent proof review](proofs/README.md). The augmented budget, joint coordinate bounds and sparse uniqueness are written arguments. |
+| 13C | C13.94 | [Period derivation and Fourier intervals](normalization/README.md). The interval checks reuse the arithmetic grid. |
 | 13D–E | C13.5–8 | [Coordinate conversion](../cyclotomic/normalization/README.md), [heights](../cyclotomic/heights/README.md), [derivatives](../cyclotomic/regulators/README.md) and [finite determinant](../cyclotomic/cancellation/Determinant.lean). |
 | 13D, Appendix A | C13.79–80, C13.83–86, C13.89 | [Controls](../cyclotomic/rankcontrols/README.md), [six further tests](../cyclotomic/universal/README.md), [88 lattices](../cyclotomic/twistatlas/README.md) and [six triples](../cyclotomic/atlasextension/README.md). Vector precision is ten trits. |
 | 13E | C13.9–14 | [Projective deduction and perturbations](../cyclotomic/precision/README.md), [descent](../cyclotomic/selmer/README.md), [basis](../cyclotomic/scalar/README.md). Exact unit open. |
@@ -35,7 +39,6 @@ Each range assigns a group of claims to its main discussion or supporting append
 | 14D, Appendix C | C14.45–48 | [Transport](../signed/selmertransport/README.md), [early layers](../signed/earlylayers/README.md), [finite set theorem](../signed/generaltransport/README.md) and degree 730. Check local conditions in each application. |
 | 14D | C14.49–50 | [Independent 2-descent and analytic argument](../signed/rank97/README.md). Finiteness by layer leaves higher exponents open. |
 | 14E | C14.51–53 | [Single-curve bound, family and finite witness](../signed/fixedrank/README.md), [prime lemma](../signed/fixedrank/primes.md). The weak Fitting step uses surjectivity. |
-| 13C | C13.90–91 | [Primitive evaluation and reconstruction](../cyclotomic/interpolationformal/README.md). Exact roots, continuous maps and Hecke law required. |
 | 14E | C14.55–58 | [Theorem A and signed Selmer comparison](README.md#3-fixed-rank-and-a-second-proof-via-signed-selmer-groups), [seven prime pairs](../signed/hessepair/README.md). The separate prime-pair infinitude claim is conditional. |
 | 14D | C14.59 | [Cubic specialization](../signed/sha97/README.md). The full group calculation uses the stated lattice input. |
 
@@ -56,9 +59,23 @@ for part in cyclotomic/twistatlas cyclotomic/atlasextension signed/earlylayers s
 done
 ~~~
 
-**Draft check record.** The quick check, manuscript script and five short source checks above passed in the manuscript worktree with Python 3.13.9 and PARI/GP 2.19.1. The full regenerations and Lean audits are inherited evidence from the source revision and were not rerun for this draft.
+## Verification of 13B–C
 
-For regeneration and formal checks use [CHECKS.md](../../CHECKS.md). The [latest combined driver](../signed/fixedrank/cycle.sh) includes both local blocks and 72 standalone axiom reports across three modules. Its `--full` option also regenerates analytic inputs and certifies the degree-nine class number. The historical [Lean inventory](../cyclotomic/continuation/formal.md) distinguishes earlier standalone implications from the library audit. Repeated calls to PARI share a backend. The [Manin-symbol cross-check](../cyclotomic/atlasextension/README.md#cubic-extraction-and-factorial-loss) shares normalization conventions with PARI.
+The integrated replay is `sh research/manuscript/check.sh "$(command -v gp)" --full` with the [pinned dependencies](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). This includes earlier arithmetic inputs, the independent [precision and row review](proofs/README.md), the [Fourier enclosure check](normalization/README.md) and the [five-module audit](lean/README.md). The replay passed on the integrated sources, including regeneration of the two cubic values. The archived [rank bounds](../signed/rank97/README.md) enter this driver as inputs. To regenerate them use the separate [prior cycle](../signed/fixedrank/cycle.sh) with `--full`.
+
+| Check | Scope in this edition |
+|---|---|
+| Precision | 58,621 coefficient tests over 31 nonempty products of levels 1–5 through degree 60. The proof establishes the unrestricted statement. |
+| Modular symbols | Regenerated all 9,840 archived entries through layer eight with [Manin symbols](../cyclotomic/vela/README.md#replay). Independent Fourier intervals cover the first 1,092 entries through layer six. They use the Manin rational grid and PARI Fourier coefficients. |
+| Comparisons | Repository quick checks, both short atlas drivers and all 94 archived vector comparisons passed. The ten-trit moment computations were not regenerated in this review. |
+| Formal coverage | 115 named axiom reports including four new results in [Prefix.lean](lean/Prefix.lean). The separate declaration scan covers 347 declarations including 277 theorem declarations and generated auxiliaries. |
+| External inputs | Curve-specific modularity, choice of periods, analytic interpolation, the lower zeros and the verification of the rational grid are arithmetic inputs. The new weighted necessity, augmentation saving and sparse uniqueness arguments are on paper. |
+
+The [historical Lean inventory](../cyclotomic/continuation/formal.md) covers earlier certificates outside these five modules. The main Atlas library has a [separate audit](../../lean/STATUS.md#verification). For this review a fresh `lake build` using the pinned dependency cache completed 2,419 jobs. The 2,055 names printed by `lake env lean Audit.lean` matched the commands in order. Only `propext`, `Classical.choice` and `Quot.sound` occurred.
+
+## Typesetting
+
+The [six-page section](../../output/pdf/13bc.pdf) uses [13bc.tex](13bc.tex) for mathematics and [typeset.py](typeset.py) for running heads, pagination and bookmarks. From the root run `python3 research/manuscript/typeset.py` with pdfLaTeX (TeX Live 2025 including newtx), ReportLab 4.4.10 and pypdf 6.21.4. The builder checks the six page breaks and rejects overfull boxes. All six pages were rendered with Poppler and inspected. The reader-facing [Markdown version](chapter-13.md) includes links to the evidence for each result.
 
 ## Appendices to complete
 

@@ -2,7 +2,7 @@
 
 **Witt Carry Atlas · Chapters 13–14 · Working manuscript**
 
-[Chapter 13](chapter-13.md) · [Chapter 14](chapter-14.md) · [Claim map and replay](evidence.md) · [Numerical tables](tables.md)
+[13B–C theorem section (PDF)](../../output/pdf/13bc.pdf) · [Chapter 13](chapter-13.md) · [Chapter 14](chapter-14.md) · [Claim map and replay](evidence.md) · [Numerical tables](tables.md)
 
 ## Abstract
 
@@ -10,7 +10,7 @@ We recover a signed coefficient by exact division of its cyclotomic representati
 
 In the cyclotomic $\mathbf Z_3$-extension of $\mathbf Q$, both signed analytic first unit degrees can be arbitrarily large simultaneously among elliptic curves of rational rank two. We combine a construction by two-isogeny descent with a contribution to each residual signed Selmer group from split multiplicative reduction. A modular-symbol argument detects a unit on both branches. For two other curves, comparing the cubic specialization with a norm kernel determines the full 3-primary Tate–Shafarevich group over the first layer. We separate the arithmetic arguments from a formal result identifying the signed pair by convergent character values.
 
-This draft gives the statements, connecting arguments and proof locations. The [claim register](../CONJECTURES.md) tracks their different kinds of evidence. The mathematical proofs still need external review.
+This draft gives the statements, connecting arguments and proof locations. The [claim register](../CONJECTURES.md) tracks their different kinds of evidence. The arithmetic proofs still need external mathematical review.
 
 ## Reading order
 
@@ -28,7 +28,9 @@ Letters mark manuscript sections. Decimal numbers in the [research roadmap](../R
 
 ## 1. Periods, rows and interpolation
 
-Use the positive real generator of the Néron period lattice, paired real symbols $S=2s$, generator 4, $Y=1+T$ and the [Atlas convention](../cyclotomic/vela/README.md#which-series). Layer $n$ has degree $3^n$, primitive characters have conductor $3^{n+1}$ for $n>0$, and $+$ denotes the odd positive layers. In comparisons label the trace condition by the layers it admits. For example Atlas $+$ corresponds to Kobayashi minus.
+[Sections 13B–C](chapter-13.md#13b-extraction-and-sharp-precision) give the proofs. The [independent review](proofs/README.md) distinguishes precision with and without exact augmentation. The [period calculation](normalization/README.md) fixes both factors of two on $E_{34}$, and the [Lean audit](lean/README.md) includes a finite extraction theorem for one sign.
+
+Use the positive real generator of the Néron period lattice, paired real symbols $S=2s$, generator 4, $Y=1+T$ and the [Atlas convention](../cyclotomic/vela/README.md#which-series). Layer $n$ has degree $3^n$, primitive characters have conductor $3^{n+1}$ for $n>0$, and $+$ denotes the odd positive layers. In comparisons label the trace condition by the layers it admits. Atlas $+$ admits odd positive levels. For the sign on the local point condition, check the [trace convention](../signed/unbounded/README.md#proof--local-blocks-and-descent) separately.
 
 There is a small domain issue when using [the Lean theorem](../cyclotomic/interpolationformal/README.md) with [the period proof](../signed/nonvanish/README.md). The latter proves integrality at three on $\mathbf Z[1/3]$. Define the input on $\mathbf Q$ by retaining $S$ on that subgroup and setting it to zero elsewhere. Translation by one, $x\mapsto3x$ and all $x\mapsto(x+i)/3$ preserve membership **and** nonmembership. Consequently the extension is periodic and satisfies the integrated $T_3=0$ identity everywhere. The extension changes no row.
 
@@ -77,7 +79,7 @@ The [stable rank and residual calculation](../signed/rank97/README.md) supplies 
 
 | Statement | Claim IDs | Remaining audit before submission |
 |---|---|---|
-| Reconstruction, precision and primitive evaluation | C13.87–88, C13.90–91 | Match curve periods and the analytic sign convention to the hypotheses of the four Lean modules. |
+| Reconstruction, precision and primitive evaluation | C13.81, C13.87–88, C13.90–95 | The [five-module audit](lean/README.md) and [arithmetic comparison](normalization/README.md) cover different inputs. A curve-specific Lean instantiation remains open. |
 | Theorem A | C14.51–52, C14.55–57 | Review the scaled prime correlations, descent and two Selmer comparisons independently. Compare fixed-rank results in the literature before asserting novelty. |
 | Hesse sections | C14.58 | Review the absolute-symbol transfer assumptions separately from the seven GP examples. |
 | Theorem B | C14.45–46, C14.49–50, C14.59 | Check the six localizations, support of the dual obstruction and period lattice independently. |
@@ -85,4 +87,4 @@ The [stable rank and residual calculation](../signed/rank97/README.md) supplies 
 
 ### Reproduction
 
-Run `sh research/manuscript/check.sh "$(command -v gp)" --full` from the repository root with [these dependencies](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). This regenerates the cubic specialization data and compares 111 Lean axiom reports. It uses the existing stable-rank interval data. To regenerate those earlier inputs as well use [the prior full cycle](../../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction). See [the handoff](../HANDOFF.md) for bases and branch heads.
+Run `sh research/manuscript/check.sh "$(command -v gp)" --full` from the repository root with [these dependencies](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). This regenerates the cubic specialization data and checks 115 Lean axiom reports and all 347 declarations of the five manuscript modules. It uses the existing stable-rank interval data. To regenerate those earlier inputs as well use [the prior full cycle](../../CHECKS.md#sections-14915-rank-three-twists-and-signed-reconstruction). See [the handoff](../HANDOFF.md) for bases and branch heads.

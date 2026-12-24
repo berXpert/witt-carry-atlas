@@ -33,13 +33,13 @@ def check_index():
                 covered.extend(f"C{chapter}.{n}" for n in range(int(start), int(end or start) + 1))
     register = (HERE.parent / "CONJECTURES.md").read_text()
     ids = re.findall(r"^\| (C(?:13|14)\.\d+) \|", register, re.M)
-    frozen = {f"C{ch}.{n}" for ch, last in [(13, 91), (14, 59)] for n in range(1, last+1)}
+    frozen = {f"C{ch}.{n}" for ch, last in [(13, 95), (14, 59)] for n in range(1, last+1)}
     assert set(ids) >= frozen and Counter(covered) == Counter(frozen), "Check statement index"
-    for doc in HERE.glob("*.md"):
+    for doc in HERE.rglob("*.md"):
         for link in re.findall(r"\]\(((?:\.\.?/|https?://)[^)]+|[\w.-]+\.md(?:#[^)]+)?)\)", doc.read_text()):
             if "://" not in link:
                 path, _, anchor = link.partition("#")
-                target = HERE / path
+                target = doc.parent / path
                 assert target.is_file(), (doc, link)
                 if anchor:
                     headings = re.findall(r"^#+ (.*)$", target.read_text(), re.M)
@@ -174,4 +174,4 @@ if __name__ == "__main__":
     else:
         check_index()
         assert generated == (HERE / "tables.md").read_text(), "Review --print against tables.md"
-        print("150 claims mapped. Local file links, 94 vector comparisons and manuscript tables checked.")
+        print("154 claims mapped. Local file links, 94 vector comparisons and manuscript tables checked.")
