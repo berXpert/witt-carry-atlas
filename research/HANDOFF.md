@@ -4,6 +4,18 @@
 
 Bernardino sets the direction. Vela maintains the cross-program notes and the structural derivation. Astra Researcher has a separate investigation under `research/frobenius/astra/` on a separate branch or worktree. The [Astra Lean assignment](../LEAN-PLAN.md#assignment-for-astra-lean) is complete through 12.4. Chapter 11 remains a separate research program.
 
+## 13B–C · Sharp extraction and primitive interpolation
+
+The coordinator and three parallel reviewers started from fetched `9fba8c5a6219760303123c3d2a2ce391f744de02`. On `codex/vela-13bc`, merge `01c44f0` combined the earlier manuscript `56f43d5` with the fixed-rank manuscript, retaining the signed Selmer argument and cubic specialization.
+
+| Assignment | Branch and head | Result |
+|---|---|---|
+| Astra Researcher | `codex/astra-13bc-proof` · `2c8a9fc` | [Independent derivations and counterexamples](manuscript/proofs/README.md), 58,621 precision cases and 9,840 archived entries. |
+| Vela Researcher | `codex/vela-13bc-period` · `814ee4c` | [Period, signs and Fourier enclosures](manuscript/normalization/README.md) through positive layer six, with a rank-zero control. |
+| Astra Lean | `codex/lean-13bc-audit` · `62b3e5e` | [Finite single-sign extraction](manuscript/lean/README.md), 115 axiom reports and 347 kernel declarations. |
+
+The [theorem section](../output/pdf/13bc.pdf) and [Markdown chapter](manuscript/chapter-13.md) distinguish exact character identities from the weighted precision on representatives. The [combined replay](manuscript/evidence.md#verification-of-13bc) passed, including the new arithmetic and formal audits. The core library audit checked 2,055 declarations separately. Claims C13.92–95 record the formal result, research refinements and normalization. Curve-specific analytic inputs remain outside Lean. The new results do not settle the common unit.
+
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
 All four assignments started at fetched `ac7180f19f032c77b6f7b92916e32b6fa40b685b`. Vela reviewed the three parallel heads and merged them into `codex/vela-signed-six`.

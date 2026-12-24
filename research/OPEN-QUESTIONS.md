@@ -6,7 +6,7 @@
 
 1. Review the [fixed-rank theorem](manuscript/README.md) independently. Can the excess over the forced split shift be bounded on an explicit sequence? The [two Hesse sections](signed/hessepair/README.md) give exact degrees but simultaneous prime values for unbounded shifts remain conjectural. Unboundedness in the original CM twist family is separate.
 2. Extend the [cubic norm calculation](signed/sha97/README.md) to the next layer. Determine the exponents on the two four-dimensional residual Sha groups. Check the cubic calculation independently by pairing or descent.
-3. Instantiate the [formal interpolation theorem](cyclotomic/interpolationformal/README.md) for a specific curve, including the maps, roots and normalized analytic character formula. Continue the [manuscript audit](manuscript/README.md#5-proof-and-review-inventory).
+3. The [finite Lean theorem](manuscript/lean/README.md) assumes the symbol laws and exact field values. Formalize the [curve-specific normalization](manuscript/normalization/README.md) for $E_{34}$, including the maps and primitive roots. Extend the [independent review](manuscript/proofs/README.md) to the retained-augmentation and sharp coordinate bounds in Lean.
 4. Return to integral Hilbert-measure inversion, the cubic rank on 4895 and the unresolved orbit on 273547.
 
 ## Earlier targets after 14.9.1–5 and the rank-three comparisons

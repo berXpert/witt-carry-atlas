@@ -12,7 +12,7 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 Run `sh research/manuscript/check.sh "$(command -v gp)" --full` with PARI/GP 2.19.1, Python 3.10+ with `python-flint==0.9.0` and [Lean 4.30.0 with pinned Mathlib](research/cyclotomic/interpolationformal/README.md#replay). Use `FLINT_PYTHON` for the Python executable with FLINT and `LEAN_PROJECT` for an absolute populated Lean project if separate. Allow a 1024M GP stack.
 
-This [manuscript replay](research/manuscript/README.md) checks the prime-triple examples, 320 Hecke cases and two cusp pairs, seven Hesse specializations, early dimensions, stable-rank certificates, [cubic values](research/signed/sha97/README.md) and four Lean modules with 111 axiom reports. Omitting `--full` reuses the two cubic Fourier records. Both modes use the earlier rank data, which the previous full cycle below regenerates. The sieve, Iwasawa and global duality proofs require mathematical review.
+This [manuscript replay](research/manuscript/README.md) checks the prime-triple examples, 320 Hecke cases and two cusp pairs, seven Hesse specializations, early dimensions, stable-rank certificates, [cubic values](research/signed/sha97/README.md) and the [13B–C checks](research/manuscript/evidence.md#verification-of-13bc). The latter replay 58,621 precision cases, 1,092 paired symbols by direct Fourier expansion and the five Lean modules with 115 named axiom reports plus 347 declaration checks. Omitting `--full` reuses the two cubic Fourier records. Both modes use the earlier rank data, which the previous full cycle below regenerates. The sieve, Iwasawa and global duality proofs require mathematical review.
 
 ## Sections 14.9.1–5, rank-three twists and signed reconstruction
 
