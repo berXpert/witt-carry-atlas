@@ -16,6 +16,20 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.26 · [Finite map and written proof](chapter16/tree/README.md).
+  Tie status predicted in 2,520/2,520 branch tests, failure classification
+  in 2,494. Eight roots give at least 8·2^k repeated failures at length
+  13+2k with gap 12·3^k. Direct traversal through k=2.
+- C16.27 · [Unit forks](chapter16/forks/README.md). Under the specified
+  conditions a repeated fast-sign block triples depth and preserves
+  the signed gap. Research proof.
+- C16.28 · [Finite models](chapter16/language/README.md). The observed
+  first-failure language under 122 needs 32 states through 13. Behavior
+  beyond the cutoff is not uniquely determined.
+- C16.29 · [Lean](chapter16/first/README.md). Conditional first occurrence
+  and exact skipped-child identity. Formal propagation of the local
+  predictions and seed certificates remain open.
+
 - C16.22 · [Research proof](chapter16/horizon/README.md). From 12211111
   or 12221121 there is a specified first failure at every positive
   odd horizon. Direct checks through 13 generations. No unrestricted
