@@ -1,5 +1,20 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle five · The 122 and 211 prefixes
+
+Base `fd070d9cba0c95cb8950c2cf7cf15c49816150ad`. [Replay](../../CHECKS.md#cycle-five)
+
+- [16.15 · Ancestry](ancestry/README.md) finds all 65 reversal failures
+  through twelve digits inside these two subtrees. One leading zero restores
+  symmetry in every tested exceptional pair. A coefficient difference
+  precedes the first order difference.
+- [16.16 · Amplification](origins/README.md) follows two substitutions
+  through length seventeen. These change the previous last digit.
+- [16.17 · Formal transport](transport/README.md) verifies the actual
+  Witt transition under two local bounds, with their propagation still open.
+- [16.18 · Offset recovery](offset/README.md) shows why even a full
+  offset histogram can lose the pairing at length nine.
+
 ## Cycle four · The return of the four-degree gap
 
 Base `56840a0d11f89fe912ec392505dcf83515701afa`. [Reproduction](../../CHECKS.md#cycle-four)
