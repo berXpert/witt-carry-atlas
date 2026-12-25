@@ -6,6 +6,21 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twelve base `19e7c42d4f425049374bca011b7c5780928e7fcc`. Frozen panel
+`vela-16-panel` at `d1517b61197d2f7895810752e8c951e501056e28`.
+[Results](chapter16/panel/results.txt) preserve both abstentions.
+[Replay](../CHECKS.md#cycle-twelve) includes independent direct orders,
+a retrospective retry and the two cost experiments.
+
+- `codex/astra-16-deep` · `4d969fec6834b6023f6b7eedda467751db9dbcb2`
+- `codex/astra-16-zero` · `ebf0e11d758acb641100119f23b3c526ce75a904`
+- `codex/lean-16-sign` · `fdaeadb46b47fd389d283f927559a16097934c4a`
+
+Next test [C16.47](chapter16/cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs).
+The pilot cube slots are bounded for the current sizes. Use residual
+ghost arithmetic or suitably wider slots before extending the generator.
+Keep output coding and geometry fixed in each comparison.
+
 Cycle eleven base `5729b70248c4d470b10b837ca3eef96d3420d136`.
 [Arithmetic across states](chapter16/states/README.md) compares sparse
 and wide profiles and checks all 42 earlier length-23 gap predictions.

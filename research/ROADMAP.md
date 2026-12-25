@@ -4,6 +4,15 @@
 
 ## Chapter 16
 
+**Current plan · [Five original experiments](chapter16/README.md#the-five-original-experiments).**
+Cycle twelve completed the mixed-prefix forecast, zero reset analysis,
+sign theorem and deep-case classification. The next priority is
+[reconstruction across cuts](chapter16/cost/README.md). Test C16.47
+at seven digits, then return to independence and distributed outputs.
+Use the [chapter roadmap](chapter16/README.md#roadmap) for milestones.
+
+### Previous cycle plans
+
 Cycle eleven · [Across states](chapter16/states/README.md) settles the
 seven length-23 groups. Next formalize the odd-length sign recurrence
 and determine when zeros preserve or reset it. Characterize the eight
