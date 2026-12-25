@@ -1,5 +1,18 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle eight · Mapping the arithmetic tree
+
+Base `ee735141dfa70ceaed268503de61fa23048390ff`. [Replay and explorer build](../../CHECKS.md#cycle-eight)
+
+- [16.27 · Branch map](tree/README.md) scores 2,520 continuations.
+  Eight misses reveal a binary subtree with a tripling gap.
+- [16.28 · Unit forks](forks/README.md) proves conservation along
+  selected all-unit paths even as the depth triples.
+- [16.29 · Paired subtrees](language/README.md) pairs 46 of 47 first
+  failures and gives two minimal finite covers through 13.
+- [16.30 · Lean first occurrence](first/README.md) proves an exact
+  skipped-child identity and the conditional horizon theorem.
+
 ## Cycle seven · How far ahead?
 
 Base `94dd9270a0558b475373962fcfa8e431b7ed8221`. [Replay](../../CHECKS.md#cycle-seven)

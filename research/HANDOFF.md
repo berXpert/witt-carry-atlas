@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle eight base `ee735141dfa70ceaed268503de61fa23048390ff`. [Tree](chapter16/tree/README.md)
+forecast `2d0daf4a71f670214159645384ee7da6f43199e5`, binary follow-up
+`3ebca3e2d167451375436c0b2bc7461c7f9b2096`.
+
+- `codex/astra-16-forks` · `6cecef59e03df513851c251d84ab59f3dc9a6984`
+- `codex/astra-16-language` · `16000b2eed1210ac7b7373189a4dc745314a138d`
+- `codex/lean-16-first` · `928e6c2eef441a2cc8f990b2b3a5e5195623b285`
+
+Keep the two-step map after a failure separate from the finite
+automata for first failures. The latter score only their 57 candidates.
+The 32 binary tests concern repeated failures. Resolve the strict
+threshold 3m=7d next and investigate the paired false alarms.
+
 Cycle seven base `94dd9270a0558b475373962fcfa8e431b7ed8221`. [Horizon](chapter16/horizon/README.md)
 forecasts at `3ac65f8ff6a516cca56dea5f714bf053ae3e60b2` and
 `3cdc6d109b167a6757e5d2ee223b70fabc13a51a` matched through length 21.

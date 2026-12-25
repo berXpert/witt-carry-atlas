@@ -10,6 +10,41 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle eight
+
+Use the cycle-six atlas1 through atlas13 files in $CENSUS, C++17,
+GMP and Python 3.10+ with assertions enabled.
+
+```sh
+D=research/chapter16
+B="$D/tree"
+T=$(mktemp -d)
+c++ -O3 -std=c++17 "$D/origins/samples.cpp" -lgmp -o "$T/samples"
+python3 "$B/branches.py" > "$T/predictions.txt"
+cp "$B/predictions.sha256" "$T/"
+(cd "$T" && sha256sum -c predictions.sha256)
+python3 "$B/collect.py" "$T/samples" > "$T/measurements"
+python3 "$B/score.py" "$T/measurements" > "$T/results"
+diff -u "$B/results.txt" "$T/results"
+python3 "$B/binary.py" "$CENSUS" > "$T/binary"
+diff -u "$B/binary17.txt" "$T/binary"
+python3 "$B/binary.py" "$CENSUS" "$T/samples"
+python3 "$B/build.py" "$CENSUS" "$T/measurements" "$T/Witt-Branch-Atlas.html"
+python3 "$D/language/check.py" "$CENSUS"
+python3 "$D/language/cover.py"
+python3 "$B/compare.py" "$T/samples" > "$T/tested"
+diff -u "$B/tested.txt" "$T/tested"
+python3 "$D/forks/symbolic.py"
+c++ -O3 -std=c++17 "$D/horizon/path.cpp" -lgmp -o "$T/path"
+python3 "$D/forks/direct.py" "$T/path"
+(cd lean && lake build WittCarryAtlas.First16.Horizon)
+```
+
+See [First16](research/chapter16/first/README.md) for nine axiom
+checks. The [branch experiments](research/chapter16/tree/README.md)
+and [unit fork](research/chapter16/forks/README.md) are separate
+from this conditional Lean result.
+
 ### Cycle seven
 
 Use Python 3.10+, C++17, GMP and assertions. The path replay at 21

@@ -4,6 +4,11 @@
 
 ## Chapter 16
 
+Cycle eight · [Tree map](chapter16/tree/README.md). Derive the
+transition at 3m=7d and explain the nine simultaneous 0a and aa
+resets. Seek first failures outside both finite automata. Formalize
+the binary amplification argument and its window propagation.
+
 Cycle seven · [First occurrence](chapter16/horizon/README.md) is
 predictable at unbounded selected horizons. Next classify other
 prefixes that permit this choice. Study cancellation at m=7r, prove
