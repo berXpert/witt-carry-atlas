@@ -16,6 +16,26 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.53 · [Finite certificates](chapter16/central/README.md).
+  All 45 internal ternary cuts through length ten agree with C16.47.
+  At ten the left and right certificates have determinants 2 and 1.
+- C16.54 · [Lean](chapter16/propagate/README.md). The two adjacent
+  rank hypotheses imply all interior equalities at a given length
+  over any prime. The general input hypotheses remain open.
+- C16.55 · [One-half conjecture](chapter16/central/limit.md). In
+  the unit-spaced line model the ratio of numeric to full costs
+  tends to one half for ternary words. Open. A written proof gives
+  a necessary and sufficient central rank growth condition and a
+  strict upper bound below half for every length from ten onward.
+- C16.56 · [Research proof](chapter16/independence14/README.md).
+  After M scheduled high-degree pivots the rank at cut j is the
+  smaller of M and the number of prefix words. Includes arbitrary
+  row restrictions and a determinant formula.
+- C16.57 · [Other primes](chapter16/primes/README.md). The all-prime
+  equality fails at binary length three, cut two. Binary second and
+  last interior ranks attain the bound from length four by research
+  arguments with certificates. Quinary equality checked through five.
+
 - C16.48 · [Lean](chapter16/probeslean/README.md). The numeric upper
   bound and exact output rank hold over every prime field.
 - C16.49 · [Finite verification](chapter16/high/README.md). C16.47
@@ -51,7 +71,7 @@ Keep a mathematical statement separate from the evidence for it. Independent con
   Failure ranks are finite measurements through 13.
 - C16.47 · [Conjecture](chapter16/cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs).
   The numeric reconstruction tensor saturates the triangular rank
-  bound at every internal cut. See C16.48–52 above for current evidence.
+  bound at every internal cut. See C16.48–57 above for current evidence.
 
 - C16.38 · [Research proof](chapter16/states/README.md). At odd lengths
   without zeros, subtracting even-position signs from the first sign

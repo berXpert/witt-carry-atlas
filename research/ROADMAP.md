@@ -5,12 +5,12 @@
 ## Chapter 16
 
 **Current plan · [Five original experiments](chapter16/README.md#the-five-original-experiments).**
-Cycle thirteen establishes the reconstruction upper bound in Lean,
-checks the conjecture through nine digits and reduces the general
-question to [two central cuts](chapter16/middle/reduction.md). Next
-return to full-response independence and a second prime. Keep a
-bounded reconstruction task on propagation and central minors.
-Then investigate distributed outputs on a common layout.
+Cycle fourteen formalizes propagation and separates [exact central
+rank](chapter16/central/README.md) from [asymptotic cost](chapter16/central/limit.md).
+Next move selected readings to two sites. Define the output tensor,
+then match a lower bound to a construction or report their gap.
+Keep a smaller parallel task on the scalar rank criterion, using
+the synthetic control as a stress test.
 See the [chapter roadmap](chapter16/README.md#roadmap).
 
 ### Previous cycle plans
