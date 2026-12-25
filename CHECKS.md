@@ -10,6 +10,30 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle four
+
+```sh
+D=research/chapter16
+T=$(mktemp -d)
+python3 "$D/transfer/check.py" > "$T/transfer"
+diff -u "$D/transfer/results.txt" "$T/transfer"
+python3 "$D/transfer/paths.py" > "$T/paths"
+diff -u "$D/transfer/paths.txt" "$T/paths"
+python3 "$D/transfer/tree.py" > "$T/tree"
+diff -u "$D/transfer/tree.txt" "$T/tree"
+python3 "$D/families/check.py"
+python3 "$D/six/check.py" > "$T/sets"
+c++ -O3 -std=c++17 "$D/six/hot.cpp" -o "$T/hot"
+"$T/hot" < "$T/sets"
+(cd lean && lake build WittCarryAtlas.Nonlinear.Squares WittCarryAtlas.Transfer.Gap && lake env lean Audit16Transfer.lean)
+```
+
+The optional `python3 research/chapter16/transfer/expand.py` requires
+SymPy. The path script accepts 4 for a longer check through length 17.
+The six-digit C++ search can take several minutes. The thirteen targeted Lean
+axiom checks used only subsets of propext, Classical.choice and Quot.sound.
+The transport theorems in Lean assume the recurrences.
+
 ### Cycle three
 
 ```sh

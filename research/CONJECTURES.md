@@ -16,6 +16,19 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.12 · [Restricted block tree](chapter16/transfer/README.md). Exactly one of the 2^k paired zero-sign paths preserves the initial nonzero gap. A reset erases it for all later blocks of this type. The abstract offset calculation is Lean verified.
+- C16.13 · [Six-digit replay](chapter16/six/README.md). The unrestricted minima lie in 5–70 numeric and 4–21 histogram degrees.
+
+- C16.9 · [Research proof with seed certificates](chapter16/transfer/README.md).
+  For the designated zero-sign returns the quantity 4d−m is invariant.
+  The arithmetic consequence is Lean verified under the recurrences.
+- C16.10 · [Finite check](chapter16/families/README.md). Of 36 paired
+  two-digit tie returns on the nine exceptional pairs, 16 preserve the
+  signed gap and 20 show zero discrepancy.
+- C16.11 · [Lean reduction](chapter16/nonlinear/README.md). The ternary
+  independence argument now requires leading terms for extensions 0 and 1
+  of nonlinear exponent prefixes only. Full independence remains open in Lean.
+
 - C16.5 · Lean checks [the degree schedule, conditional reduction and subfamilies](chapter16/formal/README.md).
   The universal theorem remains a research proof.
 - C16.6 · Observation. [Digit negation](chapter16/symmetry/README.md)
