@@ -21,10 +21,10 @@ operations](cost/README.md) determine what has to be shared.
 
 | Question | Current evidence | What remains |
 |---|---|---|
-| 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. Numeric replay through seven ternary digits. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
+| 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 36 internal cuts through length nine](high/README.md). [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Resolve the [two central ranks](middle/reduction.md). Compare alternative optimal reading sets and erasure protection. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
 | 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | Analyze distributed outputs and controlled approximation. Exact rank alone does not settle either. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
@@ -34,21 +34,53 @@ allowed maps and positions.
 
 ## Roadmap
 
-1. **Next cycle · Tensor foundations (1, 4).** Continue the [formal reduction](nonlinear/README.md)
-   for full-response independence. Compare a second prime. As a bounded
-   companion task, formalize the [propagation argument](middle/reduction.md)
-   and test a central minor at length ten. Keep the two independence
-   problems separate.
-2. **Then · Geometry (5).** Move a subset of the readings to a second
-   output site. Derive a cut lower bound and exhibit a construction
-   on the same layout. State the gap before considering approximation.
-3. **Return to cancellation (3) with a cost question.** Freeze mixed
+1. **Next cycle · Geometry (5).** Move selected readings to two
+   output sites. Define the output factors and allowed maps before
+   comparing bounds with a construction. Preserve the common input
+   set. State the gap before considering approximation.
+2. **Companion question · Reconstruction (2, 4).** Seek a large
+   scalar minor in one late reading. Target the [growth condition](central/limit.md)
+   even if exact saturation fails. Compare against the synthetic
+   triangular control and track any binary exceptions separately.
+3. **Tensor foundations (1).** Formalize the [high-degree determinant](independence14/README.md)
+   alongside the ongoing independence proof.
+4. **Return to cancellation (3) with a cost question.** Freeze mixed
    continuations including zeros inside the forecast suffix. Compare
    abstentions against added coefficient width and boundary rank.
    Extend the family catalogue when it tests a stated bound.
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle fourteen · Is half the cost inevitable?
+
+Base `e5074cf83ce1ec52b608ad8c166fa1b21f1eb0be` · [Replay](../../CHECKS.md#cycle-fourteen)
+
+**The two ten-digit ranks are certified. The universal equalities
+and the limiting ratio remain open.** In the unit-spaced line model
+with ternary inputs, reconstruction costs 49.63% of the full response
+at length ten. It stays strictly below half for every greater length
+by a written proof that only needs the upper bound and full-response
+independence. Convergence to half needs a separate lower bound.
+
+- [16.53 · Central minors](central/README.md). Among 59,049 words,
+  the central ranks are 81 and 127. A single reading gives the
+  left rank. A finite difference isolates 121 additional dimensions
+  on the right. All 45 internal cuts through ten digits agree.
+- [16.54 · Lean propagation](propagate/README.md). Over any prime,
+  adjacent rank hypotheses imply the complete internal rank profile.
+  This is a conditional theorem on the actual Chapter 15 readings.
+- [16.55 · One-half criterion](central/limit.md). The limit is
+  equivalent to central rank growing as $3^{n/2-o(n)}$ in the ternary
+  case. It suffices to find this rate in one reading per length.
+  The final reading alone can lose a dimension, as at length seven.
+- [16.56 · Full responses](independence14/README.md). A power lemma,
+  nested determinants and a recursive rank formula establish how
+  consecutive high coefficients separate inputs. Sparse reconstruction
+  uses a different selection.
+- [16.57 · Other primes](primes/README.md). At binary length three
+  the second rank is three instead of four, even with bijectivity.
+  Quinary cuts through five digits attain their bounds.
 
 ## Cycle thirteen · How close are we to C16.47?
 

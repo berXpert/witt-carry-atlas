@@ -10,6 +10,37 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle fourteen
+
+From the repository root use Bash, Python 3.10+, g++ and GMP with
+assertions enabled. The length-ten table can take several minutes.
+The nine jobs split on the first two digits. Concatenate them in
+lexicographic order.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Propagate16.Adjacent)
+python3 "$D/independence14/check.py"
+g++ -std=c++17 -O3 "$D/primes/rows.cpp" -lgmpxx -lgmp -o "$T/prime"
+python3 "$D/primes/check.py" "$T/prime" | diff -u "$D/primes/results.txt" -
+python3 "$D/primes/early.py"
+python3 "$D/primes/dense.py"
+python3 "$D/central/control.py"
+g++ -std=c++17 -O3 "$D/high/high.cpp" -lgmp -o "$T/high"
+for n in {3..9}; do "$T/high" "$n" > "$T/table$n"; done
+printf '%s\n' {0,1,2}{0,1,2} | xargs -P9 -n1 sh -c '"$1/high" 10 "$2" > "$1/part$2"' _ "$T"
+cat "$T"/part{0,1,2}{0,1,2} > "$T/table10"
+python3 "$D/central/central.py" "$T"/table{3..10} | diff -u "$D/central/witnesses.txt" -
+```
+
+The four Propagate16 modules compiled in order Left, Keys, Right,
+Adjacent. All eleven public theorem axiom checks gave only propext,
+Classical.choice and Quot.sound. The [central certificates](research/chapter16/central/README.md)
+are finite checks. The [cost criterion](research/chapter16/central/limit.md)
+is a written proof.
+
 ### Cycle thirteen
 
 Python 3.10+, g++ with GMP and OpenMP, assertions enabled.

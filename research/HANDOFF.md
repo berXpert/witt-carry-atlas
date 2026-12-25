@@ -6,6 +6,21 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle fourteen base `e5074cf83ce1ec52b608ad8c166fa1b21f1eb0be`.
+[Tests](../CHECKS.md#cycle-fourteen) · [Central minors](chapter16/central/README.md)
+· [One-half criterion](chapter16/central/limit.md).
+
+- `codex/astra-16-audit` · `0b904d5f69e91be943dfac91d689114b01680c22`
+- `codex/astra-16-primes` · `766c89ac983e15e0ab447f4bf0b233faf7157be5`
+- `codex/lean-16-propagate` · `fbbf4b047f7eb598c8e11a16774353257f2d545a`
+
+The [Lean implication](chapter16/propagate/README.md) still needs
+both input ranks. For the limit, look for one large scalar minor
+per length. The synthetic control rules out a proof using just the
+known edges and the dense monomial. The binary exception is specific
+to the stronger cross-prime claim. Keep the next geometry experiment
+on the same word set and change only the output layout.
+
 Cycle thirteen base `c5ba70c949d64b9b77615aaee9f0797552495f88`. [Rank status](chapter16/README.md)
 and [replays](../CHECKS.md#cycle-thirteen).
 
