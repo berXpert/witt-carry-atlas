@@ -24,8 +24,8 @@ operations](cost/README.md) determine what has to be shared.
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Two-site layouts](layout/README.md) are solved in several cases. Extend to other geometries and controlled approximation. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary erasure costs](../chapter15/sixbit/README.md) now connect redundancy and location. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Extend to other geometries and controlled approximation. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,21 +34,50 @@ allowed maps and positions.
 
 ## Roadmap
 
-1. **Next cycle · Cancellation and cost (3, 5).** Freeze a panel with
-   zeros inside the suffix. Relate the additional coefficients needed
-   to decide a failure to cut ranks. Keep abstentions in the score.
-2. **Companion question · Reconstruction (2, 4).** Bound the defect
-   of the [last-reading square](late/README.md). Determine how much
-   the [placement result](layout/placement.md) survives when a central
-   cut misses its ceiling. Look for an obstruction at length seven.
-3. **Tensor foundations (1).** Formalize the [high-degree determinant](independence14/README.md)
-   and the early placement argument.
-4. **Geometry (5).** Test whether a prefix assignment minimizes cost
-   at fixed opposite endpoints for every group size. Compare
-   nonuniform distances before moving beyond the line.
+1. **Next cycle · Shared redundancy (4, 5).** Test whether the
+   [six-bit central cost](../chapter15/sixbit/README.md#does-redundancy-cost-wire-length)
+   survives at seven and eight bits. Compare schedules with the same
+   deletion guarantee and different locations. Seek a proof using
+   the two final-bit flips and a prefix parity check.
+2. **Cancellation (3).** Freeze a forecast including off-tie midpoints.
+   Report recall and false alerts on new roots. Test whether a low-order
+   observation detects returns before measuring the final delays.
+3. **Foundations (1, 2).** Formalize the high-degree determinant and
+   the mixed-side rank argument. Test the early-addition criterion at
+   new lengths without assuming a bounded square defect.
+4. **Geometry (5).** Characterize optimal fixed endpoints with unequal
+   distances. Keep exact wire costs separate from reading counts.
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle sixteen · A lost dimension and a broken mirror
+
+Base `9ba1df1e5dd67edb4dfbbe8657cbc589c80c825d` · [Replay](../../CHECKS.md#cycle-sixteen)
+
+**The four first failures detect the missing dimension.** At cut three
+the last scalar reading has one relation on 27 prefixes. The failure
+flag breaks it. So does moving that flag to any of the other three
+zero-free mirror pairs. The zero-free matrix itself has full row rank.
+The two phenomena coincide in length, but the controls give no evidence
+that reversal failure is necessary for the loss.
+
+- [16.63 · Matched controls](link/README.md) compare actual failures,
+  omitted suffixes and reassigned labels.
+- [16.64 · Distributed readings](three/README.md) close the missing
+  lower bound. Every partition into augmented blocks costs at least
+  log₂(58,320) on the unit line. Three distinct sites attain it.
+- [16.65 · Scalar repair](defect/README.md) gives an affine criterion.
+  Adding the second reading to the last reaches all 44 internal rank
+  ceilings at lengths three through ten.
+- [16.66 · Zeros and returns](zerocost/README.md) find 24 failures
+  at length twelve, all with zeros. A frozen forecast found 4 of 17
+  returns with no false alerts on 162 continuations.
+- [16.67 · Lean](earlysite/README.md) proves the two-block cut
+  comparisons over every prime field.
+- [16.68 · Binary erasures](../chapter15/sixbit/README.md#does-redundancy-cost-wire-length)
+  compare 21 optimal codes, 189 deletion cases and the six pivots.
+  All share one optimal central profile. Endpoint costs vary.
 
 ## Cycle fifteen · Does distributing the readings help?
 

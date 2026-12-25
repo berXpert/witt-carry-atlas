@@ -10,6 +10,40 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle sixteen
+
+Use the cycle-six census directory as CENSUS and the cycle-fifteen
+directory U containing table14-3 through table14-10. Use Bash, Python
+3.10+ with NumPy and assertions enabled, GNU C++17, GMP and OpenMP.
+Run from the repository root. The full binary enumeration can take
+several minutes. The two eight-set exclusions can run independently.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+(cd lean && lake build WittCarryAtlas.EarlySite16.Caps)
+python3 "$D/link/check.py" "$U/table14-7" "$CENSUS/atlas7" | diff -u "$D/link/results.txt" -
+for d in defect three; do
+  python3 "$D/$d/check.py" "$U/table14-" | diff -u "$D/$d/results.txt" -
+done
+python3 "$D/zerocost/census.py" "$CENSUS" | diff -u "$D/zerocost/costs.txt" -
+(cd "$D/zerocost" && sha256sum -c forecast.sha256 &&
+ python3 freeze.py | diff -u forecast-20261225.txt - &&
+ python3 score.py | diff -u scores.txt - &&
+ python3 measure.py | diff -u orders.txt -)
+B=$(mktemp -d)
+cp -R research/chapter15/sixbit "$B/"
+(cd "$B/sixbit" && python3 geometry.py | diff -u geometry.txt - &&
+ sh exclude/check.sh && sh run.sh)
+```
+
+Cycle sixteen replay matched both eight-set exclusions and the first
+package's complete nine-set certificate. The second package's supplied
+nine-set list matched after sorting. Its nine-set search was not rerun.
+The two packages verified their respective schedules. The repository
+retains one full census implementation, both eight-set exclusions and
+one set of schedules. The formal proofs cover the two-block cut bounds.
+
 ### Cycle fifteen
 
 Use Python 3.10+, NumPy and the lexicographic digit tables generated

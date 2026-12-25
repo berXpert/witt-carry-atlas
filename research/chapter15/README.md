@@ -110,6 +110,13 @@ repeat after 128 levels. Use the [alternative offsets](binaryreview/audit.txt)
 for a 64-step lookup starting at level 52. Each table has its own
 [lookup rule](binaryreview/README.md#auditing-the-costs-and-offsets).
 
+**C15.14 · [Unrestricted binary erasures](sixbit/README.md).**
+The six-bit minimum is nine with 21 optimal sets, versus ten retaining
+all pivots. Two final-bit readings also protect the prefix through
+their parity. Periodic schedules and the exceptional level 11 give
+$q_*(2,m)\le2m-3$ for every $m\ge6$. The exact minimum at seven
+bits remains open. See also the [location comparison](sixbit/README.md#does-redundancy-cost-wire-length).
+
 ## Further directions
 
 | Direction | Decision before committing a new cycle |

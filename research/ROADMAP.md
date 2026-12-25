@@ -4,13 +4,10 @@
 
 ## Chapter 16
 
-**Current plan · [Five original experiments](chapter16/README.md#the-five-original-experiments).**
-Cycle fifteen compares [two output locations](chapter16/layout/README.md)
-using recoverable readings. The next cycle returns to cancellation
-with a cost question. Freeze continuations containing zeros, measure
-precision and boundary ranks, and preserve abstentions. The companion
-proof target is the [scalar square](chapter16/late/README.md).
-See the [chapter roadmap](chapter16/README.md#roadmap).
+**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle sixteen closes the
+[seven-digit layout gap](chapter16/three/README.md). Next measure the
+cost of protecting longer binary words at fixed and free sites. Test
+off-tie forecast returns separately from the reconstruction problem.
 
 ### Previous cycle plans
 
@@ -82,6 +79,8 @@ The exact wire argument leaves arithmetic approximation open.
 | 15.3 · Astra Researcher | [Strict Cartier separation](chapter15/review/cartier.md) on the eligible two-run domain | Recover the placement or find a joint collision beyond $k=10$. |
 
 **Cycle three · [15.4, bounds review](chapter15/boundsreview/review.md).**
+The [unrestricted construction](chapter15/sixbit/README.md) gives
+nine at six bits (exact) and at most $2m-3$ for every $m\ge6$.
 The [six-bit construction](chapter15/boundsreview/README.md) gives
 $2m-2$ binary readings for $m\ge4$ and $2m-3$ on selected levels.
 The [C15.13 review](chapter15/binaryreview/README.md) confirms both bounds

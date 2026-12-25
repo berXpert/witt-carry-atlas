@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle sixteen base `9ba1df1e5dd67edb4dfbbe8657cbc589c80c825d`.
+[Results](chapter16/README.md#cycle-sixteen--a-lost-dimension-and-a-broken-mirror) · [Replay](../CHECKS.md#cycle-sixteen).
+
+- `codex/astra-16-defect` · `44d960f5a29555b58ce984a3129169f2dce36d87`
+- `codex/astra-16-zerocost` · `99f66244fb0ecf5d3681f0d34de081255ebd31b8`
+- `codex/lean-16-earlysite` · `b4727792eebd1eedb3fb0ea34420e14c5827d1fe`
+
+Preserve the original last reading when comparing symmetry. The
+recombined scalar is a control. Compare binary erasure schedules at
+fixed location before optimizing placement. The length-17 forecast
+misses are now training data. Hold out new roots.
+
+
 Cycle fifteen base `ae76a13c89fe4a5078f43c75cd9e37546a0192fa`.
 [Layouts](chapter16/layout/README.md) · [Replay](../CHECKS.md#cycle-fifteen).
 

@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.63 · [Failure flag](chapter16/link/README.md). The first four failures break the scalar relation, as do all zero-free mirror controls.
+- C16.64 · [Research proof with finite ranks](chapter16/three/README.md). Seven-digit augmented layouts have minimum log₂(58,320) over all partitions and sites.
+- C16.65 · [Early additions](chapter16/defect/README.md). Over odd primes two separately repairable central cuts admit a simultaneous repair with at most two early terms.
+- C16.66 · [Finite forecast](chapter16/zerocost/README.md). Four true alerts, 13 misses, no false alerts. Twelve misses pass through off-tie midpoints.
+- C16.67 · [Lean](chapter16/earlysite/README.md). Two-block placement comparisons, cut upper bounds and scalar lower bounds for every prime.
+- C16.68 · [Binary comparison](chapter15/sixbit/README.md#does-redundancy-cost-wire-length). All 211 tested augmented vectors minimize cost at site three.
+
+
 - C16.58 · [Exhaustive ten-digit layouts](chapter16/layout/README.md).
   Fifteen ordered augmented partitions achieve the global minimum at
   distinct integer sites. Each fixed group size has a unique best
@@ -239,6 +247,7 @@ checks. Only C15.1–2 are formalized in Lean.
 | C15.10 | For distinct probes and one known erasure, $q_*(2,5)=8$ and $q_*(3,4)=6$. | 🔵 [Exhaustive lower bounds and witnesses](chapter15/minima/README.md#two-exact-minima) using the cycle-one integral baseline |
 | C15.11 | In the first 72 variable ternary coefficients, protecting the first three digits costs five with pivots and four on the specified levels with replacement, five otherwise. Thus $q_D(3,m)\le2m-1$ for $m\ge3$ and $q_*(3,m)\le2m-2$ on those levels. | 🟢 [Finite-state proof](chapter15/minima/ternary.md) · [Direct ghost check](chapter15/boundsreview/review.md#finite-windows) · 🔵 [Return and exact searches](chapter15/minima/prefix_three.txt) |
 | C15.12 | A ternary five-digit seven-set surviving one known erasure would have at most two degrees above 484 and at most four balanced columns. | 🔵 [Two exhaustive restricted searches](chapter15/minima/five.md) · $7\le q_*(3,5)\le8$ |
+| C15.14 | $q_*(2,6)=9<10=q_D(2,6)$. Exactly 21 sets. For $m\ge6$ the unrestricted bound is $2m-3$. | 🔵 [Exhaustion, independent exclusions and periodic schedules](chapter15/sixbit/README.md) using the C15.13 return and tail lemmas |
 | C15.13 | For $m\ge4$, $q_D(2,m)\le 2m-2$. For $n=m+1\ge7$ on the specified levels, $q_D(2,m)\le 2m-3$. | 🟢 [Six-bit window proof](chapter15/boundsreview/README.md) · 🟣 [Independent implementation and review](chapter15/binaryreview/README.md) · 🔵 [247 witnesses](chapter15/boundsreview/windows.txt) and [alternate 64-step schedule](chapter15/binaryreview/audit.txt) |
 
 ## Current claims
