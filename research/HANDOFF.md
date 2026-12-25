@@ -6,6 +6,16 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Six-digit replay `9acbc3d1d74f04ff31f3294ffc46db659368fb58`.
+Cycle four starts at `56840a0d11f89fe912ec392505dcf83515701afa`.
+[Families](chapter16/families/README.md) `4c3ecf716c3be74907b103ec091cbcffd5b68cf0` and
+[nonlinear Lean work](chapter16/nonlinear/README.md) `a77e526b7e9c9951e09937d2d86b0e323de2af63`.
+The [transport proof](chapter16/transfer/README.md) uses two scalar defects
+together beyond their individual cutoffs. Check this step first in a
+formalization. The normalized delayed order tends to four, so a one-step
+estimate assuming m below 3d cannot justify iteration. The next
+independence targets are exponent vectors 20 and 21.
+
 Cycle three starts at `11f8d9a2551de60ef9da04c62a5df7d84e7db8a2`.
 [Lean](chapter16/formal/README.md) `b8b7f701f174d7f9592bbb9fd2432467082a814a`,
 [reversal](chapter16/symmetry/README.md) `a14fb3d7cb9fd93f97191235d13b142536c99e55` and

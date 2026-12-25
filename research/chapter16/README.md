@@ -1,5 +1,19 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle four · The return of the four-degree gap
+
+Base `56840a0d11f89fe912ec392505dcf83515701afa`. [Reproduction](../../CHECKS.md#cycle-four)
+
+- [16.11 · Transfer](transfer/README.md) gives a written proof of
+  conservation on alternating zero-sign blocks. The offsets 75 and 71
+  stay fixed as the two depths double. Their difference is four.
+- [16.12 · Families](families/README.md) finds absolute gaps 4, 10 and 15
+  and compares every extension of one to three digits on nine pairs.
+- [16.13 · Lean](nonlinear/README.md) reduces ternary independence to
+  nonlinear prefixes with terminal exponents zero or one.
+- [16.14 · Sparse recovery](six/README.md) studies all 6,561 possible
+  degrees at length six. The exact unrestricted minima remain open.
+
 ## Cycle three · Proof progress, symmetry and sparse recovery
 
 Base `11f8d9a2551de60ef9da04c62a5df7d84e7db8a2`. [Reproduction](../../CHECKS.md#cycle-three)

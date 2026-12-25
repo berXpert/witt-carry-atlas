@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle four · [Conserved offsets](chapter16/transfer/README.md) explain
+why the signed gaps 4, −4, 10 and −15 survive on selected paths.
+[Short extensions](chapter16/families/README.md) also exhibit erasure.
+[Lean](chapter16/nonlinear/README.md) eliminates trailing exponent twos.
+Determine which initial gaps can arise, and when another block preserves them.
+
 Cycle three · [Lean](chapter16/formal/README.md) reduces universal
 independence to the nonlinear leading terms. [Symmetry](chapter16/symmetry/README.md)
 fails again at nine. [All-word minima](chapter16/sparse/README.md)
