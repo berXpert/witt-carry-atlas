@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle nine · [Model comparison](chapter16/cover/README.md). Separate
+the three length-19 prefixes reaching the same six endings using early
+arithmetic data. Explain when the long gap equals three times the short
+gap. Certify individual Binary16 seeds and formalize the [boundary
+split](chapter16/unpaired/README.md).
+
 Cycle eight · [Tree map](chapter16/tree/README.md). Derive the
 transition at 3m=7d and explain the nine simultaneous 0a and aa
 resets. Seek first failures outside both finite automata. Formalize

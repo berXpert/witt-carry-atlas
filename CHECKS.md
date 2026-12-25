@@ -10,6 +10,48 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle nine
+
+Use Python 3.10+, g++ with GMP and assertions enabled. Set CENSUS to
+the cycle-six atlas1 through atlas13 directory. The three paired
+traversals are the expensive steps. Each uses at most seven workers.
+
+```sh
+D=research/chapter16
+C="$D/cover"
+T=$(mktemp -d)
+python3 "$D/unpaired/check.py" "$CENSUS" > "$T/unpaired"
+diff -u "$D/unpaired/results.txt" "$T/unpaired"
+python3 "$D/resets/check.py"
+python3 "$C/forecast.py" > "$T/list"
+diff -u "$C/frozen.txt" "$T/list"
+g++ -O3 -std=c++17 "$C/paths.cpp" -lgmp -o "$T/paths"
+python3 "$C/sample.py" "$T/paths" "$T/list" > "$T/rows"
+python3 "$C/score.py" "$T/rows" > "$T/results"
+diff -u "$C/results.txt" "$T/results"
+awk '$3=="first" {print $1}' "$T/results" > "$T/hits"
+g++ -O3 -std=c++17 -DCERT "$C/paths.cpp" -lgmp -o "$T/cert"
+python3 "$C/sample.py" "$T/cert" "$T/hits" > "$T/polys"
+python3 "$C/families.py" "$CENSUS" "$T/rows" "$T/polys" > "$T/families"
+diff -u "$C/familycheck.txt" "$T/families"
+awk '$2=="outside" {print $1}' "$T/families" > "$T/shortlist"
+g++ -O3 -std=c++17 "$C/short.cpp" -lgmp -o "$T/short"
+{ cat "$T/shortlist"; tr 12 21 < "$T/shortlist"; } | "$T/short" > "$T/s"
+diff -u "$C/short.txt" "$T/s"
+python3 "$C/shortcheck.py" "$CENSUS" "$T/rows" "$T/s"
+python3 "$C/transfer.py" > "$T/extra"
+diff -u "$C/extra19.txt" "$T/extra"
+g++ -O3 -std=c++17 "$C/deep.cpp" -lgmp -o "$T/deep"
+python3 "$C/sample.py" "$T/deep" "$T/extra" > "$T/deeprows"
+python3 "$C/check19.py" "$T/deeprows" > "$T/r19"
+diff -u "$C/checked19.txt" "$T/r19"
+(cd lean && lake build WittCarryAtlas.Binary16.Count)
+```
+
+The [binary result](research/chapter16/binary/README.md) includes
+nine axiom checks. The [automata and seed tests](research/chapter16/cover/README.md)
+use separate written arguments.
+
 ### Cycle eight
 
 Use the cycle-six atlas1 through atlas13 files in $CENSUS, C++17,

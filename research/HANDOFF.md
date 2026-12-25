@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle nine base `5dff98dfd76a6e09a81ea6461b8e4491e98dbf0f`. [Frozen covers](chapter16/cover/README.md)
+at `030a2625e289eeee212a939ef4133a719eacdee3`, follow-up at
+`62086bca475de6fd5dbc44cd9717654e7102bda6`.
+
+- `codex/astra-16-unpaired` · `a14d58ee0f6a1429907b237ca633d072f2f1d6c2`
+- `codex/astra-16-resets` · `cd69536135df1720e6a727df2b68951d05eb3055`
+- `codex/lean-16-binary` · `832c6f75780cd75edfee04fbf811a3b03c3636dc`
+
+Keep both fitted machines. B has higher alert precision at 17, but A
+alone predicts the six internal-zero firsts under 122112220220.
+The length-19 follow-up is a selected subset. Next investigate which
+early measurements separate the successful transfers from the reset.
+
 Cycle eight base `ee735141dfa70ceaed268503de61fa23048390ff`. [Tree](chapter16/tree/README.md)
 forecast `2d0daf4a71f670214159645384ee7da6f43199e5`, binary follow-up
 `3ebca3e2d167451375436c0b2bc7461c7f9b2096`.
