@@ -11,10 +11,9 @@ def cube(f, modulus):
                  for i in range(0, len(data), width))
 
 
-def responses(n):
+def responses(n, cap=160):
     """Yield words of length n, their responses and three child responses."""
     last = n + 2
-    cap = 160
     # At depth i, residuals for j>=i are already divided by 3**i.
     # Lifts mod 3 suffice because the 3**k power keeps k+1 digits.
     def visit(w, residuals):
@@ -58,8 +57,8 @@ def order(f):
     return next(i for i, a in enumerate(f) if a)
 
 
-def samples(n):
-    for w, x, f in responses(n):
+def samples(n, cap=160):
+    for w, x, f in responses(n, cap):
         if x == -1:
             A = f
         elif x == 0:
