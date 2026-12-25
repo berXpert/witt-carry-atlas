@@ -1,0 +1,85 @@
+# Chapter 16 · Tensor geometry of Witt carries
+
+Cycle one starts at `827903f1cd2607597cbd700fb732919ec91930ea`.
+[Independent replay and suffix proof](review/README.md) · [Cancellation](ties/README.md) · [Raw thresholds](ranks.txt)
+
+## 16.1 · Distinguishing words and separating linear combinations
+
+For each of the $3^n$ ternary interior words, including leading zeros,
+take $x_k(w)=[t^k]U(w)$ for $0\le k<N$. A cut after $j$ digits puts
+prefixes on rows and (suffix, degree) on columns. The numeric entries are
+$x_k$ over $\mathbb F_3$. Indicators add a column index $c$ and use
+$[x_k=c]$ over the indicated field. Binary here changes only the field of
+the indicator matrix. The Witt arithmetic stays ternary.
+
+Smallest precision $N$ at the last cut $j=n$ for each task
+
+| n | words | distinct rows | full indicator rank mod 2 | full indicator rank mod 3 | full numeric rank mod 3 |
+|---|---|---|---|---|---|
+|1|3|3|3|3|5|
+|2|9|9|9|9|14|
+|3|27|11|16|17|29|
+|4|81|18|43|43|83|
+|5|243|32|124|125|246|
+|6|729|50|367|368|731|
+
+These are consecutive low coefficients, not optimal arbitrary probes as
+in [Chapter 15](../chapter15/README.md). At six digits, `111112` and
+`112112` still agree modulo $t^{49}$. At precision 50 a lookup can
+identify every single word. To recover arbitrary ternary linear combinations
+of numeric rows one needs 731 coefficients. This gap is partly dimensional.
+Numeric rank is at most $N-1$ since the constant vanishes. Indicator rank
+is at most $1+2(N-1)$ since each triple sums to the same ones column.
+Thus 730 and 365 are necessary at length six. The conjecture that the
+numeric threshold always equals $3^n+2$ already fails at five digits.
+
+**Finite tensor consequence.** For each tested length at the numeric
+threshold, the tensor with one factor per input digit and one degree factor
+has ordinary tensor rank exactly $3^n$ over $\mathbb F_3$. The final
+flattening gives the lower bound. Expanding over words gives one simple
+tensor per word, the digit basis vectors tensored with its response.
+Every earlier cut has independent rows too, by restricting to a common
+suffix. The same rank argument works for indicators when (degree, value)
+is grouped as one output factor. Separating those factors needs a new
+upper bound. This gives no ATG wire cost or asymptotic theorem.
+
+## 16.2 · Signed child orders
+
+For each prefix use the two orders of $U(w1),U(w2)$. The one-hot row
+records each signed order separately. At length five two triples of
+distinct rows have equal sums, even over the integers.
+
+| Group | Words in order | Ordered pairs |
+|---|---|---|
+| L | 10202, 10121, 20201 | (16,24), (24,28), (28,16) |
+| R | 10101, 10212, 10102 | (24,16), (28,24), (16,28) |
+
+Both signs see the same multiset of orders. Degree 18 is the first
+coefficient at which the histograms differ on either sign. This is a
+loss from taking separate marginal counts. Keeping the joint pair
+distinguishes the groups immediately. See the [graph proof](ties/README.md).
+
+## Replay and status
+
+Run from the repository root with Python 3.10+ and assertions enabled.
+
+```sh
+python3 research/chapter16/ranks.py > /tmp/witt16-ranks.txt
+diff -u research/chapter16/ranks.txt /tmp/witt16-ranks.txt
+python3 research/chapter16/review/check.py
+python3 research/chapter16/witness.py
+```
+
+The main replay truncates to $\min(3^{n+1},3^n+15)$ terms. Every
+reported threshold was reached. Cubes use disjoint 64-bit slots with a
+checked bound. Ghost numerators are computed modulo $3^{n+2}$ before
+division at coordinate $j$, leaving precision $3^{n+2-j}$.
+Cubing gains a factor of three in congruence precision, so later ghost
+steps preserve this invariant. Elimination uses bit masks for residues.
+The independent review uses integral ghosts and column elimination
+through length four. Lengths five and six have a single full rank replay.
+The signed witness has two independent calculations. No Lean changes.
+
+Next test whether numeric independence persists at all lengths and why
+degree 244 adds no pivot at length five. Determine how many additional
+coefficient readings break every signed-order cycle at a given length.
