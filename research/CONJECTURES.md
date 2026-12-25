@@ -16,6 +16,19 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.18 · [Sufficient tests and finite score](chapter16/predict/README.md).
+  All 275 failures through thirteen have the 122/211 prefixes. The
+  all-length assertion is open. At thirteen, 128 true alerts, 82
+  misses, no false alerts. Six missed first failures share 12220220.
+- C16.19 · [Research proof](chapter16/amplify/README.md) extends C16.15
+  to every replacement on the two specified seed pairs. Lean open.
+- C16.20 · [Lean implication](chapter16/precision/README.md) proves
+  window propagation and zero shift. Actual alternating-path conservation
+  still requires scalar residue and seed instances.
+- C16.21 · [Finite classifiers](chapter16/latent/README.md). Minimum
+  paired readings in first sufficient windows are 1, 3, 4, 2 at parent
+  lengths 6, 8, 10, 11 with both depths known.
+
 - C16.14 · [Finite census](chapter16/ancestry/README.md). All 65
   exceptional pairs through length twelve start with 122 and 211.
   Conjecture for all lengths, including leading zeros, remains open.

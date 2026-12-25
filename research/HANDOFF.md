@@ -6,6 +6,20 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle six base `788373d2c740f715ec620dae0a9fbbf8bcf4460b`. Frozen [forecast](chapter16/predict/README.md)
+`beff761fc3db9eb6ae8a4d994e319a7f18edc875`, length-15 test
+`42851f46a9f98c06741400dfadeb03db06b10de3`, scored census and follow-up
+`b1a80ab39173a3fcd08c37d5f45698425af510c2`.
+- `codex/astra-16-latent` · `852ba344464da1085e0d3019efaefa981a0fcf98`
+- `codex/astra-16-amplify` · `1c75886a5b9a91d64cd383865c93ec587631bd96`
+- `codex/lean-16-precision` · `6f0884756c18c51d9be286ebc85016d401135237`
+
+Next investigate the 12220220 family at both cutoff boundaries.
+Keep first failures distinct from edits of other branches. Formal work
+can use GhostBridge.of_residue. The remaining comparison and concrete
+seeds are open. The amplification laws have written proofs for the
+two original families.
+
 Cycle five base `fd070d9cba0c95cb8950c2cf7cf15c49816150ad`. [Lean transport](chapter16/transport/README.md)
 `09abd081ab744a6d3b50b94e31404fd6c6a1b647`, [substitutions](chapter16/origins/README.md)
 `2c1013e27197230e35c78ca6506c01e9d9a3989a`, [offsets](chapter16/offset/README.md)

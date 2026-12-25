@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle six · [Prediction](chapter16/predict/README.md) isolates six
+first failures under 12220220. Derive the missing terms beyond 2430
+and at the equality boundary of the seed window. Test on new prefixes
+after freezing the rule. Seek [scalar residue](chapter16/precision/SHIFT.md)
+and verify the new amplification seeds before claiming infinite laws.
+
 Cycle five · [122 and 211](chapter16/ancestry/README.md) contain
 all observed reversal failures through twelve. [Replacement families](chapter16/origins/README.md)
 give growing discrepancies. [Lean](chapter16/transport/README.md) proves
