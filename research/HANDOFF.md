@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle seven base `94dd9270a0558b475373962fcfa8e431b7ed8221`. [Horizon](chapter16/horizon/README.md)
+forecasts at `3ac65f8ff6a516cca56dea5f714bf053ae3e60b2` and
+`3cdc6d109b167a6757e5d2ee223b70fabc13a51a` matched through length 21.
+
+- `codex/astra-16-early` · `299915f4b5f82ee360052282dce2703148731709`
+- `codex/astra-16-sixgaps` · `f75104386955cbf959429f74c842bb1c6773f836`
+- `codex/lean-16-residue` · `307e0ca2a43bfe7e5e0934a0c6b319b95a533b91`
+
+Lean now proves conserved_from_seeds. Formalize concrete seeds next.
+The amplification and first-occurrence inductions are research proofs.
+Keep the chosen-path experiments separate from the fitted ancestor
+classifiers. The strict 7r inequality is a natural next boundary.
+
 Cycle six base `788373d2c740f715ec620dae0a9fbbf8bcf4460b`. Frozen [forecast](chapter16/predict/README.md)
 `beff761fc3db9eb6ae8a4d994e319a7f18edc875`, length-15 test
 `42851f46a9f98c06741400dfadeb03db06b10de3`, scored census and follow-up
