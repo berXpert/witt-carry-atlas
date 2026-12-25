@@ -14,6 +14,19 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 16
+
+- C16.1 · Research proof. [Full numeric rank](chapter16/independence/README.md)
+  at all primes and lengths. Interpolation checks at 2, 3, 5 and 7.
+- C16.2 · Observation. [Reversal fails](chapter16/cycles/README.md)
+  at seven. Full signed-order deficits through eight are 0, 0, 0, 0, 1, 3, 23, 39
+  starting at length one on distinct tie edges.
+- C16.3 · Observation. [Joint order recovery](chapter16/readings/README.md)
+  needs degree 164 with indicators at length seven on all tie words.
+- C16.4 · Research proof. [One-site output](chapter16/geometry.md) has
+  exact star cost for a single product of wires under local linear maps.
+  No two-error conclusion.
+
 ## Chapter 15
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the

@@ -4,6 +4,16 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
+## Chapter 16
+
+Cycle two starts at `659e75206941222c3ca2d2034bab50df38de7eb1`.
+[Independence](chapter16/independence/README.md) at `5ca455192a4da0c2540ea3ae885c8c0f5a98cd3c`
+includes the support correction. [Readings](chapter16/readings/README.md)
+at `fadc501d0fdc6919a4a83c1ff2fe4ed81e561c0c` uses the parameterized tie sampler.
+Next review the all-prime proof for formalization and compile the
+[ternary draft](chapter16/suffix.md) before promoting it. See
+[cycle structure](chapter16/cycles/README.md) and [geometry](chapter16/geometry.md).
+
 ## Chapter 15
 
 **Cycle three integrated on main · 15.4.** Both branches started at fetched

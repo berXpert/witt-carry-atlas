@@ -2,6 +2,14 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
+## Chapter 16
+
+[Chapter overview](chapter16/README.md) · [Replay](../CHECKS.md#chapter-16)
+
+The full response has a triangular basis. Determine the shortest consecutive
+low-degree transcript, classify unpaired edges and test sparse readings.
+The exact wire argument leaves arithmetic approximation open.
+
 ## Chapter 15
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)

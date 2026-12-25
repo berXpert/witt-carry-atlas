@@ -8,6 +8,29 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 16
+
+From the root, use Python 3.10+ with assertions on.
+
+```sh
+D=research/chapter16
+T=$(mktemp -d)
+python3 "$D/ranks.py" > "$T/pilot"
+diff -u "$D/ranks.txt" "$T/pilot"
+python3 "$D/review/check.py"
+python3 "$D/ties/check.py"
+python3 "$D/witness.py"
+python3 "$D/independence/check.py"
+python3 "$D/seven.py" > "$T/seven"
+diff -u "$D/seven.txt" "$T/seven"
+python3 "$D/cycles/check.py" > "$T/cycles"
+diff -u "$D/cycles/results.txt" "$T/cycles"
+python3 "$D/readings/check.py"
+```
+
+The last replay prints the deficit changes tabulated in
+[16.5](research/chapter16/readings/README.md).
+
 ## Chapter 15 baselines
 
 The [opening example and targets](research/chapter15/README.md) use two pilot calculations. Run the preserved pre-cycle reconstruction check from the root with assertions enabled.

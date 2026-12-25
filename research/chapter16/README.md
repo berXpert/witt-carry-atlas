@@ -1,5 +1,29 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle two · Independence, cycles and wire cost
+
+Base `659e75206941222c3ca2d2034bab50df38de7eb1`. Research arguments and finite checks.
+No new Lean certification.
+
+- [16.3 · Independence](independence/README.md) gives a fixed invertible
+  coefficient minor at every prime and length. Review corrected the
+  support comparison when the smaller weight starts beyond the last
+  differing index. [Descendant summation](suffix.md) holds at every prime.
+- [16.4 · Cycle structure](cycles/README.md) explains the first triangle
+  and the reversal failure at seven. [16.5 · Readings](readings/README.md)
+  distinguishes one representative per edge from all words on each edge.
+- [16.6 · Exact geometry](geometry.md) derives the minimum pairwise wire
+  cost for a single output site. The two-error question remains open.
+- [Numeric replay](seven.py) uses a residual ghost generator and the
+  original rank elimination. Its [output](seven.txt) lists length, rank,
+  first full precision and skipped degrees below that precision.
+  Length seven reaches 2,187 at precision 2,191. The generator keeps
+  the residual for each future coordinate divided by one more factor of
+  three at each step. Lifts modulo three suffice by the cubing congruence
+  in the pilot. The cutoff is 3^n + 16. See [checks](../../CHECKS.md#chapter-16).
+
+## Pilot
+
 Cycle one starts at `827903f1cd2607597cbd700fb732919ec91930ea`.
 [Independent replay and suffix proof](review/README.md) · [Cancellation](ties/README.md) · [Raw thresholds](ranks.txt)
 
