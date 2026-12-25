@@ -10,6 +10,45 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle six
+
+From the repository root use Python 3.10+, C++17, GMP, OpenMP and
+assertions. Use the cycle-five census or regenerate it as below. The
+13-digit scan is the expensive step. Keep it separate from prediction.
+
+```sh
+D=research/chapter16
+F="$D/predict"
+T=$(mktemp -d)
+c++ -O3 -std=c++17 -fopenmp "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+c++ -O3 -std=c++17 "$F/jets.cpp" -lgmp -o "$T/jets"
+c++ -O3 -std=c++17 "$D/origins/samples.cpp" -lgmp -o "$T/samples"
+for n in $(seq 1 11); do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$F/candidates.py" "$T" "$T/jets" 11 > "$T/alerts"
+python3 "$F/forecast.py" "$T" "$T/alerts" > "$T/pred"
+diff -u "$F/predictions.txt" "$T/pred"
+python3 "$F/prospect.py" "$T/samples" "$T/jets" > "$T/p15"
+diff -u "$F/length15.txt" "$T/p15"
+python3 "$F/verify15.py" "$T/samples"
+for n in 12 13; do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$F/score.py" "$T" > "$T/score"
+diff -u "$F/results.txt" "$T/score"
+python3 "$F/controls.py" "$T"
+python3 "$F/lineage.py"
+python3 "$F/newfamily.py" "$T" > "$T/family15"
+diff -u "$F/family15.txt" "$T/family15"
+python3 "$F/newfamily.py" "$T" "$T/samples"
+python3 "$D/amplify/check.py"
+c++ -O3 -std=c++17 "$D/latent/prefix.cpp" -lgmp -o "$T/prefix"
+for n in 6 8 10 11; do "$T/prefix" "$n" > "$T/p$n"; done
+python3 "$D/latent/check.py" "$T" "$T"
+(cd lean && lake build WittCarryAtlas.Precision16.Shift)
+```
+
+See [precision](research/chapter16/precision/README.md) for the thirteen
+axiom checks and the remaining assumption. [Forecasting](research/chapter16/predict/README.md)
+separates finite tests from sufficient conditions.
+
 ### Cycle five
 
 Use Python 3.10+, C++17 with GMP development headers, and assertions on.

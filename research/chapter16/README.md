@@ -1,5 +1,22 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle six · Predicting symmetry failures
+
+Base `788373d2c740f715ec620dae0a9fbbf8bcf4460b`. [Replay](../../CHECKS.md#cycle-six)
+
+- [16.19 · Forecasts](predict/README.md) identifies 128 of 210
+  length-13 failures two digits ahead, with no false alerts. Six missed
+  first failures share 12220220. All ten subsequent predictions for
+  that family matched at length 15.
+- [16.20 · Amplification](amplify/README.md) gives a research proof
+  of the two replacement laws via a threshold at eight times the
+  earlier depth.
+- [16.21 · Formal precision](precision/README.md) proves window
+  propagation and the zero shift. Scalar residue and seed instances
+  remain open.
+- [16.22 · Sparse warnings](latent/README.md) gives minimum readings
+  in finite windows. The offset-11 signal fails to transfer.
+
 ## Cycle five · The 122 and 211 prefixes
 
 Base `fd070d9cba0c95cb8950c2cf7cf15c49816150ad`. [Replay](../../CHECKS.md#cycle-five)
