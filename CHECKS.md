@@ -10,6 +10,41 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle thirteen
+
+Python 3.10+, g++ with GMP and OpenMP, assertions enabled.
+The high and full traversals can take several minutes. Run from
+the repository root in Bash.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Probes16.Rank)
+g++ -O3 -std=c++17 "$D/high/high.cpp" -lgmp -o "$T/high"
+python3 "$D/high/check.py" "$T/high" 9 | diff -u "$D/high/results.txt" -
+python3 "$D/structure/replay.py"
+for name in second sixth; do
+    g++ -std=c++17 -O3 "$D/structure/$name.cpp" -lgmpxx -lgmp -o "$T/$name"
+done
+"$T/second" > "$T/basis"
+"$T/sixth" < "$T/basis"
+python3 "$D/middle/tail.py" | diff -u "$D/middle/tail.txt" -
+g++ -O3 -std=c++17 -fopenmp "$D/middle/full.cpp" -lgmp -o "$T/full"
+for n in 3 4 5 6 7 8 9; do
+    OMP_NUM_THREADS=6 "$T/full" "$n" > "$T/table$n"
+    python3 "$D/middle/check.py" "$T/table$n"
+done
+```
+
+The second-cut certificate passes its echelon basis to the sixth-probe
+check, which prints rank 9. The [dense coefficient certificate](research/chapter16/middle/README.md)
+checks the polynomial shift and compares against direct tables. The
+two numerical traversals share the GMP power routine and use separate
+rank eliminations. In WittCarryAtlas.Probes16 the five declarations
+difference, span_bound, upper, ternary and output use only propext,
+Classical.choice and Quot.sound.
+
 ### Cycle twelve
 
 Use Python 3.10+, assertions enabled, g++ with GMP and OpenMP and
