@@ -1,5 +1,19 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle nine · The unpaired word and new families
+
+Base `5dff98dfd76a6e09a81ea6461b8e4491e98dbf0f`. [Replay](../../CHECKS.md#cycle-nine)
+
+- [16.31 · Unpaired](unpaired/README.md) explains how a boundary
+  cancellation produces 411 and 407 with incompatible partners.
+- [16.32 · Predictive covers](cover/README.md) checks 125 alerts and
+  121 controls at 17, certifies continuation laws for 104 hits and
+  tests three more groups of six at 19.
+- [16.33 · Paired resets](resets/README.md) derives the common term
+  behind all 18 false alarms from the previous branch test.
+- [16.34 · Lean binary tree](binary/README.md) proves growth from
+  qualifying paired seeds, including an injective construction.
+
 ## Cycle eight · Mapping the arithmetic tree
 
 Base `ee735141dfa70ceaed268503de61fa23048390ff`. [Replay and explorer build](../../CHECKS.md#cycle-eight)

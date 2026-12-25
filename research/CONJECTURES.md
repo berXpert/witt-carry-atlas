@@ -16,6 +16,20 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.30 · [Boundary](chapter16/unpaired/README.md). The mixed
+  delays 411 and 407 occur together in only one length-nine pair.
+  The negative fork explains the split and subsequent conservation.
+- C16.31 · [Cover tests](chapter16/cover/README.md). Of 125 length-17
+  alerts, 104 are first failures. The 121 unflagged siblings give zero
+  firsts. At 19 the targeted six-ending test succeeds on two of three
+  prefixes. Unrestricted recall is unknown.
+- C16.32 · [Reset rule](chapter16/resets/README.md). Under the stated
+  ghost and delay bounds, simultaneous resets to 13d/2 and 15d/2
+  account for the nine double resets. Written proof.
+- C16.33 · [Lean](chapter16/binary/README.md). Qualifying paired seeds
+  produce 2^k distinct failures with gap multiplied by 3^k. Specific
+  numerical roots need formal certificates.
+
 - C16.26 · [Finite map and written proof](chapter16/tree/README.md).
   Tie status predicted in 2,520/2,520 branch tests, failure classification
   in 2,494. Eight roots give at least 8·2^k repeated failures at length
