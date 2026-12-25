@@ -10,6 +10,41 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twelve
+
+Use Python 3.10+, assertions enabled, g++ with GMP and OpenMP and
+the cycle-six atlas1 through atlas13 files under CENSUS. From the
+repository root run the following in Bash. The direct traversal and
+retry can each take several minutes.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+P="$D/panel"
+T=$(mktemp -d)
+python3 "$D/cost/cuts.py" "$CENSUS" | diff -u "$D/cost/results.txt" -
+python3 "$D/cost/probes.py" | diff -u "$D/cost/probes.txt" -
+python3 "$D/zero/check.py" "$CENSUS" | diff -u "$D/zero/out.txt" -
+python3 "$D/deep/check.py"
+(cd lean && lake build WittCarryAtlas.Sign16.Parity)
+sed -n '/^P cube/,/^int main()/{ /^int main()/!p; }' "$D/unitstates/replay.cpp" | diff -u "$P/pair.inc" -
+g++ -std=c++17 -O3 "$P/six.cpp" -lgmp -o "$T/six"
+python3 "$P/roots.py" "$CENSUS" | "$T/six" | python3 "$P/freeze.py" | diff -u "$P/frozen.txt" -
+python3 "$P/score.py" "$P/orders.txt" | diff -u "$P/results.txt" -
+python3 "$P/retry.py" | diff -u "$P/retry.txt" -
+sed -e 's/23/19/g' -e 's/592000/120000/g' -e 's/<=25/<=21/g' "$D/states/direct.cpp" > "$T/direct.cpp"
+g++ -O3 -std=c++17 -fopenmp "$T/direct.cpp" -lgmp -o "$T/direct"
+python3 "$P/targets.py" | OMP_NUM_THREADS=7 "$T/direct" > "$T/raw"
+LC_ALL=C sort "$T/raw" | diff -u "$P/orders.txt" -
+```
+
+Both Sign16 modules compiled. Axiom inspection of all 14 public
+theorems returned only propext, Classical.choice and Quot.sound.
+The [sign rule](research/chapter16/sign/README.md) is unconditional
+for zero-free words. The [wire calculations](research/chapter16/cost/README.md)
+and [reset conditions](research/chapter16/zero/README.md) are written
+arguments.
+
 ### Cycle eleven
 
 Use the cycle-six census directory as CENSUS (atlas1 through atlas13),

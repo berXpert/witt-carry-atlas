@@ -16,6 +16,27 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.42 · [Frozen test](chapter16/panel/README.md). Among 384 selected
+  six-digit continuations, 382 decisions agreed and two abstained.
+  Eight of ten first failures were forecast. Both abstentions resolved
+  four digits ahead in a later replay.
+- C16.43 · [Lean](chapter16/sign/README.md) proves C16.38's tie and
+  direction rule unconditionally on zero-free words. The delay size
+  remains a separate problem.
+- C16.44 · [Research proof](chapter16/zero/README.md). Sufficient
+  reset conditions allow the sign to be read from the final run.
+  The dynamic test certified 2,155,765 cases through length 13.
+- C16.45 · [Deep cases](chapter16/deep/README.md). Three families
+  account for eight abstentions. A skip can preserve excess one
+  above the amplification threshold indefinitely.
+- C16.46 · [Exact line costs](chapter16/cost/README.md). For the
+  specified model cut ranks give attainable lower bounds. The tie
+  and sign costs follow from the Lean classifier by a written argument.
+  Failure ranks are finite measurements through 13.
+- C16.47 · [Conjecture](chapter16/cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs).
+  The numeric reconstruction tensor saturates the triangular rank
+  bound at every internal cut. Checked for all ternary lengths 1–6.
+
 - C16.38 · [Research proof](chapter16/states/README.md). At odd lengths
   without zeros, subtracting even-position signs from the first sign
   determines tie and direction. A sparse coefficient test excludes

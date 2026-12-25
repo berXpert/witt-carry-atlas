@@ -1,4 +1,76 @@
-# Chapter 16 · Tensor geometry of Witt carries
+# Chapter 16 · Tensor Geometry of Witt Carries
+
+**What is the minimum amount of shared information required for this arithmetic to happen?**
+
+The Atlas began by asking what changes inside a number under addition.
+Let the addend vary and a carry becomes a function. Its first nonzero
+terms and points of cancellation give that function a geometry.
+[Chapter 15](../chapter15/README.md) asked whether we can recover the
+number from that geometry. Here we separate the digits across sites
+and ask what must cross the boundaries between them.
+
+A concrete example motivates the distinction. Six ternary digits
+give 729 words. Six carefully chosen coefficients recover a single
+word. The full responses of those words span 729 dimensions. On a
+line with unit spacing and one output site, the exact numeric
+reconstruction tensor costs 17.40 and the full tensor costs 33.28.
+Both identify the input. The [output representation and allowed
+operations](cost/README.md) determine what has to be shared.
+
+## The five original experiments
+
+| Question | Current evidence | What remains |
+|---|---|---|
+| 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. Numeric replay through seven ternary digits. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
+| 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
+| 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at all 15 internal cuts through length six. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove or disprove saturation. Compare alternative optimal reading sets and erasure protection. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | Analyze distributed outputs and controlled approximation. Exact rank alone does not settle either. |
+
+Throughout, a cut rank measures linear dimension over the specified field.
+A number of probes, a state count, an entropy and a geometric wire cost
+answer different questions. Every cost claim here specifies the output,
+allowed maps and positions.
+
+## Roadmap
+
+1. **Next cycle · Reconstruction and boundary ranks (2, 4).** Test the
+   triangular bound at length seven independently, look for a dependent
+   column, and give the middle cut priority. Publish exact ranks and
+   a reproducible witness if equality fails.
+2. **Then · Tensor foundations (1).** Continue the [formal reduction](nonlinear/README.md)
+   and compare a second prime. Track the minimal initial window separately
+   from a freely chosen set of degrees.
+3. **Then · Geometry (5).** Move a subset of the readings to a second
+   output site. Derive a cut lower bound and exhibit a construction
+   on the same layout. State the gap before considering approximation.
+4. **Return to cancellation (3) with a cost question.** Freeze mixed
+   continuations including zeros inside the forecast suffix. Compare
+   abstentions against added coefficient width and boundary rank.
+   Extend the family catalogue when it tests a stated bound.
+
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
+· [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twelve · Forecasts and the cost of an answer
+
+Base `19e7c42d4f425049374bca011b7c5780928e7fcc`. [Replay](../../CHECKS.md#cycle-twelve)
+
+- [16.43 · Frozen predictions](panel/README.md) correctly classify
+  382 of 384 endpoints six digits ahead. Two abstentions resolve on
+  a retrospective four-digit retry.
+- [16.44 · Lean](sign/README.md) proves the sign rule on all zero-free words.
+- [16.45 · Zeros](zero/README.md) gives sufficient reset conditions
+  and a counterexample to an unconditional reset.
+- [16.46 · Long delays](deep/README.md) explains all eight previously
+  unresolved length-17 pairs as three families.
+- [16.47 · Costs](cost/README.md) compares the exact ranks of several
+  outputs and states a new conjecture for Chapter 15 probes.
+
+## Research history
+
+The cycle entries below record the evidence available at each stage.
+Later cycles supersede earlier forecasts and open tasks.
 
 ## Cycle eleven · Does arithmetic cross state boundaries?
 
@@ -233,7 +305,3 @@ steps preserve this invariant. Elimination uses bit masks for residues.
 The independent review uses integral ghosts and column elimination
 through length four. Lengths five and six have a single full rank replay.
 The signed witness has two independent calculations. No Lean changes.
-
-Next test whether numeric independence persists at all lengths and why
-degree 244 adds no pivot at length five. Determine how many additional
-coefficient readings break every signed-order cycle at a given length.
