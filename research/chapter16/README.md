@@ -25,7 +25,7 @@ operations](cost/README.md) determine what has to be shared.
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
 | 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | Analyze distributed outputs and controlled approximation. Exact rank alone does not settle either. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Two-site layouts](layout/README.md) are solved in several cases. Extend to other geometries and controlled approximation. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,23 +34,48 @@ allowed maps and positions.
 
 ## Roadmap
 
-1. **Next cycle · Geometry (5).** Move selected readings to two
-   output sites. Define the output factors and allowed maps before
-   comparing bounds with a construction. Preserve the common input
-   set. State the gap before considering approximation.
-2. **Companion question · Reconstruction (2, 4).** Seek a large
-   scalar minor in one late reading. Target the [growth condition](central/limit.md)
-   even if exact saturation fails. Compare against the synthetic
-   triangular control and track any binary exceptions separately.
+1. **Next cycle · Cancellation and cost (3, 5).** Freeze a panel with
+   zeros inside the suffix. Relate the additional coefficients needed
+   to decide a failure to cut ranks. Keep abstentions in the score.
+2. **Companion question · Reconstruction (2, 4).** Bound the defect
+   of the [last-reading square](late/README.md). Determine how much
+   the [placement result](layout/placement.md) survives when a central
+   cut misses its ceiling. Look for an obstruction at length seven.
 3. **Tensor foundations (1).** Formalize the [high-degree determinant](independence14/README.md)
-   alongside the ongoing independence proof.
-4. **Return to cancellation (3) with a cost question.** Freeze mixed
-   continuations including zeros inside the forecast suffix. Compare
-   abstentions against added coefficient width and boundary rank.
-   Extend the family catalogue when it tests a stated bound.
+   and the early placement argument.
+4. **Geometry (5).** Test whether a prefix assignment minimizes cost
+   at fixed opposite endpoints for every group size. Compare
+   nonuniform distances before moving beyond the line.
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle fifteen · Does distributing the readings help?
+
+Base `ae76a13c89fe4a5078f43c75cd9e37546a0192fa` · [Replay](../../CHECKS.md#cycle-fifteen)
+
+**Ten digits, two sites.** Put inputs at positions 1 through 10.
+Give each output block a constant coordinate so that both sets of
+readings can be recovered. For a fixed five-plus-five product, the
+cost is 54.26 with both blocks at 11, 49.83 at opposite ends, 33.91
+at sites 5 and 6, and 33.34 together at 5. A four-plus-six split
+at sites 4 and 5 reaches that same lower bound. These numbers use
+exact linear maps on a line. The earlier single vector at site 11
+did not include the product coordinates.
+
+- [16.58 · Placement experiment](layout/README.md). All 1,022 ordered
+  assignments and 78 site choices each. Fifteen assignments reach
+  the global minimum with distinct sites.
+- [16.59 · Why it works](layout/placement.md). A late scalar reading
+  bounds every arrangement from below. A construction for early
+  readings matches it under a rank condition.
+- [16.60 · Raw product](product/README.md). Without constant coordinates,
+  the five-plus-five tensor collapses 485 words to zero.
+- [16.61 · Scalar growth](late/README.md). A single square controls
+  many cuts. The final scalar reaches 43 of 44 internal ceilings
+  from length three to ten.
+- [16.62 · Lean](neighbors/README.md). Neighboring input ranks differ
+  by at most a factor p, and the generator deficit cannot grow to the right.
 
 ## Cycle fourteen · Is half the cost inevitable?
 
