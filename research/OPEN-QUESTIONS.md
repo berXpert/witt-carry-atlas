@@ -4,7 +4,7 @@
 
 ## Chapter 15
 
-1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [three intervals](chapter15/erasure/README.md#cost-in-the-measured-range) starting with $(p,m)=(3,5),(2,6),(2,7)$.
+1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [two intervals](chapter15/erasure/README.md#cost-in-the-measured-range) at $(p,m)=(3,5),(2,7)$. Can [shared parity](chapter15/sixbit/README.md) save another reading beyond $2m-3$?
    * Can $2m-3$ readings retaining the pivots suffice for every sufficiently large binary length? At $m=7$ the whole-word construction already beats the [reviewed window bound](chapter15/binaryreview/README.md#from-the-window-to-all-lengths).
    * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with at most two degrees above 484 and at most four balanced columns?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.

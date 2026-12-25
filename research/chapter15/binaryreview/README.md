@@ -16,8 +16,7 @@ $$
 $$
 At the marked levels $n=m+1\ge7$ below the bound improves to $2m-3$.
 Only the six-bit problem with the stated window and pivots has its exact
-minimum determined by this argument. The [open whole-word intervals](../erasure/README.md#cost-in-the-measured-range)
-remain open. This is a research review with an independent implementation,
+minimum determined by this argument. The later [unrestricted census](../sixbit/README.md) closes the six-bit interval at nine and gives $2m-3$ for all binary lengths from six without requiring the pivots. This is a research review with an independent implementation,
 without a separate external referee or Lean proof.
 
 | Object | Verified period | Consequence |

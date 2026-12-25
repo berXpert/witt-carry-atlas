@@ -79,11 +79,13 @@ cannot tolerate the loss of a single coefficient.
 
 | $p$ | $m$ in order | $q_D$ | $q_*$ |
 |---|---|---|---|
-| 2 | 1, 2, 3, 4, 5, 6, 7 | –, –, 5, 6, 8, 10, 11 | –, –, 5, 6, 8, [8,10], [9,11] |
+| 2 | 1, 2, 3, 4, 5, 6, 7 | –, –, 5, 6, 8, 10, 11 | –, –, 5, 6, 8, 9, [9,11] |
 | 3 | 1, 2, 3, 4, 5 | 2, 4, 5, 7, 8 | 2, 3, 5, 6, [7,8] |
 | 5 | 1, 2, 3 | 2, 4, 5 | 2, 4, 5 |
 | 7 | 1, 2 | 2, 4 | 2, 4 |
 | 11 | 1, 2 | 2, 4 | 2, 4 |
+
+[Six-bit census](../sixbit/README.md) gives 9, with 21 optima and a uniform unrestricted upper bound of $2m-3$ from six onwards.
 
 [Independent exhaustive checks](../minima/README.md#two-exact-minima) give $q_*(2,5)=8$ and $q_*(3,4)=6$. The four-digit ternary set $\{158,160,208,211,225,232\}$ saves one probe. The five-bit optimum retains every original degree.
 
