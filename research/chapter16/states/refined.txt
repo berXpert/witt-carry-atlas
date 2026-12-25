@@ -1,0 +1,6 @@
+length seed pairs off match failure open failures_in_open
+13 9 4096 1344 2637 59 56 26
+17 9 208 12 100 12 84 84
+13 11 56 0 30 24 2 2
+17 11 84 0 0 46 38 38
+17 13 38 0 0 30 8 8

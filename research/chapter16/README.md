@@ -1,5 +1,19 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle eleven · Does arithmetic cross state boundaries?
+
+Base `5729b70248c4d470b10b837ca3eef96d3420d136`. [Replay](../../CHECKS.md#cycle-eleven)
+
+- [16.39 · Arithmetic across states](states/README.md) gives a digit
+  law on all zero-free words and tests increasing precision. The
+  seven length-23 groups give 36 first failures and six matches.
+- [16.40 · Finite classification](partition/README.md) needs 34
+  states to include normalized readings through length 13.
+- [16.41 · Four-digit prediction](unitstates/README.md) resolves
+  232 selected endpoints across eight starting states.
+- [16.42 · Lean signed gaps](shared/README.md) proves the shared
+  polynomial order and a conditional three-to-one relation.
+
 ## Cycle ten · What state 19 forgets
 
 Base `993a4173789309bfd8948ce642afe3ea7faf02cb`. [Replay](../../CHECKS.md#cycle-ten)

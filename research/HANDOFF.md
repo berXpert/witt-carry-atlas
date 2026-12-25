@@ -6,6 +6,20 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle eleven base `5729b70248c4d470b10b837ca3eef96d3420d136`.
+[Arithmetic across states](chapter16/states/README.md) compares sparse
+and wide profiles and checks all 42 earlier length-23 gap predictions.
+The 232 eligible length-17 comparisons are retrospective. Use
+[cycle eleven](../CHECKS.md#cycle-eleven) to replay.
+
+- `codex/astra-16-unitstates` · `c50aef976c8f9356d2c7d226d1bf2cf8d108a6d7`
+- `codex/astra-16-partition` · `eeb69f4efd071451f4122a34139d44ad0cc5a40e`
+- `codex/lean-16-shared` · `64d8ec93d8bde723e29ede9bb1cdd5f5b2a0e1c6`
+
+The 34-state result has a finite horizon and partial arithmetic outputs.
+The all-length sign law is a written argument. Lean proves the shared
+order and the triple implication with the endpoint inputs assumed.
+
 Cycle ten base `993a4173789309bfd8948ce642afe3ea7faf02cb`. [Length-21 forecasts](chapter16/filter/frozen21.txt)
 at `757afe70f0622ec51d12ea40a9a97cffcfe0a85d` matched all twelve targets.
 

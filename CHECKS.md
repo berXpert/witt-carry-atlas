@@ -10,6 +10,34 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle eleven
+
+Use the cycle-six census directory as CENSUS (atlas1 through atlas13),
+Python 3.10+, g++ with GMP and OpenMP, and assertions enabled.
+The final traversal is expensive. The archived rows allow scoring alone.
+
+```sh
+D=research/chapter16
+S="$D/states"
+T=$(mktemp -d)
+python3 "$D/partition/partition.py" "$CENSUS" | diff -u "$D/partition/results.txt" -
+python3 "$S/bench.py" "$CENSUS" | diff -u "$S/results.txt" -
+python3 "$S/refine.py" "$CENSUS" | diff -u "$S/refined.txt" -
+python3 "$S/wide.py" "$CENSUS" | diff -u "$S/adaptive.txt" -
+g++ -O3 -std=c++17 "$D/unitstates/replay.cpp" -lgmp -o "$T/unit"
+python3 "$D/unitstates/check.py" "$CENSUS" "$T/unit"
+python3 "$S/check23.py" "$S/orders23.txt" | diff -u "$S/summary23.txt" -
+(cd lean && lake build WittCarryAtlas.Shared16.Word)
+g++ -O3 -std=c++17 -fopenmp "$S/direct.cpp" -lgmp -o "$T/direct"
+python3 "$S/targets.py" | OMP_NUM_THREADS=7 "$T/direct" > "$T/out"
+LC_ALL=C sort "$T/out" | diff -u "$S/orders23.txt" -
+```
+
+The [Lean declarations](research/chapter16/shared/README.md) checked
+for axioms are M_order, Seed.flip, delays, ties and triple in
+WittCarryAtlas.Shared16. Only propext, Classical.choice and Quot.sound
+occurred.
+
 ### Cycle ten
 
 Use Python 3.10+, g++ with GMP and assertions enabled. Set CENSUS

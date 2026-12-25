@@ -16,6 +16,21 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.38 · [Research proof](chapter16/states/README.md). At odd lengths
+  without zeros, subtracting even-position signs from the first sign
+  determines tie and direction. A sparse coefficient test excludes
+  early discrepancies. Fixed-width profiles can still abstain.
+- C16.39 · [Finite minima](chapter16/partition/README.md). For the stated
+  length-13 outputs the minima are 32, 34 and 57 respectively for
+  acceptance alone, adding normalized readings and adding raw readings.
+- C16.40 · [Four unit digits](chapter16/unitstates/README.md). Under
+  the stated windows the prefix determines capped responses. These
+  decide all 232 eligible endpoint comparisons on the length-17 panel.
+- C16.41 · [Lean](chapter16/shared/README.md). The shared order theorem
+  handles zero excess. Seed and expansion hypotheses imply the triple
+  gap. [Direct check](chapter16/states/summary23.txt) confirms all 42
+  prior length-23 forecasts in seven groups.
+
 - C16.34 · [Arithmetic filter](chapter16/filter/README.md). A contact
   at generation nine explains the three length-19 outcomes under the
   specified continuation. The separate six-digit test matched 12/12
