@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle fifteen base `ae76a13c89fe4a5078f43c75cd9e37546a0192fa`.
+[Layouts](chapter16/layout/README.md) · [Replay](../CHECKS.md#cycle-fifteen).
+
+- `codex/astra-16-late` · `4ce8da958e72fb8602514f0d0ab461612b67f2ef`
+- `codex/astra-16-product` · `fc87e9deedbeb3f5361f86ac3da405974d135335`
+- `codex/lean-16-neighbors` · `a1adbce2c525eeccaa3ce25389d0b06a9fd3dbe8`
+
+Compare the same encoding before and after a move. Numeric vectors,
+augmented block products, duplicated outputs and raw products answer
+different questions. The scalar certificate leaves length seven
+exceptional. C16.47 and C16.55 remain open.
+
 Cycle fourteen base `e5074cf83ce1ec52b608ad8c166fa1b21f1eb0be`.
 [Tests](../CHECKS.md#cycle-fourteen) · [Central minors](chapter16/central/README.md)
 · [One-half criterion](chapter16/central/limit.md).

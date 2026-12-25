@@ -10,6 +10,38 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle fifteen
+
+Use Python 3.10+, NumPy and the lexicographic digit tables generated
+under cycle fourteen. Keep T set to that directory with table3 through
+table10. The raw product script expects the filenames table14-3 through
+table14-10, so use temporary links. The sweep uses eight workers.
+Run in Bash from the repository root with assertions enabled.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+L="$D/layout"
+U=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1
+for n in {3..10}; do ln -s "$(realpath "$T/table$n")" "$U/table14-$n"; done
+python3 "$D/late/check.py" "$U/table14-" | diff -u "$D/late/results.txt" -
+python3 "$D/product/check.py" "$U" | diff -u "$D/product/results.txt" -
+python3 "$L/layout.py" "$T"/table{3..10} | diff -u "$L/profiles.txt" -
+python3 "$L/verify.py" "$T/table10"
+printf '%s\n' {0..7} | xargs -P8 -n1 sh -c 'python3 "$1/sweep.py" "$2/table10" "$4" 8 > "$3/part$4"' _ "$L" "$T" "$U"
+cat "$U"/part* > "$U/splits"
+python3 "$L/report.py" "$U/splits" | diff -u "$L/report.txt" -
+(cd lean && lake build WittCarryAtlas.Neighbors16.Deficit)
+```
+
+The sweep reports left label, three rank products (right endpoint,
+left endpoint, opposite ends), best colocated product and site, best
+separated product and both sites. The check of the four ten-digit
+profiles uses block matrices and separate elimination. The three
+Neighbors16 modules compiled. All twelve public theorems used only
+propext, Classical.choice and Quot.sound among their axioms.
+
 ### Cycle fourteen
 
 From the repository root use Bash, Python 3.10+, g++ and GMP with

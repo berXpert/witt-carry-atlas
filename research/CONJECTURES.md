@@ -16,6 +16,23 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.58 · [Exhaustive ten-digit layouts](chapter16/layout/README.md).
+  Fifteen ordered augmented partitions achieve the global minimum at
+  distinct integer sites. Each fixed group size has a unique best
+  opposite-end assignment, the initial segment. Generality is open.
+- C16.59 · [Placement proof](chapter16/layout/placement.md).
+  Moving an early block toward the digits on which it depends cannot
+  increase cost under the specified conditions. Saturation of the
+  scalar ceiling certifies an optimum for a family of such placements.
+- C16.60 · [Product](chapter16/product/README.md). Raw numeric products
+  lose information. In the ten-digit equal split 485 inputs map to zero.
+- C16.61 · [One square](chapter16/late/README.md). The defect of
+  the fixed square bounds exterior scalar rank deficits. Sufficient
+  asymptotic growth of its rank remains open.
+- C16.62 · [Lean](chapter16/neighbors/README.md). The two neighboring
+  rank bounds and monotonicity of interior generator deficits hold
+  over every prime for the Chapter 15 readings.
+
 - C16.53 · [Finite certificates](chapter16/central/README.md).
   All 45 internal ternary cuts through length ten agree with C16.47.
   At ten the left and right certificates have determinants 2 and 1.

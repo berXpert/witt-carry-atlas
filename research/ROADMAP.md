@@ -5,12 +5,11 @@
 ## Chapter 16
 
 **Current plan · [Five original experiments](chapter16/README.md#the-five-original-experiments).**
-Cycle fourteen formalizes propagation and separates [exact central
-rank](chapter16/central/README.md) from [asymptotic cost](chapter16/central/limit.md).
-Next move selected readings to two sites. Define the output tensor,
-then match a lower bound to a construction or report their gap.
-Keep a smaller parallel task on the scalar rank criterion, using
-the synthetic control as a stress test.
+Cycle fifteen compares [two output locations](chapter16/layout/README.md)
+using recoverable readings. The next cycle returns to cancellation
+with a cost question. Freeze continuations containing zeros, measure
+precision and boundary ranks, and preserve abstentions. The companion
+proof target is the [scalar square](chapter16/late/README.md).
 See the [chapter roadmap](chapter16/README.md#roadmap).
 
 ### Previous cycle plans
