@@ -10,6 +10,26 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle three
+
+```sh
+D=research/chapter16
+T=$(mktemp -d)
+python3 "$D/symmetry/check.py"
+python3 "$D/design/check.py" > "$T/design"
+diff -u "$D/design/nested.txt" "$T/design"
+python3 "$D/sparse/check.py"
+python3 "$D/sparse/global5.py" > "$T/sets"
+c++ -O3 -std=c++17 "$D/sparse/triples.cpp" -o "$T/triples"
+"$T/triples" < "$T/sets"
+(cd lean && lake build WittCarryAtlas.Independence.Simple WittCarryAtlas.Cycle16.Maximal && lake env lean Audit16.lean)
+```
+
+The numeric lower-bound replay ends with `no triple`. See the
+[targeted audit](research/chapter16/formal/README.md).
+
+### First two cycles
+
 From the root, use Python 3.10+ with assertions on.
 
 ```sh

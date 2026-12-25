@@ -6,12 +6,20 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle three starts at `11f8d9a2551de60ef9da04c62a5df7d84e7db8a2`.
+[Lean](chapter16/formal/README.md) `b8b7f701f174d7f9592bbb9fd2432467082a814a`,
+[reversal](chapter16/symmetry/README.md) `a14fb3d7cb9fd93f97191235d13b142536c99e55` and
+[sparse recovery](chapter16/sparse/README.md) `1c6e55c73f1b2cbe821490aca24cb7debb08407d`
+were combined with the ternary maximal case and nested schedules.
+Next formalize the weighted ghost leading terms for general nonlinear
+exponents. For reversal distinguish inherited failures from new paths.
+For sparse recovery extend the unrestricted search beyond five digits.
+
 Cycle two starts at `659e75206941222c3ca2d2034bab50df38de7eb1`.
 [Independence](chapter16/independence/README.md) at `5ca455192a4da0c2540ea3ae885c8c0f5a98cd3c`
 includes the support correction. [Readings](chapter16/readings/README.md)
 at `fadc501d0fdc6919a4a83c1ff2fe4ed81e561c0c` uses the parameterized tie sampler.
-Next review the all-prime proof for formalization and compile the
-[ternary draft](chapter16/suffix.md) before promoting it. See
+See
 [cycle structure](chapter16/cycles/README.md) and [geometry](chapter16/geometry.md).
 
 ## Chapter 15

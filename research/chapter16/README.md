@@ -1,5 +1,19 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle three · Proof progress, symmetry and sparse recovery
+
+Base `11f8d9a2551de60ef9da04c62a5df7d84e7db8a2`. [Reproduction](../../CHECKS.md#cycle-three)
+
+- [16.7](formal/README.md) Lean verifies injectivity of the degrees and
+  independence of the zero and single-unit words at all primes and lengths.
+  The general nonlinear leading terms are still open in Lean.
+- [16.8](symmetry/README.md) tracks the four-degree discrepancy through
+  a generation without asymmetric ties and its return at length nine.
+- [16.9](sparse/README.md) certifies the global five-digit optima of
+  two histogram or four numeric readings across all tie words.
+- [16.10](design/README.md) gives nested optimal schedules from five
+  through eight digits for the first word on each edge.
+
 ## Cycle two · Independence, cycles and wire cost
 
 Base `659e75206941222c3ca2d2034bab50df38de7eb1`. Research arguments and finite checks.

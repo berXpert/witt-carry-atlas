@@ -4,6 +4,11 @@
 
 ## Chapter 16
 
+Cycle three · [Lean](chapter16/formal/README.md) reduces universal
+independence to the nonlinear leading terms. [Symmetry](chapter16/symmetry/README.md)
+fails again at nine. [All-word minima](chapter16/sparse/README.md)
+and [representative minima](chapter16/design/README.md) measure different tasks.
+
 [Chapter overview](chapter16/README.md) · [Replay](../CHECKS.md#chapter-16)
 
 The full response has a triangular basis. Determine the shortest consecutive

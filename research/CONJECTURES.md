@@ -16,6 +16,16 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.5 · Lean checks [the degree schedule, conditional reduction and subfamilies](chapter16/formal/README.md).
+  The universal theorem remains a research proof.
+- C16.6 · Observation. [Digit negation](chapter16/symmetry/README.md)
+  fails to reverse 4, 0, 18 tie words at lengths 7, 8, 9.
+- C16.7 · Exhaustive finite checks. At length five the unrestricted
+  [all-word minima](chapter16/sparse/README.md) are two histogram or four
+  numeric degrees. The six and seven minima are window restricted.
+- C16.8 · [One representative per edge](chapter16/design/README.md)
+  attains the dimension lower bound at each length from five through eight.
+
 - C16.1 · Research proof. [Full numeric rank](chapter16/independence/README.md)
   at all primes and lengths. Interpolation checks at 2, 3, 5 and 7.
 - C16.2 · Observation. [Reversal fails](chapter16/cycles/README.md)
