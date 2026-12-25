@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle eleven · [Across states](chapter16/states/README.md) settles the
+seven length-23 groups. Next formalize the odd-length sign recurrence
+and determine when zeros preserve or reset it. Characterize the eight
+unresolved length-17 pairs under the compact test. Freeze a new mixed
+panel before measuring it. Derive the [Lean expansion hypotheses](chapter16/shared/README.md).
+
 Cycle ten · [State 19](chapter16/filter/README.md) admits an arithmetic
 test. Directly test the seven forecast groups at length 23. Investigate
 the contact cutoff and whether other merged states admit an analogous
