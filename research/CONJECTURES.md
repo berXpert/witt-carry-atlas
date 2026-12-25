@@ -16,6 +16,20 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.22 · [Research proof](chapter16/horizon/README.md). From 12211111
+  or 12221121 there is a specified first failure at every positive
+  odd horizon. Direct checks through 13 generations. No unrestricted
+  predictor claimed.
+- C16.23 · [Research proof](chapter16/sixgaps/README.md). At least
+  3t+9 distinct positive gap magnitudes at length 13+2t for integers
+  t ≥ 0. The shifted cubing comparison is finite through degree 107.
+- C16.24 · [Lean theorem](chapter16/residue/README.md). GhostBridge
+  proved. Two Seed hypotheses suffice for exact arbitrary alternating
+  conservation. Concrete pairs still need formal seed proofs.
+- C16.25 · [Finite ancestor schedules](chapter16/early/README.md).
+  For target 13 at prefix length five, depths and two offsets suffice
+  in the fitted sample. No out-of-sample guarantee.
+
 - C16.18 · [Sufficient tests and finite score](chapter16/predict/README.md).
   All 275 failures through thirteen have the 122/211 prefixes. The
   all-length assertion is open. At thirteen, 128 true alerts, 82

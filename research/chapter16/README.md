@@ -1,5 +1,20 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle seven · How far ahead?
+
+Base `94dd9270a0558b475373962fcfa8e431b7ed8221`. [Replay](../../CHECKS.md#cycle-seven)
+
+- [16.23 · First failures](horizon/README.md) gives a construction for
+  every odd forecast horizon from two eight-digit prefixes. Direct
+  checks through thirteen generations matched, including all proper prefixes.
+- [16.24 · Six gaps](sixgaps/README.md) relates the gaps 6 and 18 by
+  a truncated cube and constructs at least 3t+9 different gap magnitudes
+  at length 13+2t.
+- [16.25 · Lean](residue/README.md) closes both ghost comparisons and
+  proves conservation from two seeds for arbitrarily many returns.
+- [16.26 · Early readings](early/README.md) measures ancestor recognition
+  and the limits of reusing fitted coefficient dictionaries.
+
 ## Cycle six · Predicting symmetry failures
 
 Base `788373d2c740f715ec620dae0a9fbbf8bcf4460b`. [Replay](../../CHECKS.md#cycle-six)

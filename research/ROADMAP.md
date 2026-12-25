@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle seven · [First occurrence](chapter16/horizon/README.md) is
+predictable at unbounded selected horizons. Next classify other
+prefixes that permit this choice. Study cancellation at m=7r, prove
+concrete [Lean seeds](chapter16/residue/README.md), and test a rule
+on unseen suffixes without selecting the branch in advance.
+
 Cycle six · [Prediction](chapter16/predict/README.md) isolates six
 first failures under 12220220. Derive the missing terms beyond 2430
 and at the equality boundary of the seed window. Test on new prefixes

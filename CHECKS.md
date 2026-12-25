@@ -10,6 +10,38 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle seven
+
+Use Python 3.10+, C++17, GMP and assertions. The path replay at 21
+digits is the expensive step. It only traverses the specified paths.
+The two forecasts at 21 were recorded after the 19-digit check.
+
+```sh
+D=research/chapter16
+H="$D/horizon"
+T=$(mktemp -d)
+python3 "$H/seeds.py"
+python3 "$H/forecast.py" > "$T/forecasts"
+diff -u "$H/forecasts.txt" "$T/forecasts"
+c++ -O3 -std=c++17 "$H/path.cpp" -lgmpxx -lgmp -o "$T/path"
+python3 "$H/verify.py" "$T" "$T/path" > "$T/actual"
+cat "$H/forecasts.txt" "$H/extra.txt" | sort > "$T/expected"
+sort "$T/actual" > "$T/sorted"
+diff -u "$T/expected" "$T/sorted"
+python3 "$D/sixgaps/check.py" > "$T/gaps"
+diff -u "$D/sixgaps/results.txt" "$T/gaps"
+c++ -O3 -std=c++17 "$D/early/early.cpp" -lgmp -o "$T/early"
+for n in 4 5 6 7 8 9 10 11 12; do "$T/early" "$n" > "$T/p$n"; done
+python3 "$D/early/check.py" "$T" > "$T/results"
+diff -u "$D/early/results.txt" "$T/results"
+(cd lean && lake build WittCarryAtlas.Residue16.Bridge)
+```
+
+See [the residue proof](research/chapter16/residue/README.md) for the
+seven axiom checks. [Horizon](research/chapter16/horizon/README.md)
+and [gap counting](research/chapter16/sixgaps/README.md) are written
+arguments with finite seed checks.
+
 ### Cycle six
 
 From the repository root use Python 3.10+, C++17, GMP, OpenMP and
