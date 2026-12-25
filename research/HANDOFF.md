@@ -6,6 +6,14 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle five base `fd070d9cba0c95cb8950c2cf7cf15c49816150ad`. [Lean transport](chapter16/transport/README.md)
+`09abd081ab744a6d3b50b94e31404fd6c6a1b647`, [substitutions](chapter16/origins/README.md)
+`2c1013e27197230e35c78ca6506c01e9d9a3989a`, [offsets](chapter16/offset/README.md)
+`6e05b77b3cedb88a7bb0ad109746e9d70ce8b5d1`. The [census](chapter16/ancestry/README.md)
+finds 65 exceptional pairs through twelve. Next seek an invariant on the
+other prefix subtrees or a counterexample. Distinguish unequal parent
+depths from delayed-order gaps. Formalize the two ghost precision bounds.
+
 Six-digit replay `9acbc3d1d74f04ff31f3294ffc46db659368fb58`.
 Cycle four starts at `56840a0d11f89fe912ec392505dcf83515701afa`.
 [Families](chapter16/families/README.md) `4c3ecf716c3be74907b103ec091cbcffd5b68cf0` and

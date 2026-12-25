@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Cycle five · [122 and 211](chapter16/ancestry/README.md) contain
+all observed reversal failures through twelve. [Replacement families](chapter16/origins/README.md)
+give growing discrepancies. [Lean](chapter16/transport/README.md) proves
+the conditional Witt transition. [Offset recovery](chapter16/offset/README.md)
+loses information about unordered pairs at nine.
+
 Cycle four · [Conserved offsets](chapter16/transfer/README.md) explain
 why the signed gaps 4, −4, 10 and −15 survive on selected paths.
 [Short extensions](chapter16/families/README.md) also exhibit erasure.

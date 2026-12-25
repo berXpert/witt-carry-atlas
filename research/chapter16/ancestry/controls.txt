@@ -1,0 +1,14 @@
+7 122 ties 34 exceptions 2
+depth mismatch 0
+8 122 ties 54 exceptions 0
+9 122 ties 260 exceptions 9
+depth mismatch 0
+10 122 ties 558 exceptions 0
+11 122 ties 2218 exceptions 42
+both orientations 12211221122 21111221122
+both orientations 12211222211 21111222211
+both orientations 12222111122 21122111122
+both orientations 12222112211 21122112211
+depth mismatch 4
+12 122 ties 5430 exceptions 12
+depth mismatch 12

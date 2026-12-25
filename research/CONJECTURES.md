@@ -16,6 +16,18 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.14 · [Finite census](chapter16/ancestry/README.md). All 65
+  exceptional pairs through length twelve start with 122 and 211.
+  Conjecture for all lengths, including leading zeros, remains open.
+  The twelve-digit examples disprove an odd-length-only restriction.
+- C16.15 · [Finite measurements](chapter16/origins/README.md). Four
+  final-digit replacements give gaps following −15·3^k and 9·3^k+1.
+  No infinite claim.
+- C16.16 · [Lean implication](chapter16/transport/README.md). Actual
+  path conservation given starting orders and two precision bounds per step.
+- C16.17 · [Offset histogram](chapter16/offset/README.md). At length
+  nine the addition of unordered pairs raises rank from 319 to 328.
+
 - C16.12 · [Restricted block tree](chapter16/transfer/README.md). Exactly one of the 2^k paired zero-sign paths preserves the initial nonzero gap. A reset erases it for all later blocks of this type. The abstract offset calculation is Lean verified.
 - C16.13 · [Six-digit replay](chapter16/six/README.md). The unrestricted minima lie in 5–70 numeric and 4–21 histogram degrees.
 

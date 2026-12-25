@@ -10,6 +10,34 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle five
+
+Use Python 3.10+, C++17 with GMP development headers, and assertions on.
+OpenMP is optional. Run from the repository root.
+
+```sh
+D=research/chapter16
+A="$D/ancestry"
+T=$(mktemp -d)
+c++ -O3 -std=c++17 -fopenmp "$A/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+c++ -O3 -std=c++17 "$D/origins/samples.cpp" -lgmp -o "$T/samples"
+for n in $(seq 1 12); do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$A/summarize.py" "$T" 12 > "$T/results"
+python3 "$A/controls.py" "$T" > "$T/controls"
+python3 "$A/padding.py" "$T" "$T/samples" > "$T/padding"
+python3 "$A/cause.py" > "$T/cause"
+for f in results controls padding cause; do diff -u "$A/$f.txt" "$T/$f"; done
+python3 "$D/origins/verify.py" "$T/samples" --survey
+python3 "$D/offset/check.py"
+(cd lean && lake build WittCarryAtlas.Transport.Path && lake env lean Audit16Origin.lean)
+```
+
+The scanner prints length, precision and unresolved count to stderr.
+The offset replay uses cached edge sets at lengths eight and nine, checked
+independently by controls.py. Six Lean axiom inspections reported only
+propext, Classical.choice and Quot.sound. The build covers the new modules
+and their imports.
+
 ### Cycle four
 
 ```sh
