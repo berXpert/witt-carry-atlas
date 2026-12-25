@@ -16,6 +16,22 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.48 · [Lean](chapter16/probeslean/README.md). The numeric upper
+  bound and exact output rank hold over every prime field.
+- C16.49 · [Finite verification](chapter16/high/README.md). C16.47
+  holds at all 36 internal cuts through nine ternary digits.
+- C16.50 · [First](chapter16/structure/README.md) and
+  [second](chapter16/structure/second.md) internal cuts attain the
+  proposed ranks at every length. Written proofs with finite certificates.
+  Five readings alone fail at cut two on lengths 358 + 243s, s nonnegative.
+- C16.51 · [Research proof](chapter16/middle/README.md). A dense
+  coefficient certificate and the first cut imply rank at least j+2
+  for all internal cuts, settling the last one.
+- C16.52 · [Reduction](chapter16/middle/reduction.md). At each n at
+  least three it suffices to settle the two central cuts specified there.
+  The limiting one-half cost ratio is conditional on C16.47 and the
+  full-response independence argument.
+
 - C16.42 · [Frozen test](chapter16/panel/README.md). Among 384 selected
   six-digit continuations, 382 decisions agreed and two abstained.
   Eight of ten first failures were forecast. Both abstentions resolved
@@ -35,7 +51,7 @@ Keep a mathematical statement separate from the evidence for it. Independent con
   Failure ranks are finite measurements through 13.
 - C16.47 · [Conjecture](chapter16/cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs).
   The numeric reconstruction tensor saturates the triangular rank
-  bound at every internal cut. Checked for all ternary lengths 1–6.
+  bound at every internal cut. See C16.48–52 above for current evidence.
 
 - C16.38 · [Research proof](chapter16/states/README.md). At odd lengths
   without zeros, subtracting even-position signs from the first sign

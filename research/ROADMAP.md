@@ -5,11 +5,13 @@
 ## Chapter 16
 
 **Current plan · [Five original experiments](chapter16/README.md#the-five-original-experiments).**
-Cycle twelve completed the mixed-prefix forecast, zero reset analysis,
-sign theorem and deep-case classification. The next priority is
-[reconstruction across cuts](chapter16/cost/README.md). Test C16.47
-at seven digits, then return to independence and distributed outputs.
-Use the [chapter roadmap](chapter16/README.md#roadmap) for milestones.
+Cycle thirteen establishes the reconstruction upper bound in Lean,
+checks the conjecture through nine digits and reduces the general
+question to [two central cuts](chapter16/middle/reduction.md). Next
+return to full-response independence and a second prime. Keep a
+bounded reconstruction task on propagation and central minors.
+Then investigate distributed outputs on a common layout.
+See the [chapter roadmap](chapter16/README.md#roadmap).
 
 ### Previous cycle plans
 

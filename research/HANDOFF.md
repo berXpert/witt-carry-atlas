@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle thirteen base `c5ba70c949d64b9b77615aaee9f0797552495f88`. [Rank status](chapter16/README.md)
+and [replays](../CHECKS.md#cycle-thirteen).
+
+- `codex/astra-16-high` · `3c68c5d8307636e322355a150c77f1f185fa4715`
+- `codex/lean-16-probes` · `502dddcdfac7ff5ecee95226bf21d2afe6c099da`
+- `codex/astra-16-structure` · `0601b02f02b6777e27cd3fba826d8a1312e4d117`
+
+C16.47 remains open at general middle cuts. The all-prime upper bound
+and output rank are Lean theorems. The edge results are written proofs
+with finite certificates. The next test at length ten targets ranks
+81 and 127. Distinguish a restricted-probe failure from a failure
+of the full conjecture.
+
 Cycle twelve base `19e7c42d4f425049374bca011b7c5780928e7fcc`. Frozen panel
 `vela-16-panel` at `d1517b61197d2f7895810752e8c951e501056e28`.
 [Results](chapter16/panel/results.txt) preserve both abstentions.
