@@ -10,6 +10,40 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle ten
+
+Use Python 3.10+, g++ with GMP and assertions enabled. Set CENSUS
+to the cycle-six directory through length 13. The four length-21
+traversals in the direct test are computationally expensive.
+
+```sh
+D=research/chapter16
+F="$D/filter"
+T=$(mktemp -d)
+python3 "$D/triplet/check.py"
+g++ -O3 -std=c++17 "$D/contrast/contrast.cpp" -lgmp -o "$T/contrast"
+python3 "$D/contrast/check.py" "$T/contrast" "$CENSUS"
+g++ -O3 -std=c++17 "$F/indicator.cpp" -lgmp -o "$T/indicator"
+python3 "$F/forecast.py" "$T/indicator" 13 17 19 > "$T/old"
+diff -u "$F/training.txt" "$T/old"
+python3 "$F/forecast.py" "$T/indicator" 21 > "$T/forecasts"
+diff -u "$F/frozen21.txt" "$T/forecasts"
+g++ -O3 -std=c++17 "$F/direct.cpp" -lgmp -o "$T/direct"
+python3 "$D/cover/sample.py" "$T/direct" "$T/forecasts" > "$T/rows"
+python3 "$F/verify.py" "$T/rows"
+g++ -O3 -std=c++17 "$F/contact.cpp" -lgmp -o "$T/contact"
+python3 "$F/early.py" "$T/contact" > "$T/early"
+diff -u "$F/early.txt" "$T/early"
+python3 "$F/gate.py" "$T/contact" > "$T/gate"
+diff -u "$F/gate.txt" "$T/gate"
+(cd lean && lake build WittCarryAtlas.Boundary16.Word)
+```
+
+The [boundary formalization](research/chapter16/boundary/README.md)
+lists eight axiom checks. The [state filter](research/chapter16/filter/README.md)
+and [three-to-one proof](research/chapter16/triplet/README.md) are
+separate written arguments. The length-23 readings are forecasts only.
+
 ### Cycle nine
 
 Use Python 3.10+, g++ with GMP and assertions enabled. Set CENSUS to

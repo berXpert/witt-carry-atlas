@@ -1,5 +1,19 @@
 # Chapter 16 · Tensor geometry of Witt carries
 
+## Cycle ten · What state 19 forgets
+
+Base `993a4173789309bfd8948ce642afe3ea7faf02cb`. [Replay](../../CHECKS.md#cycle-ten)
+
+- [16.35 · State filter](filter/README.md) distinguishes the three
+  length-19 groups ten digits ahead. Twelve frozen six-digit forecasts
+  matched through both sides of each length-21 target.
+- [16.36 · Six endings](triplet/README.md) proves the three-to-one
+  gap relation under explicit order and window bounds.
+- [16.37 · Earlier readings](contrast/README.md) compares three ways
+  to recover the excess and tests 384 selected endpoints.
+- [16.38 · Lean boundary](boundary/README.md) derives the 411/407
+  split conditional on the retained expansion and initial data.
+
 ## Cycle nine · The unpaired word and new families
 
 Base `5dff98dfd76a6e09a81ea6461b8e4491e98dbf0f`. [Replay](../../CHECKS.md#cycle-nine)

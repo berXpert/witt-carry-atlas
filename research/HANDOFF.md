@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle ten base `993a4173789309bfd8948ce642afe3ea7faf02cb`. [Length-21 forecasts](chapter16/filter/frozen21.txt)
+at `757afe70f0622ec51d12ea40a9a97cffcfe0a85d` matched all twelve targets.
+
+- `codex/astra-16-triplet` · `c41f1899b86b2c4eddc1b3a595075ab2b9ebb14e`
+- `codex/astra-16-contrast` · `e005320b00ca426daba7d5e82fcd4bc3b29c6a43`
+- `codex/lean-16-boundary` · `b6ff5ae607f9edce742f92c07398942322988e57`
+
+The ten-step rule is a later deduction. [Gate output](chapter16/filter/gate.txt)
+includes length-23 predictions without direct traversal. Its labels
+describe endpoint reversal, not absence of earlier failures. The old
+length-13 family is outside that rule's strict bound.
+
 Cycle nine base `5dff98dfd76a6e09a81ea6461b8e4491e98dbf0f`. [Frozen covers](chapter16/cover/README.md)
 at `030a2625e289eeee212a939ef4133a719eacdee3`, follow-up at
 `62086bca475de6fd5dbc44cd9717654e7102bda6`.

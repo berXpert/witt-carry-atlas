@@ -16,6 +16,19 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.34 · [Arithmetic filter](chapter16/filter/README.md). A contact
+  at generation nine explains the three length-19 outcomes under the
+  specified continuation. The separate six-digit test matched 12/12
+  length-21 predictions. No global coverage claim.
+- C16.35 · [Research proof](chapter16/triplet/README.md). Four long
+  endings and two short endings read the same polynomial. With the
+  stated hypotheses the long signed gap is triple the short gap.
+- C16.36 · [Contact tests](chapter16/contrast/README.md). The five-,
+  six- and corrected seven-step readings agree on the named cases.
+- C16.37 · [Lean implication](chapter16/boundary/README.md). The
+  retained fork expansion and seed orders imply the 411/407 split.
+  Formal verification of these inputs remains open.
+
 - C16.30 · [Boundary](chapter16/unpaired/README.md). The mixed
   delays 411 and 407 occur together in only one length-nine pair.
   The negative fork explains the split and subsequent conservation.

@@ -4,6 +4,11 @@
 
 ## Chapter 16
 
+Cycle ten · [State 19](chapter16/filter/README.md) admits an arithmetic
+test. Directly test the seven forecast groups at length 23. Investigate
+the contact cutoff and whether other merged states admit an analogous
+test. Formalize the [shared polynomial](chapter16/triplet/README.md).
+
 Cycle nine · [Model comparison](chapter16/cover/README.md). Separate
 the three length-19 prefixes reaching the same six endings using early
 arithmetic data. Explain when the long gap equals three times the short
