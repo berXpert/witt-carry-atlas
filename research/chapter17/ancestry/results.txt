@@ -1,0 +1,13 @@
+seed 1201 windows 36 84 108 orders 8 16 18 16
+seed 1202 windows 36 84 108 orders 8 16 16 18
+seed 2101 windows 36 84 108 orders 8 16 18 16
+seed 2102 windows 36 84 108 orders 8 16 16 18
+n d family tied untied gap all-at-d tied-at-d gaps-at-d
+4 8 4 4 0 2 8 4 0 2
+6 24 16 8 8 6 88 32 0 6
+8 72 64 48 16 18 604 176 0 18
+10 216 256 160 96 54 3596 960 0 54
+12 648 1024 704 320 162 19784 4672 0 162
+pairs 78 distinct endpoints 80
+opposite flags at lengths 4 6 8 10 12: 0 6 19 7 78
+distinct endpoints by length-11 order: (432, 33) (486, 47)

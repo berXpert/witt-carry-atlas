@@ -1,0 +1,61 @@
+# Chapter 17 roadmap · Three objects, one shadow
+
+[Chapter overview](README.md) · [Claim register](../CONJECTURES.md#chapter-17) · [Replay](../../CHECKS.md#chapter-17)
+
+## The question to return to
+
+Given an allowed set of words, a coefficient window and a target, can
+we predict the cost of identifying a word, computing its cancellation
+and protecting that cancellation from the digit dynamics? The aim is a
+prediction **before** generating the pair census.
+
+Cycle 1 started at `1e5f6934fb0bc3dc5b73f7b17665fe1ce04ef295`.
+The small census separates the questions. The twelve-digit census
+locates the obstruction. The fourteen-digit family shows that the
+obstruction can disappear as the arithmetic scales. No universal
+redundancy law is claimed.
+
+## Resume here · Cycle 2
+
+**First priority — explain the localization.** Among 531,441 words,
+only 80 occur in the short unequal-gap pairs. All 80 belong to a
+family of 1,024 words. Is there an arithmetic reason the other
+530,417 words cannot enter such pairs at this cutoff?
+
+1. For each pair record the first differing digit, common seed, first
+   three differing coefficients and whether the residue changes.
+   Compare the 80 endpoints with other depth-648 words. Include the
+   4,672−704 positive controls outside the family.
+2. Use the first nonzero terms of the parent difference to predict
+   which pairs can have weight at most three. Freeze a necessary
+   condition before testing another length. A counterexample should
+   retain the actual two words and their first four differences.
+3. Compare both labels and the required check counts again. Stop this
+   line after one proved exclusion or one minimal counterexample.
+   Return to the table below even if the full classification is open.
+
+## Parallel questions and stopping points
+
+| Track | Cycle 1 evidence | Next discriminating test | Return after |
+|---|---|---|---|
+| Reconstruction | [Six outcomes at fixed ranks](geometry/README.md) | Match transcript counts as well as ranks and compare flag distances at three digits | First matched pair or exhaustive exclusion in a stated pool |
+| Computation | [Rank three within both families](scale/README.md) | Predict the middle rank on the union of all equal-depth words from the residue states | A rank certificate or the first word needing an additional state |
+| Protection | [13 supported directions](protection/README.md) | Predict whether the triangle reappears in the next family using actual differences before projection | A supported triangle or an explicit two-check design |
+| Nonlinear cost | [Three quadratic checks](protection/quadratic.md) | Minimize shared multiplications instead of expanded terms | One lower bound and one circuit, even if they differ |
+| Arithmetic origin | [Gap recurrence](ancestry/README.md) | Do all words of depth 8·3^k at length 4+2k have gap zero or 2·3^k? | A counterexample or a sufficient condition covering a new seed |
+| Formalization | [Earlier distance theorem](../chapter16/protect/README.md) | Prove the two-check obstruction from the six signed pair directions over the ternary field | A conditional theorem with the finite census listed separately |
+
+## Rules for comparisons
+
+- Record the domain, digit order, degree endpoints, label, numeric or
+  one-hot encoding, field, cut and erasure model. Separate a new
+  arithmetic reading from a check of existing readings.
+- Always report a word collision, the direct target rank where feasible,
+  and the shortest unequal-label distances together. If a measurement
+  is missing, mark it open. Do not infer these quantities from each other.
+- Report rank, number of symbols and evaluation cost separately.
+  Count genuine supported directions before projecting. Keep endpoints
+  for nonlinear tests. Distinguish construction from minimality.
+- Before going deeper, update this page with the strongest counterexample,
+  one outstanding assumption and one next experiment. Preserve the
+  [Chapter 16 questions](../ROADMAP.md#chapter-16) independently.

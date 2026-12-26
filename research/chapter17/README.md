@@ -1,0 +1,101 @@
+# Chapter 17 · Three objects, one shadow
+
+*What must survive when the number itself can disappear?*
+
+[Roadmap and return points](ROADMAP.md) · [Reproduce the experiments](../../CHECKS.md#chapter-17) · [Chapter 16](../chapter16/README.md)
+
+Start with a ternary word. Read a few coefficients of its Witt carry
+response. The same readings can tell us which word we saw, whether a
+child carry was delayed, or whether we can still recognize that delay
+after losing readings. A single rank measurement can hide all three
+distinctions. The goal of this chapter is to find which structure
+each question really requires.
+
+## Start with nine words
+
+Choose three coefficients. For each of the six choices below, the
+two numeric cut ranks are (3,3). Remove any one reading and they are
+(3,2). Even the ranks of the three individual readings agree position
+by position. Yet the answers change every time we change one degree.
+
+| Degrees | Recover the word now? | Detect cancellation now? | What survives any one loss? |
+|---|---|---|---|
+| 2, 9, 19 | No | No | Neither |
+| 2, 14, 19 | Yes | Yes | Neither |
+| 2, 14, 18 | No | Yes | Neither |
+| 3, 14, 18 | No | Yes | Flag only |
+| 3, 14, 19 | Yes | Yes | Flag only |
+| 11, 14, 19 | Yes | Yes | Both |
+
+For example at 3, 14, 18 the words 12 and 21 both read 012.
+They have the same flag. The two positive words read 110 and 200,
+each separated from every negative word in at least two positions.
+Lose any one position and the flag still survives. The [nine-word
+experiment](geometry/README.md) checks all 969 triples. Here the
+common shadow is the collection of ranks under *all* deletions.
+
+## Three mathematical objects
+
+Write $R_S(w)$ for the numeric parent coefficients in a schedule S.
+Let $p,q$ be the orders obtained by appending digits 1 and 2. The flag
+is $F(w)=[p\ne q]$ and the gap is $G(w)=|p-q|$.
+
+1. **Reconstruction.** The fibers of $R_S$ partition the words.
+   Can two different words give the same transcript? Injectivity
+   requires singleton fibers.
+2. **Computation.** The scalar tensor F assigns a value directly to
+   each digit tuple. Can F be decoded from the readings? It must be
+   constant on every fiber. Its cut ranks instead measure the cost of
+   computing that tensor in a specified layout.
+3. **Protection.** Join two words when their labels differ. Mark
+   each edge with the positions and values of its reading differences.
+   Which short edges remain? For nonlinear repairs retain the endpoints
+   too. Differences alone can lose information about the repair.
+
+For a target L let $d_L$ be the minimum Hamming distance of transcripts
+over pairs with distinct L. Any r known erasures are tolerable exactly
+when $d_L>r$. Erasing all differing positions proves necessity. For
+sufficiency every surviving transcript has a unique label. This uses
+the [Chapter 16 distance criterion](../chapter16/protect/README.md).
+The new calculations below have no Lean verification.
+
+## How much redundancy buys protection?
+
+At twelve digits keep degrees 2 through 990 inclusive. A check is
+computed before the losses and can itself be erased. All 531,441
+words are allowed. The flag and gap have the same minima in this table.
+
+| Known erasures | Extra raw coefficients from 991–1151 | Linear checks | Quadratic checks | Minimum linear map rank |
+|---:|---:|---:|---:|---:|
+| 1 | 2 | 1 | 1 | 1 |
+| 2 | 3 | 3 | 2 | 2 |
+| 3 | 4 | 4 | 3 | 3 |
+
+- [Full census](twelve/README.md). Only 78 unequal-gap pairs have
+  distance at most three. All 78 change the flag. Two partitions
+  reproduce this list using a shared arithmetic generator. The middle
+  numeric cut still has rank 729 after any three deletions. The direct
+  flag rank is 23. Even full rank can coexist with a lost flag.
+- [Projective plane](protection/README.md). Three coordinates support
+  every ternary projective direction in three variables. This forces
+  linear checks to carry independent information. The optimal schedules
+  use only four original readings. The [quadratic search](protection/quadratic.md)
+  removes the extra symbol using those same four inputs. The locality
+  restriction matters because a decoder allowed to use the entire window
+  could always repeat the flag itself.
+- [Origin of 162](ancestry/README.md). All 80 endpoints start with
+  120 or 210 followed by nine units. A research proof gives the positive
+  gap $2\cdot3^k$ after a four-digit seed and k unit pairs. Why all
+  short differences land in this family remains open.
+- [Fourteen-digit test](scale/README.md). Restrict both lengths to
+  those families. The direct flag rank stays three and the gap triples,
+  but the linear minima fall from (1,3,4) to (1,2,3). This is a family
+  test on 4,096 words at fourteen, not a census of the full tree.
+
+The comparison with arithmetic tensor geometry motivates the cut
+measurements. The arguments here use matrix factorization, finite
+field arithmetic and Hamming distance. They do not invoke an adelic
+comparison theorem.
+
+**Return point.** [Which short differences can the arithmetic produce?](ROADMAP.md)
+This connects the projective obstruction to its origin in the digits.

@@ -1,0 +1,11 @@
+Counter({972: 8, 990: 4, 984: 2, 988: 2})
+best single 15 1140
+1 1 0 None
+1 2 1762 (992, 1004)
+example diff []
+2 2 0 None
+2 3 2058 (1007, 1008, 1013)
+example diff []
+3 3 0 None
+3 4 180 (1013, 1016, 1023, 1033)
+example diff []

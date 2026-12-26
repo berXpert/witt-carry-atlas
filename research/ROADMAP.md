@@ -2,6 +2,13 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
+## Chapter 17
+
+[Cycle 1](chapter17/README.md) separates reconstruction, direct flag
+computation and protection. [Resume at cycle 2](chapter17/ROADMAP.md)
+with the localization of the 80 vulnerable words. Test predicted
+supports against the other words of the same depth.
+
 ## Chapter 16
 
 [Cycle twenty-five](chapter16/roots/README.md) confirms the high-stem

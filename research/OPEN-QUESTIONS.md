@@ -2,6 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 17
+
+Why do all 78 short unequal-gap pairs land in the same two seed
+families? Can we predict [supported directions](chapter17/protection/README.md)
+from the digits before enumerating the rows? The [roadmap](chapter17/ROADMAP.md)
+separates this question from extending the gap law to every word of
+the same depth.
+
 ## Chapter 16
 
 Can the [short window](chapter16/highroot/README.md) match a 27th power
