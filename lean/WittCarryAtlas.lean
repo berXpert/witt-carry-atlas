@@ -238,3 +238,5 @@ import WittCarryAtlas.Geometry.Reconstruction
 import WittCarryAtlas.Examples.Reflection
 import WittCarryAtlas.Seed17
 import WittCarryAtlas.Endpoints17
+import WittCarryAtlas.Directions17
+import WittCarryAtlas.Memory17

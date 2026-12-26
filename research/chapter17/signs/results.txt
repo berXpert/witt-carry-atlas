@@ -1,0 +1,24 @@
+seed A[8:11] [2, 0, 0] Z[18:20] [1, 0]
+beta 2 A,Z monomials [((0, 18), 1), ((32, 4), 1), ((41, 0), 1)]
+beta 1 A,Z monomials [((0, 18), 1), ((27, 6), 1), ((32, 4), 2), ((41, 0), 1)]
+pairs 1 reachable triples, full states, l values 3 3 []
+pairs 2 reachable triples, full states, l values 10 10 []
+pairs 3 reachable triples, full states, l values 21 32 [0, 1]
+pairs 4 reachable triples, full states, l values 27 90 [1, 2]
+pairs 5 reachable triples, full states, l values 27 189 [0, 1, 2]
+pairs 6 reachable triples, full states, l values 27 240 [0, 1, 2]
+pairs 7 reachable triples, full states, l values 27 243 [0, 1, 2]
+pairs 8 reachable triples, full states, l values 27 243 [0, 1, 2]
+pairs 9 reachable triples, full states, l values 27 243 [0, 1, 2]
+pairs 10 reachable triples, full states, l values 27 243 [0, 1, 2]
+length 14 cutoff 2964 routes tested {1: 0, 2: 4} collisions 0
+length 16 cutoff 8892 routes tested {1: 4, 2: 24} collisions 0
+length 18 cutoff 26676 routes tested {1: 6, 2: 80} collisions 2
+2101111121 111211 121121 1 2
+2101111212 221211 112121 0 1
+2101112121 112122 211212 1 1
+2101112122 122121 112212 2 0
+2101121121 111211 121121 1 2
+2101121212 221211 112121 0 1
+2101122121 112122 211212 1 1
+2101122122 122121 112212 2 0

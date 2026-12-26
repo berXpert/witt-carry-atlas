@@ -6,6 +6,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 17
 
+Cycle 3 base `c81efd62ef35e03c022b5ae1b4cd2286616a0733`. [Return point](chapter17/ROADMAP.md)
+and [replay](../CHECKS.md#chapter-17). Two independent implementations
+of the same recurrence agree on all three eighteen-digit windows.
+The seven-register argument is a research proof. The Lean results
+concern the four-direction model and a conditional memory lower bound.
+Keep the two-family restriction when comparing the first flag cutoffs.
+
 Cycle 2 base `530dd42e6bb075b02b9827d5cdc7b67afa995d43`. [Results](chapter17/localization/README.md)
 and [return point](chapter17/ROADMAP.md). The digit test was fitted to
 the census. The independent block arithmetic starts from short ghost

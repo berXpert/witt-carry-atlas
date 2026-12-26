@@ -1,0 +1,24 @@
+length K 12 990 words endpoints zero zero-endpoints 1024 80 424 66
+profile test 0 groups mixed max profiles sum 36 24 3 69
+profile test 1 groups mixed max profiles sum 94 30 3 129
+profile test 2 groups mixed max profiles sum 226 8 2 234
+profile test 3 groups mixed max profiles sum 252 1 2 253
+984 210111111212 210111121121 2 0
+984 210112111212 210112121121 1 2
+988 210122112122 210122211212 1 0
+988 210211122121 210211221212 0 2
+length K 14 2970 words endpoints zero zero-endpoints 4096 140 2568 140
+profile test 0 groups mixed max profiles sum 36 20 4 74
+profile test 1 groups mixed max profiles sum 107 35 4 160
+profile test 2 groups mixed max profiles sum 458 47 3 511
+profile test 3 groups mixed max profiles sum 570 28 3 604
+length K 16 8892 words endpoints zero zero-endpoints 16384 1614 12456 1614
+profile test 0 groups mixed max profiles sum 36 36 5 142
+profile test 1 groups mixed max profiles sum 108 95 5 301
+profile test 2 groups mixed max profiles sum 637 267 5 1012
+profile test 3 groups mixed max profiles sum 921 258 5 1273
+length K 16 8910 words endpoints zero zero-endpoints 16384 276 12456 276
+profile test 0 groups mixed max profiles sum 36 26 5 85
+profile test 1 groups mixed max profiles sum 108 46 4 175
+profile test 2 groups mixed max profiles sum 637 92 4 742
+profile test 3 groups mixed max profiles sum 921 77 4 1009

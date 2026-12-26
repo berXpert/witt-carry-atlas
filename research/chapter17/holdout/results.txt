@@ -1,0 +1,9 @@
+16 population 16384 zero 12456 first 8892
+transcripts at first endpoint 15536 sign ambiguous 1
+K 8892 collisions 0 pairs 116 335 827 endpoints 1614 exceptions 0
+K 8910 collisions 0 pairs 10 50 111 endpoints 276 exceptions 0
+18 population 65536 zero 55496 first 26784
+transcripts at first endpoint 62788 sign ambiguous 1
+K 26784 collisions 0 pairs 4 9 14 endpoints 42 exceptions 0
+K 26730 collisions 4 pairs 4 98 295 endpoints 676 exceptions 0
+K 26676 collisions 48 pairs 396 1226 2955 endpoints 5838 exceptions 0

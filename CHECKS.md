@@ -10,6 +10,24 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 17
 
+### Cycle 3
+
+Run Cycle 1 and Cycle 2 below first and reuse their scratch directory
+T. Keep assertions enabled. Cycle 3 also needs a C++17 compiler,
+Python 3.10+, the pinned Lean 4.30.0 and several GB of free memory.
+The optional second eighteen-digit scan takes a few minutes. It
+uses the same seed arithmetic with a separate implementation and
+different groups of positions. Omit FULL=1 for the quicker replay.
+
+```bash
+FULL=1 bash research/chapter17/cycle3.sh "$T"
+bash research/chapter17/formal3/check.sh
+```
+
+The first command also checks the four finite rows used in the Lean
+memory theorem. The second command compiles the two new modules with
+warnings as errors and compares the axiom report.
+
 ### Cycle 2
 
 Run the Cycle 1 full replay below first. Reuse its directory T, including
