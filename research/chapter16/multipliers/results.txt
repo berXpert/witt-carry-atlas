@@ -1,0 +1,18 @@
+equal 0201 False 1522 0 -
+equal double-zero False 992 2052 ('1011001', (48, 60), (52, 62))
+equal zero-units False 4104 1984 ('111011011', (216, 216), (216, 231))
+high 0201 False 1026 0 -
+high double-zero False 2052 0 -
+high zero-units False 4104 0 -
+low 0122 False 172 312 ('101220211', (144, 201), (144, 198))
+low 0122 True 90 0 -
+low 0201 False 172 312 ('101220102', (96, 177), (96, 174))
+low 0201 True 90 0 -
+low 2201 False 0 484 ('101221102', (144, 237), (144, 234))
+low 2201 True 90 0 -
+low 2211 False 0 484 ('101221122', (216, 273), (216, 270))
+low 2211 True 90 0 -
+low double-zero False 968 0 -
+low double-zero True 180 0 -
+low units False 1248 688 ('1101011111', (360, 462), (360, 450))
+low units True 360 0 -
