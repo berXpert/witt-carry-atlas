@@ -1,5 +1,7 @@
 # Descending pairs and the first discrepancy from a cube
 
+**Later progress.** The [cube comparisons](../research/chapter16/revisit/README.md) now follow under explicit windows. The [sign of the descent](../research/chapter16/guard/descent.md) is determined on this domain. The converse and the order bound remain open.
+
 [Discovery log](../DISCOVERIES.md) · [Data](descending.csv) · [Symbolic check](block_identity.py) · [Word experiment](descending.py)
 
 **Research draft after 04c.** The first section summarizes the Lean result. The rest is a new calculation with explicit hypotheses and finite tests. It does not prove the unrestricted word conjecture.

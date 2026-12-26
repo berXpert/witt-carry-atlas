@@ -192,7 +192,7 @@ There is a precise topological illustration. First form each graph polynomial ov
 
 For difference coordinates $r_j$ in $\mathbb F_3[t]$, put independent variables $X,Y$ on a plane. Restrict the polynomial $r_{j+2}(X)-r_j(Y)$ to the Frobenius graph $Y=X^3$. The result is exactly $r_{j+2}(X)-r_j(X)^3$. The order studied in [05.1](../lean/WittCarryAtlas/Witt/RowNonvanishing.lean) is its local intersection multiplicity with that graph. The nonvanishing result rules out the graph being a component.
 
-The quotient is compatible with Frobenius because $(t^3-1)^2=((t-1)^2)^3$. The next question is whether the excess above $9q$ in the preceding table triples indefinitely. Compare the one-step expression $B-A^3$ with the actual two-step discrepancy $C-A^3$ where $C=r_2$. These are distinct expressions. A surface and a Frobenius graph alone do not supply the bundle and modification data of a shtuka.
+The quotient is compatible with Frobenius because $(t^3-1)^2=((t-1)^2)^3$. The [subsequent review](../research/frobenius/astra-review.md) confirms that the excess above $9q$ in this one-step family triples as k increases by three. This is a written proof. Compare the one-step expression $B-A^3$ with the actual two-step discrepancy $C-A^3$ where $C=r_2$. These are distinct expressions. A surface and a Frobenius graph alone do not supply the bundle and modification data of a shtuka.
 
 ## Reproduction
 

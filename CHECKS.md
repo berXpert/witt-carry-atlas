@@ -10,6 +10,37 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty-two
+
+Use Bash, Python 3.10+, NumPy, SymPy, OpenMP, GMP and GNU C++17.
+Allow several minutes for rows and exact searches. Leave assertions enabled.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+G=$D/guard
+T=$(mktemp -d)
+export OMP_NUM_THREADS=4
+(cd lean && lake build WittCarryAtlas.Protect16.Repair)
+g++ -O3 -std=c++17 -fopenmp "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+for n in {1..12}; do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$G/generate.py" > "$T/w22"
+g++ -O3 -std=c++17 "$G/search.cpp" -o "$T/search"
+python3 "$G/run.py" "$T" "$T/search" | diff -u "$G/results.txt" -
+python3 "$G/verify.py" "$T" "$G/results.txt" | diff -u "$G/expected.txt" -
+python3 "$G/geometry.py" "$T" | diff -u "$G/geometry.txt" -
+python3 "$G/small.py" "$T" "$T/search" | diff -u "$G/direct.txt" -
+python3 "$D/twelve/check.py" "$T/atlas12" | diff -u "$D/twelve/results.txt" -
+python3 "$D/revisit/check.py" "$T" | diff -u "$D/revisit/results.txt" -
+python3 exploration/block_identity.py
+for x in early signs; do python3 "$G/$x.py" "$T" | diff -u "$G/$x.txt" -; done
+g++ -O3 -std=c++17 exploration/centers.cpp -o "$T/centers"
+"$T/centers" 26 | diff -u exploration/centers.txt -
+g++ -O3 -std=c++17 exploration/index_search.cpp -o "$T/old"
+"$T/old" 16 | python3 exploration/centers_check.py
+```
+
+
 ### Cycle twenty-one
 
 From the root use Bash, Python 3.10+, NumPy, g++, OpenMP and GMP.

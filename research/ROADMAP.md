@@ -4,12 +4,11 @@
 
 ## Chapter 16
 
-[Cycle twenty-one](chapter16/loss/README.md) separates event, magnitude
-and direction of cancellation. [Cycle 22](chapter16/README.md#roadmap)
-compares child labels and identity under Chapter 15 reading and erasure
-budgets with matched sites. The secondary prediction is equality of
-tie and absolute gap thresholds on all twelve-digit ternary words,
-using [2,K]. Preserve counterexamples and report unresolved cases.
+[Cycle twenty-two](chapter16/guard/README.md) compares protection of
+cancellation and identity. The [cross-chapter review](../RETROSPECTIVE.md)
+reopens the descent converse from 04c. Next compare computing the
+flag directly with computing the readings that protect it. Keep
+the [five experiments](chapter16/README.md#roadmap) in view.
 
 ### Previous cycle plans
 

@@ -2,6 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 16
+
+Can the [descent rule](chapter16/guard/descent.md) be reversed for
+every word? Does the minimum one-erasure flag set become smaller than
+the minimum identity set at five ternary digits? See the
+[cross-chapter review](../RETROSPECTIVE.md) for limits and evidence.
+
 ## Chapter 15
 
 1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [two intervals](chapter15/erasure/README.md#cost-in-the-measured-range) at $(p,m)=(3,5),(2,7)$. Can [shared parity](chapter15/sixbit/README.md) save another reading beyond $2m-3$?
