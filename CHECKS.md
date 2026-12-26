@@ -10,6 +10,26 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty-one
+
+From the root use Bash, Python 3.10+, NumPy, g++, OpenMP and GMP.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+export OMP_NUM_THREADS=4
+(cd lean && lake build WittCarryAtlas.Fiber16.Labels)
+g++ -O3 -std=c++17 -fopenmp "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+for n in {1..11}; do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$D/forecast/check.py" "$T/atlas11" | diff -u "$D/forecast/results.txt" -
+python3 "$D/survival/check.py" "$T" | diff -u "$D/survival/results.txt" -
+python3 "$D/loss/census.py" "$T" | diff -u "$D/loss/results.txt" -
+python3 "$D/loss/independent.py" "$T"
+python3 "$D/loss/polygon.py" | diff -u "$D/loss/polygon.txt" -
+```
+
+
 ### Cycle twenty
 
 From the root use Bash, Python 3.10+, NumPy, g++ and GMP.

@@ -4,11 +4,12 @@
 
 ## Chapter 16
 
-[Cycle twenty](chapter16/compress/README.md) separates retention of cost,
-identity and linear recovery. [Cycle 21](chapter16/README.md#roadmap)
-leads with lost cut ranks and cancellation, including the regular
-hexagon at [2,20] and a held-out test of child-order thresholds.
-Cycle 22 brings Chapter 15 back at matched placements.
+[Cycle twenty-one](chapter16/loss/README.md) separates event, magnitude
+and direction of cancellation. [Cycle 22](chapter16/README.md#roadmap)
+compares child labels and identity under Chapter 15 reading and erasure
+budgets with matched sites. The secondary prediction is equality of
+tie and absolute gap thresholds on all twelve-digit ternary words,
+using [2,K]. Preserve counterexamples and report unresolved cases.
 
 ### Previous cycle plans
 

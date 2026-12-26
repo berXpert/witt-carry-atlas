@@ -1,0 +1,7 @@
+2026-12-25 Chicago. Base 70c90196bcab9ca19b97bb03bb2783074d078355.
+Frozen before measuring length 11. For each threshold use three times
+the corresponding length 9 value, following approximate growth every
+two lengths. Degrees start at 2. Endpoints are inclusive.
+length tie sign pair word
+9 253 279 279 290
+11 759 837 837 870

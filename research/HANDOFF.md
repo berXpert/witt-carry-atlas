@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty-one base `70c90196bcab9ca19b97bb03bb2783074d078355`.
+[Results](chapter16/loss/README.md) · [Replay](../CHECKS.md#cycle-twenty-one).
+
+- `codex/lean-16-fiber` · `65402f6e18ebb71d78f80b2f4bbf1221e9050c33`
+- `codex/astra-16-forecast` · `19996fbd72dde8cf74acbae80ddcd42e9a5786e4`
+- `codex/astra-16-survival` · `d1bdfb53852ed1d99ac7e1fb086335eaa35133f7`
+
+Next compare recovery of child labels and identity with one erased
+reading. State whether the original prefix can also suffer an erasure.
+The three versus four result protects against no deletions. Keep the
+degree pool fixed for any direct comparison.
+
+
 Cycle twenty base `50a886d884361ef3f7a5b01b894d930fa70d2cd4`.
 [Planar results](chapter16/compress/README.md) · [Replay](../CHECKS.md#cycle-twenty).
 
