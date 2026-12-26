@@ -1,0 +1,14 @@
+8892 columns 8262 8586 8748 8802 8829 8838 8847 8856 8865 8874 8883 8892
+directions 58 singleton axes 8748 8856 8874 8892
+both signs [(8748, 8856), (8748, 8874), (8748, 8892), (8856, 8874), (8856, 8892), (8874, 8892)]
+losses checks minimum 1 1 2
+losses checks minimum 2 3 3
+losses checks minimum 3 4 4
+8910 columns 8748 8802 8856 8874 8883 8892 8901 8904 8907 8908 8910
+directions 49 singleton axes 8748 8856 8892
+both signs [(8748, 8892)]
+losses checks minimum 1 1 2
+losses checks minimum 2 2 3
+losses checks minimum 3 4 4
+identity collision 8892 1201111111212122 1201111111212211
+identity collision 8910 1201111111212122 1201111111212211

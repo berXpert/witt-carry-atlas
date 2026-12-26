@@ -11,6 +11,17 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Cycle 2 · Predicting the 80 words
+
+[Direct digit test](digits/README.md) · [Localization and the sixteen-digit test](localization/README.md) · [Last-digit law](flip/README.md) · [Lean scope](formal/README.md)
+
+The block test selects all 80 endpoints without evaluating a response.
+It was fitted to the twelve-digit census. A separate calculation from
+shorter prefixes reproduces the 78 pairs, predicts a first flag endpoint
+of 8892 in the sixteen-digit family, and identifies six extra degrees
+which remove 1,107 of the 1,278 vulnerable pairs. The arithmetic reason
+for the two-prefix restriction is still open.
+
 ## Start with nine words
 
 Choose three coefficients. For each of the six choices below, the

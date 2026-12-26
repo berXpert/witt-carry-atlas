@@ -15,7 +15,36 @@ locates the obstruction. The fourteen-digit family shows that the
 obstruction can disappear as the arithmetic scales. No universal
 redundancy law is claimed.
 
-## Resume here · Cycle 2
+## Resume here · Cycle 3
+
+[Cycle 2](localization/README.md) started at `530dd42e6bb075b02b9827d5cdc7b67afa995d43`.
+The fitted block test has zero errors at twelve digits. Its simple
+residue extrapolation gives 76 false positives among 96 predictions
+at fourteen. The arithmetic recurrence has wider scope. In the
+sixteen-digit family the first flag endpoint is 8892, while the
+last-digit boundary is 8910. One signed pair still blocks a
+three-check linear solution at both windows.
+
+**First priority — predict the remaining two-coordinate obstruction.**
+Use the sibling law to explain 8748. Determine which earlier prefix
+difference generates 8892. Track the two relative signs for this pair
+at both cutoffs. Stop when a construction gives both signs and their
+singleton witnesses, or record the first counterexample to the proposed
+construction. Return here before increasing the word length.
+
+- Reconstruction control: compare the collision witnesses across the
+  two windows. Keep the layout and domain fixed.
+- Computation control: retain the three residue states for the scalar
+  flag. The [Lean seed theorem](formal/README.md) assumes the gap formula.
+- Protection control: distinguish the one signed pair needed to defeat
+  three checks from a triangle needed for the two-check argument.
+- Open arithmetic question: why can no word outside the two seed
+  families enter the twelve-digit list? The [block test](digits/README.md)
+  classifies the observed endpoints without deriving that exclusion.
+- Formalization: prove the three-check obstruction from two axes and
+  their two relative signs. Keep the finite witness extraction separate.
+
+## Cycle 2 · Original plan
 
 **First priority — explain the localization.** Among 531,441 words,
 only 80 occur in the short unequal-gap pairs. All 80 belong to a

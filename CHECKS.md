@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 17
 
+### Cycle 2
+
+Run the Cycle 1 full replay below first. Reuse its directory T, including
+atlas12, witnesses.tsv and f6 through f14. Allow several minutes and
+about 1 GB of memory. The Lean check uses the pinned Lean 4.30.0 with
+Std alone. It compares the declared endpoint literals with the tracked
+witness table and audits the two modules individually.
+
+```bash
+bash research/chapter17/localization/replay.sh "$T"
+bash research/chapter17/formal/check.sh
+```
+
+### Cycle 1
+
 [Three objects, one shadow](research/chapter17/README.md) · Cycle 1
 
 Quick checks use Python 3.10+ and NumPy. Keep assertions enabled.
