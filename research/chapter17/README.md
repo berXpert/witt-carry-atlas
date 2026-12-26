@@ -11,6 +11,52 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Cycle 3 · A third residue and its limits
+
+**A third ternary residue predicts a partner for a particular pattern.
+One extra ternary register cannot classify vulnerability in general.**
+Both statements refer to the two seed families unless a narrower
+prefix is specified. In this cycle a vulnerable word has an opposite
+flag partner within three coefficient differences.
+
+[Partner proof](signs/README.md) · [State lower bound](memory/README.md) ·
+[Interior coefficients](interior/README.md) · [Eighteen-digit test](holdout/README.md) ·
+[Lean verification](formal3/README.md)
+
+Start with 2101 and append unit pairs p,q. Initialize
+$(\beta,h,c)=(1,0,0)$. Update β first. Then subtract
+$\beta(p-q\beta^2)$ from h and $q\beta^2$ from c in the ternary field.
+Take a ten-digit prefix with β = 2 and append either 112122 or 211212.
+The flags are opposite and the first response minus the second is
+
+$
+t^{8748}+h t^{8874}+c t^{8892}
+$
+
+through degree 8892. Thus the digits determine the locations and signs
+of all differences for this construction. The scaled law extends to
+longer prefixes. A second construction proves the scaled cutoff itself
+has opposite-flag collisions from length eighteen on, for even lengths.
+This explains why a cutoff for computation must be checked separately.
+
+| Length and first flag cutoff | Vulnerable words | Minimum extra register values | Linear checks for three losses |
+|---|---:|---:|---:|
+| 12 at 990 | 80 | 3 | 4 |
+| 14 at 2970 | 140 | 4 | 3 |
+| 16 at 8892 | 1,614 | 12 | 4 |
+| 18 at 26784 | 42 | 3 | 3 |
+
+The extra register is measured in a one-pass reader with seed, position,
+β and h free. It can use fitted transitions. A separate [Lean obstruction](formal3/README.md)
+excludes one extra trit given the fourteen-digit table. The two types of
+cost in the last columns answer different questions.
+
+At eighteen digits, all 27 short pairs differ at exactly one of 26568,
+26649 and 26784. Repeating the sum of those three readings once per
+loss protects flag and gap for up to three known erasures. At the same
+cutoff word identity and delayed sign can still be ambiguous. Return
+to the [roadmap](ROADMAP.md) for the question this leaves open.
+
 ## Cycle 2 · Predicting the 80 words
 
 [Direct digit test](digits/README.md) · [Localization and the sixteen-digit test](localization/README.md) · [Last-digit law](flip/README.md) · [Lean scope](formal/README.md)

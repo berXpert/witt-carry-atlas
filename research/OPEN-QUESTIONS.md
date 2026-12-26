@@ -4,6 +4,10 @@
 
 ## Chapter 17
 
+Why do all [27 pairs](chapter17/holdout/README.md) at eighteen digits
+share twelve leading digits within each pair? Can we predict a single
+repair sum from the transition laws before enumerating the pairs?
+
 Can we derive the [six common endings](chapter17/digits/README.md)
 without the fitted table? Why does the [sibling law](chapter17/flip/README.md)
 explain the outer coefficients but leave 984 and 988 unresolved?

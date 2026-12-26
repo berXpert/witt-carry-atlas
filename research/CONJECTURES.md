@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 17
 
+- C17.11 · 🟢 Research proof. [The third residue](chapter17/signs/README.md) constructs opposite-flag partners from the 2101 branch. A seven-register extension gives a collision at the specified scaled window for every even length from eighteen onward.
+- C17.12 · ✅ Formal theorem. [Memory17 and Directions17](chapter17/formal3/README.md) exclude one extra trit under the stated four-row hypothesis and give the exact linear check minimum ⌊4r/3⌋ for four supported ternary directions alone.
+- C17.13 · 🟢 Research proof with finite checks. The [interior multiplier](chapter17/interior/README.md) propagates eleven coefficients. Its zero test accepts a fraction tending to one and fails as an exact classifier.
+- C17.14 · 🔵 Observation. [Minimum extra register sizes](chapter17/memory/README.md) at the first family cutoffs are 3, 4, 12 and 3 at lengths 12 through 18 by twos, in the specified one-pass model.
+- C17.15 · 🟢 Research proof with finite certificates. The [eighteen-digit family](chapter17/holdout/README.md) first separates flags at 26784. Repeating one three-term sum is optimal for up to three known losses.
+
 - C17.6 · 🔵 Observation. The [block rule](chapter17/digits/README.md) matches the 80 census endpoints. Inside the family, simultaneous polynomial equations in the digits require degree three at length twelve and four at fourteen.
 - C17.7 · ✅ Formal theorem. The [Lean modules](chapter17/formal/README.md) certify the filtered endpoint list and the abstract residue calculus. The Witt gap identity is an explicit hypothesis and the completeness of the arithmetic witness file is external.
 - C17.8 · 🟢 Research proof. On the gap-zero branch the [sibling difference](chapter17/flip/README.md) has at most two terms up to the stated boundary. This explains degrees 972 and 990.

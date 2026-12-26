@@ -4,10 +4,10 @@
 
 ## Chapter 17
 
-[Cycle 2](chapter17/localization/README.md) identifies the 80 vulnerable
-words and finds a two-coordinate obstruction that survives a longer
-window at sixteen digits. [Resume at cycle 3](chapter17/ROADMAP.md)
-with the origin of the two signs on 8748 and 8892.
+[Cycle 3](chapter17/README.md) constructs partners with a third
+residue and determines how much memory a digit classifier needs.
+[Resume at cycle 4](chapter17/ROADMAP.md) with the shared repair sum
+and common twelve-digit prefixes at length eighteen.
 
 ## Chapter 16
 

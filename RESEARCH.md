@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Cycle 3](research/chapter17/README.md) finds a third residue for specific partners, a [memory obstruction](research/chapter17/memory/README.md) for general recognition and one [shared repair sum](research/chapter17/holdout/README.md) at eighteen digits.
+
 [Cycle 2](research/chapter17/localization/README.md) identifies the 80 vulnerable words at twelve digits and compares the first flag window with an extended window at sixteen digits within the seed families.
 
 [Chapter 17](research/chapter17/README.md) compares reconstruction, cancellation and erasure protection. The [roadmap](research/chapter17/ROADMAP.md) connects the two-digit counterexample, the twelve-digit projective obstruction and the fourteen-digit family test.

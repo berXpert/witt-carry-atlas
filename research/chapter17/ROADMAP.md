@@ -15,7 +15,40 @@ locates the obstruction. The fourteen-digit family shows that the
 obstruction can disappear as the arithmetic scales. No universal
 redundancy law is claimed.
 
-## Resume here · Cycle 3
+## Resume here · Cycle 4
+
+Cycle 3 started at `c81efd62ef35e03c022b5ae1b4cd2286616a0733`.
+The [third residue](signs/README.md) constructs a partner. The
+[continuation test](memory/README.md) rules out one extra trit as a
+general solution in the stated model. The [eighteen-digit test](holdout/README.md)
+found exactly 27 pairs at the first usable cutoff. They all share
+twelve leading digits within each pair. Each pair meets the same
+three selected degrees exactly once.
+
+**Next question. Can the digits predict a shared repair sum?**
+
+1. Start at the eighteen-digit first flag cutoff. Derive the competing
+   last-six-digit patterns from the two-unit expansion. Compare equal
+   twelve-digit prefixes with pairs that split earlier. The unresolved
+   exclusion is why earlier splits never give an opposite flag within
+   three differences here.
+2. Predict the three degrees before testing another cutoff. Separate
+   support alone from the signs needed when a pair hits multiple
+   selected degrees. Stop at a proved sufficient condition or the
+   first counterexample with its complete short difference.
+3. Return to all three objects. Preserve an identity collision, recompute
+   the flag threshold and compare the minimum number of symbols with
+   the rank of the check map. Keep the family restriction visible.
+4. Formal track: prove the repeated-check conclusion for a set meeting
+   every short unequal-label support once. Keep the external pair
+   enumeration separate from that implication.
+
+Do not assume the first viable cutoff simply triples. Do not assume
+the eleven-coordinate zero condition characterizes vulnerability.
+Its acceptance fraction tends to one. The unrestricted twelve-digit
+localization question remains open.
+
+## Cycle 3 · Original plan
 
 [Cycle 2](localization/README.md) started at `530dd42e6bb075b02b9827d5cdc7b67afa995d43`.
 The fitted block test has zero errors at twelve digits. Its simple
