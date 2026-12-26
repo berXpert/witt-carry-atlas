@@ -1,0 +1,15 @@
+successive populations [68, 22, 10, 4]
+last four stems 120221121122 120222121122 210221121122 210222121122
+120221121122 80190 contributions 0 1 2 0 1 sum 1
+120221121122 first four 78732 80190 80352 80433
+120222121122 80190 contributions 0 1 2 0 1 sum 1
+120222121122 first four 78732 80190 80352 80433
+210221121122 80190 contributions 1 0 0 0 2 sum 0
+210221121122 first four 78732 80352 80514 80568
+210222121122 80190 contributions 1 0 0 0 2 sum 0
+210222121122 first four 78732 80352 80514 80568
+second degree on pure stems [(79704, 46), (79866, 12), (80028, 6), (80190, 2), (80352, 2)]
+other 284 latest fourth 80352
+pure before final four 64 latest fourth 80244
+120 finalists 2 latest fourth 80433
+210 finalists 2 latest fourth 80568
