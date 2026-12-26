@@ -20,7 +20,7 @@ void walk(const State& s,string w){
 }
 int main(int argc,char** argv){
     assert(argc==2);
-    n=stoi(argv[1]);assert(n==8||n==10||n==12);
+    n=stoi(argv[1]);assert(n==8||n==10||n==12||n==14);
     for(int j=1;j<18;j++) p3[j]=3*p3[j-1];
     cap=32*p3[(n-4)/2];
     State st; P y{1,1};

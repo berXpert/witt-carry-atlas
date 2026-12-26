@@ -32,12 +32,13 @@ def cube(a):
     return {(3*i,3*j):v for (i,j),v in a.items()}
 
 
-def formal(beta,suffix):
+def formal(beta,suffix,extra=0):
+    assert 0 <= extra <= 2
     a={(1,0):1}
     b={(2,0):beta,(0,1):1}
     for i,(p,q) in enumerate(zip(map(int,suffix[::2]),map(int,suffix[1::2]))):
         d=4*3**i
-        ca=(21,57,165)[i]
+        ca=(21,57,165)[i]+extra
         cb=ca+3*d
         x=sum_terms(cb,(1,b),(-p,mult(a,a,cb)))
         a3=cube(a)
