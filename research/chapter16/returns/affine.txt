@@ -1,0 +1,19 @@
+retrospective 77 0 0 571 exact 77 exception roots 0
+failed 22 0 0 113
+equal 7 0 0 146
+off 48 0 0 312
+holdout 180 0 0 1278 exact 180 exception roots 0
+failed 54 0 0 270
+equal 18 0 0 306
+off 108 0 0 702
+earlier 1222111 1 10 0 0 71
+earlier 1222211 1 10 0 0 71
+earlier 122111111 1 10 0 0 71
+earlier 122111211 1 10 0 0 71
+earlier 122112211 1 10 0 0 71
+earlier 122211101 0 7 0 0 74
+earlier 122211111 0 10 0 0 71
+earlier 122211212 1 10 0 0 71
+earlier 122221101 0 7 0 0 74
+earlier 122221111 0 10 0 0 71
+earlier 122221212 1 10 0 0 71

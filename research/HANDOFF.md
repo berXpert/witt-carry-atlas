@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle seventeen base `b4f6cbac177023c5954cd40e5bbdce5dbcb5ed7b`.
+[Capacity](chapter16/capacity/README.md) · [Replay](../CHECKS.md#cycle-seventeen).
+
+- `codex/astra-16-repair` · `e92ca620ed6c04f58a1a15735270ff94a1e705e7`
+- `codex/lean-16-mixed` · `43baa12f3d8bb91d30e155b6328b2d8e6f2ddfce`
+- `codex/astra-16-returns` · `3f3f0081eec38015db277a32b4aaa8ba83975ab5`
+
+For the next distance comparison retain the pivots in one arm and
+allow replacement in a separate arm. Use the degree lists in capacity.
+The 26 forecast roots are now training data. Preserve the distinction
+between related roots and independent arithmetic families.
+
+
 Cycle sixteen base `9ba1df1e5dd67edb4dfbbe8657cbc589c80c825d`.
 [Results](chapter16/README.md#cycle-sixteen--a-lost-dimension-and-a-broken-mirror) · [Replay](../CHECKS.md#cycle-sixteen).
 
