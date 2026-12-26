@@ -4,12 +4,10 @@
 
 ## Chapter 16
 
-[Cycle twenty-four](chapter16/balance/README.md) explains the
-312–312 exchange and gives the exact recursion on qualifying trees.
-For [the next cycle](chapter16/README.md#roadmap), test whether
-every root without a tied predecessor has both orders at most
-seven times depth. Preserve the distinction between the simple
-flip and the size-preserving map.
+[Cycle twenty-five](chapter16/roots/README.md) confirms the high-stem
+criterion through twelve. Next compare the [two symmetry flags](chapter16/roots/reversal.md)
+across cuts. Keep the short-window coefficient obstruction in view
+alongside the [five experiments](chapter16/README.md#roadmap).
 
 ### Previous cycle plans
 

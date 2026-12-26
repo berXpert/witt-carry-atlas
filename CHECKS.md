@@ -10,6 +10,22 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty-five
+
+Use Bash and the same prerequisites and atlas tables T as cycle twenty-four below.
+The last script uses the root classifications checked in these two cycles.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+export OMP_NUM_THREADS=6
+(cd lean && lake build WittCarryAtlas.High16.Transfer)
+for x in highroot roots12 roots; do
+  python3 "$D/$x/check.py" "$T" | diff -u "$D/$x/results.txt" -
+done
+```
+
+
 ### Cycle twenty-four
 
 From the root use Bash, NumPy, Python 3.10+, g++, OpenMP and GMP.

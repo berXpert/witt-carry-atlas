@@ -4,6 +4,11 @@
 
 ## Chapter 16
 
+Can the [short window](chapter16/highroot/README.md) match a 27th power
+all the way to the threshold? Can a [hidden high-order gap](chapter16/roots/reversal.md)
+arise outside 122 versus 211? Compare its rank with the ordinary reversal flag.
+
+
 Does every high stem have the form u0b with u a unit-ending tie?
 The [generated trees](chapter16/balance/README.md) preserve the
 strict bounds from an admissible seed. What forces a root to start

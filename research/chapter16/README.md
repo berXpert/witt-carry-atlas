@@ -34,20 +34,30 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-four.** We can now distinguish an exchange
-of sides from an exchange of exact orders. The next test is whether
-all high stems arise by the same extension.
+**After cycle twenty-five.** Test whether the hidden companion gap has
+a measurable cost across a digit boundary. Keep the universal converse
+and prefix questions open alongside the tensor work.
 
 | Experiment | Next test |
 |---|---|
-| 1 · Carry tensor | Formalize the two transfers below degree 16r in the [depth law](balance/proof.md). |
-| 2 · Boundaries | Explain the next cut after the [last internal rank](balance/rank.md) rises to two. |
-| 3 · Cancellation | Test the root criterion before a first exceptional zero. Length twelve predicts 17,126 high stems per side and 3,660 mismatched pairs under the simple flip. |
+| 1 · Carry tensor | Derive the [series assumptions](highlean/README.md) from the Witt rows. |
+| 2 · Boundaries | Compare cut ranks of the reversal and high-order gap flags with a common output convention. |
+| 3 · Cancellation | Exclude the [short-window match](highroot/README.md). Separate unequal depths at thirteen before testing the [prefix rule](roots/reversal.md). |
 | 4 · Chapter 15 | Narrow the five-digit one-erasure flag interval from 6–8. |
 | 5 · ATG bridge | Compare flag and numerical readings at a common planar output. Keep the [hexagon question](loss/polygon.md) separate. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-five · Where high stems come from
+
+[Every high stem through twelve](roots/README.md) has a unique earlier
+tie two digits back. The [forecast](roots12/README.md) held with
+17,126 on each side and 3,660 unequal pairs on flipping the last sign.
+The [Lean exchange](highlean/README.md) is conditional. The converse
+remains open. The [122 and 211 comparison](roots/reversal.md) reveals
+a four-degree gap that survives in the companion even after the two
+ordinary child orders agree under reversal.
 
 ## Cycle twenty-four · Why 312 equals 312
 
