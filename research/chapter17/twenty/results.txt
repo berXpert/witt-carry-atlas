@@ -1,0 +1,23 @@
+words 262144 first 80136
+pairs 4577 words 6373
+shared 12 pairs 942
+shared 13 pairs 524
+shared 14 pairs 1813
+shared 15 pairs 1294
+shared 18 pairs 4
+threshold 80136
+threshold 80352
+threshold 80514
+threshold 80568
+80136 distances 1,2,3 290 1102 3185
+opposite signs coincide 12021222122112212122 12021222122112212211
+distinct 250172
+80352 distances 1,2,3 0 4 24
+opposite signs coincide 12021222122112212122 12021222122112212211
+distinct 250920
+80514 distances 1,2,3 0 0 2
+opposite signs coincide 12021222122112212122 12021222122112212211
+distinct 251088
+80568 distances 1,2,3 0 0 0
+opposite signs coincide 12021222122112212122 12021222122112212211
+distinct 251112
