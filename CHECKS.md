@@ -10,6 +10,23 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 17
 
+### Cycle 6
+
+Use the Cycle 2 scratch directory T with s8, s10 and s12. The script
+reuses s14 or builds it in temporary storage. Use Python 3.10+, a
+C++17 compiler with GMP development libraries and the pinned Lean
+4.30.0 on PATH. Keep assertions enabled. Allow several minutes.
+
+```bash
+python3 -B research/chapter17/last/expansions.py "$T"
+bash research/chapter17/cycle6.sh "$T"
+```
+
+The first check counts 2, 8, 32, 128 and 512 prefixes. The second
+replays the digit rules, no-overlap check, six Lean axiom reports,
+four late splits, projections and regenerated twenty-digit census.
+See the [proof boundary](research/chapter17/formal6/README.md).
+
 ### Cycle 5
 
 Use the Cycle 2 scratch directory T containing s12. The script reuses

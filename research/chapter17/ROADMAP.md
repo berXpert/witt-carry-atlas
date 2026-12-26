@@ -15,7 +15,34 @@ locates the obstruction. The fourteen-digit family shows that the
 obstruction can disappear as the arithmetic scales. No universal
 redundancy law is claimed.
 
-## Resume here · Cycle 6
+## Resume here · Cycle 7
+
+Cycle 6 started at `a3eb3bda2904b3229f4b7f4afdc8abb3e643b7f0`.
+We have a [digit rule for 68](stems/README.md), a [last tie](last/README.md)
+and a [finite exclusion](exclusion/README.md). The latter still
+generates every row. The eight-digit filter was fitted after the
+twenty-digit census and remains to be tested elsewhere.
+
+**Does the 210 branch keep its advantage when we add two digits?**
+
+1. Derive the conditions for the same monomial residual at the next
+   depth. Revisit the telescoping sum for five pairs. Balance as two
+   ones and two twos belongs to four pairs. Predict the surviving
+   fourteen-digit stems before examining twenty-two-digit rows.
+2. Track the seven ternary registers, then derive the coefficient
+   breaking the branch tie. Check whether the digit with zero weight
+   remains free in later coefficients. Stop at the first differing
+   suffix, retaining its first four changes and the fifth if available.
+3. Freeze a competitor test before checking a larger family. Compare
+   the eight-digit formal ties plus the last-pair test with projections
+   at multiples of 27 and nine. A projected extra pair needs a full
+   difference check. A witness by itself gives only a lower bound.
+4. Preserve identity, flag rank and protection controls. Formal track
+   the telescoping sum and digit count separately from the unformalized
+   arithmetic bridge. Return here if a new residual replaces the
+   leading monomial.
+
+## Cycle 6 · Original plan
 
 Cycle 5 started at `7fd812ff40ad485f5b65a70ad12759acb79367bf`.
 The [forecast and comparison](forecast/README.md) separate predicting

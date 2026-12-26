@@ -6,6 +6,12 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 17
 
+Cycle 6 base `a3eb3bda2904b3229f4b7f4afdc8abb3e643b7f0`. The
+[digit rule](chapter17/stems/README.md) and [last tie](chapter17/last/README.md)
+use different seed precisions. The [projection](chapter17/exclusion/README.md)
+certifies the global exclusion in the family. The [Lean shift](chapter17/formal6/README.md)
+requires no overlap. See [Cycle 7](chapter17/ROADMAP.md) before scaling.
+
 Cycle 5 base `7fd812ff40ad485f5b65a70ad12759acb79367bf`. The
 [forecast](chapter17/forecast/README.md) was frozen at `cd3c7e7`
 before the [census](chapter17/twenty/README.md). See the

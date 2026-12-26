@@ -80,13 +80,14 @@ in this window. In H the powers of a are divisible by nine, so only
 their constants survive through $T^{15/2}$. Using $z^9=\sigma$
 to this precision gives
 $H=-\sigma+(1-\alpha)v^3-\sigma v^6$.
-Through $T^{3/2}$ the three powers of a in J all reduce to
-$1-\alpha\lambda T^{3/2}$, giving
-$J=\sigma(1-\alpha\lambda T^{3/2})$.
-
-At degrees 80190 and 80352 the two coefficients are therefore
+The J term starts too late to affect degrees 80190 and 80352.
+At these degrees the two coefficients are therefore
 $\sigma(h-1)$ and $(1-\alpha)h$. Their vanishing forces $h=1$
-and $\alpha=1$. Conversely these conditions make
+and $\alpha=1$. Conversely, now assume both conditions. Only
+with $\alpha=1$ do the three powers of a in J all reduce to
+$1-\lambda T^{3/2}$ through $T^{3/2}$. Since $z^{13}=z$ and
+$z^9=\sigma$ to this precision, $J=\sigma(1-\lambda T^{3/2})$.
+The same conditions give
 $v^6=T^6-\alpha\lambda T^{15/2}$ through $T^{15/2}$, so the
 remaining terms cancel exactly with $T^{33}J$. This proves
 sufficiency, including the final degree 80595.

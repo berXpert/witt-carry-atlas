@@ -1,0 +1,13 @@
+residue, stems, ties, late 0 320 88 96
+residue, stems, ties, late 1 352 84 80
+residue, stems, ties, late 2 352 84 80
+candidate comparisons 174336
+misses by common length [(12, 942), (13, 524), (18, 4)]
+still outside forecast 80315 [('21012212222221222222', '21012212222222121121')]
+still outside forecast 80316 []
+last fourth by shared length
+12 80199
+13 80316
+14 80340
+15 80568
+18 80172

@@ -4,9 +4,9 @@
 
 ## Chapter 17
 
-Why do [68 of 352 stems](chapter17/forecast/README.md) yield one
-monomial after adding the cubed old difference? Can we prove the
-1,470 missed pairs stop competing by 80316 from their digits?
+Does the [branch cancellation](chapter17/last/README.md) favor 210
+at another depth? Can the [projection certificate](chapter17/exclusion/README.md)
+be derived without generating all rows?
 
 Can we derive the [six common endings](chapter17/digits/README.md)
 without the fitted table? Why does the [sibling law](chapter17/flip/README.md)

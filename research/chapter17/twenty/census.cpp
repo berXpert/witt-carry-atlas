@@ -120,6 +120,7 @@ vector<Pair> close(int cutoff){
     return out;
 }
 
+#ifndef ATLAS20_NO_MAIN
 int main(int argc,char **argv){
     assert(argc==2);
     ifstream in(argv[1]);
@@ -182,3 +183,4 @@ int main(int argc,char **argv){
         cout<<"distinct "<<distinct<<"\n";
     }
 }
+#endif
