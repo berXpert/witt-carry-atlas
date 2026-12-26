@@ -1,0 +1,10 @@
+opposite high boundary 736
+opposite high exact 800
+opposite tie boundary 920
+opposite tie exact 856
+rise 14 halves observed 1004
+rise 15 halves observed 394
+same high boundary 392
+same high exact 1144
+same tie boundary 452
+same tie exact 1324

@@ -6,6 +6,8 @@
 
 ## What happens after a descending pair?
 
+[Cycle 23](research/chapter16/origin/README.md) confirms the predicted origin through length thirteen. The [remaining cases](research/chapter16/converse/README.md) and the first exceptional zero still need an all-length proof.
+
 For finite $d>e$, appending zero always gives $d'=e$. Does it also give $e'=d+2e$ with leading coefficient $-A_d$ for every reachable word? [Lean proves](lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) that the combined order and sign prediction is equivalent to $o(C)>d+2e$. Here $C$ is the third Witt difference coordinate. Arbitrary Witt suffixes can violate this inequality.
 
 The [04c follow-up](exploration/descending.md) gives three questions for words. Must a descent end with a zero and two equal nonzero digits after a unit-ending tie? The [cube comparisons](research/chapter16/revisit/README.md) now hold under explicit row bounds. Do these cover every reachable descent? Does $d<3e/2$ hold at every descent? A weighted calculation connects these questions to the desired bound. The 960 checked words give finite evidence.

@@ -6,6 +6,8 @@
 
 **Research draft after 04c.** The first section summarizes the Lean result. The rest is a new calculation with explicit hypotheses and finite tests. It does not prove the unrestricted word conjecture.
 
+[Cycle 23 update](../research/chapter16/origin/README.md) · [Converse filters](../research/chapter16/converse/README.md) · [Formal forward calculation](../research/chapter16/descentlean/README.md)
+
 ## The criterion from Lean
 
 Take a ternary word $w$ with finite $d>e$. Use $A,B,C$ for its first three Witt difference coordinates and primes for the zero extension. Let $q=d+2e$ and let $o$ denote order at zero. Lean proves $d'=e$ and $B'=C-AB(A+B)$. The product starts at $q$ with coefficient $A_d$. Consequently [zero_iff_aux_gt](../lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) gives

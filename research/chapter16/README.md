@@ -34,20 +34,30 @@ allowed maps and positions.
 
 ## Roadmap
 
-**Review after cycle twenty-two.** [Returning to the first questions](../../RETROSPECTIVE.md)
-connects the original descent problem to the sign of a later cancellation.
-Use one arithmetic test and one cost comparison in the next cycle.
+**After cycle twenty-three.** The [origin test](origin/README.md)
+is exact through thirteen digits. A general converse requires a proof
+excluding specific trailing patterns and handling exceptional zeros.
 
 | Experiment | Next test |
 |---|---|
-| 1 · Carry tensor | Check the minimum precision needed for the repeated-sign comparison. |
-| 2 · Boundaries | Compute cut ranks for the flag itself alongside the reading tensor. |
-| 3 · Cancellation | Reopen the [descent converse](guard/descent.md). Separate suffix classification from the bound on the first order. |
-| 4 · Chapter 15 | Test whether unrestricted five-digit flag protection saves a reading. |
-| 5 · ATG bridge | Use matched two-site placements before changing the network model. The [hexagon](loss/polygon.md) with extra sites and cycles remains open. |
+| 1 · Carry tensor | Connect the Lean leading-term proof to the actual Witt row windows. |
+| 2 · Boundaries | Explain the small ranks of the [direct flag](origin/cost.md) across neighboring cuts. |
+| 3 · Cancellation | Test the first possible exception in the [companion relation](origin/README.md#the-two-branches-first-separate-at-seven-times-the-stem-depth). Prove or disprove the remaining three-unit cases independently. |
+| 4 · Chapter 15 | Narrow the five-digit one-erasure flag interval from 6–8. |
+| 5 · ATG bridge | Compare the flag and numerical readings at a common planar output. Keep the [hexagon question](loss/polygon.md) separate. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-three · Where a descent begins
+
+[All 17,126 descents at length thirteen](backward/README.md) have the
+predicted earlier tie. The [converse argument](converse/README.md)
+restricts possible counterexamples. [Lean](descentlean/README.md)
+proves the forward coefficient calculation given explicit hypotheses.
+The [companion identity](origin/README.md) links the descent to a
+zero rise on the other branch. [Measurement controls](origin/cost.md)
+give the exact ordinary five-digit flag minimum and direct cut ranks.
 
 ## Cycle twenty-two · Protecting cancellation
 

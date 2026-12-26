@@ -1,0 +1,5 @@
+[716, 712, 696, 644, 484] distinct 243 flag distance 1 pairs below two 528 ranks [3, 9, 8, 6, 5]
+[716, 712, 696, 644, 484, 473, 638, 688] distinct 243 flag distance 2 pairs below two 0 ranks [3, 9, 13, 9, 8]
+[716, 705, 696, 641, 484, 473, 635] distinct 243 flag distance 1 pairs below two 14 ranks [3, 9, 12, 8, 7]
+11 direct line 31.586343 full line 104.607525
+12 direct line 36.323612 full line 123.627075

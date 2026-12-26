@@ -19,9 +19,9 @@ orders instead. For example, 1 delays the positive sign and 1022
 descends. The [coefficient proof](research/chapter16/guard/descent.md)
 uses the [new cube comparisons](research/chapter16/revisit/README.md).
 
-All 9,122 qualifying stems through length nine give one descent each.
-These account for every descent through length twelve. The next
-proof should run backwards. Can a descending word arise in any
+The [updated census](research/chapter16/backward/README.md) matches
+26,248 descents through length thirteen to their unique stems.
+The [backward proof](research/chapter16/converse/README.md) is partial. Can a descending word arise in any
 other way? Separately, prove the strict upper bound on its first
 order needed to predict the next zero. Neither follows just from
 the forward implication.
@@ -44,7 +44,7 @@ the forward implication.
 | [12](lean/STATUS.md#milestone-124-results) | The exact signed binomial identity is classified. | Which finite observations separate high but finite contact from exact equality? |
 | [13](research/ROADMAP.md#chapter-13--elliptic-curves) | Explicit twist controls and signed transport. | Keep arithmetic rank hypotheses visible when transferring from finite controls. |
 | [14](research/OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits) | Internal specialization review and finite Hesse certificates. | C14.70 still requires an unbounded argument. The ternary census supplies none. |
-| [15](research/chapter15/erasure/README.md) | Whole-word protection provides an upper bound for every property. | At what length is protecting cancellation strictly cheaper from scratch? Equality holds through four ternary digits. |
+| [15](research/chapter15/erasure/README.md) | Whole-word protection provides an upper bound for every property. | At what length is protecting cancellation strictly cheaper from scratch? Ordinary flag and word minima agree through five digits. One-erasure equality holds through four digits. |
 | [16](research/chapter16/README.md) | [One reading](research/chapter16/guard/README.md) protects the eleven-digit flag given the earlier window. | Compare the cost of computing the flag itself with the cost of producing a transcript that determines it. |
 
 ## Checks on the original seven questions

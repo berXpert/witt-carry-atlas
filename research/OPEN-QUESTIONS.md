@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+The [converse filters](chapter16/converse/README.md) reduce the first potential
+counterexample. Can the [companion identity](chapter16/origin/README.md)
+exclude a zero rise at the remaining boundary? Can a canonical descent
+reach eight times its stem depth?
+
+
 Can the [descent rule](chapter16/guard/descent.md) be reversed for
 every word? Does the minimum one-erasure flag set become smaller than
 the minimum identity set at five ternary digits? See the
