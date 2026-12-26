@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty-five base `5caaa32333417d2be7aa7201d071ede90aa3507f`.
+[Converse](chapter16/roots/README.md) · [Signed gaps](chapter16/roots/reversal.md) · [Replay](../CHECKS.md#cycle-twenty-five).
+
+- `codex/lean-16-high` · `29b1e0e4a0e83acc85907d4809f368d0db61dbd2`
+- `codex/astra-16-highroot` · `2f2a477a654c47e1c6bb141f232cbabe9ebe4307`
+- `codex/astra-16-roots12` · `4733ca519dd500cf3bff6273fb24e73bc3c4f09c`
+
+Next compare the two flags across cuts and distinguish unequal parent
+depths before extending the signed comparison. The conditional
+length-thirteen forecast is 55,194 per side and 12,532 unequal pairs
+under the last flip.
+
+
 Cycle twenty-four base `7b9946ce83b0b613c9a3db60620f82f1947c34b9`.
 [Symmetry](chapter16/balance/README.md) · [Replay](../CHECKS.md#cycle-twenty-four).
 

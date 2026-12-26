@@ -19,6 +19,8 @@ and deleting the last two digits recovers the parent uniquely. These
 [All ties through length eleven](../mirror7/README.md) exhibit the
 same rule, including 6,266 on each side at length eleven alone.
 
+[Cycle 25](../roots/README.md) confirms the length-twelve predictions and tests the converse.
+
 ## Two different symmetries
 
 The final sign flip exchanges the high side. In 64 of the original

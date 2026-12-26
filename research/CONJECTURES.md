@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.114 · [Exchange in Lean](chapter16/highlean/README.md). The signed coefficients and side selection follow from the stated series inputs.
+- C16.115 · [Converse](chapter16/roots/README.md). Verified through twelve. Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
+- C16.116 · [Length twelve](chapter16/roots12/README.md). Exhaustive with transfer identities. Both forecasts confirmed.
+- C16.117 · [Reversal](chapter16/roots/reversal.md). At matched depths and opposite delayed signs under the depth law, a gap persists on the corresponding constant branch and disappears on switching. All 22 high-order gap pairs through twelve share the old prefixes.
+
+
 - C16.109 · [Exchange](chapter16/exchange7/README.md). Under row bounds each tie yields opposite high sides by changing only the final sign. This accounts for all 312 pairs in the original census.
 - C16.110 · [Depth transfer](chapter16/balance/proof.md). Under the stated windows and starting bounds the exact two-branch recursion persists. The cross-sibling response difference starts at 15r.
 - C16.111 · [Involution](chapter16/mirror7/README.md). The recursive pairing exchanges the exact orders on all tested ties through length eleven. Completeness at arbitrary length remains open.

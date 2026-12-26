@@ -8,6 +8,8 @@ a separate calculation in a normalized power series parameter.
 sufficient. The polynomial responses already differ earlier under the
 normalization below. The unrestricted prefix question remains open.
 
+[Cycle 25](../roots/reversal.md) follows the original gap into the high branches and summarizes the length-thirteen evidence.
+
 ## Census
 
 Write −w for digitwise negation, exchanging 1 and 2 while preserving 0.

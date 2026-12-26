@@ -6,6 +6,8 @@
 
 ## What happens after a descending pair?
 
+[Cycle 25](research/chapter16/roots/README.md) traces all 52,496 high stems through twelve to earlier ties. The [first reversal gap](research/chapter16/roots/reversal.md) survives on a branch where the immediate children regain symmetry.
+
 [Cycle 24](research/chapter16/balance/README.md) pairs descending and companion depths on the generated trees. It leaves open whether all high stems belong to these trees.
 
 [Cycle 23](research/chapter16/origin/README.md) confirms the predicted origin through length thirteen. The [remaining cases](research/chapter16/converse/README.md) and the first exceptional zero still need an all-length proof.
