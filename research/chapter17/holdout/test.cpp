@@ -57,6 +57,7 @@ void walk(string w,int beta,int d,const P& a,const P& b){
     }
 }
 
+#ifndef CH17_TRANSFER_ONLY
 void census(int K){
     int size=K-dFinal+1;
     vector<int> used(W.size());
@@ -136,3 +137,4 @@ int main(int argc,char**argv){
     if(bound!=M)census(bound);
     if(target==18)census(26676);
 }
+#endif

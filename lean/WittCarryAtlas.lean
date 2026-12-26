@@ -240,3 +240,4 @@ import WittCarryAtlas.Seed17
 import WittCarryAtlas.Endpoints17
 import WittCarryAtlas.Directions17
 import WittCarryAtlas.Memory17
+import WittCarryAtlas.Checksum17
