@@ -4,11 +4,12 @@
 
 ## Chapter 16
 
-**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle seventeen
-determines [how much redundancy fits](chapter16/capacity/README.md)
-at the pivot cost for four through ten bits. Next determine the fewest
-readings needed to attain the full compatible distance. Prove the
-derivative identity in Lean and test the second return regime.
+**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle eighteen
+determines the [cost of protection](chapter16/distance/frontier.md) through
+ten bits and tests [ternary replacement](chapter16/alternative/README.md).
+Next challenge simultaneous optimality of the nested sets at eleven bits
+and compare the ternary sets with movable outputs. Separate the equality
+case in the [return formulas](chapter16/multipliers/README.md).
 
 ### Previous cycle plans
 

@@ -23,8 +23,8 @@ operations](cost/README.md) determine what has to be shared.
 |---|---|---|
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
-| 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary capacity](capacity/README.md) connects redundancy, erasures and location through ten bits. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
+| 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary protection](distance/frontier.md) and [ternary alternatives](alternative/README.md) quantify the effect of location and probe choice. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
 | 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Extend to other geometries and controlled approximation. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
@@ -34,22 +34,52 @@ allowed maps and positions.
 
 ## Roadmap
 
-1. **Next cycle · Protection per reading (4, 5).** How few compatible
-   coefficients achieve the full erasure tolerance? Start with six
-   bits. Compare the best distances at fixed counts and explain why
-   nine bits withstand more losses than ten in the full compatible set.
-2. **Foundations (1, 2).** Formalize the binary last-bit derivative
-   and the two high-degree bases. Prove or refute central saturation
-   for binary pivots beyond ten. Test where the ternary moment test
-   becomes blind to rank loss.
-3. **Cancellation (3).** Prove a four-digit return rule with explicit
-   hypotheses. Seek unrelated roots in the second delay regime before
-   extrapolating. Keep label forecasts separate from order forecasts.
-4. **Geometry (5).** Measure the changes when pivots can be replaced
-   or local output size is charged. Compare with fixed endpoints.
+1. **Next cycle · Redundancy and location (4, 5).** Does the nested
+   [monomial construction](distance/frontier.md) maximize both reading
+   count and minimum distance at eleven bits? Seek an exchange argument
+   or a counterexample. Test ternary replacements at movable sites
+   with the same encoding before comparing across primes.
+2. **Foundations (1, 2).** Formalize restriction of the derivative
+   space and the rank product lower bound. Prove or refute the four
+   binary pivot tests at all lengths. At eight ternary digits search
+   for a replacement with middle rank below 45 at a fixed endpoint.
+3. **Cancellation (3).** Treat equality of delay and three times depth
+   separately. Derive the next coefficient needed when the leading
+   terms tie. Seek sufficient hypotheses excluding other returns.
+4. **Protection (4).** Decide whether relaxing the pivot condition and
+   leaving the 75-degree pool can reduce the 21-reading minimum at
+   cost log₂(240). Do not count local output length as wire length.
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle eighteen · The price of the next erasure
+
+Base `0bd679ca31f6d7133ccf098f25177ccd6ec6448f` · [Replay](../../CHECKS.md#cycle-eighteen)
+
+At six bits **22 readings suffice and are necessary** to tolerate five
+known erasures while keeping the pivots at their optimal cost. Allowing
+replacement in the same 75-degree pool lowers that minimum to 21.
+Neither construction needs all 75. With the pivots retained, raising
+the wire cost by log₂(6/5) increases the available protection from
+five to nine losses.
+
+- [16.74 · Smallest protected sets](distance/README.md). Two explicit
+  witnesses and a search in which integer inequalities certify pruning.
+- [16.75 · Wire cost and protection](distance/frontier.md). All 44
+  improvements at four through ten bits are attained by nested sets.
+  Restriction of the derivative functions explains the cost formula.
+- [16.76 · Ternary alternatives](alternative/README.md). At a fixed
+  right endpoint without a constant coordinate, replacing degree 160
+  with 156 at four digits saves a dimension. All seven-digit valid
+  sets require a larger final rank to append any informative degree.
+- [16.77 · Two binary cuts](binarycuts/README.md). The last two
+  pivots plus the constant certify placement from five to fifteen bits.
+- [16.78 · Lean](bit/README.md). Binary derivative, representation,
+  dimension and the simultaneous preservation criterion.
+- [16.79 · Four-step return formulas](multipliers/README.md).
+  Explicit conditions explain the factors 1, 3 and 5. Extending the
+  long regime to equality fails.
 
 ## Cycle seventeen · How much redundancy fits?
 

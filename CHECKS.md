@@ -10,6 +10,47 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle eighteen
+
+Use Bash from the repository root with Python 3.10+, NumPy, SciPy,
+GMP, g++ and assertions enabled. CENSUS holds the cycle-six atlas1
+through atlas13. The binary tables through 15 and the seven-digit
+ternary reference comparison can take several minutes.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Bit16.Site)
+python3 "$D/multipliers/check.py" "$CENSUS" | diff -u "$D/multipliers/results.txt" -
+g++ -std=c++17 -O3 "$D/binarycuts/pivots.cpp" -lgmp -o "$T/binp"
+python3 "$D/binarycuts/check.py" "$T/binp" 15 | diff -u "$D/binarycuts/results.txt" -
+(
+ cd "$D/distance"
+ python3 witness.py | diff -u witnesses.txt -
+ OPENBLAS_NUM_THREADS=1 python3 bound.py
+ python3 sites.py | diff -u sites.txt -
+ python3 frontier.py 10 | diff -u frontier.txt -
+ python3 flag.py | diff -u flag.txt -
+)
+(
+ cd "$D/alternative"
+ python3 atlas_wire.py --digits 1 2 3 4 5 6 7 --dense-through 4 --repo-ranks ../ranks.py --out "$T/replay"
+ python3 verify_tables.py "$T/replay"
+ python3 slopes.py --results "$T/replay" | diff -u slopes.txt -
+ python3 closure.py "$T/replay" | diff -u closure.txt -
+)
+```
+
+For the exclusions the LP search order can vary, but all terminal
+pruning uses integer comparisons. Integration used the generated binary
+tables for the rank checks through 15, including the final-digit shortcut
+at 14 and 15. The ternary factored enumeration regenerated all seven
+CSV tables and audits. The side report's additional unpeeled run is
+separate. The reference source hash in compare.py accounts for the
+repository file having one fewer trailing newline than the supplied copy.
+
+
 ### Cycle seventeen
 
 Use U from cycle fifteen for the lexicographic ternary tables.

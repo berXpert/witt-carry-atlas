@@ -121,8 +121,11 @@ bits remains open. See also the [location comparison](sixbit/README.md#does-redu
 shows all five protected schedules at lengths six through ten and all
 65 single-deletion vectors match the minimum pivot cost at their best
 location. With pivots retained, 75 readings at six bits tolerate five
-known losses at that same cost. This leaves the minimum number needed
-for five losses open.
+known losses at that same cost. The [minimum for five losses](../chapter16/distance/README.md)
+is 22 with the pivots retained at the original wire cost and 21
+with replacement within the 75 compatible degrees. See also the
+[ternary endpoint census](../chapter16/alternative/README.md) for
+the separate optimization of exactly n unprotected readings.
 
 ## Further directions
 

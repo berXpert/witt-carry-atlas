@@ -6,6 +6,21 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle eighteen base `0bd679ca31f6d7133ccf098f25177ccd6ec6448f`.
+[Tradeoffs](chapter16/distance/frontier.md) · [Replay](../CHECKS.md#cycle-eighteen).
+
+- `codex/lean-16-bit` · `72bbbe1e87010f48689c3b206aaaefaea7928b3a`
+- `codex/astra-16-binarycuts` · `598393365d586e7db98b655c157a9773ac2b71c5`
+- `codex/astra-16-multipliers` · `18aaf98a99ccb3428e7239ca7c47f3fe8bf92a78`
+
+The 21-reading minimum allows replacement inside a specified pool.
+The 22-reading result retains all pivots. For the next comparison
+preserve the constant coordinate convention within each experiment.
+The ternary side review is indexed at [16.76](chapter16/alternative/README.md).
+The earlier return panel is historical evidence. Use the stricter
+conditions in [16.79](chapter16/multipliers/README.md) for new forecasts.
+
+
 Cycle seventeen base `b4f6cbac177023c5954cd40e5bbdce5dbcb5ed7b`.
 [Capacity](chapter16/capacity/README.md) · [Replay](../CHECKS.md#cycle-seventeen).
 
