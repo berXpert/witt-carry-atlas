@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty-three base `58305b2bbe3a7b4c47c7f0ea7ef418df39657de3`.
+[Descent synthesis](chapter16/origin/README.md) · [Replay](../CHECKS.md#cycle-twenty-three).
+
+- `codex/lean-16-descent` · `d573c7c484236cd3ac1cdbb2a1debaf44b222873`
+- `codex/astra-16-backward` · `4efc1fa66b99ec73de33975b1c8b0a75cbb6530d`
+- `codex/astra-16-converse` · `dce4380c67779a2f5a893775a33a15dbbf1dd600`
+
+Avoid assuming the zero-rise conjecture beyond the first exception.
+The companion identity puts a necessary condition on a first
+exception within the canonical family. Other suffixes remain live.
+
+
 Cycle twenty-two base `989e6e81a5ae2cd9725d83bb7351f58f3a6a82b0`.
 [Protection](chapter16/guard/README.md) · [Early questions](../RETROSPECTIVE.md) · [Replay](../CHECKS.md#cycle-twenty-two).
 

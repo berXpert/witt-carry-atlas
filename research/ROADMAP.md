@@ -4,11 +4,11 @@
 
 ## Chapter 16
 
-[Cycle twenty-two](chapter16/guard/README.md) compares protection of
-cancellation and identity. The [cross-chapter review](../RETROSPECTIVE.md)
-reopens the descent converse from 04c. Next compare computing the
-flag directly with computing the readings that protect it. Keep
-the [five experiments](chapter16/README.md#roadmap) in view.
+[Cycle twenty-three](chapter16/origin/README.md) finds the predicted
+origin for every descent through thirteen digits. Follow the
+[remaining cases](chapter16/converse/README.md) and the exceptional
+zero test alongside the [five-experiment plan](chapter16/README.md#roadmap).
+The [earlier review](../RETROSPECTIVE.md) tracks links to Chapters 1–15.
 
 ### Previous cycle plans
 

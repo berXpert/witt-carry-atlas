@@ -1,0 +1,16 @@
+stem  R_ties  R_survivors  Z_ties  Z_unresolved  opposite0  double0  canonical
+1 4 2 0 0 0 0 2
+2 4 2 0 0 0 0 2
+3 36 18 0 0 0 0 10
+4 52 22 0 0 0 0 18
+5 252 122 8 0 0 0 86
+6 532 206 8 0 0 0 194
+7 2164 956 72 32 0 0 714
+8 5260 2016 104 32 0 0 1830
+9 18580 7820 504 160 0 0 6266
+R opposite-sign delayed order / stem order
+109/27 72
+110/27 60
+49/12 8
+332/81 4
+38/9 348

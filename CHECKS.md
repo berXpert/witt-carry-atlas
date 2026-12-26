@@ -10,6 +10,32 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty-three
+
+From the root with Bash, NumPy, Python 3.10+, g++, OpenMP and GMP.
+Reuse the preceding cycle's atlas1 through atlas12 as T, or regenerate them below.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+V=$D/origin
+T=$(mktemp -d)
+export OMP_NUM_THREADS=4
+(cd lean && lake build WittCarryAtlas.Descent16.Forward)
+g++ -O3 -std=c++17 -fopenmp "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+for n in {1..12}; do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$D/backward/check.py" "$T" | diff -u "$D/backward/results.txt" -
+python3 "$D/backward/seeds.py"
+python3 "$D/converse/check.py" "$T" | diff -u "$D/converse/results.txt" -
+for x in companion filter; do python3 "$V/$x.py" "$T" | diff -u "$V/$x.txt" -; done
+python3 "$V/coefficient.py" "$T" | diff -u "$V/coeff.txt" -
+python3 "$V/measure.py" "$T" | diff -u "$V/ranks.txt" -
+python3 "$V/control.py" "$T" "$T/input" | diff -u "$V/controls.txt" -
+g++ -O3 -std=c++17 -fopenmp "$V/exclude.cpp" -o "$T/exclude"
+"$T/exclude" < "$T/input" | grep -Fx 'four-degree flag separators 0'
+```
+
+
 ### Cycle twenty-two
 
 Use Bash, Python 3.10+, NumPy, SymPy, OpenMP, GMP and GNU C++17.

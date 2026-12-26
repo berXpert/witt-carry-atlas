@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.104 · [Forward Lean theorem](chapter16/descentlean/README.md). The low-order hypotheses imply a unique descending sign. The Witt instantiation remains open.
+- C16.105 · [Converse](chapter16/converse/README.md). Necessary conditions before a first exceptional zero, with [stronger tests](chapter16/origin/filter.md) on a restricted domain. Exhaustive [set equality](chapter16/backward/README.md) through length thirteen only.
+- C16.106 · [Extremal family](chapter16/backward/README.md). Unbounded stems attain d = 8m−3 by fast transfer. The strict upper bound d < 8m is conjectural.
+- C16.107 · [Companion](chapter16/origin/README.md). Under the six windows the equal sibling followed by zero and the descent first differ at 7m with signed coefficient specified.
+- C16.108 · [Flag cost](chapter16/origin/cost.md). Exact ordinary minimum five at five ternary digits. One-erasure bounds 6–8. Direct flag ranks measured through twelve.
+
+
 - C16.99 · [Lean distance criterion](chapter16/protect/README.md). Recovery of a label under r known erasures and t unknown errors is equivalent to separation greater than r+2t across labels.
 - C16.100 · [Protection](chapter16/guard/README.md). With [2,757] and additions through 1023 the one-loss minima for flag, gap, sign, ordered pair and identity are 1, 4, 5, 5 and 6. Unrestricted flag and identity minima agree at lengths 2–4.
 - C16.101 · [Two sites](chapter16/guard/README.md#what-changes-in-space). Two disjoint certificates give full rank after one loss at prefix lengths five and six in the eleven-digit experiment.
