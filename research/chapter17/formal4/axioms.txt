@@ -1,0 +1,8 @@
+'WittCarryAtlas.Checksum17.one_hit' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Checksum17.append_dist' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Checksum17.repeat_checksum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Checksum17.optimal' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Checksum17.exact_hit' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Checksum17.depth18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Checksum17.minimal_mask' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Checksum17.unique_exact_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
