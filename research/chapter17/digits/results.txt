@@ -1,0 +1,23 @@
+twelve digits all words 531441 predicted 80 errors 0
+equal at positions 4 and 5 54
+length 10 cutoff 328
+distances 11 31 18
+endpoints 58
+degree rank accepted first-extra 1 9 256 1201111121
+degree rank accepted first-extra 2 28 66 1201112211
+degree rank accepted first-extra 3 48 58 -
+length 12 cutoff 990
+distances 16 21 41
+endpoints 80
+degree rank accepted first-extra 1 11 1024 120111111111
+degree rank accepted first-extra 2 45 156 120111211122
+degree rank accepted first-extra 3 69 80 -
+residue core, hits, first false positive 48 48 -
+length 14 cutoff 2970
+distances 12 31 65
+endpoints 140
+degree rank accepted first-extra 1 13 4096 12011111111111
+degree rank accepted first-extra 2 60 293 12011111112212
+degree rank accepted first-extra 3 115 152 12011112122122
+degree rank accepted first-extra 4 137 140 -
+residue core, hits, first false positive 96 20 12012121111211
