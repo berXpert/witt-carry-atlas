@@ -36,3 +36,21 @@ This does not transfer a two-error approximation bound to the original
 response. A tensor power of the inverse may amplify Euclidean error and
 the inverse may introduce denominators. Separating coefficient positions
 among multiple sites also changes the problem.
+
+## 16.86 · A shorter output can have exactly the same planar cost
+
+Keep one output point y. Select any coefficient window whose response
+matrix still has full row rank. Projection produces the window from
+the full tensor locally. Conversely the independent window rows admit
+a linear map sending each one back to its original full row. Both
+conversions act at y, so the sets of feasible wires coincide in the
+exact model. In particular the [shortest windows](matched/README.md)
+at lengths one through five have exactly the planar cost above.
+At five ternary digits this replaces 729 output coordinates by 244.
+The inverse argument applies over the prime field and to compatible
+integral lifts as above. No conditioning or approximate-cost claim
+follows.
+
+A window that drops rank may still distinguish every input word.
+For those windows the inverse argument needs a different hypothesis.
+Measuring which spatial cuts lose rank first is the next experiment.

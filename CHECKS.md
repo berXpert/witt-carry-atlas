@@ -10,6 +10,48 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle nineteen
+
+Run from the root with assertions, Bash, Python 3.10+, NumPy, g++ and
+GMP. CENSUS points to the cycle-six atlas1 through atlas13. Reserve
+space for binary matrices through 13 bits. The independent eleven-bit
+ghost calculation and the exchange replay can take several minutes.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Stairs16.Witt)
+python3 "$D/equality/check.py" "$CENSUS"
+g++ -O3 -std=c++17 "$D/nested/rows.cpp" -lgmp -o "$T/rows"
+g++ -O3 -march=native -shared -fPIC "$D/nested/gap.cpp" -o "$T/gap.so"
+for m in {4..13}; do "$T/rows" "$m" "" > "$T/matrix$m"; done
+python3 "$D/nested/check.py" "$T/rows" "$T/gap.so" 13 "$T/matrix" | diff -u "$D/nested/results.txt" -
+(
+ cd "$D/order"
+ g++ -O3 -march=native -std=c++17 lengths.cpp -o "$T/lengths"
+ for m in 11 12 13; do "$T/lengths" "$m" < "$T/matrix$m"; done | diff -u levels.txt -
+ python3 generate.py "$T/ghost"
+ python3 check.py "$T/ghost" | diff -u results.txt -
+ python3 four.py | diff -u four.txt -
+ python3 chain.py "$T"
+ g++ -O3 -std=c++17 search.cpp -o "$T/search"
+ for m in 4 5 6; do "$T/search" 4 < "$T/$m"; done | diff -u chains.txt -
+)
+(
+ cd "$D/matched"
+ python3 windows.py | diff -u windows.txt -
+ python3 baseline.py | diff -u results.txt -
+ python3 replace.py | diff -u replace.txt -
+ python3 trade.py 5 | diff -u final.txt -
+)
+```
+
+The order tables count distance in results.txt and erasures in
+levels.txt. The integration check matched the two independent tables
+on all eleven-bit coefficients and all sixteen budget levels.
+
+
 ### Cycle eighteen
 
 Use Bash from the repository root with Python 3.10+, NumPy, SciPy,
