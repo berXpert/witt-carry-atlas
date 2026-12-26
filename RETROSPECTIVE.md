@@ -26,6 +26,8 @@ other way? Separately, prove the strict upper bound on its first
 order needed to predict the next zero. Neither follows just from
 the forward implication.
 
+The [cycle 24 exchange](research/chapter16/balance/README.md) links the descent and the other branch followed by zero. On generated trees one deficit is preserved at each step. The remaining question is which stems can start these trees.
+
 ## Working map
 
 | Chapter or milestone | What we can use today | Question worth pursuing |

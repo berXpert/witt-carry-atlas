@@ -6,6 +6,8 @@
 
 ## What happens after a descending pair?
 
+[Cycle 24](research/chapter16/balance/README.md) pairs descending and companion depths on the generated trees. It leaves open whether all high stems belong to these trees.
+
 [Cycle 23](research/chapter16/origin/README.md) confirms the predicted origin through length thirteen. The [remaining cases](research/chapter16/converse/README.md) and the first exceptional zero still need an all-length proof.
 
 For finite $d>e$, appending zero always gives $d'=e$. Does it also give $e'=d+2e$ with leading coefficient $-A_d$ for every reachable word? [Lean proves](lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) that the combined order and sign prediction is equivalent to $o(C)>d+2e$. Here $C$ is the third Witt difference coordinate. Arbitrary Witt suffixes can violate this inequality.

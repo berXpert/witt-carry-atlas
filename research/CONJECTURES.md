@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.109 · [Exchange](chapter16/exchange7/README.md). Under row bounds each tie yields opposite high sides by changing only the final sign. This accounts for all 312 pairs in the original census.
+- C16.110 · [Depth transfer](chapter16/balance/proof.md). Under the stated windows and starting bounds the exact two-branch recursion persists. The cross-sibling response difference starts at 15r.
+- C16.111 · [Involution](chapter16/mirror7/README.md). The recursive pairing exchanges the exact orders on all tested ties through length eleven. Completeness at arbitrary length remains open.
+- C16.112 · [Lean](chapter16/companionlean/README.md). Signed comparison under explicit expansion hypotheses, and depth exchange and deficit propagation for the abstract recursion.
+- C16.113 · [Flag rank](chapter16/balance/rank.md). The last internal rank is two from lengths seven through twelve. The boundary calculation assumes the growth bounds.
+
+
 - C16.104 · [Forward Lean theorem](chapter16/descentlean/README.md). The low-order hypotheses imply a unique descending sign. The Witt instantiation remains open.
 - C16.105 · [Converse](chapter16/converse/README.md). Necessary conditions before a first exceptional zero, with [stronger tests](chapter16/origin/filter.md) on a restricted domain. Exhaustive [set equality](chapter16/backward/README.md) through length thirteen only.
 - C16.106 · [Extremal family](chapter16/backward/README.md). Unbounded stems attain d = 8m−3 by fast transfer. The strict upper bound d < 8m is conjectural.

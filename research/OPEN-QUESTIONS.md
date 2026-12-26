@@ -4,6 +4,12 @@
 
 ## Chapter 16
 
+Does every high stem have the form u0b with u a unit-ending tie?
+The [generated trees](chapter16/balance/README.md) preserve the
+strict bounds from an admissible seed. What forces a root to start
+with equal orders at or below the sevenfold threshold?
+
+
 The [converse filters](chapter16/converse/README.md) reduce the first potential
 counterexample. Can the [companion identity](chapter16/origin/README.md)
 exclude a zero rise at the remaining boundary? Can a canonical descent

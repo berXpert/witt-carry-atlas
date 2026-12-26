@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty-four base `7b9946ce83b0b613c9a3db60620f82f1947c34b9`.
+[Symmetry](chapter16/balance/README.md) · [Replay](../CHECKS.md#cycle-twenty-four).
+
+- `codex/lean-16-companion` · `fba5fa049171c1e54401c484309e51a7e08cf3ec`
+- `codex/astra-16-exchange7` · `a5b4ce5765aa967d5fa86429759bfaf07b61c527`
+- `codex/astra-16-mirror7` · `c5b28537daa49a8ce0e6a9c3b81631893b0440fe`
+
+Frozen length-twelve test from the two previous tie counts. Predict
+17,126 high stems per side and 3,660 last-flip mismatched pairs.
+Check roots separately from propagated branches. Report every stem
+requiring an unresolved precision or growth assumption.
+
+
 Cycle twenty-three base `58305b2bbe3a7b4c47c7f0ea7ef418df39657de3`.
 [Descent synthesis](chapter16/origin/README.md) · [Replay](../CHECKS.md#cycle-twenty-three).
 

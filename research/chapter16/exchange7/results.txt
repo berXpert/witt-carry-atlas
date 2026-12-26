@@ -1,0 +1,7 @@
+u_length  u_ties  exchanged_stems  larger_depths_differ
+1 2 4 0
+2 2 4 0
+3 10 20 4
+4 18 36 4
+5 86 172 20
+6 194 388 36

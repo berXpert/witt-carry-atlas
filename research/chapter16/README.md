@@ -34,20 +34,31 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-three.** The [origin test](origin/README.md)
-is exact through thirteen digits. A general converse requires a proof
-excluding specific trailing patterns and handling exceptional zeros.
+**After cycle twenty-four.** We can now distinguish an exchange
+of sides from an exchange of exact orders. The next test is whether
+all high stems arise by the same extension.
 
 | Experiment | Next test |
 |---|---|
-| 1 · Carry tensor | Connect the Lean leading-term proof to the actual Witt row windows. |
-| 2 · Boundaries | Explain the small ranks of the [direct flag](origin/cost.md) across neighboring cuts. |
-| 3 · Cancellation | Test the first possible exception in the [companion relation](origin/README.md#the-two-branches-first-separate-at-seven-times-the-stem-depth). Prove or disprove the remaining three-unit cases independently. |
+| 1 · Carry tensor | Formalize the two transfers below degree 16r in the [depth law](balance/proof.md). |
+| 2 · Boundaries | Explain the next cut after the [last internal rank](balance/rank.md) rises to two. |
+| 3 · Cancellation | Test the root criterion before a first exceptional zero. Length twelve predicts 17,126 high stems per side and 3,660 mismatched pairs under the simple flip. |
 | 4 · Chapter 15 | Narrow the five-digit one-erasure flag interval from 6–8. |
-| 5 · ATG bridge | Compare the flag and numerical readings at a common planar output. Keep the [hexagon question](loss/polygon.md) separate. |
+| 5 · ATG bridge | Compare flag and numerical readings at a common planar output. Keep the [hexagon question](loss/polygon.md) separate. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-four · Why 312 equals 312
+
+Each of 312 earlier ties gives [one stem on each side](exchange7/README.md).
+The last sign exchanges the side, but 64 pairs disagree on magnitude.
+The [recursive pairing](balance/README.md) exchanges the exact orders.
+[Checks through length eleven](mirror7/README.md) cover 81,442 ties.
+A [Lean proof](companionlean/README.md) treats the signed comparison
+and abstract tree recursion. The [Witt derivation](balance/proof.md)
+is a written argument. Exhaustion of all high stems beyond this
+range remains open.
 
 ## Cycle twenty-three · Where a descent begins
 

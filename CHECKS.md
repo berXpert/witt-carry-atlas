@@ -10,6 +10,28 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty-four
+
+From the root use Bash, NumPy, Python 3.10+, g++, OpenMP and GMP.
+The mirror scan and extended exchange replay can take several minutes.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+V=$D/balance
+T=$(mktemp -d)
+export OMP_NUM_THREADS=4
+(cd lean && lake build WittCarryAtlas.Companion16.Depth WittCarryAtlas.Companion16.Tree)
+g++ -O3 -std=c++17 -fopenmp "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+for n in {1..12}; do "$T/scan" "$n" > "$T/atlas$n"; done
+python3 "$D/exchange7/check.py" "$T" | diff -u "$D/exchange7/results.txt" -
+python3 "$D/exchange7/check.py" "$T" 8 | diff -u "$D/exchange7/extended.txt" -
+python3 "$D/mirror7/check.py" "$T" | diff -u "$D/mirror7/results.txt" -
+python3 "$V/jets.py" "$T" | diff -u "$V/jets.txt" -
+python3 "$V/last.py" "$T" | diff -u "$V/last.txt" -
+```
+
+
 ### Cycle twenty-three
 
 From the root with Bash, NumPy, Python 3.10+, g++, OpenMP and GMP.

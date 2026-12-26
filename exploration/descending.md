@@ -8,6 +8,8 @@
 
 [Cycle 23 update](../research/chapter16/origin/README.md) · [Converse filters](../research/chapter16/converse/README.md) · [Formal forward calculation](../research/chapter16/descentlean/README.md)
 
+[The two companion branches](../research/chapter16/balance/README.md) now have an exact transfer rule on qualifying trees.
+
 ## The criterion from Lean
 
 Take a ternary word $w$ with finite $d>e$. Use $A,B,C$ for its first three Witt difference coordinates and primes for the zero extension. Let $q=d+2e$ and let $o$ denote order at zero. Lean proves $d'=e$ and $B'=C-AB(A+B)$. The product starts at $q$ with coefficient $A_d$. Consequently [zero_iff_aux_gt](../lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) gives
