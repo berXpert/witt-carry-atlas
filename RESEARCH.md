@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Cycle 2](research/chapter17/localization/README.md) identifies the 80 vulnerable words at twelve digits and compares the first flag window with an extended window at sixteen digits within the seed families.
+
 [Chapter 17](research/chapter17/README.md) compares reconstruction, cancellation and erasure protection. The [roadmap](research/chapter17/ROADMAP.md) connects the two-digit counterexample, the twelve-digit projective obstruction and the fourteen-digit family test.
 
 [Chapter 16](research/chapter16/README.md) measures the cost of sharing arithmetic information. The [cross-chapter review](RETROSPECTIVE.md) links its cancellation tests to the earlier open problems.

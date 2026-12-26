@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 17
 
+- C17.6 · 🔵 Observation. The [block rule](chapter17/digits/README.md) matches the 80 census endpoints. Inside the family, simultaneous polynomial equations in the digits require degree three at length twelve and four at fourteen.
+- C17.7 · ✅ Formal theorem. The [Lean modules](chapter17/formal/README.md) certify the filtered endpoint list and the abstract residue calculus. The Witt gap identity is an explicit hypothesis and the completeness of the arithmetic witness file is external.
+- C17.8 · 🟢 Research proof. On the gap-zero branch the [sibling difference](chapter17/flip/README.md) has at most two terms up to the stated boundary. This explains degrees 972 and 990.
+- C17.9 · 🔵 Observation. In the [sixteen-digit families](chapter17/localization/README.md) the first flag endpoint is 8892. The endpoint counts at 8892 and 8910 are 1,614 and 276. Two seed lengths agree through 9071.
+- C17.10 · 🟢 Research proof with finite certificates. At those two windows the minimum linear check counts are (1,3,4) and (1,2,4). A [single pair of axes](chapter17/localization/README.md#a-smaller-vulnerable-set-can-still-require-four-checks) with both signs obstructs three checks.
+
 - C17.1 · 🔴 Refuted. [Numeric ranks under every deletion](chapter17/geometry/README.md) determine neither word nor flag distance, even for two digits and three readings.
 - C17.2 · 🔵 Observation. The [twelve-digit window](chapter17/twelve/README.md) has 78 unequal-gap pairs at distances one through three. Every such pair changes the flag. The raw minima 2, 3, 4 restrict additions to 991–1151.
 - C17.3 · 🟢 Research proof with finite certificates. The [plane of differences](chapter17/protection/README.md) forces linear check counts 1, 3, 4 with matching constructions. [Quadratic checks](chapter17/protection/quadratic.md) attain 1, 2, 3 on the same four inputs. The expanded cost 19 is specific to three quadratic outputs on those inputs.

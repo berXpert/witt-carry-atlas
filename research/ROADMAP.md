@@ -4,10 +4,10 @@
 
 ## Chapter 17
 
-[Cycle 1](chapter17/README.md) separates reconstruction, direct flag
-computation and protection. [Resume at cycle 2](chapter17/ROADMAP.md)
-with the localization of the 80 vulnerable words. Test predicted
-supports against the other words of the same depth.
+[Cycle 2](chapter17/localization/README.md) identifies the 80 vulnerable
+words and finds a two-coordinate obstruction that survives a longer
+window at sixteen digits. [Resume at cycle 3](chapter17/ROADMAP.md)
+with the origin of the two signs on 8748 and 8892.
 
 ## Chapter 16
 

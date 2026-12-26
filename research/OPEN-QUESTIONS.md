@@ -4,6 +4,10 @@
 
 ## Chapter 17
 
+Can we derive the [six common endings](chapter17/digits/README.md)
+without the fitted table? Why does the [sibling law](chapter17/flip/README.md)
+explain the outer coefficients but leave 984 and 988 unresolved?
+
 Why do all 78 short unequal-gap pairs land in the same two seed
 families? Can we predict [supported directions](chapter17/protection/README.md)
 from the digits before enumerating the rows? The [roadmap](chapter17/ROADMAP.md)

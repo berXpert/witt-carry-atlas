@@ -1,0 +1,22 @@
+'WittCarryAtlas.Seed17.step_mod_three' does not depend on any axioms
+'WittCarryAtlas.Seed17.beta_start' does not depend on any axioms
+'WittCarryAtlas.Seed17.beta_append' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.depth_next' depends on axioms: [propext]
+'WittCarryAtlas.Seed17.quarter' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.flag_iff' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.ignores_second_digits' depends on axioms: [propext]
+'WittCarryAtlas.Seed17.opposite_flags' depends on axioms: [propext]
+'WittCarryAtlas.Seed17.triples_when_active' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.count_symmetry' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.count_sum' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.census_recurrence' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Seed17.positive_twelve' does not depend on any axioms
+'WittCarryAtlas.Seed17.positive_fourteen' does not depend on any axioms
+'WittCarryAtlas.Seed17.tails_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Seed17.count_eq_enumeration' depends on axioms: [propext]
+'WittCarryAtlas.Seed17.realized_count' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Endpoints17.exact_filter' does not depend on any axioms
+'WittCarryAtlas.Endpoints17.census_length' does not depend on any axioms
+'WittCarryAtlas.Endpoints17.exact_iff' depends on axioms: [propext]
+'WittCarryAtlas.Endpoints17.indexed_iff' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Endpoints17.census_distinct' does not depend on any axioms

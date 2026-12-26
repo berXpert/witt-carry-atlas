@@ -6,6 +6,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 17
 
+Cycle 2 base `530dd42e6bb075b02b9827d5cdc7b67afa995d43`. [Results](chapter17/localization/README.md)
+and [return point](chapter17/ROADMAP.md). The digit test was fitted to
+the census. The independent block arithmetic starts from short ghost
+rows. The two sixteen-digit runs share the recurrence. Both [Lean
+modules](chapter17/formal/README.md) check with Std. The external
+census and the arithmetic hypothesis Realizes remain separate inputs.
+
 Cycle 1 base `1e5f6934fb0bc3dc5b73f7b17665fe1ce04ef295`. [Return to the roadmap](chapter17/ROADMAP.md)
 before extending a single track. The [replay](../CHECKS.md#chapter-17)
 uses the Chapter 16 scan with two partitions of the same arithmetic data.
