@@ -8,7 +8,10 @@
 residue and determines how much memory a digit classifier needs.
 [Cycle 4](chapter17/prediction/README.md) finds the exact shared
 thirteen digits and the point where three erasures cost nothing extra.
-[Resume at cycle 5](chapter17/ROADMAP.md) with the fourth difference.
+[Cycle 5](chapter17/forecast/README.md) predicts the twenty-digit
+thresholds and explains the nine-degree spacing at eighteen digits.
+[Resume at cycle 6](chapter17/ROADMAP.md) with the 68 stems and
+the competitors missed by the forecast.
 
 ## Chapter 16
 

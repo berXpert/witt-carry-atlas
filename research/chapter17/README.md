@@ -11,6 +11,42 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Cycle 5 · The fourth difference
+
+**The digits predicted the last vulnerable pair's exit while missing
+1,470 earlier pairs.** In the two families starting 120 and 210
+followed by units, a pair with opposite flags stops being vulnerable
+to three known erasures exactly when its fourth difference arrives.
+The [Lean proof](formal5/README.md) turns coverage and a final witness
+into a sharp threshold.
+
+At eighteen digits the [six-digit carry](fourth/README.md) explains
+the nine-degree gap. Both singleton families change at 26856. The
+210 branch skips 26811, making 26856 its third change. Two cubings
+send adjacent seed offsets 8 and 9 to 72 and 81 from degree 26784.
+The second branch therefore needs degree 26865.
+
+At twenty digits the [frozen forecast](forecast/README.md) predicted
+80136, 80352, 80514 and 80568 for zero through three erasures.
+The [full census](twenty/README.md) confirmed all four. It found
+4,577 short pairs at 80136, including all 3,107 predicted pairs.
+The last missed pair exits at 80316. For the two final survivors
+a new leading term moves the previous fourth difference to fifth.
+
+| At twenty digits | First flag separation | First protection against three losses |
+|---|---:|---:|
+| Last degree | 80136 | 80568 |
+| Distinct transcripts out of 262,144 | 250,172 | 251,112 |
+| Direct scalar flag rank at the middle | 3 | 3 |
+| Minimum extra linear symbols for three losses | 4 | 0 |
+| Minimum with arbitrary functions | 3 | 0 |
+
+The [repair schedule](forecast/README.md#fixed-window-cost-for-three-known-erasures)
+also separates the point where three linear symbols suffice (80244)
+from the point where they can all be copies of one sum (80271).
+The calculations are finite. A prediction at a new length still
+needs a way to exclude every later competitor.
+
 ## Cycle 4 · Where the words can still differ
 
 **Every vulnerable pair shares exactly thirteen digits.** At the

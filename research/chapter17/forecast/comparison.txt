@@ -1,0 +1,14 @@
+forecast 3107 [80136, 80352, 80514, 80568]
+observed 4577 [80136, 80352, 80514, 80568]
+shared pairs 3107
+exclusive 1470
+12011111211211121121 12011111211221122222 {80082: 1, 80109: 1, 80136: 2, 80163: 2}
+shared digits [(12, 942), (13, 524), (18, 4)]
+exclusive 0
+last missed fourth 80316
+cutoff, directions, checks, design rank 80136 111 4 4
+cutoff, directions, checks, design rank 80244 30 3 3
+cutoff, directions, checks, design rank 80271 15 3 1
+cutoff, directions, checks, design rank 80352 7 2 1
+cutoff, directions, checks, design rank 80514 1 1 1
+no common linear separator through 80270 on 10 active degrees

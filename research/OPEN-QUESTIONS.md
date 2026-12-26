@@ -4,10 +4,9 @@
 
 ## Chapter 17
 
-Can the [four suffix patterns](chapter17/suffix4/README.md) predict
-the fourth difference at 26856 or 26865? Does their formal agreement
-test miss any short pair at twenty digits? The [prefix exclusion](chapter17/prefix/README.md)
-is currently finite.
+Why do [68 of 352 stems](chapter17/forecast/README.md) yield one
+monomial after adding the cubed old difference? Can we prove the
+1,470 missed pairs stop competing by 80316 from their digits?
 
 Can we derive the [six common endings](chapter17/digits/README.md)
 without the fitted table? Why does the [sibling law](chapter17/flip/README.md)

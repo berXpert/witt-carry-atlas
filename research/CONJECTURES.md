@@ -16,6 +16,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 17
 
+- C17.19 · 🟢 Research proof with finite ghost checks. The [six-digit formula](chapter17/fourth/README.md) explains the two singleton families' fourth changes 26856 and 26865.
+- C17.20 · ✅ Formal theorem. [Fourth17](chapter17/formal5/README.md) proves the maximum crossing criterion under coverage and a witness, plus the exact distance deficit under a shared separator.
+- C17.21 · 🟢 Finite certificate. The [twenty-digit census](chapter17/twenty/README.md) confirms all four predicted cutoffs despite 1,470 missed pairs. The [signed comparison](chapter17/forecast/README.md) verifies the three-erasure schedule and the shift of the old fourth change to fifth on both final stems.
+
 - C17.16 · 🟢 Finite certificate. The [27 pairs](chapter17/prefix/README.md) agree through exactly thirteen digits. Six additions to the fixed 37-coordinate projection recover precisely these pairs and five cannot.
 - C17.17 · ✅ Formal theorem. [Checksum17](chapter17/formal4/README.md) proves uniqueness of the active exact mask on eight supports and optimal repetition given coverage, separation and a singleton.
 - C17.18 · 🟢 Research proof with finite checks. The [digit expansion](chapter17/suffix4/README.md) predicts all supports at the measured cutoff. [Three-erasure redundancy](chapter17/prediction/README.md) reaches zero at 26865 while identity remains ambiguous.
