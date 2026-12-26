@@ -1,0 +1,12 @@
+(972, 984, 988) projective points 6
+(972, 984, 990) projective points 13
+(972, 988, 990) projective points 7
+(984, 988, 990) projective points 7
+losses checks rank total_terms max_terms minimum_distance
+1 1 1 4 4 2
+2 3 2 8 3 3
+3 4 3 12 3 4
+losses nonlinear_checks minimum_distance
+1 1 2
+2 2 3
+3 3 4
