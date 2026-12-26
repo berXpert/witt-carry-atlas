@@ -11,6 +11,39 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Cycle 4 · Where the words can still differ
+
+**Every vulnerable pair shares exactly thirteen digits.** At the
+first flag cutoff 26784, the 27 pairs in the eighteen-digit family
+split at digit 14. Twelve digits give a natural starting point
+because the final six digits are three two-unit steps. The first
+digit of those six agrees too.
+
+The [prefix proof](prefix/README.md) keeps degrees divisible by 27,
+then 9, then 3. Each finer set exposes differences hidden at the
+coarser scale. The candidate count falls from 462 to 30 to 27.
+All changes of the survivors are on the coarsest scale.
+
+The [suffix calculation](suffix4/README.md) derives four patterns
+from eight-digit seeds and the two-unit recurrence. The patterns
+give eight ways for a pair to differ. Requiring exactly one changed
+summand in each forces the ternary sum
+
+$$C=a_{26568}+a_{26649}+a_{26784}.$$
+
+Two other minimum triples work with restricted signs. [Lean](formal4/README.md)
+certifies the exact choice and repetition argument given coverage
+and base separation. The arithmetic exclusions are finite computations.
+
+**Protection can finish while reconstruction is still impossible.**
+With three known erasures, the [optimal appended count](prediction/README.md)
+falls from three to two, one and zero at 26838, 26856 and 26865.
+Only 62,836 transcripts distinguish the 65,536 words at that last
+cutoff. The scalar flag still has middle rank three over the ternary
+field. Across the nine-digit cut each side attains all residues,
+so the nonzero flag contains a permuted three-by-three off-diagonal
+ones matrix of determinant 2, and factors through three states.
+
 ## Cycle 3 · A third residue and its limits
 
 **A third ternary residue predicts a partner for a particular pattern.

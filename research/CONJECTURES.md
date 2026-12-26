@@ -16,6 +16,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 17
 
+- C17.16 · 🟢 Finite certificate. The [27 pairs](chapter17/prefix/README.md) agree through exactly thirteen digits. Six additions to the fixed 37-coordinate projection recover precisely these pairs and five cannot.
+- C17.17 · ✅ Formal theorem. [Checksum17](chapter17/formal4/README.md) proves uniqueness of the active exact mask on eight supports and optimal repetition given coverage, separation and a singleton.
+- C17.18 · 🟢 Research proof with finite checks. The [digit expansion](chapter17/suffix4/README.md) predicts all supports at the measured cutoff. [Three-erasure redundancy](chapter17/prediction/README.md) reaches zero at 26865 while identity remains ambiguous.
+
 - C17.11 · 🟢 Research proof. [The third residue](chapter17/signs/README.md) constructs opposite-flag partners from the 2101 branch. A seven-register extension gives a collision at the specified scaled window for every even length from eighteen onward.
 - C17.12 · ✅ Formal theorem. [Memory17 and Directions17](chapter17/formal3/README.md) exclude one extra trit under the stated four-row hypothesis and give the exact linear check minimum ⌊4r/3⌋ for four supported ternary directions alone.
 - C17.13 · 🟢 Research proof with finite checks. The [interior multiplier](chapter17/interior/README.md) propagates eleven coefficients. Its zero test accepts a fraction tending to one and fails as an exact classifier.
