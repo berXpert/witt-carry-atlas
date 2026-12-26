@@ -8,6 +8,33 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 17
+
+[Three objects, one shadow](research/chapter17/README.md) · Cycle 1
+
+Quick checks use Python 3.10+ and NumPy. Keep assertions enabled.
+The projection and witness tables are inputs to the quick checks.
+
+```bash
+set -eo pipefail
+D=research/chapter17
+python3 "$D/geometry/check.py" | diff -u "$D/geometry/expected.txt" -
+python3 "$D/protection/plane.py" | diff -u "$D/protection/plane.txt" -
+python3 -B "$D/protection/quadratic.py"
+```
+
+The last line should report 4,320 candidates, 664,848 compatible
+pairs and minimum cost 19. The full replay regenerates the tables
+and checks the seed family through length fourteen. Use Bash, GNU
+C++17, GMP, OpenMP, NumPy and an empty scratch directory with at
+least 1 GB free. Allow several minutes. The quick quadratic search
+above can be run separately from the full arithmetic replay.
+
+```bash
+T=$(mktemp -d)
+bash research/chapter17/run.sh "$T"
+```
+
 ## Chapter 16
 
 ### Cycle twenty-five

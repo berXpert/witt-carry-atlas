@@ -14,6 +14,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 17
+
+- C17.1 · 🔴 Refuted. [Numeric ranks under every deletion](chapter17/geometry/README.md) determine neither word nor flag distance, even for two digits and three readings.
+- C17.2 · 🔵 Observation. The [twelve-digit window](chapter17/twelve/README.md) has 78 unequal-gap pairs at distances one through three. Every such pair changes the flag. The raw minima 2, 3, 4 restrict additions to 991–1151.
+- C17.3 · 🟢 Research proof with finite certificates. The [plane of differences](chapter17/protection/README.md) forces linear check counts 1, 3, 4 with matching constructions. [Quadratic checks](chapter17/protection/quadratic.md) attain 1, 2, 3 on the same four inputs. The expanded cost 19 is specific to three quadratic outputs on those inputs.
+- C17.4 · 🟢 Research proof. For 120 or 210 followed by one unit and k unit pairs, [the positive gap](chapter17/ancestry/README.md) is exactly twice three to the power k. The proof uses Chapter 16 estimates and four finite seeds.
+- C17.5 · 🔵 Observation. Within [those families](chapter17/scale/README.md) the fourteen-digit endpoint is 2970. Linear checks attain the lower bounds 1, 2, 3. The full fourteen-digit population remains open.
+
 ## Chapter 16
 
 - C16.114 · [Exchange in Lean](chapter16/highlean/README.md). The signed coefficients and side selection follow from the stated series inputs.

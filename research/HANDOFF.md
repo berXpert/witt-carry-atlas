@@ -4,6 +4,16 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
+## Chapter 17
+
+Cycle 1 base `1e5f6934fb0bc3dc5b73f7b17665fe1ce04ef295`. [Return to the roadmap](chapter17/ROADMAP.md)
+before extending a single track. The [replay](../CHECKS.md#chapter-17)
+uses the Chapter 16 scan with two partitions of the same arithmetic data.
+The [nine-word control](chapter17/geometry/README.md) computes the signed
+children separately. The all-length [residue argument](chapter17/ancestry/README.md)
+covers two prefixes with unit tails. Keep the broader equal-depth question
+open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
+
 ## Chapter 16
 
 Cycle twenty-five base `5caaa32333417d2be7aa7201d071ede90aa3507f`.
