@@ -10,8 +10,9 @@ residue and determines how much memory a digit classifier needs.
 thirteen digits and the point where three erasures cost nothing extra.
 [Cycle 5](chapter17/forecast/README.md) predicts the twenty-digit
 thresholds and explains the nine-degree spacing at eighteen digits.
-[Resume at cycle 6](chapter17/ROADMAP.md) with the 68 stems and
-the competitors missed by the forecast.
+[Cycle 6](chapter17/stems/README.md) derives the 68 and the
+[final two](chapter17/last/README.md). [Resume at cycle 7](chapter17/ROADMAP.md)
+with the persistence of the 210 branch.
 
 ## Chapter 16
 

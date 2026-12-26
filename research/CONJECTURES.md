@@ -16,6 +16,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 17
 
+- C17.22 · 🟢 Research proof with finite checks. The [weighted digit rule](chapter17/stems/README.md) gives precisely the 68 monomial residuals among 352 eligible stems through 80595.
+- C17.23 · 🟢 Research proof with finite checks. [Seven registers](chapter17/last/README.md) give four finalists, and degree 80190 breaks the tie. [Projections](chapter17/exclusion/README.md) exclude all other competitors and bound the missed pairs at 80316.
+- C17.24 · ✅ Formal theorem. [Shift17](chapter17/formal6/README.md) proves the distance and crossing shifts with a leading monomial, specified precision and no overlap. The threshold theorem assumes coverage.
+
 - C17.19 · 🟢 Research proof with finite ghost checks. The [six-digit formula](chapter17/fourth/README.md) explains the two singleton families' fourth changes 26856 and 26865.
 - C17.20 · ✅ Formal theorem. [Fourth17](chapter17/formal5/README.md) proves the maximum crossing criterion under coverage and a witness, plus the exact distance deficit under a shared separator.
 - C17.21 · 🟢 Finite certificate. The [twenty-digit census](chapter17/twenty/README.md) confirms all four predicted cutoffs despite 1,470 missed pairs. The [signed comparison](chapter17/forecast/README.md) verifies the three-erasure schedule and the shift of the old fourth change to fifth on both final stems.

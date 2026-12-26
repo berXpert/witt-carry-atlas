@@ -11,6 +11,36 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Cycle 6 · The 68 ancestors and the final two
+
+**The first three digits disappear from the rule selecting 68 stems.
+They decide the last tie.** In the two seed families, write the
+twelve-digit stem as 120 or 210, one digit b, then four pairs
+$p_i q_i$. Put $g_0=b$ and subtract each p in turn modulo three.
+
+The [digit rule](stems/README.md) requires b = 2, two ones and two
+twos among the p digits, and a zero weighted sum of the q digits
+with weights $g_1$ through $g_4$. This gives 34 stems per branch.
+On these stems the new difference is a leading monomial minus the
+cube of the old difference through 80595. [Lean](formal6/README.md)
+proves how the change indices shift given precision and no overlap.
+
+The [next cancellations](last/README.md) reduce 68 to 22, 10 and
+then four. The remaining pattern is 12022?121122 or 21022?121122.
+Digit six is free because the first running residue is zero. At
+80190 the 120 contributions sum to one and the 210 contributions
+cancel. This leaves **210221121122 and 210222121122**. Append
+11211211 versus 11221121 to each. Both pairs differ at 78732,
+80352, 80514 and 80568.
+
+The [global exclusion](exclusion/README.md) keeps just 87 positions
+through 80567 to leave only those two pairs. Adding 80568 removes
+both. The wider suffix test covers all 1,470 previous misses, whose
+last fourth difference occurs at 80316. These are finite results
+on the 262,144 words at twenty digits. The [three costs](forecast/README.md)
+stand unchanged. At 80568 there are 251,112 distinct transcripts,
+scalar flag rank three and zero extra symbols for three known losses.
+
 ## Cycle 5 · The fourth difference
 
 **The digits predicted the last vulnerable pair's exit while missing
