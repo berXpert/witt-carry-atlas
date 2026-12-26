@@ -1,0 +1,13 @@
+6 16 flag 34 gaps {0: 8, 6: 8}
+distances [8, 6, 6] axes [(34, 8)]
+8 64 flag 104 gaps {0: 16, 18: 48}
+distances [52, 72, 94] axes [(96, 4), (102, 24), (104, 24)]
+10 256 flag 328 gaps {0: 96, 54: 160}
+distances [11, 31, 18] axes [(306, 2), (326, 3), (328, 6)]
+12 1024 flag 990 gaps {0: 320, 162: 704}
+distances [16, 21, 41] axes [(972, 8), (984, 2), (988, 2), (990, 4)]
+14 4096 flag 2970 gaps {0: 1408, 486: 2688}
+distances [12, 31, 65] axes [(2916, 4), (2970, 8)]
+losses 1 checks 1
+losses 2 checks 2
+losses 3 checks 3
