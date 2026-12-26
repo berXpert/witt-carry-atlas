@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.74 · [Computational exclusion](chapter16/distance/README.md). Five known erasures at six bits require 22 readings keeping all pivots at the baseline wire cost, or 21 allowing replacement within the compatible pool.
+- C16.75 · [Derivative spaces](chapter16/distance/frontier.md). Conditional product bound with attainment for prescribed derivative dimension. Simultaneous optimality of the nested sets for size and distance tested at 44 steps through ten bits, conjectural beyond.
+- C16.76 · [Ternary endpoint census](chapter16/alternative/README.md). For n ordinary readings with unaugmented output, the canonical choices are suboptimal at two and four digits and optimal at three and five through seven. Simultaneous optimality for all n from five is open.
+- C16.77 · [Binary cut tests](chapter16/binarycuts/README.md). Pivot placement and the first cost increase verified through fifteen bits. Full compatible counts are separate.
+- C16.78 · [Lean](chapter16/bit/README.md). Polynomial and coefficient derivative identities, dimension and simultaneous preservation under saturation.
+- C16.79 · [Conditional return formulas](chapter16/multipliers/README.md). Eight rows of positive suffixes with explicit hypotheses. The proposed extension at equality fails in 4,036 of 9,132 tests.
+
+
 - C16.69 · [Finite thresholds](chapter16/capacity/README.md). With pivots retained, 19, 42, 75, 156, 282, 572 and 1,081 distinct informative degrees fit the optimal pivot cost for binary lengths four through ten.
 - C16.70 · [Research proof](chapter16/capacity/proof.md). For binary length m and site s strictly between 0 and m, the compatible degree functions and the constant span dimension $2^{m-1}+2^s$. Interpreting this as capacity at the optimal pivot cost requires additional cut hypotheses.
 - C16.71 · [Second reading](chapter16/repair/README.md). The normalized ternary coefficient triple has period nine. The first-digit zero indicator repairs all 44 tested internal cuts.

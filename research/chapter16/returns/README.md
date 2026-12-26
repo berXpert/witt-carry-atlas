@@ -1,5 +1,11 @@
 # Returns after a quiet midpoint
 
+**Cycle eighteen correction.** The frozen forecast below records the
+original rule. For prediction beyond that panel, the [conditional
+formulas](../multipliers/README.md) require strict inequalities and
+additional hypotheses. Applying the long rule at equality fails,
+including at `1011001`.
+
 Base `b4f6cbac177023c5954cd40e5bbdce5dbcb5ed7b`.
 The [pilot](../zerocost/README.md) missed 13 returns, 12 through
 off-tie midpoints and one through an equal tie. We retained the old
