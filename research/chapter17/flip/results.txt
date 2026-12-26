@@ -1,0 +1,10 @@
+length cutoff counts for boundary coefficient 0, 1, 2
+6 36 4 0 0
+8 110 4 2 2
+10 330 20 14 14
+12 990 72 44 44
+14 2970 228 238 238
+old distance, then counts at new distances 1 through 5
+1 0 12 4 0 0
+2 12 2 5 2 0
+3 4 5 14 15 3
