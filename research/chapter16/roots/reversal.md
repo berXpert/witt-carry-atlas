@@ -70,3 +70,23 @@ opposite delayed signs on the parents through ten. At eleven equal
 parent depth already fails for some pairs, so the next step must
 separate changes in depth from changes in excess. The 3,660 mismatches
 at twelve concern the last sign only, a different comparison.
+
+## First comparison across cuts
+
+Use two scalar indicators on all ternary words. The first marks either
+member of a failed reversal pair. The second marks either member of a
+high-order gap pair, combining F and G. Both are zero outside their
+respective sets. Flatten after each digit in turn, with prefixes on
+rows and suffixes on columns, over the ternary field.
+
+| Length | Reversal ranks | High-order gap ranks |
+|---|---|---|
+| 9 | 2,2,2,4,4,6,6,2 | 2,2,2,2,2,2,1,1 |
+| 11 | 2,2,2,4,4,8,10,9,6,2 | 2,2,2,4,4,6,6,3,2,2 |
+
+At nine, the gap support consists of the four original words of length
+seven times the two suffixes 01 and 02. This product explains both
+final ranks of one. At eleven, a change of branch can erase a gap.
+Both final ranks rise to two. These are exact finite ranks of scalar
+flags. A general comparison and the cost of computing the orders
+themselves remain separate questions.

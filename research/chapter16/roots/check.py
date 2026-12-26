@@ -9,6 +9,22 @@ A = {n: [tuple(map(int, line.split())) for line in
 def word(n, i):
     return ''.join(str(i//3**j%3) for j in reversed(range(n)))
 
+def rank(words,j):
+    """Sparse elimination over F3. The inverse of each nonzero pivot is itself."""
+    rows={}
+    for s in words: rows.setdefault(s[:j],{})[s[j:]]=1
+    basis={}
+    for v in rows.values():
+        while v:
+            b=min(v)
+            if b not in basis:
+                basis[b]=v
+                break
+            w=basis[b]
+            c=w[b]*v[b]
+            v={i:t for i in v.keys()|w.keys() if (t:=(v.get(i,0)-c*w.get(i,0))%3)}
+    return len(basis)
+
 neg = str.maketrans('12','21')
 V = {}
 for n in range(1, 13):
@@ -36,6 +52,7 @@ for n in range(1, 13):
             g = f
         V[s] = m,f,g
     count = Counter()
+    flags = [[], []]
     for s,(m,p,q) in T.items():
         if s.lstrip('0')[0]=='2':
             continue
@@ -45,6 +62,7 @@ for n in range(1, 13):
         if (p,q)!=(P,Q):
             assert s.startswith('122')
             count['reversal']+=1
+            flags[0].extend([s,t])
         if n<=10 and V[s]!=V[t]:
             print('source',s,T[s],(M,P,Q),V[s],V[t])
             count['fg']+=1
@@ -58,8 +76,13 @@ for n in range(1, 13):
             assert ((p,q)!=(P,Q))==(useF and F!=H)
             if (F!=H if useF else G!=J):
                 count['highF' if useF else 'highG']+=1
+                flags[1].extend([s,t])
                 assert s.startswith('122')
     print(n,dict(count))
+
+
+    if n in (9,11):
+        print('ranks', n, [[rank(words,j) for j in range(1,n)] for words in flags])
 
 print('Zero before the final sign')
 cases = Counter()
