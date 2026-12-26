@@ -10,6 +10,22 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 17
 
+### Cycle 5
+
+Use the Cycle 2 scratch directory T containing s12. The script reuses
+s14 if present or generates it in a temporary directory. Use Python
+3.10+, C++17 with GMP development libraries, and Lean 4.30.0 on PATH.
+Leave assertions enabled and allow several minutes.
+
+```bash
+bash research/chapter17/cycle5.sh "$T"
+```
+
+This checks the six-digit derivation, signed bridge and fifth change,
+replays the frozen forecast and full census, verifies the erasure
+schedule and audits six Lean results. The generated pair ledgers
+stay temporary. See [the comparison](research/chapter17/forecast/README.md).
+
 ### Cycle 4
 
 Use the Cycle 2 scratch directory T with s8 and s12, a C++17 compiler,

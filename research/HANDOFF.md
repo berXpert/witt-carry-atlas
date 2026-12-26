@@ -6,6 +6,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 17
 
+Cycle 5 base `7fd812ff40ad485f5b65a70ad12759acb79367bf`. The
+[forecast](chapter17/forecast/README.md) was frozen at `cd3c7e7`
+before the [census](chapter17/twenty/README.md). See the
+[replay](../CHECKS.md#chapter-17) and [Cycle 6](chapter17/ROADMAP.md).
+Both routes share the two-unit recurrence. Lean certifies the
+conditional threshold and deficit results.
+
 Cycle 4 base `7a6a4419d8e0e0fbe20e10c6aa2cbc123a5c95e9`. The
 [prefix proof](chapter17/prefix/README.md) checks all 65,536 family
 words. The [suffix calculation](chapter17/suffix4/README.md) uses

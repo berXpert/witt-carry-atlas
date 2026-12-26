@@ -15,7 +15,33 @@ locates the obstruction. The fourteen-digit family shows that the
 obstruction can disappear as the arithmetic scales. No universal
 redundancy law is claimed.
 
-## Resume here · Cycle 5
+## Resume here · Cycle 6
+
+Cycle 5 started at `7fd812ff40ad485f5b65a70ad12759acb79367bf`.
+The [forecast and comparison](forecast/README.md) separate predicting
+the final cutoff from knowing every vulnerable pair. The six-digit
+rule explains the earlier nine, and the inserted 11 accounts for
+the final change at twenty digits on two stems.
+
+**Can we predict the winner without listing every competitor?**
+
+1. Start with the 352 twelve-digit stems of residue 2. The sum of
+   the new difference and the cube of the old one reduces to a
+   single monomial on 68 stems. Derive a digit criterion and retain
+   the first failing stem for any proposed rule. Determine which
+   additional cancellations distinguish the final two.
+2. Explain the 1,470 misses at 80136. Keep the four pairs sharing
+   18 digits separate from the 1,466 earlier splits. Seek an upper
+   bound on their fourth changes using prefix projections. Stop at
+   a certificate through 80316 or a concrete obstruction. Do not
+   assume formal agreement is necessary after substitution.
+3. Before increasing length, test whether the same argument bounds
+   competitors independently of the census. Keep identity collisions,
+   scalar rank, linear check count and arbitrary check count separate.
+4. Formal track. Prove the index shift when a new leading term precedes
+   a cubed difference. Record the precision needed for the fifth term.
+
+## Cycle 5 · Original plan
 
 Cycle 4 started at `7a6a4419d8e0e0fbe20e10c6aa2cbc123a5c95e9`.
 The [prefix certificate](prefix/README.md) excludes earlier splits at

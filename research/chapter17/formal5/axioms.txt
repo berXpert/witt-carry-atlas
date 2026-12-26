@@ -1,0 +1,6 @@
+'WittCarryAtlas.Fourth17.short_before' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Fourth17.repeat_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Fourth17.deficit_lower' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Fourth17.dist_mono' depends on axioms: [propext, Quot.sound]
+'WittCarryAtlas.Fourth17.crossing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittCarryAtlas.Fourth17.first_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
