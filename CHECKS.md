@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 17
 
+### Cycle 4
+
+Use the Cycle 2 scratch directory T with s8 and s12, a C++17 compiler,
+Python 3.10+ and the pinned Lean 4.30.0 on PATH. Keep assertions enabled.
+
+```bash
+bash research/chapter17/cycle4.sh "$T"
+```
+
+This reruns the suffix prediction, the independent prefix exclusion,
+the signed checks through the fourth differences and the eight Lean
+axiom reports. The Lean module uses Std alone. See the [proof boundary](research/chapter17/formal4/README.md).
+
 ### Cycle 3
 
 Run Cycle 1 and Cycle 2 below first and reuse their scratch directory

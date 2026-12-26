@@ -15,7 +15,35 @@ locates the obstruction. The fourteen-digit family shows that the
 obstruction can disappear as the arithmetic scales. No universal
 redundancy law is claimed.
 
-## Resume here · Cycle 4
+## Resume here · Cycle 5
+
+Cycle 4 started at `7a6a4419d8e0e0fbe20e10c6aa2cbc123a5c95e9`.
+The [prefix certificate](prefix/README.md) excludes earlier splits at
+eighteen digits. The [suffix predictor](suffix4/README.md) assumes
+formal agreement through weight 161. The full test verifies coverage
+here. Agreement on just twelve digits is too weak to describe the
+observed split. All pairs agree at digit thirteen as well.
+
+**Next question. Does the last six-digit calculation predict where
+the final vulnerable pair disappears?**
+
+1. Derive the fourth difference for the two singleton families.
+   Their fourth degrees are 26856 and 26865. Increase the seed
+   precision explicitly. The weight-165 truncation can miss later terms.
+2. Before a twenty-digit census, freeze the candidate routes and
+   predict the first and fourth differences from fourteen-digit
+   prefixes. Check for formal ties that only occur after substitution.
+   Stop at the first missed pair and preserve its first four changes,
+   or certify completeness at the independently measured first cutoff.
+3. Compare distinct transcripts, scalar middle rank and [optimal
+   appended symbols](prediction/README.md) at both endpoints. Test
+   whether the uniquely forced exact sum survives. A different cutoff
+   can change both coverage and optimality. Keep the unrestricted
+   twelve-digit exclusion open.
+4. Formal track. Prove the distance-deficit bound for shortest
+   distance m and the monotonicity of the close-pair set under extension.
+
+## Cycle 4 · Original plan
 
 Cycle 3 started at `c81efd62ef35e03c022b5ae1b4cd2286616a0733`.
 The [third residue](signs/README.md) constructs a partner. The

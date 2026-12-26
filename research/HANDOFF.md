@@ -6,6 +6,12 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 17
 
+Cycle 4 base `7a6a4419d8e0e0fbe20e10c6aa2cbc123a5c95e9`. The
+[prefix proof](chapter17/prefix/README.md) checks all 65,536 family
+words. The [suffix calculation](chapter17/suffix4/README.md) uses
+s8 independently of the s12 census. [Lean](chapter17/formal4/README.md)
+assumes coverage. [Resume](chapter17/ROADMAP.md) at fourth differences.
+
 Cycle 3 base `c81efd62ef35e03c022b5ae1b4cd2286616a0733`. [Return point](chapter17/ROADMAP.md)
 and [replay](../CHECKS.md#chapter-17). Two independent implementations
 of the same recurrence agree on all three eighteen-digit windows.

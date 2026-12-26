@@ -4,9 +4,10 @@
 
 ## Chapter 17
 
-Why do all [27 pairs](chapter17/holdout/README.md) at eighteen digits
-share twelve leading digits within each pair? Can we predict a single
-repair sum from the transition laws before enumerating the pairs?
+Can the [four suffix patterns](chapter17/suffix4/README.md) predict
+the fourth difference at 26856 or 26865? Does their formal agreement
+test miss any short pair at twenty digits? The [prefix exclusion](chapter17/prefix/README.md)
+is currently finite.
 
 Can we derive the [six common endings](chapter17/digits/README.md)
 without the fitted table? Why does the [sibling law](chapter17/flip/README.md)

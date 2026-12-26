@@ -6,8 +6,9 @@
 
 [Cycle 3](chapter17/README.md) constructs partners with a third
 residue and determines how much memory a digit classifier needs.
-[Resume at cycle 4](chapter17/ROADMAP.md) with the shared repair sum
-and common twelve-digit prefixes at length eighteen.
+[Cycle 4](chapter17/prediction/README.md) finds the exact shared
+thirteen digits and the point where three erasures cost nothing extra.
+[Resume at cycle 5](chapter17/ROADMAP.md) with the fourth difference.
 
 ## Chapter 16
 

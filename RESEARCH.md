@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Cycle 4](research/chapter17/README.md) explains thirteen shared digits, predicts the checksum and measures [when the flag survives three losses](research/chapter17/prediction/README.md) while identity is still ambiguous.
+
 [Cycle 3](research/chapter17/README.md) finds a third residue for specific partners, a [memory obstruction](research/chapter17/memory/README.md) for general recognition and one [shared repair sum](research/chapter17/holdout/README.md) at eighteen digits.
 
 [Cycle 2](research/chapter17/localization/README.md) identifies the 80 vulnerable words at twelve digits and compares the first flag window with an extended window at sixteen digits within the seed families.
