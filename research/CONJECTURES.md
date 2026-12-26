@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.69 · [Finite thresholds](chapter16/capacity/README.md). With pivots retained, 19, 42, 75, 156, 282, 572 and 1,081 distinct informative degrees fit the optimal pivot cost for binary lengths four through ten.
+- C16.70 · [Research proof](chapter16/capacity/proof.md). For binary length m and site s strictly between 0 and m, the compatible degree functions and the constant span dimension $2^{m-1}+2^s$. Interpreting this as capacity at the optimal pivot cost requires additional cut hypotheses.
+- C16.71 · [Second reading](chapter16/repair/README.md). The normalized ternary coefficient triple has period nine. The first-digit zero indicator repairs all 44 tested internal cuts.
+- C16.72 · [Finite forecast](chapter16/returns/README.md). 257 returns among 2,106 continuations, all labels correct. The second panel also tests exact sorted orders on positives.
+- C16.73 · [Lean](chapter16/mixed/README.md). Separated readings force at least the sum of their ranks minus one under the stated selector hypotheses.
+
+
 - C16.63 · [Failure flag](chapter16/link/README.md). The first four failures break the scalar relation, as do all zero-free mirror controls.
 - C16.64 · [Research proof with finite ranks](chapter16/three/README.md). Seven-digit augmented layouts have minimum log₂(58,320) over all partitions and sites.
 - C16.65 · [Early additions](chapter16/defect/README.md). Over odd primes two separately repairable central cuts admit a simultaneous repair with at most two early terms.

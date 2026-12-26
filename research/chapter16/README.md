@@ -24,7 +24,7 @@ operations](cost/README.md) determine what has to be shared.
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Find the shortest full-rank coefficient window. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Compare several bases and digit layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md) and a [six-digit forecast](panel/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary erasure costs](../chapter15/sixbit/README.md) now connect redundancy and location. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary capacity](capacity/README.md) connects redundancy, erasures and location through ten bits. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
 | 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Extend to other geometries and controlled approximation. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
@@ -34,22 +34,50 @@ allowed maps and positions.
 
 ## Roadmap
 
-1. **Next cycle · Shared redundancy (4, 5).** Test whether the
-   [six-bit central cost](../chapter15/sixbit/README.md#does-redundancy-cost-wire-length)
-   survives at seven and eight bits. Compare schedules with the same
-   deletion guarantee and different locations. Seek a proof using
-   the two final-bit flips and a prefix parity check.
-2. **Cancellation (3).** Freeze a forecast including off-tie midpoints.
-   Report recall and false alerts on new roots. Test whether a low-order
-   observation detects returns before measuring the final delays.
-3. **Foundations (1, 2).** Formalize the high-degree determinant and
-   the mixed-side rank argument. Test the early-addition criterion at
-   new lengths without assuming a bounded square defect.
-4. **Geometry (5).** Characterize optimal fixed endpoints with unequal
-   distances. Keep exact wire costs separate from reading counts.
+1. **Next cycle · Protection per reading (4, 5).** How few compatible
+   coefficients achieve the full erasure tolerance? Start with six
+   bits. Compare the best distances at fixed counts and explain why
+   nine bits withstand more losses than ten in the full compatible set.
+2. **Foundations (1, 2).** Formalize the binary last-bit derivative
+   and the two high-degree bases. Prove or refute central saturation
+   for binary pivots beyond ten. Test where the ternary moment test
+   becomes blind to rank loss.
+3. **Cancellation (3).** Prove a four-digit return rule with explicit
+   hypotheses. Seek unrelated roots in the second delay regime before
+   extrapolating. Keep label forecasts separate from order forecasts.
+4. **Geometry (5).** Measure the changes when pivots can be replaced
+   or local output size is charged. Compare with fixed endpoints.
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle seventeen · How much redundancy fits?
+
+Base `b4f6cbac177023c5954cd40e5bbdce5dbcb5ed7b` · [Replay](../../CHECKS.md#cycle-seventeen)
+
+**At six binary digits, six pivots and 75 carefully chosen readings
+have the same minimum wire cost.** The 75 include the pivots. They
+survive any five known erasures. A 76th informative degree forces
+the rank product up from 240 to 288. An incompatible seventh can
+already force that jump. Here the output is one augmented vector
+at a freely chosen site and local output size carries no charge.
+
+- [16.69 · Capacity and protection](capacity/README.md) give exact
+  thresholds from four through ten bits. Keeping all compatible
+  readings protects against 30 losses at nine bits and 25 at ten.
+- [16.70 · Why it works](capacity/proof.md). The final-bit difference
+  is a reading one level earlier. If that reading only sees digits
+  through the output site, its coefficient fits. Two high-degree
+  minors show the compatible readings span every allowed function.
+- [16.71 · Ternary moments](repair/README.md). A correction supported
+  entirely on words starting with zero repairs the seven-digit rank
+  without changing any of the four earliest broken mirrors.
+- [16.72 · Returning failures](returns/README.md). Two frozen panels
+  matched all 2,106 labels on related roots. The second also matched
+  the two sorted order pairs for all 180 positives.
+- [16.73 · Lean](mixed/README.md). Separating readings six and seven
+  across cut three forces rank at least 35 given the checked ranks and
+  layout selectors. The unrestricted minimum at that cut is 27.
 
 ## Cycle sixteen · A lost dimension and a broken mirror
 

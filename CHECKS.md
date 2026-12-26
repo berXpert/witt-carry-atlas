@@ -10,6 +10,36 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle seventeen
+
+Use U from cycle fifteen for the lexicographic ternary tables.
+Run in Bash with Python 3.10+ and assertions enabled. The last two
+commands regenerate the panels using g++, OpenMP and GMP.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+(cd lean && lake build WittCarryAtlas.Mixed16.Placement)
+python3 "$D/capacity/check.py" 10 | diff -u "$D/capacity/results.txt" -
+python3 "$D/repair/check.py" "$U/table14-" | diff -u "$D/repair/results.txt" -
+(
+ cd "$D/returns"
+ sha256sum -c frozen.sha256
+ python3 forecast.py | diff -u frozen.txt -
+ python3 extra.py | diff -u extra-frozen.txt -
+ python3 score.py | diff -u results.txt -
+ python3 affine.py | diff -u affine.txt -
+ python3 measure.py | diff -u panel.txt -
+ python3 measure.py --extra | diff -u extra-panel.txt -
+)
+```
+
+The capacity test regenerates the binary tables, compares against
+integral rows through seven bits and checks both scheduled bases,
+all distances of maximal sets, and threshold witnesses. The Lean
+placement theorem assumes rank data from cycle sixteen.
+
+
 ### Cycle sixteen
 
 Use the cycle-six census directory as CENSUS and the cycle-fifteen

@@ -117,6 +117,13 @@ their parity. Periodic schedules and the exceptional level 11 give
 $q_*(2,m)\le2m-3$ for every $m\ge6$. The exact minimum at seven
 bits remains open. See also the [location comparison](sixbit/README.md#does-redundancy-cost-wire-length).
 
+**Wire cost follow-up.** [Chapter 16](../chapter16/capacity/README.md)
+shows all five protected schedules at lengths six through ten and all
+65 single-deletion vectors match the minimum pivot cost at their best
+location. With pivots retained, 75 readings at six bits tolerate five
+known losses at that same cost. This leaves the minimum number needed
+for five losses open.
+
 ## Further directions
 
 | Direction | Decision before committing a new cycle |

@@ -4,10 +4,11 @@
 
 ## Chapter 16
 
-**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle sixteen closes the
-[seven-digit layout gap](chapter16/three/README.md). Next measure the
-cost of protecting longer binary words at fixed and free sites. Test
-off-tie forecast returns separately from the reconstruction problem.
+**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle seventeen
+determines [how much redundancy fits](chapter16/capacity/README.md)
+at the pivot cost for four through ten bits. Next determine the fewest
+readings needed to attain the full compatible distance. Prove the
+derivative identity in Lean and test the second return regime.
 
 ### Previous cycle plans
 
