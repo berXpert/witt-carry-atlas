@@ -10,6 +10,27 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 16
 
+### Cycle twenty
+
+From the root use Bash, Python 3.10+, NumPy, g++ and GMP.
+CENSUS is the directory of cycle-six atlas1 through atlas10.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+(cd lean && lake build WittCarryAtlas.Project16.Schedule)
+python3 "$D/window/check.py" | diff -u "$D/window/results.txt" -
+python3 "$D/truncate/check.py" "$CENSUS" | diff -u "$D/truncate/results.txt" -
+(
+  cd "$D/compress"
+  python3 audit.py | diff -u cuts.txt -
+  python3 geometry.py | diff -u planes.txt -
+  python3 single.py | diff -u single.txt -
+  python3 six.py | diff -u verified.txt -
+)
+```
+
+
 ### Cycle nineteen
 
 Run from the root with assertions, Bash, Python 3.10+, NumPy, g++ and

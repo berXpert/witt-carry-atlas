@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.87 · [Window starts](chapter16/window/README.md). The sibling sum bounds the start by p−1 and the scheduled basis attains it. Four base-five digits refute optimality of that start.
+- C16.88 · [Lean projection](chapter16/project/README.md). Independent projected rows suffice for local decoding and full cut ranks. Scheduled attainment requires triangularity.
+- C16.89 · [Planar test](chapter16/compress/README.md). Full ranks on all separating lines suffice for star cost. Four square and seven hexagon singleton degrees pass in ternary.
+- C16.90 · [Strict loss](chapter16/compress/README.md#a-construction-proving-strict-loss). For the specified clustered layouts the least joint identifying and cost-preserving interval widths are 7, 9 and 11. Regular polygon joint minima remain open.
+- C16.91 · [Cancellation thresholds](chapter16/truncate/README.md). Finite single-word census through ten digits and linear and affine tests through seven.
+- C16.92 · [Placement](chapter16/compress/README.md#an-output-location-control). Moving the output alone makes the six-digit interval [2,729] strictly cheaper than the full response.
+
+
 - C16.80 · [Two objectives](chapter16/order/README.md). Exhaustive enumeration of the four-bit pivot pool disproves a single reading order optimal at every count. All eleven-bit derivative spaces were checked separately.
 - C16.81 · [Matched models](chapter16/matched/README.md). For p = 2, 3 and lengths 2–5 all valid minimum-size ordinary reading sets tie at their best movable site with an augmented output. Ternary pivot supersets admit nested simultaneous winners in this range.
 - C16.82 · [Window census](chapter16/matched/windows.txt). Unique shortest contiguous full-rank interval at binary and ternary lengths 1–5.

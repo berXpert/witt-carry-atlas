@@ -1,0 +1,15 @@
+m, reference digest 4 864bfd8cdd876f048ea4a05478e86de215af7aa3ead0a9beee9e02b7909ecc5a
+single [12, 15, 19, 20]
+fixed end K 10 ranks before [9, 9, 9, 8]
+word width, starts 6 [33, 127, 131, 151]
+joint width, starts 7 [11, 16, 19]
+m, reference digest 5 4c144dc01cc4fd6a26afd72ac951f06d1f897c24678d95b5f9a64e143f2c49a4
+single []
+fixed end K 20 ranks before [27, 27, 27, 27, 26]
+word width, starts 8 [63, 169, 242]
+joint width, starts 9 [24]
+m, reference digest 6 c086c7793af5a4abf9ace169c103544e2a87cb90f219b15885dd39d4878491bf
+single [32, 33, 36, 44, 61, 73, 79]
+fixed end K 21 ranks before [27, 27, 27, 27, 27, 26]
+word width, starts 10 [172, 332, 468, 600, 877, 1004, 1132, 1297, 1301]
+joint width, starts 11 [40, 45, 52, 53, 56, 57, 64, 66, 68, 71, 72, 73, 74, 77]

@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty base `50a886d884361ef3f7a5b01b894d930fa70d2cd4`.
+[Planar results](chapter16/compress/README.md) · [Replay](../CHECKS.md#cycle-twenty).
+
+- `codex/lean-16-project` · `13c66d75ce3113418cb934afb708b2b9416efa14`
+- `codex/astra-16-window` · `3cbb6c3467bf0d450a32796e2a93f75710ce5eba`
+- `codex/astra-16-truncate` · `f24db43c414366b4fb2703c6b75c2c0328674c08`
+
+Next distinguish first rank loss from first strict geometric discount
+on regular layouts. Use [truncated labels](chapter16/truncate/README.md)
+as the baseline for cycle 21. Keep numeric outputs unaugmented.
+
+
 Cycle nineteen base `3a31126d21fdeacbf748de06c4143bae92f3d7bc`.
 [Results](chapter16/order/README.md) · [Rebalanced roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-nineteen).
 
