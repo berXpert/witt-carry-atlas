@@ -4,13 +4,11 @@
 
 ## Chapter 16
 
-**Current plan · [Five original experiments](chapter16/README.md#roadmap).**
-Cycle nineteen closes the finite [binary order comparison](chapter16/order/README.md)
-through thirteen bits and separates it from the individual reading problem.
-Cycle 20 returns to construction and the planar ATG bridge with
-[full-rank coefficient windows](chapter16/matched/README.md). Cycle 21
-measures lost cut ranks and cancellation under truncation. Cycle 22
-compares those results with Chapter 15 on the same inputs and sites.
+[Cycle twenty](chapter16/compress/README.md) separates retention of cost,
+identity and linear recovery. [Cycle 21](chapter16/README.md#roadmap)
+leads with lost cut ranks and cancellation, including the regular
+hexagon at [2,20] and a held-out test of child-order thresholds.
+Cycle 22 brings Chapter 15 back at matched placements.
 
 ### Previous cycle plans
 

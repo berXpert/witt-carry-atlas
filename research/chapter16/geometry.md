@@ -53,4 +53,6 @@ follows.
 
 A window that drops rank may still distinguish every input word.
 For those windows the inverse argument needs a different hypothesis.
-Measuring which spatial cuts lose rank first is the next experiment.
+The [separating-line criterion](compress/README.md) can still certify
+the minimum cost. For six ternary digits the center and a distant output
+give different answers about the first deletion from [2,730].

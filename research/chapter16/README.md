@@ -21,11 +21,11 @@ operations](cost/README.md) determine what has to be shared.
 
 | Question | Current evidence | What remains |
 |---|---|---|
-| 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain the [shortest full-rank windows](matched/README.md) measured through five digits. |
+| 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain which [admissible start](window/README.md) wins beyond the small census. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Extend the [matched base comparison](matched/README.md) to different layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md) and [the equality correction](equality/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
 | 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Test rank-deficient windows in the plane before controlled approximation. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Resolve the first deficient [regular polygon cuts](compress/README.md). |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,29 +34,34 @@ allowed maps and positions.
 
 ## Roadmap
 
-**Review after cycle nineteen.** The chapter asks how much information
-must cross space for a specified arithmetic response. Recent work has
-concentrated on reconstruction and redundancy in one dimension.
-We now have a sharp distinction between adding entire affordable groups
-and choosing individual readings. The next priority is to reconnect the
-full carry tensor, cancellation and spatial geometry. The following
-sequence is a research plan, with an explicit test for each experiment.
+**Review after cycle twenty.** The [window study](window/README.md)
+and [planar experiments](compress/README.md) answer two different
+questions. Linear recovery preserves the geometry at every placement.
+Keeping the cost at one placement can require only one coefficient.
+We will now focus on the information behind cancellation.
 
-| Original experiment | Priority and next test | Evidence to bring back |
+| Experiment | Next test | Decision criterion |
 |---|---|---|
-| 1 · Construct the carry tensor | Cycle 20 lead. Explain why the shortest full-rank interval begins at degree 1 in binary and 2 in ternary in the small census. Test five as a third prime. | A proof of one endpoint constraint or a counterexample, plus checked ranks and one-shorter controls. |
-| 5 · Establish the ATG bridge | Cycle 20 lead. Put the digits off a line. Compare full, shortest and one-shorter responses at the same output point. | Exact local equivalence for full rank. For deficient windows, report separating-line lower bounds and explicit construction costs separately. |
-| 2 · Information across boundaries | Cycle 21 lead. Track each cut as the interval shrinks, keeping digit order fixed before testing a permutation. | Identify the first lost cut and compare it with the first loss of full linear recovery and of individual-word recovery. |
-| 3 · Geometry of cancellation | Cycle 21 companion. Test whether the sum and difference orders at equality can be read from truncated responses. | Freeze a cutoff before evaluation. Include collisions, abstentions and failures of the depth bound. |
-| 4 · Chapter 15 reconstruction | Cycle 22 synthesis. Compare minimum readings, protected readings and full-rank windows at matched sites. | A common table of count, distance, cut ranks and geometric bounds for the same words. |
-
-Keep the all-length exchange inequality, ternary slope rule and new
-length records open as secondary questions. Resume the binary census
-when a structural prediction or a proposed counterexample calls for it.
-Exact finite-field results do not settle approximate tensor costs.
+| 1 · Carry tensor | Use the sibling sum and the base-five exception as controls. | Reopen the window census when a prediction distinguishes starts 1 and 4. |
+| 2 · Boundaries, cycle 21 | Track the first lost cut at fixed sites and after a digit swap. | Give a construction or stronger lower bound for the regular hexagon at [2,20]. |
+| 3 · Cancellation, cycle 21 | Predict when the child orders separate before the word does. Freeze a cutoff and test unseen lengths with zeros and equality cases. | Report collisions, abstentions and depth failures separately for tie, sign and ordered pair. |
+| 4 · Chapter 15, cycle 22 | Compare sparse, protected and contiguous probes on the same words and placements. | Give count, distance, cut ranks and wire bounds together. |
+| 5 · ATG bridge | Use the centered and distant outputs as controls in both cycles. | Distinguish exact cost, bounds and local equivalence before considering approximation. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty · How much response can disappear?
+
+On a centered regular hexagon, degree 32 alone retains the full
+six-digit cost while collapsing 729 words into three classes.
+A contiguous interval [40,50] retains both cost and word identity.
+For arbitrary linear superpositions the [shortest interval](window/README.md)
+is [2,730]. The [planar proof](compress/README.md) shows how a choice
+of digit locations forces a strict cost drop at the first lost cut.
+The [cancellation study](truncate/README.md) tracks which labels survive
+truncation. [Lean](project/README.md) handles independent projection
+and the conditional scheduled minor.
 
 ## Cycle nineteen · Two meanings of optimal order
 
