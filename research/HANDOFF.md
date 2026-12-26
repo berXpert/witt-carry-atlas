@@ -6,6 +6,20 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle nineteen base `3a31126d21fdeacbf748de06c4143bae92f3d7bc`.
+[Results](chapter16/order/README.md) · [Rebalanced roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-nineteen).
+
+- `codex/lean-16-stairs` · `38441caf60f35b3482ff20904e25d1d5165e092c`
+- `codex/astra-16-nested` · `53c4b464758a396c72bcce628ad7a47225994054`
+- `codex/astra-16-equality` · `f1c2fa663e13ceefe07afd2bf1b42c951df70a9d`
+
+Next lead with full-response windows and noncollinear geometry.
+Use the same word order, field and output location across projections.
+The one-shorter control need not have a linear inverse. Check injectivity
+and full rank separately. Retain the universal exchange question as a
+proof target. The four-bit counterexample concerns individual readings.
+
+
 Cycle eighteen base `0bd679ca31f6d7133ccf098f25177ccd6ec6448f`.
 [Tradeoffs](chapter16/distance/frontier.md) · [Replay](../CHECKS.md#cycle-eighteen).
 

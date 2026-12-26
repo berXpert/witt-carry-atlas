@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.80 · [Two objectives](chapter16/order/README.md). Exhaustive enumeration of the four-bit pivot pool disproves a single reading order optimal at every count. All eleven-bit derivative spaces were checked separately.
+- C16.81 · [Matched models](chapter16/matched/README.md). For p = 2, 3 and lengths 2–5 all valid minimum-size ordinary reading sets tie at their best movable site with an augmented output. Ternary pivot supersets admit nested simultaneous winners in this range.
+- C16.82 · [Window census](chapter16/matched/windows.txt). Unique shortest contiguous full-rank interval at binary and ternary lengths 1–5.
+- C16.83 · [Lean](chapter16/stairs/README.md). The derivative restriction inequality is unconditional. The staircase product lower bound takes early rank and suffix inclusion hypotheses.
+- C16.84 · [Boundary formulas](chapter16/equality/README.md). Conditional on the windows and depth bound. All 10,654 signed predictions passed through root length nine.
+- C16.85 · [Exchange proof and finite tests](chapter16/nested/README.md). The initial monomial pool uniquely maximizes size and weakly dominates every pair separation at fixed derivative dimension for binary lengths 4–13 with pivots retained. All-length extension open.
+- C16.86 · [Planar corollary](chapter16/geometry.md). A full-row-rank coefficient projection preserves feasible wires in the exact one-output model.
+
+
 - C16.74 · [Computational exclusion](chapter16/distance/README.md). Five known erasures at six bits require 22 readings keeping all pivots at the baseline wire cost, or 21 allowing replacement within the compatible pool.
 - C16.75 · [Derivative spaces](chapter16/distance/frontier.md). Conditional product bound with attainment for prescribed derivative dimension. Simultaneous optimality of the nested sets for size and distance tested at 44 steps through ten bits, conjectural beyond.
 - C16.76 · [Ternary endpoint census](chapter16/alternative/README.md). For n ordinary readings with unaugmented output, the canonical choices are suboptimal at two and four digits and optimal at three and five through seven. Simultaneous optimality for all n from five is open.

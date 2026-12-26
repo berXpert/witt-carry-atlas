@@ -4,12 +4,13 @@
 
 ## Chapter 16
 
-**Current plan · [Chapter 16](chapter16/README.md#roadmap).** Cycle eighteen
-determines the [cost of protection](chapter16/distance/frontier.md) through
-ten bits and tests [ternary replacement](chapter16/alternative/README.md).
-Next challenge simultaneous optimality of the nested sets at eleven bits
-and compare the ternary sets with movable outputs. Separate the equality
-case in the [return formulas](chapter16/multipliers/README.md).
+**Current plan · [Five original experiments](chapter16/README.md#roadmap).**
+Cycle nineteen closes the finite [binary order comparison](chapter16/order/README.md)
+through thirteen bits and separates it from the individual reading problem.
+Cycle 20 returns to construction and the planar ATG bridge with
+[full-rank coefficient windows](chapter16/matched/README.md). Cycle 21
+measures lost cut ranks and cancellation under truncation. Cycle 22
+compares those results with Chapter 15 on the same inputs and sites.
 
 ### Previous cycle plans
 
