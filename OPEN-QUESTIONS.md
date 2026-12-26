@@ -1,12 +1,14 @@
 # Open questions
 
+[Current review](RETROSPECTIVE.md) · [Conditional descent rule](research/chapter16/guard/descent.md) · [New shortest centers](exploration/centers.md). The original questions below remain visible for comparison.
+
 [Current program questions](research/OPEN-QUESTIONS.md) · [Review handoff](research/HANDOFF.md)
 
 ## What happens after a descending pair?
 
 For finite $d>e$, appending zero always gives $d'=e$. Does it also give $e'=d+2e$ with leading coefficient $-A_d$ for every reachable word? [Lean proves](lean/WittCarryAtlas/Ternary/ZeroPrediction.lean) that the combined order and sign prediction is equivalent to $o(C)>d+2e$. Here $C$ is the third Witt difference coordinate. Arbitrary Witt suffixes can violate this inequality.
 
-The [04c follow-up](exploration/descending.md) gives three questions for words. Must a descent end with a zero and two equal nonzero digits after a unit-ending tie? Do the input coordinates satisfy the two cube comparisons in that note? Does $d<3e/2$ hold at every descent? A weighted calculation connects these questions to the desired bound. The 960 checked words give finite evidence.
+The [04c follow-up](exploration/descending.md) gives three questions for words. Must a descent end with a zero and two equal nonzero digits after a unit-ending tie? The [cube comparisons](research/chapter16/revisit/README.md) now hold under explicit row bounds. Do these cover every reachable descent? Does $d<3e/2$ hold at every descent? A weighted calculation connects these questions to the desired bound. The 960 checked words give finite evidence.
 
 ## Can a zero raise the order by half or more?
 

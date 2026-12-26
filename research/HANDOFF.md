@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 16
 
+Cycle twenty-two base `989e6e81a5ae2cd9725d83bb7351f58f3a6a82b0`.
+[Protection](chapter16/guard/README.md) · [Early questions](../RETROSPECTIVE.md) · [Replay](../CHECKS.md#cycle-twenty-two).
+
+- `codex/lean-16-protect` · `3e72d040cee63bc90f9b1ca0009b2ee4823b4441`
+- `codex/astra-16-twelve` · `740dcb0539a0048a0017edfeed31ec9efa8fe626`
+- `codex/astra-16-revisit` · `2147af930e25c3002a1c035bb3e55fb87a6b83f0`
+
+Next attempt the reverse direction of the [sign rule](chapter16/guard/descent.md).
+Test the minimum cost of the flag itself independently of the readings.
+Do not transfer the fixed-window one-addition result to unrestricted minima.
+
+
 Cycle twenty-one base `70c90196bcab9ca19b97bb03bb2783074d078355`.
 [Results](chapter16/loss/README.md) · [Replay](../CHECKS.md#cycle-twenty-one).
 

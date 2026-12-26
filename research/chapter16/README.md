@@ -34,22 +34,31 @@ allowed maps and positions.
 
 ## Roadmap
 
-**Review after cycle twenty-one.** A response can preserve the
-cancellation event, the amount of delay and the direction at different
-precisions. Cycle 22 compares these labels with Chapter 15 reconstruction
-on the same inputs. Keep the arithmetic question and the cost of
-implementing its answer separate.
+**Review after cycle twenty-two.** [Returning to the first questions](../../RETROSPECTIVE.md)
+connects the original descent problem to the sign of a later cancellation.
+Use one arithmetic test and one cost comparison in the next cycle.
 
-| Experiment | Next test | Decision criterion |
-|---|---|---|
-| 1 · Carry tensor | Use the sibling sum and the base-five exception as controls. | Reopen the window census when a prediction distinguishes starts 1 and 4. |
-| 2 · Boundaries | Compare rank profiles for the same placements and observation conventions. | Report output rank and interior cuts separately. |
-| 3 · Cancellation | Test the even-length tie and gap coincidence at twelve digits. | Freeze the equality prediction before computing and keep the first collision if it fails. |
-| 4 · Chapter 15, cycle 22 lead | Compare ordinary, protected and contiguous probes for child labels and identity. | Give a matched table of count, minimum pair distance, cut ranks and cost. |
-| 5 · ATG bridge | Use the regular hexagon and the clustered placement as controls. | Resolve whether a cycle with auxiliary sites can lower the regular cost at [2,20]. |
+| Experiment | Next test |
+|---|---|
+| 1 · Carry tensor | Check the minimum precision needed for the repeated-sign comparison. |
+| 2 · Boundaries | Compute cut ranks for the flag itself alongside the reading tensor. |
+| 3 · Cancellation | Reopen the [descent converse](guard/descent.md). Separate suffix classification from the bound on the first order. |
+| 4 · Chapter 15 | Test whether unrestricted five-digit flag protection saves a reading. |
+| 5 · ATG bridge | Use matched two-site placements before changing the network model. The [hexagon](loss/polygon.md) with extra sites and cycles remains open. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-two · Protecting cancellation
+
+With degrees 2 through 757, [one extra degree](guard/README.md) protects
+the cancellation event against loss of any one reading. The minimum
+for identity is six additions within the same pool. From scratch the
+two minima coincide for lengths 2–4. [Lean](protect/README.md) proves
+the general distance condition. At [twelve digits](twelve/README.md)
+the flag and gap both have endpoint 990 as predicted. The
+[cube comparison](revisit/README.md) and [sign calculation](guard/descent.md)
+give a new forward implication for the original descending pairs.
 
 ## Cycle twenty-one · Why cancellation survives
 

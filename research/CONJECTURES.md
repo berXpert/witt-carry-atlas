@@ -16,9 +16,16 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.99 · [Lean distance criterion](chapter16/protect/README.md). Recovery of a label under r known erasures and t unknown errors is equivalent to separation greater than r+2t across labels.
+- C16.100 · [Protection](chapter16/guard/README.md). With [2,757] and additions through 1023 the one-loss minima for flag, gap, sign, ordered pair and identity are 1, 4, 5, 5 and 6. Unrestricted flag and identity minima agree at lengths 2–4.
+- C16.101 · [Two sites](chapter16/guard/README.md#what-changes-in-space). Two disjoint certificates give full rank after one loss at prefix lengths five and six in the eleven-digit experiment.
+- C16.102 · [Holdout](chapter16/twelve/README.md). Exhaustive twelve-digit flag and gap endpoints both equal 990. The gap endpoint restricted to ties is 840.
+- C16.103 · [Descending blocks](chapter16/guard/descent.md). Under the [row hypotheses](chapter16/revisit/README.md) the sign opposite to the delayed child gives the unique descending repeated-sign continuation after zero. Converse checked through length twelve.
+
+
 - C16.93 · [Lean](chapter16/fiber/README.md). Single-word decoding is equivalent to label agreement within observation classes. Numeric certificates remain computational.
 - C16.94 · [Forecast](chapter16/forecast/README.md). Exhaustive endpoints at length eleven are 757, 887, 887, 887. All four frozen forecasts failed.
-- C16.95 · [Delay](chapter16/loss/README.md). The unsigned gap requires 837 at eleven digits. Equality of gap and event thresholds at even lengths 2–10 remains conjectural beyond this range.
+- C16.95 · [Delay](chapter16/loss/README.md). The unsigned gap requires 837 at eleven digits. Equality of gap and event thresholds at even lengths 2–10 now extends to twelve by C16.102. The general case remains open.
 - C16.96 · [Sparse additions](chapter16/loss/README.md#paying-only-for-the-missing-information). Given [2,757], exact minima in 758–1023 are three for ordered child recovery and four for identity at length eleven.
 - C16.97 · [Collision descendants](chapter16/survival/README.md). Written conditional formulas and 360 finite checks. Two seeds account for every extremal pair at lengths nine and ten.
 - C16.98 · [Hexagon](chapter16/loss/polygon.md). Star cost at [2,20] for prescribed sites or arbitrary trees. General auxiliary cyclic networks bounded separately.

@@ -1,0 +1,7 @@
+near 1876
+tie protected contiguous K 759 unresolved pairs 526 tied 376
+all singletons [759, 806, 809]
+gap protected contiguous K 846 unresolved pairs 13 tied 11
+sign protected contiguous K 888 unresolved pairs 0 tied 0
+pair protected contiguous K 888 unresolved pairs 0 tied 0
+word protected contiguous K 888 unresolved pairs 0 tied 0

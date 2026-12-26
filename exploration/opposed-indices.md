@@ -1,5 +1,7 @@
 # Every positive index occurs in the two-polynomial recurrence
 
+[Updated minimum lengths through 52 center digits](centers.md) include both families through index eleven.
+
 [Derivation of the recurrence](opposed.md) · [Constructive checker](opposed_indices.py) · [Short witnesses](index_search.cpp) · [05.5 handoff](05-5.md)
 
 **Verified in [05.5d](../lean/WittCarryAtlas/Ternary/OpposedIndices.lean).** For both $f=1,2$ the construction realizes every $j\ge1$ in the recurrence and on genuine Witt words via the [word comparison](opposed.md). The shorter representatives below come from finite search.
