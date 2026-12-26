@@ -1,0 +1,105 @@
+1 tie sign floor gap unordered ordered d e word 3 3 3 3 3 3 3 3 3
+K groups words max tied mixed-sign mixed-floor mixed-gap 2 1 2 2 0 1 1 1
+K groups words max tied mixed-sign mixed-floor mixed-gap 3 0 0 0 0 0 0 0
+2 tie sign floor gap unordered ordered d e word 5 5 3 5 5 5 4 5 8
+K groups words max tied mixed-sign mixed-floor mixed-gap 5 1 2 2 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 7 1 2 2 0 0 0 0
+3 tie sign floor gap unordered ordered d e word 9 9 7 9 9 9 5 9 10
+K groups words max tied mixed-sign mixed-floor mixed-gap 9 2 4 2 0 0 0 0
+4 tie sign floor gap unordered ordered d e word 11 11 13 11 13 13 14 13 17
+K groups words max tied mixed-sign mixed-floor mixed-gap 11 1 20 20 0 0 1 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 13 4 18 6 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 16 3 6 2 0 0 0 0
+5 tie sign floor gap unordered ordered d e word 29 31 26 29 29 31 16 29 31
+K groups words max tied mixed-sign mixed-floor mixed-gap 29 6 16 4 2 2 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 30 2 4 2 2 2 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 31 0 0 0 0 0 0 0
+6 tie sign floor gap unordered ordered d e word 34 34 41 34 41 41 42 41 49
+K groups words max tied mixed-sign mixed-floor mixed-gap 34 19 124 80 0 0 1 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 41 5 72 24 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 48 8 16 2 0 0 0 0
+49 222221 (45, 54, 54, 54) 221221 (45, 54, 54, 54)
+49 112112 (45, 54, 54, 54) 111112 (45, 54, 54, 54)
+49 111221 (45, 54, 54, 54) 112221 (45, 54, 54, 54)
+49 222112 (45, 54, 54, 54) 221112 (45, 54, 54, 54)
+49 211112 (36, 54, 54, 54) 122222 (36, 54, 54, 54)
+49 211122 (36, 54, 54, 54) 122212 (36, 54, 54, 54)
+49 211121 (36, 54, 54, 54) 122211 (36, 54, 54, 54)
+49 211111 (36, 54, 54, 54) 122221 (36, 54, 54, 54)
+7 tie sign floor gap unordered ordered d e word 83 93 82 93 93 93 50 83 93
+K groups words max tied mixed-sign mixed-floor mixed-gap 83 44 106 4 20 6 0 4
+K groups words max tied mixed-sign mixed-floor mixed-gap 92 2 4 2 2 2 0 2
+K groups words max tied mixed-sign mixed-floor mixed-gap 93 0 0 0 0 0 0 0
+93 2111122 (54, 108, 145, 108) 2111211 (54, 108, 108, 135)
+93 1222122 (54, 108, 135, 108) 1222211 (54, 108, 108, 141)
+8 tie sign floor gap unordered ordered d e word 104 114 117 104 117 117 141 117 147
+K groups words max tied mixed-sign mixed-floor mixed-gap 104 129 656 320 12 4 1 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 114 25 368 97 0 0 3 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 117 37 360 88 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 146 5 10 2 0 0 0 0
+147 21111221 (145, 162, 162, 162) 21112221 (145, 162, 162, 162)
+147 12222112 (141, 162, 162, 162) 12221112 (141, 162, 162, 162)
+147 21111112 (135, 162, 162, 162) 21112112 (135, 162, 162, 162)
+147 22121212 (135, 162, 162, 162) 11112121 (135, 162, 162, 162)
+147 12222221 (135, 162, 162, 162) 12221221 (135, 162, 162, 162)
+9 tie sign floor gap unordered ordered d e word 253 279 241 279 279 279 154 253 290
+K groups words max tied mixed-sign mixed-floor mixed-gap 253 82 200 4 36 27 0 10
+K groups words max tied mixed-sign mixed-floor mixed-gap 279 4 8 2 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 289 2 4 2 0 0 0 0
+290 211112212 (162, 435, 324, 324) 211112211 (162, 435, 324, 324)
+290 211122212 (162, 435, 324, 324) 211122211 (162, 435, 324, 324)
+10 tie sign floor gap unordered ordered d e word 328 342 361 328 361 361 426 361 452
+K groups words max tied mixed-sign mixed-floor mixed-gap 328 307 2200 432 72 40 3 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 342 77 1616 388 0 0 3 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 361 156 1422 352 0 0 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 451 4 8 2 0 0 0 0
+452 2111122122 (324, 486, 486, 486) 2111122112 (324, 486, 486, 486)
+452 2111222112 (324, 486, 486, 486) 2111222122 (324, 486, 486, 486)
+452 2111122121 (324, 486, 486, 486) 2111122111 (324, 486, 486, 486)
+452 2111222121 (324, 486, 486, 486) 2111222111 (324, 486, 486, 486)
+11 tie sign floor gap unordered ordered d e word 757 887 742 837 837 887 462 757 887
+K groups words max tied mixed-sign mixed-floor mixed-gap 757 280 657 8 130 78 0 22
+K groups words max tied mixed-sign mixed-floor mixed-gap 837 18 44 4 8 8 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 886 2 4 2 2 2 0 0
+K groups words max tied mixed-sign mixed-floor mixed-gap 887 0 0 0 0 0 0 0
+prefix target pairs 757 1 229
+fewest extra degrees through 1023 (873, 975, 1003)
+distinct after extra 177141
+prefix target pairs 757 4 108
+fewest extra degrees through 1023 (774, 810, 837)
+distinct after extra 177082
+prefix target pairs 757 5 247
+fewest extra degrees through 1023 (873, 975, 1003)
+distinct after extra 177141
+prefix target pairs 757 8 539
+fewest extra degrees through 1023 (810, 843, 951, 956)
+distinct after extra 177147
+prefix target pairs 837 1 20
+fewest extra degrees through 1023 (870, 894)
+distinct after extra 177147
+prefix target pairs 837 5 20
+fewest extra degrees through 1023 (870, 894)
+distinct after extra 177147
+prefix target pairs 837 8 38
+fewest extra degrees through 1023 (870, 894)
+distinct after extra 177147
+837 22221212122 (486, 972, 1239, 972) 22221212211 (486, 972, 972, 1215)
+837 22121212122 (486, 972, 1239, 972) 22121212211 (486, 972, 972, 1215)
+837 22111111211 (486, 972, 972, 1215) 22111111122 (486, 972, 1221, 972)
+837 22211111211 (486, 972, 972, 1215) 22211111122 (486, 972, 1221, 972)
+837 21111112122 (486, 972, 1242, 972) 21111112211 (486, 972, 972, 1215)
+837 21112112211 (486, 972, 972, 1215) 21112112122 (486, 972, 1242, 972)
+837 21122111211 (486, 972, 972, 1215) 21122111122 (486, 972, 1221, 972)
+837 22212121122 (486, 972, 1233, 972) 22212121211 (486, 972, 972, 1215)
+837 22112121122 (486, 972, 1233, 972) 22112121211 (486, 972, 972, 1215)
+887 21111221122 (486, 972, 1245, 972) 21111221211 (486, 972, 972, 1245)
+887 21112221211 (486, 972, 972, 1245) 21112221122 (486, 972, 1245, 972)
+837 11212121211 (486, 972, 972, 1239) 11212121122 (486, 972, 1215, 972)
+837 11112121211 (486, 972, 972, 1239) 11112121122 (486, 972, 1215, 972)
+837 11222222122 (486, 972, 1215, 972) 11222222211 (486, 972, 972, 1221)
+837 11122222122 (486, 972, 1215, 972) 11122222211 (486, 972, 972, 1221)
+837 12221221211 (486, 972, 972, 1233) 12221221122 (486, 972, 1215, 972)
+837 12222221211 (486, 972, 972, 1233) 12222221122 (486, 972, 1215, 972)
+837 12211222211 (486, 972, 972, 1233) 12211222122 (486, 972, 1215, 972)
+837 11221212122 (486, 972, 1215, 972) 11221212211 (486, 972, 972, 1233)
+837 11121212211 (486, 972, 972, 1233) 11121212122 (486, 972, 1215, 972)

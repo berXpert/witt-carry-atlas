@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 16
 
+- C16.93 · [Lean](chapter16/fiber/README.md). Single-word decoding is equivalent to label agreement within observation classes. Numeric certificates remain computational.
+- C16.94 · [Forecast](chapter16/forecast/README.md). Exhaustive endpoints at length eleven are 757, 887, 887, 887. All four frozen forecasts failed.
+- C16.95 · [Delay](chapter16/loss/README.md). The unsigned gap requires 837 at eleven digits. Equality of gap and event thresholds at even lengths 2–10 remains conjectural beyond this range.
+- C16.96 · [Sparse additions](chapter16/loss/README.md#paying-only-for-the-missing-information). Given [2,757], exact minima in 758–1023 are three for ordered child recovery and four for identity at length eleven.
+- C16.97 · [Collision descendants](chapter16/survival/README.md). Written conditional formulas and 360 finite checks. Two seeds account for every extremal pair at lengths nine and ten.
+- C16.98 · [Hexagon](chapter16/loss/polygon.md). Star cost at [2,20] for prescribed sites or arbitrary trees. General auxiliary cyclic networks bounded separately.
+
+
 - C16.87 · [Window starts](chapter16/window/README.md). The sibling sum bounds the start by p−1 and the scheduled basis attains it. Four base-five digits refute optimality of that start.
 - C16.88 · [Lean projection](chapter16/project/README.md). Independent projected rows suffice for local decoding and full cut ranks. Scheduled attainment requires triangularity.
 - C16.89 · [Planar test](chapter16/compress/README.md). Full ranks on all separating lines suffice for star cost. Four square and seven hexagon singleton degrees pass in ternary.

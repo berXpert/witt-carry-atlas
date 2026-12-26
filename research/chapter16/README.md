@@ -34,22 +34,35 @@ allowed maps and positions.
 
 ## Roadmap
 
-**Review after cycle twenty.** The [window study](window/README.md)
-and [planar experiments](compress/README.md) answer two different
-questions. Linear recovery preserves the geometry at every placement.
-Keeping the cost at one placement can require only one coefficient.
-We will now focus on the information behind cancellation.
+**Review after cycle twenty-one.** A response can preserve the
+cancellation event, the amount of delay and the direction at different
+precisions. Cycle 22 compares these labels with Chapter 15 reconstruction
+on the same inputs. Keep the arithmetic question and the cost of
+implementing its answer separate.
 
 | Experiment | Next test | Decision criterion |
 |---|---|---|
 | 1 · Carry tensor | Use the sibling sum and the base-five exception as controls. | Reopen the window census when a prediction distinguishes starts 1 and 4. |
-| 2 · Boundaries, cycle 21 | Track the first lost cut at fixed sites and after a digit swap. | Give a construction or stronger lower bound for the regular hexagon at [2,20]. |
-| 3 · Cancellation, cycle 21 | Predict when the child orders separate before the word does. Freeze a cutoff and test unseen lengths with zeros and equality cases. | Report collisions, abstentions and depth failures separately for tie, sign and ordered pair. |
-| 4 · Chapter 15, cycle 22 | Compare sparse, protected and contiguous probes on the same words and placements. | Give count, distance, cut ranks and wire bounds together. |
-| 5 · ATG bridge | Use the centered and distant outputs as controls in both cycles. | Distinguish exact cost, bounds and local equivalence before considering approximation. |
+| 2 · Boundaries | Compare rank profiles for the same placements and observation conventions. | Report output rank and interior cuts separately. |
+| 3 · Cancellation | Test the even-length tie and gap coincidence at twelve digits. | Freeze the equality prediction before computing and keep the first collision if it fails. |
+| 4 · Chapter 15, cycle 22 lead | Compare ordinary, protected and contiguous probes for child labels and identity. | Give a matched table of count, minimum pair distance, cut ranks and cost. |
+| 5 · ATG bridge | Use the regular hexagon and the clustered placement as controls. | Resolve whether a cycle with auxiliary sites can lower the regular cost at [2,20]. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-one · Why cancellation survives
+
+For eleven digits, [2,757] determines whether cancellation occurs,
+[2,837] determines its size, and [2,887] determines which sign is
+delayed. [Two last pairs](loss/README.md) exchange the child orders.
+Keeping the first window and adding selected degrees through 1023
+costs three extra readings for the ordered pair and four for the word.
+The [forecast](forecast/README.md) missed all four predeclared targets.
+The [collision mechanism](survival/README.md) explains the previous
+two word endpoints. [Lean](fiber/README.md) proves the group criterion
+and threshold logic. The [hexagon bounds](loss/polygon.md) address
+geometry separately.
 
 ## Cycle twenty · How much response can disappear?
 
