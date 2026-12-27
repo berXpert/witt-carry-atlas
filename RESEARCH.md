@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 18](research/chapter18/README.md) asks how closely a Witt arc can follow a fixed binomial curve relative to its order. [Cycle 1 assignments](research/chapter18/assignments.md) are planned.
+[Chapter 18](research/chapter18/README.md) asks how closely a Witt arc can follow a fixed binomial curve relative to its order. [Cycle 1](research/chapter18/returns/README.md) separates the effect of a return block from inserting unit pairs. [Resume at cycle 2](research/chapter18/ROADMAP.md).
 
 [Cycle 6](research/chapter17/README.md) counts the 68 ancestors by a weighted digit sum, explains the final two and [bounds the missed competitors](research/chapter17/exclusion/README.md).
 

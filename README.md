@@ -6,6 +6,8 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
+**[Chapter 18 · Witt arcs and normalized contact](research/chapter18/README.md)** explains how a return can multiply absolute excess by nine while halving $J/d$. See the [geometric coordinates](research/chapter18/arcs/README.md), [unit-pair proof](research/chapter18/returns/README.md) and [Lean substitution law](research/chapter18/formal/README.md).
+
 **[Chapter 17 · Three objects, one shadow](research/chapter17/README.md)** separates recovering a word, computing its cancellation and protecting it against loss. Start with [nine words](research/chapter17/geometry/README.md) or resume at the [chapter roadmap](research/chapter17/ROADMAP.md).
 
 **[Chapter 16 · Tensor Geometry of Witt Carries](research/chapter16/README.md)** asks how much information must cross a digit boundary. Compare [reconstruction and full-response costs](research/chapter16/cost/README.md), the [frozen symmetry test](research/chapter16/panel/README.md) and the [five-experiment roadmap](research/chapter16/README.md#roadmap).

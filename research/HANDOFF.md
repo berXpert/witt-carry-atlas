@@ -6,9 +6,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
-[Cycle 1 assignments](chapter18/assignments.md) are ready for Astra
-Researcher, Vela and Astra Lean. Record a common fetched base at launch.
-Start with [Witt arcs and normalized contact](chapter18/README.md).
+Cycle 1 began at `d57976e7d6c43fd19a648956a825760d91228f8c`.
+Astra Researcher [lifted the arcs](chapter18/arcs/README.md) at `3bc5d95`.
+Vela froze the predictions at `f1770be` and [reviewed the returns](chapter18/returns/README.md)
+at `ef14df9`. Astra Lean [proved the substitution law](chapter18/formal/README.md)
+at `18a0b89`. The [replay](../CHECKS.md#chapter-18) at `8f2f338` checks all
+22 signed rows and the next coefficient reversal. Resume at
+[cycle 2](chapter18/ROADMAP.md#resume-here--cycle-2) on the $8/7$ bound.
 Chapter 17 retains its separate cycle 7 return point.
 
 ## Chapter 17

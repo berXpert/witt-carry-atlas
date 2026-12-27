@@ -6,7 +6,21 @@ Planning base on fetched origin/main is `31c7e7a334b62f37f3a178d9857427b886ffa64
 This plan leaves [Chapter 17 cycle 7](../chapter17/ROADMAP.md) available
 at its existing return point. The two investigations can proceed independently.
 
-## Cycle 1 · What does the normalization remove?
+## Cycle 1 · Results
+
+Common base `d57976e7d6c43fd19a648956a825760d91228f8c`.
+[The chart](arcs/README.md) isolates the excess. Formal arcs have
+no uniform bound even at fixed orders. [The return proof](returns/README.md)
+confirms the scope of §3 for arbitrary unit pairs, including the
+strict comparison $3h<D/2$ at each iteration. See the [comparison
+table](README.md#predicted-and-observed-contact). This review does
+not certify the earlier termination or general isolation arguments.
+
+[Lean](formal/README.md) proves that monomial substitution cannot
+increase $J/d$. The substituted seed and the first return already
+differ in their excess at identical depths.
+
+### Original questions
 
 1. Derive the two monomial coordinates and the contact formula. Check
    that changing the Bézout solution preserves the measurement.
@@ -24,7 +38,12 @@ A counterexample or a documented precision gap is a valid review outcome.
 Keep the variable-length family conditional until its uniform estimates
 have been checked. Record accepted results in the register at integration.
 
-## Cycle 2 · Where can improvement enter?
+## Resume here · Cycle 2
+
+**Where can improvement enter?** The reviewed family has
+$63J/d=1/(2\cdot2^m)$ for matching signs. Adding more unit pairs
+cannot produce an improvement. Prioritize the double-zero entrance
+at scales divisible by three, where the previous argument stops.
 
 Start from the reviewed $8/7$ cases. Test the concrete candidate
 $63J\le d$ separately for each sign. This candidate is a search target.
