@@ -2,7 +2,7 @@
 
 Base `6263f188bccfc48646ea890db2fa3ec03599095c` · [Prediction](prediction.md) `086d095` · [Independent measurements](measured.txt) · [Comparison](expected.txt)
 
-**Research result.** For an all-unit tie $T$ of length $2j+1$, $j\ge2$,
+**Research result.** For a tie $T$ consisting of any initial zeros followed by $2j+1$ units, $j\ge2$,
 put $D=3^{j-1}$ and $s=\operatorname{lc} B(T)$. Orient by $s$ and set
 $$
 g=s(A(T)+B(T)),\qquad E=sB(T)-A(T)^2,\qquad H=g^7+E^3+g^5E.
@@ -24,18 +24,19 @@ At T the [row agreement](../../chapter16/transfer/README.md#notation-and-precisi
 gives $R_T=C(T)-A(T)^3=O(36)$. Here are the cutoff details.
 Read digits from the right starting at index zero. At indices $2i,2i+1$
 the preceding depths are at least $4D/3^i,2D/3^i$ respectively,
-by [pair support](../support/README.md), except for the first digit
-of the word, preceded by the empty word of depth one.
+by [pair support](../support/README.md), except for the first unit,
+preceded by a [depth-one prefix](../support/README.md#initial-zeros-and-coverage).
 Multiplying by the scalar limits $9,21,27,81,189,243$ gives successive
 lower bounds in weights of $36,42,36,54,84,54$. Six steps farther
-left multiply those bounds by three. The exceptional first digit
-costs $T_{2j}$ and the initial row costs $\min(T_{2j+1},3^{2j+2})$,
+left multiply those bounds by three. The exceptional first unit
+costs $T_{2j}$ and the initial row costs at least $\min(T_{2j+1},3^{2j+2})$,
 where $T_{k+3}=9T_k$.
-For $j=2,3,4$ the first digit costs $63,81,81$ in weights and
+Any preceding zero costs at least $3^{2j+2}$ since its preceding depth is one.
+For $j=2,3,4$ the first unit costs $63,81,81$ in weights and
 the initial row costs at least 81. Increasing j by three multiplies
 the first cost in weights by three and the second by at least three.
 Both reduction cutoffs $9d(T),3e(T)$ are at least $36D$. This proves
-the assertion. The first digit estimate would give only 27 at $j=1$.
+the assertion. The first unit estimate would give only 27 at $j=1$.
 
 Use the oriented coordinates throughout the [seven-digit transfer](../collision/family.md#transfer-through-seven-digits).
 By [the repeated formula](../entrance/README.md#2-a-tie-construction)
