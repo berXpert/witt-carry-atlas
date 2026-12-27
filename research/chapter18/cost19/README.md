@@ -287,7 +287,7 @@ Now $h(X)=486+h(A_{11})$ and
 $h(Y)=972+w+h(A_{11})$ with the row-11 first response
 also normalized. Compare $81w-58320$, $27w-18954$,
 $3w-1458$ and $486+w$. At 729 the first three
-coefficients sum to $\lambda-1+1=\lambda$.
+coefficients, divided by the common leading trit of Y, sum to $\lambda-1+1=\lambda$.
 For larger w the third beats the first two. The tie
 with the fourth at 972 is excluded. The $2w$ term
 is later than the fourth. V has zero constant, forcing

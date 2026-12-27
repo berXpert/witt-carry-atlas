@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.90 · 🟢 [Two-seed rigidity](chapter18/blocks/README.md) forces a common matching block to be a power of `2211` in the stated orientation.
+- C18.91 · 🟣 [Block census](chapter18/blocks/README.md) replayed through level 14. Level 11 agreed with the earlier 10,108 rows and levels 12–13 with the 1,044 fixed-suffix rows.
+- C18.92 · 🟢 [Two linear forms](chapter18/linear19/README.md) are necessary and sufficient on T, with or without promised membership, under the stated orbit classification.
+- C18.93 · 🟢 [Sixth endpoint](chapter18/cost19/README.md) 2742502 is sharp for ties at 25 units after arbitrary initial zeros.
+- C18.94 · 🟢 [Alternating descent](chapter18/contact19/README.md) controls starts from seven through 25 odd unit lengths and all subsequent alternating extensions.
+- C18.95 · ✅ [Shorter response jets](chapter18/formal19/README.md) imply both terminal controls given the finite tests on the predicted polynomial. Those inputs remain external.
+
 - C18.85 · 🟢 [Adaptive recognition](chapter18/queries18/README.md) costs six versus seven fixed probes on triangle T. All other recognition costs and all promised costs coincide across the two menus on the 33 orbits.
 - C18.86 · 🟢 [Fifth endpoint](chapter18/cost18/README.md) 914170 is sharp for ties after any initial zeros and 23 units. Uses two Laurent comparisons and finite reduction.
 - C18.87 · 🟢 [Opposite digits](chapter18/contact18/README.md) cannot improve the specified contact test through 21 units of Q. In the central alternating case at most one extension count can isolate the required term.

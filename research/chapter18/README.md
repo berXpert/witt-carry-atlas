@@ -7,6 +7,24 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 19 · Two linear readings suffice
+
+The adaptive advantage on triangle T depends on how we count a
+measurement. When a joint linear form costs one trit, read
+$r=Y_{414}+E_{1224}$ and
+$D=Y_{405}-E_{1221}-E_{1241}+E_{1239}-E_{1233}$.
+The pair $(r,D=0)$ determines the component or rejects an outsider.
+[Two is optimal](linear19/README.md) even with membership promised.
+
+| Question | Result |
+|---|---|
+| How far does digit recovery extend? | [2742502](cost19/README.md) is sharp at 25 units after arbitrary initial zeros for ties. Eight matching words attain it. |
+| Can a late start beat the alternating test? | [Descent](contact19/README.md) excludes orders above $16h+1$ through 25 starting units and all subsequent alternating extensions. An isolated central term always has a nonzero coefficient at $16h$ in this range. |
+| Can one inserted block improve both distinguished seeds? | [Block rigidity](blocks/README.md) forces powers of `2211` for simultaneous matches. The level-14 census found 12 matches and no gain. |
+| What does Lean verify? | [Reconstruction](formal19/README.md) reduces the two controls through 3889 to eleven-unit inputs through 973 and 1459. The short jets and polynomial checks remain external. |
+
+[Cycle 20 questions](ROADMAP.md#resume-here--cycle-20) · [Verification](../../CHECKS.md#cycle-19)
+
 ## Cycle 18 · When choosing the next coefficient helps
 
 **One of the 33 residual orbits rewards adaptive measurement.**
@@ -22,7 +40,7 @@ all 33 cases. See the [policy and lower bounds](queries18/README.md).
 | Can an opposite digit improve contact? | [A matching extension](contact18/README.md) excludes improvement in the specified `21` test through 21 units of Q. A slot recurrence bounds possible alternating continuations. Other starts remain open. |
 | What still requires external computation? | [Lean](formal18/README.md) proves the auxiliary noncube bound through 14579 for the given fourteen units with any initial zeros. For the two terminal examples only first-response inputs through 3889 remain external. |
 
-[Cycle 19 questions](ROADMAP.md#resume-here--cycle-19) · [Verification](../../CHECKS.md#cycle-18)
+[Cycle 19 questions](ROADMAP.md#cycle-19--results) · [Verification](../../CHECKS.md#cycle-18)
 
 ## Cycle 17 · How digit recovery restricts contact
 
