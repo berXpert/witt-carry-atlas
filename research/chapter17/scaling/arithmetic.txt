@@ -1,0 +1,17 @@
+6 first 34
+16 endpoints, 5 active: 27 30 32 33 34*
+8 first 104
+64 endpoints, 7 active: 72 81 90 96* 99 102* 104*
+10 first 328
+58 endpoints, 9 active: 306* 312 315 318 321 324 326* 327 328*
+12 first 990
+80 endpoints, 8 active: 972* 978 984* 986 987 988* 989 990*
+14 first 2970
+140 endpoints, 10 active: 2916* 2934 2943 2952 2958 2961 2964 2967 2968 2970*
+16 first 8892
+1614 endpoints, 12 active: 8262 8586 8748* 8802 8829 8838 8847 8856* 8865 8874* 8883 8892*
+18 first 26784
+42 endpoints, 7 active: 26244 26406 26487 26568 26649 26730 26784*
+20 first 80136
+6373 endpoints, 12 active: 74358 77274 78732* 79218 79461 79704* 79866 79947 80028* 80082* 80109 80136*
+All eight projections and all stored contextual columns agree.

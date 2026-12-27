@@ -11,6 +11,29 @@ after losing readings. A single rank measurement can hide all three
 distinctions. The goal of this chapter is to find which structure
 each question really requires.
 
+## Shared multiplication and depth
+
+**Two coefficients that agree within all 78 short pairs reduce the
+twelve-digit repair to one product.** Degrees 729 and 954 change the
+weights applied to the differing readings. Six raw inputs are necessary
+and sufficient at this cost. With [the original four inputs](circuits/README.md),
+the published map costs four products, a different quadratic triple
+needs three, and a cubic triple needs two.
+
+The [scaling study](scaling/README.md) tests the two seed families at
+every even length from six through twenty. With only readings that
+change on a short pair, minimum depth reaches two at sixteen and
+twenty. Admitting the full window reduces both to one. The exact
+multiplication counts at these two lengths remain open.
+
+From the repository root, run both finite checks with Python 3.10+,
+NumPy, g++ and GMP development libraries. Keep assertions enabled.
+
+```sh
+sh research/chapter17/circuits/replay.sh
+sh research/chapter17/scaling/replay.sh
+```
+
 ## Cycle 6 · The 68 ancestors and the final two
 
 **The first three digits disappear from the rule selecting 68 stems.
