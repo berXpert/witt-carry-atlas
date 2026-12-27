@@ -7,6 +7,30 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 16 · One ratio at infinitely many scales
+
+**The measured contact ratio $1102/45927$ occurs infinitely often.**
+Start with `11121`, repeat `2211` any number of times, then append
+`112112121222`, `0122011` and either `0011` or `0022`.
+The [insertion proof](contact16/README.md) explains why each block
+multiplies both contact and depth by nine. The proof reaches the
+first surviving coefficient. A global upper bound remains open.
+
+**Digit recovery has a sharp third endpoint.** For a tie after
+any initial zeros and nineteen units, the last digit agrees with
+the trigger exactly when the discrepancy class is nonzero through
+degree **101578**. [The research proof](cost16/README.md) combines
+derivative bounds with a finite reduction. Exactly eight matching
+words require the last degree.
+
+| Question | Result |
+|---|---|
+| What separates the two exceptional triangles? | [Sharp joint precision](triangles16/README.md) at depth 486. For P use Y through 407 alone or E through 1217 and Y through 405. T requires E through 1241 and Y through 414. |
+| What survives the last vanishing multiplier? | [Lean](formal16/README.md) locates it and identifies the next $4r$ degrees from a quadratic expression at the earlier stem. For the example, Lean proves the opposite case and reduces the matching case to a coefficient test. |
+| Does that test depend on initial zeros? | [Ghost evaluation outside Lean](bridge16/README.md) gives the first noncube term at 22846 for eight stems. One leading zero moves it to 22600 in each case. |
+
+[Cycle 17 questions](ROADMAP.md#resume-here--cycle-17) · [Replays](../../CHECKS.md#cycle-16)
+
 ## Cycle 15 · What persists when the word grows?
 
 **The delay in recovering a digit persists at every scale of one

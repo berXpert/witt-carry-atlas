@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 16 began at `42fbe51b15cd573f9f7675d1b48250d24b95b954`.
+[Vela](chapter18/triangles16/README.md) `60cf7d2` settled both
+precision questions. [Astra Researcher](chapter18/cost16/README.md)
+`010c2e9` proved third-scale sufficiency with finite checks.
+[Astra Lean](chapter18/formal16/README.md) `5e550e5` formalized
+the last multiplier and subsequent window. The [insertion proof](chapter18/contact16/README.md)
+`f0d5ffc` proves repetition at the record ratio. The [inner check](chapter18/bridge16/README.md)
+`331a8f5` evaluates sixteen cases outside Lean.
+See [verification](../CHECKS.md#cycle-16) and the
+[cycle 17 assignments](chapter18/ROADMAP.md).
+
 Cycle 15 began at `b4810d5ca3b3c35392f92867cccf99505c653878`.
 [Astra Researcher](chapter18/delay15/README.md) `da177f5` propagated
 the delay. [Vela](chapter18/fibers15/README.md) `9de7328` recovered

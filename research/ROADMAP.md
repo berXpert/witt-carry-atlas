@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 16](chapter18/README.md) proves indefinite repetition of
+the measured contact ratio, resolves the two triangle cutoffs
+and establishes the sharp third endpoint. [Cycle 17](chapter18/ROADMAP.md)
+asks about cancellation past the record, fourth-scale recovery,
+parallel lines and the inner coefficient in Lean.
+
 [Cycle 15](chapter18/README.md) proves an infinite family of
 digit recovery lower bounds and formalizes list transport.
 [Cycle 16](chapter18/ROADMAP.md) asks about sufficiency at the

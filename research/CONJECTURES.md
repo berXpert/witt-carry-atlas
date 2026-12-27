@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.75 · 🟢 [Triangle precision](chapter18/triangles16/README.md) at fixed low signatures. P has two minimal cutoff pairs, T one, with corresponding truncated collisions.
+- C18.76 · 🟢 [Third endpoint](chapter18/cost16/README.md) 101578 is necessary and sufficient for trigger and class on ties after leading zeros and nineteen units, using the inherited row reduction and finite checks.
+- C18.77 · 🟢 [Repeated contact](chapter18/contact16/README.md) at $1102/45927$ under arbitrarily many insertions, by a polynomial identity and finite slot checks. Maximality remains open.
+- C18.78 · ✅ [Last vanishing multiplier](chapter18/formal16/README.md) and the following $4r$ degrees. Includes an unconditional opposite case and a matching equivalence for the indicated words.
+- C18.79 · 🔵 [Inner coefficients](chapter18/bridge16/expected.txt) at 22846 for eight unprefixed cases and 22600 for the corresponding one-zero cases.
+
 - C18.70 · ✅ [Word transport](chapter18/formal15/README.md) through any list of unit pairs after initial zeros and five units, including an exact vanishing criterion in the propagated window.
 - C18.71 · 🟢 [Intrinsic joint tests](chapter18/fibers15/README.md) on the 33 residual orbits, conditional on the earlier history classification. Two triangles require more than the recoverable digits for component recovery.
 - C18.72 · 🟢 [Delay induction](chapter18/delay15/README.md) propagates order $8d+1$ under the specified transition and forces the lower endpoint $418m/3+4$ on the alternating family.

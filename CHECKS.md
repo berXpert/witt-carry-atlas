@@ -10,6 +10,30 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 16
+
+From the root with Python 3.9+, C++17, GMP, pkg-config and the
+[Lean setup](lean/README.md), keep assertions enabled. The full
+[third-scale replay](research/chapter18/cost16/README.md#replay)
+uses about 284 MB of row data. The Lean audit covers 15 declarations.
+The final two comparisons use integer ghosts outside Lean.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Last18 &&
+ lake env lean ../research/chapter18/formal16/Audit.lean)
+(cd "$dir/triangles16" && python3 -B check.py | tail -n +2 | diff -u expected.txt -)
+(cd "$dir/cost16"
+ python3 -B -c 'import runpy; runpy.run_path("../scale13/verify.py")["scalar"]()'
+ python3 -B ../scale13/rows.py "$scratch/rows"
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/contact16" && python3 -B proof.py "$scratch/ghost" | diff -u expected.txt -)
+(cd "$dir/bridge16" && python3 -B inner.py "$scratch/ghost" | diff -u expected.txt -)
+```
+
 ### Cycle 15
 
 From the root with the cycle 14 prerequisites, run the following
