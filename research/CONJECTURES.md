@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.52 · ✅ [Transport and composition](chapter18/formal12/README.md) under explicit polynomial windows, including an obstruction to passing the wider expression to classes.
+- C18.53 · 🟢 [Depth-4374 endpoint](chapter18/scale12/README.md). With the trigger, discrepancy class through 11290 is sharp for any initial zeros followed by fifteen units. Uses a finite calculation.
+- C18.54 · 🔵 [Raw equations](chapter18/fibers12/README.md) select the eight largest parent sets in the depth-486 census. Fitted and tested on that census.
+- C18.55 · 🟢 [Changes of parameter](chapter18/fibers12/README.md) give exactly 729 parent jets through 414 per transformed child for those eight fibers, using the raw census.
+- C18.56 · 🟢 [Directed lower bound](chapter18/contact12/README.md). Both signs attain $J/d=1102/45927$ on the $8/7$ ray using the entrance windows and finite ghost calculations.
+- C18.57 · 🔵 [Level eight](chapter18/contact12/leaders.txt). Of 268 silent length-17 unit ties, 14 match the prior record and four exceed it. [One maximal precursor](chapter18/contact12/direct.txt) checked directly.
+
 - C18.46 · ✅ [Lifting and exactness](chapter18/formal11/README.md) on polynomial representatives for $729\le m\le759$. Dimension counts are written consequences.
 - C18.47 · 🟢 [Pair composition](chapter18/compose/README.md) transports classes with the two leading coefficients at the stated precision. The wider comparison uses additional coefficients.
 - C18.48 · 🟢 [Digit at depth 1458](chapter18/compose/README.md). With the trigger, E through 3766 is sharp for the noncube test on zero prefixes followed by 13 units. Includes a finite stabilization check.

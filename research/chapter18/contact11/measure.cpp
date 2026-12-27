@@ -1,5 +1,5 @@
-// Direct ghost measurement. The two appended zero slots give 24 lifts.
-// At most 2^18 * 3^50 per convolution slot, within 128 bits.
+// Direct ghost measurement. The two appended zero slots give 24 or 26 lifts.
+// At most 2^20 * 3^54 per convolution slot, within 128 bits.
 #define WITT_SUFFIX_NO_MAIN
 #include "../../../exploration/fast_suffix.cpp"
 #include <algorithm>
@@ -14,11 +14,9 @@ Row power(Row a, int n) {
     }
     return product(a,power(a,n-1),3);
 }
-int main(int argc, char** argv) {
-    assert(argc==2);
-    std::string v=argv[1];
-    assert(v.size()==22 && v.find_first_not_of("012")==std::string::npos);
-    constexpr int D=729, m=234*D, n=216*D, cap=27*D+243;
+template<int D, int extra>
+int measure(const std::string& v) {
+    constexpr int m=234*D, n=216*D, cap=27*D+extra;
     static_assert(n+cap>=m+cap/3);
     auto rows=compute(v,n+cap,2);
     auto& a=rows[0]; auto& b=rows[1];
@@ -33,5 +31,14 @@ int main(int argc, char** argv) {
         std::cout<<v<<" "<<a[m]<<" "<<b[n]<<" "<<j<<" "<<(p[j]+3-q[j])%3<<std::endl;
         return 0;
     }
+    return 1;
+}
+
+int main(int argc, char** argv) {
+    assert(argc==2);
+    std::string v=argv[1];
+    assert(v.find_first_not_of("012")==std::string::npos);
+    if(v.size()==22) return measure<729,243>(v);
+    if(v.size()==24) return measure<2187,486>(v);
     return 1;
 }

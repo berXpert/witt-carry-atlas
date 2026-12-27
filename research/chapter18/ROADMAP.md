@@ -73,7 +73,36 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 12
+## Resume here · Cycle 13
+
+Freeze predictions before extending a census.
+
+1. **Realizability.** At depth 486, which of the remaining raw
+   fibers become affine over a fixed child after invertible substitution?
+   Group children by orbit first. Test for a non-affine union when
+   distinct raw observations coalesce. Seek an equation explaining
+   the first exception.
+2. **Composition.** Use the differentiated auxiliary estimate to
+   predict a noncube endpoint at scale $3^8$. Can the correction
+   terms be bounded uniformly over the number of initial zeros?
+   Identify the first scalar cost that survives differentiation.
+3. **Contact.** Explain the four offset-459 cases by studying contact
+   with $g=-U^3/(1+U)$, $U=E/g^2$. At level nine $D=6561$,
+   matching $1102/45927$ requires offset 1377 above $45D$.
+   Separate agreement to this threshold from strict improvement.
+4. **Lean.** Derive the response-class assumptions of the transport
+   theorem from explicit unit updates and row bounds. Track which
+   support hypotheses still require word-level arguments.
+
+## Cycle 12 · Results
+
+Common base `8ae92ce7a663253a1773e3c2b5474eb3b5cee05e`.
+The [digit calculation](scale12/README.md) and [Lean transport](formal12/README.md)
+isolate the correction beyond the leading map. The [parent equations](fibers12/README.md)
+show exactly how parameter choice changes the eight largest fibers.
+The [new contact record](contact12/README.md) exceeds the forecast.
+
+### Cycle 12 · Original assignments
 
 Record predictions before extending a census.
 

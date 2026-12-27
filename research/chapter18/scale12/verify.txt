@@ -1,0 +1,6 @@
+differentiated scalar checks 104
+complete unit histogram agrees, zero-prefix maximum (11290, 8)
+21111212121 P noncube 271 / W leading 327 / W noncube absent
+21111212122 P noncube 271 / W leading 327 / W noncube absent
+21112212121 P noncube 271 / W leading 327 / W noncube absent
+21112212122 P noncube 271 / W leading 327 / W noncube absent

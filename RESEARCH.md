@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 18](research/chapter18/README.md) traces a second cancellation at scale eighteen. [Cycle 3](research/chapter18/collision/README.md) refutes $189J\le4d$ for both signs. [Cycle 9](research/chapter18/README.md) reconstructs parent jets and raises the measured ratio to $122/5103$. [Cycle 10](research/chapter18/cohomology/README.md) introduces a local lifting complex. [Cycle 11](research/chapter18/README.md) explains how the class composes, which parent jets occur and how far the normalized contact test extends. [Resume at cycle 12](research/chapter18/ROADMAP.md).
+[Chapter 18](research/chapter18/README.md) traces a second cancellation at scale eighteen. [Cycle 3](research/chapter18/collision/README.md) refutes $189J\le4d$ for both signs. [Cycle 9](research/chapter18/README.md) reconstructs parent jets and raises the measured ratio to $122/5103$. [Cycle 10](research/chapter18/cohomology/README.md) introduces a local lifting complex. [Cycle 11](research/chapter18/README.md) explains how the class composes, which parent jets occur and how far the normalized contact test extends. [Cycle 12](research/chapter18/README.md) raises the lower bound to $1102/45927$ and gives equations for the largest parent fibers. [Resume at cycle 13](research/chapter18/ROADMAP.md).
 
 [Cycle 6](research/chapter17/README.md) counts the 68 ancestors by a weighted digit sum, explains the final two and [bounds the missed competitors](research/chapter17/exclusion/README.md).
 

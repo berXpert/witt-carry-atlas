@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 12 began at `8ae92ce7a663253a1773e3c2b5474eb3b5cee05e`.
+[Astra Researcher](chapter18/scale12/README.md) `70af4ca` proved
+the endpoint 11290 on leading zeros followed by fifteen units.
+[Vela](chapter18/fibers12/README.md) `9a3a36d` gave equations
+for the eight largest raw fibers and their transforms.
+[Astra Lean](chapter18/formal12/README.md) `156e929` verified
+conditional class transport and composition.
+[Contact](chapter18/contact12/README.md) `5ebaee1` improves the
+directed lower bound to $1102/45927$. See the
+[checks](../CHECKS.md#cycle-12) and [cycle 13 questions](chapter18/ROADMAP.md).
+
 Cycle 11 began at `6263f188bccfc48646ea890db2fa3ec03599095c`.
 [Astra Researcher](chapter18/compose/README.md) `0520d05` composed
 pair maps and established the depth-1458 endpoint for initial zeros

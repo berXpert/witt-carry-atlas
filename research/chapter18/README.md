@@ -7,6 +7,28 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 12 · Which parent lifts survive a change of parameter?
+
+**The eight largest raw fibers each contain eight parent jets.
+Allowing an unknown invertible parameter gives exactly 729 possible
+jets over each of those same child observations.** At depth 486,
+the formal equation allows 59,049. [Vela's equations](fibers12/README.md)
+select the eight original points by quadratic constraints and the
+729 transformed possibilities by four affine conditions on ten trits.
+These equations apply to the eight largest fibers and their images.
+The other 6,366 raw fibers remain to be classified this way.
+
+| Investigation | Result |
+|---|---|
+| [Composition](scale12/README.md) | At depth 4374 the trigger and discrepancy class through 11290 recover the last digit. This endpoint is sharp for initial zeros followed by fifteen units. |
+| [Lean](formal12/README.md) | The leading multiplier descends modulo cubes and composes over two pairs under explicit support and response assumptions. A hidden cube term can change the wider answer. |
+| [Normalized contact](contact12/README.md) | Four level-eight silent seeds improve the ratio to $1102/45927$ for either matching sign. Fourteen equal the previous $122/5103$. |
+
+A witness starts with `11121112112121222`, continues with `0122011`
+and ends with `0011` or `0022`. The direct precursor measurement
+gives $J=59508$ at final first order $2480058$. This improves the
+lower bound on the $8/7$ ray. A uniform upper bound remains open.
+
 ## Cycle 11 · What survives a second pair?
 
 **A discrepancy class can be transported if we keep the leading
