@@ -16,3 +16,9 @@ when E has order at least $7k/3$. In particular equality requires
 order exactly $7k/3$ and leading coefficient opposite to that of g.
 Test whether these two readings suffice on the sample. Keep failures
 at earlier degrees and directly check both endings.
+
+## Follow-up at vertex 397
+
+After observing the first two outcomes and counting 22 shortest paths
+of length seven, I expect no larger J than 240 among those 22 with
+the same directed suffix. Test both signs on every path.
