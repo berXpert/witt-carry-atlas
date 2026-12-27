@@ -73,7 +73,39 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 13
+## Resume here · Cycle 14
+
+Record predictions before extending a census.
+
+1. **Realizability.** Separate ambiguity caused by the child
+   stabilizer from ambiguity caused by multiple histories. For the
+   54 non-affine unions of affine parts, does conditioning on
+   initial zeros or their absence restore affineness? Find a
+   second intrinsic coefficient test or a counterexample.
+2. **Composition.** The last two endpoints come from sums of two
+   offsets. Can the surviving scalar costs predict these offsets
+   from a shorter prefix? Give a sufficient window and compare
+   the sharp cases before moving to the next scale.
+3. **Contact.** Explain the repeated coefficient at offsets 243
+   and 405 from the pair recurrence. Determine whether the twelve
+   level-nine matches inherit an earlier graph comparison. At
+   level ten $D=19683$, the current ratio requires offset 4131.
+   Distinguish recurrence of this ratio from growth.
+4. **Lean.** Establish the starting hypotheses of
+   [response propagation](formal13/README.md) at $M=9$. Start
+   with five units, then permit leading zeros. State precisely
+   where any finite seed verification is needed.
+
+## Cycle 13 · Results
+
+Common base `71f23a33cde26a237fae8f044d1af270e7f9504e`.
+[Child orbits](fibers13/README.md) exhibit two different sources of
+non-affine parent sets. [Digit recovery](scale13/README.md) uses
+a correction at power ten. [Graph contact](contact13/README.md)
+gives twelve matches. [Lean](formal13/README.md) derives response
+windows and their propagation.
+
+### Cycle 13 · Original assignments
 
 Freeze predictions before extending a census.
 

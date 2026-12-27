@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.58 · ✅ [Actual response transport](chapter18/formal13/README.md). The starting conditions imply the pair windows, regeneration and two-pair formula. Four depth bounds suffice for the starting row family at $M=9$.
+- C18.59 · 🟢 [Parent classification](chapter18/fibers13/README.md) over the depth-486 census. Of 684 child orbits, 462 have affine parent sets through 414 and 222 have non-affine sets. Uses the earlier source classification.
+- C18.60 · 🟢 [Initial zero test](chapter18/fibers13/README.md#a-coefficient-detects-an-initial-zero) for suffix `21122112211`. The two-point parent set detects a leading zero by one invariant coefficient combination.
+- C18.61 · 🟢 [Digit at depth 13122](chapter18/scale13/README.md). With the trigger, the discrepancy class through 33862 is sharp for leading zeros followed by seventeen units. Includes a finite calculation.
+- C18.62 · 🟢 [Linear contact comparison](chapter18/contact13/README.md) for the stated support gaps and offsets below D.
+- C18.63 · 🔵 [Seed comparisons](chapter18/contact13/graph.txt). Two digits distinguish the four earlier record cases among sixteen candidates. Twelve of 928 silent level-nine unit ties match the record and none beats it.
+
 - C18.52 · ✅ [Transport and composition](chapter18/formal12/README.md) under explicit polynomial windows, including an obstruction to passing the wider expression to classes.
 - C18.53 · 🟢 [Depth-4374 endpoint](chapter18/scale12/README.md). With the trigger, discrepancy class through 11290 is sharp for any initial zeros followed by fifteen units. Uses a finite calculation.
 - C18.54 · 🔵 [Raw equations](chapter18/fibers12/README.md) select the eight largest parent sets in the depth-486 census. Fitted and tested on that census.

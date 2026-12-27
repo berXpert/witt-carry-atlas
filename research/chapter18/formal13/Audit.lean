@@ -1,0 +1,24 @@
+import WittCarryAtlas.Binomial.Response18
+#print axioms WittCarryAtlas.Binomial.Response18.Start.low
+#print axioms WittCarryAtlas.Binomial.Response18.limits
+#print axioms WittCarryAtlas.Binomial.Response18.Rows.pair
+#print axioms WittCarryAtlas.Binomial.Response18.power
+#print axioms WittCarryAtlas.Binomial.Response18.Start.square_gap
+#print axioms WittCarryAtlas.Binomial.Response18.Start.square_class
+#print axioms WittCarryAtlas.Binomial.Response18.Start.first_gap
+#print axioms WittCarryAtlas.Binomial.Response18.Start.first_low
+#print axioms WittCarryAtlas.Binomial.Response18.Start.first_class
+#print axioms WittCarryAtlas.Binomial.Response18.Start.z
+#print axioms WittCarryAtlas.Binomial.Response18.Start.z_gap
+#print axioms WittCarryAtlas.Binomial.Response18.Start.v
+#print axioms WittCarryAtlas.Binomial.Response18.Start.u_gap
+#print axioms WittCarryAtlas.Binomial.Response18.Start.u_class
+#print axioms WittCarryAtlas.Binomial.Response18.Start.v_class
+#print axioms WittCarryAtlas.Binomial.Response18.Start.windows
+#print axioms WittCarryAtlas.Binomial.Response18.Start.v_gap
+#print axioms WittCarryAtlas.Binomial.Response18.Start.u_low_class
+#print axioms WittCarryAtlas.Binomial.Response18.Start.next
+#print axioms WittCarryAtlas.Binomial.Response18.Start.two_pairs
+#print axioms WittCarryAtlas.Binomial.Response18.row_aux
+#print axioms WittCarryAtlas.Binomial.Response18.high
+#print axioms WittCarryAtlas.Binomial.Response18.initial_rows

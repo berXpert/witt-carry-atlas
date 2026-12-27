@@ -7,6 +7,33 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 13 · When do the possible parents form an affine space?
+
+**At depth 486, 462 of 684 child orbits have affine parent sets.**
+The other 222 give explicit limits on what linear lifting alone
+can explain. Here the child measurement fixes the trigger, g through
+728 and E through 1244, and we compare the first parent response
+through 414. A common invertible substitution acts on both.
+
+[The full classification](fibers13/README.md) groups the 6,374
+original child observations before testing the parent sets. In 54
+orbits, each contribution is affine and their union is non-affine.
+For example, at $s=1$, $g=t^{486}$ and $E=t^{1217}$ the parents are
+$$
+Y=t^{324}+q t^{405}-t^{407}\pmod{t^{415}},\quad q\in\{0,-1\}.
+$$
+The missing third value records an arithmetic constraint. For the
+unique unit suffix `21122112211`, the value is $-1$ without initial
+zeros and zero with at least one. The [formal kernel](formal11/README.md)
+describes the freedom in the child equation. Realizability can
+require an additional choice of history even after parameter changes.
+
+| Investigation | Result |
+|---|---|
+| [Digit recovery](scale13/README.md) | At depth 13122 the trigger and discrepancy class through 33862 recover the last digit for any initial zeros followed by seventeen units. The endpoint is sharp for this test. |
+| [Lean](formal13/README.md) | Unit updates yield the transport windows and propagate the hypotheses to the next pair. The initial depth, sign, gap and cube conditions remain explicit. |
+| [Normalized contact](contact13/README.md) | The graph test reduces to a linear comparison. At level nine, twelve silent unit ties reach $J=178524$ and match $1102/45927$. None improves it. |
+
 ## Cycle 12 · Which parent lifts survive a change of parameter?
 
 **The eight largest raw fibers each contain eight parent jets.
