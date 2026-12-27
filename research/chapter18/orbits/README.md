@@ -92,9 +92,10 @@ The orbit calculation itself needs input data. On unprocessed
 coefficients with unknown parameter, 18 is a lower bound for fixed
 joint recovery because the canonical representatives are admissible.
 Reading s, the six supported g positions and 35 possible E positions
-costs at most 42. We do not optimize unprocessed queries or adaptive
+costs at most 42. The subsequent [differential test](../source9/differential.md)
+lowers that upper bound to 20. We do not optimize unprocessed queries or adaptive
 costs here. If the parent is accessible, the identity
-$b=[t^{648}](B(P)-A(T))$ uses two direct readings. Both coefficients
+$b=[t^{648}] (B(P)-A(T))$ uses two direct readings. Both coefficients
 are invariant since the first term is at 486, there are no intervening
 terms, and $486+243>648$.
 

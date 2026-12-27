@@ -10,6 +10,40 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 9
+
+Use Python 3.9+, C++17, GMP and the [Lean setup](lean/README.md).
+The safety traversal, integer ghosts and leading-zero replay can each
+take several minutes. Use a 64 MiB stack for recursive C++ checks
+(on macOS use `ulimit -s 65520`). From the root run
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+(cd lean && lake build WittCarryAtlas.Binomial.Child18 &&
+ lake env lean ../research/chapter18/formal9/Audit.lean)
+(cd "$dir/support" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/orbits" && python3 -B close.py &&
+ python3 -B collect.py 1295 | diff -u census.txt -)
+(cd "$dir/orbits" && python3 -B zeros.py |
+ python3 -B classify.py /dev/stdin | diff -u expected.txt -)
+(cd "$dir/orbits" && python3 -B price.py | diff -u prices.txt -)
+(cd "$dir/twelve" && python3 -B screen.py | diff -u screen.txt -)
+(cd "$dir/twelve" && python3 -B unit.py | diff -u unit.txt -)
+(cd "$dir/source9" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/source9" && python3 -B sources.py | diff -u sources.txt -)
+(cd "$dir/source9" && python3 -B fibers.py | diff -u fibers.txt -)
+(cd "$dir/source9" && python3 -B differential.py | diff -u differential.txt -)
+(cd "$dir/source9" && bash verify.sh | diff -u verify.txt -)
+```
+
+For a direct test of the formula on the unreduced rows, save the
+output of `zeros.py` to a temporary file. In `source9` pass
+`../orbits/expected.txt` and that file as the two arguments to
+`differential.py`. The [precursor replay](research/chapter18/support/README.md#replay)
+provides a second route to the new contact, using the same integer
+ghost implementation. The finite checks remain outside Lean.
+
 ### Cycle 8
 
 From the root with Python 3.9+, assertions enabled, C++17 and

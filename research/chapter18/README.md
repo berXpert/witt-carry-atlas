@@ -7,6 +7,43 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 9 · How much of the parent does a child encode?
+
+**One child recovers the beginning of the first parent response.**
+For a safe unit-ending parent of orders $(36k,54k)$ and a unit child,
+write $s$ for the leading sign of the second child response and use
+the child series $g=s(A_{child}+B_{child})$ and $E=sB_{child}-A_{child}^2$.
+Then $E+g^2=sA_{parent}^3$ below degree $144k$. Read every third
+coefficient and multiply by s. The result is the parent A below
+$48k$ in the same parameter. [Lean verifies this reconstruction](formal9/README.md).
+
+The second parent response has two candidates, $sg+bA_{parent}^2$,
+one for each unit digit b, below $84k$. They first differ at $72k$.
+At depth 486 the [parent census](source9/README.md) shows when both
+candidates actually occur.
+
+| Child observations at $(486,972)$ | Distinct classes | Two possible digits |
+|---|---:|---:|
+| Trigger, g through 728 and E through 1214 | 422 | 26 |
+| E extended through 1242, original parameter | 5,832 | 0 |
+| Same precision, up to invertible substitution | 680 | 2 |
+| E through 1244, up to invertible substitution | 684 | 0 |
+
+**The last two degrees matter.** The [orbit analysis](orbits/README.md)
+establishes the sharp endpoint for an unknown parameter. A simpler
+[differential rule](source9/differential.md) reads six early values
+and asks whether E has a nonzero term at a degree prime to three
+through 1244. Its answer recovers the digit and thereby selects the
+parent B. The bit can require several coefficient probes.
+
+**A stronger contact example.** At the next scale four unit words
+exhaust all comparison slots. The [sparse recursion](support/README.md)
+finds them. [Direct checks of eight final words](source9/verify.txt)
+give $(d,e)=(275562,314928)$, $J=6588$ and
+$J/d=122/5103=366/15309$, above $365/15309$.
+This improves the lower bound at either sign. A uniform upper bound
+remains open.
+
 ## Cycle 8 · What survives a change of scale?
 
 **The parent and child together recover the digit at every depth.**
@@ -40,7 +77,7 @@ drops to nine. Forming the oriented series is free in both models.
 The [third-scale calculation](tripling/README.md) explains how
 Frobenius supplies another comparison term. It finds seven fixed
 or five adaptive probes for signed contact among the tested
-length-11 unit words. Extending that count to all words remains open.
+length-11 unit words. See the [cycle-nine source analysis](source9/README.md) for the extension to longer histories.
 
 ## Cycle 7 · Which measurements recover a digit?
 

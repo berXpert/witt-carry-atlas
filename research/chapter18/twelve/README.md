@@ -127,6 +127,11 @@ questions reduce to $v=r0ii$ with $d(r)=48$, $e(r)\ge96$ and
 $r0$ at vertex 917. Replay with the same stack setting using
 `python3 -B unit.py | diff -u unit.txt -` and the graph screen above.
 
+**Cycle 9 update.** The [split traversal](../source9/precision.md)
+closes vertex 917. All observed rises are at most 375. Thus
+neither the exceptional zero nor the rise to 378 occurs here.
+The unit survivors above remain a separate problem.
+
 ### Optional full traversal
 
 [check.py](check.py) runs [calc.cpp](calc.cpp) with $K=431$,

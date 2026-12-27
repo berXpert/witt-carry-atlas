@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.34 · ✅ [Child reconstruction](chapter18/formal9/README.md). For a safe unit-ending parent of orders $(36k,54k)$, a unit child recovers A below $48k$. The two B candidates below $84k$ first differ at $72k$.
+- C18.35 · 🟢 [Sparse recursion](chapter18/support/README.md) along unit pairs. Initial zeros preserve the early lists. Four length-13 examples exhaust the comparison slots.
+- C18.36 · 🟢 [Parent windows](chapter18/source9/README.md) at depth 486. There are 422 early windows, 26 with two realized parent jets.
+- C18.37 · 🟢 [Orbit endpoint](chapter18/orbits/README.md) and [differential rule](chapter18/source9/differential.md). With trigger and g through 728 the sharp E endpoint is 1244 under invertible substitution.
+- C18.38 · 🟣 [Direct checks](chapter18/source9/verify.txt) confirm the [precursor result](chapter18/support/README.md) for both signs with the same ghost engine. The ratio $122/5103$ is attained. No extremality claim.
+- C18.39 · 🟢 [Safety through second order 972](chapter18/source9/README.md#safety-through-second-order-972). The [split check](chapter18/source9/precision.md) excludes the remaining vertex 917 rise and exceptional entrance. At orders $(486,972)$ all words consist of initial zeros followed by eleven units.
+
 - C18.29 · ✅ [Parent and child](chapter18/formal8/README.md). For a parent of depth d, the coefficient at 2d of parent B minus child A recovers any incoming unit under a common invertible substitution.
 - C18.30 · 🟢 [Sibling equations](chapter18/parent/README.md) under the stated gaps. The 39-group lookup uses finite calibration at depths 54 and 162.
 - C18.31 · 🟢 [Coefficient costs](chapter18/cost/README.md) at depth 162. Joint fixed and adaptive costs are 9 and 6 in original coordinates, 10 and 6 under substitution, within the stated menu.
