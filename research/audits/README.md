@@ -7,3 +7,9 @@ Each outside reading is archived at the exact audited commit. Later corrections 
 | December 23, 2026 | [2b601637](https://github.com/berXpert/witt-carry-atlas/commit/2b601637aff5cd1a9058403ebe41d9eea2968848) | [Audit 01: An outside reading of Witt Carry Atlas](2026-12-23/README.md) | [Corrective-action register](../audit-followup.md) |
 
 These are AI-assisted mathematical reviews, not human specialist peer review. Separate statement fidelity, independently replayed finite computations, research arguments, conditional deductions, and fresh kernel verification.
+
+## Internal reviews
+
+[Chapters 15–17 at `31c7e7a`](chapters15-17/README.md) covers the contact
+bound, regular hexagon, erasure searches and the next suffix comparison.
+It includes replay scripts and a [Chapter 18 proposal](chapters15-17/chapter18.md).
