@@ -1,0 +1,6 @@
+scale 6 K 243 live 289 nodes 76638 calls 78162 probes 77873
+boundary tests 79872 depths 288 304
+a b lambda alpha beta J
+scale 6 K 243 live 700 nodes 2636226 calls 5081126 probes 5080426
+unit tests 1623792 depths 288 294 300 312 318 324 327 336 360 366 372 375 384 387
+a b lambda alpha beta J
