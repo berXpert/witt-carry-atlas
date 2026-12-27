@@ -10,6 +10,29 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 4
+
+Use the cycle-three prerequisites. From the root run
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+bash "$dir/comparison/run.sh"
+python3 -B "$dir/comparison/witness.py"
+(cd "$dir/minimum" && ulimit -s 65520 && python3 -B safety.py | diff -u safety.txt - &&
+  python3 -B classes.py | diff -u classes.txt - && python3 -B scan.py 7 | diff -u seven.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Scaled18 && lake env lean ../research/chapter18/formal4/Audit.lean)
+```
+
+Also run the [extended search](research/chapter18/next/README.md#directed-search-and-replay)
+for 18 signed counterexamples. Add `--direct` to the comparison script
+to check both final words for each of the 298 older representatives.
+The [Python replay](research/chapter18/comparison/README.md#replay-and-scope)
+checks the smaller counterexample pair and the larger precursor.
+The [minimum investigation](research/chapter18/minimum/README.md) concerns
+the earlier $189J>4d$ threshold. The [Lean audit](research/chapter18/formal4/README.md)
+covers the coefficient test under polynomial hypotheses.
+
 ### Cycle 3
 
 With Python 3.9+, C++17, GMP, assertions enabled and the

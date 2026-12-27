@@ -1,0 +1,4 @@
+scale 7 K 450 live 561 nodes 292997 calls 551129 probes 1413029
+digit 1 clipped depths 252 324 336 384 392 420 442 448 451
+digit 2 clipped depths 252 324 336 384 392 420 442 448 451
+alpha beta lambda J coeff

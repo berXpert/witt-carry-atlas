@@ -73,7 +73,33 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 4
+## Resume here · Cycle 5
+
+**Can $5103J>121d$ occur at $8/7$?** A positive answer would
+improve the observed ratio. The finite search gives no upper bound.
+
+1. Compare the [nine ties](next/expected.txt) surviving through $26D$.
+   Eight give $J/D=80/3$ and one gives $242/9$. Derive the terms
+   that distinguish them. The transfer with remainder $O(27D)$
+   still covers both readings. Keep intermediate coefficients.
+2. At [vertex 397](comparison/README.md) extend the shortest-path comparison
+   to longer paths. Seek a sufficient precision for distinguishing continuations
+   without a length cutoff. Record a prediction before enlarging
+   the sample. Treat clipped order labels separately.
+3. Formalize the initial tie test under explicit transfer hypotheses.
+   Check whether the verified interval can reach the stronger witness.
+4. Continue the [minimum-depth investigation](minimum/README.md) for
+   $189J>4d$. Cover every surviving history before claiming a minimum.
+
+## Cycle 4 · Results
+
+Base `a875d05c47a8bc3bba4d6ae5f39afe0885dc42a8`. The
+[directed search](next/README.md) refutes the candidate with both
+signs. [Lean](formal4/README.md) proves the conditional criterion.
+The [comparison](comparison/README.md) explains the 19 equalities
+and the loss of information from choosing one path per vertex.
+
+### Original questions
 
 Can the next term after the second collision disappear? At $k=6D$
 the new family leaves a term at $26D$. Test $567J>13d$ as a search

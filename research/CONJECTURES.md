@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.12 · 🔴 Refuted. The [18 signed witnesses](chapter18/next/expected.txt) beat $567J\le13d$. The largest measured $J/d$ is $121/5103$. 🟠 The [tie test](chapter18/next/README.md) assumes a safe directed entrance.
+- C18.13 · ✅ [Formal theorem](chapter18/formal4/README.md). Under the scaled polynomial windows and $J>24D$, passing $26D$ is equivalent to vanishing of every indicated coefficient. The first failure gives the exact order and coefficient.
+- C18.14 · 🔵 [Directed comparison](chapter18/comparison/README.md). Of 298 representatives, 21 pass the first discrepancy test and 19 attain equality. Two paths to vertex 397 give different excesses. The separate Python ghost replay confirms both $J=240$ words and the precursor comparison at 726.
+
+- C18.15 · 🟢 [Research proof with finite calculations](chapter18/minimum/README.md). Safety holds through $e=863$ and scales 7 and 11 are impossible. The minimum depth for $189J>4d$ remains in $[378,1134]$. The incomplete scale-six traversal supplies no exclusion.
+
 - C18.8 · ✅ Formal theorem under [polynomial window hypotheses](chapter18/formal3/README.md). The second collision has an exact coefficient test. Separate scale-eighteen windows imply contact order 9098.
 - C18.9 · 🔴 Refuted. The global candidate $189J\le4d$ fails for both signs. 🟢 The [doubling family](chapter18/collision/family.md) attains $13/567$. The [safe double-zero bound](chapter18/collision/README.md) holds at $d=189k$ when $3\nmid k$.
 - C18.10 · 🟢 [Research proof with finite calculations](chapter18/depth/README.md). The minimum depth violating $63J\le d$ is 378 at either sign, for arbitrary length. Uses the archived pair graph.

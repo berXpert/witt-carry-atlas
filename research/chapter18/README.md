@@ -7,6 +7,40 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 4 · Two paths to the same orders
+
+**The bound $567J\le13d$ fails for both signs.** The strongest
+[measured example](next/expected.txt) starts with `111122121021102200`.
+Append 11 or 22. Both words have $(d,e)=(30618,34992)$.
+The matching comparisons begin as follows.
+
+| Ending | Residual | First term |
+|---|---|---|
+| 11 | $B^7+A^8$ | $+t^{245670}$ |
+| 22 | $B^7-A^8$ | $-t^{245670}$ |
+
+Subtracting $8d=244944$ gives $J=726$ where the proposed bound
+allows 702. Thus any uniform upper bound for $J/d$ on this ray
+must be at least $121/5103$. Its existence remains open.
+
+**Why the earlier search missed an improvement.** Both `1111112`
+and `1212122` reach vertex 397 at $(54,108)$. Even the first
+term of $B-A^2$ agrees. The [coefficient at 132](comparison/README.md)
+changes sign. With the same continuation `02110220011`, the first
+path gives $J=234$ and the second gives $J=240$. A single shortest
+path can miss a difference between words of the same length.
+
+[Starting two digits earlier](next/README.md) found nine ties that
+pass the next test. Direct word checks confirmed both endings for
+all nine. [Lean](formal4/README.md) proves the test at all intermediate
+indices assuming the stated polynomial windows. The numerical inputs
+and the passage from words to windows are separate.
+
+For the **earlier inequality** $189J>4d$, the [depth investigation](minimum/README.md)
+excludes scales 7 and 11 and extends safety through $e=863$. The
+scale-six traversal was stopped after six minutes. Two histories
+remain unresolved there. The minimum is still between 378 and 1134.
+
 ## Cycle 3 · A second collision at scale eighteen
 
 **The candidate $189J\le4d$ fails for both signs.** At $(d,e)=(1134,1296)$

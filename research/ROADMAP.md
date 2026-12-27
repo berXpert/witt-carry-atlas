@@ -4,10 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 3](chapter18/README.md) raises the attained $J/d$ at $8/7$
-to $13/567$ for both signs. The [depth calculation](chapter18/depth/README.md)
-establishes the first violation of the preceding $1/63$ bound.
-[Cycle 4](chapter18/ROADMAP.md) asks what could cancel the new leading term.
+[Cycle 4](chapter18/README.md) raises the measured $J/d$ at $8/7$
+to $121/5103$ for both signs. The [two paths](chapter18/comparison/README.md)
+explain why one shortest representative can miss a larger contact.
+[Resume at cycle 5](chapter18/ROADMAP.md) with the nine surviving ties.
 
 ## Chapter 17
 

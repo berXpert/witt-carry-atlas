@@ -1,0 +1,13 @@
+unscreened exceptional p 96 100 104 108 112 116 120 122 124 126 128 130 132 136 138 140
+6 unit boundary double
+7 unit
+8 rise unit double
+9 unit boundary double
+10 unit double
+11
+12 rise unit boundary strict double
+13 unit double
+14 rise unit strict double
+15 unit boundary double
+16 rise unit boundary strict double
+17 unit
