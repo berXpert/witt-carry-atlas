@@ -7,6 +7,42 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 3 · A second collision at scale eighteen
+
+**The candidate $189J\le4d$ fails for both signs.** At $(d,e)=(1134,1296)$
+the proposed limit is 24. The first surviving term gives $J=26$.
+
+| Word | Matching residual | First term |
+|---|---|---|
+| 12101220110011 | $B^7+A^8$ | $+t^{9098}$ |
+| 12101220110022 | $B^7-A^8$ | $-t^{9098}$ |
+
+Compare two earlier ties. Start from `110220201`
+or `121012201`. Both have orders $(72,144)$, signs $(-1,1)$
+and the same first term $+t^{234}$ in $B-A^2$. Append 10011.
+The first word gives $J=24$ and the second gives $J=26$.
+[The eighth relative coefficient](prefix/README.md) separates them.
+
+[The new family](collision/family.md) prefixes either displayed
+counterexample by $n$ copies of 10. The research proof gives
+
+$$
+(d,e,J)=2^n(1134,1296,26),\qquad J/d=13/567.
+$$
+
+The [restricted bound](collision/README.md) still holds on the safe
+double-zero entrance with $d=189k$ when $3\nmid k$. Here $k=6$,
+so a cube can move a term from degree 8 to degree 24 and cancel
+the predicted survivor. [Lean](formal3/README.md) verifies the
+coefficient criterion and the order 9098 under explicit polynomial
+hypotheses. The [word computations](prefix/README.md#replay)
+supply the coefficients separately.
+
+For the **previous** candidate $63J\le d$, the [depth proof](depth/README.md)
+establishes minimum violating depth 378 at either sign with no length
+cutoff. The minimum for the new violation remains open, as does
+the existence of a uniform bound. See the [roadmap](ROADMAP.md).
+
 ## Cycle 2 · Four shortest counterexamples
 
 **The bound $63J\le d$ fails for both signs at slope $8/7$.**
@@ -52,7 +88,7 @@ The [fixed-pair audit](spectra/README.md) addresses a different
 quantifier. It checks arbitrary lengths at three fixed pairs.
 The twelve-digit scan checks arbitrary depths at bounded length.
 See the [replay instructions](../../CHECKS.md#chapter-18) and
-[cycle 3 questions](ROADMAP.md).
+[next questions](ROADMAP.md).
 
 ## Cycle 1 · What changed on the return?
 

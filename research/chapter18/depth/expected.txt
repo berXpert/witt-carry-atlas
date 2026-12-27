@@ -1,0 +1,30 @@
+exception tests 72 least margin 10
+zero before unit 4 possible doubled depths 20 36 64 72 96 128 144 160 192 200 208 224 228 232 240 244 248 250
+zero before unit 5 possible doubled depths 16 48 80 96 120 144 160 180 200 216 240 260 268 280 290
+
+scale 4 K 256 live 768 nodes 2169390 calls 2749900 probes 2749127
+digit 1 clipped depths 246 252 256 257
+digit 2 clipped depths 246 252 256 257
+alpha beta lambda J coeff
+1 1 1 4 1
+1 1 1 4 -1
+1 1 -1 0 -1
+1 -1 1 0 1
+1 -1 -1 4 1
+1 -1 -1 4 -1
+-1 1 1 4 1
+-1 1 1 4 -1
+-1 1 -1 0 -1
+-1 -1 1 0 1
+-1 -1 -1 4 1
+-1 -1 -1 4 -1
+scale 5 K 320 live 592 nodes 1609893 calls 2272740 probes 2272093
+digit 1 clipped depths 264 270 280 300 308 315 320 321
+digit 2 clipped depths 264 270 280 300 308 315 320 321
+alpha beta lambda J coeff
+-1 1 1 5 1
+-1 1 1 5 -1
+-1 1 -1 0 -1
+-1 -1 1 0 1
+-1 -1 -1 5 1
+-1 -1 -1 5 -1

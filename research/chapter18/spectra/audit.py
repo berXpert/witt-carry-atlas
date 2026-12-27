@@ -18,7 +18,7 @@ class Native(Machine):
     """Use the same rows and scalar tables with a dense multiplication loop."""
     def __init__(self, k):
         super().__init__(k)
-        assert self.mod <= 243 and k <= 222
+        assert self.mod <= 243 and k <= 242
         self.delta_bytes = b"".join(bytes(row) for block in self.delta for row in block)
 
     def step(self, rows):

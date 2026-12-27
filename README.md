@@ -6,7 +6,7 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
-**[Chapter 18 · Witt arcs and normalized contact](research/chapter18/README.md)** finds [four shortest counterexamples](research/chapter18/screen/README.md) to $63J\le d$ at $8/7$. A [doubling family](research/chapter18/entrance/README.md) attains $J/d=4/189$. See the [conditional Lean test](research/chapter18/formal2/README.md).
+**[Chapter 18 · Witt arcs and normalized contact](research/chapter18/README.md)** finds a [family attaining $J/d=13/567$](research/chapter18/collision/family.md) at $8/7$ for both signs. See the [eighth coefficient](research/chapter18/prefix/README.md), [depth minimum](research/chapter18/depth/README.md) and [Lean criterion](research/chapter18/formal3/README.md).
 
 **[Chapter 17 · Three objects, one shadow](research/chapter17/README.md)** separates recovering a word, computing its cancellation and protecting it against loss. Start with [nine words](research/chapter17/geometry/README.md) or resume at the [chapter roadmap](research/chapter17/ROADMAP.md).
 

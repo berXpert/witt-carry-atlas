@@ -4,7 +4,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
-[Chapter 18](research/chapter18/README.md) asks how closely a Witt arc can follow a fixed binomial curve relative to its order. [Cycle 2](research/chapter18/entrance/README.md) refutes the proposed $8/7$ bound for both signs. [Resume at cycle 3](research/chapter18/ROADMAP.md).
+[Chapter 18](research/chapter18/README.md) traces a second cancellation at scale eighteen. [Cycle 3](research/chapter18/collision/README.md) refutes $189J\le4d$ for both signs. [Resume at cycle 4](research/chapter18/ROADMAP.md).
 
 [Cycle 6](research/chapter17/README.md) counts the 68 ancestors by a weighted digit sum, explains the final two and [bounds the missed competitors](research/chapter17/exclusion/README.md).
 

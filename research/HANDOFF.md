@@ -6,6 +6,15 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 3 began at `5ef98c0548981333c578c7229970f935e49e6fc0`.
+[Lean](chapter18/formal3/README.md) `50c0223` and [Astra Researcher](chapter18/collision/README.md)
+`6d457d6` explain the second collision. Vela [resolved the earlier
+depth minimum](chapter18/depth/README.md) at `e8242fd`. The
+[prefix search](chapter18/prefix/README.md) at `b1479ef` refutes the
+forecast at `e565db3`. It shares the backward traversal with the
+depth proof. See [checks](../CHECKS.md#chapter-18) and
+[cycle 4](chapter18/ROADMAP.md). Keep the two minima distinct.
+
 Cycle 2 began at `92ef1aaefcf28d789741f2bdb8f623becc19fad2`.
 Astra Researcher [refuted the bound for both signs](chapter18/entrance/README.md)
 at `d873877` after the prediction at `4a1bb00`. Astra Lean [proved the

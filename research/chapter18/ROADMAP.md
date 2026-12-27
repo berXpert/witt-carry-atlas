@@ -73,7 +73,34 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 3
+## Resume here · Cycle 4
+
+Can the next term after the second collision disappear? At $k=6D$
+the new family leaves a term at $26D$. Test $567J>13d$ as a search
+target. No upper bound is inferred from its absence in the current
+samples.
+
+1. At the second collision compare the next two coefficient conditions
+   for $k=6$ with their scaled versions. Derive a candidate mechanism
+   for canceling the surviving term before extending the scan.
+2. Separate the doubling construction from other ways to reach the
+   same ties. Compare the 19 equal outcomes in the [directed test](prefix/follow.txt)
+   with the lower outcomes. Retain both signs and earlier discrepancies.
+3. To establish a minimum for $189J>4d$, first exclude all smaller
+   feasible pairs at arbitrary lengths. The [six prefix traversals](prefix/README.md)
+   cover one entrance only. Extend the safety range or explicitly
+   handle every exceptional path before applying safe-word reductions.
+
+## Cycle 3 · Results
+
+Base `5ef98c0548981333c578c7229970f935e49e6fc0`. The [second collision](collision/README.md)
+refutes the candidate when $3\mid k$ and the [conditional Lean proof](formal3/README.md)
+isolates its coefficient test. [The controls](prefix/README.md)
+require the eighth relative degree even after fixing the first
+cancellation coefficient. The [previous minimum](depth/README.md)
+is settled by a research proof with finite calculations.
+
+### Original questions
 
 **Can $189J>4d$ occur at $8/7$?** This is a search target arising
 from the doubling family. The finite maximum alone gives no upper
