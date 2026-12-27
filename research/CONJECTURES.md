@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.80 · 🟢 [Parallel-line comparison](chapter18/lines17/README.md) at the two specified signatures. Cutoffs (1244,411) and worst-case query minima three or four, according to the membership promise.
+- C18.81 · 🟢 [Fourth endpoint](chapter18/cost17/README.md) 304726 is sharp on ties after initial zeros and 21 units. The proof uses a finite reduction over 403 representatives.
+- C18.82 · 🟢 [Scalar contact test](chapter18/contact17/README.md) and ninth-power law for every silent prefix in the specified orientation. The decoder excludes a class ending in `21`.
+- C18.83 · 🔵 [Fixed-suffix census](chapter18/contact17/expected.txt) finds 36 matches and no improvement among 1,168 silent prefixes at six lengths.
+- C18.84 · ✅ [Inner coefficient](chapter18/formal17/README.md) and terminal degrees for two words under short response hypotheses. [Ghost checks](chapter18/formal17/check.py) verify the inputs outside Lean.
+
 - C18.75 · 🟢 [Triangle precision](chapter18/triangles16/README.md) at fixed low signatures. P has two minimal cutoff pairs, T one, with corresponding truncated collisions.
 - C18.76 · 🟢 [Third endpoint](chapter18/cost16/README.md) 101578 is necessary and sufficient for trigger and class on ties after leading zeros and nineteen units, using the inherited row reduction and finite checks.
 - C18.77 · 🟢 [Repeated contact](chapter18/contact16/README.md) at $1102/45927$ under arbitrarily many insertions, by a polynomial identity and finite slot checks. Maximality remains open.

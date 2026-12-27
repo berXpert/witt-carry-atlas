@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 17](chapter18/README.md) connects digit visibility with
+contact, proves the fourth endpoint and prices the two parallel
+line cases. [Cycle 18](chapter18/ROADMAP.md) asks about adaptive
+queries, the next delay, opposite digits and the auxiliary input
+to the formal proof.
+
 [Cycle 16](chapter18/README.md) proves indefinite repetition of
 the measured contact ratio, resolves the two triangle cutoffs
 and establishes the sharp third endpoint. [Cycle 17](chapter18/ROADMAP.md)

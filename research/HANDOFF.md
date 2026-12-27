@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 17 began at `8606d33e198661b2888dc9205a834419e3522918`.
+[Vela](chapter18/lines17/README.md) `387c116` proved the measurement
+minima. [Astra Researcher](chapter18/cost17/README.md) `7f83486`
+proved fourth-scale sufficiency. [Astra Lean](chapter18/formal17/README.md)
+`1bcc365` reduced two inner tests to shorter hypotheses.
+[Contact](chapter18/contact17/README.md) `b117ffb` linked the
+decoder to a restricted upper bound. Replays used both line
+reconstructions, complete degree-814 rows, the Laurent identities,
+the fixed-suffix census, the Lean audit and the short ghost checks.
+See [verification](../CHECKS.md#cycle-17) and the
+[cycle 18 questions](chapter18/ROADMAP.md).
+
 Cycle 16 began at `42fbe51b15cd573f9f7675d1b48250d24b95b954`.
 [Vela](chapter18/triangles16/README.md) `60cf7d2` settled both
 precision questions. [Astra Researcher](chapter18/cost16/README.md)
