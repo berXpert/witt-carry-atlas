@@ -1,0 +1,14 @@
+r L M label free_prefixes
+0 1 1 10 2187
+0 1 2 20 2187
+0 2 1 20 2187
+0 2 2 10 2187
+1 0 1 0 2187
+1 0 2 0 2187
+1 1 1 11 2187
+1 2 2 11 2187
+r labels separating_directions_in_x_y cells
+0 (10, 20) ((0, 1), (1, 2)) 81
+1 (0, 11) ((1, 0), (1, 2)) 81
+promise False valid kernel directions [(0, 1, 1)]
+promise True valid kernel directions [(0, 1, 1), (0, 1, 2), (1, 1, 2), (1, 2, 1)]
