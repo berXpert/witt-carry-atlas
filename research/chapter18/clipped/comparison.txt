@@ -1,0 +1,47 @@
+reachable 1954 edges 5862
+states 3883
+incoming 917
+short 11
+long 14
+signed 4
+order 3
+last 2
+short long 3 1111211 1222121
+short signed 0
+short order 0
+short last 2 2112212 2122211
+long short 0
+long signed 0
+long order 0
+long last 0
+signed short 4 1111112 2112111
+signed long 4 1111112 2112111
+signed order 0
+signed last 3 1111112 2112111
+order short 3 1111112 2112111
+order long 3 1111112 2112111
+order signed 1 1111112 2112212
+order last 2 1111112 2112111
+last short 2 1111112 1212122
+last long 2 1111112 1212122
+last signed 2 1111112 1212122
+last order 2 1111112 1212122
+last minimum 4 choices 1 example g54 g72 g78 E126
+signed minimum 4 choices 1 example g54 g72 g78 E126
+both minimum 4 choices 1 example g54 g72 g78 E126
+long minimum 4 choices 1 example g54 g72 g78 E126
+g54 g72 g78 E126 last J c representative
+1 0 0 1 2 216 1 2112112
+1 0 0 2 2 240 -1 2121122
+1 0 1 1 1 216 1 2122111
+1 1 1 1 2 216 1 2122212
+1 1 1 2 2 234 -1 2211112
+1 1 2 1 1 216 1 2211211
+1 1 2 2 1 234 1 2112111
+1 2 0 2 2 234 -1 2112212
+1 2 1 1 1 216 1 2111121
+1 2 1 2 1 234 -1 2122211
+2 0 0 1 2 240 -1 1212122
+2 0 0 2 1 216 1 1111211
+2 0 1 1 2 234 1 1111112
+2 0 1 2 1 216 1 1222121
