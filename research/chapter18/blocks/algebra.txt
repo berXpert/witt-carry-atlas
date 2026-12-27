@@ -1,0 +1,10 @@
+centered raw trits after orientation
+offsets (-27, -9, -3, -1, 0, 2, 6, 18, 54)
+[1, 1, 2, 0, 0, 2, 1, 0, 0]
+[0, 1, 0, 0, 0, 0, 1, 0, 2]
+[1, 1, 2, 0, 0, 2, 1, 1, 2]
+[0, 1, 0, 0, 0, 0, 1, 0, 2]
+admissible primitive truncations 486
+suffix orders and reverse transitions passed
+five-slot insertion identity Counter({(0, 0, 0, 0, 2): 486})
+28 starting records and 84 alternative suffixes passed
