@@ -73,7 +73,34 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 5
+## Resume here · Cycle 6
+
+**Can any word on this ray beat $121/5103$?** Keep the curve sign
+fixed when comparing a family. The two exact spectra are restricted
+to one directed suffix and two starting pairs.
+
+1. Revisit the [99 equal outcomes](nine/README.md). Identify the
+   earliest coefficient that must change to pass the record. Freeze
+   the prediction before testing further histories or larger scales.
+2. Extend the [clipped-order analysis](paths/README.md) to a new
+   starting pair. Preserve distinct paths when the same vertex can
+   yield different excesses. Prove the input precision before pruning.
+3. Connect the [Lean transfer](formal5/README.md) to the two
+   earlier unit steps, or prove a sufficient digit-level hypothesis
+   for its input windows. Keep the computational coverage separate.
+4. Resume the [minimum-depth investigation](six/README.md) for
+   $189J>4d$. At $e\ge864$ the existing safety screen alone cannot
+   justify the safe scale reduction.
+
+## Cycle 5 · Results
+
+Base `ae86302543d980a95cfce6f4533d59d9aa9d82b0`. The
+[fifth term](nine/README.md) separates the nine ties.
+The [directed spectra](paths/README.md) cover arbitrary lengths
+at two pairs, and [Lean](formal5/README.md) reaches both observed
+orders. The [earlier minimum](six/README.md) has a new lower bound.
+
+### Original questions
 
 **Can $5103J>121d$ occur at $8/7$?** A positive answer would
 improve the observed ratio. The finite search gives no upper bound.

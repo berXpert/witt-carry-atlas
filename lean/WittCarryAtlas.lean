@@ -247,3 +247,4 @@ import WittCarryAtlas.Binomial.Arc18
 import WittCarryAtlas.Binomial.Bound18
 import WittCarryAtlas.Binomial.Next18
 import WittCarryAtlas.Binomial.Scaled18
+import WittCarryAtlas.Binomial.Transfer18

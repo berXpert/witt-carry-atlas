@@ -10,6 +10,25 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 5
+
+From the repository root with the cycle-three prerequisites, run
+
+```bash
+set -eo pipefail
+bash research/chapter18/paths/run.sh
+(cd lean && lake build WittCarryAtlas.Binomial.Transfer18 && lake env lean ../research/chapter18/formal5/Audit.lean)
+```
+
+The [directed spectra](research/chapter18/paths/README.md) replay
+both all-length calculations and check 66 signed final words.
+Run the [earlier-tie comparison](research/chapter18/nine/README.md#replay-and-extension)
+for the original nine and 1,532 extended predictions, and the
+[depth checks](research/chapter18/six/README.md#replay) for the
+separate $189J>4d$ question. The [ten Lean checks](research/chapter18/formal5/README.md)
+assume polynomial windows. The digit calculations and finite
+traversals remain external.
+
 ### Cycle 4
 
 Use the cycle-three prerequisites. From the root run
