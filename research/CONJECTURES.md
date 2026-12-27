@@ -18,6 +18,7 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 - C18.1 · 🟢 Research proof. The [monomial chart](chapter18/arcs/README.md) gives $J/g=bJ/d$ independently of the Bézout choice. Unrestricted formal arcs show the chart alone cannot bound this ratio.
 - C18.2 · 🟢 Research proof. The [unit-pair review](chapter18/returns/README.md) proves $J/d=1/(126\cdot2^m)$ and matching residual coefficient $c(-1)^m$ for the specified $8/7$ family. The [finite replay](../CHECKS.md#chapter-18) covers 22 frozen rows and two additional words.
+- C18.3 · ✅ Formal theorem. [Arc18](chapter18/formal/README.md) proves invariance of finite normalized contact under $t\mapsto t^k$ for positive $k$, with a separate zero-residual equivalence and a genuine seed specialization.
 
 ## Chapter 17
 

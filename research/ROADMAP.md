@@ -4,9 +4,11 @@
 
 ## Chapter 18
 
-[Witt arcs and normalized contact](chapter18/ROADMAP.md) starts with
-the geometry of the slope $8/7$, an independent review of the return
-families and a Lean substitution law. See the [assignments](chapter18/assignments.md).
+[Cycle 1](chapter18/README.md) isolates binomial contact in one
+coordinate and explains why inserting unit pairs in the reviewed
+family leaves $J/d$ unchanged. [Cycle 2](chapter18/ROADMAP.md)
+tests $63J\le d$ on the $8/7$ ray, starting with the previously
+excluded scales divisible by three.
 
 ## Chapter 17
 

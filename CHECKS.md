@@ -22,6 +22,13 @@ the opposite leading coefficients on the next two returns. See the
 [cutoffs](research/chapter18/README.md#predicted-and-observed-contact).
 The replay checks finite instances of the [return proof](research/chapter18/returns/README.md).
 
+For [the substitution theorem](research/chapter18/formal/README.md)
+use the pinned Lean toolchain and [mathlib setup](lean/README.md).
+
+```sh
+(cd lean && lake build WittCarryAtlas.Binomial.Arc18 && lake env lean ../research/chapter18/formal/Audit.lean)
+```
+
 ## Chapter 17
 
 ### Cycle 6

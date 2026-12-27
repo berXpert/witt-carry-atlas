@@ -1,5 +1,7 @@
 # Verification status
 
+**[Milestone 18.3](../research/chapter18/formal/README.md)** proves that substituting $t^k$ with positive $k$ scales finite depth and excess together. It includes the seed 10220011. The [unit-pair extension](../research/chapter18/returns/README.md) remains a research proof.
+
 **[Milestone 15.1 is proved](#milestone-151-results).** At every prime, the first unequal digit of two equal-length words determines the exact top term of their difference. At fixed length the selected coefficients form a bijection and attain the field-value counting bound.
 
 **[Milestone 11.1 is proved](#milestone-111-results).** At odd primes the

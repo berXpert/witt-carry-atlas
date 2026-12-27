@@ -243,3 +243,4 @@ import WittCarryAtlas.Memory17
 import WittCarryAtlas.Checksum17
 import WittCarryAtlas.Fourth17
 import WittCarryAtlas.Shift17
+import WittCarryAtlas.Binomial.Arc18

@@ -15,7 +15,13 @@ of nonzero digits** between the two triples multiplies both
 returned quantities by 3 relative to the plain return. The first
 operation halves $J/d$. The insertion preserves it.
 
-[Geometry](arcs/README.md) · [Return proof](returns/README.md) · [Replay](../../CHECKS.md#chapter-18)
+[Geometry](arcs/README.md) · [Return proof](returns/README.md) · [Lean substitution](formal/README.md) · [Replay](../../CHECKS.md#chapter-18)
+
+For comparison, substituting $t^k$ for $t$ with $k>0$ scales both
+$d$ and finite $J$ by $k$. At $k=18$ the substituted seed has the
+same orders $(1134,1296)$ as the first full return, but its excess
+is 18 instead of 9. The [Lean theorem](formal/README.md) applies to
+polynomial substitution. It does not assert realization by a new word.
 
 ### Predicted and observed contact
 

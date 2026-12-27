@@ -16,6 +16,10 @@ strict comparison $3h<D/2$ at each iteration. See the [comparison
 table](README.md#predicted-and-observed-contact). This review does
 not certify the earlier termination or general isolation arguments.
 
+[Lean](formal/README.md) proves that monomial substitution cannot
+increase $J/d$. The substituted seed and the first return already
+differ in their excess at identical depths.
+
 ### Original questions
 
 1. Derive the two monomial coordinates and the contact formula. Check
