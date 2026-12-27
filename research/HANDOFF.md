@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 6 began at `a6d738959f616d3bbec24ae5c1f994fda1218dee`.
+[Astra Researcher](chapter18/record/README.md) `9b6a664` and the
+[direct replay](chapter18/direct/README.md) `2ef1bd6` establish
+$365/15309$ for both signs. [Astra Lean](chapter18/formal6/README.md)
+`5decc10` proves the two-unit test under polynomial hypotheses.
+[Vela](chapter18/twelve/README.md) `1121c96` reduced the earlier
+minimum problem. The [spectra](chapter18/clipped/README.md) at
+`e69ef4d` cover D = 21 through 31. The separate D = 32 and full
+exceptional runs were inconclusive. Start with the
+[assessment](chapter18/assessment.md) and [decoder](chapter18/clipped/windows.md)
+at `302ec4f`. See [cycle 7](chapter18/ROADMAP.md) and
+[checks](../CHECKS.md#chapter-18).
+
 Cycle 5 began at `ae86302543d980a95cfce6f4533d59d9aa9d82b0`.
 [Astra Researcher](chapter18/nine/README.md) `ead6de8` identifies
 the fifth term. [Astra Lean](chapter18/formal5/README.md) `caee916`

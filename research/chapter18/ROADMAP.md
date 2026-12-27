@@ -73,7 +73,39 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 6
+## Resume here · Cycle 7
+
+[Assessment after six cycles](assessment.md). Keep the three
+recovery questions distinct. Freeze predictions before new searches.
+
+1. **Contact.** At $(162,324)$, do the trigger and the four scaled
+   readings at 162, 216, 234 and 378 recover the last digit?
+   Use every incoming edge before deduplicating. Track changes under
+   invertible substitution. A signed first term can survive a cache
+   alignment that alters other coefficients.
+2. **Comparison.** For the same population, test the directed
+   contact separately. Tabulate which classes split when adding the
+   trigger, require explicit conflicting words for every failed
+   implication, and compare fixed and adaptive reading costs.
+3. **Normalization.** At $D=729$ extend the comparison from
+   $J<27D$ through $27D+27$. Identify the first omitted terms that
+   explain the new excess. Formalize the next window with its raw
+   input precision. Test $15309J>365d$ at each fixed sign. Improving
+   a constant and exhibiting a divergent family are different goals.
+4. **Earlier minimum.** Resume at [vertex 917](twelve/README.md)
+   and the surviving unit histories. Record the reason for any
+   traversal abort. Do not use safety above the proved range without
+   checking the exceptional zero.
+
+## Cycle 6 · Results
+
+Base `a6d738959f616d3bbec24ae5c1f994fda1218dee`. The
+[new example](record/README.md) and its [final replay](direct/README.md)
+beat the record. The [formal result](formal6/README.md) recovers the
+five terms from two unit estimates. The [measurement comparison](clipped/windows.md)
+and [clipped spectra](clipped/README.md) address the inverse question.
+
+### Original questions
 
 **Can any word on this ray beat $121/5103$?** Keep the curve sign
 fixed when comparing a family. The two exact spectra are restricted

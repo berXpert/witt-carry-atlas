@@ -10,6 +10,25 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 6
+
+With the cycle-three prerequisites run the [record search](research/chapter18/record/README.md#replay)
+and [two direct final-word calculations](research/chapter18/direct/README.md).
+For the [clipped spectra](research/chapter18/clipped/README.md#replay)
+and [scale-twelve exclusions](research/chapter18/twelve/README.md)
+use their local replay instructions. The optional full scale-twelve
+traversal was inconclusive. From the root also run
+
+```bash
+set -eo pipefail
+(cd research/chapter18/clipped && python3 -B compare.py | diff -u comparison.txt - && python3 -B extend.py | diff -u extended.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Units18 && lake env lean ../research/chapter18/formal6/Audit.lean)
+```
+
+The [comparison](research/chapter18/clipped/windows.md) retains incoming
+digits. The [seven Lean checks](research/chapter18/formal6/README.md)
+cover polynomial implications. They do not certify the finite graph.
+
 ### Cycle 5
 
 From the repository root with the cycle-three prerequisites, run
