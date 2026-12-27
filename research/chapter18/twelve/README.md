@@ -70,3 +70,33 @@ when $y=224$. The remaining unit histories are open.
 
 Reproduce the [graph screen](screen.py) from this directory with
 `python3 -B screen.py | diff -u screen.txt -`. Assertions must be enabled.
+
+## The boundary has only two possible depths
+
+Here $Z=r0$ with $(d(r),e(r))=(144,192)$.
+Set $R=A(r), Y=B(r), X=R+Y$. By the
+[same terminal formulas](../six/README.md#reduce-the-terminal-precision)
+and $e(Z)\ge432$,
+$$
+A(Zab)=Y^3+(a-b)R^3X\pmod{t^{720}}.
+$$
+Indeed the mixed term in $T^2$ starts no earlier than $288+432$,
+$X^5$ has order 720, and $X^4-R^3X=Y^3X$ also has order 720.
+If $a=b$ the depth is 576. If $a=-b$ the
+[short screen](early.cpp) tests $Y^3-aR^3X$ through degree 675.
+At first discrepancy $576+k$ request $R$ through $144+k$ and
+$Y$ through $\max(192+\lfloor k/3\rfloor,144+k)$.
+This covers $X$ and both cubes. Silence through $k=99$ aborts.
+The [output](early.txt) gives only 576 and 608, excluding 756.
+
+This calculation uses $K=243$ and the
+[prior precision traversal](../depth/README.md#why-the-search-covers-all-lengths)
+on zero edges from the exact pair $(144,192)$, with 680 stored
+records covering all lengths. It supersedes a slower attempt through
+degree 484 which was stopped before completion. Reproduce with
+C++17 and Python 3.9+ from this directory.
+
+~~~sh
+ulimit -s 65520
+python3 -B early.py | diff -u early.txt -
+~~~
