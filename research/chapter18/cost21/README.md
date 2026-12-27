@@ -187,7 +187,7 @@ series $E/d_0$ is therefore a cube with coefficients
 at $3k$ given for $0\le k\le288$ by
 $$
  \lambda W_{486+k}
- +[3\mid k](W+C^2)_{486+k/3}
+ +[3\mid k] (W+C^2)_{486+k/3}
  +[k=0]\lambda(j-i).
 $$
 The finite test finds the next nonzero k by 288
@@ -216,8 +216,9 @@ and 729 means no hit in the first six slots.
 For $e=1$ this implies $w=\operatorname{ord}Y\ge6480$.
 The [81st-power identity](../cost20/algebra.py)
 through 15354 at these weights compares
-$81w-524880$, $27w-170586$ and $3w-4374$.
-The triple tie at 6561 has coefficient $\lambda$.
+$81w-524880$, $27w-170586$ and $3w-13122$.
+At $w=6561$ all three orders equal 6561. Dividing the sum
+of their leading coefficients by the leading trit of Y gives $\lambda$.
 The remaining comparison adds $4374+w$ and
 8748 is excluded. For $e=-1$ and the seventh
 proof's final constant test, 4602 cases have

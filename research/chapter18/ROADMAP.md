@@ -73,7 +73,43 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 21
+## Resume here · Cycle 22
+
+State the word domain, precision and permitted parameter changes.
+Freeze predictions before extending a census. Keep the formal
+obstruction spaces and the arithmetic sets separate.
+
+1. **Realization · Vela.** In the [eight linked fibers](lifts21/README.md),
+   vary the number of g coefficients observed. For each surviving
+   source difference, compare the formal shift with actual cubing
+   and identify the first precision at which the counterexample
+   disappears. Distinguish a zero kernel from arithmetic agreement.
+2. **Visibility · Astra Researcher.** Test 74047450 at 31 units.
+   Resolve the eight [minus-branch constant failures](cost20/sparse.txt)
+   by identifying the first surviving higher term. Check the plus
+   gaps separately and give the necessary input precision or an
+   explicit obstruction to induction.
+3. **Contact · Vela.** At the [second seed](contact21/README.md)
+   study the first pair taking the sign to zero. Can the shifted
+   row force an early hit on this last branch? Retain the five-pair
+   counterexamples to a purely sparse argument. For the derivative
+   calculation isolate the term at 506 after the second cancellation.
+4. **Lean · Astra Lean.** Formalize the fixed-width lift map of
+   [Paper I §4](synthetic/README.md#4-transport-of-the-precision-sequence)
+   from M = 243 to 729. Start with the differential square, then
+   the induced relative map and its compatibility with forgetting.
+   Distinguish the map of complexes from any choice of affine lift.
+
+## Cycle 21 · Results
+
+Base `90c02510226e82f3e2336eeb8e73f259d77e4e64`.
+[Lean](formal21/README.md) proves the specified local cokernel
+comparison. [The eight-fiber test](lifts21/README.md) rules out
+an affine realization with the proposed linear part. The [eighth
+endpoint](cost21/README.md) is sharp. [One seed](contact21/README.md)
+forces powers of `2211` at all lengths for the fixed cut and suffix.
+
+### Original questions
 
 The first paper, [Synthetic Cohomology of Witt Carries I](synthetic/README.md),
 is the starting point. Separate operations on formal complexes from
