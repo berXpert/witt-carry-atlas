@@ -4,6 +4,13 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
+## Chapter 18
+
+[Cycle 1 assignments](chapter18/assignments.md) are ready for Astra
+Researcher, Vela and Astra Lean. Record a common fetched base at launch.
+Start with [Witt arcs and normalized contact](chapter18/README.md).
+Chapter 17 retains its separate cycle 7 return point.
+
 ## Chapter 17
 
 Cycle 6 base `a3eb3bda2904b3229f4b7f4afdc8abb3e643b7f0`. The
