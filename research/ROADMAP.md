@@ -4,10 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 6](chapter18/README.md) raises the measured ratio to
-$365/15309$ and recovers a digit from four readings and a sign.
-Read the [assessment](chapter18/assessment.md) and
-[resume at cycle 7](chapter18/ROADMAP.md).
+[Cycle 7](chapter18/README.md) recovers the incoming digit and
+normalized signed contact with a [shared rule](chapter18/scaling/README.md)
+at depths 54 and 162. [Resume at cycle 8](chapter18/ROADMAP.md)
+with the cost of reading discrepancy order.
 
 ## Chapter 17
 

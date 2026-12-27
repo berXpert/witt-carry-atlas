@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.25 · 🟢 [All-length digit recovery](chapter18/decoder/README.md) at $(162,324)$ using finite products. Eight classes remain ambiguous through g degree 242 and E degree 404 with trigger. At fixed g cutoff 242, order through 411 is sharp.
+- C18.26 · 🟢 [Measurement comparison](chapter18/equivalence/README.md). The scaled four fail even for J. Signed contact costs five fixed or four adaptive coefficient queries on the prescribed windows.
+- C18.27 · ✅ [Polynomial invariance](chapter18/formal7/README.md) for the specified sparse supports and order-one parameter changes, with counterexamples to dropping support or invertibility. The finite population is external.
+- C18.28 · 🟢 [Two-scale recovery](chapter18/scaling/README.md) on 191 profiles at initial depths 54 and 162. The joint answer costs eight fixed or six adaptive queries in the stated menu, counting the clipped order once. The proof relies on the archived graph and arithmetic windows.
+
 - C18.20 · 🔴 The bound $5103J\le121d$ fails at either sign. [Direct calculation](chapter18/direct/README.md) gives $365/15309$. The [precursor](chapter18/record/README.md) agrees, using the same integer ghost engine. No uniform upper bound follows.
 - C18.21 · ✅ [Two-unit theorem](chapter18/formal6/README.md). The polynomial estimates determine the five-term comparison below $45D$. Under the transfer hypotheses this tests the previous threshold. The exact new contact lies outside that interval.
 - C18.22 · 🟢 [All-length measurement comparison](chapter18/clipped/windows.md) using the archived graph. At $(54,108)$ four oriented coefficients predict signed directed contact. Adding the trigger determines the last digit. This information is invariant under invertible reparametrization. The fixed-subset minimum concerns vertex 397 and the specified window.
