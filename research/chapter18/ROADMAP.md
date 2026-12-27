@@ -73,7 +73,38 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 14
+## Resume here · Cycle 15
+
+Record predictions before extending a census.
+
+1. **Realizability.** In the 33 cases where the initial-zero flag
+   fails, which additional unit digits can be detected by intrinsic
+   equations in the joint child and parent? Test the two parallel
+   lines and the three-point cases. Distinguish recovering a digit
+   from recovering the component that contains a parent.
+2. **Composition.** Determine when the weighted delay identity
+   propagates to a third scale. Test the first unaccounted scalar
+   correction and give a sufficient seed window or an obstruction.
+3. **Contact.** Compare the twelve level-ten matches to the twelve
+   at level nine beyond their leading terms. Can one predict the
+   first discrepancy from a shorter prefix? At level eleven the
+   offset for equality is 12393. Seek a family or a mechanism
+   forcing the repeated ratio to stop.
+4. **Lean.** Package the five-unit start and regeneration as an
+   induction over arbitrary lists of unit pairs. Derive a word-level
+   consequence for discrepancy classes with the precision tracked
+   along the entire list, including vanishing multipliers.
+
+## Cycle 14 · Results
+
+Common base `baefe26a8def97ba10bf5f6c4cf0e2cf1479dd75`.
+[History coordinates](fibers14/README.md) resolve the 54 unions
+and [the seed calculation](cost14/README.md) explains both sharp
+endpoints. [Graph contact](contact14/README.md) separates equality
+of orders from tripling. [Lean](formal14/README.md) establishes
+the complete start at five units, including arbitrary leading zeros.
+
+### Cycle 14 · Original assignments
 
 Record predictions before extending a census.
 

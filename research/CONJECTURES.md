@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.64 · ✅ [Transport start](chapter18/formal14/README.md) after any initial zeros and five units at $M=9$. No finite seed certificate is needed.
+- C18.65 · 🟢 [Stabilizers and histories](chapter18/fibers14/README.md) at depth 486. The flag alone resolves 21 of 54 non-affine unions of affine parts. Five fixed history coordinates suffice and are necessary within the specified menu.
+- C18.66 · 🟢 [Seventh unit](chapter18/fibers14/README.md#an-invariant-detecting-unit-seven). One joint coefficient combination detects the digit on the stated orbit using the earlier census.
+- C18.67 · 🟢 [Short seed](chapter18/cost14/README.md). The power-ten cost explains attainment of 11290 and 33862 on the two sharp families. Maximality uses the previous scans.
+- C18.68 · 🟢 [Two-pair graph comparison](chapter18/contact14/README.md). Two terms of one square account for the repeated response to unit eleven at offsets 243 and 405, with finite checks on the candidate templates.
+- C18.69 · 🔵 [Contact census](chapter18/contact14/expected.txt). Twelve of 3,028 silent level-ten unit ties match the record. The level-nine normalized series differ from each tripled record series by offset 1455.
+
 - C18.58 · ✅ [Actual response transport](chapter18/formal13/README.md). The starting conditions imply the pair windows, regeneration and two-pair formula. Four depth bounds suffice for the starting row family at $M=9$.
 - C18.59 · 🟢 [Parent classification](chapter18/fibers13/README.md) over the depth-486 census. Of 684 child orbits, 462 have affine parent sets through 414 and 222 have non-affine sets. Uses the earlier source classification.
 - C18.60 · 🟢 [Initial zero test](chapter18/fibers13/README.md#a-coefficient-detects-an-initial-zero) for suffix `21122112211`. The two-point parent set detects a leading zero by one invariant coefficient combination.

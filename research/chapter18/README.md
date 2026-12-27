@@ -7,6 +7,28 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 14 · Which parts of the history explain the missing parents?
+
+**Knowing whether the word starts with zero resolves 21 of the 54
+non-affine unions of affine parts at depth 486.** In the other 33,
+even the exact number of zeros fails. Each of these becomes affine
+after also fixing one suitable unit digit. A single choice of digit
+does not work across the 33.
+
+For all 54, the smallest fixed list of history coordinates consists
+of the initial-zero flag and unit digits 3, 5, 7 and either 2 or 10.
+These positions count units from the left. This is a result about
+conditioning on history. In [one child orbit](fibers14/README.md#an-invariant-detecting-unit-seven),
+the measured child and parent together recover the negative of
+unit seven as $Y_{414}+E_{1224}-E_{1218}$.
+
+| Question | Cycle 14 result |
+|---|---|
+| Can parameter changes alone produce a non-affine parent set? | [Yes](fibers14/README.md). In 73 of the 222 non-affine cases, the substitutions fixing the child already produce the entire set from one parent. |
+| What controls the sharp digit endpoints 11290 and 33862? | [The same power-ten scalar coefficient](cost14/README.md) contributes to both. Responses at `211` through degrees 12 and 18 suffice for the listed sharp families. |
+| Where does formal transport begin? | [Lean](formal14/README.md) proves all starting hypotheses at $M=9$ after any number of zeros and five units. [Pair propagation](formal13/README.md) then applies. |
+| Does tripling explain the contact record? | [The comparison](contact14/README.md) first differs at offset 1431 or 1455 at level nine. Twelve level-ten unit seeds match $1102/45927$ and none improves it in the silent census. |
+
 ## Cycle 13 · When do the possible parents form an affine space?
 
 **At depth 486, 462 of 684 child orbits have affine parent sets.**

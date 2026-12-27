@@ -10,6 +10,29 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 14
+
+From the root with Python 3.9+, C++17, GMP, pkg-config and the
+[Lean setup](lean/README.md), leave assertions enabled.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Seeds18 &&
+ lake env lean ../research/chapter18/formal14/Audit.lean)
+(cd "$dir/cost14" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/fibers14" && python3 -B check.py | tail -n +2 | diff -u expected.txt -)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+c++ -O3 -std=c++17 -pthread "$dir/contact14/compare.cpp" $(pkg-config --cflags --libs gmp) -o "$scratch/compare"
+(cd "$dir/contact14" && python3 -B scan.py | "$scratch/compare" | diff -u expected.txt -)
+(cd "$dir/contact14" && python3 -B explain.py "$scratch/ghost" | diff -u leaders.txt -)
+```
+
+The [component comparison](research/chapter18/fibers14/README.md#how-to-replay)
+also accepts the earlier parent export. The contact scan sends
+prefix counts and offset frequencies to standard error.
+
 ### Cycle 13
 
 From the root use Python 3.9+, C++17, GMP, pkg-config and

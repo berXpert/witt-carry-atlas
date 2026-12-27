@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 14](chapter18/README.md) identifies history coordinates
+that separate non-affine unions and explains two sharp digit
+endpoints from one seed. The [next questions](chapter18/ROADMAP.md)
+ask whether the repeated contact ratio persists and how much
+of the history can be recovered from the measured pair.
+
 [Cycle 13](chapter18/README.md) distinguishes 462 affine and
 222 non-affine parent sets over child orbits. The
 [linear contact test](chapter18/contact13/README.md) explains

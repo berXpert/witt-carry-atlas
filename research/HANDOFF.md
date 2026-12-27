@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 14 began at `baefe26a8def97ba10bf5f6c4cf0e2cf1479dd75`.
+[Vela](chapter18/fibers14/README.md) `418e92b` separated histories
+from stabilizer effects and identified the minimum fixed coordinates.
+[Astra Researcher](chapter18/cost14/README.md) `cc84265` traced
+both sharp endpoints to a common scalar cost.
+[Astra Lean](chapter18/formal14/README.md) `dcecbe1` established
+the five-unit start for any number of initial zeros.
+[Contact](chapter18/contact14/README.md) `4260924` explained the
+repeated readings and tested level ten. See the
+[replay](../CHECKS.md#cycle-14) and [cycle 15 questions](chapter18/ROADMAP.md).
+
 Cycle 13 began at `71f23a33cde26a237fae8f044d1af270e7f9504e`.
 [Vela](chapter18/fibers13/README.md) `25889a1` classified the
 parent sets over all 684 child orbits in the depth-486 census.
