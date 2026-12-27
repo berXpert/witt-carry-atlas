@@ -1,0 +1,8 @@
+prior 5 new 51
+J +1 -1
+19683 6 6
+19686 0 8
+19692 0 4
+19710 8 16
+19734 8 0
+record requires 19764 shortfall 30
