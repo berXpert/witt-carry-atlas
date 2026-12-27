@@ -1,0 +1,78 @@
+minus-late 968
+plus-gap-above-486 6
+plus-gap-486 8
+minus-offset 1222 4
+minus-offset 1270 4
+minus-offset 1378 4
+minus-offset 1394 4
+minus-offset 1457 4
+minus-offset 1459 8
+minus-offset 1460 48
+minus-offset 1462 1
+minus-offset 1463 1
+minus-offset 1465 6
+minus-offset 1466 24
+minus-offset 1468 24
+minus-offset 1469 4
+minus-offset 1471 2
+minus-offset 1472 2
+minus-offset 1478 62
+minus-offset 1484 32
+minus-offset 1486 16
+minus-offset 1487 72
+minus-offset 1492 8
+minus-offset 1519 5
+minus-offset 1520 8
+minus-offset 1522 22
+minus-offset 1523 10
+minus-offset 1525 5
+minus-offset 1526 5
+minus-offset 1528 1
+minus-offset 1529 4
+minus-offset 1531 2
+minus-offset 1541 72
+minus-offset 1552 8
+minus-offset 1558 8
+minus-offset 1648 8
+minus-offset 1681 8
+minus-offset 1732 8
+count 1486
+minus-late 390104
+plus-gap-above-486 3222
+plus-gap-486 1616
+minus-offset 1222 1612
+minus-offset 1270 1612
+minus-offset 1378 1612
+minus-offset 1394 1612
+minus-offset 1457 1612
+minus-offset 1459 3224
+minus-offset 1460 21756
+minus-offset 1462 805
+minus-offset 1463 1
+minus-offset 1465 6
+minus-offset 1466 9672
+minus-offset 1468 9672
+minus-offset 1469 1612
+minus-offset 1471 1610
+minus-offset 1472 2
+minus-offset 1478 27398
+minus-offset 1484 12896
+minus-offset 1486 6448
+minus-offset 1487 32232
+minus-offset 1492 8
+minus-offset 1519 5
+minus-offset 1520 3224
+minus-offset 1522 14494
+minus-offset 1523 4030
+minus-offset 1525 4025
+minus-offset 1526 5
+minus-offset 1528 1
+minus-offset 1529 1612
+minus-offset 1531 1610
+minus-offset 1541 32232
+minus-offset 1552 8
+minus-offset 1558 8
+minus-offset 1648 6440
+minus-offset 1681 8
+minus-offset 1732 8
+count 598054
