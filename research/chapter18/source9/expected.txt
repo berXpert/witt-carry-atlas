@@ -1,0 +1,13 @@
+remaining depths [96, 100, 104, 108]
+scale 0 K 485 live 279 nodes 728 calls 1960 probes 1522
+100 records 2 rises 325
+scale 0 K 485 live 329 nodes 1013 calls 2485 probes 2732
+104 records 40 rises 316 332 338 364 374 377
+scale 0 K 485 live 444 nodes 104889 calls 186701 probes 695779
+108 records 7360 rises 324 342 348 351 353 357 361
+scale 0 K 431 live 386 nodes 378526 calls 399496 probes 399019
+96 high records 296208 rises 288
+scale 0 K 431 live 323 nodes 927 calls 2221 probes 1769
+96 via 32 records 1032 rises 300 304 312
+scale 0 K 431 live 508 nodes 324726 calls 626486 probes 625858
+96 via 24 records 308476 rises 300 312 318 324 327 336 342 344 348 351 360 364 366 372 374 375
