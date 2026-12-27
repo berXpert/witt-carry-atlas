@@ -4,6 +4,11 @@
 
 ## Chapter 18
 
+[Cycle 12](chapter18/README.md) improves the contact record, recovers
+the digit through degree 11290 on the stated histories and describes
+the eight largest parent sets under substitution. [Cycle 13](chapter18/ROADMAP.md)
+asks when a change of parameter turns attainable lifts into an affine space.
+
 [Cycle 11](chapter18/README.md) gives a composition law with leading
 coefficients, an exact reconstruction of the raw parent fibers and
 a longer window for normalized contact. [Cycle 12](chapter18/ROADMAP.md)
