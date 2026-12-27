@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Chapter 18](research/chapter18/README.md) asks how closely a Witt arc can follow a fixed binomial curve relative to its order. [Cycle 1 assignments](research/chapter18/assignments.md) are planned.
+
 [Cycle 6](research/chapter17/README.md) counts the 68 ancestors by a weighted digit sum, explains the final two and [bounds the missed competitors](research/chapter17/exclusion/README.md).
 
 [Cycle 5](research/chapter17/README.md) connects a six-digit carry to the fourth change and [tests the predicted cutoff](research/chapter17/forecast/README.md) on all 262,144 twenty-digit family words.

@@ -2,6 +2,12 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
+## Chapter 18
+
+[Witt arcs and normalized contact](chapter18/ROADMAP.md) starts with
+the geometry of the slope $8/7$, an independent review of the return
+families and a Lean substitution law. See the [assignments](chapter18/assignments.md).
+
 ## Chapter 17
 
 [Cycle 3](chapter17/README.md) constructs partners with a third
