@@ -100,3 +100,29 @@ C++17 and Python 3.9+ from this directory.
 ulimit -s 65520
 python3 -B early.py | diff -u early.txt -
 ~~~
+
+## One predecessor class for the exceptional zero and the rise
+
+Both require a prefix $v$ of orders $(288,288)$, followed by a zero.
+For the [first exception](../minimum/README.md#safety-through-second-order-863)
+at $p=96$ we need $d(v0)\ge432$. For the safe rise we need
+$d(v0)=378$. In both cases $v$ itself is safe, and
+[descent](../../../lean/WittCarryAtlas/Ternary/FirstException.lean)
+forces $v=u i$ with $u$ a unit-ending tie of orders $(96,192)$.
+The graph screen lists every possible vertex immediately before
+$u$, using zero-based indices. They are 917, 943 and 945.
+
+The last two have orders $(64,96)$. On the relevant unit edges
+to $u$, [the test](unit.cpp) computes both unit successors through
+288. For a successor of depth $y$ clipped at 289, request
+$A(u)$ through $\min(y,288)-96$ and $B(u)$ through $\min(y,288)$,
+sufficient for $B(u)-iA(u)^2$. Pull these requests back through
+the preceding unit as in the boundary traversal. Here $K=288$
+is below $H(11)=486$. [968 records](unit.txt) give maximum
+depth 285, excluding both vertices.
+
+Vertex 917 has only zero entrances. On this vertex only equal
+successive units give overflow of the first order. Thus both
+questions reduce to $v=r0ii$ with $d(r)=48$, $e(r)\ge96$ and
+$r0$ at vertex 917. Replay with the same stack setting using
+`python3 -B unit.py | diff -u unit.txt -` and the graph screen above.
