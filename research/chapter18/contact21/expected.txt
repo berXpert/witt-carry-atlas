@@ -1,0 +1,16 @@
+shift and row identities passed
+122211211 [(-81, 2, 2), (-27, 1, 0), (-9, 1, 1), (-3, 2, 0), (-1, 0, 0), (2, 2, 0), (6, 1, 1), (18, 0, 0), (54, 0, 2)]
+211112122 [(-81, 2, 2), (-27, 1, 0), (-9, 1, 1), (-3, 2, 0), (-1, 0, 0), (2, 2, 0), (6, 1, 1), (18, 1, 0), (54, 2, 2)]
+primitive truncations 54
+1 []
+2 []
+3 []
+4 []
+5 ['1121111112', '1121121112', '1122111212', '1122121212', '1221111112', '1221121112', '1222111212', '1222121212']
+5 [('second comparison survives', 52), ('second tie cancels', 82), ('second wins', 101), ('zero, gap', 176), ('zero, next slot', 52)] {'second tie cancels': '111111111121121', 'zero, gap': '111111122212121', 'second wins': '111121111111121', 'second comparison survives': '111122122221121', 'zero, next slot': '121111112212121'}
+6 [('second comparison survives', 178), ('second tie cancels', 285), ('second wins', 450), ('zero, gap', 544), ('zero, next slot', 396)] {'zero, gap': '11111111111212121', 'second tie cancels': '11111111121221121', 'second wins': '11111112111211121', 'second comparison survives': '11111112112221121', 'zero, next slot': '11111121112212121'}
+7 [('second comparison survives', 913), ('second tie cancels', 940), ('second wins', 1853), ('zero, gap', 2012), ('zero, next slot', 1692)] {'zero, gap': '1111111111111112121', 'second wins': '1111111111112211121', 'second tie cancels': '1111111111121121121', 'zero, next slot': '1111111211221212121', 'second comparison survives': '1111112111112221121'}
+111111111121121 245 407 407 506
+111121111111121 296 404 404 404
+111122122221121 260 422 422 422
+121111112212121 242 620 404 404
