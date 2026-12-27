@@ -1,0 +1,15 @@
+102110220011 lambda -1 J 8 I 3032 coefficient 1
+102110220022 lambda 1 J 8 I 3032 coefficient -1
+201220110011 lambda -1 J 8 I 3032 coefficient 1
+201220110022 lambda 1 J 8 I 3032 coefficient -1
+d J count
+63 1 20
+126 2 24
+189 3 12
+252 4 8
+315 5 8
+378 6 4
+378 8 4
+567 3 12
+567 6 18
+567 9 2
