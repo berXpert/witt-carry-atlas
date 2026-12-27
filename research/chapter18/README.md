@@ -7,6 +7,23 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 18 · When choosing the next coefficient helps
+
+**One of the 33 residual orbits rewards adaptive measurement.**
+If the observer must recognize triangle T as well as identify
+its component, six queries suffice when the last query can depend
+on earlier answers. Every fixed list needs at least seven.
+With membership guaranteed, fixed and adaptive costs agree in
+all 33 cases. See the [policy and lower bounds](queries18/README.md).
+
+| Question | Result |
+|---|---|
+| How far must the decoder read? | [The fifth sharp endpoint](cost18/README.md) is **914170** for ties after arbitrary initial zeros and 23 units. Eight matching words require it. The earlier degree-814 rows still suffice. |
+| Can an opposite digit improve contact? | [A matching extension](contact18/README.md) excludes improvement in the specified `21` test through 21 units of Q. A slot recurrence bounds possible alternating continuations. Other starts remain open. |
+| What still requires external computation? | [Lean](formal18/README.md) proves the auxiliary noncube bound through 14579 for the given fourteen units with any initial zeros. For the two terminal examples only first-response inputs through 3889 remain external. |
+
+[Cycle 19 questions](ROADMAP.md#resume-here--cycle-19) · [Verification](../../CHECKS.md#cycle-18)
+
 ## Cycle 17 · How digit recovery restricts contact
 
 **A digit that becomes visible early can prevent a contact record.**

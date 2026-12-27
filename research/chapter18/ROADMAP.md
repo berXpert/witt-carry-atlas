@@ -73,7 +73,39 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 18
+## Resume here · Cycle 19
+
+Record predictions before extending any census. Give exact
+precision and distinguish formal series from realizable words.
+
+1. **Comparison.** Vela should explain the adaptive saving on T
+   in terms of the substitution action. Which competing labels
+   force the final choice? Test whether a single linear
+   measurement can replace that choice at the same total cost.
+   Specify the measurement menu and membership assumption.
+2. **Composition.** Astra Researcher should investigate the sixth
+   endpoint 2742502 for 25 units. Is the repeated derivative
+   comparison closed under an explicit induction, or does it need
+   a new input beyond the current degree-814 rows? Separate the
+   alternating family from other trajectories.
+3. **Contact.** Vela should study starts of the [alternating test](contact18/README.md)
+   where the order exceeds $16h+1$. Can this occur at all?
+   For the central case test whether the possible isolated term
+   survives the next coefficient, including initial zeros.
+4. **Lean.** Astra Lean should target the remaining first-response
+   hypotheses through 3889 for the two [auxiliary controls](formal18/README.md).
+   Seek a shorter word reduction or a kernel-checked finite
+   certificate, and state the cost of verification.
+
+## Cycle 18 · Results
+
+Base `5cc8af42cfd865de4aa57b79ccf2e2b1de4d1405`.
+[Adaptive recognition](queries18/README.md) saves one reading on
+triangle T. [The fifth endpoint](cost18/README.md) is sharp.
+[Opposite digits](contact18/README.md) face a new obstruction,
+and [Lean](formal18/README.md) removes the auxiliary hypothesis.
+
+### Cycle 18 · Original assignments
 
 Record predictions before extending a census. State the measured
 windows, word class and exact hypotheses for every conclusion.
