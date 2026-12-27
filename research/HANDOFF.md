@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 11 began at `6263f188bccfc48646ea890db2fa3ec03599095c`.
+[Astra Researcher](chapter18/compose/README.md) `0520d05` composed
+pair maps and established the depth-1458 endpoint for initial zeros
+followed by thirteen units. [Vela](chapter18/realize/README.md)
+`cff739d` recovered the raw parent sets from degree 164.
+[Astra Lean](chapter18/formal11/README.md) `dd9bae7` verified the
+lifting sequence on representatives. [Contact](chapter18/contact11/README.md)
+`080c04d` and `41a535c` extend the transfer and compare all 56 signs
+and orders. See the [replay](../CHECKS.md#cycle-11) and
+[cycle 12 questions](chapter18/ROADMAP.md).
+
 Cycle 10 began at `0fe2294786c639faedcc27391ef48c581d814ca4`.
 [Astra Researcher](chapter18/differential10/README.md) `fba8d76`
 explained the differential rule. [Vela](chapter18/probes/README.md)

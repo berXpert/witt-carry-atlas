@@ -10,6 +10,32 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 11
+
+Run from the root with Python 3.9+, C++17, GMP, pkg-config and
+the [Lean setup](lean/README.md). Keep assertions enabled. The full
+precursor sweep takes several minutes. For a quick comparison use
+the saved measurements and skip the last two lines.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Lift18 &&
+ lake env lean ../research/chapter18/formal11/Audit.lean)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/compose" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/compose" && python3 -B final.py "$scratch/ghost" | diff -u final.txt -)
+(cd "$dir/compose" && python3 -B zeros.py | diff -u zeros.txt -)
+python3 -B "$dir/orbits/zeros.py" --parent > "$scratch/jets"
+(cd "$dir/realize" && python3 -B check.py | diff -u ranks.txt -)
+(cd "$dir/realize" && python3 -B predict.py "$scratch/jets" | diff -u expected.txt -)
+(cd "$dir/beyond10" && python3 -B check.py "$scratch/ghost" | diff -u expected.txt -)
+(cd "$dir/contact11" && python3 -B check.py | diff -u expected.txt -)
+c++ -O3 -std=c++17 "$dir/contact11/measure.cpp" $(pkg-config --cflags --libs gmp) -o "$scratch/measure"
+(cd "$dir/contact11" && python3 -B sweep.py "$scratch/measure" 5 | diff -u measured.txt -)
+```
+
 ### Cycle 10
 
 Use Python 3.9+, C++17, GMP and the [Lean setup](lean/README.md).

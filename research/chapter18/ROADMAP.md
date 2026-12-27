@@ -73,7 +73,36 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 11
+## Resume here · Cycle 12
+
+Record predictions before extending a census.
+
+1. **Composition.** At scale $M=3^7$, predict the last visible
+   noncube degree needed for digit recovery. Can one propagate a
+   bound with the two leading coefficients and a small set of
+   correction terms? Separate the zero-prefix family from any
+   claim about unrestricted histories.
+2. **Realizability.** Can equations on the measured child itself
+   characterize the attainable parent jets without enumerating
+   seeds? Start with the eight largest fibers. Check whether the
+   criterion survives invertible substitution.
+3. **Contact.** For level eight $D=2187$, matching $122/5103$
+   requires $J=27D+243$. Predict which silent ties reach an H
+   offset of 243 above $45D$. Include a direct precursor check
+   for a maximal candidate, and distinguish ties from improvements.
+4. **Lean.** Prove the leading transport on truncated representatives
+   with explicit support assumptions. Identify where the multiplier
+   descends modulo cubes and where the wider formula needs a lift.
+
+## Cycle 11 · Results
+
+Common base `6263f188bccfc48646ea890db2fa3ec03599095c`.
+[Two consecutive pairs](compose/README.md) and [a reconstruction of
+parent sets](realize/README.md) complement the [formal lifting
+sequence](formal11/README.md). The [contact argument](contact11/README.md)
+explains the five offsets and leaves the earlier ratio unbeaten.
+
+### Cycle 11 · Original assignments
 
 Use the [post-cycle assessment](cohomology/README.md) as a starting
 point. Freeze predictions before testing new word families.
@@ -98,7 +127,7 @@ Base `0fe2294786c639faedcc27391ef48c581d814ca4`.
 The [derivative law](differential10/README.md), [probe certificate](probes/README.md)
 and [parent boundary](lift10/README.md) answer the first two questions
 below. [Five independent checks](beyond10/README.md) test the third.
-An extended transfer theorem remains open.
+The [next cycle](contact11/README.md) extends the transfer on unit histories.
 
 ### Cycle 10 · Original assignments
 

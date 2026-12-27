@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.46 · ✅ [Lifting and exactness](chapter18/formal11/README.md) on polynomial representatives for $729\le m\le759$. Dimension counts are written consequences.
+- C18.47 · 🟢 [Pair composition](chapter18/compose/README.md) transports classes with the two leading coefficients at the stated precision. The wider comparison uses additional coefficients.
+- C18.48 · 🟢 [Digit at depth 1458](chapter18/compose/README.md). With the trigger, E through 3766 is sharp for the noncube test on zero prefixes followed by 13 units. Includes a finite stabilization check.
+- C18.49 · 🟢 [Realizable parent jets](chapter18/realize/README.md). Truncated pair equations and finite seeds recover all 6,374 raw fibers in the depth-486 census.
+- C18.50 · 🟢 [Extended transfer](chapter18/contact11/README.md). For the specified initial zeros and unit ties with $o(E)\ge14D$, the comparison holds below $30D$.
+- C18.51 · 🔵 [Independent precursor measurements](chapter18/contact11/measured.txt). All 56 level-seven silent ties agree in order and sign. The largest J is 19734.
+
 - C18.40 · ✅ [Differential invariance and truncated cubes](chapter18/formal10/README.md). The digit transfer takes the original rule as a hypothesis.
 - C18.41 · 🟢 [Grandparent identity](chapter18/differential10/README.md). At depth 486, trigger and E derivative through 1248 suffice, sharply for that menu. The shorter exception rule fails at depth 1458.
 - C18.42 · 🟢 [Fixed cost](chapter18/probes/README.md). Exactly 19 individual readings suffice for the digit, parent B at 648 and signed contact within the prescribed raw windows.

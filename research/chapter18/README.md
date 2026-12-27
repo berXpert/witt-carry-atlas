@@ -7,6 +7,29 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 11 · What survives a second pair?
+
+**A discrepancy class can be transported if we keep the leading
+coefficients and respect the precision limit.** At longer windows
+the same class and coefficients can give different answers. Three
+calculations locate that limit and its consequences.
+
+| Question | Result |
+|---|---|
+| Can the digit still be read at depth 1458? | [Composition](compose/README.md) gives a sharp test for any initial zeros followed by 13 units. With trigger s, the last digit equals s exactly when E has a nonzero coefficient in degree prime to three through 3766. |
+| Which formal parent lifts occur at depth 486? | [Realizability](realize/README.md) reproduces all 6,374 raw fibers as sets, starting with the responses through degree 164 after seven units. The largest contains eight jets of the first parent response through 414. |
+| What follows the last sparse comparison? | [Contact](contact11/README.md) extends the transfer from below $27D$ to below $30D$ on the stated unit histories. All 56 level-seven measurements agree, including signs. |
+
+[Lean](formal11/README.md) verifies the kernel and the precision
+exact sequence on polynomial representatives. At the first cutoff
+the formal equation allows ten free trits. The eight-jet maximum
+uses the additional history equations and finite seed calculation.
+All eight largest fibers span four affine dimensions over the
+three-element field. An affine space of that dimension would have
+81 points. This gap matters for [the proposed cohomology](cohomology/README.md).
+The kernel measures formal freedom. A separate test decides which
+points actually come from words.
+
 ## Cycle 10 · What does the discrepancy class detect?
 
 [Assessment and lifting complex](cohomology/README.md) · [Next questions](ROADMAP.md)
@@ -27,8 +50,8 @@ rule to depth 1458 fails on 50 unit words.
 
 The [next-scale comparison](beyond10/README.md) finds five offsets
 among the 56 silent level-seven ties. Five precursor tests agree
-with the proposed continuation of the transfer. The other 51
-contact orders remain unmeasured.
+with the proposed continuation of the transfer. The [cycle 11 sweep](contact11/README.md)
+completes the other 51 measurements.
 
 ## Cycle 9 · How much of the parent does a child encode?
 
