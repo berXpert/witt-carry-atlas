@@ -1,0 +1,9 @@
+fixed row at 131 prefixes 67584
+first noncube index, sentinel 273 [(242, 12408), (244, 6864), (245, 9233), (248, 7920), (250, 1591), (251, 1584), (253, 3168), (254, 792), (256, 789), (257, 3), (260, 8976), (262, 3960), (263, 2638), (266, 264), (268, 1), (269, 1057), (271, 1056), (272, 5276), (273, 4)]
+silent [(0, '122111111'), (0, '122111122'), (0, '122111211'), (0, '122111222')]
+all four first noncube indices verified at 277
+grandparent states 180 excluded [(1, 0, 2, 0, 0, 0), (1, 1, 1, 0, 0, 0), (1, 2, 0, 1, 1, 2), (2, 0, 1, 0, 0, 0), (2, 1, 0, 2, 2, 1), (2, 2, 2, 0, 0, 0)]
+exceptional (s,u,v,w,r,p) [(1, 2, 1, 0, 0, 0), (2, 1, 2, 0, 0, 0)]
+level 5 predicate counts matching / opposite 16 0 first failure None
+level 6 predicate counts matching / opposite 24 50 first failure 1111212111212
+next-level witness A has no noncube through 2274
