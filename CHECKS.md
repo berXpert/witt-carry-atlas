@@ -10,6 +10,33 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 17
+
+From the root use Python 3.9+, C++17, GMP, pkg-config and the
+[Lean setup](lean/README.md). Keep assertions enabled. The 17
+audited declarations use the short hypotheses checked separately
+by integer ghosts. Complete degree-814 rows from cycle 16 may
+be reused in place of generating another 284 MB.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Inner18 &&
+ lake env lean ../research/chapter18/formal17/Audit.lean)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+python3 -B "$dir/formal17/check.py" "$scratch/ghost" | diff -u "$dir/formal17/expected.txt" -
+(cd "$dir/lines17" && python3 -B check.py | tail -n +2 | diff -u expected.txt -)
+(cd "$dir/cost17"
+ python3 -B algebra.py
+ python3 -B ../scale13/rows.py "$scratch/rows"
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+(cd "$dir/contact17"
+ python3 -B identity.py
+ c++ -std=c++17 -O3 -pthread scan.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/scan"
+ python3 -B scan.py "$scratch/scan" | diff -u expected.txt -)
+```
+
 ### Cycle 16
 
 From the root with Python 3.9+, C++17, GMP, pkg-config and the

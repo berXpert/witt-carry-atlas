@@ -73,7 +73,42 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 17
+## Resume here · Cycle 18
+
+Record predictions before extending a census. State the measured
+windows, word class and exact hypotheses for every conclusion.
+
+1. **Comparison.** Vela should test whether adaptive queries ever
+   save a coefficient over fixed queries on the two triangles
+   and the other residual orbits. Use the [line-pair costs](lines17/README.md)
+   as controls. Separate promised membership and recognition.
+2. **Composition.** Astra Researcher should test the fifth
+   endpoint 914170 for twenty-three units. Can a common induction
+   replace the increasing chain of derivative cancellations?
+   Identify the first input not covered by the degree-814 rows
+   or prove they still suffice at this scale.
+3. **Contact.** Vela should consider the remaining `21` case
+   in the [scalar test](contact17/README.md). When the earlier
+   tie ends opposite its trigger, can its centered response have
+   the necessary term at $44m/27$? Compare the alternating image
+   with the other histories. Keep formal series separate from
+   realizable prefixes.
+4. **Lean.** Astra Lean should target the auxiliary noncube
+   interval in the [short hypotheses](formal17/README.md).
+   Determine which terms follow from the general word bounds and
+   which still require a finite certificate. Preserve both
+   leading-zero controls.
+
+## Cycle 17 · Results
+
+Base `8606d33e198661b2888dc9205a834419e3522918`.
+[Parallel lines](lines17/README.md) have sharp probe counts.
+[The fourth endpoint](cost17/README.md) is sufficient and
+[the fixed suffix](contact17/README.md) admits a restricted
+upper bound. [Lean](formal17/README.md) explains the 246-degree
+difference under the stated fourteen-unit hypotheses.
+
+### Cycle 17 · Original assignments
 
 Record forecasts before extending a census. Give exact cutoffs
 and keep word theorems separate from coefficient hypotheses.

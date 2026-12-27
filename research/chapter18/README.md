@@ -7,6 +7,30 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 17 · How digit recovery restricts contact
+
+**A digit that becomes visible early can prevent a contact record.**
+For a class of prefixes ending in `21`, improving the record
+would require a specific delay in the discrepancy of an earlier
+tie. [The digit decoder rules it out](contact17/README.md#a-restriction-from-the-digit-decoder)
+when that tie ends in its trigger at the listed lengths and
+along the stated extensions.
+
+The [fixed-suffix calculation](contact17/README.md) separates
+three corrections from one series. The insertion law holds for
+all silent prefixes with the specified orientation. Among 1,168
+silent inputs with 5 to 15 units and no initial zeros, 36 attain
+$1102/45927$ and none exceeds it. The upper bound persists after
+any number of block insertions. Other tails remain open.
+
+| Investigation | Result |
+|---|---|
+| [Fourth endpoint](cost17/README.md) | For ties after any initial zeros and 21 units, the trigger and discrepancy class through **304726** determine the last digit. Eight matching words need that degree. |
+| [Parallel lines](lines17/README.md) | Both components have exactly the same 27 parent jets. Resolving them takes E through 1244 and Y through 411. Three individual coefficients suffice with membership promised, four with membership testing. Both counts are optimal even adaptively. |
+| [Inner coefficient in Lean](formal17/README.md) | Short hypotheses at 14 units imply first noncube degrees 101578 and 101332 in the two final discrepancies. Integer ghosts check those hypotheses outside Lean. |
+
+[Next questions](ROADMAP.md#resume-here--cycle-18) · [Replay](../../CHECKS.md#cycle-17)
+
 ## Cycle 16 · One ratio at infinitely many scales
 
 **The measured contact ratio $1102/45927$ occurs infinitely often.**
