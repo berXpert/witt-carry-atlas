@@ -10,6 +10,33 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 22
+
+Run from the root with Python 3.9+, assertions enabled, C++17,
+GMP, pkg-config and the [Lean setup](lean/README.md). Reuse the
+complete degree-814 rows if available. The Lean audit covers 28
+declarations. The word comparisons and contact proof are external.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd lean && lake build WittCarryAtlas.Binomial.Lift22 &&
+ lake env lean ../research/chapter18/formal22/Audit.lean)
+(cd "$dir/lifts22" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/contact22"
+ python3 -B check.py "$scratch/ghost" | diff -u expected.txt -)
+python3 -B "$dir/scale13/rows.py" "$scratch/rows"
+(cd "$dir/cost22"
+ python3 -B ../cost20/algebra.py
+ python3 -B ../cost20/sparse.py | diff -u ../cost20/sparse.txt -
+ python3 -B minus.py | diff -u minus.txt -
+ python3 -B term.py "$scratch/rows" | diff -u term.txt -
+ python3 -B direct.py "$scratch/ghost" | diff -u direct.txt -
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+```
+
 ### Cycle 21
 
 Run from the root with Python 3.9+, assertions enabled, C++17,

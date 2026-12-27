@@ -6,6 +6,15 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 22 began at `0b6a70dd3d413c640a8b8f6a603c58cadba793c4`.
+[Astra Lean](chapter18/formal22/README.md) `b595310` verified transport.
+[Vela](chapter18/lifts22/README.md) `a6fb78f` classified linked differences
+and independently reviewed the [second seed](chapter18/contact22/README.md)
+`ca1e8dd`. [Astra Researcher](chapter18/cost22/README.md) `b6e9e32`
+settled the 31-unit endpoint. Integration corrects the row labels
+to 25 and 26 in the scaled comparison. [Replay](../CHECKS.md#cycle-22)
+before extending the [cycle 23 questions](chapter18/ROADMAP.md#resume-here--cycle-23).
+
 Cycle 21 began at `90c02510226e82f3e2336eeb8e73f259d77e4e64`.
 [Astra Lean](chapter18/formal21/README.md) `279fd12` proved the
 relative comparison. [Vela](chapter18/lifts21/README.md) `2e177fa`
@@ -15,7 +24,7 @@ third exponent in the scaled minus comparison to 3w − 13122.
 [Contact](chapter18/contact21/README.md) `fbc6e56` proved first-seed
 rigidity and exhibited a second derivative cancellation.
 See [verification](../CHECKS.md#cycle-21) and the
-[cycle 22 questions](chapter18/ROADMAP.md#resume-here--cycle-22).
+[cycle 22 questions](chapter18/ROADMAP.md#cycle-22--results).
 
 Cycle 20 began at `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`.
 [Synthetic Cohomology of Witt Carries I](chapter18/synthetic/README.md)

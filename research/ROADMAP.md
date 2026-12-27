@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 22](chapter18/README.md) verifies the fixed-width transport in Lean.
+The linked arithmetic obstruction lasts until the source kernel vanishes.
+The ninth endpoint is sharp and either distinguished seed forces the same
+block. [Cycle 23](chapter18/ROADMAP.md#resume-here--cycle-23) varies width,
+tests 33 units and changes the insertion cut.
+
 [Cycle 21](chapter18/README.md) proves the local relative comparison in
 Lean and separates formal transport from arithmetic realization.
 [Cycle 22](chapter18/ROADMAP.md) asks how the obstruction depends on
