@@ -23,7 +23,7 @@ $$
 Both congruences include degree $s$. For matching sign on the $8/7$
 ray the normalized excess is $J=\operatorname{ord}(V^7-U^8)$.
 The theorem `Windows.exceeds_iff` gives the exact test, including infinite
-excess. Put $F=z^{26}-y^8$ and $c_s=[t^s](x-z^3)$. Then
+excess. Put $F=z^{26}-y^8$ and $c_s=[t^s] (x-z^3)$. Then
 
 $$
 J>s\quad\Longleftrightarrow\quad

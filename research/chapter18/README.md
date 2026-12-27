@@ -7,6 +7,53 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 2 · Four shortest counterexamples
+
+**The bound $63J\le d$ fails for both signs at slope $8/7$.**
+Take `102110220011`. Its first orders are $(378,432)$. Strip the
+leading monomials to read
+
+$$
+A=t^{378}(1-t^8+O(t^9)),\qquad B=-t^{432}(1+O(t^9)).
+$$
+
+The powers $B^7$ and $A^8$ first meet at degree 3024.
+In $B^7+A^8$ that term cancels and the first survivor is
+$+t^{3032}$. So $J=8$ where the bound permits only 6.
+Changing the final 11 to 22 gives $B^7-A^8$ with first term
+$-t^{3032}$. The [full scan](screen/README.md) finds two more
+violations starting with 20122. All four have length twelve, and
+none of the 265,719 shorter nonempty words violates the bound.
+
+**Why scale six matters.** The earlier estimate concerns a specific
+double-zero entrance with $d=63s$. A cube can only contribute at
+multiples of three. At $s=6$ the coefficient at degree two in the
+preceding comparison can move to degree six and cancel the term
+that enforced the bound at scales prime to three. The
+[Lean criterion](formal2/README.md) characterizes this collision
+under explicit polynomial hypotheses. It also derives the leading
+term above from the displayed coefficients. The identification of
+those coefficients with the words is a separate finite check.
+
+**The improvement persists.** For $n\ge1$, choose the word
+$(10)^n21102200cc$ with final digits 11 or 22. The
+[research proof](entrance/README.md) gives, for the matching sign,
+
+$$
+(d,e,J)=2^n(189,216,4),\qquad J/d=4/189.
+$$
+
+Increasing $n$ keeps the ratio fixed. Each ordinary cycle 1 return
+halves it. Thus any uniform upper bound for $J/d$ on this ray must
+be at least $4/189$ for either sign. Whether a uniform bound exists
+remains open.
+
+The [fixed-pair audit](spectra/README.md) addresses a different
+quantifier. It checks arbitrary lengths at three fixed pairs.
+The twelve-digit scan checks arbitrary depths at bounded length.
+See the [replay instructions](../../CHECKS.md#chapter-18) and
+[cycle 3 questions](ROADMAP.md).
+
 ## Cycle 1 · What changed on the return?
 
 Start from `10220011`. A full return appends `011011`. Its first

@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.4 · ✅ Formal theorem under [explicit polynomial hypotheses](chapter18/formal2/README.md). Under the double-zero window assumptions, $J>s$ exactly when $3\mid s$ and the first coefficient of the comparison at $s/3$ matches the correction. A second theorem derives contact 3032 from the two scale-six windows.
+- C18.5 · 🔴 Refuted. The candidate $63J\le d$ at $8/7$ fails for either sign. 🟢 [Research proof](chapter18/entrance/README.md) gives $J/d=4/189$ for the doubling family. The earlier restricted estimate for $3\nmid s$ survives.
+- C18.6 · 🔵 [All-length finite audit](chapter18/spectra/README.md) at $(63s,72s)$ for $s=1,2,3$. Matching signs give $J=s$. 🟢 The [finite representative argument](chapter18/spectra/termination.md) treats each fixed positive pair separately.
+- C18.7 · 🔵 [Exhaustive search](chapter18/screen/README.md) through length twelve. Of 797,160 words, 112 reach the ray and four violate the candidate, all at length twelve.
+
 - C18.1 · 🟢 Research proof. The [monomial chart](chapter18/arcs/README.md) gives $J/g=bJ/d$ independently of the Bézout choice. Unrestricted formal arcs show the chart alone cannot bound this ratio.
 - C18.2 · 🟢 Research proof. The [unit-pair review](chapter18/returns/README.md) proves $J/d=1/(126\cdot2^m)$ and matching residual coefficient $c(-1)^m$ for the specified $8/7$ family. The [finite replay](../CHECKS.md#chapter-18) covers 22 frozen rows and two additional words.
 - C18.3 · ✅ Formal theorem. [Arc18](chapter18/formal/README.md) proves invariance of finite normalized contact under $t\mapsto t^k$ for positive $k$, with a separate zero-residual equivalence and a genuine seed specialization.

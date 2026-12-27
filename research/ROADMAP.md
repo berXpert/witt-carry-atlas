@@ -4,11 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 1](chapter18/README.md) isolates binomial contact in one
-coordinate and explains why inserting unit pairs in the reviewed
-family leaves $J/d$ unchanged. [Cycle 2](chapter18/ROADMAP.md)
-tests $63J\le d$ on the $8/7$ ray, starting with the previously
-excluded scales divisible by three.
+[Cycle 2](chapter18/README.md) refutes $63J\le d$ at $8/7$.
+The [doubling family](chapter18/entrance/README.md) and [four shortest
+violations](chapter18/screen/README.md) attain $J/d=4/189$.
+[Cycle 3](chapter18/ROADMAP.md) asks which coefficient could improve it.
 
 ## Chapter 17
 

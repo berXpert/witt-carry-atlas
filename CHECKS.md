@@ -10,6 +10,27 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 2
+
+Run from the root with assertions enabled, Python 3.9+, C++17,
+GMP development files and the [Lean setup](lean/README.md).
+
+```sh
+bash research/chapter18/screen/run.sh
+(cd lean && lake build WittCarryAtlas.Binomial.Bound18 && lake env lean ../research/chapter18/formal2/Audit.lean)
+```
+
+The [screen](research/chapter18/screen/README.md) checks all 797,160
+words through length twelve, then remeasures every hit. Allow a few
+minutes. See the [family replay](research/chapter18/entrance/README.md#replay)
+for the 48 scalar checks and 64 signed rows, and the
+[fixed-pair audit](research/chapter18/spectra/README.md) for graph
+reconstruction, reachability and all-length coverage. The six
+[Lean checks](research/chapter18/formal2/README.md) assume polynomial
+data. No word census is imported into Lean.
+
+### Cycle 1
+
 From the root with Python 3.9+, C++17 and GMP development files run
 
 ```sh
