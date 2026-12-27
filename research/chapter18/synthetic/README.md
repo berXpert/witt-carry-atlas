@@ -207,7 +207,25 @@ constraint. For example at $r\ge2$ adding $t^{L'+1}$ to an otherwise
 consistent target E changes its obstruction without changing the
 linear map. Even when classes agree, mapping solutions requires a
 choice of correction whose differential is the difference of the
-right sides. We have no canonical map of arithmetic parent sets.
+right sides. An isomorphism of the formal kernels alone cannot guarantee an
+affine map of arithmetic parent sets.
+
+**Cycle 21 counterexample.** Fix any of the [eight largest source
+fibers](../lifts21/README.md) at M = 243 with w = 30, r = 0.
+For the nonzero transition between ties append $(-s,-s)$.
+Put $u=g_{486}$. In parent coordinates the formal kernel map is
+$D\mapsto-u t^{810}D$. But the actual intermediate parent is
+$Y'=-sE-Y^3$ below 1225. At fixed E, appending therefore sends
+a difference D to $-D^3$. Only degree 408 can vary among the
+source coefficients reaching this window, so the image is a
+three-point line at 1224.
+
+Even if every thirteen-unit history with initial zeros and every
+common invertible substitution is admitted over the target key,
+equal parent coefficients at 1217 force equal coefficients at 1218.
+Formal transport of a difference nonzero at 408 violates this
+condition. Translation cannot fix a failure on differences.
+The relative obstruction comparison still applies to the equations.
 
 **A small example.** With $M=9,w=3$, the target interval begins at
 45, then 135 after one pair. At $r=1$ only the cube slot 45 is
@@ -235,6 +253,10 @@ At [27 units](../cost20/README.md) the sharp inclusive endpoint is
 **8227498**. In two exceptional prefixes the derivative products
 meet at offset 10942 and add. This comparison uses the actual
 coefficients beyond the sparse slots.
+
+At [29 units](../cost21/README.md) the sharp inclusive endpoint is
+**24682486**. Here the earlier gap test excludes both possible
+branches before the derivative products can meet.
 
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
@@ -285,13 +307,14 @@ it to the equal classes of 1 and 0. Sufficiency follows by closure
 of cubes under multiplication. In particular a naive product of
 classes does not supply a pairing. [Lean](../formal20/README.md)
 verifies this criterion, quotient maps and exact transport.
-The relative comparison and its lifting maps in §§3–4 are written
-proofs. [The earlier Lean exactness results](../formal11/README.md)
+[Relative21](../formal21/README.md) verifies the cokernel comparison
+in §3 at M = 243, w = 30, including all forgetting maps and formal
+solvability. The general proof and §4 remain written mathematics. [The earlier Lean exactness results](../formal11/README.md)
 work on representatives at the specified local window.
 
 [Alternating descent](../contact19/README.md) uses visibility to
-exclude certain contact improvements. The [single-seed tests](../contact20/README.md)
-examine a different restriction. Neither identifies normalized
+exclude certain contact improvements. The [single-seed theorem](../contact21/README.md)
+forces powers of a fixed block on one seed. Neither identifies normalized
 contact with the filtration of a natural class. That, an intrinsic
 pairing and a uniform criterion for arithmetic realization remain open.
 

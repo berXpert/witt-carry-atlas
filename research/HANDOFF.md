@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 21 began at `90c02510226e82f3e2336eeb8e73f259d77e4e64`.
+[Astra Lean](chapter18/formal21/README.md) `279fd12` proved the
+relative comparison. [Vela](chapter18/lifts21/README.md) `2e177fa`
+found the difference obstruction. [Astra Researcher](chapter18/cost21/README.md)
+`3713b9d` proved the eighth endpoint. The integration corrected the
+third exponent in the scaled minus comparison to 3w − 13122.
+[Contact](chapter18/contact21/README.md) `fbc6e56` proved first-seed
+rigidity and exhibited a second derivative cancellation.
+See [verification](../CHECKS.md#cycle-21) and the
+[cycle 22 questions](chapter18/ROADMAP.md#resume-here--cycle-22).
+
 Cycle 20 began at `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`.
 [Synthetic Cohomology of Witt Carries I](chapter18/synthetic/README.md)
 `ea82d81` compares the relative obstruction with the digit quotient.
@@ -19,7 +30,7 @@ the same base. Integration replays included the 403 initial-zero
 representatives, two direct ghost checks, both line reconstruction
 routes, formal basis checks, the block histogram and 22 axiom audits.
 See [verification](../CHECKS.md#cycle-20) and the
-[cycle 21 questions](chapter18/ROADMAP.md#resume-here--cycle-21).
+[cycle 21 questions](chapter18/ROADMAP.md#cycle-21--results).
 
 Cycle 19 began at `18cd603a6fc6574e07a67ec3fd57740aa375ed82`
 after [PR #36](chapter18/blocks/README.md) `ad4b7db` passed full

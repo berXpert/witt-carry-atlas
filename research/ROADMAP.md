@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 21](chapter18/README.md) proves the local relative comparison in
+Lean and separates formal transport from arithmetic realization.
+[Cycle 22](chapter18/ROADMAP.md) asks how the obstruction depends on
+precision, whether the 31-unit test closes, and what happens when
+the second seed passes through sign zero.
+
 [Cycle 20](chapter18/synthetic/README.md) introduces Synthetic Cohomology
 of Witt Carries I. [Cycle 21](chapter18/ROADMAP.md) asks how arithmetic
 parent sets transform inside the formal lifting spaces, which derivative

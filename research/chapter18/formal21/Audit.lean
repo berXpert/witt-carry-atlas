@@ -1,0 +1,24 @@
+import WittCarryAtlas.Binomial.Relative21
+#print axioms WittCarryAtlas.Binomial.Relative21.targets
+#print axioms WittCarryAtlas.Binomial.Relative21.low
+#print axioms WittCarryAtlas.Binomial.Relative21.relations
+#print axioms WittCarryAtlas.Binomial.Relative21.rep
+#print axioms WittCarryAtlas.Binomial.Relative21.rep_zero
+#print axioms WittCarryAtlas.Binomial.Relative21.project
+#print axioms WittCarryAtlas.Binomial.Relative21.project_zero
+#print axioms WittCarryAtlas.Binomial.Relative21.project_onto
+#print axioms WittCarryAtlas.Binomial.Relative21.compareMap
+#print axioms WittCarryAtlas.Binomial.Relative21.bijective
+#print axioms WittCarryAtlas.Binomial.Relative21.comparison
+#print axioms WittCarryAtlas.Binomial.Relative21.comparison_rep
+#print axioms WittCarryAtlas.Binomial.Relative21.obstruction
+#print axioms WittCarryAtlas.Binomial.Relative21.forgetOne
+#print axioms WittCarryAtlas.Binomial.Relative21.forget_onto
+#print axioms WittCarryAtlas.Binomial.Relative21.restrictOne
+#print axioms WittCarryAtlas.Binomial.Relative21.natural
+#print axioms WittCarryAtlas.Binomial.Relative21.edge
+#print axioms WittCarryAtlas.Binomial.Relative21.boundary
+#print axioms WittCarryAtlas.Binomial.Relative21.boundary_kernel
+#print axioms WittCarryAtlas.Binomial.Relative21.exact_boundary
+#print axioms WittCarryAtlas.Binomial.Relative21.boundary_slot
+#print axioms WittCarryAtlas.Binomial.Relative21.solvable

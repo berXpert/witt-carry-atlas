@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.102 · ✅ [Relative21](chapter18/formal21/README.md) identifies the formal cokernel with the relative quotient at all 31 local precisions, including compatibility with forgetting and the solvability test.
+- C18.103 · 🟢 [Arithmetic obstruction](chapter18/lifts21/README.md) rules out the formal linear part on all eight largest source fibers, even with the broader saturated target. Actual append acts by negative cubing on differences.
+- C18.104 · 🟢 [Eighth endpoint](chapter18/cost21/README.md) 24682486 is sharp for ties after any initial zeros and 29 units.
+- C18.105 · 🟢 [Single-seed rigidity](chapter18/contact21/README.md) at the first specified seed forces powers of 2211. The second seed has an all-length exclusion on the delayed branch.
+- C18.106 · 🔵 [Second derivative cancellation](chapter18/contact21/expected.txt) on the stated fifteen-unit example moves the divided hit from 407 to 506.
+
 - C18.96 · 🟢 [Relative comparison](chapter18/synthetic/README.md) identifies the formal lifting obstruction with a truncation kernel and transports the precision sequence between ties at fixed width.
 - C18.97 · ✅ [Cohom20](chapter18/formal20/README.md) verifies the quotient, exact shift and composition on paths. The two boundary corrections at degree 1458 are external calculations.
 - C18.98 · 🟢 [Linear recognition](chapter18/linear20/README.md) takes two readings on P and four fixed or three adaptive on either parallel-line pair, given the signature.

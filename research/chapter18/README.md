@@ -7,9 +7,27 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 21 · Which parent differences survive a carry?
+
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-21) · [Cycle 22 questions](ROADMAP.md#resume-here--cycle-22)
+
+The formal lifting equations are isomorphic under a nonzero pair
+map. On all eight largest depth-486 fibers, actual appending sends
+parent differences to a three-point line. Even allowing all target
+histories and common substitutions leaves formal images that cannot
+occur. [The obstruction](lifts21/README.md) is visible in just two
+target coefficients, at 1217 and 1218.
+
+| Question | Result |
+|---|---|
+| How much of the comparison is formalized? | [Lean](formal21/README.md) identifies the relative cokernel at all 31 local precisions and verifies the 30 forgetting squares. |
+| How far does the digit comparison extend? | [24682486](cost21/README.md) is sharp for ties at 29 units after any initial zeros. Exactly eight matching words need the last degree. |
+| Can one seed force the repeated block? | [Yes for the first prefix](contact21/README.md), at every length with the stated suffix. The second still allows a departure through sign zero. |
+| Does the next derivative test settle the strict bound? | [A second cancellation](contact21/README.md#the-next-derivative-test-also-cancels) moves one predicted hit from 407 to 506 after division. |
+
 ## Cycle 20 · Synthetic Cohomology of Witt Carries I
 
-[Read the first paper](synthetic/README.md) · [Lean statements](formal20/README.md) · [Replay](../../CHECKS.md#cycle-20) · [Cycle 21 questions](ROADMAP.md#resume-here--cycle-21)
+[Read the first paper](synthetic/README.md) · [Lean statements](formal20/README.md) · [Replay](../../CHECKS.md#cycle-20) · [Cycle 21 questions](ROADMAP.md#cycle-21--results)
 
 A child can expose a digit while leaving thousands of formal
 parents. The two questions use the same quotient by cubes at

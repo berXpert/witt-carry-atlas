@@ -1,6 +1,8 @@
 # Verification status
 
-**[Synthetic Cohomology I](../research/chapter18/formal20/README.md)** constructs the ternary quotient by cubes and proves exact transport, truncation, path composition and realization of the discrepancy law. The relative lifting comparison and two boundary calculations remain external to Lean.
+**[Relative comparison](../research/chapter18/formal21/README.md)** verifies the cokernel equivalence at depth 486 for all 31 local precisions, its compatibility with forgetting, the connecting map and the criterion for formal solvability. The arithmetic comparison on eight fibers remains external.
+
+**[Synthetic Cohomology I](../research/chapter18/formal20/README.md)** constructs the ternary quotient by cubes and proves exact transport, truncation, path composition and realization of the discrepancy law. The two boundary calculations remain external to Lean.
 
 **[Milestone 18.8](../research/chapter18/formal3/README.md)** proves the next coefficient criterion and the order 9098 under polynomial hypotheses. Word data, the [new family](../research/chapter18/collision/family.md) and the [earlier depth minimum](../research/chapter18/depth/README.md) are external to Lean.
 
