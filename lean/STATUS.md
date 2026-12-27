@@ -1,5 +1,7 @@
 # Verification status
 
+**[Synthetic Cohomology I](../research/chapter18/formal20/README.md)** constructs the ternary quotient by cubes and proves exact transport, truncation, path composition and realization of the discrepancy law. The relative lifting comparison and two boundary calculations remain external to Lean.
+
 **[Milestone 18.8](../research/chapter18/formal3/README.md)** proves the next coefficient criterion and the order 9098 under polynomial hypotheses. Word data, the [new family](../research/chapter18/collision/family.md) and the [earlier depth minimum](../research/chapter18/depth/README.md) are external to Lean.
 
 **[Milestone 18.4](../research/chapter18/formal2/README.md)** proves the conditional collision test, the restricted bound and the scale-six residual calculation. The [word-to-coefficient checks](../research/chapter18/screen/README.md) and the general [doubling construction](../research/chapter18/entrance/README.md) are external to Lean.

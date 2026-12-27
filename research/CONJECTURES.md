@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.96 · 🟢 [Relative comparison](chapter18/synthetic/README.md) identifies the formal lifting obstruction with a truncation kernel and transports the precision sequence between ties at fixed width.
+- C18.97 · ✅ [Cohom20](chapter18/formal20/README.md) verifies the quotient, exact shift and composition on paths. The two boundary corrections at degree 1458 are external calculations.
+- C18.98 · 🟢 [Linear recognition](chapter18/linear20/README.md) takes two readings on P and four fixed or three adaptive on either parallel-line pair, given the signature.
+- C18.99 · 🔵 [Single-seed insertions](chapter18/contact20/README.md) through ten pairs have ten matches, all powers of 2211, under the fixed suffix and the stated response laws.
+- C18.100 · 🟢 [Derivative reduction](chapter18/contact20/README.md#a-direct-reduction-of-the-strict-derivative-estimate) leaves one possible leading cancellation under the preceding strict bounds.
+
+- C18.101 · 🟢 [Seventh endpoint](chapter18/cost20/README.md) 8227498 is sharp for ties after arbitrary initial zeros and 27 units. Sufficiency for 29 units remains open.
+
 - C18.90 · 🟢 [Two-seed rigidity](chapter18/blocks/README.md) forces a common matching block to be a power of `2211` in the stated orientation.
 - C18.91 · 🟣 [Block census](chapter18/blocks/README.md) replayed through level 14. Level 11 agreed with the earlier 10,108 rows and levels 12–13 with the 1,044 fixed-suffix rows.
 - C18.92 · 🟢 [Two linear forms](chapter18/linear19/README.md) are necessary and sufficient on T, with or without promised membership, under the stated orbit classification.
