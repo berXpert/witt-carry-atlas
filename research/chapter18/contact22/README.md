@@ -11,8 +11,8 @@ insertion to be a power of `2211`. These powers give equality.
 Thus either seed suffices separately, at every length.
 
 The eight [five-pair counterexamples](../contact21/expected.txt)
-still pass sparse silence. We use a positive coefficient, sometimes
-beyond the short projection of the forecast. This is a research
+still pass sparse silence. We allow a longer window than the forecast
+and do not claim that the extra precision is necessary. This is a research
 argument under the chapter's response windows. It says nothing
 about unrestricted cuts, seeds or suffixes.
 
@@ -161,6 +161,10 @@ $$
  DY/(n^2DA)=-H^3(b_*-A)+O(n).
 $$
 The derivative error for Y before division is $O(n^4)$.
+Even at input scale 81 the [uniform auxiliary estimate](../delay15/README.md)
+at scale $2h$ has only cubes and 27th powers below $20h$.
+Their derivatives vanish. Stripping $12h$ leaves order at least
+$8h$, and division by $n^2 DA$ leaves at least $3h-1\ge 2h$.
 Substitute $A'=-X,B'=-Y,F'=-F^3+nA^3FB+O(n^2)$,
 $b_*-A=(K-A^3)/(A^2-F)$. Modulo n this gives
 $$

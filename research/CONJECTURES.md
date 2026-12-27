@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.107 · ✅ [Lift22](chapter18/formal22/README.md) transports the formal precision sequence from M = 243 to 729 at width 30. The induced relative map is bijective for a nonzero multiplier and zero otherwise.
+- C18.108 · 🟢 [Linked differences](chapter18/lifts22/README.md) disagree with formal transport for every surviving nonzero difference on the eight specified keys. The source kernel first vanishes at r = 28.
+- C18.109 · 🟢 [Ninth endpoint](chapter18/cost22/README.md) 74047450 is sharp for ties after arbitrary initial zeros and 31 units.
+- C18.110 · 🟢 [Second seed](chapter18/contact22/README.md) forces powers of 2211 in normalized digits for every aligned insertion length at the specified cut and suffix.
+
 - C18.102 · ✅ [Relative21](chapter18/formal21/README.md) identifies the formal cokernel with the relative quotient at all 31 local precisions, including compatibility with forgetting and the solvability test.
 - C18.103 · 🟢 [Arithmetic obstruction](chapter18/lifts21/README.md) rules out the formal linear part on all eight largest source fibers, even with the broader saturated target. Actual append acts by negative cubing on differences.
 - C18.104 · 🟢 [Eighth endpoint](chapter18/cost21/README.md) 24682486 is sharp for ties after any initial zeros and 29 units.

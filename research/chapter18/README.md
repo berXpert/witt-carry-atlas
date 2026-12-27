@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 22 · When does the arithmetic obstruction disappear?
+
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-22) · [Cycle 23 questions](ROADMAP.md#resume-here--cycle-23)
+
+At width 30 the formal transport is an isomorphism for a nonzero
+multiplier. On the [eight linked word families](lifts22/README.md)
+it misses every nonzero parent difference that survives observation.
+The two rules agree on each refined fiber only once there are no
+differences left to compare.
+
+| Question | Result |
+|---|---|
+| What changes with precision? | Actual append becomes constant inside each refined fiber at r = 10. A degree-414 difference persists through r = 27. |
+| What is formalized? | [Lift22](formal22/README.md) verifies the map from 243 to 729 at all 31 precisions, including the 30 forgetting steps. |
+| How much precision recovers the last digit? | [74047450 inclusive](cost22/README.md) for ties after arbitrary initial zeros and 31 units. Eight matching words attain it for each initial zero count. |
+| Can either seed improve the record? | [The second seed](contact22/README.md) now also forces powers of 2211 in normalized digits at the fixed cut and suffix. They give equality. |
+
 ## Cycle 21 · Which parent differences survive a carry?
 
-[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-21) · [Cycle 22 questions](ROADMAP.md#resume-here--cycle-22)
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-21) · [Cycle 22 questions](ROADMAP.md#cycle-22--results)
 
 The formal lifting equations are isomorphic under a nonzero pair
 map. On all eight largest depth-486 fibers, actual appending sends

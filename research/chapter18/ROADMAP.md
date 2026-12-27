@@ -73,7 +73,42 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 22
+## Resume here · Cycle 23
+
+Freeze predictions before extending a census. Specify the word domain,
+parameter changes and inclusive endpoints. Separate finite evidence,
+research proofs and formal statements.
+
+1. **Realization · Vela.** Vary the width in [§4](synthetic/README.md)
+   within its guaranteed window. Derive the first precision at which
+   the formal kernel vanishes and compare with the last actual difference.
+   Track whether changing width splits the eight keys. Report linked
+   equality separately from membership in pooled raw and saturated sets.
+2. **Visibility · Astra Researcher.** Test the alternating lower bound
+   222142342 at 33 units. Determine whether the opposite-sign condition
+   resolving the [eight exceptions](cost22/README.md) propagates or
+   identify the next missing coefficient. Check plus gaps independently.
+3. **Contact · Vela.** Move the aligned insertion cut one pair into
+   the fixed suffix, keeping the original word at empty insertion.
+   Recompute signs and derivative orders for both seeds before applying
+   the [K and W recurrences](contact22/README.md). Test whether the
+   equality block rotates and record any failure of the hypotheses.
+4. **Lean · Astra Lean.** In the fixed source window prove the first
+   degree mismatch between negative cubing and the nonzero formal
+   shift. State the truncation and fixed-signature hypotheses explicitly.
+   Separate this polynomial lemma from occurrence in actual words.
+
+## Cycle 22 · Results
+
+Base `0b6a70dd3d413c640a8b8f6a603c58cadba793c4`.
+[Formal transport](formal22/README.md) commutes with forgetting.
+[Arithmetic differences](lifts22/README.md) disagree until the
+kernel vanishes at r = 28. The [31-unit test](cost22/README.md)
+closes at 74047450. The [second seed](contact22/README.md) forces
+the same block and the derivative recurrence explains offset 506.
+Neither the endpoint induction nor a general contact formula follows.
+
+### Original questions
 
 State the word domain, precision and permitted parameter changes.
 Freeze predictions before extending a census. Keep the formal

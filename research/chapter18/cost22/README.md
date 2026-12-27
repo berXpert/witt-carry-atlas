@@ -71,11 +71,11 @@ Upper bounds from earlier endpoints grow by at most the
 scale factor. The differential lower bounds of the form
 $k3^j-1$ grow by at least that factor.
 
-* At $\rho=0$ compare $1062882+h(D_{27})+3l$ with a
-  lower bound $\min(2125764+3l+h(D_{27}),4251528)$
-  on the other product. Here $D_{27}$ denotes the first
-  normalized response at row 27 and l the delay at 28.
-  Since $h(D_{27})\le787324$ only $l\ge682344$
+* At $\rho=0$ compare $1062882+h(D_{25})+3l$ with a
+  lower bound $\min(2125764+3l+h(D_{25}),4251528)$
+  on the other product. Here $D_{25}$ denotes the first
+  normalized response at row 25 and l the delay at 26.
+  Since $h(D_{25})\le787324$ only $l\ge682344$
   needs testing. At $k=-1$ use $354294+262444$.
   The three exclusions at $k=1$ outside the alternating
   image use $3(87484-59049)<118098$,
@@ -85,17 +85,17 @@ $k3^j-1$ grow by at least that factor.
   below 682344 by the [reverse rule](../delay15/README.md#when-does-the-delay-propagate).
   The two previous offsets 236197 give
   $24\cdot118098+1=2834353$ in absolute degree,
-  hence $l=h(D_{27})=708589$. The result is
+  hence $l=h(D_{25})=708589$. The result is
   $1062882+4\cdot708589=3897238$.
 * Otherwise take $\rho=1$. For $q=-1$ the answer is
-  $2125764+h(D_{27})$. For $q=1$ division by $M^2$
+  $2125764+h(D_{25})$. For $q=1$ division by $M^2$
   leaves 1771474. At $i=-1$ compare
   $9w-1062882+354294+h(x)$ and $708588+3w+h(x)$.
   The preceding delay $w\le236197$ excludes 236196.
   The earlier hit is by 1679623. The auxiliary estimate
   uses $2125764+1679623<729\cdot5227$ and the mixed
   derivative starts at least at $1417176+118098+177146$.
-* At $i=1$ the same leading tests end at $h(D_{27})$
+* At $i=1$ the same leading tests end at $h(D_{25})$
   or $708588+h(x)$. Only $k=-1$ remains after dividing
   by $N^2$, with budget 1062886.
 
@@ -288,7 +288,7 @@ The coefficients through 2592 vanish off multiples
 of three. At $3k$ for $0\le k\le864$ they are
 $$
  \lambda W_{1458+k}
- +[3\mid k](W+P^2)_{1458+k/3}
+ +[3\mid k] (W+P^2)_{1458+k/3}
  +[k=0]\lambda(q-p).
 $$
 This uses the first positive gap of at least 1458
@@ -296,7 +296,7 @@ in P,W. To compute it from row 13, let
 $I=D-iC^2$, $G=iC^4-hI^2$ as in the ledger.
 Before orientation, for $0\le k\le864$ use
 $$
- (P^2)_{1458+k}=[3\mid k](C^2)_{486+k/3}-C_0G_k,
+ (P^2)_{1458+k}=[3\mid k] (C^2)_{486+k/3}-C_0G_k,
  \qquad Q_{1458+k}=[3\mid k]I_{486+k/3}.
 $$
 Then subtract $pP^2$ from Q and normalize signs to

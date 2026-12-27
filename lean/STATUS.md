@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift22](../research/chapter18/formal22/README.md)** verifies transport from M = 243 to 729 at width 30. It covers the differential square, relative maps, forgetting, connecting maps and formal solvability for transported data. Arithmetic realization remains external.
+
 **[Relative comparison](../research/chapter18/formal21/README.md)** verifies the cokernel equivalence at depth 486 for all 31 local precisions, its compatibility with forgetting, the connecting map and the criterion for formal solvability. The arithmetic comparison on eight fibers remains external.
 
 **[Synthetic Cohomology I](../research/chapter18/formal20/README.md)** constructs the ternary quotient by cubes and proves exact transport, truncation, path composition and realization of the discrepancy law. The two boundary calculations remain external to Lean.

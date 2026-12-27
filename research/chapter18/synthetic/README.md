@@ -235,6 +235,13 @@ $x=\beta=1,a=-1$, the target sign is $-1$. Taking $b=-1$ gives
 $\lambda=1$, while $b=1$ gives zero. The obstruction space at
 the target has dimension one in **both** cases.
 
+**Precision refinement.** In the [same eight keys](../lifts22/README.md)
+a difference starting at degree 405 + j disappears when r reaches
+3j + 1. Actual append is constant within each refined fiber from
+r = 10, while the formal shift still detects degree 414 through
+r = 27. At r = 28 the source kernel vanishes. Agreement then gives
+no evidence for realization of a nonzero formal direction.
+
 ## 5. What actual words add
 
 **Digit comparison.** For ties after arbitrary initial zeros and the
@@ -257,6 +264,10 @@ coefficients beyond the sparse slots.
 At [29 units](../cost21/README.md) the sharp inclusive endpoint is
 **24682486**. Here the earlier gap test excludes both possible
 branches before the derivative products can meet.
+
+At [31 units](../cost22/README.md) the sharp inclusive endpoint is
+**74047450**. In all eight exceptional minus cases the second
+derivative product contributes first, at offset 10994 or 11474.
 
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
@@ -309,12 +320,14 @@ classes does not supply a pairing. [Lean](../formal20/README.md)
 verifies this criterion, quotient maps and exact transport.
 [Relative21](../formal21/README.md) verifies the cokernel comparison
 in §3 at M = 243, w = 30, including all forgetting maps and formal
-solvability. The general proof and §4 remain written mathematics. [The earlier Lean exactness results](../formal11/README.md)
+solvability. [Lift22](../formal22/README.md) verifies §4 from M = 243 to 729 at
+width 30. The general proofs remain written mathematics. [The earlier Lean exactness results](../formal11/README.md)
 work on representatives at the specified local window.
 
 [Alternating descent](../contact19/README.md) uses visibility to
 exclude certain contact improvements. The [single-seed theorem](../contact21/README.md)
-forces powers of a fixed block on one seed. Neither identifies normalized
+and its [extension](../contact22/README.md) force the same block at either
+specified seed. Neither approach identifies normalized
 contact with the filtration of a natural class. That, an intrinsic
 pairing and a uniform criterion for arithmetic realization remain open.
 
