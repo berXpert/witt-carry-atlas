@@ -1,0 +1,2 @@
+scale 12 K 243 live 377 nodes 680 calls 1565 probes 1188
+boundary depths 576 608

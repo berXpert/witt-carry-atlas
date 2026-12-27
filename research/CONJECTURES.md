@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.20 · 🔴 The bound $5103J\le121d$ fails at either sign. [Direct calculation](chapter18/direct/README.md) gives $365/15309$. The [precursor](chapter18/record/README.md) agrees, using the same integer ghost engine. No uniform upper bound follows.
+- C18.21 · ✅ [Two-unit theorem](chapter18/formal6/README.md). The polynomial estimates determine the five-term comparison below $45D$. Under the transfer hypotheses this tests the previous threshold. The exact new contact lies outside that interval.
+- C18.22 · 🟢 [All-length measurement comparison](chapter18/clipped/windows.md) using the archived graph. At $(54,108)$ four oriented coefficients predict signed directed contact. Adding the trigger determines the last digit. This information is invariant under invertible reparametrization. The fixed-subset minimum concerns vertex 397 and the specified window.
+- C18.23 · 🟢 [Directed spectra](chapter18/clipped/README.md) at the listed scales use finite backward precision calculations. The overflow symbol does not certify the tie.
+- C18.24 · 🟢 [Scale-twelve reductions](chapter18/twelve/README.md) exclude strict and boundary histories. The unit and vertex 917 questions remain open. The full exceptional traversal aborted. The minimum interval in C18.19 remains unchanged.
+
 - C18.16 · 🟠 [Five-term comparison](chapter18/nine/README.md) under the directed hypotheses. 🔵 The 1,532 tested choices include 99 record ties and no improvement.
 - C18.17 · 🟢 [All-length directed spectra](chapter18/paths/README.md) using finite calculations. The maximum matching excess at initial depths 54 and 162 is 240 and 726 respectively, restricted to the stated ties and suffix. The calculation uses the archived graph.
 - C18.18 · ✅ [Formal transfer](chapter18/formal5/README.md). Under the given windows, the initial comparison determines every excess below $27D$, including the strict record test and the two observed orders.

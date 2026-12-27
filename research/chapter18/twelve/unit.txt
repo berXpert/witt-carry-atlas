@@ -1,0 +1,2 @@
+scale 12 K 288 live 421 nodes 968 calls 1929 probes 2327
+clipped depths 192 256 260 264 272 274 276 280 282 284 285

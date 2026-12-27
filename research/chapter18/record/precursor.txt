@@ -1,0 +1,3 @@
+precursor 170586 1 157464 1
+read through 35721
+J and normalized leading (19710, 1)

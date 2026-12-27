@@ -4,10 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 5](chapter18/README.md) determines [two directed spectra](chapter18/paths/README.md)
-and explains why the strongest witness attains $121/5103$.
-[Resume at cycle 6](chapter18/ROADMAP.md) with the record ties
-and the [remaining depth cases](chapter18/six/README.md).
+[Cycle 6](chapter18/README.md) raises the measured ratio to
+$365/15309$ and recovers a digit from four readings and a sign.
+Read the [assessment](chapter18/assessment.md) and
+[resume at cycle 7](chapter18/ROADMAP.md).
 
 ## Chapter 17
 

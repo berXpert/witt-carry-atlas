@@ -7,6 +7,41 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 6 · What survives normalization?
+
+[Assessment against the original three questions](assessment.md) · [Next experiments](ROADMAP.md)
+
+**At slope $8/7$, both signs beat $121/5103$.** Start with
+`1212121211111220211022` and append 0011 or 0022. The orders are
+$(826686,944784)$ and the first nonzero terms are
+
+| Ending | Matching residual | First term |
+|---|---|---|
+| 0011 | $B^7+A^8$ | $-t^{6633198}$ |
+| 0022 | $B^7-A^8$ | $+t^{6633198}$ |
+
+The [direct word checks](direct/README.md) give $J=19710$.
+Thus $J/d=365/15309$, up from $363/15309$. In the
+[search from the 99 equalities](record/README.md) one further
+unit pair produced the improvement. The [Lean five-term test](formal6/README.md)
+under polynomial hypotheses reaches the old threshold at 19602.
+Vanishing through the available interval gives $J\ge19683$.
+The exact excess is 27 higher. No uniform bound follows.
+
+**The sign that orientation removes can carry a digit.** For every
+starting word T of orders $(54,108)$, let s be the leading sign of B,
+$g=s(A+B)$ and $E=sB-A^2$. The four coefficients
+$(g_{54},g_{72},g_{78},E_{126})$ determine the signed contact of the
+specified [directed continuation](clipped/windows.md#removing-the-vertex-assumption).
+All 24 classes contain both last digits. Restoring s recovers the
+last digit of T, even after an invertible change of parameter.
+The [larger depth study](clipped/README.md) determines more directed
+spectra when the graph has lost the exact second order.
+
+The [scale-twelve review](twelve/README.md) removes the strict
+and boundary cases for the earlier inequality $189J>4d$.
+The minimum still lies between 756 and 1134.
+
 ## Cycle 5 · When the fifth term cancels
 
 **The strongest measured ratio remains $121/5103$.** The new
