@@ -1,0 +1,3 @@
+6 Counter({'constant': 27724, 'T': 1742, ('delayed', 729): 1508, ('D', 1): 1472, 'opposite': 258, 'J': 32, ('delayed', 720): 32}) None
+7 Counter({'constant': 113064, 'T': 7352, ('D', 1): 4602, ('delayed', 729): 4484, 'opposite': 1090, ('delayed', 720): 240, 'J': 236, ('D', 0): 4}) None
+8 Counter({'constant': 455774, 'T': 32880, ('delayed', 729): 14224, ('D', 1): 13892, 'opposite': 4742, 'J': 1440, ('delayed', 720): 1144, ('delayed', 726): 144, ('D', 0): 40, ('D', 2): 8}) 1211111222112211222
