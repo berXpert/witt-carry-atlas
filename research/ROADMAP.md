@@ -4,6 +4,11 @@
 
 ## Chapter 18
 
+[Cycle 11](chapter18/README.md) gives a composition law with leading
+coefficients, an exact reconstruction of the raw parent fibers and
+a longer window for normalized contact. [Cycle 12](chapter18/ROADMAP.md)
+asks how much of these calculations survives at the next scale.
+
 [Cycle 10](chapter18/README.md) closes the fixed cost at 19 and
 finds the first missing parent coefficient. The [assessment](chapter18/cohomology/README.md)
 proposes a local lifting complex. [Cycle 11](chapter18/ROADMAP.md)
