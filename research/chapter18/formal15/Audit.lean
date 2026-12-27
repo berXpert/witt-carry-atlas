@@ -1,0 +1,21 @@
+import WittCarryAtlas.Binomial.List18
+#print axioms WittCarryAtlas.Binomial.List18.run_cons
+#print axioms WittCarryAtlas.Binomial.List18.trit_cons
+#print axioms WittCarryAtlas.Binomial.List18.gain_formula
+#print axioms WittCarryAtlas.Binomial.List18.gain_cons
+#print axioms WittCarryAtlas.Binomial.List18.precision
+#print axioms WittCarryAtlas.Binomial.List18.regenerate
+#print axioms WittCarryAtlas.Binomial.List18.transport
+#print axioms WittCarryAtlas.Binomial.List18.factor_zero
+#print axioms WittCarryAtlas.Binomial.List18.criterion
+#print axioms WittCarryAtlas.Binomial.List18.read_shift
+#print axioms WittCarryAtlas.Binomial.List18.reflect_zero
+#print axioms WittCarryAtlas.Binomial.List18.vanishes
+#print axioms WittCarryAtlas.Binomial.List18.first_visible
+#print axioms WittCarryAtlas.Binomial.List18.run_append
+#print axioms WittCarryAtlas.Binomial.List18.trit_append
+#print axioms WittCarryAtlas.Binomial.List18.restart
+#print axioms WittCarryAtlas.Binomial.List18.restart_precision
+#print axioms WittCarryAtlas.Binomial.List18.word_start
+#print axioms WittCarryAtlas.Binomial.List18.word_transport
+#print axioms WittCarryAtlas.Binomial.List18.word_vanishes
