@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 5 began at `ae86302543d980a95cfce6f4533d59d9aa9d82b0`.
+[Astra Researcher](chapter18/nine/README.md) `ead6de8` identifies
+the fifth term. [Astra Lean](chapter18/formal5/README.md) `caee916`
+proves the conditional transfer through both witness orders.
+The [directed spectra](chapter18/paths/README.md) `8c709d1` resolve
+two starting pairs at arbitrary lengths. [Vela](chapter18/six/README.md)
+`b2da170` raises the lower endpoint for the earlier minimum to 756.
+Resume at [cycle 6](chapter18/ROADMAP.md) with the 99 record ties
+and the exceptional depth 96 alongside safe scale 12.
+See [checks](../CHECKS.md#chapter-18).
+
 Cycle 4 began at `a875d05c47a8bc3bba4d6ae5f39afe0885dc42a8`.
 [Astra Researcher](chapter18/next/README.md) `e1b522e` found nine
 ties beating $567J\le13d$ for both endings. [Lean](chapter18/formal4/README.md)

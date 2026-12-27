@@ -4,10 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 4](chapter18/README.md) raises the measured $J/d$ at $8/7$
-to $121/5103$ for both signs. The [two paths](chapter18/comparison/README.md)
-explain why one shortest representative can miss a larger contact.
-[Resume at cycle 5](chapter18/ROADMAP.md) with the nine surviving ties.
+[Cycle 5](chapter18/README.md) determines [two directed spectra](chapter18/paths/README.md)
+and explains why the strongest witness attains $121/5103$.
+[Resume at cycle 6](chapter18/ROADMAP.md) with the record ties
+and the [remaining depth cases](chapter18/six/README.md).
 
 ## Chapter 17
 

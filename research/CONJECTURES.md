@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.16 · 🟠 [Five-term comparison](chapter18/nine/README.md) under the directed hypotheses. 🔵 The 1,532 tested choices include 99 record ties and no improvement.
+- C18.17 · 🟢 [All-length directed spectra](chapter18/paths/README.md) using finite calculations. The maximum matching excess at initial depths 54 and 162 is 240 and 726 respectively, restricted to the stated ties and suffix. The calculation uses the archived graph.
+- C18.18 · ✅ [Formal transfer](chapter18/formal5/README.md). Under the given windows, the initial comparison determines every excess below $27D$, including the strict record test and the two observed orders.
+
+- C18.19 · 🟢 [Minimum-depth progress](chapter18/six/README.md). For either sign the minimum depth with $189J>4d$ is between 756 and 1134 inclusive. This improves the interval in C18.15. The proof relies on the archived graph and finite traversals.
+
 - C18.12 · 🔴 Refuted. The [18 signed witnesses](chapter18/next/expected.txt) beat $567J\le13d$. The largest measured $J/d$ is $121/5103$. 🟠 The [tie test](chapter18/next/README.md) assumes a safe directed entrance.
 - C18.13 · ✅ [Formal theorem](chapter18/formal4/README.md). Under the scaled polynomial windows and $J>24D$, passing $26D$ is equivalent to vanishing of every indicated coefficient. The first failure gives the exact order and coefficient.
 - C18.14 · 🔵 [Directed comparison](chapter18/comparison/README.md). Of 298 representatives, 21 pass the first discrepancy test and 19 attain equality. Two paths to vertex 397 give different excesses. The separate Python ghost replay confirms both $J=240$ words and the precursor comparison at 726.

@@ -1,13 +1,13 @@
 # Scale six and the next three unresolved scales
 
 Vela · base `ae86302543d980a95cfce6f4533d59d9aa9d82b0` · [Prediction](prediction.md) at `1f42089` ·
-[Previous exclusions](../minimum/README.md) · [Question](../ROADMAP.md#resume-here--cycle-5)
+[Previous exclusions](../minimum/README.md) · [Question](../ROADMAP.md#cycle-5--results)
 
 **Research proof with finite calculations.** No ternary word at
 $(378,432)$ has $J>8$ for either sign. In fact neither of the two
 remaining histories can attain that pair at all. Only the previously
 [reviewed double-zero history](../prefix/README.md#coverage-over-arbitrary-lengths-within-the-entrance)
-remains, giving matching $J\in\{6,8\}$ at every word length.
+remains, giving matching $J\in\{6,8\}$ over unrestricted word lengths.
 
 Scales 8, 9 and 10 also give no violation. The [prior safety and
 entrance analysis](../minimum/README.md) excludes the other smaller
@@ -97,6 +97,14 @@ tested 2,420,512 digit completions of the retained records. At depth
 The [boundary-only output](boundary.txt) is the first three lines of
 the combined run. Printed depth $N+1$ is an overflow marker.
 
+[Six explicit words](witnesses.py) reproduce the twelve signed
+rows at scale nine. For example `101012221112` begins the last
+two units at $(144,216)$ and ends at $(567,648)$ with signs
+$(1,-1)$. Its matching residual $B^7+A^8$ starts at $-t^{4539}$.
+This check evaluates integer ghosts directly through 651, including
+relative degree three. It verifies attainment independently of the
+traversal. Coverage uses the preceding argument.
+
 ## The scale-eight rise
 
 The only additional class in the [earlier screen](../minimum/classes.txt)
@@ -120,6 +128,7 @@ This suffices for $X=A(r)+B(r)$ and the displayed powers.
 Run from this directory with Python 3.9+, C++17 and assertions enabled.
 
 ~~~sh
+python3 -B witnesses.py
 ulimit -s 65520
 python3 -B check.py 6 | diff -u expected.txt -
 python3 -B check.py 8 | diff -u eight.txt -

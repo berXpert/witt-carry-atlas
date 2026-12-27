@@ -7,6 +7,41 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 5 · When the fifth term cancels
+
+**The strongest measured ratio remains $121/5103$.** The new
+[all-length comparison](paths/README.md) proves that this is the
+maximum for the directed suffix from ties of orders $(162,324)$.
+The same comparison at $(54,108)$ stops at $40/1701$. The general
+question $5103J>121d$ remains open.
+
+| Initial tie orders | Possible matching J with the directed suffix | Maximum J/d |
+|---|---|---|
+| (54,108) | 216, 234, 240 | 40/1701 |
+| (162,324) | 648, 702, 720, 726 | 121/5103 |
+
+**Why one of the nine examples goes further.** At $D=27$, the
+first four terms of the [earlier comparison](nine/README.md)
+contribute $-1$ at degree 1206. The fifth contributes $+1$.
+After cancellation the first survivor is at 1212, giving
+$J=1212-486=726$. In the other eight, the contributions reinforce
+at the corresponding degree. A directed extension tested 1,532
+choices and found 99 ties with the record and no improvement.
+
+**How much of the starting tie matters?** At vertex 397, measuring
+$g$ through 72 and $E$ through 132 suffices for every length.
+Reading $g$ through 78 lets us stop at 126 for $E$.
+[These two choices](paths/README.md) are minimal among the tested
+consecutive windows. [Lean](formal5/README.md) proves the transfer
+under explicit polynomial hypotheses. Coverage of paths and the
+input windows are separate research arguments.
+
+**The earlier minimum.** For either sign, the first depth violating
+$189J\le4d$ now lies in $[756,1134]$. The [new exclusions](six/README.md)
+cover scales 6, 8, 9 and 10. At scale 9 the unit case can reach
+$(567,648)$, but its matching excess is always 3. At depth 756 the
+prior safety proof stops, so exceptional histories must also be checked.
+
 ## Cycle 4 · Two paths to the same orders
 
 **The bound $567J\le13d$ fails for both signs.** The strongest
