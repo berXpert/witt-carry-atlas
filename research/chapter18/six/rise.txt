@@ -1,0 +1,7 @@
+scale 8 K 262 live 320 nodes 712 calls 1476 probes 1465
+rise records 6
+lambda J
+-1 0
+-1 1
+1 0
+1 1
