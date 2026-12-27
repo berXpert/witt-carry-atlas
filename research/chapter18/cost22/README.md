@@ -118,8 +118,10 @@ $w=\operatorname{ord}Y\ge19440$. In its labels 720
 stands for 6480 and 729 indicates silence through
 the six tested slots. The [81st-power comparison](../cost20/algebra.py)
 through 46062 now compares $81w-1574640$,
-$27w-511758$ and $3w-13122$ with $13122+w$.
-At 19683 the first three sum to $\lambda$.
+$27w-511758$ and $3w-39366$ with $13122+w$.
+At $w=19683$ the first three orders all equal 19683.
+Dividing their leading sum by the leading trit of Y gives
+$\lambda-1+1=\lambda$.
 The excluded tie is 26244.
 
 ### One more slot
