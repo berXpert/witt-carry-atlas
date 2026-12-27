@@ -73,7 +73,34 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 10
+## Resume here · Cycle 11
+
+Use the [post-cycle assessment](cohomology/README.md) as a starting
+point. Freeze predictions before testing new word families.
+
+1. **Composition.** Determine what data must accompany the discrepancy
+   class to predict its image after a genuine unit pair. Check two
+   successive pairs and explain the failures at depth 1458. Simple
+   cubic substitution kills the whole class.
+2. **Realizability.** Use the next ghost equation to reduce the formal
+   freedom in the lifting complex. Explain at least one impossible
+   extension and test on the [parent fibers](lift10/expected.txt).
+3. **Contact.** Derive a transfer beyond the last comparison slot or
+   find a counterexample. Test the 51 remaining level-seven words by
+   an independent contact calculation.
+4. **Formal work.** Verify the lifting kernel and precision exact
+   sequence for truncated polynomials. Keep word realizability and
+   coefficient query costs distinct from dimensions.
+
+## Cycle 10 · Results
+
+Base `0fe2294786c639faedcc27391ef48c581d814ca4`.
+The [derivative law](differential10/README.md), [probe certificate](probes/README.md)
+and [parent boundary](lift10/README.md) answer the first two questions
+below. [Five independent checks](beyond10/README.md) test the third.
+An extended transfer theorem remains open.
+
+### Cycle 10 · Original assignments
 
 1. **Explain the differential rule.** Derive the two exceptional
    early tuples from the parent recursion. At depth 486 close the

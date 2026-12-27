@@ -6,7 +6,7 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
-**[Chapter 18 · Witt arcs and normalized contact](research/chapter18/README.md)** finds [signed examples attaining $J/d=122/5103$](research/chapter18/support/README.md) at $8/7$. See [what the child reveals about its parent](research/chapter18/source9/README.md), [how to recover a digit at two scales](research/chapter18/scaling/README.md) and [explore the measurements](research/chapter18/scaling/explorer.html).
+**[Chapter 18 · Witt arcs and normalized contact](research/chapter18/README.md)** finds [signed examples attaining $J/d=122/5103$](research/chapter18/support/README.md) at $8/7$. See [what the child reveals about its parent](research/chapter18/source9/README.md), [the cohomology assessment](research/chapter18/cohomology/README.md) and [explore the measurements](research/chapter18/scaling/explorer.html).
 
 **[Chapter 17 · Three objects, one shadow](research/chapter17/README.md)** separates recovering a word, computing its cancellation and protecting it against loss. Start with [nine words](research/chapter17/geometry/README.md) or resume at the [chapter roadmap](research/chapter17/ROADMAP.md).
 

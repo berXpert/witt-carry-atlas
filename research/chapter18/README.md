@@ -7,6 +7,29 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 10 · What does the discrepancy class detect?
+
+[Assessment and lifting complex](cohomology/README.md) · [Next questions](ROADMAP.md)
+
+**At depth 486, five more degrees remove the exceptions.** Take the
+child trigger s and discrepancy E. The incoming digit equals s
+exactly when E is not a cube modulo $t^{1250}$. Equivalently the
+derivative has a nonzero coefficient through 1248. [Lean](formal10/README.md)
+verifies the intrinsic cube test. The [grandparent calculation](differential10/README.md)
+explains why it reads a digit here. Scaling the earlier exception
+rule to depth 1458 fails on 50 unit words.
+
+| Question | Answer at the specified precision |
+|---|---|
+| With g through 728 and E through 1244, how many fixed raw readings recover the digit, parent B at 648 and signed contact? | [Exactly 19](probes/README.md), counting the trigger and using the oriented series. |
+| How far does this child window determine parent A? | [Through 405](lift10/README.md) in the original parameter. Through 404 under unknown substitution, even for parent orbits. |
+| Does one more g coefficient help? | Reading $g_{729}$ determines the missing $A_{405}$ in the observed parameter. |
+
+The [next-scale comparison](beyond10/README.md) finds five offsets
+among the 56 silent level-seven ties. Five precursor tests agree
+with the proposed continuation of the transfer. The other 51
+contact orders remain unmeasured.
+
 ## Cycle 9 · How much of the parent does a child encode?
 
 **One child recovers the beginning of the first parent response.**
