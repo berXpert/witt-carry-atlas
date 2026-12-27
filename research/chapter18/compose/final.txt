@@ -1,0 +1,12 @@
+sharp pair 2111122111111 (1, 1, ((3766, 2),))
+sharp pair 2111122111112 (1, 1, ())
+sign witness 111212211 22 (2, 1) ((404, 2),) ((1214, 1),)
+sign witness 212111211 22 (1, 1) ((404, 2),) ((1214, 2),)
+sign witness 111112111 11 (2, 2) ((434, 2),) ((1244, 2),)
+sign witness 111112122 11 (2, 1) ((434, 2),) ((1244, 1),)
+false negative 1111111111111 trigger 1 first or sentinel 3733
+zero 1111111111112 trigger 1 first or sentinel 3733
+early 1111111111211 trigger 1 first or sentinel 3647
+late 1111111211222 trigger 2 first or sentinel 3701
+false positive 1111212111212 trigger 1 first or sentinel 3733
+verified full classes by direct ghosts at lengths 9,11,13 77 144 151
