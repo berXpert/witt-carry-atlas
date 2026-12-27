@@ -7,6 +7,7 @@ Delay expansion below 6r passed
 17 6561 9724
 19 19683 29164
 21 59049 87484
+23 177147 262444
 example 0 1222121 1 [1, 2]
 example 0 1222221 1 [1, 2]
 example 1 1222121 0 [1, 2]
