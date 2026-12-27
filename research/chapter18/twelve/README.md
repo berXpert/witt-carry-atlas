@@ -126,3 +126,31 @@ successive units give overflow of the first order. Thus both
 questions reduce to $v=r0ii$ with $d(r)=48$, $e(r)\ge96$ and
 $r0$ at vertex 917. Replay with the same stack setting using
 `python3 -B unit.py | diff -u unit.txt -` and the graph screen above.
+
+### Optional full traversal
+
+[check.py](check.py) runs [calc.cpp](calc.cpp) with $K=431$,
+still below $H(11)$. It starts at the tie edges above and
+uses the same requests for $y\ne288$. For $y=288$ the unit
+formula from the unit reduction gives
+$B(v)=A(u)^3+iA(u)^4$ through 431. Test $A(v)+B(v)$ through
+its first nonzero term, aborting if none occurs. This first
+degree is the new request cutoff at $B(u)$, reduced by 96 at
+$A(u)$ as before. This covers the cube and fourth power too.
+
+At depth 378 increase the cutoff to 394. Write $X=A(v0)$,
+$Y=B(v)$. By equal_zero, $e(v0)\ge864$. Thus for final unit
+$c$, $A(v0c)=-cX^2$ through 772. By shift_aux at 880
+($Q(v)=288$ and $1760<2592$) and the unit update,
+$B(v0c)=Y^3$ through 880. Check $Y^{21}-\lambda X^{16}$
+for both signs through relative degree 16. This covers both
+last units. The checker aborts on silence or a traversal guard.
+The manual command is `python3 -B check.py` with the stack
+setting above.
+
+**Incomplete.** The full run aborted after 362 seconds with no
+terminal witness or assertion diagnostic. The inherited path and
+storage guards (500 digits and estimated 2.3 GB) both abort silently.
+No conclusion uses the incomplete run. The vertex 917 cases and
+the unit survivors above remain open. Thus the minimum interval
+$756\le d\le1134$ is unchanged.
