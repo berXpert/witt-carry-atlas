@@ -10,6 +10,33 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 10
+
+Use Python 3.9+, C++17, GMP and the [Lean setup](lean/README.md).
+With assertions enabled, run these from the root. The parent sweep
+and precursor checks can take several minutes.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Differential18 &&
+ lake env lean ../research/chapter18/formal10/Audit.lean)
+for study in differential10 probes cohomology; do
+  (cd "$dir/$study" && python3 -B check.py | diff -u expected.txt -)
+done
+python3 -B "$dir/orbits/zeros.py" --parent > "$scratch/jets"
+(cd "$dir/lift10" && python3 -B check.py "$scratch/jets" | diff -u expected.txt -)
+(cd "$dir/lift10" && python3 -B witnesses.py | diff -u witnesses.txt -)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/beyond10" && python3 -B check.py "$scratch/ghost" | diff -u expected.txt -)
+(cd "$dir/beyond10" && c++ -O3 -std=c++17 compare.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/compare")
+(cd "$dir/beyond10" && "$scratch/compare" <expected.txt | python3 -B compare.py | diff -u comparison.txt -)
+```
+
+The probe and cohomology checks consume cycle-nine tables.
+The new parent column uses the same closure through 434.
+
 ### Cycle 9
 
 Use Python 3.9+, C++17, GMP and the [Lean setup](lean/README.md).

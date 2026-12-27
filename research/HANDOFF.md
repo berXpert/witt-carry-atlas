@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 10 began at `0fe2294786c639faedcc27391ef48c581d814ca4`.
+[Astra Researcher](chapter18/differential10/README.md) `fba8d76`
+explained the differential rule. [Vela](chapter18/probes/README.md)
+`643c1a8` certified the raw cost. [Astra Lean](chapter18/formal10/README.md)
+`8558703` formalized the derivative and cube comparison.
+[Contact](chapter18/beyond10/README.md) `333efc6` and
+[parent lifting](chapter18/lift10/README.md) `f2f04da` tested the
+cycle predictions. The [assessment](chapter18/cohomology/README.md)
+`3fd5161` proposes a local complex. [Checks](../CHECKS.md#cycle-10)
+and [next questions](chapter18/ROADMAP.md) are ready.
+
 Cycle 9 began at `45377255f85c452803039c3a5f87e2ad00fbd7cc`.
 [Astra Lean](chapter18/formal9/README.md) `c7c862f` reconstructed
 parent jets from one child. [Astra Researcher](chapter18/support/README.md)

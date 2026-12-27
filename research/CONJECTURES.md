@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.40 · ✅ [Differential invariance and truncated cubes](chapter18/formal10/README.md). The digit transfer takes the original rule as a hypothesis.
+- C18.41 · 🟢 [Grandparent identity](chapter18/differential10/README.md). At depth 486, trigger and E derivative through 1248 suffice, sharply for that menu. The shorter exception rule fails at depth 1458.
+- C18.42 · 🟢 [Fixed cost](chapter18/probes/README.md). Exactly 19 individual readings suffice for the digit, parent B at 648 and signed contact within the prescribed raw windows.
+- C18.43 · 🟢 [Parent A](chapter18/lift10/README.md) is determined through 405 in original coordinates and 404 under unknown substitution, even for orbit recovery. These cutoffs fix g through 728 and E through 1244.
+- C18.44 · 🔵 [Beyond the comparison window](chapter18/beyond10/README.md). Five offsets among 56 level-seven words, with five separate precursor checks.
+- C18.45 · 🟢 [Proposed local complexes](chapter18/cohomology/README.md). The dimension calculation classifies formal solutions of a truncated relation. Realization by actual words is a further condition.
+
 - C18.34 · ✅ [Child reconstruction](chapter18/formal9/README.md). For a safe unit-ending parent of orders $(36k,54k)$, a unit child recovers A below $48k$. The two B candidates below $84k$ first differ at $72k$.
 - C18.35 · 🟢 [Sparse recursion](chapter18/support/README.md) along unit pairs. Initial zeros preserve the early lists. Four length-13 examples exhaust the comparison slots.
 - C18.36 · 🟢 [Parent windows](chapter18/source9/README.md) at depth 486. There are 422 early windows, 26 with two realized parent jets.

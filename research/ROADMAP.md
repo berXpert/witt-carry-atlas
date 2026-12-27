@@ -4,9 +4,14 @@
 
 ## Chapter 18
 
+[Cycle 10](chapter18/README.md) closes the fixed cost at 19 and
+finds the first missing parent coefficient. The [assessment](chapter18/cohomology/README.md)
+proposes a local lifting complex. [Cycle 11](chapter18/ROADMAP.md)
+asks which formal solutions are realized by words.
+
 [Cycle 9](chapter18/README.md) reconstructs parent responses from
 one child. A [differential test](chapter18/source9/differential.md)
-selects the digit at depth 486. [Resume with cycle 10](chapter18/ROADMAP.md).
+selects the digit at depth 486. The next cycle explains the exceptions.
 
 [Cycle 8](chapter18/README.md) proves a scale-independent parent
 law, prices individual probes and finds [counterexamples](chapter18/tripling/README.md)
