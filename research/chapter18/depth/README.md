@@ -73,7 +73,7 @@ at exactly $s$.
 
 ## Why the search covers all lengths
 
-The [checker](depth.cpp) runs a separate search at each $s$.
+The [checker](depth.cpp) uses the [shared traversal](walk.hpp) and runs a separate search at each $s$.
 Mark the terminal edges above, then close their sources backwards
 under all three labels to obtain the live vertices. Every prefix
 of a possible target parent lies in this set. The forward traversal
@@ -148,4 +148,4 @@ dir=research/chapter18/depth
 The two searches together took 89 seconds with peak resident memory
 of 636 MiB on the review machine.
 This establishes a minimum for the violation of $63J\le d$ alone.
-The stronger $189J\le4d$ and a uniform bound remain open here.
+The [new witnesses](../prefix/README.md) disprove the stronger candidate $189J\le4d$. Their minimum depth and a uniform bound remain open.

@@ -33,13 +33,13 @@ def screen():
     print(flush=True)
 
 
-def header():
+def header(cutoff="64*SCALE"):
     # Reuse the audited scalar tables, shifts, error rows, cache keys
     # and backward precision rule. Keep the modulus at 3*243.
     source = (PAIRS / "shadow.cpp").read_text()
     head, marker, _ = source.partition("array<bool,K+2> active")
     assert marker and "K=p3(m),S=K,M=K*3" in head
-    head = head.replace("K=p3(m),S=K,M=K*3", "K=64*SCALE,S=p3(m),M=S*3")
+    head = head.replace("K=p3(m),S=K,M=K*3", f"K={cutoff},S=p3(m),M=S*3")
     includes = "algorithm array cassert fstream iostream map unordered_map vector string"
     return head.replace("#include <bits/stdc++.h>",
                         "\n".join(f"#include <{name}>" for name in includes.split()))
