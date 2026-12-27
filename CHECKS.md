@@ -10,6 +10,27 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 8
+
+From the root with Python 3.9+, assertions enabled, C++17 and
+the [Lean setup](lean/README.md), run
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+(cd "$dir/parent" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/cost" && python3 -B collect.py | diff -u rows.txt -)
+(cd "$dir/cost" && python3 -B costs.py | diff -u expected.txt -)
+(cd "$dir/tripling" && python3 -B check.py | diff -u expected.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Parent18 &&
+ lake env lean ../research/chapter18/formal8/Audit.lean)
+```
+
+The parent check consumes cycle-seven tables. The cost check includes
+parameter substitutions. Tripling uses integer ghosts on the length-11
+unit words only. The formal module proves the parent identity and
+conditional extraction results independently of the censuses.
+
 ### Cycle 7
 
 With Python 3.9+, C++17, assertions enabled and the [Lean setup](lean/README.md)

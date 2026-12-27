@@ -4,10 +4,14 @@
 
 ## Chapter 18
 
+[Cycle 8](chapter18/README.md) proves a scale-independent parent
+law, prices individual probes and finds [counterexamples](chapter18/tripling/README.md)
+at depth 486. [Resume at cycle 9](chapter18/ROADMAP.md) with intrinsic
+recovery and classification at this depth.
+
 [Cycle 7](chapter18/README.md) recovers the incoming digit and
 normalized signed contact with a [shared rule](chapter18/scaling/README.md)
-at depths 54 and 162. [Resume at cycle 8](chapter18/ROADMAP.md)
-with the cost of reading discrepancy order.
+at depths 54 and 162. [Cycle 8](chapter18/cost/README.md) prices the order test.
 
 ## Chapter 17
 
