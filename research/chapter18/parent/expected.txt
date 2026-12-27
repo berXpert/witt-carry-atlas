@@ -1,3 +1,5 @@
+reachable 1954 edges 5862
+small targets 11 unit-ending parent vertices 15
 K h L M [shared v and V sets in M order]
 10000 0 0 1
 10010 1 1 0

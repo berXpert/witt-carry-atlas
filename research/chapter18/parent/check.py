@@ -22,6 +22,15 @@ def project(u, v, w, z, r, p):
 
 
 def check():
+    graph, parents, _ = run_path(str(ROOT / 'spectra/audit.py'))['load']()
+    small = {i for i, row in enumerate(graph) if row[:2] == (54,108)}
+    sources = {j for i in small for j in parents[i]}
+    assert len(small) == 11 and len(sources) == 15
+    for j in sources:
+        d,e,zero,pos,neg = graph[j]
+        assert (d,e) == (36,54) and zero not in small and {pos,neg} <= small
+        assert all(graph[i][2] != j for i in parents[j])
+    print('small targets',len(small),'unit-ending parent vertices',len(sources))
     data = {}
     for s,u,v,w,z,r,p,q,V,b,j,c,*ks in records(
             'scaling/joint.txt', 's g54 g72 g78 g80 E126 E132 E134 valuation last J/k c scales'):

@@ -110,8 +110,9 @@ python3 -B check.py | diff -u expected.txt -
 The coverage claim inherits the archive, safety and finite row bounds
 of [the two-scale calculation](../scaling/README.md). The parent
 reduction at depth 162 is [here](../paths/README.md#depth-162-and-a-clipped-order).
-At depth 54 the archive gives only parents of orders $(36,54)$
-on the incoming edges. The measurements are invariant under invertible
+At depth 54 the script checks all 15 parent vertices have orders
+$(36,54)$, are reached only by units and supply both unit children
+to the 11 targets, with no incoming zero edge to a target. The measurements are invariant under invertible
 parameter changes on the support proved by the finite censuses.
 The table is fitted and checked on those same censuses, with no
 claim of generalization to a new scale. In particular $9\mid k$
