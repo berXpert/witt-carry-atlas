@@ -1,0 +1,6 @@
+strict parents absent
+unit via zero 100 104 112 114 116 120 122 124 125
+unit via high 240 244
+unit via tie 224 240 244
+exceptional parents 917 943 945
+zero source second orders 96 108 120 144 146 148 150 152 154 156 157 168 174 180 183
