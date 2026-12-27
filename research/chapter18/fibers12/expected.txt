@@ -1,0 +1,12 @@
+zero states 78 fixed at 77
+raw fibers 6374 largest 8
+s u p x raw size / parents over fixed key / child images / joint images
+1 1 2 1 8 729 6 4374
+1 1 1 2 8 729 6 4374
+1 2 1 1 8 729 6 4374
+1 2 2 2 8 729 6 4374
+2 1 2 2 8 729 6 4374
+2 1 1 1 8 729 6 4374
+2 2 1 2 8 729 6 4374
+2 2 2 1 8 729 6 4374
+child jets 48 joint jets 34992
