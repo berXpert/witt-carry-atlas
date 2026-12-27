@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 18 began at `5cc8af42cfd865de4aa57b79ccf2e2b1de4d1405`.
+[Vela](chapter18/queries18/README.md) `375ec23` classified adaptive
+costs. [Astra Researcher](chapter18/cost18/README.md) `39750cd`
+proved fifth-scale sufficiency. [Astra Lean](chapter18/formal18/README.md)
+`50d37f7` removed the auxiliary certificate. [Contact](chapter18/contact18/README.md)
+`6bf478c` bounded alternating continuations and excluded short
+opposite-digit cases. Integration checks included both survey
+inputs, the complete degree-814 rows, the new contact scans,
+the targeted Lean build and audit and both ghost replays.
+See [verification](../CHECKS.md#cycle-18) and the
+[cycle 19 questions](chapter18/ROADMAP.md).
+
 Cycle 17 began at `8606d33e198661b2888dc9205a834419e3522918`.
 [Vela](chapter18/lines17/README.md) `387c116` proved the measurement
 minima. [Astra Researcher](chapter18/cost17/README.md) `7f83486`

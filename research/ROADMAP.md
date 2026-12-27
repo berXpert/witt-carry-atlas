@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 18](chapter18/README.md) finds an adaptive saving, proves
+the fifth endpoint and removes an auxiliary hypothesis in Lean.
+[Cycle 19](chapter18/ROADMAP.md) asks about the mechanism of that
+saving, derivative induction, late alternating delays and the
+remaining short word inputs.
+
 [Cycle 17](chapter18/README.md) connects digit visibility with
 contact, proves the fourth endpoint and prices the two parallel
 line cases. [Cycle 18](chapter18/ROADMAP.md) asks about adaptive

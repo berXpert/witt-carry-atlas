@@ -10,6 +10,34 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 18
+
+From the root use Python 3.9+, C++17, GMP, pkg-config and the
+[Lean setup](lean/README.md) with assertions enabled. The audit
+covers 12 declarations. Only the short first-response checks
+remain external to the terminal implications. Complete degree-814
+rows may be reused in place of regenerating 284 MB.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Aux18 &&
+ lake env lean ../research/chapter18/formal18/Audit.lean)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+python3 -B "$dir/formal18/check.py" "$scratch/ghost" | diff -u "$dir/formal18/expected.txt" -
+(cd "$dir/queries18"
+ python3 -B triangle.py | diff -u triangle.txt -
+ python3 -B survey.py | tail -n +2 | diff -u survey.txt -)
+(cd "$dir/cost18"
+ python3 -B algebra.py
+ python3 -B ../scale13/rows.py "$scratch/rows"
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+(cd "$dir/contact18"
+ python3 -B short.py | diff -u short.txt -
+ python3 -B scan.py "$scratch/ghost" | diff -u expected.txt -)
+```
+
 ### Cycle 17
 
 From the root use Python 3.9+, C++17, GMP, pkg-config and the

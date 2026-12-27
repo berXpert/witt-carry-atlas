@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.85 · 🟢 [Adaptive recognition](chapter18/queries18/README.md) costs six versus seven fixed probes on triangle T. All other recognition costs and all promised costs coincide across the two menus on the 33 orbits.
+- C18.86 · 🟢 [Fifth endpoint](chapter18/cost18/README.md) 914170 is sharp for ties after any initial zeros and 23 units. Uses two Laurent comparisons and finite reduction.
+- C18.87 · 🟢 [Opposite digits](chapter18/contact18/README.md) cannot improve the specified contact test through 21 units of Q. In the central alternating case at most one extension count can isolate the required term.
+- C18.88 · 🔵 [Alternating census](chapter18/contact18/expected.txt) finds only two distinct isolated prefixes from the four unprefixed starting lengths. Both fail the subsequent decoder test.
+- C18.89 · ✅ [Auxiliary bound](chapter18/formal18/README.md) through 14579 at noncube degrees for the stated fourteen units after arbitrary initial zeros. The two terminal applications retain separate first-response hypotheses.
+
 - C18.80 · 🟢 [Parallel-line comparison](chapter18/lines17/README.md) at the two specified signatures. Cutoffs (1244,411) and worst-case query minima three or four, according to the membership promise.
 - C18.81 · 🟢 [Fourth endpoint](chapter18/cost17/README.md) 304726 is sharp on ties after initial zeros and 21 units. The proof uses a finite reduction over 403 representatives.
 - C18.82 · 🟢 [Scalar contact test](chapter18/contact17/README.md) and ninth-power law for every silent prefix in the specified orientation. The decoder excludes a class ending in `21`.
