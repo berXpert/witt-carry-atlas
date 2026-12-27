@@ -7,6 +7,41 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 8 · What survives a change of scale?
+
+**The parent and child together recover the digit at every depth.**
+For a parent word with first order d and nonzero incoming digit b,
+the parent B minus the child A is $bA_{parent}^2$. Read its coefficient
+at $2d$ after any common order-one substitution. It is still b.
+[Lean proves this for actual words](formal8/README.md).
+
+With only the child, the problem is to infer the missing parent
+coefficient. [Comparing siblings](parent/README.md) reduces the
+191 profiles at depths 54 and 162 to 39 groups. Only 32 profiles
+need an order test in this procedure.
+
+At depth 162, charge one query per trigger or oriented coefficient
+through g degree 242 and E degree 411. Under any invertible change
+of parameter the [optimal costs](cost/README.md) are
+
+| Target | Fixed | Adaptive worst case |
+|---|---:|---:|
+| E order through 411 | 6 | 6 |
+| Digit and signed directed contact | 10 | 6 |
+| Both outputs plus E order | 10 | 7 |
+
+The table below for cycle 7 instead charges one query for order.
+In the original word parameter the fixed cost for the joint answer
+drops to nine. Forming the oriented series is free in both models.
+
+**At depth 486 the same child readings fail.** The words
+`12221121222` and `12221221111` agree on the trigger, on g through
+728 and E through 1238, including the first term of E at 1233.
+The [third-scale calculation](tripling/README.md) explains how
+Frobenius supplies another comparison term. It finds seven fixed
+or five adaptive probes for signed contact among the tested
+length-11 unit words. Extending that count to all words remains open.
+
 ## Cycle 7 · Which measurements recover a digit?
 
 [Explore the 191 profiles](scaling/explorer.html) · [Shared decoder](scaling/README.md) · [All-length digit proof](decoder/README.md) · [Query costs](equivalence/README.md)

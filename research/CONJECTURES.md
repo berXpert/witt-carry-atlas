@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.29 · ✅ [Parent and child](chapter18/formal8/README.md). For a parent of depth d, the coefficient at 2d of parent B minus child A recovers any incoming unit under a common invertible substitution.
+- C18.30 · 🟢 [Sibling equations](chapter18/parent/README.md) under the stated gaps. The 39-group lookup uses finite calibration at depths 54 and 162.
+- C18.31 · 🟢 [Coefficient costs](chapter18/cost/README.md) at depth 162. Joint fixed and adaptive costs are 9 and 6 in original coordinates, 10 and 6 under substitution, within the stated menu.
+- C18.32 · 🔴 [Unchanged third-scale decoder](chapter18/tripling/README.md). Five readings fail for contact. Even the exact order with the intrinsic windows fails for the digit.
+- C18.33 · 🔵 [Length-11 unit census](chapter18/tripling/expected.txt). Among 1,344 ties, signed contact needs seven fixed or five adaptive readings in the eleven-slot menu.
+
 - C18.25 · 🟢 [All-length digit recovery](chapter18/decoder/README.md) at $(162,324)$ using finite products. Eight classes remain ambiguous through g degree 242 and E degree 404 with trigger. At fixed g cutoff 242, order through 411 is sharp.
 - C18.26 · 🟢 [Measurement comparison](chapter18/equivalence/README.md). The scaled four fail even for J. Signed contact costs five fixed or four adaptive coefficient queries on the prescribed windows.
 - C18.27 · ✅ [Polynomial invariance](chapter18/formal7/README.md) for the specified sparse supports and order-one parameter changes, with counterexamples to dropping support or invertibility. The finite population is external.

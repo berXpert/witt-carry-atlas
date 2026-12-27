@@ -73,7 +73,30 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 8
+## Resume here · Cycle 9
+
+1. **Which parent information is intrinsic to a child?** At depth 486,
+   classify the orbits of the [two difficult pairs](tripling/README.md)
+   under common changes of parameter. Does the raw E endpoint 1242
+   suffice after substitution? Keep g fixed through 728.
+2. **Why these offsets?** Prove the gaps and the sparse support of
+   G and F from the unit recursion. Test whether the comparison
+   $i \mapsto (i+54k)/3$ predicts every possible first term.
+3. **Which words are covered?** Extend safety and classify incoming
+   parents before attempting all lengths at $(486,972)$. Separate
+   arbitrary words from the nonzero length-11 census. Only then
+   price a general third-scale decoder.
+
+## Cycle 8 · Results
+
+Base `ef17ce16c0a21933c879eefc7cd8bb10ed989f3f`. The
+[formal law](formal8/README.md) uses parent and child together.
+[Sibling equations](parent/README.md) explain the two-scale
+compression with a finite table. [Individual costs](cost/README.md)
+separate robust adaptive policies from invariant readings.
+[Third-scale tests](tripling/README.md) refute both unchanged lookups.
+
+### Cycle 8 · Original assignments
 
 Keep recovery and equivalence together. [Cycle seven](scaling/README.md)
 gives a common decoder at two depths. Freeze predictions before

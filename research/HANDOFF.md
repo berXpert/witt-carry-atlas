@@ -6,6 +6,13 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 8 began at `ef17ce16c0a21933c879eefc7cd8bb10ed989f3f`.
+[Astra Lean](chapter18/formal8/README.md) `42baf0f` proved the parent law.
+[Astra Researcher](chapter18/parent/README.md) `c2b586b` reduced the lookup.
+[Vela](chapter18/cost/README.md) `afbc267` priced coefficient queries.
+[Third-scale tests](chapter18/tripling/README.md) `9bef311` found
+collisions. Resume with [cycle 9](chapter18/ROADMAP.md).
+
 Cycle 7 began at `a4e410d9f16498f7df819639036f8dcb15ce10c4`.
 [Astra Researcher](chapter18/decoder/README.md) `2be2cb0` recovered
 the last digit. [Vela](chapter18/equivalence/README.md) `2df1906`
