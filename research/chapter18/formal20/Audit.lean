@@ -1,0 +1,23 @@
+import WittCarryAtlas.Binomial.Cohom20
+#print axioms WittCarryAtlas.Binomial.Cohom20.mem_cubes
+#print axioms WittCarryAtlas.Binomial.Cohom20.onto
+#print axioms WittCarryAtlas.Binomial.Cohom20.eq_iff
+#print axioms WittCarryAtlas.Binomial.Cohom20.zero_iff
+#print axioms WittCarryAtlas.Binomial.Cohom20.cut_cls
+#print axioms WittCarryAtlas.Binomial.Cohom20.cut_onto
+#print axioms WittCarryAtlas.Binomial.Cohom20.cut_comp
+#print axioms WittCarryAtlas.Binomial.Cohom20.cut_kernel
+#print axioms WittCarryAtlas.Binomial.Cohom20.slot_zero
+#print axioms WittCarryAtlas.Binomial.Cohom20.descends
+#print axioms WittCarryAtlas.Binomial.Cohom20.move_cls
+#print axioms WittCarryAtlas.Binomial.Cohom20.move_id
+#print axioms WittCarryAtlas.Binomial.Cohom20.move_comp
+#print axioms WittCarryAtlas.Binomial.Cohom20.natural
+#print axioms WittCarryAtlas.Binomial.Cohom20.move_kernel
+#print axioms WittCarryAtlas.Binomial.Cohom20.injective
+#print axioms WittCarryAtlas.Binomial.Cohom20.exact_shift
+#print axioms WittCarryAtlas.Binomial.Cohom20.factor_append
+#print axioms WittCarryAtlas.Binomial.Cohom20.gain_append
+#print axioms WittCarryAtlas.Binomial.Cohom20.path_comp
+#print axioms WittCarryAtlas.Binomial.Cohom20.realize
+#print axioms WittCarryAtlas.Binomial.Cohom20.path_kernel
