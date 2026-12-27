@@ -73,7 +73,40 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 16
+## Resume here · Cycle 17
+
+Record forecasts before extending a census. Give exact cutoffs
+and keep word theorems separate from coefficient hypotheses.
+
+1. **Comparison.** Vela should classify the least joint cutoffs
+   for the two parallel-line cases and compare them with the
+   [triangle tradeoffs](triangles16/README.md). Can a parent-only
+   observation detect the component? Require truncated collisions
+   and account for the full substitution action.
+2. **Composition.** Astra Researcher should test the fourth endpoint
+   304726 for twenty-one units. Separate histories in the alternating
+   image from other histories. Identify which derivative estimates
+   can be iterated and where the finite reduction grows.
+3. **Contact.** Vela should use the [centered formula](contact16/README.md)
+   to ask which sparse states could cancel the term at relative
+   degree 51. Seek a realizable improvement or a restricted upper
+   bound for the fixed suffix before considering other tails.
+4. **Lean.** Astra Lean should target the [inner coefficient](bridge16/README.md)
+   with no leading zeros. Can the shorter delayed response and
+   the two product orders certify the first surviving coefficient
+   without expanding the whole stem? Distinguish what changes
+   under a leading zero.
+
+## Cycle 16 · Results
+
+Base `42fbe51b15cd573f9f7675d1b48250d24b95b954`.
+[Sharp precision](triangles16/README.md) resolves both triangles.
+[The third endpoint](cost16/README.md) is sufficient, and
+[block insertion](contact16/README.md) gives an infinite family
+at the record ratio. [Lean](formal16/README.md) proves a wider
+window after the last zero multiplier.
+
+### Cycle 16 · Original assignments
 
 Record predictions before extending a census. Work from the
 [cycle 15 results](README.md) and state which earlier reductions
