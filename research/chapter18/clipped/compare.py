@@ -63,6 +63,9 @@ def entries(r):
 
 assert len({(r["long"],r["short"],r["signed"],r["last"]) for _,r in rows})==14
 unique={r["long"]:r for _,r in rows}
+for g,e in unique:
+    assert {54+i for i,x in enumerate(g) if x} <= {54,72,78}
+    assert [108+i for i,x in enumerate(e) if x] == [126]
 for goal in ("last","signed","both","long"):
     pairs=[(entries(r),(r["last"],r["signed"]) if goal=="both" else r[goal])
            for r in unique.values()]
