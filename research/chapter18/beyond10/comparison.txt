@@ -1,0 +1,20 @@
+0 1211111112121210122011
+precursor 170586 1 157464 -1
+read through 35721
+J and normalized leading (19683, -1)
+3 1211211122121210122011
+precursor 170586 1 157464 -1
+read through 35721
+J and normalized leading (19686, -1)
+9 1211211212112210122011
+precursor 170586 1 157464 -1
+read through 35721
+J and normalized leading (19692, -1)
+27 1212112122221110122011
+precursor 170586 1 157464 -1
+read through 35721
+J and normalized leading (19710, -1)
+51 1212212122221110122011
+precursor 170586 1 157464 -1
+read through 35721
+J and normalized leading (19734, 1)
