@@ -7,6 +7,43 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 7 · Which measurements recover a digit?
+
+[Explore the 191 profiles](scaling/explorer.html) · [Shared decoder](scaling/README.md) · [All-length digit proof](decoder/README.md) · [Query costs](equivalence/README.md)
+
+**Two arcs can predict the same contact and hide different digits.**
+At orders $(162,324)$ the starting words `111212111` and
+`122211212` have the same trigger and agree on the oriented series
+$g=s(A+B)$ through 242 and $E=sB-A^2$ through 410. Here s is the
+leading sign of B. The first E starts at 411, the second later.
+That one extra order test resolves the last ambiguity at fixed
+g precision 242.
+
+For T of orders $(54k,108k)$ with $k=1$ or 3, append `0211022`
+for positive s and `0122011` otherwise, then 0011 or 0022.
+The same decoder works at both scales after scaling the indices.
+The signed output consists of $J/k$ and the first matching residual
+coefficient divided by the final leading sign of B.
+
+| Recovery target | Fixed readings | Adaptive worst case |
+|---|---:|---:|
+| Signed output | 5 | 4 |
+| Last digit of T and signed output together | 8 | 6 |
+
+For signed contact read g at $k(54,72,80)$ and E at $k(126,132)$.
+For both outputs add s, $g_{78k}$ and the order test
+$\min(3\operatorname{ord}(E)/k,412)$. These eight readings even
+distinguish all 191 profiles in the [joint table](scaling/joint.txt).
+The comparison counts oriented coefficients and, for joint recovery,
+the clipped order as a single query. See the [query menus](scaling/README.md)
+for the precise limits.
+
+The [Lean proof](formal7/README.md) establishes invariance of the
+specified polynomial readings under order-one substitutions, assuming
+the support bounds. The finite census and optimal query costs
+are research results outside Lean. The [cycle-six assessment](assessment.md)
+sets out the three original questions.
+
 ## Cycle 6 · What survives normalization?
 
 [Assessment against the original three questions](assessment.md) · [Next experiments](ROADMAP.md)

@@ -10,6 +10,29 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 7
+
+With Python 3.9+, C++17, assertions enabled and the [Lean setup](lean/README.md)
+run from the root
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+(cd "$dir/decoder" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/equivalence" && python3 -B compare.py | diff -u expected.txt -)
+(cd "$dir/scaling" && python3 -B transport.py | diff -u results.txt - && python3 -B joint.py | diff -u joint.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Recovery18 && lake env lean ../research/chapter18/formal7/Audit.lean)
+```
+
+The [digit](research/chapter18/decoder/README.md) and
+[contact](research/chapter18/equivalence/README.md) checks share
+graph assumptions and compare the same 156 records by digest.
+The [joint table](research/chapter18/scaling/README.md) uses another
+precision and includes depth 54. Regenerate its offline explorer with
+`python3 -B research/chapter18/scaling/explorer.py`. The
+[Lean audit](research/chapter18/formal7/README.md) checks twelve
+statements under explicit polynomial hypotheses.
+
 ### Cycle 6
 
 With the cycle-three prerequisites run the [record search](research/chapter18/record/README.md#replay)

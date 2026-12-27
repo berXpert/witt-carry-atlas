@@ -6,6 +6,15 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 7 began at `a4e410d9f16498f7df819639036f8dcb15ce10c4`.
+[Astra Researcher](chapter18/decoder/README.md) `2be2cb0` recovered
+the last digit. [Vela](chapter18/equivalence/README.md) `2df1906`
+separated contact from recovery. [Astra Lean](chapter18/formal7/README.md)
+`fb33eab` proved invariance under support assumptions. The
+[shared rule](chapter18/scaling/README.md) at `1cc070e` and `af06373`
+includes an offline explorer. See [checks](../CHECKS.md#chapter-18)
+and [cycle 8](chapter18/ROADMAP.md) for the cost of order detection.
+
 Cycle 6 began at `a6d738959f616d3bbec24ae5c1f994fda1218dee`.
 [Astra Researcher](chapter18/record/README.md) `9b6a664` and the
 [direct replay](chapter18/direct/README.md) `2ef1bd6` establish

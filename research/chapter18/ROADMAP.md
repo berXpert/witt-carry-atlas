@@ -73,7 +73,41 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 7
+## Resume here · Cycle 8
+
+Keep recovery and equivalence together. [Cycle seven](scaling/README.md)
+gives a common decoder at two depths. Freeze predictions before
+enlarging the domain.
+
+1. **Which measurements are intrinsic?** Replace the single order
+   query by individual coefficient tests. At $(162,324)$ determine
+   the cost of detecting the first nonzero term through 411.
+   Separate invariant queries from policies whose final answer alone
+   is invariant. Start with the [sharp pair](decoder/README.md).
+2. **Can we explain the table?** Derive the dependency of the omitted
+   coordinates on the eight joint readings, or a direct formula for
+   the last digit from the parent unit step. Compare histories giving
+   the same signed output and different digits. Seek a Lean theorem
+   connecting these tests to actual words.
+3. **Does the decoder extend?** Before tripling again, justify the
+   parent classification and raw precision at $(486,972)$. The
+   archive clips both orders and safety through 863 no longer suffices.
+   Treat shorter finite searches as discovery only.
+
+The normalization and earlier minimum problems below remain open.
+The new decoder does not improve the contact record or certify the
+exceptional traversal at vertex 917.
+
+## Cycle 7 · Results
+
+Base `a4e410d9f16498f7df819639036f8dcb15ce10c4`. The
+[scaled four](equivalence/README.md) fail even with the trigger.
+The [order correction](decoder/README.md) recovers the digit.
+The [two-scale decoder](scaling/README.md) works across 191 profiles.
+[Lean](formal7/README.md) verifies polynomial invariance and two
+failure examples. This cycle prioritized the first two questions.
+
+### Original questions
 
 [Assessment after six cycles](assessment.md). Keep the three
 recovery questions distinct. Freeze predictions before new searches.
