@@ -6,6 +6,21 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 20 began at `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`.
+[Synthetic Cohomology of Witt Carries I](chapter18/synthetic/README.md)
+`ea82d81` compares the relative obstruction with the digit quotient.
+[Astra Lean](chapter18/formal20/README.md) `c71f83b` formalized the
+quotient and exact transport. [Vela](chapter18/linear20/README.md)
+`1dd271d` resolved the remaining triangle and line costs.
+[Astra Researcher](chapter18/cost20/README.md) `f2146ff` established
+the seventh endpoint. [Single-seed contact](chapter18/contact20/README.md)
+`03b7831` covers ten inserted pairs. All four workstreams used
+the same base. Integration replays included the 403 initial-zero
+representatives, two direct ghost checks, both line reconstruction
+routes, formal basis checks, the block histogram and 22 axiom audits.
+See [verification](../CHECKS.md#cycle-20) and the
+[cycle 21 questions](chapter18/ROADMAP.md#resume-here--cycle-21).
+
 Cycle 19 began at `18cd603a6fc6574e07a67ec3fd57740aa375ed82`
 after [PR #36](chapter18/blocks/README.md) `ad4b7db` passed full
 replay. [Vela](chapter18/linear19/README.md) `fe3c475` proved

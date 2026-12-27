@@ -2,6 +2,8 @@
 
 [Chapter 18](../README.md) · [Next questions](../ROADMAP.md) · [Rank checks](expected.txt)
 
+**Cycle 20 update.** [Synthetic Cohomology of Witt Carries I](../synthetic/README.md) develops the comparison and transport results proposed here. The following assessment records the state at cycle 10.
+
 **Ready for a local definition and a first comparison theorem.** The
 strongest starting point is the problem of lifting a measured child to
 a parent. Here a class detects a digit, and a second complex separates

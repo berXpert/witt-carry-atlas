@@ -7,6 +7,24 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 20 · Synthetic Cohomology of Witt Carries I
+
+[Read the first paper](synthetic/README.md) · [Lean statements](formal20/README.md) · [Replay](../../CHECKS.md#cycle-20) · [Cycle 21 questions](ROADMAP.md#resume-here--cycle-21)
+
+A child can expose a digit while leaving thousands of formal
+parents. The two questions use the same quotient by cubes at
+different precisions. The lifting obstruction is the kernel of
+truncation on a short interval. A unit pair transports that
+interval, including the maps that forget one coefficient.
+
+| Question | Result |
+|---|---|
+| What is formalized? | [Lean](formal20/README.md) constructs the quotient, proves exact transport for nonzero multipliers and describes kernels along paths. The comparison of lifting complexes is a written proof. |
+| Do two linear readings always suffice? | [Triangle P](linear20/README.md) takes two. For either parallel-line pair, recognition takes four fixed forms or three adaptive ones. |
+| Can a single seed improve the record? | [Ten block lengths](contact20/README.md) give ten matches in 20,378 silent trials. Only powers of `2211` match. Longer individual tests remain open. |
+| How far does digit recovery extend? | [8227498](cost20/README.md) is sharp at 27 units for ties with arbitrary initial zeros. Eight matching words need the last degree. |
+| What still prevents direct derivative induction? | [One possible leading cancellation](contact20/README.md#a-direct-reduction-of-the-strict-derivative-estimate) remains after the other sign and order cases. |
+
 ## Cycle 19 · Two linear readings suffice
 
 The adaptive advantage on triangle T depends on how we count a
@@ -23,7 +41,7 @@ The pair $(r,D=0)$ determines the component or rejects an outsider.
 | Can one inserted block improve both distinguished seeds? | [Block rigidity](blocks/README.md) forces powers of `2211` for simultaneous matches. The level-14 census found 12 matches and no gain. |
 | What does Lean verify? | [Reconstruction](formal19/README.md) reduces the two controls through 3889 to eleven-unit inputs through 973 and 1459. The short jets and polynomial checks remain external. |
 
-[Cycle 20 questions](ROADMAP.md#resume-here--cycle-20) · [Verification](../../CHECKS.md#cycle-19)
+[Cycle 20 questions](ROADMAP.md#cycle-20--results) · [Verification](../../CHECKS.md#cycle-19)
 
 ## Cycle 18 · When choosing the next coefficient helps
 

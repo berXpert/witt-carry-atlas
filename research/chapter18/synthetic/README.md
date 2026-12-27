@@ -231,6 +231,11 @@ measurement. Each entry links to its hypotheses and finite checks.
 | 19 | [101578](../cost16/README.md) | 21 | [304726](../cost17/README.md) |
 | 23 | [914170](../cost18/README.md) | 25 | [2742502](../cost19/README.md) |
 
+At [27 units](../cost20/README.md) the sharp inclusive endpoint is
+**8227498**. In two exceptional prefixes the derivative products
+meet at offset 10942 and add. This comparison uses the actual
+coefficients beyond the sparse slots.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In
@@ -239,7 +244,7 @@ zero multiplier. The decoder endpoints can also exceed the parent
 equation window in §3. At 11 units the parent equation is guaranteed below 1296,
 while the example lifting calculation deliberately stops before 1245.
 
-**Realizability.** At $M=243,w=30,r=0$ one consistent observation
+**Realizability.** At $M=243,w=30,r=0$ each consistent observation
 has $3^{10}$ formal parent completions. For the [eight largest raw
 fibers](../fibers12/README.md) only eight parent jets per observation
 come from words in the given parameter. Simultaneous invertible

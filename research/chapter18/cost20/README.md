@@ -253,8 +253,8 @@ but never leads. The script uses exactly the
 with the smaller lower bound. The polynomial cutoffs follow
 from the same precision estimates as in the sixth proof. The three candidate
 orders are $81w-174960$, $27w-56862$ and $3w-4374$.
-Below 2187 the first wins, at 2187 they sum with
-coefficient $\lambda$, above it the third wins.
+Below 2187 the first wins, at 2187 their sum divided by
+the leading trit of Y has coefficient $\lambda$, above it the third wins.
 The other derivative adds the comparison $1458+w$
 by the row-13 delayed calculation. If V has zero
 constant then $K_0=-1$ as at the sixth endpoint.
@@ -310,7 +310,7 @@ The scalar tests in order are $z_0=\lambda$,
 $z_1-(d_1)_0=-1$, $T_0=-1$, then $(L_1)_0=1$
 when applicable. The needed new constant is
 $$
- D_0=[t^0](V/r)=-\lambda((L_1)_1+\eta_0).
+ D_0=[t^0] \left(V/r\right)=-\lambda((L_1)_1+\eta_0).
 $$
 It uses input only through slot 5 of u,v, offset 726.
 The [scanner](sparse.py) generates all 8192 unit histories

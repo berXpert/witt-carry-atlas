@@ -4,6 +4,11 @@
 
 ## Chapter 18
 
+[Cycle 20](chapter18/synthetic/README.md) introduces Synthetic Cohomology
+of Witt Carries I. [Cycle 21](chapter18/ROADMAP.md) asks how arithmetic
+parent sets transform inside the formal lifting spaces, which derivative
+cancellations survive and how to verify the relative comparison in Lean.
+
 [Cycle 19](chapter18/README.md) separates linear and individual
 measurement costs, reaches the sixth endpoint and excludes late
 alternating starts through 25 units. [Cycle 20](chapter18/ROADMAP.md)

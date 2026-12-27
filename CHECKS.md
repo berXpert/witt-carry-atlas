@@ -10,6 +10,32 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 20
+
+Use Python 3.9+ with assertions enabled, C++17, GMP, pkg-config
+and the [Lean setup](lean/README.md). Run from the root. The
+degree-814 rows may be reused. The direct and boundary runs
+supply finite evidence outside the Lean kernel.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/synthetic" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/linear20" && python3 -B check.py | diff -u expected.txt -)
+(cd "$dir/contact20" && python3 -B scan.py | diff -u expected.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Cohom20 &&
+ lake env lean ../research/chapter18/formal20/Audit.lean)
+python3 -B "$dir/formal20/boundary.py" "$scratch/ghost"
+python3 -B "$dir/scale13/rows.py" "$scratch/rows"
+(cd "$dir/cost20"
+ python3 -B algebra.py
+ python3 -B sparse.py | diff -u sparse.txt -
+ python3 -B direct.py "$scratch/ghost" | diff -u direct.txt -
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+```
+
 ### Cycle 19
 
 Use the cycle 18 prerequisites. The degree-814 rows can be reused.

@@ -73,7 +73,53 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 20
+## Resume here · Cycle 21
+
+The first paper, [Synthetic Cohomology of Witt Carries I](synthetic/README.md),
+is the starting point. Separate operations on formal complexes from
+statements about words. Record predictions before each extension.
+
+1. **Realization and comparison · Vela.** Fix the eight largest
+   [depth-486 fibers](fibers12/README.md). Under a nonzero pair map,
+   does the linear isomorphism on lift kernels carry the differences
+   of realizable parents to realizable differences? Specify which
+   child data and substitutions are held fixed. Give a criterion
+   or a counterexample before proposing a map on the affine fibers.
+2. **Uniform visibility · Astra Researcher.** Test the next endpoint
+   24682486 at 29 units. Track the plus-branch tie separately from
+   the minus-branch constant test. Explain where the earlier sparse
+   reduction needs a higher coefficient, with a realizable witness.
+3. **Contact · Vela.** Resolve the [remaining derivative cancellation](contact20/README.md#a-direct-reduction-of-the-strict-derivative-estimate)
+   or identify the next necessary term. Test whether the delayed
+   discrepancy projection for the second seed follows from sparse
+   silence alone, independently of inserted length.
+4. **Formalization · Astra Lean.** Link [Lift18](formal11/README.md)
+   to [Cohom20](formal20/README.md) by implementing the relative
+   cokernel comparison in §3, first at the 31 local precisions.
+   Verify compatibility with forgetting one coefficient. Keep
+   the [boundary correction](formal20/README.md) as a separate target.
+
+### Longer-term questions
+
+A second paper needs an arithmetic prediction beyond this first
+comparison. Seek a natural pairing or a secondary obstruction that
+retains the cube term lost by the first quotient. Test a proposed
+contact invariant on the two individually oriented seeds before
+using it to predict the record. A general theory of interior zeros
+also requires new word windows.
+
+## Cycle 20 · Results
+
+Base `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`.
+[Paper I](synthetic/README.md) compares the two obstruction problems.
+[Lean](formal20/README.md) verifies the quotient and path operations.
+[Linear measurements](linear20/README.md) distinguish the triangles
+from the parallel lines. [Contact](contact20/README.md) resolves
+the longer finite single-seed tests and reduces the strict bound.
+[The seventh endpoint](cost20/README.md) is sharp at 27 units.
+Two exceptional prefixes require coefficients beyond the sparse data.
+
+### Original questions
 
 Freeze predictions before extending a census. Record the measurement
 menu, word domain and precision of each result.
