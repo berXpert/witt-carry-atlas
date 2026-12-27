@@ -12,10 +12,11 @@ for name,D in (("expected.txt",9),("large.txt",27)):
             continue
         t,j,c,w = line.split()[-4:]
         # Try the shorter word independently. The DFS prefix is not required.
-        v = w.lstrip("0")+("0211022" if t=="1" else "0122011")
+        v = (w.lstrip("0") if D==27 else w)+("0211022" if t=="1" else "0122011")
         for end,lam in (("0011",-1),("0022",1)):
+            assert v+end not in jobs
             jobs[v+end] = D,int(j),int(c),lam
-assert len(jobs) == 64
+assert len(jobs) == 66
 for w,(a,b) in load(sys.argv[1],{w:1296*D+j for w,(D,j,_,_) in jobs.items()}):
     D,j,c,lam = jobs[w]
     d,e = 1134*D,1296*D

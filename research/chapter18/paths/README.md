@@ -91,8 +91,8 @@ print 729 with coefficient zero. All tests resolved.
 
 From the root with Python 3.9+, C++17, GMP and assertions enabled,
 run `bash research/chapter18/paths/run.sh`. [verify.py](verify.py)
-also takes each of the 32 example rows and checks both endings
-using raw integer ghosts through $1296D+J$. It removes initial zeros
+also takes each of the 33 example rows and checks both endings
+using raw integer ghosts through $1296D+J$. It removes initial zeros only at depth 162
 to try shorter examples and recomputes the final orders and signed
-first terms directly. These 64 checks require no invariance under
+first terms directly. These 66 checks require no invariance under
 deleting zeros. They check attainment separately from coverage.

@@ -21,7 +21,7 @@ bash research/chapter18/paths/run.sh
 ```
 
 The [directed spectra](research/chapter18/paths/README.md) replay
-both all-length calculations and check 64 signed final words.
+both all-length calculations and check 66 signed final words.
 Run the [earlier-tie comparison](research/chapter18/nine/README.md#replay-and-extension)
 for the original nine and 1,532 extended predictions, and the
 [depth checks](research/chapter18/six/README.md#replay) for the
