@@ -8,6 +8,20 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 18
+
+From the root with Python 3.9+, C++17 and GMP development files run
+
+```sh
+python3 -B research/chapter18/compare.py
+```
+
+This rebuilds both arithmetic tables in temporary storage, compares
+all 22 signed controls, checks the seed by difference rows and tests
+the opposite leading coefficients on the next two returns. See the
+[cutoffs](research/chapter18/README.md#predicted-and-observed-contact).
+The replay checks finite instances of the [return proof](research/chapter18/returns/README.md).
+
 ## Chapter 17
 
 ### Cycle 6

@@ -14,6 +14,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 18
+
+- C18.1 · 🟢 Research proof. The [monomial chart](chapter18/arcs/README.md) gives $J/g=bJ/d$ independently of the Bézout choice. Unrestricted formal arcs show the chart alone cannot bound this ratio.
+- C18.2 · 🟢 Research proof. The [unit-pair review](chapter18/returns/README.md) proves $J/d=1/(126\cdot2^m)$ and matching residual coefficient $c(-1)^m$ for the specified $8/7$ family. The [finite replay](../CHECKS.md#chapter-18) covers 22 frozen rows and two additional words.
+
 ## Chapter 17
 
 - C17.22 · 🟢 Research proof with finite checks. The [weighted digit rule](chapter17/stems/README.md) gives precisely the 68 monomial residuals among 352 eligible stems through 80595.
@@ -650,7 +655,7 @@ Use orders at $t=0$. For $be=ad$ choose the sign that cancels the leading coeffi
 
 [12.1](../lean/STATUS.md#milestone-121-results) verifies the polynomial transfer, the empty identity and two genuine excess examples. [12.2](../lean/STATUS.md#milestone-122-results) verifies D8 and both [exact families](../lean/WittCarryAtlas/Binomial/Families.lean). [12.4](../lean/STATUS.md#milestone-124-results) verifies D9 independently of reflection. [12.3](../lean/STATUS.md#milestone-123-results) verifies D7 with independent lower bounds for depth and excess.
 
-The [normalized-excess study](arithmetic/astra/normalized-excess/README.md) proposes termination at every finite pair, positive linear excess along families at every rational slope and isolation on safe unit runs in $(3/2,2)$. These are research arguments pending review. The [three computed spectra](arithmetic/astra/normalized-excess/checks.txt) rely on the archived paired graph for coverage. Unbounded $J/d$ at a fixed slope remains open.
+The [normalized-excess study](arithmetic/astra/normalized-excess/README.md) proposes termination at every finite pair, positive linear excess along families at every rational slope and isolation on safe unit runs in $(3/2,2)$. These are research arguments pending review. The [three computed spectra](arithmetic/astra/normalized-excess/checks.txt) rely on the archived paired graph for coverage. [Chapter 18](chapter18/returns/README.md) separately reviews the §3 return family. Unbounded $J/d$ at a fixed slope remains open.
 
 ## Beyond the leading excess
 

@@ -7,6 +7,40 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 1 · What changed on the return?
+
+Start from `10220011`. A full return appends `011011`. Its first
+application multiplies depth by 18 and excess by 9. Inserting **any pair
+of nonzero digits** between the two triples multiplies both
+returned quantities by 3 relative to the plain return. The first
+operation halves $J/d$. The insertion preserves it.
+
+[Geometry](arcs/README.md) · [Return proof](returns/README.md) · [Replay](../../CHECKS.md#chapter-18)
+
+### Predicted and observed contact
+
+At slope $8/7$ write $c=1,-1$ for final digits 1, 2 respectively.
+The notation 0cc means 011 or 022.
+For each return the matching sign is $-c$. Every predicted triple
+$(d,e,J)$ agreed with the measurements.
+
+| Input | Words | Prediction | Observed | First matching term | $J/d$ |
+|---|---:|---|---|---|---|
+| Seed | 1 | $(63,72,1)$ | $(63,72,1)$ | $-t^{505}$ | $1/63$ |
+| Append 011 then 0cc | 2 | $(1134,1296,9)$ | $(1134,1296,9)$ | $ct^{9081}$ | $1/126$ |
+| Insert two units between those triples | 8 | $(3402,3888,27)$ | $(3402,3888,27)$ | $ct^{27243}$ | $1/126$ |
+
+Vela froze [22 signed rows](returns/predicted.csv) at `f1770be`.
+Astra's [quotient calculation](arcs/expected.txt) and Vela's power
+calculation agree on all fields including the opposite signs ($J=0$).
+They implement the same ghost identities separately. The
+[joint check](compare.py) also reads the seed by scaled difference
+rows and tests two more words outside the frozen table. After one
+full return followed by 011 and 0cc, it finds $(20412,23328,81)$,
+$J/d=1/252$ and matching term $-ct^{163377}$, using inputs through
+20493 and 23409. This checks the first sign reversal predicted by
+the research proof for $m=1,n=0$.
+
 ## The measurement
 
 Take a nonempty ternary word, including any padding digits. Use the
@@ -34,7 +68,7 @@ The [identity theorem](../../lean/WittCarryAtlas/Binomial/Identity.lean)
 excludes them here. The empty word at $(a,b,\lambda)=(4,1,-1)$
 is a useful control with infinite contact.
 
-## First geometric question
+## The lifted arc
 
 Choose integers $u,v$ with $bu+av=1$. Along the arc consider
 
@@ -43,10 +77,9 @@ X=A^u B^v,\qquad Y=B^b/A^a.
 $$
 
 Negative powers are interpreted in the Laurent series field.
-The orders predict that $X$ vanishes to order $g$ and $Y$ is a unit.
-The curve now asks whether $Y$ approaches $\lambda$. Work out the
-inverse monomials and justify the extension along the arc before
-using the coordinates at the origin. The comparison to establish is
+The [chart argument](arcs/README.md) shows that $X$ vanishes to order $g$ and $Y$ is a unit.
+The curve now asks whether $Y$ approaches $\lambda$. The inverse
+$A=X^bY^{-v}, B=X^aY^u$ is regular where $Y$ is a unit. Thus
 
 $$
 \frac{\operatorname{ord}_t(Y-\lambda)}{\operatorname{ord}_t X}
@@ -62,11 +95,11 @@ on this ratio? Arbitrary formal arcs need not satisfy that recurrence.
 |---|---|---|---|---|
 | 10220011 | $(63,72)$ | 1 | $1/63$ | Lean seed |
 | Append 011011 $m$ times to the seed | $18^m(63,72)$ | $9^m$ | $1/(63\cdot2^m)$ | [Lean family](../../lean/WittCarryAtlas/Binomial/Families.lean) |
-| Insert $2n$ unit digits between 011 and 011 after the seed | $18\cdot3^n(63,72)$ | $9\cdot3^n$ | $1/126$ | [Proposed family, §3](../arithmetic/astra/normalized-excess/README.md) pending review |
+| Insert $2n$ unit digits between 011 and 011 after the seed | $18\cdot3^n(63,72)$ | $9\cdot3^n$ | $1/126$ | [Reviewed family](returns/README.md), research proof |
 
 The last two rows coincide at $m=1,n=0$. Increasing $m$ makes the
 absolute excess grow while the normalized excess shrinks. Increasing
-$n$ is predicted to preserve the normalized value.
+$n$ preserves the normalized value.
 
 [Prescribed cancellation](../../lean/WittCarryAtlas/Binomial/Prescribed.lean)
 gives arbitrarily large finite $J$ at every such slope and either sign.

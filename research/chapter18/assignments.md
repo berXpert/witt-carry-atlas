@@ -2,6 +2,8 @@
 
 [Notation](README.md) · [Roadmap](ROADMAP.md) · [Working agreements](../../AGENTS.md) · [Earlier research](../arithmetic/astra/normalized-excess/README.md)
 
+**Historical brief.** Cycle 1 used the common base recorded in the [roadmap](ROADMAP.md). See the [results](README.md) before reusing these instructions.
+
 ## Start together
 
 Vela records one fetched, integrated origin/main SHA for all three
