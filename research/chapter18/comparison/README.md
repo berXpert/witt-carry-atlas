@@ -83,3 +83,15 @@ the second row through 11904, verifies the graph coincidence and
 initial windows, and checks the stronger witness's precursor through
 6560 inclusive. These are finite comparisons. They do not exhaust
 paths to any vertex.
+
+## All shortest paths to this vertex
+
+After [freezing the follow-up](prediction.md) at `ad98760`,
+[vertex.py](vertex.py) expanded every word up to the first level
+containing vertex 397. Among all 22 length-seven paths, 11 yield
+$J=216$, seven yield 234 and four yield 240. These four start with
+`1212122`, `1212222`, `2121122` and `2121222`. The script evaluates
+both completions directly through 11970. The [rows](vertex.txt)
+list seed, leading sign of A, first term of E, its degree-132 trit,
+and the excess with normalized coefficient. Both script modes run
+this check. Longer paths remain open.

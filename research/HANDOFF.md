@@ -6,6 +6,15 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 4 began at `a875d05c47a8bc3bba4d6ae5f39afe0885dc42a8`.
+[Astra Researcher](chapter18/next/README.md) `e1b522e` found nine
+ties beating $567J\le13d$ for both endings. [Lean](chapter18/formal4/README.md)
+`35ed7fa` proves the scaled conditional criterion. The [comparison](chapter18/comparison/README.md)
+at `14ac1a1` replays the earlier sample and two paths to one vertex.
+[Vela](chapter18/minimum/README.md) `5f31582` narrows the earlier
+minimum question. Prioritize the two surviving histories at scale six.
+See [checks](../CHECKS.md#chapter-18) and [cycle 5](chapter18/ROADMAP.md).
+
 Cycle 3 began at `5ef98c0548981333c578c7229970f935e49e6fc0`.
 [Lean](chapter18/formal3/README.md) `50c0223` and [Astra Researcher](chapter18/collision/README.md)
 `6d457d6` explain the second collision. Vela [resolved the earlier

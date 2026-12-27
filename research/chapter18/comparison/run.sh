@@ -10,3 +10,5 @@ fi
 "${CXX:-c++}" "${flags[@]}" ../../../exploration/fast_suffix.cpp -lgmp -o "$tmp/ghost"
 python3 -B check.py "$tmp/ghost" "$@" > "$tmp/result"
 diff -u expected.txt "$tmp/result"
+python3 -B vertex.py "$tmp/ghost" > "$tmp/result"
+diff -u vertex.txt "$tmp/result"
