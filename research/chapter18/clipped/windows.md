@@ -95,3 +95,36 @@ increasing size. Constant coordinates cannot improve a minimum.
 The separate Python integer-ghost implementation checks both windows
 for a representative of every key. It checks the inputs, while the
 signed contact rule uses the cycle-five transfer.
+
+## Removing the vertex assumption
+
+Now take **every** T of orders $(54,108)$. Write $s$ for the leading
+sign of B. Orient by setting $g=s(A+B)$ and $E=sB-A^2$.
+Append `0211022` for positive s or `0122011` for negative s,
+then either 0011 or 0022. As above, divide the matching residual
+coefficient by the leading sign of the final B.
+
+| Data retained after orientation | Classes | Classes with ambiguous signed contact | Classes with ambiguous last digit |
+|---|---:|---:|---:|
+| Four readings | 24 | 0 | 24 |
+| Four readings and s | 48 | 0 | 0 |
+
+Thus **the original orientation carries arithmetic information lost
+in the contact calculation**. For instance `1111111` and `2212222`
+agree after orientation and give $(216,-1)$ but have opposite
+triggers and opposite last digits. Retaining the trigger distinguishes
+every last digit. It still does not determine the graph vertex in
+one of the 48 classes. The words `2111122` and `02111122` reach
+vertices 475 and 481 with identical readings, sign and last digit.
+
+[extend.py](extend.py) repeats the incoming-edge calculation with
+all eleven targets. The [decoder](extended.txt) follows 3,336 incoming
+edges in 6,940 reachable product states. Its last columns give J,
+normalized coefficient, last digit and possible vertex indices.
+Run `python3 -B extend.py | diff -u extended.txt -` in this directory
+with pipefail enabled. The support check permits E to vanish through
+126 on this larger domain. The same invariance proof still applies,
+since s comes from degree 108, which is even. The four readings
+together with s are equivalent to retaining the oriented windows
+through 78 and 126 together with s. These conclusions require the
+starting orders and labeled coordinates, without a vertex promise.
