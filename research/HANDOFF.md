@@ -6,6 +6,16 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 2 began at `92ef1aaefcf28d789741f2bdb8f623becc19fad2`.
+Astra Researcher [refuted the bound for both signs](chapter18/entrance/README.md)
+at `d873877` after the prediction at `4a1bb00`. Astra Lean [proved the
+conditional test](chapter18/formal2/README.md) at `874e36b`. Vela
+[rechecked the first three scales](chapter18/spectra/README.md) at
+`14cd938` and [found four shortest violations](chapter18/screen/README.md)
+at `5503793`. The [replay](../CHECKS.md#chapter-18) separates the
+finite checks from the research proofs. Resume at [cycle 3](chapter18/ROADMAP.md)
+with the next coefficient after a collision.
+
 Cycle 1 began at `d57976e7d6c43fd19a648956a825760d91228f8c`.
 Astra Researcher [lifted the arcs](chapter18/arcs/README.md) at `3bc5d95`.
 Vela froze the predictions at `f1770be` and [reviewed the returns](chapter18/returns/README.md)
