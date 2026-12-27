@@ -10,6 +10,36 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 13
+
+From the root use Python 3.9+, C++17, GMP, pkg-config and
+the [Lean setup](lean/README.md). Keep assertions enabled.
+The scans take several minutes. The degree-814 row files require
+about 284 MB of temporary storage.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.Response18 &&
+ lake env lean ../research/chapter18/formal13/Audit.lean)
+(cd "$dir/fibers13" && python3 -B first.py | diff -u first.txt -)
+(cd "$dir/fibers13" && python3 -B check.py | tail -n +2 | diff -u expected.txt -)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/scale13" && python3 -B unit.py | diff -u units.txt -)
+python3 -B "$dir/scale13/rows.py" "$scratch/rows"
+c++ -O3 -std=c++17 -pthread "$dir/scale13/reduce.cpp" -o "$scratch/reduce"
+"$scratch/reduce" "$scratch/rows" 403 | diff -u "$dir/scale13/reduced.txt" -
+(cd "$dir/scale13" && python3 -B verify.py "$scratch/ghost" | diff -u verify.txt -)
+c++ -O3 -std=c++17 "$dir/contact13/seed.cpp" $(pkg-config --cflags --libs gmp) -o "$scratch/seed"
+(cd "$dir/contact13" && python3 -B check.py "$scratch/ghost" 4 | diff -u expected.txt -)
+(cd "$dir/contact13" && python3 -B graph.py "$scratch/seed" | diff -u graph.txt -)
+```
+
+The [parent calculation](research/chapter18/fibers13/README.md#joint-calculation-and-checks)
+also accepts the older parent export. The [graph check](research/chapter18/contact13/README.md)
+reads the saved list of candidates and recomputes their seed responses.
+
 ### Cycle 12
 
 From the root with Python 3.9+, C++17, GMP, pkg-config and

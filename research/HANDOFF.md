@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 13 began at `71f23a33cde26a237fae8f044d1af270e7f9504e`.
+[Vela](chapter18/fibers13/README.md) `25889a1` classified the
+parent sets over all 684 child orbits in the depth-486 census.
+[Astra Researcher](chapter18/scale13/README.md) `2efb0e9` derived
+the first surviving differentiated scalar cost and endpoint 33862.
+[Astra Lean](chapter18/formal13/README.md) `6178f6b` derived
+transport windows from unit updates and proved propagation.
+[Contact](chapter18/contact13/README.md) `47006ae` explained
+the four record cases and identified twelve matches. See
+[checks](../CHECKS.md#cycle-13) and [cycle 14 questions](chapter18/ROADMAP.md).
+
 Cycle 12 began at `8ae92ce7a663253a1773e3c2b5474eb3b5cee05e`.
 [Astra Researcher](chapter18/scale12/README.md) `70af4ca` proved
 the endpoint 11290 on leading zeros followed by fifteen units.
