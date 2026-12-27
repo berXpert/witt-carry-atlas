@@ -1,0 +1,13 @@
+beyond the leading cutoff [((2, 0, ((46, 2), (47, 1), (49, 1))), ((136, 2), (137, 1), (139, 1), (143, 2), (145, 2), (146, 1), (148, 2), (149, 2))), ((2, 0, ((46, 2), (47, 1), (49, 1))), ((136, 2), (137, 1), (139, 1), (142, 1), (143, 1), (146, 1), (149, 2), (151, 1)))]
+sign witness 111212211 22 (2, 1) ((404, 2),) ((1214, 1),)
+sign witness 212111211 22 (1, 1) ((404, 2),) ((1214, 2),)
+sign witness 111112111 11 (2, 2) ((434, 2),) ((1244, 2),)
+sign witness 111112122 11 (2, 1) ((434, 2),) ((1244, 1),)
+first late 1111111211222 3701 intermediate sign 1 digit 2
+two pairs 8192 ties 5504
+False False zero 2702
+False True zero 50
+True False early 2056
+True False late 580
+True False zero 92
+True True early 24
