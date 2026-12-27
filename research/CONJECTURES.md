@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.8 · ✅ Formal theorem under [polynomial window hypotheses](chapter18/formal3/README.md). The second collision has an exact coefficient test. Separate scale-eighteen windows imply contact order 9098.
+- C18.9 · 🔴 Refuted. The global candidate $189J\le4d$ fails for both signs. 🟢 The [doubling family](chapter18/collision/family.md) attains $13/567$. The [safe double-zero bound](chapter18/collision/README.md) holds at $d=189k$ when $3\nmid k$.
+- C18.10 · 🟢 [Research proof with finite calculations](chapter18/depth/README.md). The minimum depth violating $63J\le d$ is 378 at either sign, for arbitrary length. Uses the archived pair graph.
+- C18.11 · 🟢 [Six-scale comparison](chapter18/prefix/README.md) covers all lengths within the stated double-zero entrance, relying on the same graph. 🔵 The common relative cutoff eight is sharp for the 52 tested ties.
+
 - C18.4 · ✅ Formal theorem under [explicit polynomial hypotheses](chapter18/formal2/README.md). Under the double-zero window assumptions, $J>s$ exactly when $3\mid s$ and the first coefficient of the comparison at $s/3$ matches the correction. A second theorem derives contact 3032 from the two scale-six windows.
 - C18.5 · 🔴 Refuted. The candidate $63J\le d$ at $8/7$ fails for either sign. 🟢 [Research proof](chapter18/entrance/README.md) gives $J/d=4/189$ for the doubling family. The earlier restricted estimate for $3\nmid s$ survives.
 - C18.6 · 🔵 [All-length finite audit](chapter18/spectra/README.md) at $(63s,72s)$ for $s=1,2,3$. Matching signs give $J=s$. 🟢 The [finite representative argument](chapter18/spectra/termination.md) treats each fixed positive pair separately.

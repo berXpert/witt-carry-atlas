@@ -10,6 +10,27 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 3
+
+With Python 3.9+, C++17, GMP, assertions enabled and the
+[Lean setup](lean/README.md), run from the repository root.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+(ulimit -s 65520 && python3 -B "$dir/depth/check.py") | diff -u "$dir/depth/expected.txt" -
+bash "$dir/prefix/run.sh"
+(cd lean && lake build WittCarryAtlas.Binomial.Next18 && lake env lean ../research/chapter18/formal3/Audit.lean)
+```
+
+See the [17-entrance replay](research/chapter18/collision/README.md#replay-and-contrasting-controls)
+for the family and intermediate coefficients. The [depth test](research/chapter18/depth/README.md)
+and [six-scale test](research/chapter18/prefix/README.md) share the
+backward precision code. Add `--full` to the prefix script for a second
+traversal of five scales. The full-row pilot at scale 12 was incomplete.
+The projected calculation completed on all six scales. The [nine Lean
+checks](research/chapter18/formal3/README.md) do not assume census coverage.
+
 ### Cycle 2
 
 Run from the root with assertions enabled, Python 3.9+, C++17,

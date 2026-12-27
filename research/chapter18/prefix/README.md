@@ -1,4 +1,4 @@
-# 18.11 · A second cancellation costs eight relative coefficients
+# 18.11 · The eighth relative degree separates two ties
 
 Base `5ef98c0548981333c578c7229970f935e49e6fc0` · [Forecast](forecast.md)
 at `e565db3` · [Follow-up](followup.md) at `4348fbd`

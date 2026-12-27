@@ -4,10 +4,10 @@
 
 ## Chapter 18
 
-[Cycle 2](chapter18/README.md) refutes $63J\le d$ at $8/7$.
-The [doubling family](chapter18/entrance/README.md) and [four shortest
-violations](chapter18/screen/README.md) attain $J/d=4/189$.
-[Cycle 3](chapter18/ROADMAP.md) asks which coefficient could improve it.
+[Cycle 3](chapter18/README.md) raises the attained $J/d$ at $8/7$
+to $13/567$ for both signs. The [depth calculation](chapter18/depth/README.md)
+establishes the first violation of the preceding $1/63$ bound.
+[Cycle 4](chapter18/ROADMAP.md) asks what could cancel the new leading term.
 
 ## Chapter 17
 
