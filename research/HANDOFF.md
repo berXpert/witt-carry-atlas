@@ -6,6 +6,16 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 9 began at `45377255f85c452803039c3a5f87e2ad00fbd7cc`.
+[Astra Lean](chapter18/formal9/README.md) `c7c862f` reconstructed
+parent jets from one child. [Astra Researcher](chapter18/support/README.md)
+`e126da0` derived sparse support and a new contact example.
+[Vela](chapter18/orbits/README.md) `f7ab8b8` classified the parameter
+orbits. The [source and parent census](chapter18/source9/README.md)
+includes `67b2501`, and the [differential test](chapter18/source9/differential.md)
+and eight direct word checks are at `d84029a`. See
+[reproduction](../CHECKS.md#cycle-9) and [cycle 10](chapter18/ROADMAP.md).
+
 Cycle 8 began at `ef17ce16c0a21933c879eefc7cd8bb10ed989f3f`.
 [Astra Lean](chapter18/formal8/README.md) `42baf0f` proved the parent law.
 [Astra Researcher](chapter18/parent/README.md) `c2b586b` reduced the lookup.

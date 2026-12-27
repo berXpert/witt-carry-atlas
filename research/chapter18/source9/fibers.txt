@@ -1,0 +1,9 @@
+child windows 422 parent counts [(1, 396), (2, 26)]
+parent jets 224
+first response jets 76
+differing degrees 648 702 windows 6
+differing degrees 648 702 720 windows 6
+differing degrees 648 702 720 726 windows 4
+differing degrees 648 702 726 windows 2
+differing degrees 648 720 windows 6
+differing degrees 648 726 windows 2

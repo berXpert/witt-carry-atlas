@@ -73,7 +73,32 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 9
+## Resume here · Cycle 10
+
+1. **Explain the differential rule.** Derive the two exceptional
+   early tuples from the parent recursion. At depth 486 close the
+   18–20 gap for fixed raw measurements of the parent coefficient
+   and digit under invertible substitutions.
+2. **Can the parent be recovered further?** Test how much more of
+   parent A is determined when g stops at 728 and E reaches 1244.
+   Separate recovery in a chosen parameter from recovery up to
+   substitution. Look for the first genuinely distinct parent jets
+   after the digit is known.
+3. **What follows the last comparison slot?** The first four silent
+   examples occur at depth 1458. Predict the next term before testing
+   the 56 silent examples one level later. Extend the transfer
+   precision before inferring a new J from H alone.
+
+## Cycle 9 · Results
+
+Base `45377255f85c452803039c3a5f87e2ad00fbd7cc`.
+[Lean reconstruction](formal9/README.md) supplies the two parent
+candidates. [Source analysis](source9/README.md), [sparse support](support/README.md)
+and [parameter orbits](orbits/README.md) give the third-scale
+comparison. The [differential test](source9/differential.md) selects
+the digit. The contact examples improve the earlier lower bound.
+
+### Cycle 9 · Original assignments
 
 1. **Which parent information is intrinsic to a child?** At depth 486,
    classify the orbits of the [two difficult pairs](tripling/README.md)
@@ -149,8 +174,8 @@ recovery questions distinct. Freeze predictions before new searches.
    explain the new excess. Formalize the next window with its raw
    input precision. Test $15309J>365d$ at each fixed sign. Improving
    a constant and exhibiting a divergent family are different goals.
-4. **Earlier minimum.** Resume at [vertex 917](twelve/README.md)
-   and the surviving unit histories. Record the reason for any
+4. **Earlier minimum.** [Vertex 917](twelve/README.md) was resolved
+   in cycle 9. Resume at the surviving unit histories. Record the reason for any
    traversal abort. Do not use safety above the proved range without
    checking the exceptional zero.
 

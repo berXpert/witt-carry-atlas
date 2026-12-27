@@ -4,9 +4,13 @@
 
 ## Chapter 18
 
+[Cycle 9](chapter18/README.md) reconstructs parent responses from
+one child. A [differential test](chapter18/source9/differential.md)
+selects the digit at depth 486. [Resume with cycle 10](chapter18/ROADMAP.md).
+
 [Cycle 8](chapter18/README.md) proves a scale-independent parent
 law, prices individual probes and finds [counterexamples](chapter18/tripling/README.md)
-at depth 486. [Resume at cycle 9](chapter18/ROADMAP.md) with intrinsic
+at depth 486. [Cycle 9 continued](chapter18/ROADMAP.md) with intrinsic
 recovery and classification at this depth.
 
 [Cycle 7](chapter18/README.md) recovers the incoming digit and

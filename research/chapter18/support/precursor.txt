@@ -1,0 +1,16 @@
+12111111212220122011
+precursor 56862 1 52488 -1
+read through 11907
+J and normalized leading (6588, 1)
+12111121212220122011
+precursor 56862 1 52488 -1
+read through 11907
+J and normalized leading (6588, -1)
+21222212121110211022
+precursor 56862 -1 52488 1
+read through 11907
+J and normalized leading (6588, -1)
+21222222121110211022
+precursor 56862 -1 52488 1
+read through 11907
+J and normalized leading (6588, 1)
