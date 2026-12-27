@@ -35,11 +35,11 @@ def children(a):
     return [data[i:i+size] for i in range(0,len(data),size)]
 
 
-def walk(a,w,depth):
+def walk(a,w,depth,extended=False):
     kids=children(a)
     if depth<10:
         for b in (1,2):
-            yield from walk(kids[b],w+str(b),depth+1)
+            yield from walk(kids[b],w+str(b),depth+1,extended)
         return
     p=read(a)
     v=read(kids[0])
@@ -54,7 +54,8 @@ def walk(a,w,depth):
         e=bytes(((s*p[324+i//3] if not i%3 else 0)-v)%3 for i,v in enumerate(sq))
         assert all(i in trip["slots"] for i,c in enumerate(g[:243]) if c)
         assert all(i in trip["slots"][1:] for i,c in enumerate(e[:243]) if c)
-        yield w+str(b),s,*(g[i] for i in trip["slots"]),s*q[648]%3,"".join(map(str,e[162:]))
+        row=w+str(b),s,*(g[i] for i in trip["slots"]),s*q[648]%3,"".join(map(str,e[162:]))
+        yield row+("".join(map(str,p[324:415])),) if extended else row
 
 
 a=root
@@ -65,7 +66,8 @@ while a not in seen:
     a=children(a)[0]
     assert i<2000
 print("zero states",len(seen),"repeat",seen[a],file=sys.stderr,flush=True)
+extended=sys.argv[1:]==["--parent"]
 for a,i in seen.items():
     if i>132:break
-    for r in walk(a,"0"*i,0):print(*r)
+    for r in walk(a,"0"*i,0,extended):print(*r)
     print("done",i,file=sys.stderr,flush=True)
