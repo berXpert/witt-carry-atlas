@@ -10,6 +10,30 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 19
+
+Use the cycle 18 prerequisites. The degree-814 rows can be reused.
+The four Lean declarations have an axiom audit. The final two
+checks of the predicted polynomial are external.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd "$dir/blocks" && sh replay.sh full)
+(cd "$dir/linear19" && python3 -B check.py | diff -u expected.txt -)
+python3 -B "$dir/scale13/rows.py" "$scratch/rows"
+(cd "$dir/cost19"
+ python3 -B algebra.py
+ python3 -B scan.py "$scratch/rows" | diff -u expected.txt -)
+(cd "$dir/contact19"
+ (python3 -B bounds.py && python3 -B scan.py "$scratch/rows") | diff -u expected.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Delay19 &&
+ lake env lean ../research/chapter18/formal19/Audit.lean)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+python3 -B "$dir/formal19/check.py" "$scratch/ghost"
+```
+
 ### Cycle 18
 
 From the root use Python 3.9+, C++17, GMP, pkg-config and the

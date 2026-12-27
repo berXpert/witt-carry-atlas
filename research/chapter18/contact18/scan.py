@@ -22,7 +22,7 @@ def mul(a,b,n):
 
 def delay(w,h,s):
     # u through order 16h+1 from the pair at scale h
-    a,b = rows(w,h)
+    a,b = w if isinstance(w,tuple) else rows(w,h)
     n = 4*h+2
     a2 = mul(a,a,2*h+2)
     a4 = mul(a2,a2,2*h+2)
@@ -81,7 +81,7 @@ def isolated(row,h,g,x):
     return hits
 
 
-for j in range(3,7):
+for j in (range(3,7) if __name__=='__main__' else ()):
     h=3**j
     counts=Counter()
     for w,a,b in api['histories'](j):

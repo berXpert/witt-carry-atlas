@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 19](chapter18/README.md) separates linear and individual
+measurement costs, reaches the sixth endpoint and excludes late
+alternating starts through 25 units. [Cycle 20](chapter18/ROADMAP.md)
+targets linear recognition across orbits, uniform derivative bounds,
+single-seed contact and the two missing coefficients in Lean.
+
 [Cycle 18](chapter18/README.md) finds an adaptive saving, proves
 the fifth endpoint and removes an auxiliary hypothesis in Lean.
 [Cycle 19](chapter18/ROADMAP.md) asks about the mechanism of that

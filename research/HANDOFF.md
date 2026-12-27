@@ -6,6 +6,19 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 19 began at `18cd603a6fc6574e07a67ec3fd57740aa375ed82`
+after [PR #36](chapter18/blocks/README.md) `ad4b7db` passed full
+replay. [Vela](chapter18/linear19/README.md) `fe3c475` proved
+optimal linear recognition on T. [Astra Researcher](chapter18/cost19/README.md)
+`f86f143` proved the sixth endpoint. [Astra Lean](chapter18/formal19/README.md)
+`d61491c` reduced the controls to shorter jets. [Contact](chapter18/contact19/README.md)
+`f001e12` and `2581833` use descent and the sixth endpoint to cover
+starts through 25 units. Checks included both zero-prefix tables,
+the full derivative scan, linear recognition, the targeted Lean
+build, axiom audit and finite polynomial tests.
+See [verification](../CHECKS.md#cycle-19) and the
+[cycle 20 questions](chapter18/ROADMAP.md#resume-here--cycle-20).
+
 Cycle 18 began at `5cc8af42cfd865de4aa57b79ccf2e2b1de4d1405`.
 [Vela](chapter18/queries18/README.md) `375ec23` classified adaptive
 costs. [Astra Researcher](chapter18/cost18/README.md) `39750cd`

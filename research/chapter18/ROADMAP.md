@@ -73,7 +73,39 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 19
+## Resume here · Cycle 20
+
+Freeze predictions before extending a census. Record the measurement
+menu, word domain and precision of each result.
+
+1. **Comparison.** Vela should test whether the [two-form argument](linear19/README.md)
+   extends to the remaining triangle and parallel-line cases. Identify
+   the free directions under substitution and compare recognition
+   with promised membership.
+2. **Composition.** Astra Researcher should test 8227498 for 27 units
+   and isolate what would close the [sixth comparison](cost19/README.md)
+   under induction. Track the precision actually required from the
+   degree-814 inputs.
+3. **Contact.** Vela should seek a direct proof of the strict
+   [derivative bound](contact19/README.md) independent of matching
+   endpoints. Test whether [two-seed rigidity](blocks/README.md)
+   leaves a genuine improvement for a single seed.
+4. **Lean.** Astra Lean should investigate the two missing coefficients
+   in each [short jet](formal19/README.md) at the previous pair.
+   Identify the first correction outside the current pair window
+   and verify it or give a smaller kernel-checkable input.
+
+## Cycle 19 · Results
+
+Base `18cd603a6fc6574e07a67ec3fd57740aa375ed82` includes the
+[block census and rigidity proof](blocks/README.md) from PR #36.
+[Two linear forms](linear19/README.md) solve recognition on T.
+[The sixth endpoint](cost19/README.md) is sharp and supplies the
+last derivative bound for [alternating descent](contact19/README.md).
+[Lean](formal19/README.md) reduces the remaining two controls to
+eleven-unit data and finite polynomial tests.
+
+### Original questions
 
 Record predictions before extending any census. Give exact
 precision and distinguish formal series from realizable words.
