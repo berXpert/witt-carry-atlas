@@ -73,7 +73,42 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 15
+## Resume here · Cycle 16
+
+Record predictions before extending a census. Work from the
+[cycle 15 results](README.md) and state which earlier reductions
+are needed in each argument.
+
+1. **Realizability.** Vela should isolate the missing distinction in
+   the two triangles. What is the least jet precision that separates
+   their components under arbitrary joint substitution? Give
+   matching truncated collisions or a gap between bounds.
+2. **Composition.** Astra Researcher should test sufficiency at
+   101578 for the third scale under the same initial-zero and
+   trigger assumptions as the earlier decoder. Reduce possible
+   longer delays by reversing the transition and treat histories
+   outside its image separately.
+3. **Contact.** Vela should track the first post-sparse coefficients
+   under repeated insertion just before the twelve-digit suffix.
+   Does even one seed attain the record indefinitely? Compare
+   against the two misplaced blocks and explain the two additional
+   matches at eleven. A selected family cannot certify a maximum.
+4. **Lean.** Astra Lean should turn the restart bound into a theorem
+   indexed by the last vanishing multiplier. Determine which extra
+   coefficient data would suffice to detect the first surviving
+   class outside that bound. Separate conditional lemmas from word
+   consequences.
+
+## Cycle 15 · Results
+
+Base `b4810d5ca3b3c35392f92867cccf99505c653878`.
+[Joint equations](fibers15/README.md) resolve all 33 cases.
+[Delay propagation](delay15/README.md) gives an infinite lower
+bound family. [Shorter prefixes](contact15/README.md) distinguish
+all 144 comparisons and [Lean](formal15/README.md) proves arbitrary
+list transport with precision gains.
+
+### Cycle 15 · Original assignments
 
 Record predictions before extending a census.
 

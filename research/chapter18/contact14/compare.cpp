@@ -46,14 +46,14 @@ Pair extend(const Pair &p,int m,int a,int b,int width) {
     return {std::move(X),std::move(W)};
 }
 void visit(const Pair &p,int m,int width,int pos,std::vector<Entry*> group) {
-    if(pos<21) {
+    if(pos<group.front()->w.size()) {
         std::array<std::vector<Entry*>,4> parts;
         for(auto e:group) parts[2*(e->w[pos]-'1')+e->w[pos+1]-'1'].push_back(e);
         for(int i=0;i<4;i++) if(!parts[i].empty())
             visit(extend(p,m,1+i/2,1+i%2,width),3*m,width,pos+2,parts[i]);
         return;
     }
-    assert(group.size()==1 && m==59049);
+    assert(group.size()==1 && (m==59049 || m==177147));
     auto &e=*group[0];
     int x=p.A[0],s=e.s;
     assert(x && s==p.B[0]);
@@ -85,6 +85,7 @@ void pass(std::vector<Entry> &entries,int pos,int m,int width) {
     std::cerr<<"prefix "<<pos<<" jobs "<<jobs.size()<<" remaining "
              <<std::count_if(entries.begin(),entries.end(),[](const Entry&e){return e.r<0;})<<std::endl;
 }
+#ifndef WITT_COMPARE_NO_MAIN
 int main(){
     std::vector<Entry> rows;
     Entry e;
@@ -104,3 +105,4 @@ int main(){
     for(auto [r,n]:counts) std::cerr<<r<<" "<<n<<"\n";
     return counts.count(-1);
 }
+#endif

@@ -4,6 +4,12 @@
 
 ## Chapter 18
 
+[Cycle 15](chapter18/README.md) proves an infinite family of
+digit recovery lower bounds and formalizes list transport.
+[Cycle 16](chapter18/ROADMAP.md) asks about sufficiency at the
+third scale, the two exceptional triangles and the persistence
+of the record contact ratio.
+
 [Cycle 14](chapter18/README.md) identifies history coordinates
 that separate non-affine unions and explains two sharp digit
 endpoints from one seed. The [next questions](chapter18/ROADMAP.md)

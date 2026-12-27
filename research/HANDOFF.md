@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 15 began at `b4810d5ca3b3c35392f92867cccf99505c653878`.
+[Astra Researcher](chapter18/delay15/README.md) `da177f5` propagated
+the delay. [Vela](chapter18/fibers15/README.md) `9de7328` recovered
+digits on the 33 residual orbits. [Astra Lean](chapter18/formal15/README.md)
+`e51b339` proved list transport. [Contact](chapter18/contact15/README.md)
+`c82cc24` gives the census, short comparison and insertion argument.
+Integration replay covered both fiber inputs, the delay and endpoint
+checks, targeted Lean build and audit, level-ten regression and a
+second enumeration of the level-eleven silent set. See the
+[checks](../CHECKS.md#cycle-15) and [cycle 16 questions](chapter18/ROADMAP.md).
+
 Cycle 14 began at `baefe26a8def97ba10bf5f6c4cf0e2cf1479dd75`.
 [Vela](chapter18/fibers14/README.md) `418e92b` separated histories
 from stabilizer effects and identified the minimum fixed coordinates.

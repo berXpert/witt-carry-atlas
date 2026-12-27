@@ -10,6 +10,27 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 15
+
+From the root with the cycle 14 prerequisites, run the following
+and the [level-eleven scan and shorter prefix comparisons](research/chapter18/contact15/README.md#replay).
+The Python enumeration checks the silent set independently of the
+C++ scan. The two coefficient computations share the ghost engine.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+(cd lean && lake build WittCarryAtlas.Binomial.List18 &&
+ lake env lean ../research/chapter18/formal15/Audit.lean)
+(cd "$dir/fibers15" && python3 -B check.py | tail -n +2 | diff -u expected.txt -)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd "$dir/delay15"
+ python3 -B check.py "$scratch/ghost" | diff -u expected.txt -
+ c++ -O3 -std=c++17 endpoint.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/end"
+ "$scratch/end" | python3 -B endpoint.py | diff -u endpoint.txt -)
+```
+
 ### Cycle 14
 
 From the root with Python 3.9+, C++17, GMP, pkg-config and the

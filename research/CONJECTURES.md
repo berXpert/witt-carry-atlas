@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.70 · ✅ [Word transport](chapter18/formal15/README.md) through any list of unit pairs after initial zeros and five units, including an exact vanishing criterion in the propagated window.
+- C18.71 · 🟢 [Intrinsic joint tests](chapter18/fibers15/README.md) on the 33 residual orbits, conditional on the earlier history classification. Two triangles require more than the recoverable digits for component recovery.
+- C18.72 · 🟢 [Delay induction](chapter18/delay15/README.md) propagates order $8d+1$ under the specified transition and forces the lower endpoint $418m/3+4$ on the alternating family.
+- C18.73 · 🟢 [Insertion](chapter18/contact15/README.md) preserves sparse silence at every repetition for the checked seeds by a three-dimensional polynomial recurrence.
+- C18.74 · 🔵 [Level eleven](chapter18/contact15/expected.txt) gives fourteen matches among 10,108 silent ties. [Selected lifts](chapter18/contact15/comparison.txt) give twelve at level twelve. No upper bound at that level.
+
 - C18.64 · ✅ [Transport start](chapter18/formal14/README.md) after any initial zeros and five units at $M=9$. No finite seed certificate is needed.
 - C18.65 · 🟢 [Stabilizers and histories](chapter18/fibers14/README.md) at depth 486. The flag alone resolves 21 of 54 non-affine unions of affine parts. Five fixed history coordinates suffice and are necessary within the specified menu.
 - C18.66 · 🟢 [Seventh unit](chapter18/fibers14/README.md#an-invariant-detecting-unit-seven). One joint coefficient combination detects the digit on the stated orbit using the earlier census.

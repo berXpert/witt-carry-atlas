@@ -7,6 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 15 · What persists when the word grows?
+
+**The delay in recovering a digit persists at every scale of one
+family.** At the third scale, two words with the same trigger
+first separate in the discrepancy class at degree 101578. In
+contrast, the examples that repeat the largest measured contact
+ratio already disagree after the leading term under cubing.
+Thus measuring the order alone conceals how the comparison changes.
+
+| Question | Answer and scope |
+|---|---|
+| Which digits are intrinsic? | [Joint jets at depth 486](fibers15/README.md) recover a varying digit in each of the 33 remaining cases. In 31 it identifies the component. In two triangles even all recoverable digits together lose a distinction. |
+| How late can a digit become visible? | [Alternating pairs](delay15/README.md) force an inclusive endpoint of at least $418m/3+4$ for $m=81\cdot3^r$. Sufficiency beyond the first two scales is open. |
+| How much cancellation repeats? | [Inserting four digits](contact15/README.md) preserves the sparse cancellations indefinitely. Fourteen level-eleven matches and twelve selected level-twelve examples attain $1102/45927$. The argument for indefinite repetition only gives $1/42$. |
+| What has been formalized? | [Lean](formal15/README.md) transports classes after initial zeros and five units through any list of unit pairs. A zero multiplier allows the proof to restart at a later precision. |
+
+See the [next questions](ROADMAP.md#resume-here--cycle-16) and
+[replay commands](../../CHECKS.md#cycle-15).
+
 ## Cycle 14 · Which parts of the history explain the missing parents?
 
 **Knowing whether the word starts with zero resolves 21 of the 54
