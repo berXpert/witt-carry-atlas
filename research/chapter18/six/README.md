@@ -9,14 +9,14 @@ remaining histories can attain that pair at all. Only the previously
 [reviewed double-zero history](../prefix/README.md#coverage-over-arbitrary-lengths-within-the-entrance)
 remains, giving matching $J\in\{6,8\}$ at every word length.
 
-Scales 8 and 10 also give no violation. The [prior safety and
-entrance analysis](../minimum/README.md) excludes all other smaller
-multipliers before scale 9, since $e<864$ forces safety and $9\mid g$
+Scales 8, 9 and 10 also give no violation. The [prior safety and
+entrance analysis](../minimum/README.md) excludes the other smaller
+multipliers before scale 12, since $e<864$ forces safety and $9\mid g$
 when $(d,e)=(7g,8g)$. Thus for each sign the minimum depth violating
-$189J\le4d$ lies between **567 and 1134** inclusive. The upper
+$189J\le4d$ lies between **756 and 1134** inclusive. The upper
 endpoint comes from the [known witnesses](../collision/README.md).
-The outstanding history at scale 9 is unit-ending $Z$ of orders
-$(144,216)$ immediately before the last pair.
+At depth 756 safety is no longer automatic. The exceptional case
+$p=96$ remains alongside the safe histories at scale 12.
 
 ## Reduce the terminal precision
 
@@ -87,8 +87,15 @@ strictly above $N$. The counts below are stored records, not words.
 |---|---:|---:|---:|---:|
 | [6](expected.txt) | 243 | 76,638 | 2,636,226 | 378 |
 | [8](eight.txt) | 322 | excluded earlier | 1,507 | 504 |
-| [9](boundary.txt) | 363 | 433,864 | unresolved | 567 |
+| [9](nine.txt) | 363 | 433,864 | 3,382,288 | 567 |
 | [10](ten.txt) | 403 | excluded earlier | 1,372 | 630 |
+
+No unit case reached the target except at scale 9, and no boundary
+case reached it at either tested scale. The [scale-nine unit run](nine.txt)
+tested 2,420,512 digit completions of the retained records. At depth
+567 both matching signs occur and all matching excesses are 3.
+The [boundary-only output](boundary.txt) is the first three lines of
+the combined run. Printed depth $N+1$ is an overflow marker.
 
 ## The scale-eight rise
 
@@ -117,6 +124,6 @@ ulimit -s 65520
 python3 -B check.py 6 | diff -u expected.txt -
 python3 -B check.py 8 | diff -u eight.txt -
 python3 -B rise.py | diff -u rise.txt -
-python3 -B check.py 9  # boundary then unresolved unit search
+python3 -B check.py 9 | diff -u nine.txt -
 python3 -B check.py 10 | diff -u ten.txt -
 ~~~
