@@ -1,0 +1,29 @@
+level silent runner_up maximum matches
+10 3028 2187 4131 12
+11 10108 7614 12393 14
+12 33052 21870 37179 12
+13 112780 68526 111537 14
+14 374496 205578 334611 12
+main pairs tested silent equal best_miss_as_fraction_of_target
+1 112 0 0 -
+2 448 28 28 -
+3 1792 56 0 28/51
+4 7168 196 28 28/51
+5 28672 784 0 28/51
+6 114688 1932 28 28/51
+changed pairs tested silent equal best_miss_as_fraction_of_target
+1 336 0 0 -
+2 1344 84 0 9/17
+3 5376 168 0 9/17
+4 21504 588 0 94/153
+5 86016 2352 0 94/153
+6 344064 5124 0 94/153
+anywhere pairs tested silent equal best_miss_as_fraction_of_target
+1 2304 28 12 6/17
+2 9216 592 100 10/17
+3 36864 1280 0 10/17
+4 147456 4344 88 10/17
+5 589824 15240 0 10/17
+6 2359296 40985 88 10/17
+distinct silent words across insertion tests 30632
+checks passed

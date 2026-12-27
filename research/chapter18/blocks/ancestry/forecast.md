@@ -1,0 +1,3 @@
+# Forecast, stage 1  ·  27 December 2026
+
+Only Chapter 18 through baefe26a8def97ba10bf5f6c4cf0e2cf1479dd75 has been consulted. No level-ten scan or nine-unit prefix screen has been run in this investigation. For all-unit seeds of length 21, I predict at least one match, no strict improvement, and a maximum of 4131 with L equal to epsilon. I expect more than 12 matches, all ending in 112112121222 or its digit exchange. I expect the normalized graph coefficients at 2187 and 3645 to vanish together on those matches, but not to be equal for every near miss reaching 2187. I will separately predict individual words from nine-digit responses before running the independent length-21 scan.
