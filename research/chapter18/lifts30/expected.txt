@@ -1,0 +1,5 @@
+transported actual points 216
+projected points 216
+translations 0 1 nonzero possibilities 2
+translations 0 2 nonzero possibilities 2
+translations 1 2 nonzero possibilities 2

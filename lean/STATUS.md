@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift30](../research/chapter18/formal30/README.md)** proves the three-translate obstruction for arbitrary outputs, affine impossibility and the conditional centered square in Paper II §9. Arithmetic realization, the child cutoff and the §11 degree bounds remain external.
+
 **[Lift29](../research/chapter18/formal29/README.md)** proves attainment by six tangent steps and the three-reading lower bound of Paper II §8 conditional on the orbit configurations. Their arithmetic occurrence and the upper bound remain external.
 
 **[Lift28](../research/chapter18/formal28/README.md)** proves the six triangular pivots and the uniform scalar obstruction in Paper II §6 under the stated fiber configurations. The orbit census and §8 cost theorem remain external.

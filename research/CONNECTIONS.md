@@ -159,13 +159,33 @@ Chapter 17, specify the target before comparing costs.
   uniformly under common invertible substitutions. One bit from the measured child
   reduces this to two. [Lift29](chapter18/formal29/README.md) proves the lower bound
   given the orbit configurations.
-- **Return one value per orbit.** In the two mixed classes, linear readings constant on
-  each orbit cannot distinguish the two parent orbits within a child. A
-  [child-dependent quadratic](chapter18/lifts29/README.md) can. Given the signature and
-  low $g$, the sharp inclusive prefixes end at 1269 for $E$ and 423 for $Y$ (C18.142).
-- **Predict contact.** In the [five-unit experiment](chapter18/contact29/README.md)
-  through degree 33, five linear readings recover the label or decide eligibility and
-  report the first hit through offset 51. Four suffice with eligibility promised on the
-  tested paths. The [45-unit visibility result](chapter18/cost29/README.md) measures
-  precision. Given the second sign and filtered discrepancy class at the specified ties,
-  the sharp inclusive degree for detecting the last digit is 161941764406.
+- **Return one value per orbit.** For the two mixed classes, linear readings
+  constant on each orbit cannot separate the two parent orbits. Given the
+  signature and low $g$, the sharp inclusive endpoints are 1269 for the child
+  discrepancy $E$ and 423 for the parent response $Y$. At this same precision,
+  the degree depends on how the child enters the calculation.
+
+| How the child is used | Sharp minimum degree | Variables counted |
+|---|---:|---|
+| [Choose the coefficients freely](chapter18/lifts29/README.md) | 2 | Parent |
+| [Use one bit to select between two fixed formulas](chapter18/lifts30/README.md) | 4 | Parent |
+| [Use one fixed formula for both inputs](chapter18/synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) | 3 | Child and parent |
+
+These are research results for the mixed width-81 orbits. [Lift30](chapter18/formal30/README.md)
+proves the obstruction for a common reader at three translates and verifies the
+centered square given the shear and translation. The degree minima use additional
+arithmetic arguments.
+
+**Predicting contact.** The [five-unit decoder](chapter18/contact29/README.md)
+connects the choice of target to the insertion argument above. Under the free-tail
+windows, a [recurrence for repeated insertions](chapter18/contact30/README.md)
+extends the same
+linear measurements through degree 33 to every $N\ge6$. Given the remaining four
+units and $N$ pairs, four readings suffice to report the first nonnegative hit
+through offset 51 when eligibility is promised. Testing eligibility as well raises
+the minimum to five.
+
+**Detecting the last digit** measures precision instead of the number of readings.
+Given the second sign and filtered discrepancy class at the specified ties, the
+sharp inclusive degree rises from [161941764406 at 45 units](chapter18/cost29/README.md)
+to [485825293210 at 47 units](chapter18/cost30/README.md), allowing arbitrary initial zeros.
