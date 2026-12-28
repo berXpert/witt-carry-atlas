@@ -73,7 +73,53 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 41
+## Resume here · Cycle 42
+
+Use fetched integrated main, record the SHA and freeze predictions
+before extending the samples. Keep the [D7](duality/ROADMAP.md)
+and [K7](contact-class/ROADMAP.md) domains distinct from the
+interior-zero family. Coordinate shared conventions with those
+independent threads. Target a joint synthesis in cycle 45.
+
+1. **Paper II · Arithmetic realizability.** Minimize the backward
+   state test for [shifted ratios](synthetic2/README.md#36-which-shifted-ratios-are-arithmetic).
+   Count distinct admissible ratios by a recurrence and determine
+   their growth rate. Can the same criterion accommodate an
+   additional midpoint or low-slot measurement? Bound the worst
+   moving trit separately from typical low completions.
+2. **Vela · Intrinsic prediction.** For the [four silent tails](contact41/README.md#eighteen-units)
+   certify the first nonnegative hit or a new exclusive cutoff.
+   Track dependence on earlier units and initial zeros. Test if
+   equal tangent observations predict a common further pair,
+   distinguishing contact prediction from orbit prediction.
+3. **Visibility.** At $3K$ on the [64 remaining words](cost41/pending.txt)
+   include the next dilations, newly tied routes and midpoint
+   products. Exploit the two common prefixes. Audit upstream
+   derivative comparisons and alternating witnesses before
+   proposing a sharp endpoint or induction.
+4. **Astra Researcher · Simultaneous realization.** Extend the
+   [interval construction](mid41/README.md) to prescribed
+   locations or two disjoint intervals. Identify what limits
+   the width and compare with independent lifts at equal cost.
+5. **Astra Lean.** Bridge [shifted comparison](formal41/README.md)
+   to arithmetic recognition. Formalize the ratio image of a
+   labeled path under explicit reachability assumptions, separating
+   the finite graph and word-seed obligations.
+
+## Cycle 41 · Results
+
+Base `b3fe23e78c8f54234afe098c09cd9bc56cbff045`.
+[Paper II §§36–37](synthetic2/README.md#36-which-shifted-ratios-are-arithmetic)
+gives an arithmetic image test, sharp shifted cutoff and bounds
+on typical linear readings. [Lean](formal41/README.md) verifies
+the iterated equivalence. [Simultaneous lifts](mid41/README.md)
+control consecutive upper slots. [Contact](contact41/README.md)
+gives sharp tangent windows and four eighteen-unit ties silent
+before the center. [Visibility](cost41/README.md) leaves two
+prefixes of length fifteen among 64 unresolved words.
+See [C18.218–225](../CONJECTURES.md#chapter-18) and [checks](../../CHECKS.md#cycle-41).
+
+### Original questions
 
 Start from fetched integrated main. Freeze predictions and control
 words before extending the samples. Preserve the stated sign,

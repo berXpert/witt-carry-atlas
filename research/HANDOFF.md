@@ -259,6 +259,16 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 41 began at `b3fe23e78c8f54234afe098c09cd9bc56cbff045`.
+[Astra Researcher](chapter18/mid41/README.md) `006ed15` constructed
+simultaneous interval controls. [Vela](chapter18/contact41/README.md)
+`8aa9005` established sharp windows and identified four silent tails.
+[Astra Lean](chapter18/formal41/README.md) `1832e70` proved the
+iterated suffix equivalence. [Paper II](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic)
+`2d08943` characterized the ratio image. [Visibility](chapter18/cost41/README.md)
+`d4acd37` reduced the outstanding list to 64 unprefixed words.
+Resume at [cycle 42](chapter18/ROADMAP.md#resume-here--cycle-42).
+
 Cycle 40 began at `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41`.
 [Astra Researcher](chapter18/mid40/README.md) `c206cf9` found
 linear all-ones lifts. [Vela](chapter18/contact40/README.md)
@@ -267,7 +277,7 @@ and found a different collision requiring linear sign −1.
 [Astra Lean](chapter18/formal40/README.md) `456d7ea` checked
 the local reverse step. [Paper II](chapter18/synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift)
 `4503fe4` bounds the shift. [Visibility](chapter18/cost40/README.md)
-`1853779` gives the second guard. Resume at [cycle 41](chapter18/ROADMAP.md#resume-here--cycle-41).
+`1853779` gives the second guard. See [cycle 41](chapter18/ROADMAP.md#cycle-41--results).
 
 Cycle 39 began at `b07326cf07698c62ecdac07ba757fba690ab5d31`.
 [Astra Researcher](chapter18/mid39/README.md) `db62d54` bounded

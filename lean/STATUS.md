@@ -1,5 +1,7 @@
 # Verification status
 
+**[Reverse41](../research/chapter18/formal41/README.md)** proves iterated reverse precision and suffix equivalence for stable arrays. Signed path reachability and arithmetic sharpness remain external.
+
 **[Reverse40](../research/chapter18/formal40/README.md)** verifies terminal propagation and the exact precision loss of one reverse step. Arithmetic seeds and diagonal entrances are external.
 
 **[Rotate39](../research/chapter18/formal39/README.md)** proves positive inverse congruences and the complementary product invariant under insertion. The realization costs and digit certificates remain external.

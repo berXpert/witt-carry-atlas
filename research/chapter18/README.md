@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 41 · Which readings come from words?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-42) · [Checks](../../CHECKS.md#cycle-41)
+
+On the surviving diagonal class, [Paper II](synthetic2/README.md#36-which-shifted-ratios-are-arithmetic)
+characterizes attainable reversed ratios by paths in a signed
+graph. Already one step gives a two-element fiber over a fixed
+state. This rules out an affine description there. [Lean](formal41/README.md)
+checks the iterated precision law. A [positive construction](mid41/README.md)
+controls a growing interval of consecutive sparse measurements.
+
+[Joint contact](contact41/README.md) needs a common relative
+cut of 312 in the specified ten-unit tangent test. Four of
+5504 eighteen-unit ties reach the center without a negative
+hit. The [57-unit calculation](cost41/README.md) resolves
+all remaining positive initial zero counts locally.
+
 ## Cycle 40 · What does orientation recover?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-41) · [Checks](../../CHECKS.md#cycle-40)
+[Cycle 41](ROADMAP.md#cycle-41--results) · [Checks](../../CHECKS.md#cycle-40)
 
 For tied ten-unit parents with the specified interior zero and
 signs, the [joint projected H,E orbit](contact40/README.md)
