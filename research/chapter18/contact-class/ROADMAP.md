@@ -149,3 +149,38 @@ controls were shared with D4. No Lean extension is claimed.
    review, audit the insertion argument and the two faces of each
    precision rectangle. Keep the transfer and numerical claims
    conditional on their respective arithmetic windows.
+
+## K4 result and Paper III handoff
+
+Integrated start `b760d5453bd9503b6c3511f47042190de7446653`.
+[Forecasts](k4/prediction.md) `94978d7`, signed refinement
+`c9c0495`, seed cost `6c14bc7`, length bound `dcd1ff1`.
+[Research note](k4/README.md) · [Partitions](k4/future.txt) ·
+[K2 start lookup](k4/seed.txt) · [D4 controls](k4/silent.txt).
+
+The sparse ratio classifies future negative outcomes, retaining
+the first sign for signed outputs. Worst-case distinguishing length
+is linear in the inspected width. One extra trit at five units
+recovers K2's actual signed initialization above the ratio.
+The zero bit alone failed. K4's twenty silent controls have constant
+depth and split by trit. D5 took the exact signed orbit comparison
+and further samples. The full parent H question remains open.
+
+### Next independent cycle K5
+
+1. Which positive measurements can accompany the ratio beyond
+   K2 eligibility? Freeze a precision and a domain including silent
+   stops. Test the three K4 seeds before generalizing. Distinguish
+   word-coordinate readings from invariants under substitution.
+2. Determine how much the ratio reduces signed contact states
+   at a later cut. Do not charge the entire preceding pair stream
+   as free information. Separate recognition from promised inputs.
+3. Examine shortest distinguishing suffixes and simultaneous probes
+   for ratio prefixes. The present proof gives order of growth,
+   leaving constants and constructive short words open.
+4. Coordinate with D5 before extending orbit work. For Astra Lean,
+   suggested targets are the fractional update, the output identity
+   and preservation of first difference by a unit determinant.
+   For researchers, independently check the reset and high-slot
+   adjustment, and audit the conditional linear cost. K4 contains
+   no new Lean theorem.
