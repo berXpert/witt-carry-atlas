@@ -820,6 +820,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.87 | At conductor 4720 both weights are one, the rational unramified dimension is two, and the signed dimensions and analytic degrees are three on both signs. | 🟢 [Parity, restriction and Fitting bound](chapter14/comparison3/README.md) · 🔵 [Witness](chapter14/comparison3/check.gp) |
 | C14.88 | The direct doubled moment test for the first triple admits a budget of 239,341,095,227,664 residue updates under the C14.84 period input. The target coefficients remain unknown. | 🟢 [Tail estimate](chapter14/family3/README.md) · 🔵 [Four controls and bounds](chapter14/family3/moment.py) |
 | C14.89 | With a supplied radical plane over $\mathbf F_3$, nondegeneracy after deleting two coordinates is equivalent to injectivity of radical projection. Under the section coordinate hypotheses this requires and suffices to delete opposite sides. | ✅ [Projection.lean](chapter14/formal3/Projection.lean) · [Scope](chapter14/formal3/README.md) |
+| C14.90 | For both weight-16 controls of C14.86, $2\le r\le2+\dim_{\mathbf F_2}\mathrm{Cl}_{\mathfrak m}(K)[2]$ using the cubic point field and the two larger real roots. The class ranks remain unknown. | 🟢 [Independent 2-descent argument](chapter14/rank4/README.md) · 🔵 [Local checks](chapter14/rank4/replay.txt) |
+| C14.91 | At conductor 98086774389245689616, $d_0=0$ and $\dim U_0=2$. Both signed excesses are two over weight 28. | 🟢 [Parent classes and transfer](chapter14/comparison4/README.md) · 🔵 [Local projections and rows](chapter14/comparison4/check.gp) |
+| C14.92 | Under the archived weight-one triple conditions with $(5/\ell)=-1$, the minimum conductor is 8533889103720620666 at $(\ell,p,n)=(13,227,1423)$. | 🟢 [Cutoffs and local conditions](chapter14/family4/README.md) · 🔵 [GP search](chapter14/family4/search.gp) and [reverse enumeration](chapter14/family4/minimum.py) |
+| C14.93 | Under the C14.89 pairing laws, ten distinct radical vectors force degeneracy after deleting any two coordinates. | ✅ [Failure.lean](chapter14/formal4/Failure.lean) · [Scope](chapter14/formal4/README.md) |
 
 ## Operator and matrix study
 
