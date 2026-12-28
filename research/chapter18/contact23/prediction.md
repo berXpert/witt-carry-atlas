@@ -1,0 +1,14 @@
+# One pair later
+
+Base `b85259a319712dd2c74fefabb4c9c45bf1ab2a34`.
+
+After the normalized 11 the second trit is zero. Predict Euler
+order 244 on the stripped first row for both seeds and no
+nonempty equality, even for the rotation 1122. The primitive row
+of the five-pair suffix at trit zero should have vanishing first
+entry and unit second constant after stripping three powers.
+The next reverse gain should therefore force a nonzero first
+constant. Test all three entering trits and both first signs,
+direct ghost derivatives at the cut and after losses, and sparse
+silence through eight inserted pairs. Do not equate sparse silence
+with equality.
