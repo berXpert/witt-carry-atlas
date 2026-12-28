@@ -1,0 +1,15 @@
+206464
+False 0 6 0 32
+False 0 6 2 32
+False 0 7 0 32
+False 0 7 1 32
+False 1 6 0 64
+False 1 6 1 128
+False 1 6 2 64
+False 1 7 0 128
+False 1 7 1 128
+True 1 6 1 25728
+True 1 6 2 77184
+True 1 7 0 25728
+True 1 7 1 25728
+True 1 7 2 51456

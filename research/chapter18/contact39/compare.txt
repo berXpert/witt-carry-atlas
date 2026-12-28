@@ -1,0 +1,4 @@
+True False Counter({1: 70, 2: 10, 3: 10}) Counter({1: 120}) Counter({1: 96, 2: 12})
+True True Counter({1: 70, 2: 10, 3: 10}) Counter({1: 120}) Counter({1: 96, 2: 12})
+False False Counter({1: 64, 2: 8, 3: 8}) Counter({1: 104}) Counter({1: 84, 2: 10})
+False True Counter({1: 64, 2: 8, 3: 8}) Counter({1: 104}) Counter({1: 84, 2: 10})

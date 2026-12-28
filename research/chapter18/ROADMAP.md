@@ -73,7 +73,53 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 39
+## Resume here · Cycle 40
+
+Fetch the integrated base, record its SHA and freeze controls
+before extending any census. Keep the odd all-unit, even
+interior-zero and signed-survival domains explicit.
+
+1. **Astra Researcher · Length.** Find a positive inverse or a
+   direct lift outside the [rotation rules](mid39/README.md#construction-rules).
+   Can it beat the dense-anchor obstruction? Compare coverage of
+   the upper half of the slots with the sparse geometric example.
+2. **Vela · Contact.** Decide whether the full simultaneous
+   projected H,E orbit predicts both signed children on the
+   [tied ten-unit sample](contact39/README.md). Test the equal
+   ratio-head control before enlarging the measurement. Derive a
+   recurrence for the negative hits through sixteen units with
+   the same zero, tracking nontied parents separately.
+3. **Visibility.** Start with [192 prefixes](cost39/pending.txt).
+   Extend the coupled row-13 precision at lattice index 990 and
+   account for the next cross term at 1215. Compare the 128
+   unprefixed-only cases with the 64 recurring ones. Reconcile
+   the upstream ledger and alternating controls before claiming
+   a sharp endpoint.
+4. **Paper II.** On the diagonal offset class the [reverse
+   ratio](synthetic2/README.md#32-reading-recent-digits-from-the-opposite-end)
+   loses its unit denominator. Classify the leading degree loss and
+   test whether shifting to the first nonzero coefficient restores
+   a suffix decoder. Seek a small observable away from the terminal
+   slots at the entropy scale.
+5. **Astra Lean.** Prove the terminal-slot propagation and the
+   single reverse step, including the degree loss of the inverse.
+   Separate the five-unit identity, affine truncation and survival
+   assumptions from the local algebra.
+
+## Cycle 39 · Results
+
+Base `b07326cf07698c62ecdac07ba757fba690ab5d31`.
+[Recursive rotations](mid39/README.md) improve sufficient length
+and have a matching lower bound for the specified implementation.
+[Lean](formal39/README.md) verifies complementary products and the
+first variation. [Contact](contact39/README.md) needs one invariant
+trit above the projected orbit and has four negative offsets at
+fourteen units. [Visibility](cost39/README.md) resolves 448 of 640
+remaining prefixes. [Paper II §§31–33](synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset)
+recovers an offset difference and recent digits from high slots.
+See [C18.202–209](../CONJECTURES.md#chapter-18) and [replays](../../CHECKS.md#cycle-39).
+
+### Original questions
 
 Record the integrated fetched base and freeze thresholds and controls
 before new scans. Coordinate with the [parallel threads](../HANDOFF.md#chapter-18)

@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–38 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–39 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1817,3 +1817,138 @@ the largest bound through m and absorbing the point-start
 factor $3^m$ gives the assertion. Only the cost per family is
 used here. A proof of faster mixing from the number of digits
 controlled by each family would need an additional estimate.
+
+### 31. A single moving slot remembers an offset
+
+Cycle 39 · base `b07326cf07698c62ecdac07ba757fba690ab5d31` ·
+[Forecast](forecast39.md) · [Decoder controls](reverse39.md)
+
+At n pairs write X,Y for the sparse arrays and $\alpha_0,\alpha_+$
+for the two readings at first offset one. For **every** word from
+five units on,
+$$
+ X_n=\ell(\alpha_+-\alpha_0),\qquad Y_n=0.
+$$
+The [seed replay](reverse39.py) checks all 32 five-unit words by
+the degree-46 calculation. Both arrays have degree at most n.
+Normalize the next letters as in §22 and write $P=p\ell$ for the
+first, $z=\ell Y_0$, $w=z-P$, and e for the product of the normalized
+second letter with w. The [pair action](../cost33/realization.md#the-pair-action)
+gives $Y'_{n+1}=0$, $Y'_n=P X_n$ and
+$X'_{n+1}=P(1+e)X_n$. The last multiplier also transports each
+offset by §24. This proves the identity, including when the
+multiplier vanishes.
+
+On joint survival, e equals the indicator of $w\ne0$.
+For $n\ge3$ this gives
+$$
+ Y_{n-1}=r(z)X_n,\qquad r(0)=1,\quad r(1)=r(2)=-1.
+$$
+Consequently even at width $m=n-1$ the single observable
+$Y_m=0$ detects exactly the diagonal offset direction $(1,1)$.
+Its limiting probability under joint survival is about 0.305533
+or 0.312076 according to the first sign, by §28. This gives a
+positive lower bound on distance from uniform using one trit.
+Inside the diagonal class the trit is identically zero, and
+outside it the two nonzero values become equiprobable. This
+moving observation concerns the end of the array. It does not
+give a single-trit obstruction at the entropy scale of §29.
+
+**The adjacent first coefficient behaves differently.** Fix
+a nondiagonal class. Set $D=X_{n-1}/X_n$ for $n\ge3$. Then
+$$
+ D'=D+\frac{1+e r(z)}{P(1+e)}
+   =D+\begin{cases} z-w&zw=0,\\0&zw\ne0.\end{cases}
+$$
+This follows by taking the coefficient immediately below the
+new top. Each surviving letter translates D. Adding this trit
+to the 48 signed states gives a matrix with positive 29th power
+by [finite multiplication](reverse39.txt). Its left Perron law
+is the signed law times the uniform trit, by the permutation
+argument of §28. Thus $X_{n-1}$ becomes uniform even conditional
+on the terminal signed state in that class.
+
+### 32. Reading recent digits from the opposite end
+
+On the same nondiagonal domain use a fresh variable T and define
+$$
+ R=\frac{T^nY(T^{-1})}{T^nX(T^{-1})}.
+$$
+The denominator is a unit. Given the terminal constant z, the
+ratio through degree $j+1$ determines the **last j normalized
+first letters** for $1\le j\le n-3$. At each nonzero destination
+it also determines the second letter by survival. At a zero
+destination either second letter acts identically on the sparse
+lists and both signed vectors.
+
+Indeed for the step from n to $n+1$ the reversed matrix gives
+$$
+ R'=\frac{T(P+R)}{T+P(1+e)+eR}\pmod{T^n}.
+$$
+The two affine corrections in the forward step affect only
+ordinary degrees zero and one, hence cannot interfere here.
+Since $R=r(z)T+O(T^2)$, the coefficient of $T^2$ in $R'$
+is $P(r(z)-1)$. A nonzero coefficient gives P directly. A
+zero coefficient forces $z=0$, giving $P=-w$ from the known
+destination. Read $z=w+P$ and undo the step by
+$$
+ R=\frac{(T+P(1+e))R'-TP}{T-eR'}.
+$$
+The denominator has order one since $1-e r(w)$ is a unit.
+The inverse loses one degree. Induction gives the asserted
+window. The [replay](reverse39.py) uses polynomial numerator
+and denominator pairs, checking every legal suffix length
+through seven pairs. Run `python3 -B reverse39.py | diff -u reverse39.txt -`
+here with pipe failure propagation.
+
+The cutoff is optimal for these ratio observations at sufficiently
+large n for each j, even given the signed terminal state. In the
+[§25 graph](joint37.txt), state 6 has predecessors 0 and 9
+with distinct second constants, hence distinct first letters.
+Each incoming edge permutes the four sign pairs. By §28 both
+predecessors with the required signs occur at the same sufficiently
+large length from a seed of the chosen direction. Land at the same
+signed state 6. The two new ratios agree through degree one
+and differ at degree two by the formula above. Append the same
+$j-1$ surviving steps. At each step the difference of the two
+fractional images equals the old difference times T times a unit,
+since the determinant is $T(T+P)$. Thus the final ratios agree
+through j and differ at $j+1$. This sharpness concerns ratios,
+without separate access to the two reversed arrays.
+
+### 33. One comparison on several slot differences
+
+Take the two [rotation families](../mid38/README.md#moving-several-digits-together)
+at one anchor. Let S be their assigned slots, with all unassigned
+digits frozen. In the signed chain of §28 the comparison of §26
+works **simultaneously** on the orthogonal sum of difference
+spaces indexed by S. Its path length B is the cost of this pair
+of families plus 17, regardless of the number of assigned slots.
+
+For a fixed input, choose the assigned control digits independently
+and uniformly. Fix the endpoint and the 17-step path to it. At
+each $s\in S$, condition on the digits assigned below s. The
+lower output slots are fixed. The two digits assigned to s give
+a uniform slot pair by the independent H and K changes. Later
+digits leave it fixed. The reserved suffix is invertible on this
+pair at fixed lower slots. Thus every difference function at s
+has mean zero under these controls. By linearity the endpoint
+mean vanishes for their entire sum, without having to condition
+on the other final slots. The proof of §26 now gives
+$$
+ \|f\|^2\le CB(\|f\|^2-\|P^B f\|^2)
+$$
+on this sum with the same absolute constant. This saves prescribed
+letters relative to concatenating individual comparisons. It
+does not multiply the spectral contraction by the size of S.
+An individual difference is already an allowed test function,
+and orthogonality alone gave the maximum of the individual
+operator norms. A stronger time estimate needs additional input.
+
+**Time consequence.** For slot s the [recursive rotations](../mid39/README.md#faster-rotation)
+at an assigned anchor cost $O(s\,2^{L(s)})$ pairs, where
+$L(s)=\log_2^*s$. The proof of §30 therefore gives a sufficient
+condition $m^3 4^{L(m)}=o(n)$ for the signed limit. The improvement
+comes from shortening the comparison paths. The lower bound for
+this specific way of building rotations is not a lower bound on
+mixing time.

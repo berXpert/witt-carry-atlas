@@ -12,9 +12,11 @@ conditional on midpoint survival. [Cycle 37](chapter18/ROADMAP.md#cycle-37--resu
 computes joint escape and gives a sharp projected parent cutoff.
 [Cycle 38](chapter18/ROADMAP.md#cycle-38--results) gives a signed
 survival law, subquadratic realization and a projected orbit
-collision. [Cycle 39](chapter18/ROADMAP.md#resume-here--cycle-39)
-asks what restores child prediction and how far shared controls
-can reduce realization and mixing times.
+collision. [Cycle 39](chapter18/ROADMAP.md#cycle-39--results)
+recovers child prediction with one extra trit and identifies a
+reverse decoder. [Cycle 40](chapter18/ROADMAP.md#resume-here--cycle-40)
+targets simultaneous orbits, diagonal offsets, shorter lifts
+and the 192 remaining visibility cases.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order
