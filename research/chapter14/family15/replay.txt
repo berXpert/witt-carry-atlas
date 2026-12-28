@@ -1,0 +1,7 @@
+rational determinant checks 486
+quadratic congruences 1852
+N, T, R, hits, p-multiples, low units, high units 45327167 89 535 0 0.0000000 -0.0084510 0.0084510
+N, T, R, hits, p-multiples, low units, high units 377983583 180 1436 0 0.0000000 -0.0001196 0.0001196
+N, T, R, hits, p-multiples, low units, high units 78652 42 187 1 0.0188679 0.1283149 0.8528172
+N, T, R, hits, p-multiples, low units, high units 78654 42 187 0 0.0000000 0.1152440 -0.1152440
+N, T, R, hits, p-multiples, low units, high units 78650 42 187 0 0.0000000 0.1110637 -0.1110637
