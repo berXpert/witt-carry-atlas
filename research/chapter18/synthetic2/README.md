@@ -920,3 +920,51 @@ a shared single-arc direction. It exercises five designs with both
 decoders on 5,832 restricted inputs and 6,408 transports. The cost
 proofs are research arguments. [Lift32](../formal32/README.md)
 verifies the underlying cubic on substituted canonical models.
+
+### 15. What the mixed label remembers about the word
+
+Cycle 33 · base `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70` · [Forecast](histories-forecast.md)
+
+**The cubic detects the presence of an initial zero.** Assume that
+the full child lies in one of the two mixed classes of §8. Membership
+here uses the low signature and the orbit of E through 1295. Under
+this promise the following are all the histories, with $n\ge0$.
+
+| Signature | Word | Label when n = 0 | Label when n ≥ 1 |
+|---|---|---:|---:|
+| 1110000 | $0^n$ followed by `21221111122` | 1 | 0 |
+| 2110000 | $0^n$ followed by `12112222211` | 1 | 0 |
+
+For example the first word and the same word prefixed by a zero
+can have identical measured children after transport to the least
+representative. Their parent orbits are disjoint. The cubic on
+the shorter prefixes of §11 distinguishes them in every parameter.
+Even the full joint orbit cannot distinguish one positive zero
+count from another within either row. All those histories transport
+to the same six parent tails at the same child. Deciding the initial
+promise from the shorter prefixes is a separate question.
+
+**Finite verification.** [histories.py](histories.py) uses the
+[degree-215 machine](../lifts25/words.py) through seven units.
+It visits 104 distinct initial states, the last fixed under another
+zero. Retain all $104\cdot128$ word prefixes in the 4,622 groups
+with identical response data. Extend each group by all sixteen
+four-unit suffixes using the [cycle 24 calculation](../lifts24/README.md).
+Keep ties of the specified signatures. For each raw jet transport
+to the [cycle 28 child](../lifts28/README.md) using both signs and
+the elementary substitutions. Reject an empty transport set.
+Check the common early parent polynomial and compare the entire
+set of transported tails with each listed orbit. Independently
+evaluate the cubic before transport. Both methods give the table
+above. For each sign the positive counts give nine distinct raw
+joint jets and the unprefixed case gives one.
+
+Run `python3 -B histories.py` here. The check asserts equality of
+the full sets of suffixes and zero counts, then uses the fixed
+state to cover every larger count. Its arithmetic input and the
+completeness of the transport search are external to Lean.
+[Lift33](../formal33/README.md) checks membership of all 24 literal
+parent records and proves their joint labels under common order-one
+polynomial substitutions. The same reading depends on only a finite
+prefix of an invertible series, so truncating that series above the
+last measured degree suffices.
