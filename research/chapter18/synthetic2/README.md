@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–30 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–31 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -519,3 +519,146 @@ arguments. [Lift30](../formal30/README.md) verifies the §9
 translation obstruction, the centered square with supplied
 parameters and the parent precision obstruction under the orbit
 hypotheses. The degree bounds in this section remain external.
+
+### 12. How many positions must the cubic read?
+
+Cycle 31 · base `9bbacc3f80a0f0da3b9930f557f477ace2288886` · [Forecast](sparse-forecast.md) · [Replay](sparse.txt)
+
+Keep the mixed orbits, sharp prefixes and canonical labels
+$\ell=0,1$ of §11. Count fixed raw positions or fixed ternary
+linear forms on the two series together. All choices are made
+before seeing the series. For a fixed sign the costs are sharp.
+
+| Decoder | Raw positions | Joint linear forms |
+|---|---:|---:|
+| Arbitrary | 7 | 3 |
+| Polynomial of degree at most three | 8 | 4 |
+
+The sign is supplied separately. If the same cubic must work for
+both signs and s counts as a variable of degree one, the sharp
+raw cost rises to **nine plus the sign**. These bounds concern
+the specified labels. A decoder allowed to reinterpret its output
+using further child data would have a different information budget.
+
+**Upper bounds.** Write
+$$
+ L=H_{423}-H_{409}-H_{411}-s q,\quad
+ M=s p-H_{414},\quad R=L+cM.
+$$
+Section 11 gives $R=u\ell$. Thus $R^2$ recovers the label from
+$L,M,c$ alone. These use seven positions. For a cubic also read
+$u=x+sc$, a linear form at fixed sign. This adds only x to the
+raw budget. For variable s use the ninth slot $z=-sc$ as in §11.
+
+**A family inside the prefixes.** Lower bounds must allow every
+other position. Use $G_2=0$ in §11 and prescribe
+$$
+ H_{409}=a,\quad H_{411}=b,\quad H_{414}=h,\quad H_{423}=r,
+$$
+setting the other entries from 409 through 423 to zero. This is
+possible by the triangular pivots of §9. Here b names a child
+coefficient. The free parent direction at 414 lets us prescribe
+p independently. Equivalently choose $c,a,b,h,p,q$ freely,
+$u=\pm1$, and either label, then set
+$$
+ r=u\ell+a+b+s q+c(h-sp).
+$$
+Indeed $G_3=-a,G_4=0,G_5=-a-c-b$. In the signed difference D
+of §11 the entries at 411,414,417,420,423 are respectively
+$c,0,-a,0,-a-b$. The varying positions in this family are
+
+| Index i | Child $H_i$ | Parent $Y_i$ |
+|---|---|---|
+| 405 | 0 | $x=u-sc$ |
+| 407 | $-c$ | $z=-sc$ |
+| 408 | $1-c^2$ | $-s(1+c^2)$ |
+| 409 | a | $sa$ |
+| 411 | b | $s(b+c)$ |
+| 414 | h | p |
+| 417 | 0 | $-sa$ |
+| 423 | r | q |
+
+All other entries are fixed given s. In particular earlier
+noncube positions in E cannot substitute for any reading here.
+
+**Raw lower bounds.** At fixed nonzero c and fixed u, changing
+the label can be hidden in any one of $a,b,h,p,q,r$ by solving
+the displayed equation for that variable. Thus one position from
+each of the six groups is necessary. With just those positions
+one can vary c while holding the readings fixed, adjusting b if
+only $s(b+c)$ is seen. Choose $h-sp$ so the resulting R changes
+from zero to u. This works even if x is also read: take distinct
+shears and opposite u giving the same x, start at zero and choose
+the slope to give the second u. A duplicate in the a group adds
+no information at fixed sign.
+
+With seven slots a cubic cannot succeed. The case including x
+was excluded above. Otherwise fix s and set $a=b=h=q=0$.
+Then $L=r,M=sp$, and for each c all pairs $L,M$ occur by choosing
+u and the label. The required output is $(L+cM)^2$. In a cubic
+without x the coefficient of $M^2$ in the reduced polynomial
+can depend on $c^2$ via slot 408. To see the obstruction one
+must track **both** mixed and square coefficients. With only one
+extra slot beyond the six groups, the coefficients of $LM$ and
+$M^2$ would both have to be affine in that single extra trit.
+The three pairs $(-c,c^2)$ are not collinear. For the b group
+use b as the free coordinate if b is read, and otherwise hold
+$b+c=0$ instead. This only translates L and leaves the quadratic
+coefficients unchanged.
+
+Here are two ways to reach eight at fixed sign. Besides the
+cubic using x, read c and slot 408 to supply $c^2$ directly.
+Then $L^2-cLM+c^2M^2$ has degree at most three in the readings.
+
+**Sign as an input.** Test the full eight-position budget on the
+same family. Up to signs and terms affine in s, the available
+coordinates besides $h,p,q,r$ are
+$$
+ x,a,A=sa,b,B=s(b+c),c,z,C=c^2,Z=sc^2.
+$$
+Four of these nine must include an a and a b representative.
+This gives $\binom94-2\binom74+\binom54=61$ choices, covering
+smaller sets by padding. For each, [sparse.py](sparse.py)
+evaluates all monomials of degree at most three including s on
+all 5,832 rows. In every case adjoining the label column raises
+the ternary rank by one. The script packs the positive and negative
+supports separately and eliminates columns by highest nonzero row.
+It also verifies all 486 transported origins in the table directly
+by substitution. Run here with assertions enabled.
+
+~~~sh
+set -eo pipefail
+python3 -B sparse.py | diff -u sparse.txt -
+~~~
+
+**Linear lower bounds.** Restrict to $a=b=h=q=0$ at fixed s.
+The image of any linear measurement list has the form
+$$
+ T(c,u)+A L+B M,
+$$
+where A and B now denote output vectors. Fix u. If A vanishes
+the labels coincide. If $B=cA$ for some c the two images collapse
+to points for that shear, but for any other shear both labels
+sweep out the same line. Thus A and B must be independent.
+In two dimensions the lines of opposite labels at different
+shears intersect, excluding two readings.
+
+In three dimensions let W be the plane spanned by A,B. For
+each shear and u both label lines lie in one coset of W.
+Different shears must use disjoint sets of cosets by the same
+intersection argument. There are only three cosets. Thus each
+shear has one coset shared by both u. On that plane the two
+signs give transverse coordinates $\pm t$ for the first label
+and $\pm(t+1)$ for the second, measured relative to the midpoint
+of the two origins by the form $L+cM$. Disjointness forces one
+pair to be zero and the other to be the two units. These lines
+cover the plane, so the quadratic part there must be
+$\pm(L+cM)^2$, using common axes A,B.
+
+For a cubic the three restricted quadratic parts depend affinely
+on the coset coordinate. Translating the origin within each plane
+does not affect this statement since the restrictions have reduced
+degree two. Their sum must therefore vanish. The three squares
+for $c=0,1,2$ are linearly independent by the Vandermonde matrix.
+This rules out a cubic in three readings and proves the table.
+The bounds in this section are research results.
