@@ -945,6 +945,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.151 | Between-pair and within-pair signed errors together give the deviation of the full-rank share after normalization. Six of 28 pairs vary by root. | 🟢 [Criterion](chapter14/comparison19/README.md) · 🔵 [Counts](chapter14/comparison19/roots.csv) |
 | C14.152 | Common dilation gives a mean-square saving after removal of the constant square contribution in the stated range. | 🟢 [Proof](chapter14/family19/README.md) · 🔵 [Controls](chapter14/family19/replay.txt) |
 | C14.153 | Lean verifies the supplied leading kernel, three pairings and conditional rank implication of C14.146. | ✅ [Pairing.lean](chapter14/formal19/Pairing.lean) · [Scope](chapter14/formal19/README.md) |
+| C14.154 | All qualifying progressions are admissible. Under Hypothesis H and the Atlas comparisons they give rank two with zero excess at $3^k+103$ for each $k≥2$. | 🟢 [Conditional argument](chapter14/rank20/README.md) · 🔵 [Local checks](chapter14/rank20/local.gp) |
+| C14.155 | Across 46 fresh pairs, 39 vary in rank with the roots and 124 of 194 distinct hits give full minors. | 🔵 [Prediction](chapter14/comparison20/PREDICTION.md) · [Scores](chapter14/comparison20/README.md) |
+| C14.156 | An upper bound for distinct-prime lifted-root spacings suffices to discard balanced squares. | 🟢 [Reduction](chapter14/family20/README.md) · 🔵 [Controls](chapter14/family20/replay.txt) |
+| C14.157 | Lean verifies the shared columns and both inverse products for the supplied marked Schur block. | ✅ [Inverse.lean](chapter14/formal20/Inverse.lean) · [Scope](chapter14/formal20/README.md) |
 
 ## Operator and matrix study
 
