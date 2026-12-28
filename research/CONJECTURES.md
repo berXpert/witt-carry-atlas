@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.150 · ✅ [Lift31](chapter18/formal31/README.md) proves the mixed label given seven coefficient identities and the shared quadratic obstruction given two shears.
+- C18.151 · 🟢 [Paper II §12](chapter18/synthetic2/README.md#12-how-many-positions-must-the-cubic-read) gives sharp raw costs 7 and 8 and joint linear costs 3 and 4 for arbitrary and cubic recovery of the prescribed labels at fixed sign. One cubic across signs needs nine positions plus s.
+- C18.152 · 🟢 [Silence](chapter18/contact31/README.md) through 51 costs three fixed linear readings with eligibility promised in the two-loss domain.
+- C18.153 · 🟢 [Insertion](chapter18/contact31/README.md) preserves every fixed graph window below 54 after sufficiently many powers of three. Three insertions first fail at 53 + 2/3.
+- C18.154 · 🟢 [Eighteenth endpoint](chapter18/cost31/README.md) 1457475879622 is sharp at the stated 49-unit ties after initial zeros given the second sign and filtered class.
+
 - C18.145 · ✅ [Lift30](chapter18/formal30/README.md) proves collapse for common readers at three translates and centered-square separation given shear and translation.
 - C18.146 · 🟢 [Two formulas](chapter18/lifts30/README.md) selected by a child bit require maximum degree four through parent slot 423 on the mixed width-81 orbits.
 - C18.147 · 🟢 [Paper II §11](chapter18/synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) gives sharp joint degree three for the same orbit labels.

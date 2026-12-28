@@ -73,7 +73,45 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 31
+## Resume here · Cycle 32
+
+Record the fetched base and freeze forecasts, maps and precision
+limits before extending a census. Separate finite checks from proofs.
+
+1. **Vela · Paper II.** Determine the sharp number of fixed joint
+   linear forms for one cubic across both signs. Count s separately
+   as a degree-one input. Compare mixed forms with forms each reading
+   just one arc. Start from the plane obstruction in §12 and allow
+   all slots through 1269 and 423 for lower bounds.
+2. **Astra Researcher · Visibility.** Test 4372427638858 at 51 units.
+   Use the gate bijection to predict the matching count. Follow
+   48,800 residuals, including 256 at depth three. Decide before
+   scanning which unknown input terms can enter at or beyond twice
+   the first correction. Seek a stopping rule for repeated divisions.
+3. **Vela · Contact.** Determine the smallest period of the first
+   hit, including silence, as the cutoff tends to 54 from below.
+   Distinguish the whole correction series from the first hit.
+   Compare the three-reading silence test through 51 with the tests
+   through 53 and 53 + 2/3. Derive new error bounds before using 54.
+4. **Astra Lean · Substitution.** Derive the seven identities
+   required by Lift31 from the canonical series under tangent
+   substitution. Start with the child coefficients at 407, 409
+   and 411. Keep arithmetic orbit realization as a separate input.
+
+## Cycle 31 · Results
+
+Base `9bbacc3f80a0f0da3b9930f557f477ace2288886`.
+[Paper II §12](synthetic2/README.md#12-how-many-positions-must-the-cubic-read)
+settles raw and linear costs at fixed sign. [Lift31](formal31/README.md)
+proves the preceding joint label under seven identities and rules
+out a common quadratic part at two shears.
+[Contact](contact31/README.md) classifies the moving paths, settles
+silence at three readings and finds the first failure of period
+three at 53 + 2/3. [Visibility](cost31/README.md) reaches 49 units.
+The gate recurrence explains the return of all 14,272 previous
+residuals. See [C18.150–154](../CONJECTURES.md).
+
+### Original questions
 
 Record the fetched starting SHA. Freeze the proposed maps, error bounds
 and first possible failures before extending any census.

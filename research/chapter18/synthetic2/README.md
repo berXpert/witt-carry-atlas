@@ -518,7 +518,10 @@ identities above cover arbitrary compositions. These are research
 arguments. [Lift30](../formal30/README.md) verifies the §9
 translation obstruction, the centered square with supplied
 parameters and the parent precision obstruction under the orbit
-hypotheses. The degree bounds in this section remain external.
+hypotheses. [Lift31](../formal31/README.md) proves the joint label
+given seven coefficient identities and the obstruction for a shared
+bilinear second difference at two shears. The substitution identities,
+arithmetic realization and polynomial interpretation remain external.
 
 ### 12. How many positions must the cubic read?
 

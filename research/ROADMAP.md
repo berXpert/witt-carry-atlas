@@ -6,9 +6,14 @@
 
 ## Chapter 18
 
+[Cycle 31](chapter18/ROADMAP.md#cycle-31--results) counts the inputs
+to the joint cubic, finds a change of insertion period and reaches
+49 units. [Cycle 32](chapter18/ROADMAP.md#resume-here--cycle-32)
+asks for uniform linear costs, first-hit periods and the 51-unit bound.
+
 [Cycle 30](chapter18/ROADMAP.md#cycle-30--results) proves the joint
 cubic and two-formula quartic bounds, settles the all-length contact
-decoder in its window and reaches 47 units. [Cycle 31](chapter18/ROADMAP.md#resume-here--cycle-31)
+decoder in its window and reaches 47 units. [Cycle 31](chapter18/ROADMAP.md#cycle-31--results)
 asks about sparse measurements, longer contact windows and 49 units.
 
 [Cycle 29](chapter18/README.md) proves sharp precision bounds
