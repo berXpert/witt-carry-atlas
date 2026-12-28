@@ -907,6 +907,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.131 | Under C14.119 the whole B nullity path converges in total variation to its chain at a common cutoff, including slowly growing lengths. | 🟢 [Argument and range](chapter14/comparison14/README.md) · 🔵 [Checks](chapter14/comparison14/check.gp) |
 | C14.132 | At the balanced scale the joint square count saves a power on average over additive shifts. The fixed center remains open. | 🟢 [Gap argument](chapter14/family14/README.md) · 🔵 [Controls](chapter14/family14/replay.txt) |
 | C14.133 | Lean verifies three adaptive versus four fixed queries for the six-coordinate Pfaffian test. | ✅ [Saving.lean](chapter14/formal14/Saving.lean) · [Scope](chapter14/formal14/README.md) |
+| C14.134 | The maximum adaptive saving equals two in sizes 12, 14 and 16. An arithmetic rectangle attains the size-twelve bound with both omissions prime. | 🟢 [Proof](chapter14/rank15/README.md) · 🔵 [Witness](chapter14/rank15/replay.txt) |
+| C14.135 | At matching parity the limiting full-rank probability before conditioning is about 63.90% under uniform sampling and 69.04% when preferring jumps. | 🟢 [Endpoint law and range](chapter14/comparison15/README.md) · 🔵 [Checks](chapter14/comparison15/check.gp) |
+| C14.136 | At the balanced scale any one block of at most $T^{7/5-\delta}$ Fourier modes per prime saves a power at zero shift for fixed $0<\delta\le1/5$. | 🟢 [Determinant and Fourier proof](chapter14/family15/README.md) · 🔵 [Controls](chapter14/family15/replay.txt) |
+| C14.137 | Lean certifies the weight-three line cover, exclusion of weight four and quotient witnesses for the binary triples. | ✅ [Plane.lean](chapter14/formal15/Plane.lean) · [Scope](chapter14/formal15/README.md) |
 
 ## Operator and matrix study
 

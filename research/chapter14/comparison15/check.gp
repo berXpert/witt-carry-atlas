@@ -1,0 +1,72 @@
+read("research/signed/retention/retention.gp");
+
+up15(s,g)=if(g,(4*3^-s+9^-s)/5,3^-s);
+limit15(g)={
+ my(w=1,E0=1);
+ for(s=1,10,
+   w*=up15(s-1,g)/(1-up15(s,g));
+   if(s%2==0,E0+=w));
+ my(q=(3/2)*3^-10,lo=1/(E0+w*q^2/(1-q^2)),hi=1/E0);
+ need(floor(10^20*lo)==floor(10^20*hi),"enclosure");
+ need(floor(10^20*lo)==[63900457663747778038,69043248878515259390][g+1],"limit");
+ print([g,floor(10^20*lo)]);
+};
+chain15(t,g)={
+ my(v=vector(t+2));v[2]=1;
+ for(i=1,t,
+   my(w=vector(t+2));
+   for(s=0,i,
+     my(p=up15(s,g));
+     if(s,w[s]+=v[s+1]*(1-p));
+     w[s+2]+=v[s+1]*p);
+   v=w);
+ need(vecsum(v)==1,"chain");
+ v[1]
+};
+limit15(0);
+limit15(1);
+
+\\ Every opposite pair uses exactly the same column and Tate row.
+marks15=List([[11,4],[23,5],[61,35]]);
+groups15=List();
+{forprime(c=353,479,
+  my(R=lift(polrootsmod(B(x),c)));
+  if(#R,
+    my(S=select(r->2*r<c,R));
+    need(2*#S==#R,"opposites");
+    listput(groups15,vector(#S,i,#marks15+i));
+    for(i=1,#S,listput(marks15,[c,S[i]]))))}
+cols15=apply(w->column(w[1],w[2]),Vec(marks15));
+entry15(i,j)=if(i!=j && marks15[i][1]==marks15[j][1],0,obstruct(cols15[i],cols15[j][1]));
+M15=Mod(matrix(#cols15,#cols15,i,j,entry15(i,j)),3);
+replay15()={
+ my(G=Vec(groups15),n=#G,b=vector(n,i,#G[i]+1),stride=vector(n,i,prod(j=1,i-1,b[j])));
+ my(N=vecprod(b),states=vector(N),nulls=vector(N),path=vector(N),mass=matrix(N,3));
+ my(full=matrix(n+1,3),totals=matrix(n+1,3));
+ need(n==9 && N==3200,"window");
+ for(u=1,N,
+   my(D=vector(n,i,((u-1)\stride[i])%b[i]),J=List([1,2,3]));
+   for(i=1,n,if(D[i],listput(J,G[i][D[i]])));
+   states[u]=D;nulls[u]=#J-matrank(vecextract(M15,Vec(J),Vec(J))));
+ path[1]=1;mass[1,]=[1,1,1];
+ for(u=1,N,
+   my(D=states[u],idx=select(i->!D[i],[1..n]),r=#idx,t=n-r);
+   totals[t+1,]+=mass[u,];
+   if(!nulls[u],full[t+1,]+=mass[u,]);
+   my(nr=sum(i=1,r,#G[idx[i]]));
+   for(i=1,r,
+     my(j=idx[i],m=#G[j],V=vector(m,l,u+l*stride[j]),s=vecmin(apply(v->nulls[v],V)));
+     my(ties=sum(l=1,m,nulls[V[l]]==s));
+     for(l=1,m,
+       my(v=V[l]);
+       need(abs(nulls[u]-nulls[v])==1,"parity");
+       path[v]+=2*path[u];
+       mass[v,]+=[mass[u,1]/nr,mass[u,2]/(r*m),if(nulls[v]==s,mass[u,3]/(r*ties),0)])));
+ need(totals==matrix(n+1,3,i,j,1),"sampling");
+ my(paths=sum(u=1,N,if(!prod(i=1,n,states[u][i]),0,path[u])));
+ need(paths==factorial(n)*2^7*8^2 && full[10,]==[3/4,3/4,876917/1088640],"nine draws");
+ print(paths);
+ forstep(t=1,n,2,print([t,full[t+1,],chain15(t,0),chain15(t,1)]))
+};
+replay15();
+quit
