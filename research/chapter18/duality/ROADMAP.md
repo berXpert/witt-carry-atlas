@@ -44,3 +44,26 @@ counterexample for each claimed diagram and a reproducible finite check
 at precisions adjacent to multiples of three. Report what is formal,
 what uses the word equations and what remains open. An evaluation
 pairing alone gives neither a self-duality nor a determinant formula.
+
+## D1 prediction freeze
+
+Fetched base `9cc77538f6a2e855bfb3b366eb38bd46e268eb25`,
+`codex/vela-18-dual1`. Before new enumerations, predict the following.
+
+* At N = 1 through 10, simultaneous differential pullback preserves
+  residues for both signs, while the transpose uses inverse pullback.
+  The cube annihilator is the polar Cartier kernel. Only the first
+  surviving slot on a tail is tangent invariant up to scalar.
+* On q = 1 through 27 expect residual transpose nullities 1 and 0
+  for signs + and −, with the offset sign twist on both duals.
+* For nonzero multiplier expect exact simultaneous commutation on
+  visibility at least N−M and failure below it for t+t².
+* At M = 81 test N = 404,405,406,455,456,457,458. Predict reverse
+  composition with shifts 810 then 2430 forward. For 111212211
+  followed by 22 then 11 predict first slots (404,2), (1214,1),
+  (3644,1). Switching 22 to 21 should kill the leading image.
+  For 211112122 and 0211112122 followed by 11 then 21 expect
+  both [C18.97](../../CONJECTURES.md) corrections +1 at B degree
+  1458, no change in A through 973 or B at 1459, and no contribution
+  to either leading transpose. Test the corrections separately on
+  ambient jets, since even restarted leading precision excludes them.
