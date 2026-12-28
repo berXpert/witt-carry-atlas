@@ -1,0 +1,8 @@
+geometric 1 36 12 4955
+geometric 2 36 12 4955
+dense digits 8 groups 4 floor cost/anchor 443
+dense digits 32 groups 6 floor cost/anchor 1793
+dense digits 128 groups 6 floor cost/anchor 1793
+dense digits 512 groups 6 floor cost/anchor 1793
+dense digits 2048 groups 6 floor cost/anchor 1793
+dense digits 8192 groups 7 floor cost/anchor 3586
