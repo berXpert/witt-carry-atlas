@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.135 · ✅ [Lift28](chapter18/formal28/README.md) proves the triangular span and scalar obstruction conditional on the two configurations in Paper II §6.
+- C18.136 · 🟢 [Orbit separation](chapter18/lifts28/README.md) across all 24 agreement classes at width 81 needs three fixed linear readings for disjoint outputs in every parameter. Linear readings constant on orbits cannot separate the two mixed classes.
+- C18.137 · 🟢 [Paper II §8](chapter18/synthetic2/README.md#8-how-much-does-knowing-the-child-save) classifies optimal coordinate lists. A child bit lowers the uniform cost to two and the canonical cost to one.
+- C18.138 · 🟢 [Contact](chapter18/contact28/README.md) explains both lost-winner changes by the second Frobenius power. With the unit word given, degrees 29 and 30 suffice for the truncated first nonnegative hit on the 8,192 tested paths.
+- C18.139 · 🟢 [Fifteenth endpoint](chapter18/cost28/README.md) 53980588138 is sharp at the specified 43-unit ties with arbitrary initial zeros given the second sign and filtered class.
+
 - C18.130 · ✅ [Lift27](chapter18/formal27/README.md) proves exactness, negative-sign inversion and naturality of the formal residual for all positive truncations. The offset calculation requires at most 81 slots.
 - C18.131 · 🟢 [Parent census](chapter18/lifts27/README.md) gives 1,357 joint orbits over 1,045 child orbits at width 81. Given the full child, degree 426 is sharp for the purity cutoff and 423 is sharp outside the synchronized cases.
 - C18.132 · 🟢 [Paper II §6](chapter18/synthetic2/README.md#6-one-reading-in-a-chosen-parameter-two-uniformly) gives sharp linear measurement costs one in chosen coordinates and two uniformly on the five exceptional fibers.

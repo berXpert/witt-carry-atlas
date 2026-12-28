@@ -10,6 +10,22 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 28
+
+Follow the [43-unit proof and replay](research/chapter18/cost28/README.md)
+for the sparse, midpoint and plus calculations. The following checks
+cover the 11-declaration Lean audit, all 24 parent classes, both signs
+and 729 tangent choices, contact and Paper II.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift28 &&
+ lake env lean ../research/chapter18/formal28/Audit.lean)
+(cd research/chapter18/lifts28 && python3 -B classify.py | diff -u expected.txt - && python3 -B verify.py)
+(cd research/chapter18/contact28 && python3 -B transport.py && python3 -B probes.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B check.py && python3 -B separate.py && python3 -B costs.py)
+~~~
+
 ### Cycle 27
 
 Run the [41-unit replay](research/chapter18/cost27/README.md) with

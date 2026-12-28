@@ -315,6 +315,10 @@ is **5997843130**. At [41 units](../cost27/README.md) it is
 **17993529382**. The earlier midpoint bound of 486 fails on the
 delayed paths in the second calculation.
 
+At [43 units](../cost28/README.md) the sharp inclusive endpoint
+is **53980588138**. The midpoint test now requires up to two
+divisions before the delayed comparison.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In

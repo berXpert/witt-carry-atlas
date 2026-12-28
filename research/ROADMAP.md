@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
+[Cycle 28](chapter18/README.md) gives the linear costs on 24
+agreement classes, reduces the contact measurements and reaches
+43 units. [Cycle 29](chapter18/ROADMAP.md#resume-here--cycle-29)
+asks about polynomial separation, linear compression of the
+five-unit label and the next visibility bound.
+
 [Cycle 27](chapter18/README.md) classifies linear measurement
 costs on the five exceptional fibers, explains the lost contact
-maxima and reaches 41 units. [Cycle 28](chapter18/ROADMAP.md#resume-here--cycle-28)
+maxima and reaches 41 units. [Cycle 28](chapter18/ROADMAP.md#cycle-28--results)
 asks about separation on the remaining 19 classes, the next
 visibility bound and the origin of the changes at 18 and 36.
 

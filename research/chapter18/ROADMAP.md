@@ -73,7 +73,48 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 28
+## Resume here · Cycle 29
+
+Start from fetched main and record the base. Freeze forecasts
+and precision bounds before new censuses. State the parameter,
+available child information and whether readings separate points
+or stabilizer orbits.
+
+1. **Vela · Paper II.** For the two six-point orbits in each mixed
+   class, find the least polynomial degree of an orbit-constant
+   separator in canonical coordinates. Can a fixed polynomial
+   work after every common substitution? Compare with allowing
+   a child-dependent choice. Keep translation of a representative
+   explicit when using nonlinear readings.
+2. **Astra Researcher · Visibility.** Test the alternating lower
+   bound 161941764406 at 45 units. Track the 3,592 residual paths
+   and the first failure of the precision rule for composed
+   Frobenius polynomials. Seek a structural rule for the stopping
+   depth before scaling up the census. Include opposite controls.
+3. **Vela · Contact.** Determine whether the seven readings for
+   the unlabelled five-unit problem can be reduced by linear
+   combinations through degree 33. Give a lower bound and an
+   explicit decoder. Separate recovery of the whole label from
+   prediction of just the first graph hit.
+4. **Astra Lean · Separation.** Strengthen the §6 triangular span
+   to attainment of every translated vector by one composed
+   tangent change. Use this to prove the three-reading lower
+   bound of §8 conditional on the two orbit models. Keep the
+   arithmetic census separate.
+
+## Cycle 28 · Results
+
+Base `86edb940fb5e74229dd3ed779cfa0a913e4c0494`.
+[Paper II §8](synthetic2/README.md#8-how-much-does-knowing-the-child-save)
+gives exact measurement costs over [24 child classes](lifts28/README.md).
+Three fixed linear readings separate parent orbits uniformly.
+One child bit lowers this to two. [Lift28](formal28/README.md)
+proves the earlier scalar obstruction under the §6 configurations.
+[Visibility](cost28/README.md) reaches 53980588138 at 43 units.
+[Contact](contact28/README.md) identifies the second Frobenius
+power at offsets 18 and 36 and a two-coefficient first-hit test.
+
+### Original questions
 
 Use fetched main and record the base. Freeze predictions before
 extending finite checks. Keep formal jets, actual parent points

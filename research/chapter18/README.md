@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 28 · Measuring parent orbits
+
+[Paper II §8](synthetic2/README.md#8-how-much-does-knowing-the-child-save) · [Replay](../../CHECKS.md#cycle-28) · [Cycle 29 questions](ROADMAP.md#resume-here--cycle-29)
+
+Across the [24 agreement classes](lifts28/README.md), three fixed
+linear readings separate parent orbits after every common change
+of parameter. Degrees 405, 414 and 423 work. Knowing whether the
+child is in one of the two mixed classes lets us choose just two.
+Requiring each linear reading to be constant on each orbit makes
+separation impossible. [Lift28](formal28/README.md) verifies the
+scalar lower bound for the earlier five-fiber calculation.
+
+At [43 units](cost28/README.md) the sharp inclusive digit endpoint
+is 53980588138 for the specified ties. In the [contact calculation](contact28/README.md)
+two five-unit coefficients at 29 and 30 suffice given the unit
+word to predict the first nonnegative hit through offset 51.
+
 ## Cycle 27 · How many measurements distinguish parents?
 
-[Paper II](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-27) · [Cycle 28 questions](ROADMAP.md#resume-here--cycle-28)
+[Paper II](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-27) · [Cycle 28 questions](ROADMAP.md#cycle-28--results)
 
 Over the five exceptional children, 13 parent points form singleton
 stabilizer orbits. In the chosen coordinates one ternary reading,
