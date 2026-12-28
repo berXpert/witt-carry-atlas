@@ -7,9 +7,22 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 31 · Counting the inputs of a cubic
+
+[Paper II §12](synthetic2/README.md#12-how-many-positions-must-the-cubic-read) · [Replay](../../CHECKS.md#cycle-31) · [Cycle 32 questions](ROADMAP.md#resume-here--cycle-32)
+
+At fixed sign the mixed orbit label needs eight raw positions or
+four joint linear readings for a cubic. An unrestricted decoder
+needs seven or three respectively. [Lean](formal31/README.md)
+verifies the cubic under the coefficient identities of §11.
+
+[Three readings](contact31/README.md) decide silence through offset
+51 for promised inputs. The next change in insertion period occurs
+at 53 + 2/3. The [49-unit endpoint](cost31/README.md) is 1457475879622.
+
 ## Cycle 30 · What does one bit cost?
 
-[Paper II §11](synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) · [Replay](../../CHECKS.md#cycle-30) · [Cycle 31 questions](ROADMAP.md#resume-here--cycle-31)
+[Paper II §11](synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) · [Replay](../../CHECKS.md#cycle-30) · [Cycle 31 questions](ROADMAP.md#cycle-31--results)
 
 On the two mixed signatures a joint cubic labels the parent orbits.
 Giving the child one bit to choose between [two fixed parent

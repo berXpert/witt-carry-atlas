@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 31
+
+Use the [49-unit replay](research/chapter18/cost31/README.md) for the
+gate comparison and both midpoint scans. Contact requires C++17.
+The sparse replay checks the origins and all 61 rank comparisons.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift31 && lake env lean ../research/chapter18/formal31/Audit.lean)
+(cd research/chapter18/synthetic2 && python3 -B joint.py && python3 -B sparse.py | diff -u sparse.txt -)
+(cd research/chapter18/contact31 && (python3 -B audit.py && python3 -B silence.py) | diff -u expected.txt -)
+~~~
+
 ### Cycle 30
 
 Follow the [47-unit replay](research/chapter18/cost30/README.md) for
