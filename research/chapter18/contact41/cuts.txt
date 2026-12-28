@@ -1,0 +1,3 @@
+nonbranching keys 16
+prefix comparisons 51374
+tangent searches [(155, 9840), (188, 7890), (190, 5170), (191, 4288)]
