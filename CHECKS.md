@@ -1693,6 +1693,23 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 6
+
+Use the [cycle 2 dependencies](#chapter-14--cycle-2) on macOS or Linux for the [cycle 6 results](research/chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc). From the root run
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank6/check.sh "$gp" --full
+for n in 4 5 6; do
+  "$gp" -fq -s 512M "research/chapter14/comparison$n/check.gp"
+done
+sh research/chapter14/formal6/check.sh "$gp"
+"${FLINT_PYTHON:-python3}" -B research/chapter14/family6/paired.py "$gp"
+~~~
+
+The full class check certifies the invariants 4, 2, 2 at $s=6$. Omit `--full` for the fast witness checks. The projection replays include two vanishing projections and independent points at ranks two and four. The formal replay regenerates both matrices and checks five new axiom reports. Allow several minutes for the cache comparison. It regenerates both controls twice and tests restarts on a contiguous interval. Append `--adjacent` to run only that interval. No full minimum-conductor moment or large class group computation is included.
+
 ## Chapter 14 · Cycle 5
 
 Use the [cycle 2 dependencies](#chapter-14--cycle-2) for the [four assignments](research/chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc). From the repository root run

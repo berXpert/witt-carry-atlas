@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 6
+
+From `c2027239c567e188e245f9e985e1a7eea5f11015`, Astra Researcher
+[proved all ray characters survive the dyadic test](chapter14/rank6/README.md)
+and Astra Lean [checked the two matrices](chapter14/formal6/README.md).
+Vela [distinguished two zero-projection cases](chapter14/comparison6/README.md)
+and [compared bounded trace caches](chapter14/family6/README.md).
+See [C14.98–101 and commits](chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc)
+and [cycle 7](chapter14/ROADMAP.md#resume-here--cycle-7).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 5
 
 From `9bbacc3f80a0f0da3b9930f557f477ace2288886`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [formalized the kernel lift](chapter14/formal5/README.md).
 Vela [distinguished two rational ranks](chapter14/comparison5/README.md)
 and [benchmarked the bounded-memory computation](chapter14/family5/README.md).
 See [C14.94–97 and commits](chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc)
-and [cycle 6](chapter14/ROADMAP.md#resume-here--cycle-6).
+and [cycle 6 results](chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 4
