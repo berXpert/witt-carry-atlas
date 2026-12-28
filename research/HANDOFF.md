@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 5
+
+From `9bbacc3f80a0f0da3b9930f557f477ace2288886`, Astra Researcher
+[separated the signature contribution](chapter14/rank5/README.md)
+and Astra Lean [formalized the kernel lift](chapter14/formal5/README.md).
+Vela [distinguished two rational ranks](chapter14/comparison5/README.md)
+and [benchmarked the bounded-memory computation](chapter14/family5/README.md).
+See [C14.94–97 and commits](chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc)
+and [cycle 6](chapter14/ROADMAP.md#resume-here--cycle-6).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 4
 
 From `9d9c92b8d38f5128412706124c38d364ac037da8`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [proved the obstruction to deleting two coordinates](chapter14/fo
 Vela [found two unramified classes with no ordinary classes](chapter14/comparison4/README.md)
 and [certified the minimum weight-one triple conductor](chapter14/family4/README.md).
 See [C14.90–93 and commits](chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc)
-and the [cycle 5 briefs](chapter14/ROADMAP.md#resume-here--cycle-5).
+and the [cycle 5 results](chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc).
 The second weight-16 rank and C14.70 remain open.
 
 ## Chapter 14 · Cycle 3

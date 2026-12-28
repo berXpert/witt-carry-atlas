@@ -830,6 +830,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.91 | At conductor 98086774389245689616, $d_0=0$ and $\dim U_0=2$. Both signed excesses are two over weight 28. | 🟢 [Parent classes and transfer](chapter14/comparison4/README.md) · 🔵 [Local projections and rows](chapter14/comparison4/check.gp) |
 | C14.92 | Under the archived weight-one triple conditions with $(5/\ell)=-1$, the minimum conductor is 8533889103720620666 at $(\ell,p,n)=(13,227,1423)$. | 🟢 [Cutoffs and local conditions](chapter14/family4/README.md) · 🔵 [GP search](chapter14/family4/search.gp) and [reverse enumeration](chapter14/family4/minimum.py) |
 | C14.93 | Under the C14.89 pairing laws, ten distinct radical vectors force degeneracy after deleting any two coordinates. | ✅ [Failure.lean](chapter14/formal4/Failure.lean) · [Scope](chapter14/formal4/README.md) |
+| C14.94 | In C14.90 the real places add one to the ordinary 2-rank exactly when all generators of square fractional ideals have matching upper signs. One may also quotient the ray group by the even-root dyadic prime for the bound. | 🟢 [Sign and local arguments](chapter14/rank5/README.md) · 🔵 [Controls](chapter14/rank5/replay.txt) |
+| C14.95 | At $t=75/47,-171/70$ from the 4528 parent, both have $d_0=\dim U_0=2$, weight 28 and signed degrees $(30,30)$. The respective rational ranks are zero and two. | 🟢 [Local projections, parity and independent rank evidence](chapter14/comparison5/README.md) · 🔵 [Witnesses](chapter14/comparison5/check.gp) |
+| C14.96 | Streaming in blocks of 32,768 reproduces all 432 accumulator entries of the C14.75 controls. The minimum-conductor run was sampled only. | 🔵 [Benchmark and limits](chapter14/family5/README.md) · [Verifier](chapter14/family5/verify.py) |
+| C14.97 | For a compatible pairing with the supplied block laws, a right inverse and zero Schur complement on four residual trits give an injection into the radical, precluding all two-coordinate deletions. | ✅ [Lift.lean](chapter14/formal5/Lift.lean) · [Scope and control](chapter14/formal5/README.md) |
 
 ## Operator and matrix study
 
