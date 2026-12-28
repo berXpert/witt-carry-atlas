@@ -2,15 +2,15 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 14 tests](#resume-here--cycle-14). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 15 tests](#resume-here--cycle-15). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
-**Current route.** The [cycle 8 review](#cycle-8-results--2026-12-28-utc) keeps the primes 11 and 23 in the rank test while placing large weight on an omitted prime. The parent line now has an exact example at $H=3^{60}+3$. The [cycle 9 results](#cycle-9-results--2026-12-28-utc) include a six-prime example at $3^{60}+5$ and a binary sieve argument giving rank at most 14 for each target. The [cycle 10 audit](#cycle-10-results--2026-12-28-utc) lowers that upper bound to 12 and gives an eight-prime example at $3^{60}+7$. The [cycle 11 results](#cycle-11-results--2026-12-28-utc) include a ten-prime example at $3^{60}+9$ and a twelve-factor bound counting multiplicity. The [cycle 12 results](#cycle-12-results--2026-12-28-utc) give exact completion ranks and narrow the range of repeated primes. The [cycle 13 results](#cycle-13-results--2026-12-28-utc) allow two primes at the same cutoff in the averaged nullity law. The next objective is to obtain even residual support and maximal obstruction rank together. The [weight-one moment computation](family8/README.md#separate-trace-count-for-the-minimum) is a separate C14.74–75 experiment.
+**Current route.** The [cycle 8 review](#cycle-8-results--2026-12-28-utc) keeps the primes 11 and 23 in the rank test while placing large weight on an omitted prime. The parent line now has an exact example at $H=3^{60}+3$. The [cycle 9 results](#cycle-9-results--2026-12-28-utc) include a six-prime example at $3^{60}+5$ and a binary sieve argument giving rank at most 14 for each target. The [cycle 10 audit](#cycle-10-results--2026-12-28-utc) lowers that upper bound to 12 and gives an eight-prime example at $3^{60}+7$. The [cycle 11 results](#cycle-11-results--2026-12-28-utc) include a ten-prime example at $3^{60}+9$ and a twelve-factor bound counting multiplicity. The [cycle 12 results](#cycle-12-results--2026-12-28-utc) give exact completion ranks and narrow the range of repeated primes. The [cycle 13 results](#cycle-13-results--2026-12-28-utc) allow two primes at the same cutoff in the averaged nullity law. The [cycle 14 argument](#cycle-14-results--2026-12-28-utc) extends this to the whole nullity path, including slowly growing lengths. The next objective is to obtain even residual support and maximal obstruction rank together. The [weight-one moment computation](family8/README.md#separate-trace-count-for-the-minimum) is a separate C14.74–75 experiment.
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 13 handoff](../HANDOFF.md#chapter-14--cycle-13) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 14 handoff](../HANDOFF.md#chapter-14--cycle-14) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -318,9 +318,29 @@ All four assignments began at fetched `3e2ae8daccc42037eb7194a9ca3a145a31d41815`
 3. **Parity.** Independently audit C14.124. For cofactors above $X^2$, test whether counting occupied root classes across cofactors or exploiting the two octics together can save a power. Record the exact loss and the signed estimate still needed if the method stalls.
 4. **Formal scope.** Extend C14.125 to the free alternating block on four unseen coordinates from C14.122. Certify ranks zero, two and four and an explicit worst case for coordinate queries. Separate basis changes and arithmetic assumptions from the finite argument.
 
-## Resume here · Cycle 14
+## Cycle 14 results · 2026-12-28 UTC
+
+All four assignments began at fetched `b14612eed364c772da6818fade787834ab8d18c2`. See the [combined replay](../../CHECKS.md#chapter-14--cycle-14) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Assignment and commit | Result | Limit |
+|---|---|---|
+| 1 · [Adaptive savings](rank14/README.md) · `8351713` | C14.130. The maximum gap is unbounded across alternating matrices. A saving of two first occurs in size twelve, with seven fixed queries versus five adaptive. | No archived arithmetic start tested here saves two. |
+| 2 · [Simultaneous prime paths](comparison14/README.md) · `d3c28b9` | C14.131. At a common cutoff $X$ the whole nullity path follows the limiting chain up to vanishing total variation error when $\log(t+1)=o(\sqrt{\log X})$. | Uses C14.119 with fixed starting data. Exact residual support is unconstrained. |
+| 3 · [Balanced square count](family14/README.md) · `995db99` | C14.132. Counting the cofactor and square together saves a factor $X^{16/45}$ on average over specified additive shifts. | At zero shift the sieve upper bound matches the guaranteed mass. The missing discrepancy and signed sum remain open. |
+| 4 · [Adaptive strategy in Lean](formal14/README.md) · `1fc40c2` | C14.133. Lean proves three adaptive versus four fixed queries for the six-coordinate Pfaffian test. | The determinant identity and arithmetic transport are external. |
+
+**C14.70 remains open.** Sampling a long sequence of primes before prescribing the residual octic factorization leaves the joint arithmetic problem unresolved. The rank upper bound on the sifted family stays at twelve.
+
+### Original cycle 14 briefs
 
 1. **Rank retention.** Determine how large the gap between fixed and adaptive worst-case costs in C14.126 can be. Give a bound in terms of the dimension and coordinate multiplicities of the projected space. Find or exclude savings of two in small realizable matrix states and test the archived controls with more hidden columns.
 2. **Existence.** Audit the cyclic cubic reduction in C14.127. Extend the equal-cutoff argument to any fixed number of B primes by tracking which varying primes ramify in each inducing field and bounding the multiplicity of exceptional histories. Compare with a three-step equal-window control and keep exact support separate.
 3. **Parity.** Audit the collision estimate in C14.128 and focus on the worst range near $w=X^{8/3}$. Test a joint count of cofactor and repeated prime using the square congruence or an average over twists. State the gain over the trivial pair count and the signed estimate still needed.
 4. **Formal scope.** Formalize the first strict adaptive saving of C14.126 for the six-coordinate support-four case, or a self-contained finite reduction to it. Exhibit the fixed-query obstruction and the adaptive strategy. Specify which changes of coordinates preserve the query model.
+
+## Resume here · Cycle 15
+
+1. **Rank retention.** Optimize the adaptive saving at fixed matrix size under C14.130. Determine the largest gap in size twelve, or give certified upper and lower bounds. Test whether a gap of two occurs in larger arithmetic rectangles with explicitly verified omissions.
+2. **Existence.** Audit the uniform character bound and exceptional histories in C14.131. For growing lengths of matching parity, compute the limiting full-rank probability for each rule and bound convergence from fixed starting data. Compare with finite equal-window paths. State what is missing to condition on residual factorization.
+3. **Parity.** Check the gap argument of C14.132 and attack the zero-shift discrepancy directly. Separate low and high frequencies of the square congruence, give a provable range of savings and quantify the outstanding estimate at the balanced scale. Preserve the signed correction.
+4. **Formal scope.** Formalize the projective-plane step in the size-twelve example of C14.130. Certify the coverage by lines of weight three and exclusion of weight four, and identify the minimax and coordinate assumptions required to infer the query gap.
