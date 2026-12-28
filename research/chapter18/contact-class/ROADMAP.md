@@ -42,3 +42,38 @@ Before extending a census freeze a candidate, hypotheses, predicted
 values and failure tests. Deliver a precise restricted theorem or a
 counterexample, a replay and a list of missing implications. Defer
 interior zeros and other entrances until the domain is explicit.
+
+## K1 result and Paper III handoff
+
+Integrated start `9cc77538f6a2e855bfb3b366eb38bd46e268eb25` ·
+[Forecast](prediction.md) `a5f7be8` · [Theorem and limits](README.md) ·
+[Finite checks](expected.txt).
+
+K1 closes the restricted recovery question below 48D for the
+prescribed transfer. The graph quotient is split. Its successive
+Frobenius quotients give a sharp leading-term threshold on the
+record families. The same-cutoff Paper I collision succeeded.
+The proposed full-window collision failed. Class-only pair
+transport failed even with both signs. Retaining response jets
+gives pullback along paths at fixed absolute surplus.
+
+### Next independent cycle K2
+
+1. Freeze a proposed smaller state and a precise precision budget
+   before searching. Can a stable relative surplus be transported
+   without retaining full response jets? Test the two initial-zero
+   histories in §3 first. Separate equality of classes from equality
+   of contact depths.
+2. Decide whether full-window projected data can recover contact by
+   a nonlinear rule on genuine histories. The record threshold
+   concerns leading terms only. Retain the negative guard and use
+   [D1 duality](../duality/README.md) to compare allowed readings.
+3. For Astra Lean, proposed independent lemma targets are the finite
+   graph cokernel isomorphism, reduction squares, the kernel of each
+   tower map and its order scaling. The arithmetic application still
+   requires the transfer and response windows. For researchers,
+   audit the precision estimates and seek a collision with different
+   child depths. These are handoff suggestions, not completed reviews.
+4. A vanishing jet at 48D gives only a lower bound. Extending the
+   transfer, interior zeros and other entrances remain separate
+   problems. Keep this track local until shared synthesis is agreed.

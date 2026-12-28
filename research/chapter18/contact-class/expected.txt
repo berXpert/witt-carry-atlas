@@ -1,0 +1,16 @@
+first projected difference E 33344
+first projected difference H 98954
+11121112111121222 2 2 E visible 33290 offset 243 ratio 122/5103
+11121112112121222 2 2 E visible 33290 offset 459 ratio 1102/45927
+11221112112121222 2 2 E visible 33290 offset 459 ratio 1102/45927
+descent (2, 2) [(-9, 1), (-3, 2), (0, 2), (2, 1), (3, 2), (4, 1), (5, 1), (8, 1)] 10 0 2
+block seed 122211211112112121222 51 1
+block seed 211112122221221212111 51 1
+winners [(('0', '6'), 12), (('0', '7'), 14), (('0', '8'), 12), (('1', '6'), 8), (('1', '7'), 12), (('1', '8'), 8)]
+label 0 hit 27 1 first -729 ratio 4/189
+label 1 hit 27 1 first 27 ratio 122/5103
+label 14 hit 18 1 first 18 ratio 731/30618
+label 46 hit 18 2 first 18 ratio 731/30618
+label 0 hit 0 1 first -729 ratio 4/189
+label 1 hit 0 2 first -729 ratio 4/189
+transport 3 paths, surplus 9, scales 9 27 81
