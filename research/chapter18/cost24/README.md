@@ -253,7 +253,7 @@ the coefficients of $E_1/t^{39366}$ through 20910
 vanish off multiples of three and at $3k$ are
 $$
  \lambda W_{13122+k}
- +[3\mid k](W+P^2)_{13122+k/3}
+ +[3\mid k] (W+P^2)_{13122+k/3}
  +[k=0]\lambda(q-\sigma p).
 $$
 The target is first nonzero $k=6561$. For
@@ -273,7 +273,7 @@ $$
 $$
 For $6561\le k\le6970$ the coefficient is
 $$
- [3\mid k](\ell C_{k/3}+pF_{k/3})
+ [3\mid k] (\ell C_{k/3}+pF_{k/3})
  +p(i\ell F_{k-4374}+h\gamma C_{k-4374}).
 $$
 Indeed $(Q-\gamma)/t_0^3=C^3$ and

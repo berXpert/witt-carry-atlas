@@ -7,7 +7,7 @@ These two examples show how an agreeing pair arises. Both use
 $s=u=1$, $r=0$ and append `22`. At width w observe g through 728
 and E through $1214+w$, then target g through 2186 and target E
 through $3644+w$. Compare parents through $404+q$ and $1214+q$
-respectively, $q=\\lceil w/3\\rceil$. The early parents agree.
+respectively, $q=\lceil w/3\rceil$. The early parents agree.
 
 ## Two different words at width 27
 
@@ -28,8 +28,8 @@ E jets are fixed through 1295 and 3725. The g jets are fixed
 through 728 and 2186. Yet for each nonzero trit c one obtains
 the exact differences
 $$
- Y(f)-Y=c t^{405}\\pmod {t^{432}},\\qquad
- P(f)-P=-c t^{1215}\\pmod {t^{1242}} .
+ Y(f)-Y=c t^{405}\pmod {t^{432}},\qquad
+ P(f)-P=-c t^{1215}\pmod {t^{1242}} .
 $$
 The g differences at 729 and 2187 are nonzero. The agreement
 is lost at the first refinement.
@@ -38,7 +38,7 @@ To reproduce f, read its line labelled `composition` left to
 right. At position h starting with 1, substitute
 $t+c_h t^{h+1}$ for t in the current series. The checker tries
 all three trits, requiring the original E coefficient at $1214+h$
-and the desired Y coefficient at $404+h$ for $h\\le27$. Here
+and the desired Y coefficient at $404+h$ for $h\le27$. Here
 each step has a unique choice. The final comparison checks
 all retained coefficients, including the target measurements.
 The substitutions witness existence. No uniqueness among all

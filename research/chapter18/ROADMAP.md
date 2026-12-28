@@ -73,7 +73,46 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 24
+## Resume here · Cycle 25
+
+Freeze predictions before extending a census. Record word and parameter
+domains, inclusive cutoffs and any assumptions inherited from earlier
+proofs. Separate formal solutions, actual histories and changes of
+parameter on a single history.
+
+1. **Realization · Vela.** At width 81 separate the [24 agreeing
+   classes](lifts24/README.md) according to whether a single history
+   suffices. Give explicit representatives where distinct histories
+   are necessary. Can the stabilizer of E predict the first width
+   at which a single-history witness disappears?
+2. **Visibility · Astra Researcher.** Test the alternating lower bound
+   1999281046 at 37 units. Track the [derivative descent](cost24/README.md)
+   by depth and determine whether its error window stays sufficient.
+   Bound the plus gaps independently and justify any increase beyond
+   the degree-814 representatives.
+3. **Contact · Vela.** Partition the 512 nine-unit prefixes by the
+   negative equations and derivative data needed in the [free-tail
+   proof](contact24/README.md). Identify which admit the two-loss
+   reduction. For any that escape it, give the missing hypothesis or
+   a witness. Test both length parities before claiming a global bound.
+4. **Lean · Astra Lean.** Formalize the effect of the quadratic
+   substitution coefficient at 405 and 1215 under the [sparse
+   support hypotheses](lifts24/README.md). Separate invariance of the
+   early coefficients from existence of a substitution preserving
+   the entire measured discrepancy.
+
+## Cycle 24 · Results
+
+Base `8c392b1bffd18d3e6e27932eeeead99c994b7263`.
+
+[Lift24](formal24/README.md) characterizes the exceptional direction.
+[All eleven-unit ties](lifts24/README.md) lose it in word coordinates
+by width 28, while [one history](example24/README.md) realizes it
+under tangent substitutions at width 81. The [35-unit proof](cost24/README.md)
+closes at 666427018. The [two-seed classification](contact24/README.md)
+removes both the first-pair and suffix restrictions.
+
+### Original questions
 
 Freeze predictions before extending a census. State the word domain,
 substitution rules and inclusive precision. Separate formal kernels

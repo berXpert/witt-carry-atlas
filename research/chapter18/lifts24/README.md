@@ -112,8 +112,8 @@ For example the last two raw cases at width 27 both have zero E
 through 1241. Signature `1102000` has tails `000200100` and
 `200200100`, giving agreement. Signature `2212000` has
 `000200100` and `100200200`. Both pairs split when E at 1242 is
-read. Thus dropping that measurement admits new histories with
-the same nine parent slots. Sign alone retains some variation
+read. Dropping that measurement admits new histories and reduces
+the compared parent tail from ten slots to nine. Sign alone retains some variation
 through width 45 and agreement through 42. For a full-width
 tangent example take `1122222` with canonical E nonzero only at
 1134,1206,1214, each coefficient 2. It has B as well as P.

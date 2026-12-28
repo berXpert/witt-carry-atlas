@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 24 began at `8c392b1bffd18d3e6e27932eeeead99c994b7263`.
+[Astra Lean](chapter18/formal24/README.md) `faed7c2` proved the variable-width
+criterion and independently checked the [contact](chapter18/contact24/README.md)
+`e433f04` reverse counts and correction calculation. [Vela](chapter18/lifts24/README.md)
+`de815a5` classified all eleven-unit ties. The [direct examples](chapter18/example24/README.md)
+`c05fbb4` check the raw boundary and two tangent substitutions.
+[Astra Researcher](chapter18/cost24/README.md) `0179b9d` established
+the 35-unit endpoint using up to three derivative reductions.
+See [replay](../CHECKS.md#cycle-24) and
+[cycle 25 questions](chapter18/ROADMAP.md#resume-here--cycle-25).
+
 Cycle 23 began at `b85259a319712dd2c74fefabb4c9c45bf1ab2a34`.
 [Astra Lean](chapter18/formal23/README.md) `371e8b4` verified the
 first mismatch and independently recomputed the reverse state cycle
@@ -16,7 +27,7 @@ width-six exception. [Astra Researcher](chapter18/cost23/README.md)
 `35ff63e` established the 33-unit endpoint. The normalized factor
 is −1 in the eight matching cases. Four equal-order sums add.
 See [replay](../CHECKS.md#cycle-23) and
-[cycle 24 questions](chapter18/ROADMAP.md#resume-here--cycle-24).
+[cycle 24 questions](chapter18/ROADMAP.md#cycle-24--results).
 
 Cycle 22 began at `0b6a70dd3d413c640a8b8f6a603c58cadba793c4`.
 [Astra Lean](chapter18/formal22/README.md) `b595310` verified transport.

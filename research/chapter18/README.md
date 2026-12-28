@@ -7,9 +7,38 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 24 · Which histories realize the exceptional term?
+
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-24) · [Cycle 25 questions](ROADMAP.md#resume-here--cycle-25)
+
+The [formal criterion](formal24/README.md) singles out differences
+supported only at degree 405 in the measured parent tail, with
+multiplier one and no extra g coefficient observed. The
+[eleven-unit classification](lifts24/README.md) shows how much the
+answer depends on the allowed changes of parameter.
+
+| Model at width 81 | Classes varying at 405 | Classes with a pure difference | Classes with nonzero linked agreement |
+|---|---:|---:|---:|
+| Original word coordinates | 0 | 0 | 0 |
+| Sign changes only | 0 | 0 | 0 |
+| Linear coefficient one | 22 | 10 | 4 |
+| Any invertible substitution | 93 | 49 | 24 |
+
+Each row counts classes in its own model. In original coordinates
+[the last agreeing pair](example24/README.md) separates at width 28.
+The same check exhibits a single history with both nonzero agreeing
+differences at width 81 after changes of parameter.
+
+* **Visibility.** [666427018 inclusive](cost24/README.md) is sharp
+  for ties after arbitrary initial zeros and 35 units. Sixteen cases
+  require three steps of the derivative comparison.
+* **Contact.** [Exactly one tail per length](contact24/README.md)
+  attains the record after either distinguished seed for six or more
+  pairs. The suffix is now a conclusion of the proof.
+
 ## Cycle 23 · When can the two transports agree?
 
-[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-23) · [Cycle 24 questions](ROADMAP.md#resume-here--cycle-24)
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-23) · [Cycle 24 questions](ROADMAP.md#cycle-24--results)
 
 [Two eleven-unit words](example23/README.md) show why the order of
 operations matters. Select histories using six measured coefficients.
