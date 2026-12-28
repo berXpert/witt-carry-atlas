@@ -1,0 +1,7 @@
+2 odd bad primes 2, dyadic classes [1,5,5]
+6 odd bad primes 3, dyadic classes [1,5,5]
+12334 odd bad primes 10, dyadic classes [1,5,5]
+17306 odd bad primes 10, dyadic classes [1,5,5]
+s=2 covers 4, ellrank [2, 2, 2, [[739632/121, 580494724/1331], [2232409/169, 1160989448/2197]]]
+s=6 without supplied points [1, 3, 2, []]
+s=6 covers 5, ellrank [3, 3, 2, [[56653261488/11449, 205595099878792332/1225043], [1555246955161/11881, 411190199757584664/1295029]]]
