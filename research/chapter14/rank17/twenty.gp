@@ -47,3 +47,6 @@ full=Mod(obmat(Q,s),3);
 need(full[1..24,1..24]==M && matrank(full)==matrank(M),"full rank and omissions");
 print("full rank and Sel3 dimension ",[matrank(full),26-matrank(full)]);
 print("weight ",sum(i=1,#Q,3^(valuation(Q[i]^2-1,3)-1)));
+lead=S[1..19,1..19];
+need(matrank(lead)==18 && matrank(lead[,1..8])==8,"leading radical");
+print("leading 19 rank ",matrank(lead));

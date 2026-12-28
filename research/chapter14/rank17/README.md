@@ -36,7 +36,7 @@ The initial maximum multiplicity is two among twelve forms. Querying the indepen
 
 I found no gap in the [C14.138 adversary](../rank16/README.md#forcing-the-plane-bound-despite-collisions). In the unavoidable case let $n\le15$ count nonzero forms and $11\le k\le n$ their distinct points. Counting unordered pairs over distinct points is essential. A line with three occupied points contributes three incidences at its remaining center, so a center of incidence one really merges only one pair. The lower bound for these centers minus the upper bound for centers meeting a repeated endpoint is at least
 $$
- 2(121-k)-k(k-1)-2(15-k)(k-1)=(k-15)(k-16)+2>0.
+ 2(121-k)-k(k-1)-2(15-k)(k-1)=(k-16)(k-17)>0.
 $$
 For the all-simple exception a hyperplane with at most three external points leaves at least three uncovered external positions. A mixed pair contributes at most two new external positions and an external pair at most one, since its line meets the hyperplane. Even at $n=15$ this covers at most $3+72+3=78<81$. The plane used after the next drop pulls back to a vector hyperplane through the first center. Intermediate dimension-preserving deletions preserve the surviving linear relations and can only reduce its weight. This also explains why the secant count is needed for the global optimum, while the explicit rectangle admits the direct weighted bound.
 
@@ -51,3 +51,7 @@ sh research/chapter14/rank17/check.sh /tmp/witt14gp/gp
 ```
 
 This replays the selected witness including the original retention checks, both primality certificates and all thirteen plane centers. It skips the discovery scan. No Lean verification is claimed.
+
+## Changing the final prime
+
+The leading nineteen-coordinate Schur block has rank eighteen. Its radical line is not contained in the first eight coordinates since those columns stay independent. Hence a replacement final coordinate with zero pairings on the first eight and a nonzero pairing on the radical would give Schur rank twenty and retained rank twenty-four. This is feasible in the alternating model. A new prime and two new certified omissions would still be required for an arithmetic witness.
