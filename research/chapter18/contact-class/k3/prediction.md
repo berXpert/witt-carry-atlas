@@ -43,3 +43,13 @@ except zero padding upon inserting 2211 immediately after a first
 digit 1 (exchange for 2), hence persistence every two levels.
 The slot-1 redundancy predicts sharp layer j−1 from both bases.
 Test the predicted child coefficients against the sparse lists.
+
+## Precision refinement after inspecting the first separating slots
+
+Relative to 4M and 14M, predict sharp inclusive common endpoints
+14,53,160,479 at M=9,27,81,243 on these samples, from the latest
+observed residual distinctions. Recompute upper tests on truncated
+data, including pairs with unequal original heads. For each latest
+pair align E fully by tangent normalization and compare H below
+the endpoint, then reverse roles. A mismatch rejects that lower
+certificate. Include direct ghost checks of the eleven-unit pair.
