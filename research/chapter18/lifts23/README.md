@@ -148,8 +148,11 @@ history of the stated word shape matching the narrowed data,
 including those missing the original width-30 key. At width 25
 the only possible early e offsets are 0,18,24 and only sign can
 change them. No outsider matches even up to sign. Through width
-24 use direct joint closure, where steps $j\ge q$ have no effect
-(the possible step-one change at 405 cancels, checked separately).
+24 use direct joint closure, where steps $j\ge q$ have no effect.
+For q = 1, the possible step-one change at 405 cancels.
+Indeed the change there under $t\mapsto t+t^2$ is
+$Y_{324}+2(Y_{378}+Y_{396}+Y_{402})=0$ by the
+[early parent formula](../fibers12/check.py).
 The extra histories affect counts only for $u=p=1$ through width
 18 and $u=p=2$ through 18 raw or 24 saturated. **At widths 1–6**
 the former admits nonzero pure constants with true linked equality,

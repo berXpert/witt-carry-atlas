@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.111 · ✅ [Lift23](chapter18/formal23/README.md) proves the raw parent formula, transport under order-one substitutions and the first mismatch at degree 810 + j for linked differences starting at 405 < j ≤ 414 with nonzero multiplier.
+- C18.112 · 🟢 [Moving the cut](chapter18/contact23/README.md) excludes every continuation longer than six pairs beginning with normalized 11 or 12 after either distinguished seed. The offsets are at most 54/153 and 253/459 of the respective targets among ties.
+- C18.113 · 🟢 [Width comparison](chapter18/lifts23/README.md) computes the cutoffs for the eight populations at widths 1–81 under raw and joint parameter changes. At width 81 the formal kernel outlasts all raw differences.
+- C18.114 · 🔵 [Two actual histories](chapter18/example23/README.md) give nonzero agreement at width six and disagreement at seven when reselecting at r = 0.
+- C18.115 · 🟢 [Tenth endpoint](chapter18/cost23/README.md) 222142342 is sharp given the second sign and filtered class for ties after any initial zeros and 33 units.
+
 - C18.107 · ✅ [Lift22](chapter18/formal22/README.md) transports the formal precision sequence from M = 243 to 729 at width 30. The induced relative map is bijective for a nonzero multiplier and zero otherwise.
 - C18.108 · 🟢 [Linked differences](chapter18/lifts22/README.md) disagree with formal transport for every surviving nonzero difference on the eight specified keys. The source kernel first vanishes at r = 28.
 - C18.109 · 🟢 [Ninth endpoint](chapter18/cost22/README.md) 74047450 is sharp for ties after arbitrary initial zeros and 31 units.

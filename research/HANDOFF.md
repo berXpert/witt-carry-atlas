@@ -6,6 +6,18 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 23 began at `b85259a319712dd2c74fefabb4c9c45bf1ab2a34`.
+[Astra Lean](chapter18/formal23/README.md) `371e8b4` verified the
+first mismatch and independently recomputed the reverse state cycle
+for [contact](chapter18/contact23/README.md) `230d95e`.
+[Vela](chapter18/lifts23/README.md) `081b634` compared widths 1–81.
+[Two histories](chapter18/example23/README.md) `e9d4f69` exhibit the
+width-six exception. [Astra Researcher](chapter18/cost23/README.md)
+`35ff63e` established the 33-unit endpoint. The normalized factor
+is −1 in the eight matching cases. Four equal-order sums add.
+See [replay](../CHECKS.md#cycle-23) and
+[cycle 24 questions](chapter18/ROADMAP.md#resume-here--cycle-24).
+
 Cycle 22 began at `0b6a70dd3d413c640a8b8f6a603c58cadba793c4`.
 [Astra Lean](chapter18/formal22/README.md) `b595310` verified transport.
 [Vela](chapter18/lifts22/README.md) `a6fb78f` classified linked differences
@@ -13,7 +25,7 @@ and independently reviewed the [second seed](chapter18/contact22/README.md)
 `ca1e8dd`. [Astra Researcher](chapter18/cost22/README.md) `b6e9e32`
 settled the 31-unit endpoint. Integration corrects the row labels
 to 25 and 26 in the scaled comparison. [Replay](../CHECKS.md#cycle-22)
-before extending the [cycle 23 questions](chapter18/ROADMAP.md#resume-here--cycle-23).
+before extending the [cycle 23 questions](chapter18/ROADMAP.md#cycle-23--results).
 
 Cycle 21 began at `90c02510226e82f3e2336eeb8e73f259d77e4e64`.
 [Astra Lean](chapter18/formal21/README.md) `279fd12` proved the

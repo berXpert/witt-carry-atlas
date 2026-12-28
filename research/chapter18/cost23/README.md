@@ -283,7 +283,7 @@ $$
 The coefficients are zero off multiples of three.
 At $3k$ through $k=2376$ they are
 $$
- \lambda W_{4374+k}+[3\mid k](W+P^2)_{4374+k/3}
+ \lambda W_{4374+k}+[3\mid k] (W+P^2)_{4374+k/3}
  +[k=0]\lambda(q-\sigma p).
 $$
 Indeed $P,W$ have positive gap at least 4374 and
