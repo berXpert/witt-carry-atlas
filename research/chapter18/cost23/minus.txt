@@ -1,0 +1,10 @@
+Counter({'constant': 1836508, 'T': 137616, ('D', 1): 43582, ('delayed', 729): 42864, 'opposite': 21130, ('delayed', 720): 6800, 'J': 6472, ('delayed', 726): 736, ('D', 0): 584, ('D', 2): 508, ('delayed', 728): 352})
+Counter({('opposite', 2): 264, ('delayed', 1): 72, ('delayed', 2): 72, ('opposite', 0): 48, ('opposite', 1): 44, ('matching', 0): 4, ('matching', 2): 4})
+1211111222112211222 new slot 0 previous slot 1
+1211112222112211222 new slot 0 previous slot 1
+1211221122121121222 new slot 2 previous slot 2
+1211221122122121222 new slot 2 previous slot 2
+2122112211211212111 new slot 2 previous slot 2
+2122112211212212111 new slot 2 previous slot 2
+2122221111221122111 new slot 0 previous slot 1
+2122222111221122111 new slot 0 previous slot 1

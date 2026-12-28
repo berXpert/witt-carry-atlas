@@ -1,0 +1,32 @@
+last 1221111111222122 p 1 orientation 2 h 2
+last 1221111222111211 p 2 orientation 1 h 1
+last 1221112111222122 p 1 orientation 2 h 2
+last 1221112222111211 p 2 orientation 1 h 1
+gap 18 1
+gap 27 4
+gap 54 28
+gap 81 5
+gap 162 43
+gap 243 78
+gap 405 32
+gap 486 28
+gap 567 8
+gap 729 50
+gap 1377 6
+gap 1458 8
+gap 1701 4
+count 295
+gap 18 403
+gap 27 1612
+gap 54 11284
+gap 81 2015
+gap 162 25369
+gap 243 28218
+gap 405 12896
+gap 486 14500
+gap 567 8
+gap 729 20150
+gap 1377 2418
+gap 1458 8
+gap 1701 4
+count 118885
