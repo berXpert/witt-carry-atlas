@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.116 · ✅ [Lift24](chapter18/formal24/README.md) proves the variable-width kernel cutoff and the criterion for a nonzero agreeing formal jet. Such a jet exists precisely at r = 0 with u = 1.
+- C18.117 · 🟢 [All eleven-unit ties](chapter18/lifts24/README.md) lose raw degree-405 variation at width 28. At width 81 full invertible substitutions give 24 classes with nonzero linked agreement.
+- C18.118 · 🔵 [Integer ghosts](chapter18/example24/README.md) witness agreement at width 27 on two words and at width 81 on one word in three parameters.
+- C18.119 · 🟢 [Eleventh endpoint](chapter18/cost24/README.md) 666427018 is sharp at ties after arbitrary initial zeros and 35 units given the second sign and filtered discrepancy.
+- C18.120 · 🟢 [All pair continuations](chapter18/contact24/README.md) of either specified seed have exactly one record tail per length from six pairs onward, with no strict improvement.
+
 - C18.111 · ✅ [Lift23](chapter18/formal23/README.md) proves the raw parent formula, transport under order-one substitutions and the first mismatch at degree 810 + j for linked differences starting at 405 < j ≤ 414 with nonzero multiplier.
 - C18.112 · 🟢 [Moving the cut](chapter18/contact23/README.md) excludes every continuation longer than six pairs beginning with normalized 11 or 12 after either distinguished seed. The offsets are at most 54/153 and 253/459 of the respective targets among ties.
 - C18.113 · 🟢 [Width comparison](chapter18/lifts23/README.md) computes the cutoffs for the eight populations at widths 1–81 under raw and joint parameter changes. At width 81 the formal kernel outlasts all raw differences.

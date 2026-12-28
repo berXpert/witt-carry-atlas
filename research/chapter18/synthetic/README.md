@@ -253,6 +253,15 @@ finds it after reselecting histories at narrower precision.
 [Two words](../example23/README.md) agree nontrivially at width six
 and separate at seven.
 
+**Variable width.** Write q = ⌈w/3⌉. [Lift24](../formal24/README.md)
+proves that the kernel vanishes at r = 3q − 2 and that a nonzero
+agreeing parent jet exists formally exactly at r = 0 with u = 1.
+Its only retained term is at degree 405. The [full classification](../lifts24/README.md)
+finds no such pairs in word coordinates from width 28 onward.
+At width 81, 24 classes admit them under joint invertible substitutions.
+[Direct checks](../example24/README.md) show that two parameterizations
+of one history can suffice.
+
 ## 5. What actual words add
 
 **Digit comparison.** For ties after arbitrary initial zeros and the
@@ -283,6 +292,10 @@ derivative product contributes first, at offset 10994 or 11474.
 At [33 units](../cost23/README.md) the sharp inclusive endpoint is
 **222142342**. Eight matching signs replace the previous opposite
 signs. In four of them both products start together and add.
+
+At [35 units](../cost24/README.md) the sharp inclusive endpoint is
+**666427018**. A recursive derivative comparison resolves the new
+cancellations in at most three steps for this length.
 
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
@@ -344,7 +357,9 @@ exclude certain contact improvements. The [single-seed theorem](../contact21/REA
 and its [extension](../contact22/README.md) force the same block at either
 specified seed. [Moving the cut](../contact23/README.md) to the first
 zero excludes every longer return even with a free continuation.
-Neither approach identifies normalized
+The [free-tail proof](../contact24/README.md) classifies every unit-pair
+continuation of length at least six at those seeds.
+These arguments do not yet identify normalized
 contact with the filtration of a natural class. That, an intrinsic
 pairing and a uniform criterion for arithmetic realization remain open.
 

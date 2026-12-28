@@ -4,10 +4,16 @@
 
 ## Chapter 18
 
+[Cycle 24](chapter18/README.md) classifies nonzero agreement on all
+eleven-unit ties for widths 1–81, proves the 35-unit endpoint and
+settles all pair continuations at two seeds. [Cycle 25](chapter18/ROADMAP.md#resume-here--cycle-25)
+asks when agreement requires distinct histories, how far the derivative
+descent extends and which other seeds can match the contact record.
+
 [Cycle 23](chapter18/README.md) separates agreement on fixed histories
 from agreement after reselecting at a narrower width. It also proves
 the tenth endpoint and excludes longer returns beginning with a zero
-second sign. [Cycle 24](chapter18/ROADMAP.md#resume-here--cycle-24)
+second sign. [Cycle 24](chapter18/ROADMAP.md#cycle-24--results)
 asks which other observations admit agreement, how the derivative
 test scales and which unrestricted tails survive the reverse test.
 

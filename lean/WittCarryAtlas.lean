@@ -266,3 +266,4 @@ import WittCarryAtlas.Binomial.Cohom20
 import WittCarryAtlas.Binomial.Relative21
 import WittCarryAtlas.Binomial.Lift22
 import WittCarryAtlas.Binomial.Lift23
+import WittCarryAtlas.Binomial.Lift24
