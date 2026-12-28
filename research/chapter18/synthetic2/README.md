@@ -968,3 +968,67 @@ parent records and proves their joint labels under common order-one
 polynomial substitutions. The same reading depends on only a finite
 prefix of an invertible series, so truncating that series above the
 last measured degree suffices.
+
+### 16. Realization when the word length varies
+
+Cycle 33 · [Sparse realization theorem and construction](../cost33/realization.md)
+
+The fixed-length fibers in §1 can exclude many formal solutions.
+Here we change the measurement and let the word length grow.
+Fix the first unit $-\lambda$ and append n unit pairs. Set $N=3^n$.
+Read coefficients of the first and second responses at degrees
+$$
+ 3N-N/3^i,\qquad 5N-N/3^i,\qquad 0\le i\le m
+$$
+for fixed $m\ge1$ and $n\ge m$. This includes the constant
+$\lambda$ of the first list and a free constant in the second.
+These are sparse coefficients in word coordinates. No parameter
+change or tie condition is imposed.
+
+**Theorem and counting consequence.** Every assignment of the
+$2m+1$ free trits occurs at every sufficiently large n. In fact,
+among all $4^n$ continuations the proportion realizing any one
+assignment converges exponentially in n to $3^{-(2m+1)}$ for
+fixed m. Thus any fixed selection of the free trits approaches
+independent uniform trits.
+
+For existence, the [pair action](../cost33/realization.md#the-pair-action)
+uses a variable x marking the slot index and truncates after
+$x^m$. Each of the four pairs is a permutation of the
+$D=3^{2m+1}$ states. On the fiber where the second constant
+vanishes there are two elementary adjustments at each order.
+They preserve the lower coefficients. Balanced commutators give
+an explicit common length bound
+$$
+ B=M+2+176M\sum_{j=1}^m j^2,
+$$
+where M is three times the smallest power of three strictly
+greater than m. The same bound works from **any** state. In
+the [prefix construction](../cost33/realization.md#exact-lengths)
+one can bring any starting second constant to zero in any
+prescribed number of pairs at least two. The subsequent adjustments
+work from any point of the zero fiber. Padding by an identity
+word gives the exact length.
+
+For the counting assertion let P be the average of the four
+permutation matrices. It preserves the uniform distribution and
+every entry of $P^B$ is at least $4^{-B}$. With J the matrix
+of uniform rows and $\delta=D4^{-B}$, write
+$$
+ P^B=\delta J+(1-\delta)R
+$$
+for a doubly stochastic R. The uniform part cancels on differences
+of probability rows. The remaining stochastic matrix cannot
+increase their total variation distance. Consequently the error
+after n pairs in total variation is at most
+$(1-\delta)^{\lfloor n/B\rfloor}$. The argument requires no
+independence assumption about the measured trits.
+
+**How long must the word be?** Counting alone requires
+$4^n\ge3^{2m+1}$. The construction gives an upper bound of
+order $m^4$. Neither the convergence rate nor this upper bound
+is claimed sharp. At $m=n$ the final second slot is zero and
+full coverage is impossible. The theorem therefore leaves open
+how quickly the measured width may grow with the word. It also
+leaves the simultaneous realization of dense jets and prescribed
+midpoint coefficients open.
