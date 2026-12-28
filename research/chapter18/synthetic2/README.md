@@ -1268,9 +1268,9 @@ The next starting constant is determined by the previous action.
 Hence the probabilities of action strings factor into precisely
 these conditional probabilities. For every $\delta>0$ a set of
 at most $2^{n(h+\delta)}$ strings carries probability tending to
-one, absorbing any final incomplete block. Its image under evaluation
-has uniform mass tending to zero whenever
-$n/m$ stays strictly below $\log_2(9)/h$. Testing on this image gives
+one, absorbing any final incomplete block. If $\limsup n/m<\log_2(9)/h$, choose $\delta$ small enough
+that $\limsup(n/m)(h+\delta)<\log_2(9)$. The image of these
+strings under evaluation then has uniform mass tending to zero. Testing on this image gives
 total variation tending to one, proving the claimed lower bound.
 The cubic upper bound of §18 still leaves a gap.
 
