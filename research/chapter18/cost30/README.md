@@ -358,7 +358,7 @@ $W=\sigma(Q-pP^2)$. Through 14526054 the [nonzero-sign formula](../cost23/README
 for $E_1/t^{28697814}$ has support only at $3k$
 with coefficient
 $$
- \lambda W_{9565938+k}+[3\mid k](W+P^2)_{9565938+k/3}
+ \lambda W_{9565938+k}+[3\mid k] (W+P^2)_{9565938+k/3}
  +[k=0]\lambda(q-\sigma p).
 $$
 The target is first nonzero $k=4782969$. For
