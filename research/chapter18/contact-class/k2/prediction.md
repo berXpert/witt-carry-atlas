@@ -33,3 +33,12 @@ degree, free through degree 8 if visibility starts at relative
 offset 1 or later, extending as required by actual visibility.
 Seek a joint collision, first on 12112 and 12212. Check substitution
 on both original polynomials.
+
+### Extended simultaneous test and linear cost
+
+After the five-unit tangent test found no joint collision, test
+the sufficient condition [H] = −x t^(10M) [E] on the same sample
+through nine units. Equal visible E heads then predict a simultaneous
+orbit collision if depths differ. Independently minimize the linear
+cost to initialize the machine from Q2 at five units through 33.
+Predict four or five trits, reject a bound by conflicting labels.
