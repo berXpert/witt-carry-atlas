@@ -287,3 +287,36 @@ These are research arguments with finite checks.
    implication and common-matrix padding. Researchers can audit
    the two precision passes, support exclusions and D7 comparison.
    No numerical Lean certification is assumed.
+
+## K8 result and Paper III handoff
+
+Start `b3fe23e78c8f54234afe098c09cd9bc56cbff045` ·
+[Forecast](k8/prediction.md) `4f8ee44` · [D8](../duality/orbit8/README.md)
+integrated separately at `81c7010` · [Paper III note](k8/README.md)
+· [Joint rotations](k8/rotation.md).
+
+Four linear readings are sharp for K7. Each minimum coordinate
+cover needs five. Every tie through 21 units on the stated stops
+now has a signed decoder above the same nine-unit cut. The new
+domain requires ten individual coefficients, admits five forms
+and still needs exactly two local storage trits. On D8's four
+parents strict contact now recovers the parent trit as well as
+the sign. Positive joint steering costs
+$O(m^2 4^{\log_2^*m}/\log m)$ pairs. These are research proofs
+with finite checks. No Lean numerical classification is claimed.
+
+### Next independent cycle K9
+
+1. Settle four versus five on the 6,201 directions. Try basis
+   choices retaining more early constraints or certify exclusion.
+   Keep the sharp three-coordinate supplement to the fixed map
+   separate from global linear cost.
+2. Compare D9 with the strict four-state quotient. Investigate
+   which signed future outputs are intrinsic on the parent orbit
+   and test a filtered realization of the recovered parent trit.
+   Freeze a 23-unit window before further changing eligibility.
+3. Reduce the rotation cost of splitting even groups. Test joint
+   all-ones lifts against the exact zero-fiber padding requirement.
+4. Suggested Astra Lean targets are the asymmetric surplus step
+   and the weakly decreasing rotation identity. Researchers can
+   independently audit the extended zero chain and D8 distinction.

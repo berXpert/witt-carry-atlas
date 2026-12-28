@@ -1,0 +1,6 @@
+K7 four keys 1024 K8 five keys 1069
+classes 251 [(1, 58), (2, 35), (3, 5), (4, 11), (5, 2), (6, 1), (7, 1), (8, 4), (9, 1)]
+split keys and max multiplicity [(12, 8), (6, 3), (14, 3)]
+directions 4747 minimum support 9 covers 4
+directions 6201 minimum support 10 covers 9
+old four unresolved 18

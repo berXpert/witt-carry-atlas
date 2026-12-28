@@ -1,0 +1,5 @@
+width 2 all digit differences and held fibers pass
+width 3 all digit differences and held fibers pass
+width 4 all digit differences and held fibers pass
+width 5 all digit differences and held fibers pass
+width 6 all digit differences and held fibers pass
