@@ -1,0 +1,62 @@
+units 13 ties 20 offsets [(27, 20)]
+fixed H conflicts 0
+first separate 1 [(1412, 50)]
+first separate -1 [(1403, 50)]
+20 tangent orbits with signs fixed
+00001211111121222 2 13
+00001211112121222 1 12
+00002122221212111 1 12
+00002122222212111 2 13
+0001211111121222 2 13
+0001211112121222 1 12
+0002122221212111 1 12
+0002122222212111 2 13
+001211111121222 2 13
+001211112121222 1 12
+002122221212111 1 12
+002122222212111 2 13
+01211111121222 2 13
+01211112121222 1 12
+02122221212111 1 12
+02122222212111 2 13
+1211111121222 2 13
+1211112121222 1 11
+2122221212111 1 12
+2122222212111 2 13
+relative cut 1413
+first separate 1 [(1412, 50)]
+first separate -1 [(1403, 50)]
+4 orbits at the reduced cut
+sharp 1211111121222 1211112121222 offsets 27 27 last trits 1 0
+units 15 ties 280 offsets [(0, 60), (3, 40), (9, 20), (27, 120), (51, 40)]
+fixed H conflicts 0
+surplus 729
+sign 1 same heads 1200 after shifts 1200
+sign -1 same heads 1200 after shifts 1200
+full
+sign 1 same heads 1200 after shifts 400
+sign -1 same heads 1200 after shifts 400
+relative cut 3933
+sign 1 same heads 1200 after shifts 400
+sign -1 same heads 1200 after shifts 400
+after shift tests 2187 1 400
+after shift tests 2187 -1 400
+cap 300 separated [((-1, 3932), 400), ((1, 3932), 400)] left 0
+sharp 121211212222111 121221212222111 offsets 27 51 last trits 1 0
+units 17 ties 1340 offsets [(0, 80), (9, 120), (27, 440), (45, 320), (81, 140), (153, 60), (162, 98), (243, 62), (459, 20)]
+fixed H conflicts 0
+surplus 729
+sign 1 same heads 79616 after shifts 79616
+sign -1 same heads 79616 after shifts 79616
+full
+sign 1 same heads 16016 after shifts 14016
+sign -1 same heads 16016 after shifts 14016
+relative cut 12807
+sign 1 same heads 16016 after shifts 14016
+sign -1 same heads 16016 after shifts 14016
+after shift tests 6561 1 14016
+after shift tests 6561 -1 14016
+cap 1500 separated [((-1, 11681), 6400), ((-1, 11708), 6400), ((-1, 11719), 200), ((-1, 12697), 16), ((1, 11708), 12800), ((1, 12697), 16)] left 2200
+extra 0 [((-1, 11890), 400), ((-1, 12788), 400), ((1, 11890), 400), ((1, 12070), 100), ((1, 12142), 50), ((1, 12148), 50), ((1, 12788), 400)] 400
+extra 45 [((-1, 12806), 200), ((1, 12806), 200)] 0
+sharp 11121112112121222 11121122112121222 offsets 459 243 last trits 0 2
