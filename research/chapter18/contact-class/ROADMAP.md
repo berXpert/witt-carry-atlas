@@ -254,3 +254,36 @@ with finite checks, open to independent review.
    the normalized linear exclusion step. Researchers can audit
    the complete zero chain and replay the restricted search
    independently. Keep these separate from verified Lean results.
+
+## K7 result and Paper III handoff
+
+Integrated D7 base `b26ef9ed8012ea1964fbdef601babbfbf11aa1c9`.
+[Forecast](k7/prediction.md) `c829ab2` · [Nineteen units](k7/README.md)
+· [Decoder](k7/decoder.py) · [Joint steering](k7/steering.md).
+
+All nineteen-unit ties now join the K6 domain for arbitrary initial
+zeros. The frozen positive cutoff 1458 suffices, with last hit
+1377. Both K6 saved and measured keys split. Reindexing 216 labels
+still needs exactly two local trits. Five linear forms on nine
+coordinates work. On the original K6 domain four linear forms
+need exactly ten coordinates. D7's two strict contact futures on
+the four parents persist. Positive steering now costs at most
+order $m^{1+\log_2 6}$ pairs per prescribed pair of centers.
+These are research arguments with finite checks.
+
+### Next independent cycle K8
+
+1. Decide four versus five linear forms on the enlarged domain.
+   All four-form supports through eleven fail. Seek a certificate
+   on the full 23 columns or an explicit map. Compare the four
+   minimal coordinate covers and the fixed K6 retrofit.
+2. Compare D8 with the ancestor. Before changing K2 eligibility,
+   freeze a positive window for all remaining 21-unit ties.
+   Track first failure of the saved state and full cut separately.
+3. Seek a simultaneous rotation construction using the common
+   zero-fiber matrix of K7. Preserve the second fiber exactly at
+   each completed adjustment. Keep length and probe count separate.
+4. Suggested Astra Lean targets are the surplus cancellation
+   implication and common-matrix padding. Researchers can audit
+   the two precision passes, support exclusions and D7 comparison.
+   No numerical Lean certification is assumed.
