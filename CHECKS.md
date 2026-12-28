@@ -1808,6 +1808,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 21
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-21-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank21/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison21/check.gp
+sh research/chapter14/family21/check.sh "$gp"
+sh research/chapter14/formal21/check.sh "$gp"
+~~~
+
+The checks cover the split support and ECPP proofs, local products, eight spacing windows and the supplied 24-coordinate inverse. The general sieve estimate and arithmetic comparisons remain outside Lean.
+
 ## Chapter 14 · Cycle 20
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-20-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.

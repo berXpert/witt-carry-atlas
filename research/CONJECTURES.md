@@ -958,6 +958,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.155 | Across 46 fresh pairs, 39 vary in rank with the roots and 124 of 194 distinct hits give full minors. | 🔵 [Prediction](chapter14/comparison20/PREDICTION.md) · [Scores](chapter14/comparison20/README.md) |
 | C14.156 | An upper bound for distinct-prime lifted-root spacings suffices to discard balanced squares. | 🟢 [Reduction](chapter14/family20/README.md) · 🔵 [Controls](chapter14/family20/replay.txt) |
 | C14.157 | Lean verifies the shared columns and both inverse products for the supplied marked Schur block. | ✅ [Inverse.lean](chapter14/formal20/Inverse.lean) · [Scope](chapter14/formal20/README.md) |
+| C14.158 | Splitting one residual into three primes gives a rank-two example on 28 primes at weight $3^{60}+105$. | 🟢 [Criterion](chapter14/rank21/README.md) · 🔵 [Support and certificates](chapter14/rank21/split.gp) |
+| C14.159 | The local product for C14.154 is root independent and lies between 64.591 and 64.616. | 🟢 [Bounds](chapter14/comparison21/README.md) · 🔵 [Checks](chapter14/comparison21/check.gp) |
+| C14.160 | Subpower reduced denominators contribute negligibly to the sifted balanced square pair test. | 🟢 [Proof](chapter14/family21/README.md) · 🔵 [Unsifted spacings](chapter14/family21/replay.txt) |
+| C14.161 | Lean verifies the forced pivot, Schur elimination and both inverse products for the supplied matrix of size 24. | ✅ [Schur.lean](chapter14/formal21/Schur.lean) · [Scope](chapter14/formal21/README.md) |
 
 ## Operator and matrix study
 
