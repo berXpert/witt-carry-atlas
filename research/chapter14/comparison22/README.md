@@ -6,7 +6,7 @@ Vela · `codex/vela-14-law22` · base `b26ef9ed8012ea1964fbdef601babbfbf11aa1c9`
 $$
 \frac12\prod_{i\ge1}(1-3^{1-2i})=0.3195022883\ldots
 $$
-before the product cutoff. The same argument works **directly with the residue-class mass** in §2.3. The passage to actual fractions still needs the separate uniform sieve lower bound. The finite §3 census agrees with the proposal.
+before the product cutoff. The same argument works **directly with the residue-class mass** in §2.3. The passage to actual fractions uses the [separate uniform sieve lower bound](../family22/README.md). The finite §3 census agrees with the proposal.
 
 ## Three weights and the sampling law
 

@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 22](../chapter14/ROADMAP.md#cycle-22-results--2026-12-28-utc)** checks [pair cancellation](../chapter14/rank22/README.md), combines the [pattern law](../chapter14/comparison22/README.md) with a [uniform sieve](../chapter14/family22/README.md) and verifies the [scalar bound in Lean](../chapter14/formal22/README.md).
+
 **[Cycle 21](../chapter14/ROADMAP.md#cycle-21-results--2026-12-28-utc)** gives [rank two on 28 primes](../chapter14/rank21/README.md), bounds the [local product](../chapter14/comparison21/README.md), removes [small denominators for sifted pairs](../chapter14/family21/README.md) and verifies the [earlier retained matrix in Lean](../chapter14/formal21/README.md).
 
 **[Cycle 20](../chapter14/ROADMAP.md#cycle-20-results--2026-12-28-utc)** establishes [admissibility](../chapter14/rank20/README.md), scores [fresh pairs](../chapter14/comparison20/README.md), reduces [balanced squares to spacing](../chapter14/family20/README.md) and verifies the [marked inverse in Lean](../chapter14/formal20/README.md).

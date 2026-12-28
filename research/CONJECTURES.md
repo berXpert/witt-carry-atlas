@@ -971,6 +971,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.159 | The local product for C14.154 is root independent and lies between 64.591 and 64.616. | 🟢 [Bounds](chapter14/comparison21/README.md) · 🔵 [Checks](chapter14/comparison21/check.gp) |
 | C14.160 | Subpower reduced denominators contribute negligibly to the sifted balanced square pair test. | 🟢 [Proof](chapter14/family21/README.md) · 🔵 [Unsifted spacings](chapter14/family21/replay.txt) |
 | C14.161 | Lean verifies the forced pivot, Schur elimination and both inverse products for the supplied matrix of size 24. | ✅ [Schur.lean](chapter14/formal21/Schur.lean) · [Scope](chapter14/formal21/README.md) |
+| C14.162 | Separately successful pairs can cancel on the 23-prime base. Section deletion also works with growing restrictions. | 🟢 [Criteria](chapter14/rank22/README.md) · 🔵 [Controls](chapter14/rank22/pairs.gp) |
+| C14.163 | The central reciprocal-prime endpoint law applies to the selected residue-class mass under the stated inputs. | 🟢 [Audit](chapter14/comparison22/README.md) · 🔵 [Labels](chapter14/comparison22/labels.csv) |
+| C14.164 | Under the listed inputs a positive lower density in the specified boxes has growing weight, zero excess and rank in [2,12]. The remaining test has order at most ten. | 🟢 [Uniform sieve](chapter14/family22/README.md) · 🔵 [Fixed-window panels](chapter14/family22/report.txt) |
+| C14.165 | Lean verifies the corrected pair and scalar inequalities and the supplied 26-coordinate extension. | ✅ [Pair and cost](chapter14/formal22/Tail.lean) · [Inverse](chapter14/formal22/Extended.lean) |
 
 ## Operator and matrix study
 
