@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 15](../chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc)** gives an [arithmetic example](../chapter14/rank15/README.md), [limiting rank probabilities](../chapter14/comparison15/README.md), a [Fourier estimate](../chapter14/family15/README.md) and a [Lean proof of the covering](../chapter14/formal15/README.md).
+
 **[Cycle 14](../chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc)** bounds [adaptive savings](../chapter14/rank14/README.md), extends the [prime path law](../chapter14/comparison14/README.md), tests [additive shifts](../chapter14/family14/README.md) and proves [a strict saving in Lean](../chapter14/formal14/README.md).
 
 **[Cycle 13](../chapter14/ROADMAP.md#cycle-13-results--2026-12-28-utc)** determines [adaptive costs](../chapter14/rank13/README.md), treats [simultaneous prime cutoffs](../chapter14/comparison13/README.md), bounds [projective collisions](../chapter14/family13/README.md) and proves the [four-coordinate lower bound in Lean](../chapter14/formal13/README.md).

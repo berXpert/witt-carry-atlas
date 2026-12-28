@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 15
+
+From `b760d5453bd9503b6c3511f47042190de7446653`, Astra Researcher
+[realized the two-lift saving arithmetically](chapter14/rank15/README.md)
+and Astra Lean [certified the projective cover](chapter14/formal15/README.md).
+Vela [computed the limiting block probabilities](chapter14/comparison15/README.md)
+and [bounded Fourier blocks at zero shift](chapter14/family15/README.md).
+See [C14.134–137 and commits](chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc)
+and [cycle 16](chapter14/ROADMAP.md#resume-here--cycle-16).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 14
 
 From `b14612eed364c772da6818fade787834ab8d18c2`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [proved a strict saving](chapter14/formal14/README.md).
 Vela [extended the prime law to entire paths](chapter14/comparison14/README.md)
 and [isolated the zero-shift discrepancy](chapter14/family14/README.md).
 See [C14.130–133 and commits](chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc)
-and [cycle 15](chapter14/ROADMAP.md#resume-here--cycle-15).
+and [cycle 15 results](chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 13
