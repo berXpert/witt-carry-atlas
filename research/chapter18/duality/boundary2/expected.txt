@@ -1,0 +1,14 @@
+21111212211 actual omitted difference
+X 2430 1 2 2
+X 2674 2 0 2
+T 3888 0 2 1
+T 3889 2 2 0
+T 4132 2 1 1
+162 cube columns, 81 visible in each map
+021111212211 actual omitted difference
+X 2430 1 2 2
+X 2674 1 2 2
+T 3888 2 1 1
+T 3889 2 2 0
+T 4132 0 2 1
+162 cube columns, 81 visible in each map
