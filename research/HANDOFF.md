@@ -211,7 +211,7 @@ controls across slots. [Astra Lean](chapter18/formal38/README.md)
 [Vela](chapter18/contact38/README.md) `2068e95` gave twelve-unit
 depths and the orbit collision. [Paper II](chapter18/synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law)
 `2f2f8a0`, `4a4be6f` gives signed laws and mixing estimates.
-[Visibility](chapter18/cost38/README.md) extended the 57-unit
+[Visibility](chapter18/cost38/README.md) `7c222cb` extended the 57-unit
 calculation. See [cycle 39](chapter18/ROADMAP.md#resume-here--cycle-39).
 
 For the contact class and duality investigations compare
