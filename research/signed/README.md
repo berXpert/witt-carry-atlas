@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 7](../chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc)** gives [2-covering bounds](../chapter14/rank7/README.md), varies [the second mark](../chapter14/comparison7/README.md), measures [large-prime reuse](../chapter14/family7/README.md) and certifies [the positive minor](../chapter14/formal7/README.md).
+
 **[Cycle 6](../chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc)** tests [ray characters](../chapter14/rank6/README.md), separates [two zero-projection cases](../chapter14/comparison6/README.md), compares [trace caches](../chapter14/family6/README.md) and checks [both ten-coordinate matrices](../chapter14/formal6/README.md).
 
 **[Cycle 5](../chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc)** compares [real signatures](../chapter14/rank5/README.md) and [rational ranks](../chapter14/comparison5/README.md), measures [streaming costs](../chapter14/family5/README.md) and proves the [conditional kernel lift](../chapter14/formal5/README.md).

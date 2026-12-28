@@ -1706,6 +1706,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 7
+
+Use the [cycle 2 dependencies](#chapter-14--cycle-2) on macOS or Linux. Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc) from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank7/check.sh "$gp"
+COMPARE_RANKS=1 "$gp" -fq -s 512M < research/chapter14/comparison7/check.gp
+sh research/chapter14/formal7/check.sh "$gp"
+"${FLINT_PYTHON:-python3}" -B research/chapter14/family7/check.py "$gp"
+~~~
+
+The rank check includes nine quartic map identities. The comparison checks the two marks through $k=12$. The formal check regenerates the supplied entries and runs Lean with warnings as errors. Allow several minutes for the last command, which runs separate GP processes with a 1,024 MB stack for both policies on both complete controls and two consecutive spans at the minimum. Neither full minimum moment is evaluated.
+
 ## Chapter 14 · Cycle 6
 
 Use the [cycle 2 dependencies](#chapter-14--cycle-2) on macOS or Linux for the [cycle 6 results](research/chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc). From the root run

@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 7 tests](#resume-here--cycle-7). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 8 tests](#resume-here--cycle-8). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 6 handoff](../HANDOFF.md#chapter-14--cycle-6) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 7 handoff](../HANDOFF.md#chapter-14--cycle-7) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -173,9 +173,30 @@ See the [combined replay](../../CHECKS.md#chapter-14--cycle-6) and [claim regist
 3. **Family boundaries.** Reduce the repeated cost of large-prime traces in the C14.96 stream. Compare two bounded cache strategies on identical windows and both controls, counting calls, peak memory and elapsed time. Include a restart test. Require a new cost estimate before any full moment run.
 4. **Formal scope.** Connect the lift theorem to a finite matrix example with six forced and four residual coordinates. Check the zero Schur identity from supplied entries, including the change to compatible bases if required. Use 12334 as a negative control and keep the arithmetic identification external.
 
-## Resume here · Cycle 7
+## Cycle 7 results · 2026-12-28 UTC
+
+All four assignments started at fetched `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70`.
+See the [combined replay](../../CHECKS.md#chapter-14--cycle-7) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Task and commit | Result | Limit |
+|---|---|---|
+| 1 · [Local solubility](rank7/README.md) · `a95d7f2` | C14.102. All ray characters give locally soluble coverings on the four controls. At $s=2,6$ the 2-Selmer dimensions are four and five. The pairing gives rank upper bounds two and three. | Two independent points were verified on each. The ray group at 17306 is still unknown. |
+| 2 · [Varying the second mark](comparison7/README.md) · `827721f` | C14.103. For each fixed $k≥0$, the specified weight-$3^k$ Frobenius conditions with two zero projections and a nonzero auxiliary test have prime density $3^{-k-4}$. | Exact split support was verified for $k=0$ through $12$. Eight of the thirteen targets have rank zero. |
+| 3 · [Grouping large primes](family7/README.md) · `cd2f3e5` | C14.104. Grouping large primes saved 14,065 of 2,000,282 trace calls on two sequential spans at the minimum. Both schedules reproduce all 432 control entries. | The two spans do not give the minimum's moments. |
+| 4 · [Positive control](formal7/README.md) · `bb44c9e` | C14.105. Lean proves rank two for the supplied reduced matrix at 12334 and checks an inverse after deleting $A_2,B_2$. | The application of C14.85 assumes the comparison of ranks and the arithmetic inputs. |
+
+**C14.70 remains open.** Prescribing the two prime conditions does not control additional split primes or produce independent rational points for unbounded weights. The separate weight-16 control at 17306 still has rank in 2–4.
+
+### Original cycle 7 briefs
 
 1. **Rank retention.** Test whether the surviving ray characters on the small controls yield everywhere locally soluble 2-coverings. Compare the resulting independent upper bounds with explicit points. Identify which local or global information would still be needed at 17306.
 2. **Excess comparison.** For the common mark 401, ask whether the auxiliary point can give a nonzero entry at primes of arbitrarily large splitting weight with both old projections zero. Separate conditions on the prime from existence of a specialization with precisely the required split set and independent points. Record the first missing implication.
 3. **Family boundaries.** Test a schedule grouping indices by large prime factor against ordinary descending order, preserving exact Horner rounding. Measure trace reuse on representative sequential spans and verify both controls. Give a bounded memory and I/O budget before any full run.
 4. **Formal scope.** Complete the positive 12334 control by certifying the rank of its reduced matrix and a successful deletion from the supplied entries. State precisely how the resulting minor feeds C14.85 and leave the arithmetic inputs external.
+
+## Resume here · Cycle 8
+
+1. **Rank retention.** At $s=6$, try to exhibit a third independent point by searching the residual covering classes after the pairing test. Record the search bounds, the map to the curve and an independence check. Separate any parity assumption from point evidence.
+2. **Excess comparison.** For the two prescribed marks in C14.103, analyze the remaining quartic factor after imposing the congruences. Test whether local conditions can force it to be nonsplit when prime. Isolate the needed sieve or prime-value hypothesis and keep rank attainment separate.
+3. **Family boundaries.** Profile the remaining trace calls by prime size and cofactor on sequential spans. Bound the savings from perfect reuse across tiles before committing to a larger cache. Compare against the measured costs and reproduce both controls.
+4. **Formal scope.** For the supplied 12334 system, give a Lean certificate for the full image dimension using the forced inverse and the reduced basis. Connect this dimension directly to C14.85 and list the remaining external arithmetic assumptions.
