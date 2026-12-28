@@ -988,6 +988,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.167 | Under the listed inputs the explicit family has order $X^2$ and admits a common sieve density across classes. | 🟢 [Audit and measure](chapter14/comparison23/README.md) · 🔵 [Checks](chapter14/comparison23/check.py) |
 | C14.168 | All 847 scored rows resolved. The even-only mean was $568/433$ and 300 passed the rank certificate. | 🔵 [Frozen plan](chapter14/family23/PLAN.md) · [Results](chapter14/family23/README.md) |
 | C14.169 | Lean verifies deletion and the bound on residual order under the stated section hypotheses, and the even-order test under parity. | ✅ [Deletion](chapter14/formal23/Deletion.lean) · [Lines](chapter14/formal23/Lines.lean) |
+| C14.170 | Vertex sign averaging leaves four-cycle products weighted by the zero pattern at order four. | 🟢 [Identity](chapter14/rank24/README.md) · 🔵 [Checks](chapter14/rank24/report.txt) |
+| C14.171 | For positive mass, the signed parity correction reduces to middle-range doubles on either or both sides under the stated inputs. | 🟢 [Audit](chapter14/comparison24/README.md) · 🔵 [Checks](chapter14/comparison24/check.py) |
+| C14.172 | Four-entry zero marginals give a sufficient mean bound met in two finite panels. | 🟢 [Inequalities](chapter14/family24/README.md) · 🔵 [Comparison](chapter14/family24/report.csv) |
+| C14.173 | Lean checks the order-four identities and equal-marginal examples using compiled evaluation for the exhaustive step. | ✅ [Planes](chapter14/formal24/Planes.lean) · [Counts](chapter14/formal24/Counts.lean) |
 
 ## Operator and matrix study
 

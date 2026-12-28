@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 24](../chapter14/ROADMAP.md#cycle-24-results--2026-12-28-utc)** isolates [four-cycle signs](../chapter14/rank24/README.md), audits [parity](../chapter14/comparison24/README.md), tests [four-entry sufficient bounds](../chapter14/family24/README.md) and verifies [order-four identities in Lean](../chapter14/formal24/README.md).
+
 **[Cycle 23](../chapter14/ROADMAP.md#cycle-23-results--2026-12-28-utc)** relates [kernel lines to isotropic planes](../chapter14/rank23/README.md), defines the [averaging family](../chapter14/comparison23/README.md), checks [fresh panels](../chapter14/family23/README.md) and verifies [section deletion in Lean](../chapter14/formal23/README.md).
 
 **[Cycle 22](../chapter14/ROADMAP.md#cycle-22-results--2026-12-28-utc)** checks [pair cancellation](../chapter14/rank22/README.md), combines the [pattern law](../chapter14/comparison22/README.md) with a [uniform sieve](../chapter14/family22/README.md) and verifies the [scalar bound in Lean](../chapter14/formal22/README.md).

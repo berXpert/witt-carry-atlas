@@ -1,0 +1,5 @@
+# C14.172 · Fixed comparison before scoring
+
+Base `b3fe23e78c8f54234afe098c09cd9bc56cbff045`. Match [C14.168](../family23/PLAN.md) at all three scales 8000, 16000 and 32000 and change only the denominator class to $n\equiv7\pmod{12}$. This is the other class coprime to six congruent to one modulo six. Primitive fractions are disjoint from the earlier panel. Keep the same [37,997] window, even positive simple window count and invertible marked block. Keep every eligible row and prove both factorizations for all scored rows.
+
+Compare every order-four case in each panel. On each side delete the least remaining prime of exponent prime to three. Order remaining A then B primes increasingly within side. Use C14.168's first successful row scaling in increasing four-bit mask order. Use all 130 normalized decomposable bivectors in lexicographic upper-entry order, including on zero matrices. Tabulate hits and signed sums by test, coefficient support size, residual A/B split before deletion and window count. Check agreement with the earlier plane counts. Report every unresolved input with worst-case bounds. Results are descriptive for these fixed panels.
