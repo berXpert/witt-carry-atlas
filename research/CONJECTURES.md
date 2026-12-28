@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.160 · ✅ [Lift33](chapter18/formal33/README.md) checks membership and the indicated label after any order-one polynomial substitution for 24 explicit parents. Exhaustion of histories remains external.
+- C18.161 · 🟢 [Paper II §14](chapter18/synthetic2/README.md#14-when-the-sign-selects-the-decoder) gives sharp fixed costs five for lookup and six for a cubic with sign-selected decoding. Choosing mixed forms by sign saves up to two.
+- C18.162 · 🟢 [Mixed histories](chapter18/synthetic2/README.md#15-what-the-mixed-label-remembers-about-the-word) have one eleven-unit suffix per sign. The cubic distinguishes zero initial zeros from any positive count.
+- C18.163 · 🟢 [Exact contact](chapter18/contact33/README.md) costs four fixed readings on eligible paths or five with recognition throughout the open window below 54, with or without the trit.
+- C18.164 · 🟢 [Sparse realization](chapter18/cost33/realization.md) holds at every sufficiently large pair count for any prescribed finite sparse jet with the given first sign. Sparse division depth is unbounded on unit words.
+- C18.165 · 🟢 [Paper II §16](chapter18/synthetic2/README.md#16-realization-when-the-word-length-varies) proves exponential convergence to uniformity for fixed sparse width under uniform unit-pair sampling.
+- C18.166 · 🟢 [Twentieth endpoint](chapter18/cost33/README.md) 13117282916566 is sharp at the stated 53-unit ties after initial zeros given the second sign and filtered class.
+
 - C18.155 · ✅ [Lift32](chapter18/formal32/README.md) proves the seven identities and cubic orbit labels for both signs under tangent substitution on the canonical polynomials.
 - C18.156 · 🟢 [Paper II §13](chapter18/synthetic2/README.md#13-fixed-linear-readings-across-both-signs) proves sharp uniform linear costs of five for unrestricted decoding and seven for a cubic given s. Both increase by one without s.
 - C18.157 · 🟢 [First-hit periods](chapter18/contact32/README.md) grow through powers of three for finite cutoffs from 51 toward 54 on the two-loss insertion families. Every eligible path hits before 54.

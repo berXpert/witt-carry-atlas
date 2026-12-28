@@ -10,6 +10,24 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 33
+
+Follow the [53-unit replay](research/chapter18/cost33/README.md)
+including the 32 boundary inputs, the [positive pair construction](research/chapter18/cost33/realization.md#constructive-replay)
+and the [independent ghost calculation](research/chapter18/ghost33/README.md).
+The latter uses GMP with C++ headers. The Lean audit covers 13
+declarations. The first two commands below regenerate the arithmetic
+census and compare its mixed tails with the Lean list.
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/lifts28 && python3 -B classify.py | diff -u expected.txt - && python3 -B verify.py)
+python3 -B research/chapter18/formal33/check.py
+(cd lean && lake build WittCarryAtlas.Binomial.Lift33 && lake env lean ../research/chapter18/formal33/Audit.lean)
+(cd research/chapter18/synthetic2 && python3 -B selection.py && python3 -B histories.py)
+(cd research/chapter18/contact33 && python3 -B cost.py | diff -u expected.txt -)
+~~~
+
 ### Cycle 32
 
 Use the [51-unit replay](research/chapter18/cost32/README.md) for the

@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift33](../research/chapter18/formal33/README.md)** certifies all 24 literal parent tails and their labels for any order-one common polynomial substitution. The early parent polynomial is supplied. File comparison and exhaustive arithmetic coverage remain external.
+
 **[Lift32](../research/chapter18/formal32/README.md)** derives the seven substitution identities in §11 and verifies the joint cubic on both substituted canonical orbits for every tangent polynomial. Identifying the models with arithmetic histories and proving minimality remain external.
 
 **[Lift31](../research/chapter18/formal31/README.md)** proves the §11 cubic label given seven coefficient identities and rules out separation with a shared bilinear second difference at two shears. Substitution calculations, realization and §12 costs remain external.
