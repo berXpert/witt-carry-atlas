@@ -1,0 +1,7 @@
+prefixed scalar before 245 [(0, 2), (216, 2), (240, 2), (243, 2), (244, 1)]
+constant [[2, 0], [0, 2]] first difference 245 [[2, 1], [1, 0]]
+324 shifted columns, 649 cuts, transpose OK
+parameter 1 2 first change 245
+parameter 1 4 first change 246
+parameter 2 2 first change 243
+parameter 2 4 first change 243

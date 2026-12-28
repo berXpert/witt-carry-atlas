@@ -293,3 +293,56 @@ jets. All references below include reproduction instructions.
 
 Keep D4 local to Chapter 18. A procedure for finite orbit comparison
 does not establish a uniform decoder or an unrestricted word theorem.
+
+## D5 results
+
+Started from `b760d5453bd9503b6c3511f47042190de7446653`. Integrated
+[K4](../contact-class/k4/README.md) at `b11b358` before completing
+the silent sample. The four reports give reproduction commands and
+the scope of their checks. Cuts below are exclusive.
+
+1. **Joint orbits.** [Vela](orbit5/README.md) `6a6eb0a` on
+   `codex/vela-18-dual5`, forecast `2809a38`. All four silent
+   thirteen-unit strings have depth 10962 for every initial zero
+   count by the finite row reduction. The predicted unequal depths
+   do not occur. Their leading trits differ. For zero counts 0–4,
+   hold x and s fixed and compare E and H modulo cubes under a
+   common parameter, allowing either sign. At cuts 4M+L and 14M+L,
+   the least L recovering the leading trit is 1413 (20 histories).
+   At fifteen and seventeen units the least L recovering **depth**
+   is 3933 and 12807 respectively (280 and 1340 histories).
+   Exact stabilizer tests and pairs agreeing one step earlier
+   certify these finite thresholds. Arbitrary zero counts at
+   thirteen units concern the word rows, not the orbit thresholds.
+2. **Matrix transport.** [Astra Researcher](matrix5/README.md)
+   `3f9c3b4` on `codex/astra-18-dual5`, forecast `329cb41`.
+   The two D4 controls determine one filtered matrix over cube
+   series on synchronized tails for 4374 ≤ N ≤ 5022. Its first
+   nonscalar row enters at N = 4868. Fixed entries work through
+   4868 for tangent changes and 4861 for both signs. Beyond those
+   bounds transport the matrix and dual together. The 649 cuts
+   and 324 shifted columns concern the specified formal omissions.
+3. **Higher graph.** [Astra Lean](formal5/README.md) `97d0ef4`
+   on `codex/lean-18-dual5` proves the quotient action, equivariant
+   tail projections and unique polar representation. Replay covers
+   19 new and 27 inherited axiom audits.
+4. **Polynomial interpretation.** [Lean certificates](packing5/README.md)
+   `ba3dc75` on `codex/lean-18-dual5-pack` give the polynomial
+   meaning of all thirteen D4 packed readings in their absolute
+   windows. Replay includes 14 new audits and six D4 checks.
+   Derivation of the literal lists from word arithmetic remains open.
+
+## D6 candidates
+
+* Coordinate with K5 on its positive readings before enlarging the
+  census. Can a finite reduction of the zero run preserve the full
+  joint orbit test at thirteen units? Test the sharp trit threshold
+  first. For varying depth seek a proof or an unequal-depth pair
+  with one common parameter, retaining the fixed-coordinate control.
+* Test the D5 matrix on a third independent control within proved
+  response windows. Derive new bounds before probing a noncube
+  contribution in V.
+* In Lean, connect the literal jets to the word equations or prove
+  the stabilizer extension step used by the orbit comparison.
+
+Keep D5 in Chapter 18. The finite thresholds give no uniform decoder.
