@@ -1781,6 +1781,22 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 17
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-17-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank17/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison17/check.gp
+echo 'H17=20000000000; read("research/chapter14/comparison17/check.gp")' | "$gp" -fq -s 512M
+sh research/chapter14/family17/check.sh "$gp"
+sh research/chapter14/formal17/check.sh
+~~~
+
+The checks cover both ECPP certificates and the obstruction ranks, 196 histories at two nested numerator bounds, seven Fourier controls and both weighted planes in Lean. The prime-count asymptotic, general minimax comparison and arithmetic transport remain outside Lean.
+
 ## Chapter 14 · Cycle 16
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-16-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.

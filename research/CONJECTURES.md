@@ -924,6 +924,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.139 | For fixed denominator, local primality weights preserve the limiting rank probabilities. Common-height weights preserve the fixed-length law. | 🟢 [Local factors and limits](chapter14/comparison16/README.md) · 🔵 [Checks](chapter14/comparison16/check.gp) |
 | C14.140 | Disjoint frequency blocks of restricted total length save a power. The high-frequency second moment alone loses a factor of order $T^{5/8}$ after Cauchy–Schwarz. | 🟢 [Estimates](chapter14/family16/README.md) · 🔵 [Controls](chapter14/family16/replay.txt) |
 | C14.141 | Lean verifies the C14.134 projected kernel and the fixed projection test for arbitrary omitted coordinate sets. | ✅ [Kernel.lean](chapter14/formal16/Kernel.lean) · [Scope](chapter14/formal16/README.md) |
+| C14.142 | A 26-prime support realizes a three-lift saving in the alternating completion model. The obstruction rank is 22. | 🟢 [Argument](chapter14/rank17/README.md) · 🔵 [Witness](chapter14/rank17/twenty.gp) |
+| C14.143 | The common-height weights preserve the endpoint limits for growing samples with $\log t=o(\log\log X)$. A full minor occurs at 458 of 706 finite hits. | 🟢 [Argument](chapter14/comparison17/README.md) · 🔵 [Counts](chapter14/comparison17/check.gp) |
+| C14.144 | Projection modulo each prime removes the high-frequency power loss. Small distinct-value correlations would give a negligible balanced square count. | 🟢 [Projection and kernel](chapter14/family17/README.md) · 🔵 [Controls](chapter14/family17/replay.txt) |
+| C14.145 | Lean verifies the two weighted line maxima and quotient witnesses at every center. | ✅ [Weighted.lean](chapter14/formal17/Weighted.lean) · [Scope](chapter14/formal17/README.md) |
 
 ## Operator and matrix study
 
