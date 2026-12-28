@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–31 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–32 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -520,8 +520,11 @@ translation obstruction, the centered square with supplied
 parameters and the parent precision obstruction under the orbit
 hypotheses. [Lift31](../formal31/README.md) proves the joint label
 given seven coefficient identities and the obstruction for a shared
-bilinear second difference at two shears. The substitution identities,
-arithmetic realization and polynomial interpretation remain external.
+bilinear second difference at two shears. [Lift32](../formal32/README.md)
+derives those seven identities for every tangent polynomial and
+applies the cubic to the two substituted canonical orbits. The
+identification of these models with arithmetic histories and the
+conversion of general quadratic syntax remain external.
 
 ### 12. How many positions must the cubic read?
 
@@ -665,3 +668,145 @@ degree two. Their sum must therefore vanish. The three squares
 for $c=0,1,2$ are linearly independent by the Vandermonde matrix.
 This rules out a cubic in three readings and proves the table.
 The bounds in this section are research results.
+
+### 13. Fixed linear readings across both signs
+
+Cycle 32 · base `c2027239c567e188e245f9e985e1a7eea5f11015` · [Forecast](uniform-forecast.md)
+
+Keep the two original mixed classes of §11 and the prefixes through
+1269 and 423. A reading is one fixed ternary linear form in these
+coefficients. Use one decoder on both signs and require the canonical
+labels 0 and 1. A supplied sign costs one variable of degree one,
+listed separately from the readings. All four minima are sharp,
+even if a form can use both arcs.
+
+| Decoder | Sign supplied | No sign supplied |
+|---|---:|---:|
+| Arbitrary | 5 | 6 |
+| Cubic | 7 | 8 |
+
+**Constructions.** Use the child readings
+$g=H_{423}-H_{409}-H_{411}, h=H_{414}, c=-H_{407}$
+and parent readings $q=Y_{423},p=Y_{414}$. Then
+$R=g-sq+scp-ch=u\ell$ by §11. Return $R^2$ for unrestricted
+decoding. For the cubic add two parent readings $z=Y_{407}$ and
+$u=Y_{405}-Y_{407}$. Return $u(g-sq-zp-ch)$. Without a supplied
+sign add the parent reading $-Y_{406}=s$. Each form thus reads
+only one arc. With sign supplied one can also reverse the split and use four
+child and three parent readings.
+
+**Four independent directions.** Count the sign as a reading
+if supplied, since it too is linear. Use the §12 family with
+$a=b=0$. Write $y=(r,q,p,h)$ and
+$$
+ n_{s,c}=(1,-s,sc,-c).
+$$
+At fixed $(s,c,u)$ the two inputs are the entire parallel
+hyperplanes $n_{s,c}y=0,u$ respectively. The reading vector has
+the form $Ay+T(s,c,u)$ with A fixed and T affine in u with a
+fixed slope. Any kernel vector of A must be killed by all six
+normals, since otherwise translating by a multiple would swap
+labels somewhere. The normals span four dimensions. By an
+invertible linear change of readings we therefore observe
+$$
+ Y=y+B(s,c,u),\qquad t=t(s,c,u)
+$$
+with four Y coordinates and the remaining readings t independent
+of y. If two different $(s,c)$ share a t value, their independent
+normals allow opposite labels at the same Y. Thus six distinct
+classes require at least two further trits. This proves the
+unrestricted bounds.
+
+**What a cubic forces.** Suppose there are only seven readings
+in total, padding with zeros if necessary. Thus t has three
+coordinates. A reduced cubic in $Y,t$ has a cubic part in Y
+independent of t. On any fixed slice it is constant on each of
+the two hyperplanes. Choose the normal as first coordinate.
+For a monomial of positive degree in the remaining coordinates
+its coefficient vanishes at both first-coordinate values. Thus
+the only possible terms of degree three in Y have the squared
+normal times a transverse linear form. This argument uses
+reduction by $X^3=X$, which only lowers degree. Choose two
+independent normals as the first two axes in a common basis.
+No reduced cubic monomial contains both squares. Hence the cubic
+part in Y vanishes. The quadratic part Q is affine in t and on
+each slice is a scalar multiple of the squared normal, by the
+same two-root argument.
+
+The six squared normals are independent. Their coefficient
+columns contain, up to nonzero factors, the six functions
+$1,s,c,sc,c^2,sc^2$ on the six classes. If t ignores u, each
+class gives both signs of u in one Y space. Projecting the two
+labels along the normal gives two disjoint sets of the form
+$e\pm b$ and $e\pm(b+1)$, since B has fixed slope in u.
+Together they cover the field and one is a singleton. Hence Q
+is a nonzero signed square in every class. Six independent
+values cannot lie in the span of four coefficient matrices.
+
+Otherwise normalize t to $(v,d_1,d_2)$ with $v=u+f(s,c)$
+and d independent of u. The six d pairs are distinct, since
+two two-element sets of v intersect. Differencing Q in u
+shows its v coefficient is proportional to every squared
+normal, hence zero. If some Q values remain nonzero they are
+independent. In fact at least four values must be zero:
+the affine image of a plane has dimension at most two, and
+once zero occurs its span has dimension at most two. Four
+distinct points cannot lie on a ternary line. Therefore Q
+vanishes everywhere on this plane.
+
+The linear coefficient of Y must now be $u n_{s,c}$ by
+subtracting the two labels. It is quadratic at most in t.
+Taking the odd part in u shows
+$$
+ \langle 1,s,c,sc\rangle=\langle 1,d_1,d_2,f\rangle,
+$$
+since the odd part divided by u lies in the right side and
+the four normal components are independent. Modulo constants,
+d is a rank-two projection of $(s,c,sc)$. Every direction with
+nonzero first component is a difference between opposite signs,
+since the sum and difference of their c values vary freely.
+Within one sign the differences cover $(0,1,\pm1)$. Thus the
+only possible kernel lines are the c and sc axes.
+
+After affine changes we have $(d_1,d_2)=(s,d)$ with d either
+c or sc, and $v=u+\lambda sd$ with nonzero $\lambda$.
+A coefficient must supply $ud$ up to sign. Only the monomial
+$vd$ can supply its odd part, and including it introduces
+$\lambda sd^2$. No other quadratic monomial has this term
+in its even part, since $v^2$ averages to $1+\lambda^2d^2$.
+This contradiction proves the cubic bounds.
+
+**Allocation between arcs.** Suppose the readings are separate
+and s is supplied. The four directions already require two
+readings per arc. With only two child readings, t can use at
+most $s,u,sc,sc^2$ and constants on our family, even with all
+parent positions. If t ignores u the six-square contradiction
+still applies. Otherwise grant all four displayed inputs. Q is
+independent of u as before. Summing Q over signs at fixed c
+gives a constant lying in each of three disjoint spans of pairs
+of squared normals. Thus Q vanishes. But the odd coefficients
+cannot supply c from $1,s,sc,sc^2$.
+
+With only three parent readings, grant every child position.
+Besides $s,c,c^2$ we have at most one extra coordinate. If it
+ignores u the span for Q has dimension at most five. Otherwise
+normalize it to $v=u+\alpha sc+\beta sc^2$ by subtracting
+known affine terms. Now differencing Q over signs at fixed c
+forces zero by the same independent-pairs argument. The odd
+coefficients need sc, so $\beta=0$ and $\alpha\ne0$. This leaves a second optimal construction. Read $x=Y_{405}$
+instead of u and z, and add $C=1-H_{408}=c^2$ using the raw
+child slot with a constant adjustment. Indeed the contributions
+of $G_2$ cancel at 408 in §11. Since $x=u-sc$,
+$$
+ \ell=(x+sc)g-(sx+c)q+(x^2-1-C)p-(xc+sC)h.
+$$
+Thus the two optimal splits are exactly three and four readings
+in either order. The same allocation restrictions hold when the
+sign is obtained as an additional separate reading if its source
+is specified as $-Y_{406}$.
+
+**Replay.** Run `python3 -B uniform.py` here. It checks both
+ranks, all thirteen projection kernels and the quadratic obstruction
+on the two surviving planes. It checks the maps on 5,832 restricted
+inputs and 6,408 transports. The proofs use all parameter changes
+under the orbit hypotheses of §11 and are external to Lean.

@@ -73,7 +73,51 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 32
+## Resume here · Cycle 33
+
+Record the fetched base. Freeze forecasts, maps and precision
+limits before extending the census. Report the hypotheses needed
+to pass from formal jets to arithmetic histories.
+
+1. **Vela · Paper II.** In §13 the same seven readings work across
+   signs given s. How many suffice if s may also select the decoder,
+   with the forms still fixed? Separate the costs of a lookup and
+   a cubic in the readings. Compare with choosing the forms after
+   seeing s. Test whether mixed forms save a reading in this model.
+2. **Astra Researcher · Visibility.** Test 13117282916566 at 53
+   units and the gate prediction of 615287922 matching survivors.
+   Follow 181,040 residuals. Prepare for the twice-cutoff boundary
+   by locating the earliest input coefficient whose uncertainty
+   survives both routes. Which long formal division chains are
+   excluded by a word constraint?
+3. **Vela · Contact.** All eligible paths hit before 54. Determine
+   the linear cost of recovering the exact offset on this open
+   window, with and without the trit. Does a single optimal map
+   handle all finite cutoffs? Separate recovering the first
+   nonnegative hit from deciding negative silence.
+4. **Astra Lean · Realization.** Connect the canonical orbit theorem
+   to explicit representatives of the two mixed signatures. Start
+   with a certificate that each listed arithmetic parent lies in
+   the indicated translated set. Distinguish checking a finite
+   list from establishing that it exhausts the arithmetic inputs.
+
+## Cycle 32 · Results
+
+Starting SHA `c2027239c567e188e245f9e985e1a7eea5f11015`.
+[Paper II §13](synthetic2/README.md#13-fixed-linear-readings-across-both-signs)
+proves that the uniform cubic needs seven fixed linear readings
+plus the sign, even allowing both arcs in one reading. Either
+three or four readings can be assigned to the child in a separate
+optimal design. [Lift32](formal32/README.md) derives all seven
+substitution identities and proves the label on canonical models.
+
+[Contact](contact32/README.md) gives the exact unbounded sequence
+of first-hit periods for finite cutoffs approaching 54. Every
+eligible path hits strictly below 54. [Visibility](cost32/README.md)
+reaches 51 units and verifies the matching count and all 48,800
+previous returns. See [C18.155–159](../CONJECTURES.md).
+
+### Original questions
 
 Record the fetched base and freeze forecasts, maps and precision
 limits before extending a census. Separate finite checks from proofs.

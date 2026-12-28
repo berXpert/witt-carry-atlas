@@ -1,0 +1,32 @@
+paths [(6, 2816), (7, 2688), (8, 2688)]
+N6 samples 16896 latest (53, 1) counts after 51 [((53, 1), 10)]
+late constant 11111112211112111121222 0 1
+late constant 11111112211122111121222 0 1
+late constant 1112222112211112111121222 1 1
+late constant 1112222112211122111121222 1 1
+late variable 1211122112211112111121222 0 6
+late variable 1211122112211112112121222 0 6
+late variable 2122211221122221221212111 0 6
+late variable 2122211221122221222212111 0 6
+late constant 2211111221122211222212111 1 1
+late constant 2211111221122221222212111 1 1
+late constant 22122221122211222212111 0 1
+late constant 22122221122221222212111 0 1
+period 51 boolean 1 10712
+period 51 boolean 3 40
+period 51 signed 1 10500
+period 51 signed 3 252
+period 53 boolean 1 10736
+period 53 boolean 3 16
+period 53 signed 1 10500
+period 53 signed 3 252
+period 53+2/3 boolean 1 10744
+period 53+2/3 boolean 9 8
+period 53+2/3 signed 1 10500
+period 53+2/3 signed 3 244
+period 53+2/3 signed 9 8
+directions 51 304
+none nodes 0 0 1979 11817 2753 449 51 21 6 2 1
+directions 53 157
+none nodes 0 133 49653 48249 5391 609 71 27 6 2 1
+directions 53+2/3 88

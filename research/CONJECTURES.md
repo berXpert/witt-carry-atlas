@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.155 · ✅ [Lift32](chapter18/formal32/README.md) proves the seven identities and cubic orbit labels for both signs under tangent substitution on the canonical polynomials.
+- C18.156 · 🟢 [Paper II §13](chapter18/synthetic2/README.md#13-fixed-linear-readings-across-both-signs) proves sharp uniform linear costs of five for unrestricted decoding and seven for a cubic given s. Both increase by one without s.
+- C18.157 · 🟢 [First-hit periods](chapter18/contact32/README.md) grow through powers of three for finite cutoffs from 51 toward 54 on the two-loss insertion families. Every eligible path hits before 54.
+- C18.158 · 🟢 [Silence](chapter18/contact32/README.md) costs three linear readings through 53, one at every fixed cutoff from 53 + 2/3 to below 54 and zero over the whole open window, with eligibility promised.
+- C18.159 · 🟢 [Nineteenth endpoint](chapter18/cost32/README.md) 4372427638858 is sharp at the stated 51-unit ties after initial zeros given the second sign and filtered class.
+
 - C18.150 · ✅ [Lift31](chapter18/formal31/README.md) proves the mixed label given seven coefficient identities and the shared quadratic obstruction given two shears.
 - C18.151 · 🟢 [Paper II §12](chapter18/synthetic2/README.md#12-how-many-positions-must-the-cubic-read) gives sharp raw costs 7 and 8 and joint linear costs 3 and 4 for arbitrary and cubic recovery of the prescribed labels at fixed sign. One cubic across signs needs nine positions plus s.
 - C18.152 · 🟢 [Silence](chapter18/contact31/README.md) through 51 costs three fixed linear readings with eligibility promised in the two-loss domain.

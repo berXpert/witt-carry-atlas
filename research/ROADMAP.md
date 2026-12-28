@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
+[Cycle 32](chapter18/ROADMAP.md#cycle-32--results) proves uniform
+measurement costs, classifies first hits approaching 54 and reaches
+51 units. [Cycle 33](chapter18/ROADMAP.md#resume-here--cycle-33)
+asks about sign-dependent decoding, exact contact readings and
+the next visibility boundary.
+
 [Cycle 31](chapter18/ROADMAP.md#cycle-31--results) counts the inputs
 to the joint cubic, finds a change of insertion period and reaches
-49 units. [Cycle 32](chapter18/ROADMAP.md#resume-here--cycle-32)
+49 units. [Cycle 32](chapter18/ROADMAP.md#cycle-32--results)
 asks for uniform linear costs, first-hit periods and the 51-unit bound.
 
 [Cycle 30](chapter18/ROADMAP.md#cycle-30--results) proves the joint

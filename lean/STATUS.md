@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift32](../research/chapter18/formal32/README.md)** derives the seven substitution identities in §11 and verifies the joint cubic on both substituted canonical orbits for every tangent polynomial. Identifying the models with arithmetic histories and proving minimality remain external.
+
 **[Lift31](../research/chapter18/formal31/README.md)** proves the §11 cubic label given seven coefficient identities and rules out separation with a shared bilinear second difference at two shears. Substitution calculations, realization and §12 costs remain external.
 
 **[Lift30](../research/chapter18/formal30/README.md)** proves the three-translate obstruction for arbitrary outputs, affine impossibility and the conditional centered square in Paper II §9. Arithmetic realization, the child cutoff and the §11 degree bounds remain external.
