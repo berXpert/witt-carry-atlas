@@ -6,9 +6,14 @@
 
 ## Chapter 18
 
+[Cycle 36](chapter18/ROADMAP.md#cycle-36--results) reaches 55 units,
+controls the first positive offset and computes the distribution
+conditional on midpoint survival. [Cycle 37](chapter18/ROADMAP.md#resume-here--cycle-37)
+asks about joint survival, realization length and later returning ties.
+
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order
-obstruction. [Cycle 36](chapter18/ROADMAP.md#resume-here--cycle-36)
+obstruction. [Cycle 36](chapter18/ROADMAP.md#cycle-36--results)
 targets later offsets, shifted ties and remaining visibility tests.
 
 [Cycle 34](chapter18/ROADMAP.md#cycle-34--results) proves linear

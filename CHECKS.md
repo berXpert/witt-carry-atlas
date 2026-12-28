@@ -10,6 +10,20 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 36
+
+Run these from the repository root. The [55-unit verification](research/chapter18/cost36/README.md#replay)
+includes a separate large descent, two branch scans and the last
+unprefixed boundary calculation.
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/mid36 && python3 -B low.py | diff -u low.txt - && python3 -B slopes.py && python3 -B construct.py | diff -u constructed.txt -)
+(cd research/chapter18/contact36 && python3 -B census.py | diff -u expected.txt - && python3 -B controls.py)
+(cd research/chapter18/synthetic2 && python3 -B survival.py | diff -u survival.txt - && python3 -B lift.py | diff -u lift.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Interpolate36 && lake env lean ../research/chapter18/formal36/Audit.lean)
+~~~
+
 ### Cycle 35
 
 Run these from the repository root. The [55-unit minus replay](research/chapter18/cost35/README.md#replay)

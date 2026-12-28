@@ -160,6 +160,21 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 36 began at `b14612eed364c772da6818fade787834ab8d18c2`.
+[Astra Researcher](chapter18/mid36/README.md) `c3937a2` prescribed
+both offset readings. [Astra Lean](chapter18/formal36/README.md)
+`6936343` verified interpolation. [Vela](chapter18/contact36/README.md)
+`9127b9c` classified returning ties. [Paper II](chapter18/synthetic2/README.md#22-exact-survival-of-the-midpoint)
+`1e043bd`, `46c8874` gives survival laws and conditional uniformity.
+[Visibility](chapter18/cost36/README.md) `b684090` settles 55 units.
+See [cycle 37](chapter18/ROADMAP.md#resume-here--cycle-37).
+
+For the independent contact and duality threads compare eight and
+nine leading zeros followed by `1111101`, then the common pair
+`21`. Equal parent H jets give child jets first differing at 828
+in word coordinates, with equal depth. See the [controls](chapter18/contact36/controls.py)
+for precision and the effect of the auxiliary term.
+
 Cycle 35 began at `e6419552126ddee2522d81a361bdd2993674d310`.
 [Astra Researcher](chapter18/mid35/README.md) `fa5d638` proved
 simultaneous realization. [Astra Lean](chapter18/formal35/README.md)
@@ -168,7 +183,7 @@ simultaneous realization. [Astra Lean](chapter18/formal35/README.md)
 tie parity. [Paper II](chapter18/synthetic2/README.md#19-the-full-recognition-tradeoff)
 `0ddc1cb`, `ef1cae3` separates attainable and typical midpoints.
 [Visibility](chapter18/cost35/README.md) `76e3106` records the
-minus descent. [Cycle 36](chapter18/ROADMAP.md#resume-here--cycle-36)
+minus descent. [Cycle 36](chapter18/ROADMAP.md#cycle-36--results)
 continues the main thread.
 
 For the independent contact and duality threads the [six-unit

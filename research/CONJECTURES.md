@@ -16,13 +16,21 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.180 · ✅ [Interpolate36](chapter18/formal36/README.md) verifies three-pair actions, block variation and joint polynomial interpolation at the truncation and at one.
+- C18.181 · 🟢 [Offset one](chapter18/mid36/README.md) allows both first-response readings for zero and positive counts of leading zeros to be prescribed along with both midpoint trits and a fixed sparse target at all sufficiently large lengths.
+- C18.182 · 🟢 [Returning ties](chapter18/contact36/README.md) after one zero following five units occur at even counts from six exactly when the updated second constant is nonzero. Every such tie admits the prescribed transfer.
+- C18.183 · 🔵 [Child separation](chapter18/contact36/README.md) at eight units distinguishes equal six-unit graph jets after the common pair 21. The first difference is at 828 and the contact depths remain equal.
+- C18.184 · 🟢 [Paper II §§22–23](chapter18/synthetic2/README.md#22-exact-survival-of-the-midpoint) determines the exact nonzero midpoint survival law. Conditional positive slots tend to uniformity for width growing slower than the cube root of the pair count. The normalized second constant has a biased limit.
+- C18.185 · 🟢 [Paper II §24](chapter18/synthetic2/README.md#24-the-first-positive-offset-dies-faster) proves that conditioning on either midpoint or first-offset survival still gives exponential decay of the other event.
+- C18.186 · 🟢 [Twenty-first endpoint](chapter18/cost36/README.md) 39351848749690 is sharp at the specified 55-unit ties after arbitrary initial zeros given the second sign and filtered discrepancy.
+
 - C18.173 · ✅ [Basis35](chapter18/formal35/README.md) proves the swap formula, unit diagonal, prefactor and bijective power coordinates in the truncated ring.
 - C18.174 · 🟢 [Joint realization](chapter18/mid35/README.md) attains every sparse target through index m and both exact midpoint trits after any initial zeros, for m ≥ 4 and n ≥ 30m−45 further pairs after the first unit.
 - C18.175 · 🟢 [Paper II §19](chapter18/synthetic2/README.md#19-the-full-recognition-tradeoff) proves the child endpoint 1260 is necessary even given the parent through 431, in the mixed membership problem.
 - C18.176 · 🟢 [Eight-pair actions](chapter18/synthetic2/README.md#20-how-many-random-pairs-are-necessary) give linear lower bounds for sparse coverage and mixing with respective asymptotic coefficients above 1.9035 and 1.947.
 - C18.177 · 🟢 [Absorption](chapter18/synthetic2/README.md#21-reachable-midpoints-and-typical-midpoints) gives exponential concentration at the zero midpoint, including conditional convergence on every sparse fiber when m grows slower than the cube root of n.
 - C18.178 · 🟢 [One interior zero](chapter18/contact35/README.md) after five units rules out the prescribed odd-unit ties. At six units the ten prior pairs split in the relative class under common parameter change despite equal depth.
-- C18.179 · 🔵 [Minus descent](chapter18/cost35/README.md) leaves 2,328,304 midpoint candidates and resolves the first Y uncertainty at 3417 within the tested window. Sharp 55-unit sufficiency remains open.
+- C18.179 · 🔵 [Minus descent](chapter18/cost35/README.md) leaves 2,328,304 midpoint candidates and resolves the first Y uncertainty at 3417 within the tested window. C18.186 completes the 55-unit proof.
 
 - C18.167 · ✅ [Shear34](chapter18/formal34/README.md) verifies truncated actions, zero-fiber identities, two-pair formulas and signed accounting. Positive expansion uses a period hypothesis.
 - C18.168 · 🟢 [Sparse coverage](chapter18/cost34/coverage.md) requires linearly many pairs in the slot index m. For m ≥ 4 every count at least 20m−38 suffices.

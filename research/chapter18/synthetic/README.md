@@ -339,6 +339,10 @@ At [53 units](../cost33/README.md) the sharp inclusive endpoint
 is **13117282916566**. The [independent ghost check](../ghost33/README.md)
 confirms the two prefixes needed for the 32 boundary cases.
 
+At [55 units](../cost36/README.md) the sharp inclusive endpoint
+is **39351848749690**. The last 32 unprefixed cases cancel at
+531441 and resolve at 532170.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In
