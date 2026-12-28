@@ -402,3 +402,65 @@ The decoder needs no separate x,s labels once given E,H modulo cubes.
   matrices to the D6 one-slot theorem.
 
 Keep D6 in Chapter 18. No uniform statement across lengths follows.
+
+## D7 results
+
+Started from `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41` with
+[K6](../contact-class/k6/README.md) integrated. Coordinate future
+work with the contact track. K6 reads before the continuation,
+while the orbit tests read the pair at a stop. The research
+arguments below use finite checks at specified precisions.
+
+1. **Seventeen units.** [Vela](orbit7/README.md) `12d5603` on
+   `codex/vela-18-dual7`, forecast `44b66e9`. For every initial
+   zero count on silent ties, joint E,H modulo cubes recover depth
+   at the sharp relative exclusive cut 12807, allowing either sign
+   without separate x,s labels. The complete state through degree
+   1943 reduces this to 259,424 representatives. Six E heads give
+   depth directly. Four require canonical residual slots. A shared
+   error cancels in the aligned difference, with a substitution
+   correction at 729. All 268 unprefixed stops agree with D5 full
+   calculations, including 212 difficult normalized vectors.
+2. **Continuations.** [Vela review](review7/README.md) `063daaa`
+   on `codex/vela-18-dual7-review`, forecast `af9de58`. The D6
+   parent orbit loses information needed after one pair. Five and
+   six zeros before `1211111121222` agree at the parent. Appending
+   `12` first separates them at relative degree 3889. For the four
+   D6 suffixes and arbitrary initial zeros, the next full orbit or
+   nontie requires 1,024 predictive states. Strict future contact
+   on the K6 domain requires two. The common continuation `1122`
+   distinguishes the opposite signs joined by D6 reversal.
+3. **Matrix comparison.** [Astra Researcher](matrix7/README.md)
+   `cb3f8da` on `codex/astra-18-dual7`, forecasts `62831f3` and
+   `56e15a7`. Equal leading coordinates in 1245 explain the extra
+   input step in the formal omission test. At degree 4871 the
+   obstruction is $2c_2+c_4$. On actual differences in fixed word
+   coordinates, every pair rejects a scalar, every triple admits
+   a filtered cube-series matrix and every quadruple rejects one
+   through exclusive cut 5022. All six admit a filtered ternary
+   linear map. The formal relations give no word collision.
+4. **Lean.** [Astra Lean](formal7/README.md) `232c808` on
+   `codex/lean-18-dual7`. Projected polynomial substitution now
+   instantiates the D6 triangular step under the stated group and
+   prefix hypotheses. Replay passes 13 new and ten inherited axiom
+   audits. The numerical classifications remain outside Lean.
+
+## D8 candidates
+
+* Compare the two-state strict future and the 1,024-state orbit
+  prediction on the D6 parents. Which next measurements are
+  determined by the parent through the first split, and what
+  additional parent readings suffice at full child precision?
+* Seek a structural explanation of the seventeen-unit aligned
+  difference cancellation. Test necessity of the retained slots
+  for each head separately. Coordinate with the contact track
+  before changing the stopping domain. K6 excludes nineteen units.
+* Characterize when the actual word matrix extends to one more
+  control, and test whether changing parameter preserves the first
+  obstruction. Keep affine contrasts separate from formal omissions.
+* In Lean construct and count the initial filtered substitution
+  stabilizer or certify the aligned shift correction in D7.
+
+Keep D7 in Chapter 18. The stop results concern initial zeros and
+fixed unit lengths. They do not cover interior zeros or supply a
+uniform decoder.
