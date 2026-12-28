@@ -4,6 +4,8 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
+[Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
+
 ## Chapter 18
 
 Cycle 26 began at `845d5a44c4693904056ab528fea970b91a3f38d5`.

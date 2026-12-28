@@ -1,0 +1,57 @@
+# Chapter 14 · Signed vanishing and higher cancellation
+
+[Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
+
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start here for the next investigation. Cycle 1 below is the first organized continuation after §14.9.12. The original section and claim numbers remain in force.
+
+## Research handoff
+
+At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
+
+Read the [last integrated handoff](../HANDOFF.md) at §14.9.10–12, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+
+## Evidence and dependencies
+
+Write H for the **full** weight of the eligible split multiplicative primes in the comparison being used. The analytic excess for each sign is its signed degree minus H. Keep the algebraic comparison with the Tamagawa set separate, including its possible additive contributions. Use the conventions of the [local audit](../signed/boundsreview/README.md) and the [analytic comparison](../signed/lowered/README.md).
+
+| Claim or section | What the repository establishes | Limit to preserve |
+|---|---|---|
+| [14.1–3](../signed/README.md) and [14.10](../signed/balanced/README.md) | The original twist comparisons, higher cancellations and finite extraction criteria supply controls. | C14.5 uses supplied inputs. C14.13 is formal on integer lifts. Neither verifies the rank or analytic hypotheses. |
+| [14.6](../signed/sha97/README.md) and [14.9.1–3](../signed/rank97/README.md) | The cubic comparison distinguishes 91 and 97. C14.59 records the groups and the period input. | This addresses the earlier cubic question. Do not reopen it as an unsolved rank calculation. |
+| [C14.52, 55–56](../signed/nonvanish/README.md) | The manuscript gives a research argument for simultaneous unbounded finite degrees at exact rank two. | The size of the excess over the full weight can still vary. External mathematical review remains outstanding. |
+| [C14.60–66](../manuscript/README.md) and [C14.78–79](../signed/lowerreview/README.md) | The single-curve comparison, specialization and independent lower-level review give tests and a worked control at conductor 6838. | Internal review of the symbol argument does not settle the sequence problem. |
+| [C14.69](../signed/excess/README.md) and [C14.71–73](../signed/retention/README.md) | The generic rank, the exact rational examples and the sieve bounds are separate results. | Rank lies in the interval 2–24 on the parent line and 2–41 on each fixed marked surface in the respective constructions. Neither interval forces two. |
+| [C14.74–75](../signed/excessone/README.md) and [C14.76–77](../signed/sectiondivision/README.md) | Both excesses are odd and at least three on the original triples. Two other examples have excesses (3,3) and (3,7). | Distinguish the larger family, the period input and the full-image hypothesis. The examples do not supply unbounded weights. |
+
+The [claim map](../manuscript/evidence.md) and the [formalization inventory](../signed/formal/README.md) identify the verification boundary. No proof of C14.70 is claimed here.
+
+## Open questions
+
+- C14.70 · Is there an exact-rank-two sequence with unbounded full weight and both excesses uniformly bounded? On the Hesse route, what is the missing uniform implication between C14.71 and C14.73?
+- C14.74–77 · Can the original triples attain simultaneous excess three at unbounded weights? Which parts of the excess-one analysis require the larger family?
+- C14.61 and C14.65 · Under what common hypotheses can the algebraic and analytic excesses be identified? What happens when a contributing prime is omitted?
+- C14.38 · What can be established for the original CM twist family? The non-CM argument does not settle this separate question.
+
+## Replay
+
+From the repository root, use PARI/GP 2.19.1 with a 512 MB stack available for the first check. The independent second check uses Python 3.9+ with assertions enabled. Each can run on its own.
+
+```sh
+sh research/signed/retention/check.sh "$(command -v gp)"
+sh research/signed/lowerreview/check.sh
+```
+
+The first compares with [the retention transcript](../signed/retention/replay.txt). Count twelve parameter rows and ten distinct fibres. The rows for k = 2 and 3 coincide after the index, as do k = 10 and 11. The final weight is 1,594,328. The second compares levels 526 and 6838 against [its own transcript](../signed/lowerreview/replay.txt), including 11,088 upper edges. A successful replay only verifies the computations in that script.
+
+For the other two checks see [the combined guide](../../CHECKS.md#signed-nonvanishing-cubic-sha-and-primitive-interpolation). Record whether saved Fourier accumulators were used. Keep dependency versions, the exact command line, the first mismatch and any skipped checks in the return.
+
+## Return to the next cycle
+
+Preserve this roadmap's task numbers once a thread has cited them. Move completed briefs under a dated results heading when advancing the cycle. Record the reviewed SHA, claim IDs, proof dependencies, finite ranges, controls and remaining obstruction. Update the central registers only for accepted changes. In particular, C14.70 stays open unless a proof or counterexample addresses every quantifier.
+
+## Resume here · Cycle 1
+
+1. **Rank retention.** Identify the missing uniform step for C14.70. Read research/chapter14/ROADMAP.md and research/signed/retention/README.md at the current main SHA. Replay the ten fibres for k = 1 through 12 and account for the repeated pairs of rows. Write down exactly what C14.69, C14.71, C14.72 and C14.73 imply about rational rank and full weight. State a sufficient lemma for unbounded k, then either justify it or isolate the first unsupported implication. Return a dependency table, replay log and a proposed next test. Additional finite fibres alone cannot close C14.70.
+2. **Excess comparison.** Audit when the algebraic and analytic excesses use the same set of primes. Compare C14.60–66 with C14.78–79 and replay research/signed/lowerreview/check.sh. Trace the 6838 example back to the stated inputs. Return a table of hypotheses, including additive contributions and omitted primes, and the first case for which equality needs another argument. Keep internal review distinct from outside validation.
+3. **Family boundaries.** Determine what the two finite examples actually establish about simultaneous excess three. Read C14.74–77, research/signed/excessone/README.md and research/signed/sectiondivision/README.md. Separate the original prime triples from the larger family. Return an implication diagram, a check of both example scopes and a precise remaining question for unbounded weights. Record any dependence on a period or full-image assumption.
+4. **Formal scope.** Audit the formal inputs cited in Chapter 14. Trace C14.5 and C14.13 to their Lean statements, then compare their hypotheses with those used in C14.70–73. Return a declaration-to-claim map, one candidate lemma statement and a list of arithmetic inputs that remain external. Do not promote a finite check or a conditional implication to a formal proof of the sequence problem.
