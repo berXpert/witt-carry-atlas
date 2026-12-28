@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 16
+
+From `18591e11f15d0d014a2f528163273269d5f95118`, Astra Researcher
+[found the first gaps of three and four](chapter14/rank16/README.md)
+and Astra Lean [verified the projected kernel](chapter14/formal16/README.md).
+Vela [computed the local factors](chapter14/comparison16/README.md)
+and [bounded disjoint frequency blocks](chapter14/family16/README.md).
+See [C14.138–141 and commits](chapter14/ROADMAP.md#cycle-16-results--2026-12-28-utc)
+and [cycle 17](chapter14/ROADMAP.md#resume-here--cycle-17).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 15
 
 From `b760d5453bd9503b6c3511f47042190de7446653`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [certified the projective cover](chapter14/formal15/README.md).
 Vela [computed the limiting block probabilities](chapter14/comparison15/README.md)
 and [bounded Fourier blocks at zero shift](chapter14/family15/README.md).
 See [C14.134–137 and commits](chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc)
-and [cycle 16](chapter14/ROADMAP.md#resume-here--cycle-16).
+and [cycle 16 results](chapter14/ROADMAP.md#cycle-16-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 14

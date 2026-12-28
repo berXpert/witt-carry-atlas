@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 16](../chapter14/ROADMAP.md#cycle-16-results--2026-12-28-utc)** determines [larger query gaps](../chapter14/rank16/README.md), computes [local factors](../chapter14/comparison16/README.md), bounds [disjoint Fourier blocks](../chapter14/family16/README.md) and verifies the [projected kernel in Lean](../chapter14/formal16/README.md).
+
 **[Cycle 15](../chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc)** gives an [arithmetic example](../chapter14/rank15/README.md), [limiting rank probabilities](../chapter14/comparison15/README.md), a [Fourier estimate](../chapter14/family15/README.md) and a [Lean proof of the covering](../chapter14/formal15/README.md).
 
 **[Cycle 14](../chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc)** bounds [adaptive savings](../chapter14/rank14/README.md), extends the [prime path law](../chapter14/comparison14/README.md), tests [additive shifts](../chapter14/family14/README.md) and proves [a strict saving in Lean](../chapter14/formal14/README.md).
