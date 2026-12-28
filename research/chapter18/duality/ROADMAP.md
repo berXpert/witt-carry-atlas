@@ -92,3 +92,77 @@ in §1. No shared index, paper or Lean source changed.
 
 Revisit Chapter 19 with synthesis once a question independent of
 Chapter 18's measurements is selected. Keep this result here for now.
+
+## D2 · Results and integration
+
+Integrated base `e6419552126ddee2522d81a361bdd2993674d310`
+includes K1. Vela synthesis on `codex/vela-18-dual2`.
+[Graph forecast](graph2/prediction.md) `054a201` and
+[boundary forecast](boundary2/prediction.md) `d16bc0e` preceded
+their checks. Both sets of predictions held.
+
+1. [Graph extension](graph2/README.md) · `deb9ce1`.
+   The residual probe η lifts to (Cη,η) with both precisions respected.
+   On a tail beginning at d only d and the first index at least d
+   prime to three can give tangent-fixed readings, if retained.
+   The offset twist reverses the sign test. Increasing the upper cut
+   preserves old readings. Relaxing the earlier silence by a noncube
+   slot obstructs every nonzero invariant extension. The two K1
+   controls first survive at tower levels 6 and 4. Vela independently
+   reviewed the argument and the check covers 836 tails.
+2. [Nonlinear boundary](boundary2/README.md) · Astra Researcher
+   `63e099a`. Removing the C18.97 cube in either control first changes a noncube
+   slot of A at 2674 after 21 and 4132 after 212. The earlier reading
+   at 3889 survives. These are differences against a formal omission.
+   Each linear map of cube perturbations has rank 81 at the stated
+   cuts. No second arithmetic history with that omission is assumed.
+3. [Finite basis and adjoints](formal2/README.md) · Astra Lean
+   `7c415ad`. Standalone Lean verifies the finite ternary
+   representation, Cartier, graph, truncation and scaled shift
+   identities. The Laurent model, parameter action, extension
+   theorem and nonlinear propagation remain research arguments.
+   The eight axiom checks and both Python replays can be run from
+   the linked notes. K2 and shared synthesis retain separate ownership.
+
+### Why observing both outputs still gives rank 81
+
+Use the [boundary notation](boundary2/README.md) with X the response
+after 21 and T after 212. For a cube perturbation starting at 1458,
+write Δ for corrected minus omitted. Below 4374 one has
+$\Delta T=-X\Delta X$ since the second response is unchanged and
+$\operatorname{ord}\Delta X\ge2430$. In particular the omitted
+square of the difference starts at 4860. The pair formula gives
+$X=p^3\bmod t^{1944}$ since $p^4$ and $Y^2$ start at 1944.
+Thus
+$$
+ [\Delta T]_{4374}=-p^3[\Delta X]_{2916}.
+$$
+The two precision errors start at $1944+2430=1458+2916=4374$.
+This multiplication descends on classes because the factor is a
+cube. It is injective by its leading shift 1458 and the invertible
+cube unit remaining after stripping that shift. Dually the joint
+probe $(\alpha,\beta)$ reads ΔX through $\alpha-p^3\beta$
+using polar multiplication modulo regular forms. Hence the second
+output adds no linear information at these cuts. This is a statement
+for fixed p and the specified perturbations, not a transport law
+on arbitrary K1 classes. The boundary replay checks this factorization
+on every cube column for both controls.
+
+## D3 candidates
+
+* At 4374 the formal change of $Y^3+Y^4$ has competing terms
+  $D^3+Y^3D$. Their leading coefficients cancel since $Y_{972}=2$
+  and $D_{1458}^3=D_{1458}$. This degree lies outside the word
+  comparison. Prove a wider window before testing whether joint rank
+  changes. Separate a cube-only change from its first noncube effect.
+* On the genuine K1 word locus, compare the linear obstruction to
+  equivariant extension with the nonlinear recovery question in
+  [the contact roadmap](../contact-class/ROADMAP.md). Coordinate
+  with the current contact cycle before starting a census.
+* Connect the standalone Lean pairing to the existing polynomial
+  quotient, then formalize the filtered extension criterion. Keep
+  this as a separate milestone.
+
+Keep the track in Chapter 18 while these questions depend on its
+response windows. No determinant, self-duality or realization claim
+has been established.

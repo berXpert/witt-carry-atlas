@@ -1,0 +1,3 @@
+graph tails 836
+K1 degree 98658 first tower level 6 feed from predecessor 2
+K1 degree 98874 first tower level 4 feed from predecessor 2
