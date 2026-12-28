@@ -2,15 +2,15 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 11 tests](#resume-here--cycle-11). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 12 tests](#resume-here--cycle-12). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
-**Current route.** The [cycle 8 review](#cycle-8-results--2026-12-28-utc) keeps the primes 11 and 23 in the rank test while placing large weight on an omitted prime. The parent line now has an exact example at $H=3^{60}+3$. The [cycle 9 results](#cycle-9-results--2026-12-28-utc) include a six-prime example at $3^{60}+5$ and a binary sieve argument giving rank at most 14 for each target. The [cycle 10 audit](#cycle-10-results--2026-12-28-utc) lowers that upper bound to 12 and gives an eight-prime example at $3^{60}+7$. The next objective is to obtain even residual support and maximal obstruction rank together. The [weight-one moment computation](family8/README.md#separate-trace-count-for-the-minimum) is a separate C14.74–75 experiment.
+**Current route.** The [cycle 8 review](#cycle-8-results--2026-12-28-utc) keeps the primes 11 and 23 in the rank test while placing large weight on an omitted prime. The parent line now has an exact example at $H=3^{60}+3$. The [cycle 9 results](#cycle-9-results--2026-12-28-utc) include a six-prime example at $3^{60}+5$ and a binary sieve argument giving rank at most 14 for each target. The [cycle 10 audit](#cycle-10-results--2026-12-28-utc) lowers that upper bound to 12 and gives an eight-prime example at $3^{60}+7$. The [cycle 11 results](#cycle-11-results--2026-12-28-utc) include a ten-prime example at $3^{60}+9$ and a twelve-factor bound counting multiplicity. The next objective is to obtain even residual support and maximal obstruction rank together. The [weight-one moment computation](family8/README.md#separate-trace-count-for-the-minimum) is a separate C14.74–75 experiment.
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 10 handoff](../HANDOFF.md#chapter-14--cycle-10) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 11 handoff](../HANDOFF.md#chapter-14--cycle-11) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -258,9 +258,29 @@ All four assignments began at fetched `10d3a1ec2ba208e1b738b36e845e1be25e8efe46`
 3. **Sieve review.** Independently audit C14.112 against the general weighted sieve hypotheses, including the numerical threshold and reduction to primitive ratios. Test whether the integral bound in the sieve theorem improves 14. Determine what additional distribution information would control parity of distinct support.
 4. **Formal scope.** Prove the second elimination step of C14.110 in Lean for the four-coordinate alternating block, including the case of no pivot among the first three coordinates. Check supplied examples of success and cancellation.
 
-## Resume here · Cycle 11
+## Cycle 11 results · 2026-12-28 UTC
+
+All four assignments began at fetched `b469aa82e21e9f538d00d477becc26eb09d91b5b`. See the [combined replay](../../CHECKS.md#chapter-14--cycle-11) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Assignment and commit | Result | Limit |
+|---|---|---|
+| 1 · [Missing columns](rank11/README.md) · `8f77bc4` | C14.118. One missing column worked in 36 placements at ten and twelve residual primes. Two missing columns gave an exact rank in 67 of 146 placements. | Identical observed arrays occur at full ranks ten and twelve with different prime labels. |
+| 2 · [Rank increases](comparison11/README.md) · `4da525f` | C14.119. The density of primes admitting a rank increase depends on the reduced nullity. Three new rows complete a zero block of size three. Full rank eight gives rational rank two at $H=3^k+9$ for $k=1,30,60$. | Counting primes and counting individual roots give different probabilities. Finding the remaining prime pair for unbounded targets is open. |
+| 3 · [Parity correction](family11/README.md) · `fc7c3e0` | C14.120. The sieve gives infinitely many primitive parameters per fixed target with at most twelve residual factors counted with multiplicity. Outside negligible sets, the parity changes only for an exponent two on exactly one side. | The middle range of square divisors and two restricted signed sums remain uncontrolled. The rank ceiling stays at 12. |
+| 4 · [Rounding in Lean](formal11/README.md) · `b4e5814` | C14.121. Lean proves the one-column inequalities separately from even-rank rounding and verifies the supplied rectangular ranks two and three. | Evenness of the completion, elimination, transcription and arithmetic identification remain external. |
+
+**C14.70 stays open.** The [signed estimate](family11/README.md#the-missing-signed-estimate) would give a positive share of even supports. A nonzero determinant on suitable specializations is a separate requirement. The counts for a fixed block do not show that both conditions occur together.
+
+### Original cycle 11 briefs
 
 1. **Rank retention.** Test the rectangular rank rule at ten and twelve residual primes, including singular examples. Determine whether two missing columns can ever be handled with the same information. Give sufficient conditions or indistinguishable controls.
 2. **Existence.** For an arbitrary fixed reduced block, compute the density of B primes admitting a root that raises its rank by two. Use the joint translations of the radical classes, include a block without a pivot and distinguish counting primes from counting roots.
 3. **Parity.** In C14.116 isolate the signed sums that would give even distinct support with positive relative frequency. Compare parity before and after removing repeated prime factors, bound the contribution from the square divisors accessible at the proved level and identify the remaining range. Keep determinant nonvanishing separate.
 4. **Formal scope.** Formalize the rounding argument in C14.114, separating the one-column rank inequalities from the even-rank hypothesis. Verify a successful and a singular mixed example from supplied rectangular entries and record any external rank calculations.
+
+## Resume here · Cycle 12
+
+1. **Rank retention.** Generalize C14.118 to several unseen columns. Identify the exact interval of completion ranks and determine how many further lifts suffice to certify or exclude maximal rank. Test an adaptive choice on the mixed controls and record a worst case.
+2. **Existence.** Starting from the independent rows of C14.119, determine the distribution of the final nullity when several new B primes and roots are chosen successively without requiring a rank increase at each step. Compare prime and root sampling, state the order of limits and test explicit controls. Keep the factorization of the residual quotients separate.
+3. **Parity.** Audit the multiplicity cutoff and uniform twist count of C14.120. In the middle range, test whether summing over the cofactor or exploiting the octic structure improves the bound. Give explicit intervals and keep unsigned square counts separate from the signed cancellation needed for even support.
+4. **Formal scope.** Formalize the two-missing-column criterion of C14.118 on a tractable alternating block. Certify both a determined case and two completions with identical observations but different ranks. List the assumptions needed to transport this to the arithmetic matrices.

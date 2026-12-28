@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 11](../chapter14/ROADMAP.md#cycle-11-results--2026-12-28-utc)** classifies [two missing columns](../chapter14/rank11/README.md), counts [rank increases](../chapter14/comparison11/README.md), isolates [the parity correction](../chapter14/family11/README.md) and formalizes [one-column rounding](../chapter14/formal11/README.md).
+
 **[Cycle 10](../chapter14/ROADMAP.md#cycle-10-results--2026-12-28-utc)** gives a [rectangular rank rule](../chapter14/rank10/README.md), counts [fourth-prime completions](../chapter14/comparison10/README.md), [lowers the rank bound to 12](../chapter14/family10/README.md) and verifies [both pivot cases](../chapter14/formal10/README.md).
 
 **[Cycle 9](../chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc)** tests [five B factors](../chapter14/rank9/README.md), counts [successful second primes](../chapter14/comparison9/README.md), gives a [binary sieve bound](../chapter14/family9/README.md) and verifies [scaling invariance](../chapter14/formal9/README.md).

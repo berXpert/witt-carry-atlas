@@ -875,6 +875,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.115 | With a nonzero first pivot, primes admitting a successful fourth B root have density $2/9$. The chosen triple gives a weight-compatible subclass of density $4/27$ and examples at $3^k+7$ for $k=1,30,60$. | 🟢 [Frobenius count](chapter14/comparison10/README.md) · 🔵 [Full matrices](chapter14/comparison10/check.gp) |
 | C14.116 | The binary sieve on the rational parent line gives infinitely many parameters at each fixed target with at most twelve distinct residual primes, rank in 2–12 and zero excess. | 🟢 [Sieve audit](chapter14/family10/README.md) · 🔵 [Integral enclosure](chapter14/family10/bound.py) |
 | C14.117 | Lean certifies both second elimination branches for scaled alternating blocks and two supplied reduced ranks. | ✅ [Pivot.lean](chapter14/formal10/Pivot.lean) · [External inputs](chapter14/formal10/README.md) |
+| C14.118 | Two missing columns determine the alternating completion rank if the extra rows increase the observed rank. Otherwise two ranks are possible. Equal corrected arrays occur at different full ranks. | 🟢 [Completion criterion](chapter14/rank11/README.md) · 🔵 [Arithmetic and synthetic checks](chapter14/rank11/replay.txt) |
+| C14.119 | At reduced nullity $d$, the prime density for some B root raising rank by two is $(1-9^{-d}+4(1-3^{-d}))/16$. Three examples have rank two at weight $3^k+9$. | 🟢 [Joint translations](chapter14/comparison11/README.md) · 🔵 [Checks](chapter14/comparison11/check.gp) |
+| C14.120 | The twelve-factor bound also holds counting multiplicity for infinitely many primitive parameters per fixed target. A middle range of squared primes remains in the signed correction. | 🟢 [Sieve and determinant argument](chapter14/family11/README.md) · 🔵 [Finite controls](chapter14/family11/replay.txt) |
+| C14.121 | Lean proves the one-column inequalities and conditional even rounding and checks two rectangular ranks. | ✅ [Round.lean](chapter14/formal11/Round.lean) · [Scope](chapter14/formal11/README.md) |
 
 ## Operator and matrix study
 
