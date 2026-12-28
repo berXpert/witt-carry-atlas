@@ -1,0 +1,8 @@
+1068 X through 3131 at 2916 1
+1068 Y through 3416 at 2916 0
+Y[3417] variants 1 2 0 actual 2
+1132 X through 3131 at 2916 0
+1132 Y through 3416 at 2916 1
+Y[3417] variants 2 0 1 actual 2
+211112122112212 first step 16
+211122122112212 first step 16
