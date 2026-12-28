@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start here for the next investigation. Cycle 1 below is the first organized continuation after §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 2 tests](#resume-here--cycle-2). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [last integrated handoff](../HANDOFF.md) at §14.9.10–12, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 1 handoff](../HANDOFF.md#chapter-14--cycle-1) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -49,9 +49,28 @@ For the other two checks see [the combined guide](../../CHECKS.md#signed-nonvani
 
 Preserve this roadmap's task numbers once a thread has cited them. Move completed briefs under a dated results heading when advancing the cycle. Record the reviewed SHA, claim IDs, proof dependencies, finite ranges, controls and remaining obstruction. Update the central registers only for accepted changes. In particular, C14.70 stays open unless a proof or counterexample addresses every quantifier.
 
-## Resume here · Cycle 1
+## Cycle 1 results · 2026-12-28 UTC
+
+All four audits reviewed fetched main `e3e891459c6ff0aee17ff70e0726c35a382574c0`.
+These are internal reviews and replays. No claim status changed.
+
+| Task and commit | Result | Remaining limit |
+|---|---|---|
+| 1 · [Rank retention](rank1/README.md) · `a6709f5` | C14.69, 71–73 give ten distinct exact fibres through $k=12$. The final full weight is 1,594,328. | The sieve bounds the number of residual primes. It does not force a minor of order $g-2$. C14.70 stays open. |
+| 2 · [Excess comparison](comparison1/README.md) · `c1197e7` | C14.60–66, 78–79 force both excesses to equal one at 6838. Omitting 13 raises the analytic order to two. Layers 0–5 and 11,088 upper edges matched. | Even with matching sets the signed inequality may need a separate reverse bound. |
+| 3 · [Family boundaries](family1/README.md) · `ae4e567` | C14.74–77 separate the eleven lower-bound checks from the two larger-family examples. All four Fourier rows regenerated and matched. | Only the weight-one example attains (3,3). Its period input remains external. |
+| 4 · [Formal scope](formal1/README.md) · `6e1e101` | C14.5 and C14.13 map to three checked Lean sources. The audit states a proposed rank lemma. | No Lean theorem establishes the arithmetic inputs or the unbounded sequence. |
+
+### Original cycle 1 briefs
 
 1. **Rank retention.** Identify the missing uniform step for C14.70. Read research/chapter14/ROADMAP.md and research/signed/retention/README.md at the current main SHA. Replay the ten fibres for k = 1 through 12 and account for the repeated pairs of rows. Write down exactly what C14.69, C14.71, C14.72 and C14.73 imply about rational rank and full weight. State a sufficient lemma for unbounded k, then either justify it or isolate the first unsupported implication. Return a dependency table, replay log and a proposed next test. Additional finite fibres alone cannot close C14.70.
 2. **Excess comparison.** Audit when the algebraic and analytic excesses use the same set of primes. Compare C14.60–66 with C14.78–79 and replay research/signed/lowerreview/check.sh. Trace the 6838 example back to the stated inputs. Return a table of hypotheses, including additive contributions and omitted primes, and the first case for which equality needs another argument. Keep internal review distinct from outside validation.
 3. **Family boundaries.** Determine what the two finite examples actually establish about simultaneous excess three. Read C14.74–77, research/signed/excessone/README.md and research/signed/sectiondivision/README.md. Separate the original prime triples from the larger family. Return an implication diagram, a check of both example scopes and a precise remaining question for unbounded weights. Record any dependence on a period or full-image assumption.
 4. **Formal scope.** Audit the formal inputs cited in Chapter 14. Trace C14.5 and C14.13 to their Lean statements, then compare their hypotheses with those used in C14.70–73. Return a declaration-to-claim map, one candidate lemma statement and a list of arithmetic inputs that remain external. Do not promote a finite check or a conditional implication to a formal proof of the sequence problem.
+
+## Resume here · Cycle 2
+
+1. **Rank retention.** On one explicit C14.73 progression certify the four forced primes and look for four distinct residual primes. Record the search cutoff, including misses. Test all six residual pairs by adjoining each to the forced block. Compare with the Schur complement in [task 1](rank1/README.md). Separate finding support from proving a surviving pair for unbounded marks.
+2. **Excess comparison.** Keep 6838 as a positive control. For matching full sets and analytic excess one, investigate the case where the ordinary dimension does not exceed the prime count. Test the rational unramified group before inferring equality. Report any missing image or local hypotheses.
+3. **Family boundaries.** For the smallest archived original triple, bound the precision and cost needed to detect the coefficient at $H+3$ in both signs. Check the extraction on the two larger-family controls first. Record the period input and distinguish insufficient precision from a zero coefficient.
+4. **Formal scope.** Formalize the [conditional dimension lemma](formal1/README.md#one-candidate-lemma-for-the-rank-test) on natural numbers. Test the boundary $g=b+2$ and show why $g=b+3$ alone does not suffice. Keep matrix rank, specialization and analytic transfer as supplied inputs.
