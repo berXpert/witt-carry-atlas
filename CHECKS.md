@@ -1706,6 +1706,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 8
+
+Replay the [revised assignments](research/chapter14/ROADMAP.md#cycle-8-results--2026-12-28-utc) from the repository root with Python 3.9+, PARI/GP 2.19.1, a C++17 compiler and Lean 4.30.0.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/family8/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison8/check.gp
+sh research/chapter14/rank8/check.sh "$gp"
+sh research/chapter14/formal8/check.sh "$gp"
+~~~
+
+For the nine supplied witnesses alone, run `python3 -B research/chapter14/family8/certificates/audit.py`. The combined checks include all 318 elliptic certificate steps, the original retention replay, a new search at target 60, independent local checks, 45 six-prime matrix comparisons, Lean and exact trace counts. They do not evaluate either minimum-conductor moment or prove simultaneous prime values.
+
 ## Chapter 14 · Cycle 7
 
 Use the [cycle 2 dependencies](#chapter-14--cycle-2) on macOS or Linux. Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc) from the repository root.
