@@ -879,6 +879,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.119 | At reduced nullity $d$, the prime density for some B root raising rank by two is $(1-9^{-d}+4(1-3^{-d}))/16$. Three examples have rank two at weight $3^k+9$. | 🟢 [Joint translations](chapter14/comparison11/README.md) · 🔵 [Checks](chapter14/comparison11/check.gp) |
 | C14.120 | The twelve-factor bound also holds counting multiplicity for infinitely many primitive parameters per fixed target. A middle range of squared primes remains in the signed correction. | 🟢 [Sieve and determinant argument](chapter14/family11/README.md) · 🔵 [Finite controls](chapter14/family11/replay.txt) |
 | C14.121 | Lean proves the one-column inequalities and conditional even rounding and checks two rectangular ranks. | ✅ [Round.lean](chapter14/formal11/Round.lean) · [Scope](chapter14/formal11/README.md) |
+| C14.122 | With $h>0$ hidden columns the alternating completion ranks form an interval in steps of two. The worst case requires $h-1$ additional lifts. | 🟢 [Proof](chapter14/rank12/README.md) · 🔵 [Controls](chapter14/rank12/replay.txt) |
+| C14.123 | In iterated limits the two uniform B sampling rules give upward nullity probability $3^{-s}$ from state $s$. Choosing a jump when available gives $(4\cdot3^{-s}+9^{-s})/5$. | 🟢 [Distribution](chapter14/comparison12/README.md) · 🔵 [Checks](chapter14/comparison12/check.gp) |
+| C14.124 | On the sifted sets the unresolved double prime lies between exponents two and three up to logarithms outside a negligible set. | 🟢 [Cofactor argument](chapter14/family12/README.md) · 🔵 [Local determinants](chapter14/family12/replay.txt) |
+| C14.125 | Lean certifies the two-column criterion on normalized four-coordinate alternating blocks, including identical observations with ranks two and four. | ✅ [Two.lean](chapter14/formal12/Two.lean) · [Scope](chapter14/formal12/README.md) |
 
 ## Operator and matrix study
 

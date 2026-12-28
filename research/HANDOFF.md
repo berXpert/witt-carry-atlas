@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 12
+
+From `e6419552126ddee2522d81a361bdd2993674d310`, Astra Researcher
+[determined the completion ranks](chapter14/rank12/README.md)
+and Astra Lean [verified the two-column criterion in dimension four](chapter14/formal12/README.md).
+Vela [derived the iterated nullity law](chapter14/comparison12/README.md)
+and [narrowed the parity correction](chapter14/family12/README.md).
+See [C14.122–125 and commits](chapter14/ROADMAP.md#cycle-12-results--2026-12-28-utc)
+and [cycle 13](chapter14/ROADMAP.md#resume-here--cycle-13).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 11
 
 From `b469aa82e21e9f538d00d477becc26eb09d91b5b`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [proved one-column rounding](chapter14/formal11/README.md).
 Vela [computed rank-increase densities](chapter14/comparison11/README.md)
 and [isolated the parity correction](chapter14/family11/README.md).
 See [C14.118–121 and commits](chapter14/ROADMAP.md#cycle-11-results--2026-12-28-utc)
-and [cycle 12](chapter14/ROADMAP.md#resume-here--cycle-12).
+and [cycle 12 results](chapter14/ROADMAP.md#cycle-12-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 10
