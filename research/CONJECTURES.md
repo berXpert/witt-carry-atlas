@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.167 · ✅ [Shear34](chapter18/formal34/README.md) verifies truncated actions, zero-fiber identities, two-pair formulas and signed accounting. Positive expansion uses a period hypothesis.
+- C18.168 · 🟢 [Sparse coverage](chapter18/cost34/coverage.md) requires linearly many pairs in the slot index m. For m ≥ 4 every count at least 20m−38 suffices.
+- C18.169 · 🟢 [Paper II §17](chapter18/synthetic2/README.md#17-recognizing-the-mixed-child) recognizes mixed children given the low signature at E through 1288 alone or jointly at E through 1260 and Y through 420.
+- C18.170 · 🟢 [Paper II §18](chapter18/synthetic2/README.md#18-mixing-at-growing-sparse-width) gives a cubic upper bound on sparse mixing time for fixed total variation tolerance with uniform pairs.
+- C18.171 · 🟢 [Suffix probes](chapter18/contact34/README.md) give 54 signed hit classes from 64 prefix labels, or 19 when negative failure blocks the hit. Eight fixed probes recover the signed partition.
+- C18.172 · 🔵 [55-unit gate](chapter18/cost34/README.md) counts 2,563,344,718 matching cases among 10,599,967,356 passes. Across branches 2,551,449,164 survive the first comparison. Sharp sufficiency of the forecast endpoint remains open.
+
 - C18.160 · ✅ [Lift33](chapter18/formal33/README.md) checks membership and the indicated label after any order-one polynomial substitution for 24 explicit parents. Exhaustion of histories remains external.
 - C18.161 · 🟢 [Paper II §14](chapter18/synthetic2/README.md#14-when-the-sign-selects-the-decoder) gives sharp fixed costs five for lookup and six for a cubic with sign-selected decoding. Choosing mixed forms by sign saves up to two.
 - C18.162 · 🟢 [Mixed histories](chapter18/synthetic2/README.md#15-what-the-mixed-label-remembers-about-the-word) have one eleven-unit suffix per sign. The cubic distinguishes zero initial zeros from any positive count.

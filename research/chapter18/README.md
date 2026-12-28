@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 34 · What does the child certify?
+
+[Paper II §§17–18](synthetic2/README.md#17-recognizing-the-mixed-child) · [Replay](../../CHECKS.md#cycle-34) · [Cycle 35](ROADMAP.md#resume-here--cycle-35)
+
+Given the low signature, E alone recognizes the mixed orbits at
+1288. Reading the parent through 420 reduces that endpoint to
+1260. The [signed hit](contact34/README.md) distinguishes the
+two initial-zero states for every known five-unit prefix, but only
+six of the 32 pairs survive the distinction when a negative hit
+blocks further observation.
+
+[Linear length](cost34/coverage.md) suffices for sparse coverage.
+[Lean](formal34/README.md) checks the two-pair actions and
+[Paper II](synthetic2/README.md#18-mixing-at-growing-sparse-width)
+bounds mixing at growing width. The [55-unit gate](cost34/README.md)
+leaves the uniform upper bound open.
+
 ## Cycle 33 · What the orbit label remembers
 
-[Paper II §15](synthetic2/README.md#15-what-the-mixed-label-remembers-about-the-word) · [Replay](../../CHECKS.md#cycle-33) · [Cycle 34 questions](ROADMAP.md#resume-here--cycle-34)
+[Paper II §15](synthetic2/README.md#15-what-the-mixed-label-remembers-about-the-word) · [Replay](../../CHECKS.md#cycle-33) · [Cycle 34 questions](ROADMAP.md#cycle-34--results)
 
 On either mixed class the joint cubic is one precisely when the
 word has no initial zero. [Lean](formal33/README.md) checks the
