@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–37 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–38 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1671,3 +1671,121 @@ $$
 $$
 as n and m grow. This improves the linear obstruction even
 though it does not determine a mixing threshold.
+
+### 28. Recovering both signed vectors in the survival law
+
+Cycle 38 · base `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8` ·
+[Forecast](forecast38.md) · [Exact counts](signed38.txt)
+
+Keep the actual midpoint and offset vectors on joint survival.
+Represent each nonzero vector uniquely by a sign times a member
+of $\mathcal D=((1,0),(0,1),(1,1),(2,1))$. The offset direction
+D never changes. There are exactly **four communicating classes**
+at each fixed sparse width, one for each D. In the limit, given D,
+the projective state has law b of §25, the two signs are independent
+fair signs, and the positive sparse slots are uniform. These three
+factors are independent. This holds for either first sign and the
+growing widths of §26.
+
+Here is the mixing law across classes. Entries are limiting probabilities
+given joint survival, rounded to eight decimals.
+
+| $\ell$ | $(1,0)$ | $(0,1)$ | $(1,1)$ | $(2,1)$ |
+|---|---:|---:|---:|---:|
+| 1 | 0.22698390 | 0.06068366 | 0.30553298 | 0.40679945 |
+| 2 | 0.21379683 | 0.39374647 | 0.31207626 | 0.08038044 |
+
+**Proof.** At fixed D use the 48 states consisting of the §25
+state followed by the two signs in lexicographic order on
+$\{1,2\}^2$. Count surviving letters by applying §22 to the
+actual midpoint and multiplying the offset sign by $p(1+qz')$.
+Each letter above a given edge permutes the four sign pairs.
+The [integer replay](signed38.py) finds that the seventeenth
+power of this matrix is strictly positive. Its Perron eigenvectors
+are the lifts of r and b, with b divided equally among the four
+sign pairs. This follows by summing first over the signs.
+
+The §26 comparison now starts at $z=0$ with actual midpoint
+$(1,0)$ and offset D. Each of the two slot controls fixes both
+vectors, including their signs. Append a path of length 17 to
+each desired signed endpoint instead of length 13. All fiber
+permutations, the zero conditional mean at the last slot and
+the telescoping estimate are unchanged except for constants.
+This proves convergence from every signed starting point and
+every sparse fiber. At fixed width the limiting law is positive
+everywhere in this class, proving the asserted communication.
+
+Let $c_{\ell,D}$ count the five-unit seeds on the twelve states
+in direction D, summing over both signs. The exact weight at n
+pairs is
+$$
+ \frac{c_{\ell,D}J^{n-2}\mathbf1}{c_\ell J^{n-2}\mathbf1}
+ \longrightarrow \frac{c_{\ell,D}r}{c_\ell r}.
+$$
+The [transcript](signed38.txt) gives zero-based signed seed
+indices with multiplicity and bounds each limiting ratio by
+the extremes on columns of $J^{200}$, since r is a positive
+combination of those columns. The signed counts are compared
+to the unnormalized recurrence through seven pairs. From here
+run `python3 -B signed38.py | diff -u signed38.txt -` with pipe
+failure propagation.
+
+### 29. Fluctuations at the entropy bound
+
+A slow statistic can still detect nonuniformity **at** the
+linear boundary of §27. Write $N=n-2$, $h=\log\sigma-f\log 2$
+and let $Z_N$ count zero destinations among these N steps.
+For a fixed real a, if
+$$
+ (Nh-m\log 9)/\sqrt N\longrightarrow a,
+$$
+then the limiting inferior of the total variation distance of
+the positive slots from uniform is at least
+$$
+ 1-\Phi\left(\frac{a}{\tau\log 2}\right)
+$$
+where $\Phi$ is the standard normal distribution function and
+$\tau>0$ is defined below. In particular at the boundary with
+bounded rounding error the distance stays at least one half
+in the limit inferior. This is a necessary condition on mixing.
+It leaves the growth order of the sufficient time open.
+
+**Fluctuation proof.** Put $g(j)=1_{z(j)=0}$ and
+$J(t)_{ij}=J_{ij}\exp(t g(j))$. Write $L(t)$ for the log of
+its leading eigenvalue near zero. This eigenvalue is simple
+by primitivity, so the characteristic polynomial gives an
+analytic branch there. The remaining spectrum is separated
+in modulus. For any of the nonempty seed rows c above, the
+moment generating function conditional on survival is
+$$
+ \frac{cJ(t)^N\mathbf1}{cJ^N\mathbf1}
+ =A(t)\exp(N(L(t)-L(0)))(1+O(\theta^N)),
+$$
+with $A(0)=1$, analytic A and $\theta<1$ uniformly near zero.
+Indeed the leading spectral projection gives the prefactor
+and the remaining powers are bounded by a contour strictly
+inside the leading modulus. Differentiating gives $L'(0)=f$
+by the left and right eigenvector formula. Set $\tau^2=L''(0)$.
+
+To see strict positivity use the stationary chain P of §26 on
+the twelve states. Its tilted matrix is similar to $J(t)/\sigma$,
+so its limiting variance per step is also $L''(0)$ by the same
+expansion. Solve $(I-P)u=Pg-f$ on mean-zero functions, possible
+by primitivity. The edge increments
+$g(j)-f+u(j)-u(i)$ have conditional mean zero and telescope
+up to bounded endpoints. Their stationary mean square is
+therefore the limiting variance per step. If zero, every cycle
+would have mean f. In the indexing of [§25](joint37.txt),
+$7,10,7$ never visits zero while $6,2,11,1,6$ does.
+Thus $\tau>0$. Substituting $t=s/\sqrt N$ and centering at
+$Nf$ gives the normal limit with variance $\tau^2$.
+
+For any $\delta>0$, test membership of the slot list in the
+image of paths with
+$Z_N\ge Nf+(a/\log 2+\delta)\sqrt N$. Each qualifying path
+contributes at least $2^{Z_N}$ words with the same slots by
+§27, all qualifying. The uniform mass of this image is at most
+$C\exp(-\delta\log(2)\sqrt N+o(\sqrt N))$. Its conditional
+mass is at least the corresponding normal tail in the limit.
+Let $\delta$ decrease to zero. The argument works inside
+each fixed offset direction as well as for their mixture.
