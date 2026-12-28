@@ -226,3 +226,70 @@ predictions. The reports include commands, exact cuts and output.
 Keep these questions in Chapter 18 pending synthesis. The collision
 rules out a decoder for the specified observations. It gives no
 obstruction to retaining extra measurements.
+
+## D4 · Results and handoff
+
+Start `b14612eed364c772da6818fade787834ab8d18c2`. The four
+assignments have disjoint directories below this roadmap. Vela and
+K3 agreed that the [contact track](../contact-class/k3/README.md)
+owns the census through eleven units. K3 supplied two controls and
+was integrated at `564e596`. D4 independently regenerated their
+jets. All references below include reproduction instructions.
+
+1. **Joint tangent orbits.** [Vela](orbit4/README.md) `5990cbc` on
+   `codex/vela-18-dual4`, [forecast](orbit4/prediction.md)
+   `92187c1`. After normalizing projected E, successive coefficient
+   readings give an exact stabilizer algorithm for projected H.
+   In the K3 controls 12111222122 and 12121212212 the individual
+   shift bound ends at relative cut 431. The two shift errors
+   cancel at 431. With E fixed, the first moving slots are 440
+   and 437 respectively, with 6 and 15 moving slots below 486.
+   A formal two-term control moves already at 431. K3's 9,000
+   sampled ties admit tangent recovery. The general implication
+   for all genuine histories is open. Fixed word coordinates and
+   orientation reversal remain separate questions.
+2. **Cube multipliers.** [Astra Researcher](boundary4/README.md)
+   `b523908` on `codex/astra-18-dual4`, [forecast and window
+   proof](boundary4/prediction.md) `8368633`. For synchronized
+   cuts K=N−1458 on the same 162 directions, a shared multiplier
+   exists through exclusive N=4867. Individual multipliers exist
+   through 4868. The forecast obstruction at degree 4862 cancels.
+   At 4868 both controls fail in the second residue class, so
+   no multiplier works at N=4869. Triangular recovery continues
+   through N=5022. Changes in V remain cubes in this wider window.
+   This is a research argument with finite evidence for corrected
+   words and formal omissions.
+3. **Lean theory.** [Astra Lean](formal4/README.md) `ca174c9` on
+   `codex/lean-18-dual4`. Polynomial substitution acts on the
+   bundled tail in Cohom20. The normalized extension criterion
+   holds also for readings defined on that tail alone. Iterated
+   Cartier describes the higher graph annihilator on finite jets.
+   The higher quotient action is still open in Lean. The replay
+   includes 27 axiom audits across D2–D4.
+4. **Finite certificates.** [Vela review](witness4/README.md)
+   `ae084c1` on `codex/vela-18-dual4-witness`. Six axiom-free
+   Lean checks cover the D3 five- and seven-unit witness arithmetic.
+   Eight literal raw jets are checked separately against integer
+   ghosts. Neither their derivation from the word equations nor the
+   general packing argument is formalized by these certificates.
+
+## D5 candidates
+
+* Coordinate with the current contact cycle before extending the
+  census. On thirteen-unit ties with a silent negative graph,
+  test whether two different depths have the same canonical
+  projected pair. Use exact stabilizers when shift bounds shorten
+  the observation. Keep fixed-coordinate controls and record the
+  earliest separating invariant or an explicit common parameter.
+* Study the linear map on the two noncube residue classes after a
+  scalar cube multiplier fails. Determine whether a two-by-two
+  matrix over the cube series gives a filtered replacement and how
+  its transpose changes under substitution. A later noncube effect
+  in V requires new response bounds.
+* For Lean, compare the bundled tail with the higher graph quotient
+  action and prove the packing interpretation of the literal
+  certificates. Separate arithmetic jet verification from the
+  substitution calculation.
+
+Keep D4 local to Chapter 18. A procedure for finite orbit comparison
+does not establish a uniform decoder or an unrestricted word theorem.
