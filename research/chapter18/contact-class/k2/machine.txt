@@ -1,0 +1,30 @@
+determinized 85889 samples 27136
+signed True refinement [21, 61, 101, 141, 182, 247, 313, 394, 442, 453] seed states 24
+outputs [(-729, 1), (-729, 2), (-243, 1), (-243, 2), (-81, 1), (-81, 2), (-27, 2), (0, 1), (0, 2), (6, 1), (6, 2), (18, 1), (18, 2), (24, 1), (24, 2), (27, 1), (27, 2), (30, 1), (30, 2), (51, 1)]
+tower 1 seed images 49 conflicts 24 [(0, 3)]
+tower 2 seed images 64 conflicts 0 []
+tower 3 seed images 64 conflicts 0 []
+tower 4 seed images 64 conflicts 0 []
+linear 2 directions 1454 rank budget 3 none
+linear 2 directions 1454 rank budget 4 none
+linear 2 directions 1454 rank budget 5 0 81 47 0 27 16 9 3 0 1
+linear 3 directions 1710 rank budget 3 none
+linear 3 directions 1710 rank budget 4 none
+linear 3 directions 1710 rank budget 5 56 81 27 0 2 4 9 3 0 1
+linear 4 directions 1845 rank budget 3 none
+linear 4 directions 1845 rank budget 4 none
+linear 4 directions 1845 rank budget 5 67 81 27 10 9 4 3 1 0 0
+signed False refinement [12, 34, 56, 78, 102, 138, 175, 226, 258, 267] seed states 19
+outputs [-729, -243, -81, -27, 0, 6, 18, 24, 27, 30, 51]
+tower 1 seed images 49 conflicts 24 [(0, 3)]
+tower 2 seed images 64 conflicts 0 []
+tower 3 seed images 64 conflicts 0 []
+tower 4 seed images 64 conflicts 0 []
+linear 2 directions 1434 rank budget 3 none
+linear 2 directions 1434 rank budget 4 none
+linear 2 directions 1434 rank budget 5 0 81 47 0 27 16 9 3 0 1
+linear 3 directions 1685 rank budget 3 none
+linear 3 directions 1685 rank budget 4 none
+linear 3 directions 1685 rank budget 5 56 81 27 0 2 4 9 3 0 1
+linear 4 directions 1818 rank budget 3 none
+linear 4 directions 1818 rank budget 4 44 27 9 7 1 0 7 7 3 1
