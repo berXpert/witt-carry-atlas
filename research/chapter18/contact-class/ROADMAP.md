@@ -184,3 +184,38 @@ and further samples. The full parent H question remains open.
    For researchers, independently check the reset and high-slot
    adjustment, and audit the conditional linear cost. K4 contains
    no new Lean theorem.
+
+## K5 result and Paper III handoff
+
+Integrated start `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8`.
+[Forecast](k5/prediction.md) `9a5b1a4`, conditional cost refinement
+`c9fd323`. D5 `6a6eb0a` supplied sample controls. The word replay
+uses separate measurements. [Nine-unit cut](k5/README.md) ·
+[Decoder](k5/lookup.py) · [Simultaneous probes](k5/probes.md).
+
+At nine units with 0–4 initial zeros, the signed ratio needs two
+further trits of memory for all ties at 13, 15 and 17 units and
+all K2 eligible stops. The one-trit prediction failed. The sharp
+common inclusive surplus is 11. The minimum fixed coordinate set
+has seven entries, compressible to five linear readings. Global
+linear cost lies between three and five. The separate all-width
+probe theorem gives sharp counts by simultaneous steering.
+No new Lean theorem is claimed.
+
+### Next independent cycle K6
+
+1. Close the linear gap at the K5 cut. Test whether three or four
+   linear readings using other coordinates avoid all conflicts.
+   Keep arbitrary encodings and ratio-dependent choices separate.
+2. Seek complete zero-prefix coverage for the nine-unit decoder
+   or a counterexample. The K5 lookup covers only zero through
+   four initial zeros. Freeze the positive windows before adding
+   nineteen units or later ineligible stops. Coordinate with D5's
+   successors on further orbit work.
+3. Bound the length needed to realize two prescribed probe centers
+   jointly. K5 proves reachability and optimal probe count. It
+   does not optimize maximum length over all optimal families.
+4. Suggested Astra Lean targets are the factorization of the ratio
+   update and the first-difference rule for probes. Researchers
+   can audit the two-fiber commutator and the conflict search.
+   Keep these as independent review targets.
