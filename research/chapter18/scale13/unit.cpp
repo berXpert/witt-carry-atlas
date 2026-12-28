@@ -29,7 +29,7 @@ struct Search {
     Hist hist{};
     bool trace=false;
     int code=0;
-    void last(const Row& P,const Row& W,int h) {
+    void last(const Row& P,const Row& W,int h,int ell=0,int j=0) {
         for (int a:{1,2}) for(int b:{1,2}) {
             int s=(W[0]+3-a)%3;
             // Every admissible c has exactly one matching d.
@@ -52,6 +52,14 @@ struct Search {
                 for(int k=1214;k<=r;++k)
                     v+=b*Y[r-k]*(k%3)*W[k];
                 if(v%3) break;
+            }
+            // In the reduced scan R=A11 is only known through 652.
+            // A later error can first enter at 972+653. Check that
+            // its two derivative routes cancel on every such survivor.
+            if(ell && r>=1625) {
+                int v=W[0];
+                for(int k=487;k<=647;++k)assert(!T[k]);
+                assert((a*(1+j*v)*T[486]+b*s*j*v*ell)%3==0);
             }
             if(trace && r==1786) {
                 for(int c:{1,2}) if(c!=s) {

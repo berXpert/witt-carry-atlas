@@ -33,9 +33,10 @@ struct Reduced:Search {
         add(C,cube(cube(cube(extract(rec,0,4)))),486,1,814);
         Row D=extract(rec,8,221), D9=cube(cube(D)), dD=deriv(D,220);
         // Extend the C9 value window through relative 652. D6[6] is
-        // B7[18] by cubing, hence D8[18] - digit8 * A[0] * A[54].
+        // B7[18] by cubing, hence D8[18] - digit8 * A[0] * A7[18].
         int digit8=1+((index>>1)&1);
-        int d6_6=(D[18]+(3-digit8)*A[0]*A[54])%3;
+        int a7=(A[54]+3-digit8+e*D[0]*D[0])%3;
+        int d6_6=(D[18]+(3-digit8)*A[0]*a7)%3;
         C[648]=(C[648]+d6_6+A[0]*(4-D[0]*D[0]))%3;
         Row cost=mul(D9,dD,220);
         integral(C,cost,594,e,814);
@@ -88,7 +89,7 @@ struct Reduced:Search {
                 while(h<=1084 && (h%3==0 || !P[h])) ++h;
                 assert(h>=728 && h<=1084);
                 code=4*prefix+2*(i-1)+j-1;
-                last(P,W,h);
+                last(P,W,h,A[0],j);
             }
         }
     }
