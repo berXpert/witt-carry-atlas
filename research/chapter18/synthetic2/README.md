@@ -1102,3 +1102,81 @@ to 419. With E through 1259 the two sets of 18 parents through 420
 coincide. These collisions prove the lower bounds for arbitrary
 readers. The results rely on the same arithmetic windows and
 finite enumeration as §15.
+
+### 18. Mixing at growing sparse width
+
+Cycle 34 · [Control forecast](mixing-forecast.md) · [Linear construction](../cost34/README.md)
+
+For the sparse coordinates of §16, **linear length suffices for
+full coverage and cubic length suffices for mixing** at fixed
+total variation tolerance. These are different statements. We
+do not claim the second exponent is sharp.
+
+Fix $m\ge4$, either first sign, $D=3^{2m+1}$ states, and put
+$B=20m-38$. Let P average the four pair permutations on functions
+and let $\pi$ be uniform. For a point start a after n independent
+uniform pairs,
+$$
+ \|P^n(a,\cdot)-\pi\|_{\rm TV}
+ \le \tfrac12\sqrt{D-1}
+ \left(1-\frac1{8748B}\right)^{\lfloor n/B\rfloor/2}.
+$$
+In particular the error tends to zero when $m=o(n^{1/3})$.
+The bound in §16 used the probability of a single prescribed
+word. Here we use many different words from the new construction.
+
+**A common random control.** Let S consist of the starts agreeing
+with the initial state through slot three of both arrays. It has
+mass $1/2187$. There is a probability distribution on length-B
+words, independent of the starting point in S, that gives exactly
+uniform output from *each* such point. This auxiliary distribution
+need not sample the four pairs uniformly.
+
+To see this, choose the desired final second constant z uniformly.
+Reserve the last single pair of the construction if z is nonzero.
+Undoing it takes the z fiber bijectively onto the zero fiber.
+In that zero fiber choose uniformly the five slots
+$X_1,X_2,Y_1,Y_2,Y_3$. Set $X_3=0$ temporarily. Use the construction's
+terminal loops, zero controls and padding to solve backwards for
+the prefix through slot three. Every point of S follows that same
+low computation. The terminal loops preserve differences
+$\Delta X\in(x^3)$ and $\Delta Y\in(x^4)$ in both directions,
+since the contribution of X to the second component carries x.
+This is why the five slots are chosen **before** the final pair.
+
+Now choose the two blocks of controls uniformly and independently.
+For each fixed starting point the first $m-3$ controls give every
+$Y_4,\ldots,Y_m$ once after the middle map and the fixed second
+diagonal action. The second $m-2$ then give every
+$X_3,\ldots,X_m$ once without changing Y. These are precisely
+the two invertible systems of the linear construction. Thus the
+remaining slots are uniform, regardless of the higher starting
+coefficients. Applying the reserved maps gives the claim.
+[The finite check](mixing.py) tests all 19683 control words at
+$m=4$ on each of nine starts for each sign. Run
+`python3 -B mixing.py` from this directory.
+
+**Comparison with ordinary sampling.** Use the uniform probability
+norm on functions. For a pullback U by any one pair and any g,
+$$
+ \|(U-P)g\|_2^2\le4(\|g\|_2^2-\|Pg\|_2^2)
+$$
+by averaging the left side over the four isometries. For any word
+w of length B, telescope its pullback $U_w$ against $P^B$,
+replacing letters from the right. The B differences have the
+form $(U-P)P^i f$ preceded by isometries. Cauchy–Schwarz gives
+$$
+ \|U_w f-P^B f\|_2^2
+ \le4B(\|f\|_2^2-\|P^B f\|_2^2).
+$$
+Average over the common control and restrict the left sum to S.
+At each such start the expected squared difference is at least
+$\operatorname{Var}_\pi f$. Hence the left side after averaging
+is at least $\operatorname{Var}_\pi f/2187$. This proves the stated
+squared contraction on mean-zero functions. The adjoint has the
+same norm there. Iterate on the centered point density, of norm
+$\sqrt{D-1}$, and use the probability norm comparison to get the
+displayed estimate. No reversibility hypothesis is needed.
+
+This concerns the growing **sparse** projection in word coordinates.
+Simultaneous dense measurements and midpoint constraints remain open.
