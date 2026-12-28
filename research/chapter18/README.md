@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 29 · One value per parent orbit
+
+[Paper II §9](synthetic2/README.md#9-measuring-an-orbit-by-one-value) · [Replay](../../CHECKS.md#cycle-29) · [Cycle 30 questions](ROADMAP.md#resume-here--cycle-30)
+
+For the two mixed children, one quadratic selected using the child
+separates the two parent orbits and is constant on each. Even an
+arbitrary fixed function of the parent alone fails across parameters.
+The sharp prefixes end at E degree 1269 and Y degree 423. The
+[menu calculation](lifts29/README.md) needs nine quadratics or
+two formulas when degree is unrestricted.
+
+| Question | Result |
+|---|---|
+| What does Lean establish? | [Lift29](formal29/README.md) proves six-step attainment and the conditional linear lower bound in §8. |
+| Can linear combinations improve the seven-coordinate decoder? | [Five readings](contact29/README.md) recover the label. Four suffice for the first nonnegative hit through 51 when eligibility is promised. |
+| What precision recovers the last digit at 45 units? | [161941764406 inclusive](cost29/README.md) for the stated ties given the second sign and filtered class. |
+
 ## Cycle 28 · Measuring parent orbits
 
-[Paper II §8](synthetic2/README.md#8-how-much-does-knowing-the-child-save) · [Replay](../../CHECKS.md#cycle-28) · [Cycle 29 questions](ROADMAP.md#resume-here--cycle-29)
+[Paper II §8](synthetic2/README.md#8-how-much-does-knowing-the-child-save) · [Replay](../../CHECKS.md#cycle-28) · [Cycle 29 questions](ROADMAP.md#cycle-29--results)
 
 Across the [24 agreement classes](lifts28/README.md), three fixed
 linear readings separate parent orbits after every common change

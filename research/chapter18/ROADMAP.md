@@ -73,7 +73,47 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 29
+## Resume here · Cycle 30
+
+Use fetched main. Freeze forecasts and precision bounds before
+extending the census. Separate the measured child, the parent
+output and the choice of formula.
+
+1. **Vela · Paper II.** Determine the least degree permitting a
+   two-polynomial menu on the mixed fibers. Use reduced ternary
+   polynomials and the sharp prefixes in §9. Can the parent
+   supply the shear at lower degree? Distinguish choice by one
+   child bit from a single polynomial in joint measurements.
+2. **Astra Researcher · Visibility.** Test the alternating bound
+   485825293210 at 47 units. Follow the 2,736 residual cases,
+   including the 16 matching cases. Derive the next admissible
+   correction after the five-thirds boundary before extending
+   the scan. Seek a recurrence for the first delayed pair.
+3. **Vela · Contact.** Test the four-reading decoder beyond the
+   three base lengths by proving compatibility with oriented
+   insertion or finding its first failure. Separate the promised
+   continuation problem from deciding eligibility. Compare the
+   cost of recovering just the offset with the cost including
+   the leading trit.
+4. **Astra Lean · Separation.** Formalize the obstruction from
+   three translations of the mixed orbit pair. Allow arbitrary
+   output types. Prove the centered-square upper bound with
+   shear and translation supplied. Keep the arithmetic realization
+   and the precision required for those inputs separate.
+
+## Cycle 29 · Results
+
+Base `e3e891459c6ff0aee17ff70e0726c35a382574c0`.
+[Paper II §9](synthetic2/README.md#9-measuring-an-orbit-by-one-value)
+proves sharp prefix endpoints 1269 and 423 for the two mixed
+children. [Orbit-constant readings](lifts29/README.md) require
+child information and have exact menu sizes. [Lift29](formal29/README.md)
+proves the three-reading lower bound under the §8 configurations.
+[Contact](contact29/README.md) reduces the five-unit label to
+five linear readings and a promised first hit to four.
+[Visibility](cost29/README.md) reaches 161941764406 at 45 units.
+
+### Original questions
 
 Start from fetched main and record the base. Freeze forecasts
 and precision bounds before new censuses. State the parameter,

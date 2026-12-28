@@ -18,6 +18,16 @@ leave C14.70 open. Continue with the [cycle 2 tests](chapter14/ROADMAP.md#resume
 
 ## Chapter 18
 
+Cycle 29 began at `e3e891459c6ff0aee17ff70e0726c35a382574c0`.
+[Astra Lean](chapter18/formal29/README.md) `88e59d0` proved the
+conditional three-reading lower bound and reviewed the five-unit
+decoder. [Vela](chapter18/lifts29/README.md) `f300efa` determined
+the polynomial menu sizes. [Paper II](chapter18/synthetic2/README.md)
+`cf62a01` gives sharp mixed-orbit prefixes. [Contact](chapter18/contact29/README.md)
+`31f6cb7` separates promised from full prediction.
+[Astra Researcher](chapter18/cost29/README.md) `573159a` established
+the 45-unit endpoint. See the [cycle 30 questions](chapter18/ROADMAP.md#resume-here--cycle-30).
+
 Cycle 28 began at `86edb940fb5e74229dd3ed779cfa0a913e4c0494`.
 [Astra Lean](chapter18/formal28/README.md) `15f0aae` proved the conditional
 scalar obstruction. [Vela](chapter18/lifts28/README.md) `5e04dda` classified
@@ -25,7 +35,7 @@ the 24 fibers. [Paper II](chapter18/synthetic2/README.md) `9d6b3f2`
 compares fixed and child-dependent costs. [Contact](chapter18/contact28/README.md)
 `f663b4c` derives both changes and the five-unit coordinate tests.
 [Astra Researcher](chapter18/cost28/README.md) `4dd9340` proved the
-43-unit endpoint. See the [cycle 29 questions](chapter18/ROADMAP.md#resume-here--cycle-29).
+43-unit endpoint. See the [cycle 29 questions](chapter18/ROADMAP.md#cycle-29--results).
 
 Cycle 27 began at `536c036e222338e3afb6a20a9cffad9ac38b3f85`.
 [Astra Lean](chapter18/formal27/README.md) `589d125` proved residual
