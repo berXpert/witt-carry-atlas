@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift27](../research/chapter18/formal27/README.md)** proves the residual exact sequence, negative-sign bijectivity, forgetting and signed substitution laws. The arithmetic orbit census and Paper II separation theorem are external.
+
 **[Lift26](../research/chapter18/formal26/README.md)** proves the first possible change for arbitrary positive substitution step, including tied cancellation and a common coefficient test. Later simultaneous equations remain outside this theorem.
 
 **[Lift25](../research/chapter18/formal25/README.md)** verifies the quadratic substitution law for Y, E and g at degrees 405, 1215 and 729 under sparse support hypotheses. The tangent criterion preserves E through 1215. A formal example shows why additional coefficients matter.

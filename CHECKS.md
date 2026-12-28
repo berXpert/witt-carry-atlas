@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 27
+
+Run the [41-unit replay](research/chapter18/cost27/README.md) with
+Python, C++17 and the degree-814 rows. The smaller contact replay
+builds its own degree-62 states. The Lean audit covers 30 declarations.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift27 &&
+ lake env lean ../research/chapter18/formal27/Audit.lean)
+(cd research/chapter18/lifts27 && python3 -B census.py | diff -u expected.txt -)
+(cd research/chapter18/contact27 && python3 -B check.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B check.py && python3 -B separate.py)
+~~~
+
 ### Cycle 26
 
 Use the [39-unit replay](research/chapter18/cost26/README.md#limits-and-replay)

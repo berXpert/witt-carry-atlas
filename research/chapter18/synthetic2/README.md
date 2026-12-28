@@ -141,6 +141,13 @@ at a common representative determines the cutoff, and 425 fails.
 This last statement rests on enumeration of incoming jets.
 The first-change law alone gives no such prediction.
 
+The [full width-81 classification](../lifts27/README.md) now
+covers 1,357 joint orbits over 1,045 child orbits. With the full
+child given, degree 426 suffices across all of them. Outside the
+synchronized hypotheses the sharp endpoint is 423. These are
+prefix lengths for predicting the last width of purity. The next
+question asks how many linear measurements distinguish actual points.
+
 ### 6. One reading in a chosen parameter, two uniformly
 
 Cycle 27 · base `536c036e222338e3afb6a20a9cffad9ac38b3f85` · [Forecast](separation.md)
@@ -186,7 +193,7 @@ scalar to all readings in one fiber.
 
 **Lower bound.** Suppose one linear form L works in all parameters.
 Normalize $L(e_{405})=1$ using the pure pair. For any tangent
-substitution f the third signature in the list (1112200) requires
+substitution f signature 1112200 requires
 $$
  0,\quad 1+L(f^{411}),\quad -1+L(f^{411})
 $$

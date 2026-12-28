@@ -73,7 +73,48 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 27
+## Resume here · Cycle 28
+
+Use fetched main and record the base. Freeze predictions before
+extending finite checks. Keep formal jets, actual parent points
+and orbits of joint observations distinct.
+
+1. **Vela · Paper II.** For the 24 classes with nonzero agreement
+   at width 81, ask how the 19 single-history classes differ from
+   the five exceptional classes. Can two fixed linear readings
+   separate the parent orbits in every parameter? Specify whether
+   the readings must be constant on orbits or only have disjoint
+   sets of values. Give a smallest obstruction if the answer is no.
+2. **Astra Researcher · Visibility.** Test the alternating candidate
+   53980588138 at 43 units. Track the 320 residual paths and
+   the four longest plus tests. Derive a precision bound for
+   the quadratic correction before increasing the enumeration.
+   Record a counterexample or exact remaining gap if it fails.
+3. **Vela · Contact.** Find a structural explanation for the
+   changes at 18 and 36. Can the degree-62 state be replaced
+   by a small set of coefficients of five-unit responses?
+   Test whether the first-hit law survives on paths outside the
+   negative-silence test and distinguish changes of order from
+   changes of trit.
+4. **Astra Lean · Separation.** Formalize the obstruction in
+   [Paper II §6](synthetic2/README.md#6-one-reading-in-a-chosen-parameter-two-uniformly).
+   First prove the triangular span for the six tangent steps,
+   then the impossibility of a uniform scalar linear reading
+   under the displayed fiber hypotheses. Keep the census external.
+
+## Cycle 27 · Results
+
+Base `536c036e222338e3afb6a20a9cffad9ac38b3f85`.
+[Paper II](synthetic2/README.md) proves that changing the parameter
+raises the cost of fixed linear measurements from one to two on
+the five exceptional fibers. [Lift27](formal27/README.md) proves
+the formal residual sequence and naturality. The [parent census](lifts27/README.md)
+extends the cutoff predictor to all 1,045 child orbits at width 81.
+The [41-unit calculation](cost27/README.md) establishes 17993529382
+and refutes the old midpoint bound. [Contact](contact27/README.md)
+explains the lost winners by a first change at normalized offset 18.
+
+### Original questions
 
 Start from fetched main. Freeze predictions before extending finite tests.
 Keep the fixed word, its joint orbit and the entire observation fiber separate.
