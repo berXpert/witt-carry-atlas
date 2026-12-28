@@ -37,3 +37,14 @@ the five-unit signed ratio plus zero bit determines a K2 start.
 Find the least truncated ratio width that suffices and a common
 suffix showing necessity of the extra bit. If possible exhibit
 unequal depths even on the same full sparse state at a silent stop.
+
+## Five-unit refinement
+
+The ratio plus zero bit failed through width four, which decides
+equality of these degree-two rational functions by cross products.
+Find the largest K2 start fiber above the signed ratio alone.
+Predict one additional trit suffices and search for a linear trit
+of the five-unit A response through 33, with and without the
+zero bit. Check whether A_1 (first sparse slot) restores sufficiency
+with the bit. Compare promised eligibility and recognition on the
+obstructing pair by giving an actual common suffix if possible.
