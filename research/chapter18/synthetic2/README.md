@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–27 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–28 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -220,7 +220,7 @@ and triangular pivots. The lower bound is for common fixed linear
 forms. A measurement chosen after normalizing the child has the
 one-reading cost above.
 
-### 7. Scope of formal verification
+### 7. Formal residual
 
 [Lift27](../formal27/README.md) proves the algebra of §2 for every
 positive truncation, including the exact sequence, inversion for
@@ -229,3 +229,93 @@ substitution. The shift calculation holds through width 81 in
 offset coordinates. The arithmetic application here uses at most
 27 slots. Its realization counts, orbit computations and separation
 theorem remain research arguments.
+
+### 8. How much does knowing the child save?
+
+Cycle 28 · base `86edb940fb5e74229dd3ed779cfa0a913e4c0494` · [Forecast](costs.md)
+
+Extend §6 to **all 24** agreement classes at width 81 and r = 0.
+Within each known child recover the orbit of the parent under the
+child stabilizer. Different orbits must have disjoint sets of readings.
+Outputs may vary within an orbit. A fixed instrument here is a list
+of ternary linear forms on slots 405 through 431. We count its scalar
+outputs. In the last column one bit of the already measured child
+selects one of two lists. We do not charge a parent reading for it.
+
+| Parameter convention | One fixed list | Choice using one child bit |
+|---|---:|---:|
+| Least E representatives of §6 | 2 | 1 |
+| Every common invertible substitution | 3 | 2 |
+
+These costs are exact. They concern separation within a known
+fiber. The decoding rule may use that fiber and its parameter.
+The bit controls only the choice of linear forms.
+
+**Arithmetic input.** The [orbit calculation](../lifts28/README.md)
+leaves the five fibers of §6 and 17 fibers with just one orbit.
+The other two, of signatures `1110000` and `2110000`, are indexed
+by their first sign s. Set
+$$
+ A=e_{405},\qquad P=e_{414}+e_{426},\qquad Q=e_{423}+e_{429}.
+$$
+After a translation the two orbits in each of these fibers are
+$$
+ U=\{aA+bP\},\qquad V_s=\{a(A-sQ)+bP\},
+ \quad a=\pm1,\quad b\in\mathbf F_3.
+$$
+If linear readings must also be **constant** on each orbit, no
+number suffices. Constancy on U kills A and P. Constancy on
+$V_s$ then kills Q, collapsing the two images.
+
+**Chosen representatives.** Use one bit indicating membership in
+the two displayed child classes. There read 423, which distinguishes
+zero from the two nonzero values after translation. Elsewhere use
+$Y_{405}-Y_{414}$ by §6. Without this bit a pair of individual
+coefficients, 405 and 429, works. On the five fibers the only
+comparisons missed at 405 have a nonzero difference at 429.
+
+Suppose one fixed linear form L suffices. The pure pair forces
+$L(A)\ne0$. If $L(P)\ne0$, varying b sweeps the field on each
+orbit. Consequently $L(P)=0$. The two nonzero values from U leave
+only zero for $V_s$, so $L(A)=sL(Q)$ for both signs, impossible.
+
+**Every parameter.** A tangent change $t+c t^2+\cdots$ sends P
+to $P+cQ$ and fixes A and Q. A sign fixes P and acts by sign on
+A,Q. This follows by cubing at the three-parts of the exponents.
+Thus the bit selects 414,423 for the displayed fibers and 405,414
+elsewhere. On the former, differences across orbits with nonzero
+P coefficient survive at 414. The others survive at 423. Even
+with a child-specific choice, one reading fails on a single
+displayed fiber. Indeed, taking the same a in both orbits gives
+all nonzero vectors of the plane spanned by P,Q after varying
+b, a and c. Any scalar linear map kills some such vector.
+
+Without the bit a linear map into two trits would therefore have
+to be bijective on this plane. For signature `1112200`, the
+differences include $e_{411}\pm A$. Under tangent substitution,
+$f^{411}$ sweeps
+$$
+ e_{411}+\langle e_{414},e_{417},e_{420},e_{423},e_{426},e_{429}\rangle .
+$$
+Indeed step h from 1 to 6 changes the next slot $411+3h$
+by 137 times its free coefficient, preserving earlier choices.
+This strengthens the span calculation of §6 to actual attainment.
+The plane lies inside the translating space. Hence some change
+maps $f^{411}$ to the same two readings as A, causing a collision.
+These two fibers alone force the third reading.
+
+**Optimal coefficient lists.** In the uniform problem any list
+must detect the pure A difference and every nonzero vector of
+the P,Q plane. At minimum size this forces 405, one of 414,426
+and one of 423,429. Every such triple works by the bit argument
+and §6, since P and Q each have two equal entries. The earliest
+possible last slot is **423**, even allowing arbitrary linear
+forms on the prefix, because the difference Q is invisible earlier.
+For the least representatives 405 and 429 form the unique optimal
+coordinate pair. A pure A forces 405 and the other slot must see
+both Q and the vector v of §6. Their supports intersect only at 429.
+
+Run `python3 -B costs.py` here to replay the coordinate search on
+the enumerated orbit differences. Tangent steps after six cannot
+change these differences in the stated window. The classification
+and the cost comparison remain research results.
