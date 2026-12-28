@@ -1,0 +1,4 @@
+T inputs primes hits diagonal total
+31 6 7 0 56 56
+31 6 7 0 56 56
+42 5 10 2 50 52
