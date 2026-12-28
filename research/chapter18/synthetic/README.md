@@ -310,6 +310,11 @@ At [37 units](../cost25/README.md) the sharp inclusive endpoint is
 **1999281046**. For delayed signs the first six sparse slots suffice
 before division. The matching cases require up to three descents.
 
+At [39 units](../cost26/README.md) the sharp inclusive endpoint
+is **5997843130**. At [41 units](../cost27/README.md) it is
+**17993529382**. The earlier midpoint bound of 486 fails on the
+delayed paths in the second calculation.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In

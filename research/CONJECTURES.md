@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.130 · ✅ [Lift27](chapter18/formal27/README.md) proves exactness, negative-sign inversion and naturality of the formal residual for all positive truncations. The offset calculation requires at most 81 slots.
+- C18.131 · 🟢 [Parent census](chapter18/lifts27/README.md) gives 1,357 joint orbits over 1,045 child orbits at width 81. Given the full child, degree 426 is sharp for the purity cutoff and 423 is sharp outside the synchronized cases.
+- C18.132 · 🟢 [Paper II §6](chapter18/synthetic2/README.md#6-one-reading-in-a-chosen-parameter-two-uniformly) gives sharp linear measurement costs one in chosen coordinates and two uniformly on the five exceptional fibers.
+- C18.133 · 🟢 [Contact](chapter18/contact27/README.md) detects lost base winners at normalized 18 with trit equal to the eighth unit. Under the free-tail hypotheses degree 62 after five units suffices for the projection.
+- C18.134 · 🟢 [Fourteenth endpoint](chapter18/cost27/README.md) 17993529382 is sharp at the specified 41-unit ties given the second sign and filtered discrepancy class.
+
 - C18.125 · ✅ [Lift26](chapter18/formal26/README.md) proves the weighted first change for ternary polynomials, cancellation and joint first coefficient compatibility.
 - C18.126 · 🟢 [Purity](chapter18/lifts26/README.md) has sharp prefix endpoint 426 in the two specified child orbits. The common coefficient test requires the stated support hypotheses.
 - C18.127 · 🟢 [Thirteenth endpoint](chapter18/cost26/README.md) 5997843130 is sharp given the leading sign and filtered class at the stated 39-unit ties with arbitrary initial zeros.

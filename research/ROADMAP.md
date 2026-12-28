@@ -4,10 +4,16 @@
 
 ## Chapter 18
 
+[Cycle 27](chapter18/README.md) classifies linear measurement
+costs on the five exceptional fibers, explains the lost contact
+maxima and reaches 41 units. [Cycle 28](chapter18/ROADMAP.md#resume-here--cycle-28)
+asks about separation on the remaining 19 classes, the next
+visibility bound and the origin of the changes at 18 and 36.
+
 [Cycle 26](chapter18/README.md) opens [Paper II](chapter18/synthetic2/README.md),
 separates prediction at 426 from failure at 429, establishes the
 39-unit endpoint and extends the contact record to initial zeros.
-[Cycle 27](chapter18/ROADMAP.md#resume-here--cycle-27) asks which histories
+[Cycle 27](chapter18/ROADMAP.md#cycle-27--results) asks which histories
 realize each projected parent and why the first zero changes the counts.
 
 [Cycle 25](chapter18/README.md) proves the record and parity counts

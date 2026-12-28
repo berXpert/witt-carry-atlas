@@ -6,13 +6,24 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 27 began at `536c036e222338e3afb6a20a9cffad9ac38b3f85`.
+[Astra Lean](chapter18/formal27/README.md) `589d125` proved residual
+exactness and naturality and reviewed the contact projection.
+[Vela](chapter18/lifts27/README.md) `4ac54f3` classified 1,357 joint
+orbits and the full-precision purity predictor. [Paper II](chapter18/synthetic2/README.md)
+`4ae7261` gives a sharp uniform measurement cost for five fibers.
+[Contact](chapter18/contact27/README.md) `c2805ab` uses degree 62 for
+projection. [Astra Researcher](chapter18/cost27/README.md) `4bbc6af`
+established the 41-unit endpoint. See the
+[cycle 28 questions](chapter18/ROADMAP.md#resume-here--cycle-28).
+
 Cycle 26 began at `845d5a44c4693904056ab528fea970b91a3f38d5`.
 [Astra Lean](chapter18/formal26/README.md) `a0ae47e` proved the first-change law.
 [Vela](chapter18/lifts26/README.md) `492551c` isolated degree 426.
 [Astra Researcher](chapter18/cost26/README.md) `6a8925d` settled 39 units.
 [Contact](chapter18/contact26/README.md) `9cfdcc2` covers arbitrary initial zeros.
 [Paper II](chapter18/synthetic2/README.md) began at `fb9d44e`.
-See the [cycle 27 questions](chapter18/ROADMAP.md#resume-here--cycle-27).
+See the [cycle 27 questions](chapter18/ROADMAP.md#cycle-27--results).
 
 Cycle 25 began at `0aec704783e6d29f52bb326d5c75494f7816f732`.
 [Astra Lean](chapter18/formal25/README.md) `c9cbe0b` proved the quadratic

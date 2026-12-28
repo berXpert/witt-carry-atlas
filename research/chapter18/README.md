@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 27 · How many measurements distinguish parents?
+
+[Paper II](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-27) · [Cycle 28 questions](ROADMAP.md#resume-here--cycle-28)
+
+Over the five exceptional children, 13 parent points form singleton
+stabilizer orbits. In the chosen coordinates one ternary reading,
+$Y_{405}-Y_{414}$, separates the points within each fiber.
+[Two fixed readings](synthetic2/README.md#6-one-reading-in-a-chosen-parameter-two-uniformly)
+are necessary and sufficient across parameters. [Lift27](formal27/README.md)
+proves exactness and naturality of the linear residual in §2.
+
+| Question | Result |
+|---|---|
+| How early can the purity cutoff be predicted at full child precision? | [Through 426](lifts27/README.md) across all 1,045 child orbits, through 423 outside the synchronized cases. Both bounds are sharp. |
+| How much precision recovers the last digit at 41 units? | [17993529382 inclusive](cost27/README.md) for the stated ties with the second sign and filtered class. The previous midpoint bound fails. |
+| Why does the first zero remove winners? | [At offset 18](contact27/README.md) the eighth unit survives cancellation. Degree 62 after five units suffices for the projection. The derivative proof still uses degree 814. |
+
 ## Cycle 26 · Predicting a loss of agreement
 
-[Paper II opening draft](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-26) · [Cycle 27 questions](ROADMAP.md#resume-here--cycle-27)
+[Paper II opening draft](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-26) · [Cycle 27 questions](ROADMAP.md#cycle-27--results)
 
 Two histories can agree on the child and on the first variable
 parent coefficient, yet allow different changes of parameter.
