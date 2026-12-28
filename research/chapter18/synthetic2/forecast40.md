@@ -7,3 +7,9 @@ each step. Check through ten pairs with the signed transition
 and test the shifted ratio on all eligible cuts through seven.
 Compare information in the high slots with sparse projections
 below the moving end.
+
+On the diagonal compare the joint histogram of m positive slot
+pairs against its best single linear trit at the rounded entropy
+time, m=1 through 5. Expect the best trit distance to uniform
+to decrease between widths one and five, with no uniform
+conclusion from these tests.
