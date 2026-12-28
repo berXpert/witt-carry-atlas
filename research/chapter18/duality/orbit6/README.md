@@ -144,3 +144,22 @@ bash research/chapter18/duality/orbit6/replay.sh
 The fixed point is specific to this precision. The twelve classes
 describe the observed pair at thirteen units. Their behavior under
 further appends is open.
+
+## Independent fifteen-unit control
+
+[control15.py](control15.py) reads the final A,B from integer
+ghosts through degree 13121 inclusive for all 56 silent suffixes
+after 0, 6 and 13 zeros. This reaches the ghost driver's length
+limit with two output rows. It bypasses the intermediate response
+approximations in [the arbitrary-zero reduction](../review6/README.md)
+and shares D5's final graph and normalization. In all 168 cases
+the leading ratio and decision rule agree with the raw labels
+and depth. The [transcript](control15.txt) lists the E head,
+depth offset and sparse normalized readings with multiplicities.
+Replay from this directory with the same dependencies.
+
+~~~sh
+tmp=$(mktemp -d)
+c++ -O3 -std=c++17 ../../../../exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$tmp/ghost"
+python3 -B control15.py "$tmp/ghost" | diff -u control15.txt -
+~~~
