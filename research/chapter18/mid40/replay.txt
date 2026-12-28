@@ -1,0 +1,8 @@
+direct 126
+rotations 164
+hole 1 3 335 342
+hole 2 3 335 342
+hole 1 4 503 510
+hole 2 4 503 510
+full width 24 1 22788
+full width 24 2 22789
