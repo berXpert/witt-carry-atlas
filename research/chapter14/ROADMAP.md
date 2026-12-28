@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 2 tests](#resume-here--cycle-2). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 4 tests](#resume-here--cycle-4). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 1 handoff](../HANDOFF.md#chapter-14--cycle-1) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 3 handoff](../HANDOFF.md#chapter-14--cycle-3) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -29,7 +29,7 @@ The [claim map](../manuscript/evidence.md) and the [formalization inventory](../
 
 - C14.70 · Is there an exact-rank-two sequence with unbounded full weight and both excesses uniformly bounded? On the Hesse route, what is the missing uniform implication between C14.71 and C14.73?
 - C14.74–77 · Can the original triples attain simultaneous excess three at unbounded weights? Which parts of the excess-one analysis require the larger family?
-- C14.61 and C14.65 · Under what common hypotheses can the algebraic and analytic excesses be identified? What happens when a contributing prime is omitted?
+- C14.61 and C14.65 · After [C14.80](comparison2/README.md), can the rational unramified group vanish at full analytic excess two with matching prime sets and the signed inequality?
 - C14.38 · What can be established for the original CM twist family? The non-CM argument does not settle this separate question.
 
 ## Replay
@@ -68,9 +68,51 @@ These are internal reviews and replays. No claim status changed.
 3. **Family boundaries.** Determine what the two finite examples actually establish about simultaneous excess three. Read C14.74–77, research/signed/excessone/README.md and research/signed/sectiondivision/README.md. Separate the original prime triples from the larger family. Return an implication diagram, a check of both example scopes and a precise remaining question for unbounded weights. Record any dependence on a period or full-image assumption.
 4. **Formal scope.** Audit the formal inputs cited in Chapter 14. Trace C14.5 and C14.13 to their Lean statements, then compare their hypotheses with those used in C14.70–73. Return a declaration-to-claim map, one candidate lemma statement and a list of arithmetic inputs that remain external. Do not promote a finite check or a conditional implication to a formal proof of the sequence problem.
 
-## Resume here · Cycle 2
+## Cycle 2 results · 2026-12-28 UTC
+
+Reviewed base `66c214da9de19b35d6b8de25944065587bdbbb7b`. The coordinator incorporated Chapter 18 at `e472897` before editing the shared registers. See the [replay commands](../../CHECKS.md#chapter-14--cycle-2).
+
+| Task and commit | Evidence | Limit |
+|---|---|---|
+| 1 · [Rank retention](rank2/README.md) · `13878aa` | C14.82–83. At $k=1$ the screen over $0≤j≤30000$ certified 27 supports. All 162 pairs agreed with elimination. Deleting one prime per octic suffices under the component hypotheses. | 19 exact ranks of two. Eight Selmer dimensions of four leave rank open. The partial factorizations can miss supports. |
+| 2 · [Excess comparison](comparison2/README.md) · `ce33333` | C14.80–81. With matching full sets and the signed inequality, excess one forces equality even below the prime count. At 1474 and 6838 the ordinary dimensions are 0 and 2, but the rational unramified dimensions are both 1. | Research proof using external parity, period and Fitting results. The next possible gap is two. |
+| 3 · [Family boundaries](family2/README.md) · `82953a1` | C14.84. Four control trits are 1, 1, 2, 0. The first triple needs raw indices 6 and 10 in layers 2 and 3. | The direct budget exceeds 574 trillion updates. Neither target trit has been evaluated. |
+| 4 · [Formal scope](formal2/README.md) · `0b7bcb2` | C14.85. Lean proves the numerical boundary and a counterexample at one more prime for every minor size. | Matrix rank, Selmer comparison and specialization remain inputs. |
+
+**C14.70 stays open.** The new rule chooses which minor to test. Producing unbounded marks with both the requisite support and a nonsingular minor remains the missing step.
+
+### Original cycle 2 briefs
 
 1. **Rank retention.** On one explicit C14.73 progression certify the four forced primes and look for four distinct residual primes. Record the search cutoff, including misses. Test all six residual pairs by adjoining each to the forced block. Compare with the Schur complement in [task 1](rank1/README.md). Separate finding support from proving a surviving pair for unbounded marks.
 2. **Excess comparison.** Keep 6838 as a positive control. For matching full sets and analytic excess one, investigate the case where the ordinary dimension does not exceed the prime count. Test the rational unramified group before inferring equality. Report any missing image or local hypotheses.
 3. **Family boundaries.** For the smallest archived original triple, bound the precision and cost needed to detect the coefficient at $H+3$ in both signs. Check the extraction on the two larger-family controls first. Record the period input and distinguish insufficient precision from a zero coefficient.
 4. **Formal scope.** Formalize the [conditional dimension lemma](formal1/README.md#one-candidate-lemma-for-the-rank-test) on natural numbers. Test the boundary $g=b+2$ and show why $g=b+3$ alone does not suffice. Keep matrix rank, specialization and analytic transfer as supplied inputs.
+
+
+## Cycle 3 results · 2026-12-28 UTC
+
+All four assignments started at fetched `36a6a103c44a2a9a380b4c3952a7710a1698dd97`.
+See the [combined replay](../../CHECKS.md#chapter-14--cycle-3) and the [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Task and commit | Result | Scope |
+|---|---|---|
+| 1 · [Fixing a second pair](rank3/README.md) · `aca65b8` | C14.86. After fixing 71 and 419 as well, the screen over $0≤i≤30000$ certified 16 supports. Ten give rank two and six give Selmer dimension four. | The cases at 12334 and 17306 have the same weight 16 and split $2+2$ but different Selmer dimensions. Partial factorization can miss supports. |
+| 2 · [Excess two](comparison3/README.md) · `d86533c` | C14.87. At conductor 4720 the two full weights are one and both signed degrees are three. The rational unramified dimension is two. | The example gives equality. The possibility of a strict gap remains open. |
+| 3 · [Degree-four tests](family3/README.md) · `7aa2271` | C14.88. The direct moment and lower prefix tests agreed on all four controls. The direct budget fell to 239,341,095,227,664 updates. | Neither target trit on the first triple was evaluated. The lowered level still has over $5·10^{22}$ Manin edges. |
+| 4 · [Deleting coordinates](formal3/README.md) · `c142d5b` | C14.89. Lean proves the projection criterion for a supplied radical plane and checks both orders of each support choice. | The Tate calculation, section supports and matrix interpretation remain external. |
+
+**C14.70 remains open.** Prescribing a successful pair increases the forced rank by two and the number of prescribed primes by two. The residual sieve bound stays at 24. The matched examples show why controlling the remaining prime count and weight alone does not certify the final minor.
+
+### Original cycle 3 briefs
+
+1. **Rank retention.** Compare $j=6313$ and $6847$ on the fixed progression. Express the surviving cross-octic entry using the four forced primes and one retained prime on each side. Identify which local data can be fixed in advance. Test whether forcing another pair merely moves the same support problem to the remaining factors. Record any search limits and failed cases.
+2. **Excess comparison.** At full analytic excess two with matching sets, test the C14.80 dichotomy on a concrete example. Certify the image, both weights and the rational unramified group independently of the desired equality. Keep 1474 and 6838 as controls. Distinguish a missing certificate from a strict gap.
+3. **Family boundaries.** Seek a cheaper degree-four test on the first original triple. Compare a lower-level computation and direct moment extraction with the C14.84 budget. Reproduce the zero and nonzero controls and state which period and precision hypotheses survive any shortcut.
+4. **Formal scope.** Formalize the linear algebra step of C14.83. Under a two-dimensional radical hypothesis relate nondegeneracy on the retained coordinates to injectivity of projection on the deleted pair. Test opposite and same-octic deletions. Keep the section and Tate inputs external.
+
+## Resume here · Cycle 4
+
+1. **Rank retention.** On the six-prime progression compare the two weight-16 controls using a rank bound independent of the obstruction matrix. Can a second descent distinguish extra rational points from extra Selmer classes at $i=17306$? Record model sizes, certification limits and inconclusive results. Keep the question at unbounded marks separate.
+2. **Excess comparison.** At excess two, derive necessary conditions for a vanishing rational unramified group. Try the primitive Fitting bound at the first layer where all marked local obstructions die. Test the case with ordinary dimension at most the prime count and no visible unramified section. Separate an actual vanishing certificate from absence of known points. Use 4720 as a positive control.
+3. **Family boundaries.** Search for smaller conductors within the original triple conditions at weight one. State the cutoff and justify every local condition. Compare the best certified candidate with the C14.88 budget before attempting both signed moments. Keep the larger-family controls separate.
+4. **Formal scope.** Extend C14.89 to the failure case. Show that more than nine radical vectors prevent a nondegenerate restriction after two deletions. Check a four-dimensional example and state which arithmetic inputs would be needed for the weight-16 controls.

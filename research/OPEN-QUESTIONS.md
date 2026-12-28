@@ -55,9 +55,9 @@ See the [cycle decision](chapter15/review/README.md#cycle-two-decision). The fol
 
 ## After the single-curve and specialization audits
 
-1. Establish or refute C14.70. The [Hesse certificates](signed/retention/README.md) cover $k=1,\ldots,12$. Can one force a nonsingular minor omitting just two eligible primes for unbounded $k$? Positive upper density of rank-two fibres on the original line would also suffice.
+1. Establish or refute C14.70. The [Hesse certificates](signed/retention/README.md) cover $k=1,\ldots,12$. Can one force a nonsingular minor [omitting one prime of each octic](chapter14/rank2/README.md) for unbounded $k$? Can a separate rank bound resolve the [weight-16 control with Selmer dimension four](chapter14/rank3/README.md)? Positive upper density of rank-two fibres on the original line would also suffice.
 2. Can the [original prime triples](signed/excessone/README.md) attain simultaneous excess three infinitely often with unbounded weights? For excess one in the full-image Zywina family, determine the possible [division parameters](signed/sectiondivision/README.md) with $v_3(T+16)\ge10$. Bound the finite exceptional set when marks from one direction are absent.
-3. Compare the two excesses under weaker hypotheses. When does the unramified signed dimension equal the lowered analytic order? Distinguish additive Tamagawa contributions and any omitted eligible primes. Obtain external review of the [specialization proof](signed/localrank/README.md) and [absolute-symbol argument](signed/lowered/README.md) after the [independent internal check](signed/lowerreview/README.md).
+3. The [excess-one parity test](chapter14/comparison2/README.md) and [excess-two equality at 4720](chapter14/comparison3/README.md) leave a question. Can a gap occur at excess two with matching sets and the signed inequality? When does the unramified signed dimension equal the lowered analytic order? Distinguish additive Tamagawa contributions and any omitted eligible primes. Obtain external review of the [specialization proof](signed/localrank/README.md) and [absolute-symbol argument](signed/lowered/README.md) after the [independent internal check](signed/lowerreview/README.md).
 
 ## Earlier targets for Theorem A after comparison with prior work
 

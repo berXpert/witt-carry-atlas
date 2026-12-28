@@ -6,6 +6,27 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 3
+
+From `36a6a103c44a2a9a380b4c3952a7710a1698dd97`, Astra Researcher
+[fixed six primes](chapter14/rank3/README.md) and Astra Lean
+[proved the projection criterion](chapter14/formal3/README.md).
+Vela [tested excess two](chapter14/comparison3/README.md) and
+[reduced the direct moment budget](chapter14/family3/README.md).
+See [C14.86–89 and commits](chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc)
+and the [cycle 4 briefs](chapter14/ROADMAP.md#resume-here--cycle-4).
+The matched controls leave C14.70 open.
+
+## Chapter 14 · Cycle 2
+
+From `66c214da9de19b35d6b8de25944065587bdbbb7b`, Astra Researcher
+[checked 162 minors](chapter14/rank2/README.md) and Astra Lean
+[proved the dimension threshold](chapter14/formal2/README.md).
+Vela [resolved the excess-one comparison under the stated hypotheses](chapter14/comparison2/README.md)
+and [bounded the cost of testing the first triple](chapter14/family2/README.md).
+See the [cycle 2 commits](chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc)
+and [cycle 3 results](chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc). C14.70 remains open.
+
 ## Chapter 14 · Cycle 1
 
 From fetched `e3e891459c6ff0aee17ff70e0726c35a382574c0`, Astra Researcher
@@ -14,7 +35,7 @@ From fetched `e3e891459c6ff0aee17ff70e0726c35a382574c0`, Astra Researcher
 [the 6838 equality](chapter14/comparison1/README.md) and
 [the two larger-family examples](chapter14/family1/README.md).
 The [results and commits](chapter14/ROADMAP.md#cycle-1-results--2026-12-28-utc)
-leave C14.70 open. Continue with the [cycle 2 tests](chapter14/ROADMAP.md#resume-here--cycle-2).
+leave C14.70 open.
 
 ## Chapter 18
 

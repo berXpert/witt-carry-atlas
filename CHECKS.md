@@ -1666,6 +1666,45 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 3
+
+The [cycle 3 results](research/chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc) use the [cycle 2 dependencies](#chapter-14--cycle-2). Run from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+export FLINT_PYTHON="${FLINT_PYTHON:-python3}"
+sh research/chapter14/formal3/check.sh
+sh research/chapter14/rank3/check.sh "$gp"
+"$gp" -fq -s 512M research/chapter14/comparison3/check.gp
+"$gp" -fq -s 256M research/chapter14/comparison2/check.gp
+sh research/signed/lowerreview/check.sh
+sh research/signed/excessone/check.sh "$gp" --full
+"$FLINT_PYTHON" -B research/chapter14/family2/cost.py "$gp"
+"$FLINT_PYTHON" -B research/chapter14/family3/moment.py
+~~~
+
+Expect three Lean axiom reports, eight cross entries, 16 supports, primitive norm 27 at 4720 and the 1474 and 6838 controls. The direct moment and lowered prefix tests both return trits 1, 1, 2, 0 on the controls. The integrated run regenerated and compared all four Fourier inputs before reading the saved accumulators. The first triple receives a cost estimate only.
+
+## Chapter 14 · Cycle 2
+
+The [four assignments](research/chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc) use PARI/GP 2.19.1 with up to a 1024M stack, Python 3.9+ with assertions for the 6838 replay, Python 3.13.9 with python-flint 0.9.0 for the interval checks and Lean 4.30.0. From the root set `FLINT_PYTHON` to the interval interpreter if different.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+export FLINT_PYTHON="${FLINT_PYTHON:-python3}"
+sh research/chapter14/rank2/check.sh "$gp"
+"$gp" -fq -s 256M research/chapter14/comparison2/check.gp
+sh research/signed/lowerreview/check.sh
+sh research/signed/excessone/check.sh "$gp" --full
+"$FLINT_PYTHON" -B research/chapter14/family2/cost.py "$gp"
+sh research/chapter14/formal2/check.sh
+sh research/signed/hessepair/check.sh "$gp"
+~~~
+
+Expect 162 pair tests, raw orders and augmentation `[2, 4, -3]` at 1474, 11,088 edges at 6838, target trits 1, 1, 2, 0 and four Lean axiom reports. The integrated run regenerated all four Fourier controls. Omit `--full` to reuse their saved accumulators. Neither mode attempts the original triple's large Fourier sums.
+
 ## Signed nonvanishing, cubic Sha and primitive interpolation
 
 The combined driver includes the [14.9.7 audit](research/signed/boundsreview/README.md), [14.9.8 specialization](research/signed/localrank/README.md), [14.9.9 ledger](research/signed/excess/README.md) and [lowered-level symbol](research/signed/lowered/README.md). For just these four checks, run
