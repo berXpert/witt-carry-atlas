@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–39 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–40 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1952,3 +1952,105 @@ condition $m^3 4^{L(m)}=o(n)$ for the signed limit. The improvement
 comes from shortening the comparison paths. The lower bound for
 this specific way of building rotations is not a lower bound on
 mixing time.
+
+### 34. Diagonal recovery after a bounded shift
+
+Cycle 40 · base `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41` ·
+[Forecast](forecast40.md)
+
+Condition on joint survival with $\alpha_0=\alpha_+\ne0$.
+For every $n\ge6$ the degree d of X is $n-D$ with
+$D\in\{1,2,4\}$. All three occur and the deficit never
+changes thereafter. In particular just four positions below the
+declared top suffice to locate the unit denominator.
+
+**Entrance proof.** Normalize arrays and midpoint vector by
+multiplying by $\ell$. Stop a path when
+$d=\deg X>\deg Y$ and $d\ge1$. At the next step
+$Y'_d=P X_d$ and $X'_{d+1}=P(1+e)X_d$, so the inequality
+persists, D is fixed and the new adjacent ratio is $r(w)$.
+Survival allows at least one continuation from each signed
+state by §28.
+
+Before stopping, both degrees are at most one. Here is the
+complete transient calculation for each sign. A five-digit
+entry lists $z,X_1,Y_1$ and the two normalized midpoint
+coordinates. Multiplicities count words. The last column
+counts new entrances only.
+
+| n | Still outside | New entrances by deficit |
+|---:|---|---|
+| 2 | 20102 for sign 1 or 20110 for sign 2 | 3 at 1 |
+| 3 | 2 × 02102 | 1 at 1 |
+| 4 | 2 × 10222 | 2 at 2 |
+| 5 | 4 × 01211 | none |
+| 6 | none | 4 at 4 |
+
+The first row uses the [five-unit seeds](../mid36/low.py).
+For the next rows take both P and both normalized second
+letters Q. Retain $e=Qw=[w\ne0]$ and nonzero midpoint.
+Update midpoint as in §28 and compute
+$$
+ Y'_1=Y_1+P X_1,\quad X'_1=X_1+P-ew,\quad
+ X'_2=P X_1+eY'_1 .
+$$
+There is no $Y'_2$. This exhausts the alternatives including
+multiplicity two at zero destinations. In particular the
+exceptional path cannot repeat indefinitely.
+
+**Reading.** Reverse at d in place of n in §32. For
+$1\le j\le d-3$ the terminal z and ratio through $j+1$
+again determine the last j normalized first letters. Indeed
+the entrance degree is at most two. The earliest predecessor
+needed has degree at least three and hence already has the
+adjacent ratio. Each inverse uses the same affine cutoff and
+loses one coefficient. The [Lean comparison](../formal40/README.md)
+verifies the local precision step. The [word replay](diagonal40.py)
+counts through ten pairs and tests all eligible lengths through
+seven. No sharpness for these shifted windows is needed here.
+
+### 35. A single linear trit at the entropy boundary
+
+Take the same diagonal conditioning. Write $F$ for the law
+of the m positive pairs and $L$ for the largest distance from
+uniform among their nonzero linear trits. Then
+$$
+ L\ge \frac{\|F-U\|_{\rm TV}}{\sqrt{9^m-1}} .
+$$
+Indeed each nontrivial Fourier coefficient is bounded by twice
+the corresponding trit distance. Parseval and Cauchy–Schwarz
+give $4\|F-U\|_{\rm TV}^2\le\sum_{a\ne0}|\widehat F(a)|^2$
+using unnormalized Fourier sums. At the rounded time of §29
+this gives a lower bound $(1/2-o(1))/\sqrt{9^m-1}$, too
+small to prove a persistent bias.
+
+For $N=n-2$ nearest to $5.32685m$, the [exact counts](trits40.txt)
+give the following distances. Each entry lists full distance
+followed by L.
+
+| m | N | sign 1 | sign 2 |
+|---:|---:|---|---|
+| 1 | 5 | .198, .141 | .215, .132 |
+| 2 | 11 | .242, .099 | .222, .096 |
+| 3 | 16 | .285, .078 | .294, .068 |
+| 4 | 21 | .296, .043 | .286, .037 |
+| 5 | 27 | .262, .023 | .254, .024 |
+
+The [enumeration](trits40.py) retains the 12 projective
+states and both arrays, summing over terminal states. The
+four signed lifts have identical projective transitions with
+multiplicity. An integer ternary Fourier transform evaluates
+every linear trit. The transcript gives sign, m, N, surviving
+count, maximizing coefficients in interleaved X,Y order,
+three counts by direct evaluation and both distances.
+At every tested width a maximizer uses only the first pair.
+That fixed observation tends to uniform by §30. Whether any
+moving linear trit retains positive bias remains open.
+
+Replay from here with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B diagonal40.py | diff -u diagonal40.txt -
+python3 -B trits40.py | diff -u trits40.txt -
+~~~

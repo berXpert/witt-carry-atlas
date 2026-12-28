@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 40 · What does orientation recover?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-41) · [Checks](../../CHECKS.md#cycle-40)
+
+For tied ten-unit parents with the specified interior zero and
+signs, the [joint projected H,E orbit](contact40/README.md)
+under tangent substitutions predicts both signed children.
+Allow either linear sign and two parents in one orbit give
+opposite orderings of the child depths.
+
+On surviving all-unit paths [Paper II](synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift)
+now reads recent first letters even for diagonal offsets.
+[Lean](formal40/README.md) verifies the local step. The
+[new lifts](mid40/README.md) prescribe 18 upper-half trits
+at width 242. The [57-unit test](cost40/README.md) extends
+the comparison without resolving the last 192 words.
+
 ## Cycle 39 · What restores child prediction?
 
-[Paper II §§31–33](synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset) · [Replay](../../CHECKS.md#cycle-39) · [Cycle 40](ROADMAP.md#resume-here--cycle-40)
+[Paper II §§31–33](synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset) · [Replay](../../CHECKS.md#cycle-39) · [Cycle 40](ROADMAP.md#cycle-40--results)
 
 For tied ten-unit parents with the specified interior zero and
 signs supplied, [one extra trit](contact39/README.md) recovers

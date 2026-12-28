@@ -237,6 +237,16 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 40 began at `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41`.
+[Astra Researcher](chapter18/mid40/README.md) `c206cf9` found
+linear all-ones lifts. [Vela](chapter18/contact40/README.md)
+`d73bd69` separated the cycle 39 control at the second parameter
+and found a different collision requiring linear sign −1.
+[Astra Lean](chapter18/formal40/README.md) `456d7ea` checked
+the local reverse step. [Paper II](chapter18/synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift)
+`4503fe4` bounds the shift. [Visibility](chapter18/cost40/README.md)
+`1853779` gives the second guard. Resume at [cycle 41](chapter18/ROADMAP.md#resume-here--cycle-41).
+
 Cycle 39 began at `b07326cf07698c62ecdac07ba757fba690ab5d31`.
 [Astra Researcher](chapter18/mid39/README.md) `db62d54` bounded
 recursive rotation costs. [Astra Lean](chapter18/formal39/README.md)
@@ -245,12 +255,11 @@ recursive rotation costs. [Astra Lean](chapter18/formal39/README.md)
 [Paper II](chapter18/synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset)
 `29f4979`, `1296cea` gives terminal readings and a reverse decoder.
 [Visibility](chapter18/cost39/README.md) `db4b26a` isolates
-192 prefixes. See [cycle 40](chapter18/ROADMAP.md#resume-here--cycle-40).
+192 prefixes. See [cycle 40](chapter18/ROADMAP.md#cycle-40--results).
 
 For the contact and duality investigations compare `11111012211`
 and `11122012212`. Their H and differential ratio heads agree.
-Their extra trits and futures differ. Equality of the full joint
-projected orbits is open.
+Their extra trits and futures differ. Cycle 40 separates their joint projected orbits.
 
 Cycle 38 began at `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8`.
 [Astra Researcher](chapter18/mid38/README.md) `e335d00` shared
