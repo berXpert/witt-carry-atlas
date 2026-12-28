@@ -1,3 +1,5 @@
+    // First pair killing the direct dependence on the row-11 tail.
+    int loss;
     void next(const Row& A,const Row& B,int prefix){
         if(jobs[prefix].empty())return;
         Row A2=mul(A,A,652),A3=cube(A),A4=mul(A3,A,652),A5=mul(A3,A2,166);
@@ -9,6 +11,12 @@
             add(X,mul(U,U,652),486,-j,1138);
             add(X,A5,972,1,1138);
             add(Y,mul(Y,U,166),972,j,1138);
+            int v=Y[0];
+            loss=99;
+            for(int r=2;r<tail.size();r+=2){
+                v=(v+3-(tail[r]-48))%3;
+                if((1+(tail[r+1]-48)*v)%3==0){loss=13+r;break;}
+            }
             finish(X,Y,tail.substr(2),p);
         }
     }
@@ -41,6 +49,7 @@
         int k=6562;
         while(k<=6970&&!coeff(k))k++;
         assert(k<=6970);
+        assert(k-6561<330 || loss<=19);
         hist[k-6561]++;
     }
 };

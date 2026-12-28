@@ -68,6 +68,10 @@
                         for(int j=1214;j<=t;j++)sum+=J[t-j]*(j%3)*B[j]*s;
                         if(sum%3)break;
                     }
+                    for(int d=0;1625+d<=t;d++){
+                        int z=(1+code%2)*B[0];
+                        assert(((1+z)*e*V[486+d]+z*J[d])%3==0);
+                    }
                     assert(t<=1786);hist[t]++;
                 }
             }

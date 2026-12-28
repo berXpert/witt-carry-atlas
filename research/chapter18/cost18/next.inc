@@ -75,11 +75,11 @@
                 Row V=J;
                 add(V,mul(T,P,1058),0,1,1058);
                 V=mul(V,A,1058);
-                check(X,W,V,J,a,0);
+                check(X,W,V,J,a,0,1+code%2);
             }
         }
     }
-    void check(const Row& X,const Row&W,const Row&V,const Row&J,int a,int mode){
+    void check(const Row& X,const Row&W,const Row&V,const Row&J,int a,int mode,int j){
         int g=0;
         while(g<486&&!V[g])g++;
         if(g<486){
@@ -87,7 +87,7 @@
             while(h<=1084 && (h%3==0 || !X[h]))h++;
             while(k<=1786 && (k%3==0 || !W[k]))k++;
             assert(h<=1084);
-            assert(!g || (J[0] && h+g!=k));
+            assert(!g || (J[0] && h+g!=k && h+g<1625));
             return;
         }
         int r=1214;
@@ -96,6 +96,10 @@
             for(int k=728;k<=r-486;k++)sum+=a*V[r-k]*(k%3)*X[k];
             for(int k=1214;k<=r;k++)sum+=J[r-k]*(k%3)*W[k];
             if(sum%3)break;
+        }
+        for(int d=0;1625+d<=r;d++){
+            int z=j*W[0];
+            assert(((1+z)*a*V[486+d]+z*J[d])%3==0);
         }
         assert(r<=1786);hist[r-580*mode]++;
 
@@ -120,7 +124,7 @@
             Row V=J;
             add(V,mul(T,mul(A,A,1058),1058),0,1,1058);
             V=mul(V,A,1058);
-            check(X,W,V,J,a,1);
+            check(X,W,V,J,a,1,1+code%2);
         }
     }
 };

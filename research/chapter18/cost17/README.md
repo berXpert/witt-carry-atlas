@@ -218,8 +218,13 @@ in this test is 2113.
 
 The [scanner](scan.py) substitutes [these tests](next.inc)
 after the [row-11 reduction](../scale13/README.md#reducing-the-zero-prefix-calculation-to-degree-814).
-All value and derivative requests there stay within 572
-and 814. Thus the same 403 starting representatives and
+For the ordinary product the scanner verifies
+[late derivative cancellation](../cost16/README.md#late-derivative-cancellation)
+with $M=pV,N=K$. In the special test the first possible
+row-11 derivative error is at $1215+486+653=2354$
+or $972+729+653=2354$, after every observed hit.
+This uses only row-11 values through 572 and derivatives
+through 652 and 814 respectively. Thus the same 403 starting representatives and
 all 512 nine-unit words with their four-digit extensions
 suffice. The growth is in the number of reductions and
 the extra cancellation test at 243. No fixed input bound
