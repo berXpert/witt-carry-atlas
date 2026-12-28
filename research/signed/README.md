@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 19](../chapter14/ROADMAP.md#cycle-19-results--2026-12-28-utc)** gives [rank two at weight $3^{60}+103$](../chapter14/rank19/README.md), separates [prime-count errors](../chapter14/comparison19/README.md), bounds [dilation averages](../chapter14/family19/README.md) and checks the [earlier final rows in Lean](../chapter14/formal19/README.md).
+
 **[Cycle 18](../chapter14/ROADMAP.md#cycle-18-results--2026-12-28-utc)** certifies [rank two on 26 primes](../chapter14/rank18/README.md), compares [progression weights](../chapter14/comparison18/README.md), tests [shifted harmonics](../chapter14/family18/README.md) and verifies [repeated forms in Lean](../chapter14/formal18/README.md).
 
 **[Cycle 17](../chapter14/ROADMAP.md#cycle-17-results--2026-12-28-utc)** realizes [three saved lifts](../chapter14/rank17/README.md), tests [common-height counts](../chapter14/comparison17/README.md), isolates [distinct-value correlations](../chapter14/family17/README.md) and verifies [weighted planes in Lean](../chapter14/formal17/README.md).

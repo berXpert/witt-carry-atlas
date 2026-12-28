@@ -941,6 +941,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.147 | Progression logarithms preserve the weighted endpoint limit in the stated range. The larger cutoff gives 606 full minors among 925 distinct hits. | 🟢 [Expansion and audit](chapter14/comparison18/README.md) · 🔵 [Counts](chapter14/comparison18/check.gp) |
 | C14.148 | At a fixed nonzero harmonic ordinary numerator shifts give a mean saving and normalized shifts a mean-square saving for sufficiently long averages. | 🟢 [Bounds and limitations](chapter14/family18/README.md) · 🔵 [Controls](chapter14/family18/replay.txt) |
 | C14.149 | Lean verifies the C14.142 projected kernel and labels. Four pairs and no triples pass the fixed projection test. | ✅ [Repeated.lean](chapter14/formal18/Repeated.lean) · [Scope](chapter14/formal18/README.md) |
+| C14.150 | Successful replacement primes have density $19682/387420489$ under the joint translation hypotheses. A marked replacement gives exact rank two at $3^{60}+103$. | 🟢 [Density and comparison](chapter14/rank19/README.md) · 🔵 [Certificates and scan](chapter14/rank19/density.gp) |
+| C14.151 | Between-pair and within-pair signed errors together give the deviation of the full-rank share after normalization. Six of 28 pairs vary by root. | 🟢 [Criterion](chapter14/comparison19/README.md) · 🔵 [Counts](chapter14/comparison19/roots.csv) |
+| C14.152 | Common dilation gives a mean-square saving after removal of the constant square contribution in the stated range. | 🟢 [Proof](chapter14/family19/README.md) · 🔵 [Controls](chapter14/family19/replay.txt) |
+| C14.153 | Lean verifies the supplied leading kernel, three pairings and conditional rank implication of C14.146. | ✅ [Pairing.lean](chapter14/formal19/Pairing.lean) · [Scope](chapter14/formal19/README.md) |
 
 ## Operator and matrix study
 
