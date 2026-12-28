@@ -1739,6 +1739,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 12
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-12-results--2026-12-28-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank12/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison12/check.gp
+sh research/chapter14/family12/check.sh "$gp"
+sh research/chapter14/formal12/check.sh
+~~~
+
+GP checks 2,712 observed subsets, 2,187 completions, 49 distribution formulas, 124,032 paths and ten combined determinant divisors. The parity replay includes C14.120 and the integral bound. Lean checks the normalized four-coordinate criterion. The asymptotic arguments and arithmetic transport remain outside Lean.
+
 ## Chapter 14 · Cycle 11
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-11-results--2026-12-28-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.
