@@ -810,6 +810,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.83 | In the C14.71 setup with invertible forced block, residual primes on both octics and residual exponents prime to three, deleting two residual primes gives an invertible principal minor iff Selmer dimension is two and the deleted primes lie on opposite octics. | 🟢 [Sections and radical projection](chapter14/rank2/README.md) |
 | C14.84 | For the first archived triple, layers 2 and 3 suffice to test signed index four under the period input. The budget does not determine either trit. | 🔵 [Control trits and error bounds](chapter14/family2/README.md) |
 | C14.85 | For natural numbers with $2\le r\le s$, $s+u=g$ and $b\le u$, the bound $g\le b+2$ forces $r=s=2$ and $u=b$. Allowing one more prime fails numerically. | ✅ [Dimension.lean](chapter14/formal2/Dimension.lean) · [External inputs](chapter14/formal2/README.md) |
+| C14.86 | With six fixed primes, $i=12334,17306$ have weight 16 and residual split $2+2$, but 3-Selmer dimensions two and four under C14.71. | 🔵 [Screen and eight cross entries](chapter14/rank3/README.md) · [Transcript](chapter14/rank3/replay.txt) |
+| C14.87 | At conductor 4720 both weights are one, the rational unramified dimension is two, and the signed dimensions and analytic degrees are three on both signs. | 🟢 [Parity, restriction and Fitting bound](chapter14/comparison3/README.md) · 🔵 [Witness](chapter14/comparison3/check.gp) |
+| C14.88 | The direct doubled moment test for the first triple admits a budget of 239,341,095,227,664 residue updates under the C14.84 period input. The target coefficients remain unknown. | 🟢 [Tail estimate](chapter14/family3/README.md) · 🔵 [Four controls and bounds](chapter14/family3/moment.py) |
+| C14.89 | With a supplied radical plane over $\mathbf F_3$, nondegeneracy after deleting two coordinates is equivalent to injectivity of radical projection. Under the section coordinate hypotheses this requires and suffices to delete opposite sides. | ✅ [Projection.lean](chapter14/formal3/Projection.lean) · [Scope](chapter14/formal3/README.md) |
 
 ## Operator and matrix study
 
