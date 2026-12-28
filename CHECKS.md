@@ -1693,6 +1693,23 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 5
+
+Use the [cycle 2 dependencies](#chapter-14--cycle-2) for the [four assignments](research/chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc). From the repository root run
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+export FLINT_PYTHON="${FLINT_PYTHON:-python3}"
+sh research/chapter14/rank5/check.sh "$gp"
+"$gp" -fq -s 512M research/chapter14/comparison4/check.gp
+"$gp" -fq -s 512M research/chapter14/comparison5/check.gp
+sh research/chapter14/formal5/check.sh
+sh research/chapter14/family5/check.sh "$gp"
+~~~
+
+Expect two signature controls, four local square-class tables, the earlier projection at $-2661$, two new rank-one projections and four new Lean axiom reports. The last script regenerates all 432 control accumulators and compares them to the archive. It runs a short prefix and five timing windows on the weight-one minimum. Allow several minutes. The timing estimates vary by host. No large class groups or full moments at the minimum are computed.
+
 ## Chapter 14 · Cycle 4
 
 The [cycle 4 results](research/chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc) use the [cycle 2 dependencies](#chapter-14--cycle-2). Run from the repository root.

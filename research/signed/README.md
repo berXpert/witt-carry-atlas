@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 5](../chapter14/ROADMAP.md#cycle-5-results--2026-12-28-utc)** compares [real signatures](../chapter14/rank5/README.md) and [rational ranks](../chapter14/comparison5/README.md), measures [streaming costs](../chapter14/family5/README.md) and proves the [conditional kernel lift](../chapter14/formal5/README.md).
+
 **[Cycle 4](../chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc)** gives a [ray class rank bound](../chapter14/rank4/README.md), [two unramified classes](../chapter14/comparison4/README.md), a [minimum conductor](../chapter14/family4/README.md) and a [formal obstruction to pair deletion](../chapter14/formal4/README.md).
 
 **[Cycle 3](../chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc)** compares [two weight-16 fibres](../chapter14/rank3/README.md), checks [excess two at 4720](../chapter14/comparison3/README.md), reduces [moment costs](../chapter14/family3/README.md) and formalizes [radical projection](../chapter14/formal3/README.md).

@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 5 tests](#resume-here--cycle-5). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 6 tests](#resume-here--cycle-6). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 4 handoff](../HANDOFF.md#chapter-14--cycle-4) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 5 handoff](../HANDOFF.md#chapter-14--cycle-5) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -131,9 +131,30 @@ Integration includes Chapter 18 cycle 30 at `cf26492`. See [checks and limits](.
 3. **Family boundaries.** Search for smaller conductors within the original triple conditions at weight one. State the cutoff and justify every local condition. Compare the best certified candidate with the C14.88 budget before attempting both signed moments. Keep the larger-family controls separate.
 4. **Formal scope.** Extend C14.89 to the failure case. Show that more than nine radical vectors prevent a nondegenerate restriction after two deletions. Check a four-dimensional example and state which arithmetic inputs would be needed for the weight-16 controls.
 
-## Resume here · Cycle 5
+## Cycle 5 results · 2026-12-28 UTC
+
+All four assignments began at fetched `9bbacc3f80a0f0da3b9930f557f477ace2288886`.
+See the [combined replay](../../CHECKS.md#chapter-14--cycle-5) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Task and commit | Result | Limit |
+|---|---|---|
+| 1 · [Real signs and local square classes](rank5/README.md) · `d31b2dc` | C14.94. The two real places add at most one to the ordinary 2-rank. The extra dimension occurs at $s=2$ and a separating unit rules it out at $s=6$. The dyadic test also factors out the even-root prime. | Local classes matched at 12334 and 17306. The global class and signature tests on those cubics remain open. |
+| 2 · [Equal Selmer dimensions, different ranks](comparison5/README.md) · `aff0221` | C14.95. At $75/47$ and $-171/70$ the projection rank is one and the ordinary 3-Selmer dimension is two. Rational ranks are zero and two respectively by separate certificates. | Both have full weight 28 and signed degrees 30. The comparison uses the conductor-4528 parent and external arithmetic inputs. |
+| 3 · [Streaming the signed moments](family5/README.md) · `db0209e` | C14.96. All 432 control entries match. At the minimum, a 32,768-term prefix and five high blocks check the generator. A single-process estimate is about 1.3 years, mostly generating coefficients. | The estimate depends on the implementation and machine. Neither degree-four trit at the minimum was computed. |
+| 4 · [Kernel lift](formal5/README.md) · `c80febb` | C14.97. Lean lifts four residual coordinates into the radical and applies C14.93 with nonzero coupling in the control. | The pairing laws, block compatibility, inverse and zero Schur identity remain inputs for 17306. |
+
+**C14.70 stays open.** The new pair shows why identical ordinary and signed Selmer dimensions alone cannot determine rational rank. At the weight-16 control 17306 the certified rank interval remains 2–4.
+
+### Original cycle 5 briefs
 
 1. **Rank retention.** Separate the real-sign contribution to the C14.90 ray class bound from the ordinary cubic class group. Test the necessary unit signatures and the local square classes on a tractable smaller Hesse control first. State which certificates scale to 12334 and 17306. Keep any heuristic class estimates separate.
 2. **Excess comparison.** Vary the specialization from the 4528 parent while preserving the local identification of the unramified group. Compare the two local projections in C14.91 with a case of lower projection rank. Record what this determines about ordinary Selmer and what further evidence would certify rational rank.
 3. **Family boundaries.** On the C14.92 minimum, design a bounded-memory moment computation. Verify a short block against the existing coefficient generator and recover both larger-family controls. Measure coefficient generation separately from accumulation and give a realistic full-run estimate before scaling.
 4. **Formal scope.** Formalize the kernel lift used at 17306. Given an invertible forced block and a zero Schur complement, construct an injection from the four residual coordinates into the radical. Combine with C14.93 and check a nonzero coupling block. Keep the GP data and arithmetic identification external.
+
+## Resume here · Cycle 6
+
+1. **Rank retention.** Test whether the even-root dyadic prime survives modulo doubles in the ray group, starting with the two small controls. Compute which quadratic characters remain after imposing its local condition. Separate class group certification from tests that can work on the large cubics without a full group computation.
+2. **Excess comparison.** Seek a projection of rank zero from the same 4528 parent. With two split marks, identify the obstruction that distinguishes ordinary dimensions two and four. Use the existing rank-one and rank-two projections as controls and record cutoffs and inconclusive cases.
+3. **Family boundaries.** Reduce the repeated cost of large-prime traces in the C14.96 stream. Compare two bounded cache strategies on identical windows and both controls, counting calls, peak memory and elapsed time. Include a restart test. Require a new cost estimate before any full moment run.
+4. **Formal scope.** Connect the lift theorem to a finite matrix example with six forced and four residual coordinates. Check the zero Schur identity from supplied entries, including the change to compatible bases if required. Use 12334 as a negative control and keep the arithmetic identification external.
