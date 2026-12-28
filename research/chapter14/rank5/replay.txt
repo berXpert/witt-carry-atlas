@@ -1,0 +1,6 @@
+s=2 ordinary [4] ray [4, 2] units and square-ideal generator have equal upper signs
+s=6 integral unit of norm +/-1 with opposite upper signs
+2 [[0, 7], [0, 7], [0, 1]] [[0, 1], [1, 1], [1, 1]]
+6 [[0, 7], [0, 7], [0, 1]] [[0, 1], [1, 1], [1, 1]]
+12334 [[0, 7], [0, 7], [0, 1]] [[0, 1], [1, 1], [1, 1]]
+17306 [[0, 7], [0, 7], [0, 1]] [[0, 1], [1, 1], [1, 1]]
