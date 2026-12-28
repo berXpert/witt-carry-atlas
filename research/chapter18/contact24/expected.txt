@@ -1,0 +1,23 @@
+pairs, states, paths, accepted 0 2 2 0
+pairs, states, paths, accepted 1 7 8 0
+pairs, states, paths, accepted 2 22 32 0
+pairs, states, paths, accepted 3 44 80 0
+pairs, states, paths, accepted 4 47 112 0
+pairs, states, paths, accepted 5 16 32 0
+pairs, states, paths, accepted 6 12 32 4
+pairs, states, paths, accepted 7 16 64 4
+pairs, states, paths, accepted 8 12 64 4
+pairs, states, paths, accepted 9 12 64 4
+pairs, states, paths, accepted 10 12 64 4
+seed, k, normalized hits 122211211 0 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 122211211 1 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 122211211 2 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 122211211 3 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 211112122 0 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 211112122 1 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 211112122 2 [(27, 1), (51, 1), (27, 2), (27, 1)]
+seed, k, normalized hits 211112122 3 [(27, 1), (51, 1), (27, 2), (27, 1)]
+correction 112111121222 (0, 0) 486
+correction 112112121222 (0, 0, 0, 0, 2) 486
+correction 122111121222 (0, 0) 486
+correction 122112121222 (0, 0) 486
