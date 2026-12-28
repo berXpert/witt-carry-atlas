@@ -1032,3 +1032,73 @@ full coverage is impossible. The theorem therefore leaves open
 how quickly the measured width may grow with the word. It also
 leaves the simultaneous realization of dense jets and prescribed
 midpoint coefficients open.
+
+### 17. Recognizing the mixed child
+
+Cycle 34 · base `10d3a1ec2ba208e1b738b36e845e1be25e8efe46` · [Forecasts](recognition-forecast.md)
+
+Section 15 assumed membership. Here the input is **any** arithmetic
+tie of §1 with either low signature in §15. The target is membership
+of the full child in the corresponding mixed orbit through 1295.
+All endpoints below are inclusive. Act on both series by the same
+invertible substitution.
+
+| Information given | Sharp recognition endpoint |
+|---|---|
+| Child E alone | 1288 |
+| E through any degree from 1260 to 1287 | Parent Y through 420 |
+| Y through 420 | E through 1260 |
+
+Thus the observations through 1269 and 423 in §11 can both
+**recognize** membership and, on acceptance, **decode** the
+initial-zero predicate. The child by itself at 1269 cannot even
+decide membership. We do not claim 1260 is necessary with a longer
+parent.
+
+**The competing histories.** Normalize E to the mixed representative
+of §9 through 1260. Reject if this is impossible. In any successful
+normalization read the transported coefficient at 420.
+
+| Signature | Accepted suffix | Closest outside suffix | Accepted value | Outside value |
+|---|---|---|---:|---:|
+| 1110000 | 21221111122 | 21221111222 | 0 | 2 |
+| 2110000 | 12112222211 | 12112222111 | 0 | 1 |
+
+Each row allows every initial zero count. Only unit nine changes.
+The early parent through 419 can coincide even with E supplied
+through 1287. Conversely, dropping E to 1259 permits collisions
+through parent degree 420. The forecast that child degree 1270
+already decides membership failed.
+
+**Exhaustion and sharpness.** Run `python3 -B recognition.py`
+here. [The check](recognition.py) uses the full §15 input generator
+before filtering for mixed membership. For each sign there are
+109 distinct raw E jets. After the best change of parameter the
+first mismatch with the target has the following distribution.
+
+| First mismatch | 1134 | 1188 | 1288 | None through 1295 |
+|---|---:|---:|---:|---:|
+| Raw jets per sign | 77 | 12 | 10 | 10 |
+
+A common prefix in arbitrary parameters can be moved to the
+target prefix by composing with the inverse parameter of the target.
+Hence one may fix the target and move only the competitor. Low g
+is unchanged by the [support bounds](../lifts24/README.md). Try
+both signs and then the steps $t+c t^{h+1}$ for increasing h.
+These exhaust all substitutions by matching one new coefficient
+at a time. The term of degree i can first change at
+$i+h3^{v_3(i)}$ or later, even after earlier steps, by factoring
+out the Frobenius power. Prune only a mismatch below every such
+bound. For each sign ordinary polynomial composition also verifies
+the printed collision through 1287.
+
+For the last two columns of the mismatch distribution, keep
+every raw parent and continue varying steps until both measured
+prefixes are fixed. The check uses 104 initial states per suffix,
+including the fixed point. With E normalized through 1260 or 1287
+there are six possible parents through 420 on each side. Their
+420 values are as displayed, and the sets overlap after truncating
+to 419. With E through 1259 the two sets of 18 parents through 420
+coincide. These collisions prove the lower bounds for arbitrary
+readers. The results rely on the same arithmetic windows and
+finite enumeration as §15.
