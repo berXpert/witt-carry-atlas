@@ -1,0 +1,8 @@
+sign 1 one pair [None, None, (0, 2), (2, 1)] 1122 (1, 2)
+sign 2 one pair [(2, 1), (0, 2), None, None] 1122 (2, 2)
+direct ghost comparisons 32
+inputs to stabilizer reduction 1100
+sign -1 cut 4374 tangent 48 either orientation 30
+sign 1 cut 3889 tangent 48 either orientation 30
+sign 1 cut 4374 tangent 1024 either orientation 522
+first split of 5 and 6 zeros 3889 2 0
