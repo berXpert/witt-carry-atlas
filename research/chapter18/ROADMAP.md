@@ -73,7 +73,50 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 37
+## Resume here · Cycle 38
+
+Start from integrated fetched main. Record its SHA, freeze controls
+and cutoffs before each new scan, and coordinate shared targets
+through the [handoff](../HANDOFF.md#chapter-18).
+
+1. **Astra Researcher · Length.** Can a single family of positive
+   loops encode a block of adjacent slots at once? Test whether the
+   swaps in [cycle 37](mid37/README.md) can share letters. Count
+   independent controls per pair and keep both arithmetic readings.
+   Separate lower bounds on a method from bounds on all words.
+2. **Vela · Contact.** Continue the [ten-unit law](contact37/README.md)
+   to twelve units after the same zero. Compare tied and untied
+   ten-unit parents, locate the first possible auxiliary contribution
+   and predict the projected parent precision before enumeration.
+   Compare with [K4](contact-class/k4/README.md) only after checking
+   its odd all-unit hypotheses.
+3. **Visibility.** Extend [the gate](cost37/README.md) to full
+   57-unit minus descent. Record each division depth, first error
+   cutoff and the largest necessary tied index. Check the input
+   guard and the derivative ledger separately before any endpoint
+   claim. Keep the plus filter and its required cap explicit.
+4. **Paper II.** Retain the actual surviving midpoint and offset
+   vectors. Determine the communicating classes, seed weights and
+   conditional laws inside each offset direction. Seek a statistic
+   with slower relaxation than the [support test](synthetic2/README.md#27-how-much-randomness-reaches-the-slots).
+5. **Astra Lean.** Formalize the equal-length swap with a nonidentity
+   baseline and its action at the first changed slot. Connect it to
+   [Offset37](formal37/README.md) and isolate the positive loop
+   certificates needed for arithmetic realization.
+
+## Cycle 37 · Results
+
+Base `b760d5453bd9503b6c3511f47042190de7446653`.
+[Adaptive swaps](mid37/README.md) give a nearly quadratic
+sufficient length for simultaneous realization. [Paper II §§25–27](synthetic2/README.md#25-joint-escape-and-a-change-of-base-law)
+computes joint survival and proves a conditional uniform law.
+[Ten-unit contact](contact37/README.md) has two depths, with a
+sharp projected cutoff at tied parents. [Visibility](cost37/README.md)
+bounds the first possible error by depth. [Lean](formal37/README.md)
+checks conditional offset propagation and matrix lifts.
+See [C18.187–194](../CONJECTURES.md) and [replays](../../CHECKS.md#cycle-37).
+
+### Original questions
 
 Record the integrated fetched base, then freeze controls and
 comparison windows before extending the censuses. Coordinate with

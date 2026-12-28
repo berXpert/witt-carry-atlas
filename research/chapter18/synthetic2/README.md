@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–36 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–37 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1528,3 +1528,146 @@ divided by 64 whenever three or more steps remain. Iterating on
 disjoint triples proves the other direction. This argument does
 not assert independence of the two events or determine their
 joint decay exponent.
+
+### 25. Joint escape and a change of base law
+
+Cycle 37 · base `b760d5453bd9503b6c3511f47042190de7446653` · [Forecast](forecast37.md)
+
+Condition on both the midpoint and the vector of offset readings
+being nonzero at n pairs. Keep the twelve states of §22, forgetting
+the direction of the offset. In the order printed in the
+[joint replay](joint37.txt) the transition matrix J counts the same
+pairs as T with the additional restriction $1+q(z-p)\ne0$.
+Here p,q and z are sign normalized. In particular two admissible
+q's with the same projective destination still count twice.
+The probability of joint survival is exactly
+$$
+ 4^{-n}c_\ell J^{n-2}\mathbf1,\qquad
+ c_1=(0,0,4,0,0,0,0,2,0,2,0,3),\quad
+ c_2=(0,0,0,4,0,0,0,2,2,0,1,2).
+$$
+Indeed the [five-unit calculation](../mid36/low.py) gives these
+seed counts and neither zero vector can revive. The graph has
+one primitive class since every entry of $J^{13}$ is positive.
+The analogous exponent on adding the first positive slot pair
+is 21 at either sign. These statements concern the projected
+state. In the full process the projective direction of a nonzero
+offset is conserved, so one cannot simply assume irreducibility
+on all trits.
+
+Let $\sigma$ be the Perron root of J and b its left probability
+eigenvector. The exact exponential rate per pair is $\sigma/4$.
+Applying the normalized row bounds of §22 to $J^{200}$ gives
+
+| Statistic | Lower | Upper |
+|---|---:|---:|
+| $\sigma$ | 1.963162411 | 1.963162412 |
+| $b(z=0)$ | 0.432493193 | 0.432493194 |
+| $b(z=1)$ | 0.283254039 | 0.283254040 |
+| $b(z=2)$ | 0.284252766 | 0.284252767 |
+
+Thus relative to conditioning on the midpoint alone the mass
+at zero increases by more than eleven percentage points.
+Run `python3 -B joint37.py | diff -u joint37.txt -` with pipe failure
+propagation here. [The check](joint37.py) compares each state
+through seven pairs with the unnormalized recurrence. The
+hundredth power gave insufficient precision for nine decimals.
+
+### 26. Uniformity within the joint fibers
+
+At fixed width m the limiting conditional law is again
+$b\otimes\operatorname{Unif}(\mathbf F_3^{2m})$, now with b
+from §25. In fact for every $\varepsilon>0$ this holds whenever
+$m^{3+\varepsilon}=o(n)$.
+
+Use the stationary Markov operator of §23 with J and its positive
+right eigenvector. Split functions orthogonally into base functions
+and the successive differences between observing i and $i-1$
+positive slot pairs. Each difference space is invariant. Given
+the lower slots, a labeled transition permutes the new pair,
+so its average remains zero. In particular one only needs to
+randomize **one** new pair in each comparison.
+
+At the state $z=0,[1:0]$, use the [equal-length alternatives](../mid37/README.md)
+of order i. Choose the H and K alternatives independently and
+uniformly, including the zero change. They preserve the projective
+state and offset survival. Their actions agree below i, and at i
+they translate the baseline by all nine vectors exactly once
+because H and K send the constant column to independent vectors.
+Append a fixed path of length 13 to any desired base endpoint,
+sampled with the stationary base probabilities. For fixed input
+and endpoint the final lower slots are deterministic and the new
+pair uniform. If the input fiber was uniform then each path also
+has uniform output on its entire endpoint fiber by bijectivity.
+
+For f in difference space i telescope as in §23, starting from
+that uniform input fiber. The cross term between the endpoint f
+and the initial $P^B f$ averages to zero by the conditional
+uniformity just proved. The endpoint second moment is exactly
+$\|f\|^2$. Thus for this common path length B,
+$$
+ \|f\|^2\le C B(\|f\|^2-\|P^B f\|^2).
+$$
+There is no density penalty growing with i. The grouped digit
+construction gives $B=O_\delta(i^{1+\delta})$ for each fixed
+$\delta>0$. Iteration gives norm decay at most
+$C'\exp(-c n/m^{2+2\delta})$ on every difference space up to m.
+The finite primitive base has exponential decay on mean-zero
+functions. Orthogonality gives the same estimate on their sum.
+As in §23 the point-start cost is $O(3^m)$ and the bounded
+endpoint reweighting replaces the stationary base by b. Take
+$2\delta=\varepsilon$. The seed allowance is constant.
+
+A statistic detecting slow convergence at growing widths is
+membership of the observed positive slots in the projection of
+the length-n joint survivors. Its conditional expectation is one,
+whereas its uniform expectation is at most $C\sigma^n/9^m$ by
+§25. Thus total variation tends to one when
+$m\log 9-n\log\sigma\to+\infty$, even forgetting all base data.
+This is a linear lower bound from support size. It leaves the
+gap to the nearly cubic sufficient time open.
+
+### 27. How much randomness reaches the slots?
+
+The support estimate loses information every time the second
+constant returns to zero. The two q choices then give identical
+[sparse transitions](../cost33/realization.md#the-pair-action).
+At a nonzero destination q is forced. Thus, given the five-unit
+seed, the sequence of subsequent p's determines all the slots.
+This is the [collapsed path count](../mid37/README.md) viewed
+under the conditional sampling law.
+
+Write $\pi_i=b_i r_i/(br)$ for the stationary base distribution
+of §26, using a positive right eigenvector r. The stationary
+frequency $f=\pi(z=0)$ satisfies
+$$
+ 0.378095609\le f\le0.378095610.
+$$
+To check this with integers, multiply a row and a column of
+$J^{200}$ entry by entry and normalize the products to sum to
+one. The desired distribution is a convex combination of these
+144 laws by expanding b and r as positive sums of rows and
+columns, respectively. [The replay](joint37.py) bounds the
+zero mass over all combinations. This frequency differs from the
+endpoint mass in §25.
+
+Fix $\eta>0$. Under joint survival, with probability tending to
+one, at least $(f-\eta)(n-2)$ of the last $n-2$ destinations
+have zero constant. This follows from the finite Markov chain
+ergodic theorem and the bounded endpoint reweighting in §23.
+Each such p sequence from a fixed seed accounts for at least
+$2^{(f-\eta)(n-2)}$ distinct surviving words, all with identical
+positive slots. Thus all but vanishing conditional mass lies
+on at most
+$$
+ C\exp\{n(\log\sigma-(f-\eta)\log 2)\}
+$$
+slot lists. Under uniform sampling the mass of this set is at
+most its cardinality divided by $9^m$. Letting $\eta$ be small
+proves that the total variation distance tends to one whenever
+$$
+ \limsup n/m < \frac{\log9}{\log\sigma-f\log2}
+ \simeq 5.32685
+$$
+as n and m grow. This improves the linear obstruction even
+though it does not determine a mixing threshold.

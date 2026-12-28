@@ -182,6 +182,18 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 37 began at `b760d5453bd9503b6c3511f47042190de7446653`.
+[Astra Researcher](chapter18/mid37/README.md) `bf3a77c` bounded
+four-trit realization length. [Astra Lean](chapter18/formal37/README.md)
+`6dc18e9` verified conditional propagation and lifts.
+[Vela](chapter18/contact37/README.md) `8754e73` classified ten-unit
+ties. [Paper II](chapter18/synthetic2/README.md#25-joint-escape-and-a-change-of-base-law)
+`45d37bc`, `2d7b227` establishes joint escape, uniformity and
+a sampling lower bound. [Visibility](chapter18/cost37/README.md)
+`d08da43` bounds dilation loss. See [cycle 38](chapter18/ROADMAP.md#resume-here--cycle-38).
+Keep the [K4 quotient](chapter18/contact-class/k4/README.md) on its
+odd all-unit domain when comparing these even-unit results.
+
 Cycle 36 began at `b14612eed364c772da6818fade787834ab8d18c2`.
 [Astra Researcher](chapter18/mid36/README.md) `c3937a2` prescribed
 both offset readings. [Astra Lean](chapter18/formal36/README.md)
@@ -189,7 +201,7 @@ both offset readings. [Astra Lean](chapter18/formal36/README.md)
 `9127b9c` classified returning ties. [Paper II](chapter18/synthetic2/README.md#22-exact-survival-of-the-midpoint)
 `1e043bd`, `46c8874` gives survival laws and conditional uniformity.
 [Visibility](chapter18/cost36/README.md) `b684090` settles 55 units.
-See [cycle 37](chapter18/ROADMAP.md#resume-here--cycle-37).
+See [cycle 37](chapter18/ROADMAP.md#cycle-37--results).
 
 For the independent contact and duality threads compare eight and
 nine leading zeros followed by `1111101`, then the common pair

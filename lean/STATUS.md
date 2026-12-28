@@ -1,5 +1,7 @@
 # Verification status
 
+**[Offset37](../research/chapter18/formal37/README.md)** proves conditional offset propagation, survival and commutator lifts. The word hypotheses, seed table and realization lengths remain external.
+
 **[Interpolate36](../research/chapter18/formal36/README.md)** proves the three-pair matrices, block variation and simultaneous interpolation modulo a power of x and at one. The arithmetic realization argument and prefix table remain external.
 
 **[Basis35](../research/chapter18/formal35/README.md)** verifies the swapped-block formula and the basis of powers at every positive truncation. The low table, change of truncation and arithmetic coverage remain external.

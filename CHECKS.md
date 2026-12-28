@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 37
+
+The [contact census](research/chapter18/contact37/README.md#checks-and-limits)
+requires GMP and regenerates the finite rows. The
+[precision audit](research/chapter18/cost37/README.md#replay)
+reuses the raw 55-unit streams. Run both linked replays separately.
+From the root the remaining checks are
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/mid37 && python3 -B controls.py | diff -u controls.txt - && python3 -B graph.py | diff -u graph.txt - && python3 -B lines.py && python3 -B lift.py | diff -u lift.txt -)
+(cd research/chapter18/synthetic2 && python3 -B joint37.py | diff -u joint37.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Offset37 && lake env lean ../research/chapter18/formal37/Audit.lean)
+~~~
+
 ### Cycle 36
 
 Run these from the repository root. The [55-unit verification](research/chapter18/cost36/README.md#replay)
