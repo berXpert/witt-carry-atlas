@@ -38,6 +38,11 @@ for l in (1,2):
             if n>=3:
                 assert Y[n-1]==X[n]*(1 if z==0 else 2)%3
             if n>=4 and X[n]:
+                P=w[-1][0]*l%3
+                prev=(z+P)%3
+                (U,V),_=low['old']['from_seed'](l,7,w[:-1])
+                assert (X[n-1]*X[n]-U[n-2]*U[n-1])%3==(P if not prev*z else 0)
+
                 for r in range(1,n-2):
                     assert read(z,X[n:n-r-2:-1],Y[n:n-r-2:-1],r)==[p*l%3 for p,q in w[-r:][::-1]]
                 heads['read']+=1
