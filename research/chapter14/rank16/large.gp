@@ -44,3 +44,5 @@ print("retained ranks ",[matrank(S),matrank(M)]);
 full=Mod(obmat(Q,s),3);
 need(full[1..16,1..16]==M && matrank(full)==matrank(M),"full rank and omissions");
 print("full rank and Sel3 dimension ",[matrank(full),18-matrank(full)]);
+need(valuation(ell-1,3)==14,"exact marked valuation");
+need(sum(i=1,#Q,3^(valuation(Q[i]^2-1,3)-1))==1594426,"full splitting weight");
