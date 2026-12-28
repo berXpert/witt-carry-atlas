@@ -1,0 +1,6 @@
+2 witness valuation parities [1, 0, 0]
+6 witness valuation parities [1, 0, 0]
+12334 witness valuation parities [1, 0, 0]
+17306 witness valuation parities [1, 0, 0]
+s=2 test primes [[7, 0], [11, 0]] dyadic character rows [0, 0; 0, 1; 0, 1]
+s=6 test primes [[3, 1], [7, 0], [13, 1]] dyadic character rows [0, 0, 0; 1, 1, 1; 1, 1, 1]
