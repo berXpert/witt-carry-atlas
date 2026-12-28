@@ -6,6 +6,16 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 1
+
+From fetched `e3e891459c6ff0aee17ff70e0726c35a382574c0`, Astra Researcher
+[isolated the residual minor](chapter14/rank1/README.md) and Astra Lean
+[mapped the formal inputs](chapter14/formal1/README.md). Vela checked
+[the 6838 equality](chapter14/comparison1/README.md) and
+[the two larger-family examples](chapter14/family1/README.md).
+The [results and commits](chapter14/ROADMAP.md#cycle-1-results--2026-12-28-utc)
+leave C14.70 open. Continue with the [cycle 2 tests](chapter14/ROADMAP.md#resume-here--cycle-2).
+
 ## Chapter 18
 
 Cycle 28 began at `86edb940fb5e74229dd3ed779cfa0a913e4c0494`.
