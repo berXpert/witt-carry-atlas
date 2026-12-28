@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 13
+
+From `3e2ae8daccc42037eb7194a9ca3a145a31d41815`, Astra Researcher
+[derived optimal query costs](chapter14/rank13/README.md)
+and Astra Lean [certified the four-coordinate worst case](chapter14/formal13/README.md).
+Vela [treated two simultaneous primes](chapter14/comparison13/README.md)
+and [bounded projective collisions](chapter14/family13/README.md).
+See [C14.126–129 and commits](chapter14/ROADMAP.md#cycle-13-results--2026-12-28-utc)
+and [cycle 14](chapter14/ROADMAP.md#resume-here--cycle-14).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 12
 
 From `e6419552126ddee2522d81a361bdd2993674d310`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [verified the two-column criterion in dimension four](chapter14/f
 Vela [derived the iterated nullity law](chapter14/comparison12/README.md)
 and [narrowed the parity correction](chapter14/family12/README.md).
 See [C14.122–125 and commits](chapter14/ROADMAP.md#cycle-12-results--2026-12-28-utc)
-and [cycle 13](chapter14/ROADMAP.md#resume-here--cycle-13).
+and [cycle 13 results](chapter14/ROADMAP.md#cycle-13-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 11
