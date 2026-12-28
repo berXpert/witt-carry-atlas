@@ -21,7 +21,7 @@
             if(ix<count&&pos[ix]==k)v=err[ix++];
             for(int j=0;j<20;j++){
                 int x=tail[j]-48,y=tail[20+j]-48;
-                if(t>=410 && t<=485)
+                if(t>=330 && t<=485)
                     assert(((1+m*z)*x+(j?tail[19+j]-48:0))%3==0);
                 if(t<729)v+=x*X[2187+t];
                 if(t<1458)v+=y*Y[2187+t];

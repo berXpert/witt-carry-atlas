@@ -73,7 +73,54 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 33
+## Resume here · Cycle 34
+
+Record the fetched starting SHA. Freeze forecasts, precision
+limits and comparison controls before expanding any census.
+
+1. **Vela · Paper II.** Can the two mixed classes of §15 be
+   recognized using the shorter child prefix through 1269?
+   Determine the least child precision for recognition given
+   the low signature. Include every competing class and all
+   transports. Compare recognition with decoding the initial
+   zero predicate when membership is already promised.
+2. **Astra Researcher · Sparse realization and visibility.**
+   Bound the least pair count for full coverage of m slots.
+   Close the gap between counting and the quartic construction
+   in §16, or find a new word obstruction. For 55 units the
+   alternating candidate is 39351848749690 and the gate predicts
+   2563344718 matches. Use 64-bit totals. Before increasing the
+   census, derive the next surviving input route and test the
+   two unprefixed boundary controls with the corrected reducer.
+3. **Vela · Contact.** What can the first-hit function over all
+   eligible suffixes recover about the five-unit prefix? Classify
+   inputs with identical outputs. Compare observations with and
+   without a trit, negative silence and eligibility information.
+   Seek explicit separating suffixes for the distinct classes.
+4. **Astra Lean · Realization.** Formalize the truncated sparse
+   pair action in the coefficient ring. Prove the two shear
+   identities on the zero fiber, with the signed length accounting
+   separate. State what remains to formalize eventual coverage.
+
+## Cycle 33 · Results
+
+Base `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70`.
+[Paper II §§14–16](synthetic2/README.md#14-when-the-sign-selects-the-decoder)
+proves the cost of sign-dependent selection, identifies the mixed
+label as the absence of an initial zero and derives asymptotic
+uniformity of fixed sparse projections. [Lift33](formal33/README.md)
+certifies the 24 listed parents and their labels after substitution.
+The census that produced these inputs remains external.
+
+[Contact](contact33/README.md) recovers every first nonnegative hit
+below 54 with four readings on eligible inputs. [Visibility](cost33/README.md)
+reaches 53 units. [Sparse realization](cost33/realization.md) gives
+unbounded division depth on genuine words. This conclusion concerns
+the sparse tests only. The [independent ghost replay](ghost33/README.md)
+resolved the 32 boundary inputs and exposed errors in the shared
+[coefficient reducer](scale13/README.md). See [C18.160–166](../CONJECTURES.md).
+
+### Original questions
 
 Record the fetched base. Freeze forecasts, maps and precision
 limits before extending the census. Report the hypotheses needed

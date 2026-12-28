@@ -134,10 +134,57 @@ For $k=H_0$ the finite check finds a hit by **1732** for
 every surviving representative. Testing through 1786 requires
 C through 1058, K through 572, and derivatives of D,R through
 1300,1786. In T the cubed input is needed through
-$486+\lfloor1058/3\rfloor=838$. These are precisely within
+$486+\lfloor1058/3\rfloor=838$. For these requests use the cancellation below with
 the [level-eight reduction](../scale13/README.md#reducing-the-zero-prefix-calculation-to-degree-814).
 In particular $X=D_0$, $L^3=1$, $W+P=-1$ to the required
 coefficient precision.
+
+### Late derivative cancellation
+
+This audit starts at `b98746a55b712f4703c04a29bf02ba478172e737`
+with the D8 shifts corrected. It applies also to the scans in
+[cost17](../cost17/next.inc), [cost18](../cost18/next.inc)
+and [cost19](../cost19/next.inc). Write A,B for the row-11
+inputs, X,Y for row 13, $i,j$ for the intervening pair,
+$\ell=A_0$, $U=B-iA^2$ and $v=U_0=Y_0$. The reduction
+supplies values through 572, $\partial A$ through 652
+and $\partial B$ through 814. In particular the missing
+or restored cube at 648 does not enter the argument.
+Indeed in products through 814 a value later than 572
+times a derivative starts no earlier than $573+242=815$.
+
+Write E for any change of $\partial A$ starting at 653.
+Row-11 values are constant through 161 by sparse support.
+Differentiating the shifted terms $iA^4-jU^2$ and $jU^4$
+therefore changes $\partial X,\partial Y$ by
+$$
+ t^{486}i\ell(1+jv)E,\qquad t^{972}ji\ell v E
+$$
+through 1300 and 1786 respectively. The higher shift
+in X needs at most 328. For the combination
+$M\partial X+N\partial Y$, $t^{486}\mid M$, the first
+possible error is at $972+653=1625$. The scanner checks
+$$
+ (1+jv)M_{486+d}+jv N_d=0
+ \quad(0\le d\le r-1625)
+$$
+for every hit r in this range. Thus the entire product
+with E vanishes through the reported hit, irrespective
+of later unknown digits. Here $M=C,N=K$. The other
+scanners use their actual signed multipliers, removing
+a common sign when present.
+
+For the remaining users, [cost20](../cost20/README.md)
+uses values only, with the first variation vanishing to
+the required order. The cost21–23 scan drivers replace
+the whole `run` method. The separate [term check](../cost22/term.py)
+hits by 1268, below 1625 for a delayed product, and the
+undelayed case tests X only through 1084, below $486+653$.
+See the [row-19](../cost24/README.md#precision-audit),
+[row-21](../cost25/README.md#precision-audit) and
+[contact](../contact26/README.md#first-loss) checks
+for the longer value and ratio requests. The reproduction
+commands in each directory use the same 403 representatives.
 
 ### Case i = −1
 

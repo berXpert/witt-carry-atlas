@@ -281,13 +281,42 @@ $(P-\ell)/t_0^3=F^3+i-h\gamma^2+t_0(i\ell F+h\gamma C)$
 through 6970. The two input indices above are at
 most 2323 and 2596.
 
-The [test](plus.inc) needs row 15 through 2596,
+The [test](plus.inc) fills row 15 through 2596,
 row 13 through 1138 and row 11 through 652.
 The shifts used are 1458 from row 13, and 486,972
 from row 11. The [driver](scan.py) reuses the
 [degree-814 reduction](../scale13/README.md) to
 construct row 11 for each of 403 initial-zero
 representatives, including the fixed point at 402.
+
+### Precision audit
+
+The histogram requires only values through 572 of both
+row-11 responses. Treat every entry after that as arbitrary.
+Row 13's first response can then change starting at
+$486+573=1059$. The second stays fixed through 1457
+since cubing needs only 485 and its other shift is 972.
+This last statement concerns the true pair formula.
+Here the code only needs the second through 1138.
+
+For each subsequent pair $a,b$ let $v$ denote its incoming
+second constant, $z=v-a$ the outgoing one, and $L=a\ell(1+bz)$.
+A variation of the incoming first response contributes to
+$aA^4-b(B-aA^2)^2$ with linear coefficient L on constants.
+A second positive factor enters at least 486 indices later
+on row 13 and 1458 later on row 15. Thus in row 15 through
+2596 only the first response can change, starting at
+$1458+1059=2517$, multiplied by the L entering row 15.
+Cubing reads at most 865. In F the change is multiplied by
+the L entering row 17 since the cube reads at most 2323.
+The change of C is just $i\ell$ times that of F.
+The displayed coefficient therefore gains the factor
+$p i\ell(1+h\gamma)$ entering row 19, as the $k/3$
+slots are too early. The first possible effect occurs at
+$k-6561=2517-2187=330$. Whenever the second hit reaches
+330 or later, the scanner checks that at least one of
+the three factors vanishes. This also protects every
+intermediate zero in the search.
 
 The [output](expected.txt) reports the histogram of
 $9(k-6561)$ for the second nonzero k, first with

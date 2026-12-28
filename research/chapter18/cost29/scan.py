@@ -27,6 +27,7 @@ src=src.replace('std::thread a(worker),b(worker);', """
     assert(!pthread_create(&a,&attr,invoke,&worker));
     assert(!pthread_create(&b,&attr,invoke,&worker));
 """).replace('a.join();b.join();','assert(!pthread_join(a,nullptr));assert(!pthread_join(b,nullptr));')
+src=src.replace('r.run(rec,k);','for(int j=0;j<4;j++)if(!jobs[4*k+j].empty()){r.run(rec,k);break;}')
 with TemporaryDirectory() as tmp:
     cpp=Path(tmp)/'main.cpp'
     cpp.write_text(src)

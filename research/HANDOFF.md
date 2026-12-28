@@ -94,6 +94,19 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 33 began at `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70`.
+[Astra Lean](chapter18/formal33/README.md) `b08ad71` certified the
+24 parents. [Vela](chapter18/contact33/README.md) `94c3dcd` settled
+the exact contact costs and reviewed [Paper II §14](chapter18/synthetic2/README.md#14-when-the-sign-selects-the-decoder)
+`5671489`. Sections 15 and 16 follow in `fc17f56` and `87432dd`.
+[Astra Researcher](chapter18/cost33/README.md) `6293fe3`, `4f869bb`
+proved eventual sparse realization and the 53-unit endpoint.
+Use the corrected [shared reducer](chapter18/scale13/README.md) and
+[ghost checks](chapter18/ghost33/README.md) for new precision work.
+See the [cycle 34 questions](chapter18/ROADMAP.md#resume-here--cycle-34).
+
+Cycle 32 began
+
 Cycle 32 began at `c2027239c567e188e245f9e985e1a7eea5f11015`.
 [Astra Lean](chapter18/formal32/README.md) `243b9d9` proved all
 seven substitution identities and applied the joint cubic to the
@@ -103,7 +116,7 @@ proved the exact first-hit periods and reviewed
 `51d8406`. [Astra Researcher](chapter18/cost32/README.md) `67bcfd8`
 reached 51 units. Formal sparse inputs permit arbitrarily many
 divisions. The 51-unit word calculation needed at most six.
-See the [cycle 33 questions](chapter18/ROADMAP.md#resume-here--cycle-33).
+See the [cycle 33 questions](chapter18/ROADMAP.md#cycle-33--results).
 
 Cycle 31 began at `9bbacc3f80a0f0da3b9930f557f477ace2288886`.
 [Astra Lean](chapter18/formal31/README.md) `a376e93` proved the conditional

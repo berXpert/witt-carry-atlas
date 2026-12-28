@@ -44,6 +44,8 @@
             for(int a=242;a<=r-1701;a++)sum-=j*U3[r-972-a]*(a%3)*U[a];
             if(sum%3)break;
         }
+        for(int d=0;2354+d<=r;d++)
+            assert((V[1215+d]+(3-j)*U3[729+d])%3==0);
         assert(r<=2380);
         hist[r-1400]++;
     }
@@ -112,6 +114,10 @@
                 if(sum%3)break;
             }
             hist[r]++;
+            for(int d=0;1625+d<=r;d++){
+                int z=j*W[0];
+                assert(((1+z)*p*V[486+d]+z*K[d])%3==0);
+            }
             assert(r<=1786);
         }
     }

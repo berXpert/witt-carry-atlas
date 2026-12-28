@@ -1,0 +1,28 @@
+zero promise 489 3 11 0 9 1 3 1 0 0 0 0
+none nodes 0 243 8902 39033 11376 1332 171 27 6 2 1
+through6 promise 586 3 11 0 9 1 3 1 0 0 0 0
+through9 promise 602 4 7 27 9 3 5 3 3 0 1 0
+none nodes 0 1019 1260118 168692 8601 1129 75 18 4 2 1
+zero table 1764 4 44 27 9 8 1 1 2 3 1 0
+none nodes 0 0 4831 72609 6795 574 35 8 6 2 1
+signed0 table 1785 4 44 27 9 8 1 1 2 3 1 0
+through3 table 1817 5 111 81 27 2 10 0 9 3 0 1
+none nodes 0 42685 3771173 337177 7688 673 36 8 6 2 1
+negative promise 436 2 3 3 3 1 0 0 0 0 0 0
+none nodes 0 0 0 54 365 122 41 14 5 2 1
+negative table 1713 4 44 27 9 8 1 1 2 3 1 0
+none nodes 0 0 4831 72609 6795 574 35 8 6 2 1
+guarded promise 540 3 17 9 8 3 0 1 0 0 0 0
+none nodes 0 0 2772 10612 3306 369 171 27 6 2 1
+guarded table 1808 4 17 57 71 73 27 9 6 7 3 1
+none nodes 0 0 3039 48531 4670 383 35 8 6 2 1
+passing promise 104 2 0 3 0 0 0 1 0 0 0 0
+none nodes 0 9 81 27 9 3 41 14 5 2 1
+offset promise 608 4 7 27 9 3 5 3 3 0 1 0
+signed promise 620 4 7 27 9 3 5 3 3 0 1 0
+both promise 620 4 7 27 9 3 5 3 3 0 1 0
+offset table 1874 5 111 81 27 2 10 0 9 3 0 1
+signed table 1883 5 111 81 27 2 10 0 9 3 0 1
+both table 1883 5 111 81 27 2 10 0 9 3 0 1
+example (False, 27, 1)
+example (True, 27, 1)

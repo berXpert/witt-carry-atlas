@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 33 · What the orbit label remembers
+
+[Paper II §15](synthetic2/README.md#15-what-the-mixed-label-remembers-about-the-word) · [Replay](../../CHECKS.md#cycle-33) · [Cycle 34 questions](ROADMAP.md#resume-here--cycle-34)
+
+On either mixed class the joint cubic is one precisely when the
+word has no initial zero. [Lean](formal33/README.md) checks the
+24 listed parents under every order-one polynomial substitution.
+With the sign selecting the decoder, [six fixed readings](synthetic2/README.md#14-when-the-sign-selects-the-decoder)
+suffice for a cubic. Allowing sign-dependent joint readings saves two.
+
+[Every fixed sparse coefficient list](cost33/realization.md) with
+the prescribed first sign occurs at all sufficiently large pair
+counts. [Four readings](contact33/README.md) recover the exact
+nonnegative first hit below 54 on eligible inputs. The
+[53-unit endpoint](cost33/README.md) is 13117282916566.
+
 ## Cycle 32 · A single measurement design across signs
 
-[Paper II §13](synthetic2/README.md#13-fixed-linear-readings-across-both-signs) · [Replay](../../CHECKS.md#cycle-32) · [Cycle 33 questions](ROADMAP.md#resume-here--cycle-33)
+[Paper II §13](synthetic2/README.md#13-fixed-linear-readings-across-both-signs) · [Replay](../../CHECKS.md#cycle-32) · [Cycle 33 questions](ROADMAP.md#cycle-33--results)
 
 One cubic needs seven fixed linear readings with the sign supplied
 and eight otherwise. [Lean](formal32/README.md) verifies the cubic

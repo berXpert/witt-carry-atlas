@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
+[Cycle 33](chapter18/ROADMAP.md#cycle-33--results) identifies the
+initial-zero predicate, proves eventual sparse realization and
+reaches 53 units. [Cycle 34](chapter18/ROADMAP.md#resume-here--cycle-34)
+asks about recognizing mixed inputs, the length needed for coverage
+and recovery from varying suffixes.
+
 [Cycle 32](chapter18/ROADMAP.md#cycle-32--results) proves uniform
 measurement costs, classifies first hits approaching 54 and reaches
-51 units. [Cycle 33](chapter18/ROADMAP.md#resume-here--cycle-33)
+51 units. [Cycle 33](chapter18/ROADMAP.md#cycle-33--results)
 asks about sign-dependent decoding, exact contact readings and
 the next visibility boundary.
 
