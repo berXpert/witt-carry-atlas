@@ -10,6 +10,15 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 41
+
+Run the replay commands in [mid41](research/chapter18/mid41/README.md),
+[contact41](research/chapter18/contact41/README.md#replay),
+[cost41](research/chapter18/cost41/README.md#replay) and
+[Paper II §37](research/chapter18/synthetic2/README.md#37-moving-linear-tests-with-a-fixed-high-part)
+from their respective directories. Run the [Lean build and audit](research/chapter18/formal41/README.md#replay)
+from the repository root.
+
 ### Cycle 40
 
 Run the replay blocks in [mid40](research/chapter18/mid40/README.md#replay-and-limits),

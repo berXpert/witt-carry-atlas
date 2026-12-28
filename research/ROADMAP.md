@@ -16,9 +16,11 @@ collision. [Cycle 39](chapter18/ROADMAP.md#cycle-39--results)
 recovers child prediction with one extra trit and identifies a
 reverse decoder. [Cycle 40](chapter18/ROADMAP.md#cycle-40--results)
 separates oriented from unoriented measurements and restores
-diagonal decoding. [Cycle 41](chapter18/ROADMAP.md#resume-here--cycle-41)
-targets shorter observations, shifted precision, simultaneous
-lifts and the next 57-unit boundary.
+diagonal decoding. [Cycle 41](chapter18/ROADMAP.md#cycle-41--results)
+characterizes arithmetic reversed ratios and isolates four
+silent interior-zero tails. [Cycle 42](chapter18/ROADMAP.md#resume-here--cycle-42)
+targets predictive quotients, ratio counting and the 64 remaining
+57-unit paths.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

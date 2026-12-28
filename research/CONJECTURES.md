@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.218 · ✅ [Reverse41](chapter18/formal41/README.md) proves the iterated precision equivalence and derives suffix recovery under stable sparse updates.
+- C18.219 · 🟢 [Diagonal laws](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic) give three positive limiting deficit masses for each sign.
+- C18.220 · 🟢 [Ratio image](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic) is exactly the signed path image for $n\ge j+23$, with worst-case sharp degree $j+1$ for each deficit.
+- C18.221 · 🟢 [Moving trits](chapter18/synthetic2/README.md#37-moving-linear-tests-with-a-fixed-high-part) have vanishing bias for almost every growing low completion in the stated range, uniformly in the prescribed high part.
+- C18.222 · 🟢 [Interval controls](chapter18/mid41/README.md) prescribe a growing consecutive upper interval at linear cost with four arithmetic readings.
+- C18.223 · 🟢 [Tangent prediction](chapter18/contact41/README.md) has sharp head-relative lengths 7 and 122, or common relative cut 312 for projected H,E on the specified ten-unit ties.
+- C18.224 · 🟢 [Eighteen units](chapter18/contact41/README.md#eighteen-units) have six negative offsets and four silent ties in the open window below 196830 for the specified interior zero.
+- C18.225 · 🔵 [Local 57-unit comparison](chapter18/cost41/README.md) resolves 128 words and leaves 64 unprefixed words below $3K$.
+
 - C18.210 · ✅ [Reverse40](chapter18/formal40/README.md) proves propagation and exact one-step loss under the local window and survival hypotheses.
 - C18.211 · 🟢 [Diagonal recovery](chapter18/synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift) has stable deficit 1, 2 or 4 by six pairs on joint survival.
 - C18.212 · 🔵 [Linear trits](chapter18/synthetic2/trits40.txt) have a first-pair maximizer at each tested width 1–5 and rounded entropy time on that class.
