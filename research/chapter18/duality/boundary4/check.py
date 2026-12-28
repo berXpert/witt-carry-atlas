@@ -147,3 +147,4 @@ def check(w):
 
 left, right = map(check, ("21111212211", "021111212211"))
 print("repair difference", first(cut(add(left, neg(right)), 4868-2674)))
+assert first(cut(add(left, neg(right)), 4868-2674)) == (2193, 1)
