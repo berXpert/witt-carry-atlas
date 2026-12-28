@@ -225,7 +225,7 @@ $E_1/t^{118098}$ through 65607 has support only
 on multiples of three. At $3k$ the coefficient is
 $$
  \lambda W_{39366+k}
- +[3\mid k](W+P^2)_{39366+k/3}
+ +[3\mid k] (W+P^2)_{39366+k/3}
  +[k=0]\lambda(q-\sigma p).
 $$
 The target is first nonzero $k=19683$. For
@@ -251,7 +251,7 @@ digits a,b and first baseline $3n$. Set $z=v-a$.
 The pair formulas give
 $$
  x'_d=[3\mid d]x_{d/3}+a\ell(1+bz)x_d+bz y_d,\qquad
- y'_d=[3\mid d](y_{d/3}+a\ell x_{d/3}).
+ y'_d=[3\mid d] (y_{d/3}+a\ell x_{d/3}).
 $$
 The first equation holds for $d<n/6$ and the second
 for $d<n/2$. Indeed products of two positive terms

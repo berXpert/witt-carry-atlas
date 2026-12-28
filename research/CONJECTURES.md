@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.121 · ✅ [Lift25](chapter18/formal25/README.md) proves early invariance and the substitution law at the three specified degrees under sparse support. Its tangent test covers E through 1215.
+- C18.122 · 🟢 [Linked witnesses](chapter18/lifts25/README.md) at width 81 and r = 0 require distinct histories in five of the 24 agreeing classes. Identical E jets and action at 405 can give different purity cutoffs.
+- C18.123 · 🟢 [Twelfth endpoint](chapter18/cost25/README.md) 1999281046 is sharp at the specified ties after arbitrary initial zeros and 37 units given the second sign and filtered class.
+- C18.124 · 🟢 [All-unit contact](chapter18/contact25/README.md) under the chapter's response windows has maximum 1102/45927 across the 512 nine-unit seeds with N ≥ 6 further pairs, attained by 12 words for even N and 14 for odd N.
+
 - C18.116 · ✅ [Lift24](chapter18/formal24/README.md) proves the variable-width kernel cutoff and the criterion for a nonzero agreeing formal jet. Such a jet exists precisely at r = 0 with u = 1.
 - C18.117 · 🟢 [All eleven-unit ties](chapter18/lifts24/README.md) lose raw degree-405 variation at width 28. At width 81 full invertible substitutions give 24 classes with nonzero linked agreement.
 - C18.118 · 🔵 [Integer ghosts](chapter18/example24/README.md) witness agreement at width 27 on two words and at width 81 on one word in three parameters.

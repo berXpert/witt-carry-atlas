@@ -4,9 +4,16 @@
 
 ## Chapter 18
 
+[Cycle 25](chapter18/README.md) proves the record and parity counts
+for unprefixed nine-unit seeds with six or more further pairs.
+It also separates parameter freedom from distinct histories and
+establishes the 37-unit endpoint. [Cycle 26](chapter18/ROADMAP.md#resume-here--cycle-26)
+tests leading zeros in the contact proof, higher substitution
+coefficients and another visibility step.
+
 [Cycle 24](chapter18/README.md) classifies nonzero agreement on all
 eleven-unit ties for widths 1–81, proves the 35-unit endpoint and
-settles all pair continuations at two seeds. [Cycle 25](chapter18/ROADMAP.md#resume-here--cycle-25)
+settles all pair continuations at two seeds. [Cycle 25](chapter18/ROADMAP.md#cycle-25--results)
 asks when agreement requires distinct histories, how far the derivative
 descent extends and which other seeds can match the contact record.
 

@@ -262,6 +262,15 @@ At width 81, 24 classes admit them under joint invertible substitutions.
 [Direct checks](../example24/README.md) show that two parameterizations
 of one history can suffice.
 
+**Single-history witnesses.** [Lift25](../formal25/README.md)
+identifies the first moving coefficients on the sparse grid. Fixing
+E through 1215 restricts the quadratic substitution coefficient.
+Wider observations also constrain later coefficients. At width 81,
+[19 of the 24 agreeing classes](../lifts25/README.md) admit a change
+of parameter on one history. Five require two histories. Even for
+the same E and the same action on the first parent slot, preserving
+the rest of the parent tail can give different cutoffs.
+
 ## 5. What actual words add
 
 **Digit comparison.** For ties after arbitrary initial zeros and the
@@ -296,6 +305,10 @@ signs. In four of them both products start together and add.
 At [35 units](../cost24/README.md) the sharp inclusive endpoint is
 **666427018**. A recursive derivative comparison resolves the new
 cancellations in at most three steps for this length.
+
+At [37 units](../cost25/README.md) the sharp inclusive endpoint is
+**1999281046**. For delayed signs the first six sparse slots suffice
+before division. The matching cases require up to three descents.
 
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
@@ -359,6 +372,8 @@ specified seed. [Moving the cut](../contact23/README.md) to the first
 zero excludes every longer return even with a free continuation.
 The [free-tail proof](../contact24/README.md) classifies every unit-pair
 continuation of length at least six at those seeds.
+The [extension to all 512 prefixes](../contact25/README.md) gives
+the same maximum with 12 or 14 attaining words according to parity.
 These arguments do not yet identify normalized
 contact with the filtration of a natural class. That, an intrinsic
 pairing and a uniform criterion for arithmetic realization remain open.
