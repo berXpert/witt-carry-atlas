@@ -112,3 +112,40 @@ class failure did not give a depth failure.
 4. Keep extension beyond 48D and changes of entrance separate.
    Paper III should distinguish intrinsic classes, coordinate
    automata, and finite lower bounds.
+
+## K3 result and Paper III handoff
+
+Integrated start `b14612eed364c772da6818fade787834ab8d18c2`.
+[Forecasts](k3/prediction.md) `2340021`, sparse extension `5470712`,
+sharpness `90387bb`, precision refinement `948d85c`.
+[Research note](k3/README.md) · [Sparse checks](k3/sparse.txt) ·
+[Tangent certificates](k3/sharp.txt).
+
+The negative graph plus discrepancy layer j−1 recovers the sparse
+state. That layer is sharp from j=5 onward even for the next
+negative hit. Positive terms are outside this theorem. The joint
+tangent question has sharp rectangular answers on 9,000 ties through
+eleven units with zero to four initial zeros. The sign-reversing D3
+example survives. The shortened shift at 2538 and its two eleven-unit
+controls were shared with D4. No Lean extension is claimed.
+
+### Next independent cycle K4
+
+1. Compare all-length negative transport with K2's eligible signed
+   machine. Determine whether the sparse lists admit a proper
+   quotient by equality of future negative outcomes. Layer sharpness
+   applies only to the K3 observation family.
+2. Determine what further data control the first nonnegative hit
+   when the sparse comparison vanishes. Full H to child depth is
+   still open. Distinguish full-jet collisions from equality of
+   negative graphs. Use the two padded witness families as controls.
+3. Coordinate with D4 before extending the tangent census. Beyond
+   eleven units a silent negative graph is possible. Freeze the
+   parameter precision, residual shift losses and stabilizer search
+   before sampling. Preserve separate fixed-coordinate and tangent
+   statements.
+4. For Astra Lean, the coefficient inversion and invariance of
+   sparse slots are separate candidate lemmas. For researcher
+   review, audit the insertion argument and the two faces of each
+   precision rectangle. Keep the transfer and numerical claims
+   conditional on their respective arithmetic windows.

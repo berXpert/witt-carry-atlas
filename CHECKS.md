@@ -1752,6 +1752,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 14
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank14/check.sh
+"$gp" -fq -s 512M < research/chapter14/comparison14/check.gp
+sh research/chapter14/family14/check.sh "$gp"
+sh research/chapter14/formal14/check.sh
+~~~
+
+The checks cover the small gap classifications, archived rectangles, 80 nonzero weights, 324,480 ordered triples per start, six octic values, a synthetic short gap and the Lean Pfaffian game. The analytic estimates and arithmetic comparisons remain outside Lean.
+
 ## Chapter 14 · Cycle 13
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-13-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.

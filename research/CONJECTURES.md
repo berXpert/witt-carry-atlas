@@ -895,6 +895,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.127 | The two-step B nullity law holds on average at equal prime cutoffs before imposing exact support, under C14.119. | 🟢 [Cubic reduction](chapter14/comparison13/README.md) · 🔵 [Checks](chapter14/comparison13/check.gp) |
 | C14.128 | Projective collisions remove a logarithm from the single-twist count on the sifted sets. A power loss remains above the mass scale. | 🟢 [Proof](chapter14/family13/README.md) · 🔵 [Controls](chapter14/family13/replay.txt) |
 | C14.129 | Lean verifies all three ranks of a free alternating block of order four and the sharp three-query worst case. | ✅ [Free.lean](chapter14/formal13/Free.lean) · [Scope](chapter14/formal13/README.md) |
+| C14.130 | In projected dimension $2r>0$ with maximum multiplicity $M$, the sharp adaptive saving is $M((3^r-1)/2-1)$. Size twelve first permits a saving of two. | 🟢 [Bound and construction](chapter14/rank14/README.md) · 🔵 [Controls](chapter14/rank14/replay.txt) |
+| C14.131 | Under C14.119 the whole B nullity path converges in total variation to its chain at a common cutoff, including slowly growing lengths. | 🟢 [Argument and range](chapter14/comparison14/README.md) · 🔵 [Checks](chapter14/comparison14/check.gp) |
+| C14.132 | At the balanced scale the joint square count saves a power on average over additive shifts. The fixed center remains open. | 🟢 [Gap argument](chapter14/family14/README.md) · 🔵 [Controls](chapter14/family14/replay.txt) |
+| C14.133 | Lean verifies three adaptive versus four fixed queries for the six-coordinate Pfaffian test. | ✅ [Saving.lean](chapter14/formal14/Saving.lean) · [Scope](chapter14/formal14/README.md) |
 
 ## Operator and matrix study
 
