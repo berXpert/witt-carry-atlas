@@ -937,6 +937,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.143 | The common-height weights preserve the endpoint limits for growing samples with $\log t=o(\log\log X)$. A full minor occurs at 458 of 706 finite hits. | 🟢 [Argument](chapter14/comparison17/README.md) · 🔵 [Counts](chapter14/comparison17/check.gp) |
 | C14.144 | Projection modulo each prime removes the high-frequency power loss. Small distinct-value correlations would give a negligible balanced square count. | 🟢 [Projection and kernel](chapter14/family17/README.md) · 🔵 [Controls](chapter14/family17/replay.txt) |
 | C14.145 | Lean verifies the two weighted line maxima and quotient witnesses at every center. | ✅ [Weighted.lean](chapter14/formal17/Weighted.lean) · [Scope](chapter14/formal17/README.md) |
+| C14.146 | A replacement preserves the size-twenty observation and weight 102 while raising obstruction rank from 22 to 24 on 26 primes. Both new omissions are prime. | 🟢 [Criterion](chapter14/rank18/README.md) · 🔵 [Witness](chapter14/rank18/replace.gp) |
+| C14.147 | Progression logarithms preserve the weighted endpoint limit in the stated range. The larger cutoff gives 606 full minors among 925 distinct hits. | 🟢 [Expansion and audit](chapter14/comparison18/README.md) · 🔵 [Counts](chapter14/comparison18/check.gp) |
+| C14.148 | At a fixed nonzero harmonic ordinary numerator shifts give a mean saving and normalized shifts a mean-square saving for sufficiently long averages. | 🟢 [Bounds and limitations](chapter14/family18/README.md) · 🔵 [Controls](chapter14/family18/replay.txt) |
+| C14.149 | Lean verifies the C14.142 projected kernel and labels. Four pairs and no triples pass the fixed projection test. | ✅ [Repeated.lean](chapter14/formal18/Repeated.lean) · [Scope](chapter14/formal18/README.md) |
 
 ## Operator and matrix study
 

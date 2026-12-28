@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 18](../chapter14/ROADMAP.md#cycle-18-results--2026-12-28-utc)** certifies [rank two on 26 primes](../chapter14/rank18/README.md), compares [progression weights](../chapter14/comparison18/README.md), tests [shifted harmonics](../chapter14/family18/README.md) and verifies [repeated forms in Lean](../chapter14/formal18/README.md).
+
 **[Cycle 17](../chapter14/ROADMAP.md#cycle-17-results--2026-12-28-utc)** realizes [three saved lifts](../chapter14/rank17/README.md), tests [common-height counts](../chapter14/comparison17/README.md), isolates [distinct-value correlations](../chapter14/family17/README.md) and verifies [weighted planes in Lean](../chapter14/formal17/README.md).
 
 **[Cycle 16](../chapter14/ROADMAP.md#cycle-16-results--2026-12-28-utc)** determines [larger query gaps](../chapter14/rank16/README.md), computes [local factors](../chapter14/comparison16/README.md), bounds [disjoint Fourier blocks](../chapter14/family16/README.md) and verifies the [projected kernel in Lean](../chapter14/formal16/README.md).

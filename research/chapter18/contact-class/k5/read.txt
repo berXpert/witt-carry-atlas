@@ -1,0 +1,26 @@
+inputs 2560 ratio keys 118 late states 55
+late classes per ratio [(1, 112), (3, 1), (4, 1), (5, 1), (6, 1), (8, 1), (9, 1)] conflicts 21124 same K2 0 []
+last 11 0211112212 211122212 late ('12211221212111', [18, 2], [27, 1]) early None
+early classes per ratio [(1, 94), (2, 22), (4, 2)] conflicts 2238 same K2 2238 [('111111222', '111122112')]
+last 10 00211211111 0211211112 late None early (('11212121', (153, 1)), ('11212121', (81, 2)))
+both classes per ratio [(1, 88), (2, 22), (3, 1), (4, 3), (5, 1), (6, 1), (8, 1), (9, 1)] conflicts 23362 same K2 2238 [('111111222', '111122112')]
+last 11 0211112212 211122212 late ('12211221212111', [18, 2], [27, 1]) early None
+ratio width 0 keys 6 max labels 27
+ratio width 1 keys 18 max labels 14
+ratio width 2 keys 54 max labels 9
+ratio width 3 keys 96 max labels 9
+ratio width 4 keys 118 max labels 9
+ratio width 5 keys 118 max labels 9
+ratio width 6 keys 118 max labels 9
+ratio width 7 keys 118 max labels 9
+ratio width 8 keys 118 max labels 9
+active [('a', 216), ('a', 234), ('a', 240), ('a', 242), ('a', 243), ('a', 244), ('a', 245), ('a', 246), ('a', 247), ('a', 248), ('a', 249), ('a', 250), ('a', 251), ('a', 252), ('a', 253), ('a', 254), ('b', 378), ('b', 396), ('b', 402), ('b', 405), ('b', 408), ('b', 411), ('b', 414)] directions with signs 3671 minimum 7 solutions 1
+[('a', 216), ('a', 251), ('a', 252), ('a', 253), ('a', 254), ('b', 408), ('b', 414)]
+forced [('a', 252), ('a', 253), ('a', 254), ('b', 408), ('b', 414)]
+distinct compressed rows 1523
+three-dimensional obstruction [1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0]
+safe projective directions 106
+lookup 118 1009 109
+K4 decoder 21111112202 211221212111 (Fraction(2, 81), 2, Fraction(731, 30618))
+K4 decoder 21111100210 211221212111 (Fraction(1, 27), 1, Fraction(122, 5103))
+K4 decoder 21111102002 211221212111 (Fraction(2, 81), 1, Fraction(731, 30618))
