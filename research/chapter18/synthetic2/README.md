@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–32 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–33 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -810,3 +810,113 @@ ranks, all thirteen projection kernels and the quadratic obstruction
 on the two surviving planes. It checks the maps on 5,832 restricted
 inputs and 6,408 transports. The proofs use all parameter changes
 under the orbit hypotheses of §11 and are external to Lean.
+
+### 14. When the sign selects the decoder
+
+Cycle 33 · base `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70` · [Forecast](selection-forecast.md)
+
+Keep the prefixes through 1269 and 423 and the two mixed classes.
+The sign s is supplied separately. A decoder may now use a different
+polynomial for each sign. Degree counts only the linear readings.
+A fixed reading uses the same coefficients at both signs. A mixed
+reading can use coefficients from both arcs.
+
+| Information available | Lookup | Cubic |
+|---|---:|---:|
+| Fixed readings, one polynomial counting s in its degree (§13) | 5 | 7 |
+| Fixed readings, sign selects decoder | 5 | 6 |
+| Sign selects readings and decoder, each reading on one arc | 5 | 6 |
+| Sign selects readings and decoder, mixing allowed | 3 | 4 |
+
+In the lookup column degree is unrestricted. More generally let
+a be the number of reading positions allowed to change with s
+and b the number allowed to mix arcs. If we can choose which
+positions get each permission, the saving from the second row is
+exactly $\min(2,a,b)$ in either column.
+
+**Construction.** With the notation of §13, first read $g,h,q,p$.
+The sign selects the two combinations
+$$
+ L_s=g-sq,\qquad M_s=sp-h.
+$$
+Read c as well and return $(L_s+cM_s)^2$. For a cubic also
+read $u=x-z$ and return $u(L_s+cM_s)$. In this model multiplication
+by s is free within a selected formula. Replace either pair of
+readings by its selected combination to save one, or both to save
+two. All these maps have the claimed labels by §11.
+
+**Lower bound for a single sign.** As in §13 restrict to the
+family $a=b=0$ of §12, where these letters denote the two child
+coefficients, independent of the budgets above. On $y=(r,h,q,p)$
+the target hyperplanes have normals
+$$
+ n_{s,c}=(1,-c,-s,sc).
+$$
+At each c and each unit u the two whole hyperplanes
+$n_{s,c}y=0,u$ occur. Let $V_s$ be the row space of the readings
+restricted to y, of rank $k_s$. Its kernel must preserve each
+hyperplane, so $V_s$ contains the two-dimensional span $W_s$
+of these normals. Here and below kernel means the common kernel
+of the rows.
+
+After a linear change of outputs the first $k_s$ readings sweep
+out a full space as y varies. They are independent linear forms
+in y plus translations affine in u at fixed c. The other readings
+t depend only on c and u. Distinct c require disjoint sets of t
+values. Otherwise the two independent normals allow opposite
+labels at a common output. Thus a lookup needs at least $k_s+1$
+readings.
+
+A cubic needs at least $k_s+2$. With just one t each shear must
+use one value for both signs of u. In the first $k_s$ coordinates,
+projecting along the normal gives two pairs of levels
+$e\pm d$ and $e\pm(d+1)$ as in §13. Disjointness forces one
+singleton and one complementary pair. These fill the space by
+parallel hyperplanes. Thus the quadratic part at that t is a
+nonzero signed square of the normal. The three quadratic parts
+must sum to zero since each coefficient is affine in t. Pulling
+back to y gives three independent squares: in the two axes
+$L_s,M_s$ their coefficients are $(1,2c,c^2)$ up to sign.
+This is impossible.
+
+**Rank cost of the two permissions.** The spaces $W_+,W_-$
+are complementary graphs of opposite isomorphisms between the
+two arc coordinate planes. Their sum has dimension four. Stacking
+the two designs adds at most a rows to either rank. Hence
+$k_s\ge4-a$. Within each $V_s$, the rows supported on one arc
+span a space of codimension at most b. Each projection of $V_s$
+onto an arc plane is onto, so its intersection with each plane
+has dimension $k_s-2$. Consequently $k_s-b\le2(k_s-2)$,
+or $k_s\ge4-b$. Together with $k_s\ge2$ these inequalities prove
+the exact savings, including when mixing cannot help.
+
+**If the permissions must be disjoint.** Two savings would force
+$V_s=W_s$ for both signs. These spaces share no nonzero vector
+and contain no nonzero single-arc vector. Thus two savings are
+impossible under disjoint permissions. One saving is possible
+precisely when both budgets are positive and their sum is at
+least three.
+
+To see sufficiency, keep c and, for a cubic, u as before. Write
+$A=L_+$ and $B=M_-$. With two fixed mixed readings A,B, add
+p at the positive sign or q at the negative sign. These supply
+$M_+=B+2p$ or $L_-=A+2q$. Alternatively read just $A+B$
+as a fixed mixed reading and select the two single-arc readings
+$h,p$ or $g,q$ respectively. Both designs recover $L_s,M_s$.
+
+For necessity consider one permission of each kind, on different
+rows. One saving forces both ranks to be three. Their intersection
+K has dimension two and must be spanned by the fixed rows. Since
+at most one fixed row is mixed, K contains a nonzero single-arc
+vector. Each $V_s$ contains just one line on each arc, and the
+graph $W_s$ pairs these lines. Since the two graphs differ only
+by a sign, a shared line on one arc forces the shared line on
+the other. Every single-arc row of either design then belongs to
+K. The one variable row cannot raise the rank to three.
+
+**Replay.** Run `python3 -B selection.py` here. The check enumerates
+all sixteen pairs of rank-three spaces, including the four with
+a shared single-arc direction. It exercises five designs with both
+decoders on 5,832 restricted inputs and 6,408 transports. The cost
+proofs are research arguments. [Lift32](../formal32/README.md)
+verifies the underlying cubic on substituted canonical models.
