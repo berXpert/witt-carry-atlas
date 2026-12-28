@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 34
+
+Follow the [55-unit gate and coefficient controls](research/chapter18/cost34/README.md)
+for the separate precision replay. The controls compare with the
+independent ghost arrays. For sparse coverage, the two Paper II
+results, suffix recovery and the 40-declaration Lean audit run
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/cost34 && python3 -B linear.py | diff -u linear.txt -)
+(cd research/chapter18/synthetic2 && python3 -B recognition.py && python3 -B mixing.py)
+(cd research/chapter18/contact34 && python3 -B classify.py | diff -u expected.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Shear34 && lake env lean ../research/chapter18/formal34/Audit.lean)
+~~~
+
 ### Cycle 33
 
 Follow the [53-unit replay](research/chapter18/cost33/README.md)
