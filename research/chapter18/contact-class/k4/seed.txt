@@ -1,0 +1,56 @@
+fibers (18, 3, [[3, 7, 20], [9, 21], [10, 22], [12, 16, 23]]) constraints 26
+reading [(27, 1), (29, 1)]
+fibers (36, 2, [[3, 7], [12, 16], [3, 20], [16, 23]]) constraints 8
+reading [(24, 1)]
+plus bit and slot one (40, 1, [])
+11122 12211 1112211221212111 [18, 2] [27, 1]
+11222 12211 1112211221212111 [18, 2] [27, 1]
+21122 22111 211211112111121222 [0, 2] [0, 1]
+21122 22211 211211112111121222 [0, 2] [0, 1]
+width 1 Q 1 one linear trit None
+width 1 Q 2 one linear trit None
+width 1 Q 3 one linear trit None
+width 1 Q 4 one linear trit None
+width 2 Q 1 one linear trit None
+width 2 Q 2 one linear trit None
+width 2 Q 3 one linear trit None
+width 2 Q 4 one linear trit (0, 0, 0, 1, 0, 1, 0, 0, 0, 0)
+start 10000 22
+start 10002 10
+start 10200 13
+start 10201 13
+start 10202 13
+start 11000 23
+start 11001 16
+start 11002 12
+start 11101 14
+start 11110 17
+start 11111 17
+start 11201 15
+start 11202 15
+start 11210 11
+start 12001 19
+start 12120 18
+start 12122 18
+start 20000 21
+start 20001 9
+start 20200 6
+start 20201 6
+start 20202 6
+start 21001 0
+start 21110 1
+start 21111 1
+start 21112 1
+start 22000 7
+start 22001 3
+start 22002 20
+start 22102 5
+start 22120 2
+start 22121 2
+start 22122 2
+start 22200 4
+start 22201 4
+start 22220 8
+triple 111221112211221212111 0 1 (18, 2, Fraction(731, 30618))
+triple 122111112211221212111 0 0 (27, 1, Fraction(122, 5103))
+triple 0122111112211221212111 0 2 (18, 1, Fraction(731, 30618))
