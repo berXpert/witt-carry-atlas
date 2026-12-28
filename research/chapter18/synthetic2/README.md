@@ -1531,6 +1531,8 @@ joint decay exponent.
 
 ### 25. Joint escape and a change of base law
 
+Cycle 37 · base `b760d5453bd9503b6c3511f47042190de7446653` · [Forecast](forecast37.md)
+
 Condition on both the midpoint and the vector of offset readings
 being nonzero at n pairs. Keep the twelve states of §22, forgetting
 the direction of the offset. In the order printed in the
@@ -1624,3 +1626,48 @@ whereas its uniform expectation is at most $C\sigma^n/9^m$ by
 $m\log 9-n\log\sigma\to+\infty$, even forgetting all base data.
 This is a linear lower bound from support size. It leaves the
 gap to the nearly cubic sufficient time open.
+
+### 27. How much randomness reaches the slots?
+
+The support estimate loses information every time the second
+constant returns to zero. The two q choices then give identical
+[sparse transitions](../cost33/realization.md#the-pair-action).
+At a nonzero destination q is forced. Thus, given the five-unit
+seed, the sequence of subsequent p's determines all the slots.
+This is the [collapsed path count](../mid37/README.md) viewed
+under the conditional sampling law.
+
+Write $\pi_i=b_i r_i/(br)$ for the stationary base distribution
+of §26, using a positive right eigenvector r. The stationary
+frequency $f=\pi(z=0)$ satisfies
+$$
+ 0.378095609\le f\le0.378095610.
+$$
+To check this with integers, multiply a row and a column of
+$J^{200}$ entry by entry and normalize the products to sum to
+one. The desired distribution is a convex combination of these
+144 laws by expanding b and r as positive sums of rows and
+columns, respectively. [The replay](joint37.py) bounds the
+zero mass over all combinations. This frequency differs from the
+endpoint mass in §25.
+
+Fix $\eta>0$. Under joint survival, with probability tending to
+one, at least $(f-\eta)(n-2)$ of the last $n-2$ destinations
+have zero constant. This follows from the finite Markov chain
+ergodic theorem and the bounded endpoint reweighting in §23.
+Each such p sequence from a fixed seed accounts for at least
+$2^{(f-\eta)(n-2)}$ distinct surviving words, all with identical
+positive slots. Thus all but vanishing conditional mass lies
+on at most
+$$
+ C\exp\{n(\log\sigma-(f-\eta)\log 2)\}
+$$
+slot lists. Under uniform sampling the mass of this set is at
+most its cardinality divided by $9^m$. Letting $\eta$ be small
+proves that the total variation distance tends to one whenever
+$$
+ \limsup n/m < \frac{\log9}{\log\sigma-f\log2}
+ \simeq 5.32685
+$$
+as n and m grow. This improves the linear obstruction even
+though it does not determine a mixing threshold.
