@@ -100,7 +100,11 @@ $$
  d=(A^3-x)/u+PA^4-QL^2,\quad v=(L^3-c)/u,\quad f=QL^4.
 $$
 Then $D=x+ud+u^2 A^5$ and $T=c+uv+u^2 f$. The series v is
-a cube. Each of d,f has no noncube term below 486 by the gap.
+a cube. In fact d,v,f are constant below 486. For the divided cubes
+this uses the first two positive sparse offsets 486 and 648
+at scale 729, also valid for L since products of two positive
+terms start at 972. The second possible term after division
+starts at $3\cdot648-1458=486$.
 All three will be used only below 1944. For this derivation
 their cube quotients by u require inputs only through 1133.
 

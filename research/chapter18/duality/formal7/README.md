@@ -10,11 +10,11 @@ exclusive precision m.
 
 For a polynomial r put $f=X(1+Xr)$. The column indexed by i is the
 coefficient vector of $f^i$. It vanishes below i, has diagonal entry
-one, and at degree k ≥ i has entry $[X^{k-i}](1+Xr)^i$
+one, and at degree k ≥ i has entry $[X^{k-i}]\,(1+Xr)^i$
 (`triangle`, `diagonal`). A cube column vanishes on every noncube
 row (`cubeColumn`). Theorem `projected` computes each retained reading
 by summing over the noncube columns. Thus for a head at j, row j+k
-and column j+l with l ≤ k, the entry is $[X^{k-l}](1+Xr)^{j+l}$.
+and column j+l with l ≤ k, the entry is $[X^{k-l}]\,(1+Xr)^{j+l}$.
 
 The implementation keeps m positions and carries the cube entries
 unchanged. Setting them initially to zero gives the projected action
