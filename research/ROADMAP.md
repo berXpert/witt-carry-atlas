@@ -270,7 +270,7 @@ The [theorem section](../output/pdf/13bc.pdf) and [manuscript](manuscript/chapte
 
 ## Chapter 14 · Signed vanishing and higher cancellation
 
-[Cycle 1](chapter14/ROADMAP.md#cycle-1-results--2026-12-28-utc) identified the missing rank condition and checked the example families, signed comparisons and Lean scope. [Cycle 2](chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc) certified 19 more rank-two fibres at one mark and proved an excess-one comparison under the signed inequality with matching prime sets. [Cycle 3](chapter14/ROADMAP.md#resume-here--cycle-3) asks when the remaining determinant survives. C14.70 remains open.
+[Cycle 1](chapter14/ROADMAP.md#cycle-1-results--2026-12-28-utc) identified the missing rank condition and checked the example families, signed comparisons and Lean scope. [Cycle 2](chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc) certified 19 more rank-two fibres at one mark and proved an excess-one comparison under the signed inequality with matching prime sets. [Cycle 3](chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc) found different Selmer dimensions at equal weight after six primes were fixed. [Cycle 4](chapter14/ROADMAP.md#resume-here--cycle-4) asks for an independent rank bound. C14.70 remains open.
 
 [14.9.6](signed/nonvanish/README.md) gives unbounded finite degrees in both signs at rank two outside the original CM family. [14.6](signed/sha97/README.md) determines the cubic 3-primary Sha for Hesse twists 91 and 97. The [manuscript](manuscript/README.md) connects the signed Selmer bounds, the [two-section comparison](signed/hessepair/README.md) and [Lean interpolation](cyclotomic/interpolationformal/README.md).
 

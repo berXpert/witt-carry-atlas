@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 3](../chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc)** compares [two weight-16 fibres](../chapter14/rank3/README.md), checks [excess two at 4720](../chapter14/comparison3/README.md), reduces [moment costs](../chapter14/family3/README.md) and formalizes [radical projection](../chapter14/formal3/README.md).
+
 **[Cycle 2](../chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc)** gives a [two-prime deletion test](../chapter14/rank2/README.md), an [excess-one parity comparison](../chapter14/comparison2/README.md), [precision bounds](../chapter14/family2/README.md) and a [conditional Lean theorem](../chapter14/formal2/README.md).
 
 **14.9.10–12 · Rational rank and sharpness.** [Ten Hesse fibres](retention/README.md) retain rank two through $k=12$. The [prime triples](excessone/README.md) have excess at least three on both signs. [Division of the sections](sectiondivision/README.md) further restricts excess one on the larger family. The [level-lowering review](lowerreview/README.md) also recovers the upper degrees at 6838 independently.
