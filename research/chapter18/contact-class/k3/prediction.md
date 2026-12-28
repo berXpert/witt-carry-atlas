@@ -34,3 +34,12 @@ transport of the negative test. Try withholding E slots successively
 by Q_b. Check on the first collision length and shorter levels.
 For orbit separation record stage counts and the first unsafe
 shift rather than inferring full precision after truncation.
+
+## Sharpness refinement
+
+At j=5 the first working layer was 4. Seek a witness differing
+only in E slot 2 at j=5 and 6. Predict no change of the lists
+except zero padding upon inserting 2211 immediately after a first
+digit 1 (exchange for 2), hence persistence every two levels.
+The slot-1 redundancy predicts sharp layer j−1 from both bases.
+Test the predicted child coefficients against the sparse lists.
