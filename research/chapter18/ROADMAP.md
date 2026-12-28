@@ -97,9 +97,9 @@ the main cycle.
    fixed sparse target across lengths. Test whether the two blocks
    can control the extra coefficient or exhibit a dependency.
 3. **Visibility.** The 55-unit candidate 39351848749690 is a
-   lower bound. Resolve the first unknown coefficient in the
-   [two controls](cost34/README.md) or prove the joint multiplier
-   cancels it. Use the six-slot counts as independent checks before
+   lower bound. Extend the shortened reducer to recover Y at 3417 on the
+   [two controls](cost34/README.md) and compare to the known ghost
+   values. Check which new histories actually need that precision. Use the six-slot counts as independent checks before
    deeper descent. Seek a bound on the first contributing midpoint
    in terms of division depth, allowing linear depth.
 4. **Paper II.** Bound mixing from below for growing width and

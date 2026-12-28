@@ -123,7 +123,7 @@ classified the first-hit functions. [Astra Researcher](chapter18/cost34/coverage
 `a6de94b` proved linear coverage. [Paper II](chapter18/synthetic2/README.md#17-recognizing-the-mixed-child)
 `9bd363e` and `163332e` compares joint and child recognition
 and proves a growing-width mixing estimate. The [55-unit gate](chapter18/cost34/README.md)
-leaves the endpoint open. See [cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35).
+`5b762cf` leaves the endpoint open. See [cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35).
 
 Two threads can start independently. Use the [D1 handoff](chapter18/duality/ROADMAP.md)
 for adjoint measurements and the [K1 handoff](chapter18/contact-class/ROADMAP.md)
