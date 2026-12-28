@@ -27,3 +27,13 @@ through the remaining full lengths (zero entries treated separately).
 Report first separating heads or certify a collision. Predict full
 separation if distinct depths occur. Do not infer a decoder from
 a sample of constant depth.
+
+## Refinement after the constant-depth scan
+
+All 20 silent controls have h=10962. Change the comparison target
+to signed C, testing fixed H and safe residuals only. D5 owns
+exact stabilizers for remaining signed comparisons. Predict that
+the five-unit signed ratio plus zero bit determines a K2 start.
+Find the least truncated ratio width that suffices and a common
+suffix showing necessity of the extra bit. If possible exhibit
+unequal depths even on the same full sparse state at a silent stop.
