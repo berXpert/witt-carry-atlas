@@ -1105,7 +1105,7 @@ finite enumeration as §15.
 
 ### 18. Mixing at growing sparse width
 
-Cycle 34 · [Control forecast](mixing-forecast.md) · [Linear construction](../cost34/README.md)
+Cycle 34 · [Control forecast](mixing-forecast.md) · [Linear construction](../cost34/coverage.md)
 
 For the sparse coordinates of §16, **linear length suffices for
 full coverage and cubic length suffices for mixing** at fixed
