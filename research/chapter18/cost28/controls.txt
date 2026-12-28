@@ -1,0 +1,4 @@
+1221121221221221122221222 Counter({'no q': 3, 'zero sign': 2, ('slot', 2): 2, ('slot', 3): 1})
+1221121221221221222221222 Counter({'no q': 3, 'zero sign': 2, ('slot', 2): 2, ('slot', 3): 1})
+1221121221222221122221222 Counter({'no q': 3, 'zero sign': 2, ('slot', 2): 2, ('slot', 3): 1})
+1221121221222221222221222 Counter({'no q': 3, 'zero sign': 2, ('slot', 2): 2, ('slot', 3): 1})
