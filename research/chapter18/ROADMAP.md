@@ -73,7 +73,57 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 34
+## Resume here · Cycle 35
+
+Start from integrated fetched main and record the SHA. Freeze the
+prediction and comparison window before each new census.
+
+**Independent threads.** [D1 · Duality](duality/ROADMAP.md) and
+[K1 · Cohomological contact](contact-class/ROADMAP.md) each have
+their own roadmap, file ownership and stopping criterion. They can
+run without waiting for cycle 35. Send them stable results through
+the chapter handoff. Reserve the numbered contact directories for
+the main cycle.
+
+1. **Vela · Contact.** At the prescribed entrance introduce one
+   interior zero after five units. First rederive the response
+   orders and eligibility. Identify which of the ten signed
+   collisions from [cycle 34](contact34/README.md) split. If the
+   entrance fails, characterize the obstruction before comparing
+   maxima. Supply counterexamples or valid controls to K1.
+2. **Astra Researcher · Arithmetic realization.** Extend the
+   [linear construction](cost34/coverage.md) by one simultaneous
+   midpoint measurement. Determine which values can occur at a
+   fixed sparse target across lengths. Test whether the two blocks
+   can control the extra coefficient or exhibit a dependency.
+3. **Visibility.** The 55-unit candidate 39351848749690 is a
+   lower bound. Resolve the first unknown coefficient in the
+   [two controls](cost34/README.md) or prove the joint multiplier
+   cancels it. Use the six-slot counts as independent checks before
+   deeper descent. Seek a bound on the first contributing midpoint
+   in terms of division depth, allowing linear depth.
+4. **Paper II.** Bound mixing from below for growing width and
+   compare with §18. Can the common random control be used more
+   efficiently? Separate distribution from coverage. On the mixed
+   classes determine the full tradeoff for recognition when the
+   parent is read beyond 420.
+5. **Astra Lean.** Formalize the swapped-block difference and the
+   basis of powers of R from the linear construction. Separate
+   low-slot coverage from the triangular argument.
+
+## Cycle 34 · Results
+
+Base `10d3a1ec2ba208e1b738b36e845e1be25e8efe46`.
+[Paper II §§17–18](synthetic2/README.md#17-recognizing-the-mixed-child)
+gives joint recognition at (1260,420), child-only recognition at
+1288 and a cubic upper bound for mixing. [Sparse coverage](cost34/coverage.md)
+has linear order. [Shear34](formal34/README.md) checks the two-pair
+actions. The [signed suffix tests](contact34/README.md) divide the
+64 labels into 54 classes. The [55-unit calculation](cost34/README.md)
+confirms the predicted gate count. It does not establish sufficiency
+at the forecast endpoint. See [C18.167–172](../CONJECTURES.md).
+
+### Original questions
 
 Record the fetched starting SHA. Freeze forecasts, precision
 limits and comparison controls before expanding any census.

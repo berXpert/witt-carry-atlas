@@ -105,6 +105,19 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 34 began at `10d3a1ec2ba208e1b738b36e845e1be25e8efe46`.
+[Astra Lean](chapter18/formal34/README.md) `92e06cd` verified
+the shears. [Vela](chapter18/contact34/README.md) `960851d`
+classified the first-hit functions. [Astra Researcher](chapter18/cost34/coverage.md)
+`a6de94b` proved linear coverage. [Paper II](chapter18/synthetic2/README.md#17-recognizing-the-mixed-child)
+`9bd363e` and `163332e` compares joint and child recognition
+and proves a growing-width mixing estimate. The [55-unit gate](chapter18/cost34/README.md)
+leaves the endpoint open. See [cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35).
+
+Two threads can start independently. Use the [D1 handoff](chapter18/duality/ROADMAP.md)
+for adjoint measurements and the [K1 handoff](chapter18/contact-class/ROADMAP.md)
+for a filtered contact theorem. Both stay in Chapter 18.
+
 Cycle 33 began at `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70`.
 [Astra Lean](chapter18/formal33/README.md) `b08ad71` certified the
 24 parents. [Vela](chapter18/contact33/README.md) `94c3dcd` settled
@@ -114,7 +127,7 @@ the exact contact costs and reviewed [Paper II §14](chapter18/synthetic2/README
 proved eventual sparse realization and the 53-unit endpoint.
 Use the corrected [shared reducer](chapter18/scale13/README.md) and
 [ghost checks](chapter18/ghost33/README.md) for new precision work.
-See the [cycle 34 questions](chapter18/ROADMAP.md#resume-here--cycle-34).
+See the [cycle 34 questions](chapter18/ROADMAP.md#cycle-34--results).
 
 Cycle 32 began
 

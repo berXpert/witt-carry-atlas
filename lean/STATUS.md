@@ -1,5 +1,7 @@
 # Verification status
 
+**[Shear34](../research/chapter18/formal34/README.md)** verifies the sparse permutations, shear identities, two-pair formulas and signed lengths. Positive expansion assumes a common period. Coverage and mixing remain research arguments.
+
 **[Lift33](../research/chapter18/formal33/README.md)** certifies all 24 literal parent tails and their labels for any order-one common polynomial substitution. The early parent polynomial is supplied. File comparison and exhaustive arithmetic coverage remain external.
 
 **[Lift32](../research/chapter18/formal32/README.md)** derives the seven substitution identities in §11 and verifies the joint cubic on both substituted canonical orbits for every tangent polynomial. Identifying the models with arithmetic histories and proving minimality remain external.

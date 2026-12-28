@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
+[Cycle 34](chapter18/ROADMAP.md#cycle-34--results) proves linear
+coverage and a growing-width mixing bound. [Cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35)
+continues arithmetic and contact tests. Two independent threads own
+[duality](chapter18/duality/ROADMAP.md) and the
+[contact class](chapter18/contact-class/ROADMAP.md).
+
 [Cycle 33](chapter18/ROADMAP.md#cycle-33--results) identifies the
 initial-zero predicate, proves eventual sparse realization and
-reaches 53 units. [Cycle 34](chapter18/ROADMAP.md#resume-here--cycle-34)
+reaches 53 units. [Cycle 34](chapter18/ROADMAP.md#cycle-34--results)
 asks about recognizing mixed inputs, the length needed for coverage
 and recovery from varying suffixes.
 
