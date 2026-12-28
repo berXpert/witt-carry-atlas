@@ -73,7 +73,46 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 25
+## Resume here · Cycle 26
+
+Freeze predictions before extending a census. Record the word domain,
+precision and parameter action. Distinguish a fixed history, a fixed
+joint jet and a class of observations under changes of parameter.
+
+1. **Realization · Vela.** For the [20 groups](lifts25/README.md)
+   with equal low signature, E and degree-405 coefficient but different
+   purity cutoffs, find the shortest parent prefix that predicts the
+   cutoff. Test a criterion using the first incompatible coefficients
+   of the joint substitution equations. Give controls where the two
+   equations restrict the same parameter.
+2. **Visibility · Astra Researcher.** Test the alternating lower bound
+   5997843130 at 39 units. Separate delayed from matching signs before
+   descent. Specify when the [two vanishing multipliers](cost25/README.md)
+   still suffice for the plus calculation and audit index sizes for
+   cutoffs beyond 32 bits.
+3. **Contact · Vela.** Allow initial zeros before the [nine-unit
+   seed](contact25/README.md). Determine the finite state precision
+   needed for the derivative tests and re-entry calculations. Check
+   the first zero separately, then classify stabilizing states where
+   feasible. Keep a separate count per initial zero count. Test the
+   record and both parities before extending the theorem.
+4. **Lean · Astra Lean.** Extend the [quadratic law](formal25/README.md)
+   to the first possible change under $t+c t^{h+1}$. Include the
+   vanishing sum when several input terms reach that degree together.
+   Separate the leading coefficient calculation from the existence
+   of a substitution solving all remaining equations.
+
+## Cycle 25 · Results
+
+Base `0aec704783e6d29f52bb326d5c75494f7816f732`.
+
+[Contact](contact25/README.md) gives all-length parity counts in
+the unprefixed unit family from N = 6. [Lift25](formal25/README.md)
+proves the first movement law. The [width-81 comparison](lifts25/README.md)
+separates 19 single-history classes from five requiring distinct
+histories. The [37-unit endpoint](cost25/README.md) is sharp.
+
+### Original questions
 
 Freeze predictions before extending a census. Record word and parameter
 domains, inclusive cutoffs and any assumptions inherited from earlier

@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 25 began at `0aec704783e6d29f52bb326d5c75494f7816f732`.
+[Astra Lean](chapter18/formal25/README.md) `c9cbe0b` proved the quadratic
+law and independently checked the free-tail proof's reverse counts,
+orientation and propagation. [Contact](chapter18/contact25/README.md)
+`9305c50` covers all 512 unprefixed seeds, with 12 or 14 matches by
+parity. [Vela](chapter18/lifts25/README.md) `1267af7` separated the 19
+single-history and five distinct-history classes and supplied witnesses.
+[Astra Researcher](chapter18/cost25/README.md) `35b4ec6` established
+the 37-unit endpoint. See [replay](../CHECKS.md#cycle-25) and
+[cycle 26 questions](chapter18/ROADMAP.md#resume-here--cycle-26).
+
 Cycle 24 began at `8c392b1bffd18d3e6e27932eeeead99c994b7263`.
 [Astra Lean](chapter18/formal24/README.md) `faed7c2` proved the variable-width
 criterion and independently checked the [contact](chapter18/contact24/README.md)
@@ -15,7 +26,7 @@ criterion and independently checked the [contact](chapter18/contact24/README.md)
 [Astra Researcher](chapter18/cost24/README.md) `0179b9d` established
 the 35-unit endpoint using up to three derivative reductions.
 See [replay](../CHECKS.md#cycle-24) and
-[cycle 25 questions](chapter18/ROADMAP.md#resume-here--cycle-25).
+[cycle 25 questions](chapter18/ROADMAP.md#cycle-25--results).
 
 Cycle 23 began at `b85259a319712dd2c74fefabb4c9c45bf1ab2a34`.
 [Astra Lean](chapter18/formal23/README.md) `371e8b4` verified the

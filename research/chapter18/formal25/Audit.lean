@@ -1,0 +1,19 @@
+import WittCarryAtlas.Binomial.Lift25
+#print axioms WittCarryAtlas.Binomial.Lift25.quad
+#print axioms WittCarryAtlas.Binomial.Lift25.weight
+#print axioms WittCarryAtlas.Binomial.Lift25.Grid
+#print axioms WittCarryAtlas.Binomial.Lift25.ys
+#print axioms WittCarryAtlas.Binomial.Lift25.es
+#print axioms WittCarryAtlas.Binomial.Lift25.gs
+#print axioms WittCarryAtlas.Binomial.Lift25.next
+#print axioms WittCarryAtlas.Binomial.Lift25.first_change
+#print axioms WittCarryAtlas.Binomial.Lift25.invariant
+#print axioms WittCarryAtlas.Binomial.Lift25.law
+#print axioms WittCarryAtlas.Binomial.Lift25.early
+#print axioms WittCarryAtlas.Binomial.Lift25.parent
+#print axioms WittCarryAtlas.Binomial.Lift25.discrepancy
+#print axioms WittCarryAtlas.Binomial.Lift25.response
+#print axioms WittCarryAtlas.Binomial.Lift25.tangent_test
+#print axioms WittCarryAtlas.Binomial.Lift25.tangent_exists
+#print axioms WittCarryAtlas.Binomial.Lift25.later
+#print axioms WittCarryAtlas.Binomial.Lift25.width_three

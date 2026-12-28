@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift25](../research/chapter18/formal25/README.md)** verifies the quadratic substitution law for Y, E and g at degrees 405, 1215 and 729 under sparse support hypotheses. The tangent criterion preserves E through 1215. A formal example shows why additional coefficients matter.
+
 **[Lift24](../research/chapter18/formal24/README.md)** proves the variable-width kernel cutoff and the exact criterion for formal and linked parent differences to agree. The application to eleven-unit histories covers widths 1–81 and order-one substitutions. Which histories realize the exceptional term is checked separately.
 
 **[Lift23](../research/chapter18/formal23/README.md)** proves the eleven-unit parent formula and the first disagreement between the formal shift and linked cubing in the width-30 window. Degree 405 is exceptional. The kernel loses its last possible nonzero parent at r = 28. The enumeration of actual differences is external.

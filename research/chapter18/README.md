@@ -7,9 +7,28 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 25 · The record across all 512 seeds
+
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-25) · [Cycle 26 questions](ROADMAP.md#resume-here--cycle-26)
+
+At $8/7$ the [free-tail theorem](contact25/README.md) gives the exact
+maximum $J/d=1102/45927$ for ties among words consisting of nine
+units and $N\ge6$ further unit pairs. Across all starting words
+there are **12 maximizers for even N and 14 for odd N**. The
+[three starting lists](contact25/tails.txt) and a two-pair insertion
+rule generate every maximizer. This argument assumes the chapter's
+response windows and starts without leading zeros.
+
+| Question | Result |
+|---|---|
+| Can one history account for agreement? | [19 of 24 classes](lifts25/README.md) at width 81 allow it. Five require distinct histories. |
+| Does fixing E predict when a pure difference disappears? | [Two words](lifts25/README.md#two-losses-over-one-e) have the same E through 1295 and the same action at 405. They lose their pure witnesses at widths 81 and 73. |
+| What is formalized? | [Lift25](formal25/README.md) proves the quadratic substitution law at the first moving coefficient under sparse support assumptions. |
+| How much precision recovers the last digit? | [1999281046 inclusive](cost25/README.md) for the specified ties after arbitrary initial zeros and 37 units. |
+
 ## Cycle 24 · Which histories realize the exceptional term?
 
-[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-24) · [Cycle 25 questions](ROADMAP.md#resume-here--cycle-25)
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-24) · [Cycle 25 questions](ROADMAP.md#cycle-25--results)
 
 The [formal criterion](formal24/README.md) singles out differences
 supported only at degree 405 in the measured parent tail, with

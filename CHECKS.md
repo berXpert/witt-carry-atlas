@@ -10,6 +10,36 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 25
+
+Run from the root with Python 3.9+, assertions enabled, C++17,
+GMP, pkg-config and the [Lean setup](lean/README.md). Reuse the
+complete degree-814 rows if available. The Lean audit covers 18
+declarations. The census and contact proof are external.
+
+```bash
+set -eo pipefail
+dir=research/chapter18
+scratch=$(mktemp -d)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$scratch/ghost"
+(cd lean && lake build WittCarryAtlas.Binomial.Lift25 &&
+ lake env lean ../research/chapter18/formal25/Audit.lean)
+(cd "$dir/lifts25"
+ python3 -B check.py | diff -u expected.txt -
+ python3 -B verify.py)
+(cd "$dir/contact25"
+ python3 -B seeds.py "$scratch/ghost" | diff -u seeds.txt -
+ python3 -B tails.py "$scratch/ghost" | diff -u tails.txt -)
+(cd "$dir/contact24" && python3 -B check.py "$scratch/ghost" | diff -u expected.txt -)
+python3 -B "$dir/scale13/rows.py" "$scratch/rows"
+(cd "$dir/cost25"
+ python3 -B ../cost20/algebra.py
+ python3 -B minus.py > "$scratch/minus"
+ python3 -B descend.py "$scratch/minus" | diff -u descend.txt -
+ python3 -B filter.py > "$scratch/jobs"
+ python3 -B scan.py "$scratch/rows" "$scratch/jobs" | diff -u expected.txt -)
+```
+
 ### Cycle 24
 
 Run from the root with Python 3.9+, assertions enabled, C++17,
