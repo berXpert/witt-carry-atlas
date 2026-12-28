@@ -23,3 +23,13 @@ Base e6419552126ddee2522d81a361bdd2993674d310. Work in the K1 entrance.
    A conflicting output, fractional actual first hit, or changed
    negative polynomial refutes the proposed reduction. Minimize
    by future outputs. Compare seed readings allowed by Cartier.
+
+### Joint orbit refinement before parameter search
+
+The first fixed-parameter H test separated the depths at five units.
+Allow one common tangent substitution on projected E and H. Test
+all five-unit ties with 0 through 4 zeros and f=t through linear
+degree, free through degree 8 if visibility starts at relative
+offset 1 or later, extending as required by actual visibility.
+Seek a joint collision, first on 12112 and 12212. Check substitution
+on both original polynomials.
