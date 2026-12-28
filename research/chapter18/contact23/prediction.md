@@ -12,3 +12,13 @@ constant. Test all three entering trits and both first signs,
 direct ghost derivatives at the cut and after losses, and sparse
 silence through eight inserted pairs. Do not equate sparse silence
 with equality.
+
+## Additional test after the one-pair proof
+
+The reverse row has degree at most three while at most two steps
+fail to gain a common T. Test all reachable primitive states from
+either nonzero final trigger at x = −1 with this budget. I expect
+a finite graph with alternating cycles. Test whether the necessary
+seed equations permit any nonempty insertions at the other five
+pair boundaries inside or after the suffix. This test concerns
+necessary conditions alone.
