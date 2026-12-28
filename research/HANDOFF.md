@@ -6,6 +6,14 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 26 began at `845d5a44c4693904056ab528fea970b91a3f38d5`.
+[Astra Lean](chapter18/formal26/README.md) `a0ae47e` proved the first-change law.
+[Vela](chapter18/lifts26/README.md) `492551c` isolated degree 426.
+[Astra Researcher](chapter18/cost26/README.md) `6a8925d` settled 39 units.
+[Contact](chapter18/contact26/README.md) `9cfdcc2` covers arbitrary initial zeros.
+[Paper II](chapter18/synthetic2/README.md) began at `fb9d44e`.
+See the [cycle 27 questions](chapter18/ROADMAP.md#resume-here--cycle-27).
+
 Cycle 25 began at `0aec704783e6d29f52bb326d5c75494f7816f732`.
 [Astra Lean](chapter18/formal25/README.md) `c9cbe0b` proved the quadratic
 law and independently checked the free-tail proof's reverse counts,
@@ -15,7 +23,7 @@ parity. [Vela](chapter18/lifts25/README.md) `1267af7` separated the 19
 single-history and five distinct-history classes and supplied witnesses.
 [Astra Researcher](chapter18/cost25/README.md) `35b4ec6` established
 the 37-unit endpoint. See [replay](../CHECKS.md#cycle-25) and
-[cycle 26 questions](chapter18/ROADMAP.md#resume-here--cycle-26).
+[cycle 26 questions](chapter18/ROADMAP.md#cycle-26--results).
 
 Cycle 24 began at `8c392b1bffd18d3e6e27932eeeead99c994b7263`.
 [Astra Lean](chapter18/formal24/README.md) `faed7c2` proved the variable-width

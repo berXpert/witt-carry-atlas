@@ -73,7 +73,44 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 26
+## Resume here · Cycle 27
+
+Start from fetched main. Freeze predictions before extending finite tests.
+Keep the fixed word, its joint orbit and the entire observation fiber separate.
+
+1. **Vela · Paper II.** Classify the projected parent points and their
+   stabilizer orbits in the five classes requiring distinct histories.
+   Can a sparse set of parent coefficients distinguish the different
+   histories after transport to a common child? Test whether the
+   degree-426 predictor survives when the pivot hypotheses fail.
+2. **Astra Researcher · Visibility.** Test the candidate 17993529382
+   at 41 units. Determine which of the 96 exceptional histories
+   recur and whether a uniform midpoint bound can replace a new
+   census. Include opposite-digit controls and record any precision gap.
+3. **Vela · Contact.** Explain why the first zero removes four even
+   winners and two odd winners. Identify the earliest changed
+   projection coefficient and test whether a smaller state proves
+   equality of the positive-zero lists. Keep the derivative and
+   projection precision requirements separate.
+4. **Astra Lean · Comparison.** Formalize the kernel and image of
+   the Paper II residual at arbitrary positive truncation. Check
+   compatibility with forgetting slots before adding substitution.
+   Keep word realizability outside the formal linear statement.
+
+## Cycle 26 · Results
+
+Base `845d5a44c4693904056ab528fea970b91a3f38d5`.
+[Paper II](synthetic2/README.md) opens with the transport residual
+and an orbit criterion for single-history agreement.
+[Joint substitutions](lifts26/README.md) distinguish the 72 and 80
+cutoffs by degree 426 in two child orbits. [Lift26](formal26/README.md)
+proves the general first-change law including tied minima.
+[Visibility](cost26/README.md) reaches 5997843130 at 39 units.
+[Contact](contact26/README.md) extends the free-tail theorem to
+arbitrary initial zeros. Positive zero counts preserve the maximum
+and give 8 even and 12 odd winners per count.
+
+### Original questions
 
 Freeze predictions before extending a census. Record the word domain,
 precision and parameter action. Distinguish a fixed history, a fixed

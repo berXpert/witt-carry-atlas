@@ -118,3 +118,25 @@ Run `python3 -B check.py` here for the linear calculation and the
 24 displayed witness differences. The arithmetic counts use the linked
 research replays. This draft gives no global realization theorem or
 Lean verification of those counts.
+
+### 5. A predictor before the first conflict
+
+For a step $t+c t^{h+1}$ a monomial of positive degree i first
+contributes a possible change at $i+h k_i$, where $k_i$ is the
+largest power of three dividing i. At the minimum, sum the original
+coefficients weighted by $i/k_i$ and multiply by c.
+[Lift26](../formal26/README.md) proves this rule, including
+cancellation. Two required changes must use the same c, so when
+both weights are units the two quotients must agree. Subsequent
+coefficients still need testing.
+
+In the [cycle 26 calculation](../lifts26/README.md) the pivots
+are $1212+3h$ and $404+h$ for steps 2 through 27 under the given
+support conditions. At step 25 the shorter-lived example in §4
+requires 0 from E at 1287 and 2 from Y at 429 on its best branch.
+These slots enter together at width 73. Its partner survives until
+E fails at 1295. Yet their parents already differ at 426.
+Across both relevant child orbits, a parent prefix through 426
+at a common representative determines the cutoff, and 425 fails.
+This last statement rests on enumeration of incoming jets.
+The first-change law alone gives no such prediction.

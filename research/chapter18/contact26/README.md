@@ -68,7 +68,7 @@ $$
  a=Hb_H-P^3p-rP^4p\pmod{t^{538}},\qquad
  b=rH^3 b_H\pmod{t^{1024}}.
 $$
-The response errors at $6m,8m$ remain beyond the respective
+The [derivative errors](../cost19/README.md#the-inherited-comparisons) at $6m,8m$ remain beyond the respective
 cutoffs after division. Only $b/a$ enters K, so $t^{486}\mid b$
 makes 538 coefficients of a sufficient. This needs at most degree
 $243+34+537=814$ of P,Q. At h = 729 the test requires an offset

@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 26 · Predicting a loss of agreement
+
+[Paper II opening draft](synthetic2/README.md) · [Replay](../../CHECKS.md#cycle-26) · [Cycle 27 questions](ROADMAP.md#resume-here--cycle-27)
+
+Two histories can agree on the child and on the first variable
+parent coefficient, yet allow different changes of parameter.
+In [20 ambiguous groups](lifts26/README.md) the parent prefix
+through 426 predicts which cutoff occurs. The conflict itself
+comes at 429. [Lift26](formal26/README.md) proves how to compute
+the first possible change, including cancellation among terms.
+
+At [39 units](cost26/README.md) the sharp inclusive visibility
+endpoint is 5997843130 for the specified ties. At [8/7](contact26/README.md)
+the first leading zero changes the numbers of maximizing unit
+strings from 12 and 14 to 8 and 12 for even and odd N respectively.
+The bound remains 1102/45927 for every fixed zero count and N ≥ 6.
+
 ## Cycle 25 · The record across all 512 seeds
 
-[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-25) · [Cycle 26 questions](ROADMAP.md#resume-here--cycle-26)
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-25) · [Cycle 26 questions](ROADMAP.md#cycle-26--results)
 
 At $8/7$ the [free-tail theorem](contact25/README.md) gives the exact
 maximum $J/d=1102/45927$ for ties among words consisting of nine

@@ -4,10 +4,16 @@
 
 ## Chapter 18
 
+[Cycle 26](chapter18/README.md) opens [Paper II](chapter18/synthetic2/README.md),
+separates prediction at 426 from failure at 429, establishes the
+39-unit endpoint and extends the contact record to initial zeros.
+[Cycle 27](chapter18/ROADMAP.md#resume-here--cycle-27) asks which histories
+realize each projected parent and why the first zero changes the counts.
+
 [Cycle 25](chapter18/README.md) proves the record and parity counts
 for unprefixed nine-unit seeds with six or more further pairs.
 It also separates parameter freedom from distinct histories and
-establishes the 37-unit endpoint. [Cycle 26](chapter18/ROADMAP.md#resume-here--cycle-26)
+establishes the 37-unit endpoint. [Cycle 26](chapter18/ROADMAP.md#cycle-26--results)
 tests leading zeros in the contact proof, higher substitution
 coefficients and another visibility step.
 
