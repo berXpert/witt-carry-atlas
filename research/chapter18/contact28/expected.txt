@@ -1,0 +1,35 @@
+unlabelled 13 [(18, 26, 27, 28, 30, 31, 33), (18, 26, 28, 29, 30, 31, 33), (24, 26, 27, 28, 30, 31, 33), (24, 26, 27, 29, 30, 31, 33), (24, 26, 28, 29, 30, 31, 33), (24, 27, 29, 30, 31, 32, 33), (24, 28, 29, 30, 31, 32, 33)]
+sign, length, paths, zero first 1 6 32 16
+sign, length, paths, zero first 1 7 64 16
+sign, length, paths, zero first 1 8 64 16
+sign, length, paths, zero first 1 9 64 16
+sign, length, paths, zero first 1 10 64 16
+sign, length, paths, zero first 2 6 32 16
+sign, length, paths, zero first 2 7 64 16
+sign, length, paths, zero first 2 8 64 16
+sign, length, paths, zero first 2 9 64 16
+sign, length, paths, zero first 2 10 64 16
+(6, False, 0, 0, False) 1540
+(6, False, 0, 1, False) 371
+(6, False, 1, 1, False) 679
+(6, False, 1, 1, True) 2 ('121122211122111121222', [(27, 2), (52, 0), (52, 0), (52, 0), (52, 0), (52, 0)])
+(6, True, 0, 0, False) 192
+(6, True, 0, 1, False) 16
+(6, True, 1, 1, False) 16
+(7, False, 0, 0, False) 1026
+(7, False, 0, 0, True) 2 ('21121112211122111121222', [(52, 0), (52, 0), (52, 0), (52, 0), (52, 0), (52, 0)])
+(7, False, 0, 1, False) 381
+(7, False, 1, 1, False) 627
+(7, False, 1, 1, True) 12 ('11111112211112111121222', [(52, 0), (27, 2), (27, 2), (27, 2), (27, 2), (27, 2)])
+(7, True, 0, 0, False) 464
+(7, True, 0, 1, False) 88
+(7, True, 1, 1, False) 88
+(8, False, 0, 0, False) 1156
+(8, False, 0, 0, True) 4 ('1211122112211112111121222', [(52, 0), (52, 0), (52, 0), (52, 0), (52, 0), (52, 0)])
+(8, False, 0, 1, False) 325
+(8, False, 1, 1, False) 562
+(8, False, 1, 1, True) 1 ('2122111221122211221212111', [(52, 0), (27, 2), (27, 2), (27, 2), (27, 2), (27, 2)])
+(8, True, 0, 0, False) 496
+(8, True, 0, 1, False) 72
+(8, True, 1, 1, False) 72
+known units [('A28', 'B57'), ('A29', 'A30'), ('A30', 'B51'), ('A33', 'B51'), ('A33', 'B53'), ('A33', 'B57'), ('A36', 'B62'), ('B48', 'B51'), ('B48', 'B57'), ('B48', 'B62'), ('B51', 'B52'), ('B52', 'B62')]
