@@ -4,7 +4,7 @@
 
 Chapter 18 · Cycle 20 · Base `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`
 
-[Chapter](../README.md) · [Original local model](../cohomology/README.md) · [Lean quotient](../formal20/README.md) · [Checks](check.py) · [Research agenda](../ROADMAP.md)
+[Chapter](../README.md) · [Original local model](../cohomology/README.md) · [Lean quotient](../formal20/README.md) · [Checks](check.py) · [Research agenda](../ROADMAP.md) · [Paper II](../synthetic2/README.md)
 
 **What information about an arithmetic word survives when we forget its
 parameter and part of its response?** For ternary Witt carries we use

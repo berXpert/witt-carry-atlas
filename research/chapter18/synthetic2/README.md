@@ -1,0 +1,142 @@
+# Synthetic Cohomology of Witt Carries II
+
+## Arithmetic realizability and parameter geometry
+
+Opening draft · Chapter 18 · Cycle 26 · base `845d5a44c4693904056ab528fea970b91a3f38d5`
+
+[Paper I](../synthetic/README.md) answers a linear question. When can a
+partial observation lift through the carry equation? Here we ask when
+two such lifts can come from the same arithmetic history. We first
+compare the linear transport with appending two digits. We then separate
+the freedom of a parameter from the choice of a word. Both sources of
+freedom occur even when the two transports agree exactly.
+
+### 1. The realization problem
+
+Work over the ternary field. Take any number of initial zeros and
+eleven units giving a tie, with first two responses A,B of orders
+486,972. Write s for the leading coefficient of B, $g=s(A+B)$,
+$u=g_{486}$ and $E=sB-A^2$. Let Y be the first response before
+the last digit. At width $1\le w\le81$ put $q=\lceil w/3\rceil$.
+Fix s and the following observations, including both endpoints.
+
+| Scale | g through | E through | Y through | Free parent slots |
+|---|---:|---:|---:|---|
+| 243 | 728 | $1214+w$ | 404 | 405 to $404+q$ |
+| 729 after appending $(-s,-s)$ | 2186 | $3644+w$ | 1214 | 1215 to $1214+q$ |
+
+Keep cube terms in E. This is the $r=0$ window of Paper I. Over a
+consistent source observation the formal lifts form a torsor for
+$V=\mathbf F_3[t]/t^q$, by adding $t^{405}D$ to Y for $D\in V$.
+For arithmetic lifts take the union over words of their joint jets,
+then intersect with the observation. For the saturated version first
+allow a common invertible substitution on all series of each word.
+Restricting its linear term to one gives the tangent version.
+
+The order of these operations matters. At width 30 the [eight largest
+raw fibers](../fibers12/README.md) each have 8 raw and 729 saturated
+parents against 59049 formal lifts. Even a saturated set can fail to
+be affine. Over $s=1,g=t^{486},E=t^{1217}$ the [two parents](../fibers13/README.md)
+are $t^{324}+c t^{405}-t^{407}$ modulo $t^{415}$ for $c=0,-1$.
+A nonempty affine space over this field has cardinality a power of three.
+
+### 2. The difference between transports
+
+**Proposition.** For a pair of matching parameterized histories with
+parent difference D in offset coordinates, actual minus formal
+transport is the natural linear endomorphism
+$$
+ R_u(D)=uD-D^3.
+$$
+For $u=-1$ it is invertible. For $u=1$ its kernel is the constant
+line and its image is $tV$. In the latter case there is an exact sequence
+$$
+ 0\to\mathbf F_3\to V\xrightarrow{R_1}V
+ \xrightarrow{[t^0]}\mathbf F_3\to0 .
+$$
+
+Indeed the [linked response identities](../lifts24/README.md)
+give matching target observations and $Y'=-sE-Y^3$ modulo
+$t^{1242}$. The measured E suffices since $w\ge q$. Subtracting
+gives $-D^3$ after removing $t^{1215}$. The [formal map](../lifts21/README.md)
+gives $-uD$. For a prescribed residual the constant equation has
+multiplier $u-1$. At positive i the equation has multiplier u on
+$D_i$ and subtracts only $D_{i/3}$ when three divides i. This solves
+all higher equations successively.
+
+For a substitution f with linear term $\epsilon$, both offset
+actions are $D\mapsto\epsilon D(f)$ because 405 and 1215 are odd
+multiples of 81 and $q\le27$. Cubing commutes with this action.
+All maps also commute with decreasing q. The end terms carry the sign
+action. This proves naturality on differences. A zero residual tests
+agreement of transports on an existing pair. It supplies no word.
+
+### 3. When does agreement require two histories?
+
+Suppose $u=1$. Project the parent fiber by forgetting 405 alone.
+A nonzero agreement is exactly a pair of distinct points over one
+projected point. Fix such a projected point and a history realizing
+it in some parameter. Let H stabilize the observation and K also
+stabilize the projected parent. The low g and early Y are fixed
+by the [support bounds](../lifts24/README.md). The omitted line is
+invariant by the calculation above.
+
+**Orbit criterion.** The attainable values of $z=Y_{405}$ from that
+history over the fixed projection form one K-orbit. A single history
+suffices precisely when some such orbit has more than one element.
+If every orbit is a singleton, distinct histories are necessary and
+sufficient provided their singleton values differ.
+
+To prove this, divide any second change of parameter by the first.
+The relative change fixes the observation and the projection, hence
+belongs to K. Conversely every member of K gives another representative.
+On the affine line the action has slope $\epsilon$ and translation
+given by the displacement of the zero representative. Thus the orbit
+has size 1, 2 or 3. In the tangent case a nontrivial translation
+already generates the whole line. The proof works separately over
+each projection, even when the union of parents is non-affine.
+
+### 4. Evidence and the next question
+
+At width 81 the [full substitution census](../lifts24/README.md)
+has 93 child classes with variation at 405, 49 with a pure difference
+and 24 with nonzero agreement. Of the 24, [19 admit one history](../lifts25/README.md)
+and five require distinct histories. For instance the words
+`21122112211` and `021122112211` give tails beginning 202 and 002
+with all remaining slots zero in the listed parameters. The necessity
+claim uses the exhaustive stabilizer calculation. Exhibiting two words
+alone proves only existence.
+
+How early can the loss of a K-orbit be predicted? For
+`12121211111` and `12121211211` the H action permits variation
+through width 80 in both cases, while K permits it through 80 and
+72 respectively. This motivates solving the two substitution equations
+with shared coefficients. A general description of the projected
+points attained by words remains open.
+
+Run `python3 -B check.py` here for the linear calculation and the
+24 displayed witness differences. The arithmetic counts use the linked
+research replays. This draft gives no global realization theorem or
+Lean verification of those counts.
+
+### 5. A predictor before the first conflict
+
+For a step $t+c t^{h+1}$ a monomial of positive degree i first
+contributes a possible change at $i+h k_i$, where $k_i$ is the
+largest power of three dividing i. At the minimum, sum the original
+coefficients weighted by $i/k_i$ and multiply by c.
+[Lift26](../formal26/README.md) proves this rule, including
+cancellation. Two required changes must use the same c, so when
+both weights are units the two quotients must agree. Subsequent
+coefficients still need testing.
+
+In the [cycle 26 calculation](../lifts26/README.md) the pivots
+are $1212+3h$ and $404+h$ for steps 2 through 27 under the given
+support conditions. At step 25 the shorter-lived example in §4
+requires 0 from E at 1287 and 2 from Y at 429 on its best branch.
+These slots enter together at width 73. Its partner survives until
+E fails at 1295. Yet their parents already differ at 426.
+Across both relevant child orbits, a parent prefix through 426
+at a common representative determines the cutoff, and 425 fails.
+This last statement rests on enumeration of incoming jets.
+The first-change law alone gives no such prediction.

@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.125 · ✅ [Lift26](chapter18/formal26/README.md) proves the weighted first change for ternary polynomials, cancellation and joint first coefficient compatibility.
+- C18.126 · 🟢 [Purity](chapter18/lifts26/README.md) has sharp prefix endpoint 426 in the two specified child orbits. The common coefficient test requires the stated support hypotheses.
+- C18.127 · 🟢 [Thirteenth endpoint](chapter18/cost26/README.md) 5997843130 is sharp given the leading sign and filtered class at the stated 39-unit ties with arbitrary initial zeros.
+- C18.128 · 🟢 [Free tails](chapter18/contact26/README.md) under the response windows have maximum 1102/45927 for each positive initial zero count, nine units and N ≥ 6 further pairs in the prescribed transfer. The even and odd counts are 8 and 12.
+- C18.129 · 🟢 [Paper II](chapter18/synthetic2/README.md) identifies the transport residual kernel and image and characterizes single-history agreement by stabilizer orbits for r = 0 and widths 1 through 81.
+
 - C18.121 · ✅ [Lift25](chapter18/formal25/README.md) proves early invariance and the substitution law at the three specified degrees under sparse support. Its tangent test covers E through 1215.
 - C18.122 · 🟢 [Linked witnesses](chapter18/lifts25/README.md) at width 81 and r = 0 require distinct histories in five of the 24 agreeing classes. Identical E jets and action at 405 can give different purity cutoffs.
 - C18.123 · 🟢 [Twelfth endpoint](chapter18/cost25/README.md) 1999281046 is sharp at the specified ties after arbitrary initial zeros and 37 units given the second sign and filtered class.

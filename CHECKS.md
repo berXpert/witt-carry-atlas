@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 26
+
+Use the [39-unit replay](research/chapter18/cost26/README.md#limits-and-replay)
+and [leading-zero replay](research/chapter18/contact26/README.md#replay).
+They can share one directory of degree-814 rows. The second replay
+also checks one initial zero with integer ghosts.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift26 &&
+ lake env lean ../research/chapter18/formal26/Audit.lean)
+(cd research/chapter18/lifts26 && python3 -B check.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B check.py)
+~~~
+
 ### Cycle 25
 
 Run from the root with Python 3.9+, assertions enabled, C++17,
