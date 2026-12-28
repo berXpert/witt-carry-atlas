@@ -22,3 +22,11 @@ a finite graph with alternating cycles. Test whether the necessary
 seed equations permit any nonempty insertions at the other five
 pair boundaries inside or after the suffix. This test concerns
 necessary conditions alone.
+
+## Removing the remaining suffix constraints
+
+After the cut test excluded every nonempty later insertion under
+the two-loss budget, test the stronger claim that fixing just 11
+as the first pair prevents acceptance at any length above six
+pairs. Iterate sets of states until repetition. If the claim fails,
+record the surviving lengths and do not infer actual contact.
