@@ -1,0 +1,8 @@
+211112122 B9[491] 0
+211122122 B9[491] 1
+1068 R[653] 1
+1132 R[653] 0
+1068 X through 3131 last 1
+1068 Y through 3417 last 2
+1132 X through 3131 last 1
+1132 Y through 3417 last 2
