@@ -1,0 +1,37 @@
+import WittCarryAtlas.Binomial.Interpolate36
+
+#print axioms WittCarryAtlas.Binomial.Interpolate36.cut
+#print axioms WittCarryAtlas.Binomial.Interpolate36.Jet
+#print axioms WittCarryAtlas.Binomial.Interpolate36.Joint
+#print axioms WittCarryAtlas.Binomial.Interpolate36.slot
+#print axioms WittCarryAtlas.Binomial.Interpolate36.readBoth
+#print axioms WittCarryAtlas.Binomial.Interpolate36.T
+#print axioms WittCarryAtlas.Binomial.Interpolate36.nil
+#print axioms WittCarryAtlas.Binomial.Interpolate36.reciprocal
+#print axioms WittCarryAtlas.Binomial.Interpolate36.projector
+#print axioms WittCarryAtlas.Binomial.Interpolate36.generates
+#print axioms WittCarryAtlas.Binomial.Interpolate36.finiteJet
+#print axioms WittCarryAtlas.Binomial.Interpolate36.powers
+#print axioms WittCarryAtlas.Binomial.Interpolate36.powers_dim
+#print axioms WittCarryAtlas.Binomial.Interpolate36.interpolation
+#print axioms WittCarryAtlas.Binomial.Interpolate36.L
+#print axioms WittCarryAtlas.Binomial.Interpolate36.triple
+#print axioms WittCarryAtlas.Binomial.Interpolate36.H
+#print axioms WittCarryAtlas.Binomial.Interpolate36.J
+#print axioms WittCarryAtlas.Binomial.Interpolate36.mix
+#print axioms WittCarryAtlas.Binomial.Interpolate36.swapped
+#print axioms WittCarryAtlas.Binomial.Interpolate36.read_triple
+#print axioms WittCarryAtlas.Binomial.Interpolate36.triple_H
+#print axioms WittCarryAtlas.Binomial.Interpolate36.triple_J
+#print axioms WittCarryAtlas.Binomial.Interpolate36.triple_mix
+#print axioms WittCarryAtlas.Binomial.Interpolate36.affine
+#print axioms WittCarryAtlas.Binomial.Interpolate36.affine_triple
+#print axioms WittCarryAtlas.Binomial.Interpolate36.copy
+#print axioms WittCarryAtlas.Binomial.Interpolate36.height
+#print axioms WittCarryAtlas.Binomial.Interpolate36.height_formula
+#print axioms WittCarryAtlas.Binomial.Interpolate36.block
+#print axioms WittCarryAtlas.Binomial.Interpolate36.weight
+#print axioms WittCarryAtlas.Binomial.Interpolate36.value
+#print axioms WittCarryAtlas.Binomial.Interpolate36.value_sum
+#print axioms WittCarryAtlas.Binomial.Interpolate36.variation
+#print axioms WittCarryAtlas.Binomial.Interpolate36.choices
