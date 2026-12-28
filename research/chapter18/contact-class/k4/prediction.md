@@ -48,3 +48,12 @@ of the five-unit A response through 33, with and without the
 zero bit. Check whether A_1 (first sparse slot) restores sufficiency
 with the bit. Compare promised eligibility and recognition on the
 obstructing pair by giving an actual common suffix if possible.
+
+## Quantitative refinement
+
+For separating two distinct ratios at width m, predict linear
+worst-case suffix length. Compute the directed return radius to the
+constant seed at width three from every full sparse list for each
+sign. Follow with the cost34 construction. Test all transitions
+and reject if any state cannot return. For a lower bound count
+prefix cylinders covered by each possible distinguishing suffix.
