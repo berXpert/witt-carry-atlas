@@ -1,0 +1,11 @@
+9 1 heads 50 residual 0
+9 -1 heads 50 residual 0
+27 1 heads 505 residual 0
+27 -1 heads 505 residual 1
+verify survivor with seven.py [('1221121', '1221122')]
+81 1 heads 7883 residual 800
+after shift 864 200
+after shift 882 0
+81 -1 heads 8178 residual 800
+after shift 864 200
+after shift 882 0
