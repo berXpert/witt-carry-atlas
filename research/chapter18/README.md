@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 36 · What survives beyond the midpoint?
+
+[Paper II §§22–24](synthetic2/README.md#22-exact-survival-of-the-midpoint) · [Replay](../../CHECKS.md#cycle-36) · [Cycle 37](ROADMAP.md#resume-here--cycle-37)
+
+The [first offset](mid36/README.md) can distinguish histories
+even with every sparse slot and both midpoints fixed. Under random
+sampling the midpoint survives at an asymptotic rate of about
+0.855688 per further pair. Conditional on survival, the positive
+slots approach uniformity while the second constant remains biased.
+
+[Returning ties](contact36/README.md) after the specified zero
+admit the transfer at every even unit count from six when the
+second constant is nonzero. [Visibility](cost36/README.md) is
+sharp at 39351848749690 for the separate 55-unit family.
+[Lean](formal36/README.md) checks the midpoint interpolation algebra.
+
 ## Cycle 35 · Which attainable values are typical?
 
-[Paper II §§19–21](synthetic2/README.md#19-the-full-recognition-tradeoff) · [Replay](../../CHECKS.md#cycle-35) · [Cycle 36](ROADMAP.md#resume-here--cycle-36)
+[Paper II §§19–21](synthetic2/README.md#19-the-full-recognition-tradeoff) · [Replay](../../CHECKS.md#cycle-35) · [Cycle 36](ROADMAP.md#cycle-36--results)
 
 [All nine midpoint pairs](mid35/README.md) occur over every
 sparse target for sufficiently long words. With uniform pair

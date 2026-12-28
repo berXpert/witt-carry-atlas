@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–35 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–36 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1325,3 +1325,206 @@ Divide the absorption bound by the lower bound $(1-o(1))/D$ on
 the probability of that target. This separates existence of a word
 from its frequency, including inside the same sparse fiber.
 No statement about later offsets follows.
+
+### 22. Exact survival of the midpoint
+
+Cycle 36 · base `b14612eed364c772da6818fade787834ab8d18c2` ·
+[Forecasts](survival-forecast.md)
+
+Fix a first unit $-\ell$ after any initial zeros. Append n independent
+uniform unit pairs. For $n\ge2$ call a word surviving if the exact
+midpoint $(u,v)$ of §21 is nonzero. Survival probability is
+asymptotic to $c_\ell(\rho/4)^{n-2}$ with $c_\ell>0$ and
+$$
+ 3.422753679\le\rho\le3.422753680 .
+$$
+Thus the limiting fraction of survivors retained after one more
+pair is about 0.85568842. The following finite rule is exact
+even for short words.
+
+Record $z=\ell Y_0$ and the direction $[u:v]$, ordered by
+$z=0,1,2$ and within each z by $(1,0),(0,1),(1,1),(2,1)$.
+Rename the two incoming digits by multiplying both by $\ell$.
+For each of the four choices p,q use
+$$
+ z'=z-p,\qquad v'=v+pu,\qquad u'=(1+p)u+qz'v'.
+$$
+Discard zero outputs. Count each other output at its direction.
+This defines a twelve by twelve integer matrix T with input rows.
+The [printed rows](survival.txt) include multiplicities. This is
+the homogeneous transition from [five units onward](../mid35/README.md#midpoint-propagation-and-a-seed-exception).
+Use the exceptional seed rule of §21 before starting it.
+
+The five-unit counts for $\ell=1,2$ respectively are
+$$
+ a_1=(0,0,4,0,0,2,0,2,0,4,0,4),\qquad
+ a_2=(0,0,0,4,0,2,0,2,2,3,1,2).
+$$
+Both have total 16. Since zero is absorbing from here, the
+probability at n pairs is exactly $4^{-n}a_\ell T^{n-2}\mathbf1$.
+For example at three pairs the two counts are 56 and 62 out of 64.
+
+**Conditioning changes the second constant.** The smallest entry
+of $T^7$ is 48. By the Perron theorem the dominant root is simple
+and strictly dominant in modulus. Write b for the positive left
+eigenvector of mass one and r for the positive right eigenvector
+with $br=1$. Then $c_\ell=a_\ell r/16$ and the limiting conditional
+law is b. Its marginal on z is as follows.
+
+| z | Lower bound | Upper bound |
+|---|---:|---:|
+| 0 | 0.318158726 | 0.318158727 |
+| 1 | 0.348239551 | 0.348239552 |
+| 2 | 0.333601721 | 0.333601722 |
+
+For certification, b is a convex combination of the normalized
+rows of $T^{100}$. Bound both the three marginal masses and
+$bT\mathbf1$ on those rows by integer division. The
+[replay](survival.py) also compares the projective counts with
+direct digit iteration through seven pairs at both signs.
+Run `python3 -B survival.py | diff -u survival.txt -` here with
+pipe failure propagation.
+
+### 23. What survives of sparse uniformity?
+
+For fixed m, or $m=o(n^{1/3})$, conditional on survival at n,
+the joint distribution of the projective state and the $2m$
+positive sparse slots converges in total variation to
+$$
+ b\otimes \operatorname{Unif}(\mathbf F_3^{2m}).
+$$
+In particular the positive slots retain their uniform limit.
+The second constant does not. The limiting distance between
+the conditional and unconditional **sparse** laws is
+$1/3-b(z=0)$, about 0.015175. This comparison forgets the
+midpoint direction itself.
+
+**Stationary comparison.** Work with $m\ge4$, projecting down
+for smaller widths. Give each surviving labeled transition
+$i\to j$ probability $r_j/(\rho r_i)$. This defines a Markov
+operator P on the projective state and the positive slots.
+Each letter bijects its starting sparse fiber with its ending
+fiber by the inverse pair formulas. Hence the product of
+$\pi_i=b_i r_i$ and uniform positive slots is stationary.
+Write $\mu$ for that product. All nonzero labeled probabilities
+are bounded below by a constant independent of m.
+
+**One family of controls.** There is a distribution on words of
+length $B=30m-46$ taking every start in a fixed positive-mass
+set S to law $\mu$. Every word used survives on S. Take S to
+fix the projective state and the sparse slots through four of
+the word beginning with the given first digit and four units 1.
+It has mass $\pi_i/3^8$ for its state i. By [finite enumeration](lift.py)
+all $12\cdot3^8$ projective and low states are reached from
+there in exactly 15 pairs. Longer lengths follow by undoing a
+fixed padding of pairs with normalized p equal to one, invertible
+on both components. Run `python3 -B lift.py | diff -u lift.txt -`
+with pipe failure propagation. The [counts](lift.txt) use only
+transitions that avoid zero.
+
+Use the [two interpolating blocks](../mid35/README.md#exact-length-realization)
+with this 15-pair table in place of the 16-pair prefix. Their
+lengths plus the middle triple, suffix and prefix total at most
+$30m-81+3+17+15=B$. Pad the prefix to obtain equality.
+Here are details ensuring that the random controls work for
+every high input over S.
+
+1. Draw the final projective state with law $\pi$. Undo the
+   final zero to two pairs that set the second constant. In
+   the resulting zero fiber draw $X_1,\ldots,X_3,Y_1,\ldots,Y_4$
+   uniformly. Undo the terminal copies of C chosen as in the
+   construction to make $Y_1=\ell$ and the second midpoint
+   component nonzero. These choices use only the sampled data.
+   C and its inverse preserve differences in $(x^4)\times(x^5)$.
+2. Complete higher slots by zero for the default backward
+   calculation. Reach the required low prefix with midpoint
+   direction $[0:1]$. Work with representative $(0,1)$ there.
+   The blocks and C are invertible at one. Require the second
+   component just after the middle C to be one. The fixed diagonal
+   of the last block now sets a nonzero scale for the desired
+   final direction before the suffix.
+3. Choose the first block's controls uniformly subject to that
+   single evaluation at one. The [interpolation identity](../mid35/README.md#interpolation-with-one-extra-height)
+   bijects the remaining $m-4$ trits onto the first slots four
+   through $m-1$, hence via the middle C onto the second slots
+   five through m. Choose the second block uniformly subject to
+   its required first midpoint value. Its $m-3$ free trits set
+   the first slots four through m bijectively for each preceding
+   outcome. The midpoint conditions involve no high sparse slots.
+   This yields uniform completions for every fixed starting point
+   in S. Applying the reserved suffix gives the claim.
+
+**Contraction.** Put $L(f)=\|f\|_\mu^2-\|Pf\|_\mu^2$. Stationarity
+identifies L with the average conditional variance over one
+transition. Along any one prescribed surviving letter from a
+given base state the uniform fiber mean square of
+$f(\text{next})-Pf(\text{current})$ is at most $C L(f)$.
+Here C is the reciprocal of the minimum stationary mass of a
+labeled base edge. Along a fixed control path the image of the
+uniform law on S has density at most $3^8$ relative to its
+current uniform fiber, by bijectivity. Telescope from $P^B f$
+at the start to f at the end using $P^{B-j}f$ at step j.
+Cauchy–Schwarz bounds the mean squared difference by
+$$
+ 3^8 C B \sum_{j=0}^{B-1}L(P^j f)
+ =3^8 C B(\|f\|_\mu^2-\|P^B f\|_\mu^2).
+$$
+Averaging over the controls bounds the same expression below
+by $\operatorname{Var}_\mu f$. Thus the argument of §18 gives
+total variation error $O(3^m\exp(-c n/m^2))$ from a point start
+for some absolute $c>0$, with a fixed two-pair seed allowance.
+
+Finally, from a fixed seed the uniform surviving path law is the
+P law reweighted at the endpoint by $1/r_j$ and normalized.
+This follows by telescoping the transition probabilities. The
+weights are bounded above and away from zero uniformly in m.
+They change the limiting base law from $\pi$ to b and leave
+each uniform fiber unchanged. Mixtures over surviving seeds
+have the same limit. This proves the assertion. The cubic mixing
+upper bound in the width remains open to improvement.
+
+### 24. The first positive offset dies faster
+
+The [simultaneous construction](../mid36/README.md) adds two
+trits to the target, the coefficients of A at $3M+1$ for no
+initial zero and for any positive count. Write their vector as
+$\alpha$. The second response at $5M+1$ is always zero from
+five units on. Even complete knowledge of the sparse slots and
+both midpoint values can leave $\alpha$ ambiguous. For example
+`22112` and `22212` give $(1,2)$ and $(2,0)$ for this vector.
+
+Under uniform pair sampling, the survival events of the midpoint
+and the offset are asymptotically rare **even relative to one
+another**. Given either event, the conditional probability of
+the other tends to zero exponentially.
+
+To see this, fix a five-unit seed with $\alpha\ne0$. By the
+[offset recurrence](../mid36/README.md#controls-and-recurrence)
+both components are multiplied by $p(1+qz')$ in the normalized
+notation of §22. This factor is nonzero for both q if $z'=0$,
+and just one q otherwise. The count matrix on z is therefore
+$$
+ L=\begin{pmatrix}0&1&1\\2&0&1\\2&1&0\end{pmatrix}.
+$$
+The exact probability after k further pairs is
+$4^{-k}(L^k\mathbf1)_z$. The positive eigenvalue is
+$\lambda=(1+\sqrt{17})/2<\rho$, as seen on vectors constant
+on the last two states. The two signs both have nonzero seeds
+by the four examples in the construction. Averaging over seeds,
+offset survival has order $(\lambda/4)^k$. Dividing by the
+midpoint survival probability proves the first direction.
+
+For the converse, from every z there is a three-pair path that
+preserves the offset and kills the midpoint regardless of its
+direction. Use the three choices $p=-1$ and take $qz'=1$
+whenever possible. The first nonzero updated constant occurs
+on step one or two, so that step equalizes the two midpoint
+components. The next step kills both. Since $L^3$ is strictly
+positive, the ratio of the smallest to the largest component
+of $L^j\mathbf1$ has a positive lower bound independent of j.
+Given survival of the offset for the whole remaining horizon,
+the probability of that three-step path is at least this bound
+divided by 64 whenever three or more steps remain. Iterating on
+disjoint triples proves the other direction. This argument does
+not assert independence of the two events or determine their
+joint decay exponent.

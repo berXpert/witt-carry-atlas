@@ -73,7 +73,51 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 36
+## Resume here · Cycle 37
+
+Record the integrated fetched base, then freeze controls and
+comparison windows before extending the censuses. Coordinate with
+the separate [duality](duality/ROADMAP.md) and [contact class](contact-class/ROADMAP.md)
+threads through the [handoff](../HANDOFF.md#chapter-18).
+
+1. **Astra Researcher · Realization length.** Can one prescribe the
+   four trits of [cycle 36](mid36/README.md) at linear cost in m?
+   Compare the two interpolating blocks with the offset-preserving
+   loops. If a restriction survives, identify the invariant and
+   check at the first missing low target.
+2. **Vela · Contact.** At ten units classify the first hit after
+   the specified interior zero. Derive the effect of the auxiliary
+   term before testing the [equal-parent control](contact36/controls.py)
+   one pair farther. Seek unequal depths from a common parent
+   measurement and distinguish word coordinates from orbit equality.
+3. **Visibility.** For 57 units the alternating lower bound is
+   118055546249062 and the gate predicts 10599967356 matching
+   histories. Derive the next precision requirement and an upper
+   bound on the first contributing midpoint as a function of depth.
+   Use the [55-unit scans](cost36/README.md) as controls. Keep
+   64-bit weights throughout and revisit the dilation length and
+   tied corrections before extending either branch.
+4. **Paper II.** Determine the exact joint escape rate for midpoint
+   and offset survival. Does conditioning on both change the
+   distribution of positive slots? Identify the communicating
+   classes before applying the uniform-fiber comparison. Improve
+   the cubic mixing upper bound or exhibit a slow statistic.
+5. **Astra Lean.** Verify the offset-one propagation and commutator
+   lifting identities for the sparse matrices. Separate the
+   five-unit seeds and the positive word lengths from the algebra.
+
+## Cycle 36 · Results
+
+Base `b14612eed364c772da6818fade787834ab8d18c2`.
+[Paper II §§22–24](synthetic2/README.md#22-exact-survival-of-the-midpoint)
+computes midpoint survival and the conditional sparse law.
+[Realization](mid36/README.md) extends to offset one. [Lean](formal36/README.md)
+proves the three-pair matrices and interpolation. [Returning ties](contact36/README.md)
+admit the transfer. [The 55-unit ledger](cost36/ledger.md) and
+[finite replay](cost36/README.md) establish the twenty-first
+sharp endpoint. See [C18.180–186](../CONJECTURES.md).
+
+### Original questions
 
 Record the fetched integrated base. Freeze predictions, allowed
 inputs, precision and comparison controls before new censuses.
