@@ -72,6 +72,17 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 32 began at `c2027239c567e188e245f9e985e1a7eea5f11015`.
+[Astra Lean](chapter18/formal32/README.md) `243b9d9` proved all
+seven substitution identities and applied the joint cubic to the
+canonical models. [Vela](chapter18/contact32/README.md) `0f20d51`
+proved the exact first-hit periods and reviewed
+[Paper II §13](chapter18/synthetic2/README.md#13-fixed-linear-readings-across-both-signs)
+`51d8406`. [Astra Researcher](chapter18/cost32/README.md) `67bcfd8`
+reached 51 units. Formal sparse inputs permit arbitrarily many
+divisions. The 51-unit word calculation needed at most six.
+See the [cycle 33 questions](chapter18/ROADMAP.md#resume-here--cycle-33).
+
 Cycle 31 began at `9bbacc3f80a0f0da3b9930f557f477ace2288886`.
 [Astra Lean](chapter18/formal31/README.md) `a376e93` proved the conditional
 joint label and polar obstruction, then independently checked all
@@ -81,7 +92,7 @@ insertion recurrence strictly below 54 and the three-reading silence
 bound through 51. [Astra Researcher](chapter18/cost31/README.md)
 `b9f0e96` inverted the gate recurrence and reached 49 units. None
 of the eight old unprefixed controls survived the new sparse test.
-See the [cycle 32 questions](chapter18/ROADMAP.md#resume-here--cycle-32).
+See the [cycle 32 questions](chapter18/ROADMAP.md#cycle-32--results).
 
 Cycle 30 began at `e4728979bf40f90815ada9cd5251f99e771cf546`.
 [Astra Lean](chapter18/formal30/README.md) `137ddef` proved the §9

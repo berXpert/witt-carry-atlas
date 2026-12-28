@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 32
+
+Use the [51-unit replay](research/chapter18/cost32/README.md) for the
+gate and midpoint checks. Contact requires C++17. The Lean audit
+covers nine declarations.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift32 && lake env lean ../research/chapter18/formal32/Audit.lean)
+(cd research/chapter18/synthetic2 && python3 -B uniform.py)
+(cd research/chapter18/contact32 && python3 -B audit.py | diff -u expected.txt -)
+~~~
+
 ### Cycle 31
 
 Use the [49-unit replay](research/chapter18/cost31/README.md) for the

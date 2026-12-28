@@ -7,9 +7,21 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 32 · A single measurement design across signs
+
+[Paper II §13](synthetic2/README.md#13-fixed-linear-readings-across-both-signs) · [Replay](../../CHECKS.md#cycle-32) · [Cycle 33 questions](ROADMAP.md#resume-here--cycle-33)
+
+One cubic needs seven fixed linear readings with the sign supplied
+and eight otherwise. [Lean](formal32/README.md) verifies the cubic
+under tangent substitution on the canonical parent and child models.
+
+The [first-hit period](contact32/README.md) grows without bound as
+the cutoff approaches 54, yet every eligible path has a nonnegative
+hit below 54. The [51-unit endpoint](cost32/README.md) is 4372427638858.
+
 ## Cycle 31 · Counting the inputs of a cubic
 
-[Paper II §12](synthetic2/README.md#12-how-many-positions-must-the-cubic-read) · [Replay](../../CHECKS.md#cycle-31) · [Cycle 32 questions](ROADMAP.md#resume-here--cycle-32)
+[Paper II §12](synthetic2/README.md#12-how-many-positions-must-the-cubic-read) · [Replay](../../CHECKS.md#cycle-31) · [Cycle 32 questions](ROADMAP.md#cycle-32--results)
 
 At fixed sign the mixed orbit label needs eight raw positions or
 four joint linear readings for a cubic. An unrestricted decoder

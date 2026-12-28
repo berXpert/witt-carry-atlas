@@ -331,6 +331,10 @@ At [49 units](../cost31/README.md) the sharp inclusive endpoint
 is **1457475879622**. The gate recurrence returns all 14,272 prior
 residuals in one step.
 
+At [51 units](../cost32/README.md) the sharp inclusive endpoint
+is **4372427638858**. The matching count of 146,321,652 agrees
+with the gate bijection.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In
