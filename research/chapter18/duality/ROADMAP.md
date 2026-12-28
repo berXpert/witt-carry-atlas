@@ -346,3 +346,59 @@ the scope of their checks. Cuts below are exclusive.
   the stabilizer extension step used by the orbit comparison.
 
 Keep D5 in Chapter 18. The finite thresholds give no uniform decoder.
+
+## D6 results
+
+Started from `7cdce93296cfdcdda6d155769062822e25d3fe10` with
+[K5](../contact-class/k5/README.md) integrated. K5 reads at nine
+units before continuation. D6 observes the joint pair at the stop.
+Both sharp cuts below hold for every initial zero count on the
+specified silent ties, in a common parameter of either sign.
+The decoder needs no separate x,s labels once given E,H modulo cubes.
+
+1. **Thirteen units.** [Vela](orbit6/README.md) `b652c25` on
+   `codex/vela-18-dual6`, forecast `dd95db3`. At relative exclusive
+   cut 1413 one residue gives the leading trit. The complete state
+   through degree 1943 stabilizes at 967 zeros, giving 3,872 cases.
+   At full cut 1458 each suffix has twelve zero classes. Counts
+   6,9,12 merge with their predecessors and all counts from 14
+   agree. There are 48 orbits with labels and 30 without.
+2. **Fifteen units.** [Vela review](review6/README.md) `fcbbcae`
+   on `codex/vela-18-dual6-review`, forecast `a532472`. A shorter
+   reduction through degree 692 covers 19,152 cases. The projected
+   E head determines depth except at offset 2690. There test the
+   normalized residual at 3824 and 3932. This proves the sharp
+   relative cut 3933 with the D5 lower pair. The [integer ghost
+   control](orbit6/README.md#independent-fifteen-unit-control)
+   independently checks 168 stops using D5 normalization.
+3. **Linear recovery.** [Astra Researcher](matrix6/README.md)
+   `82e8417` on `codex/astra-18-dual6`, forecast `61913d5`.
+   The third word breaks the D5 matrix at degree 4868. Among six
+   histories, every triple admits a filtered ternary linear map
+   through exclusive N = 5022. Full zero-input relations obstruct
+   every quadruple at degree 4868 or 4871. These relations combine
+   formal omissions across histories. They do not exhibit an
+   arithmetic word collision.
+4. **Stabilizer step.** [Astra Lean](formal6/README.md) `36ebb4a`
+   on `codex/lean-18-dual6`. Ten audits cover the triangular action
+   test, pivot correction, unique kernel coordinates and one-slot
+   extension under the stated filtered group and action hypotheses.
+   The orbit censuses remain research proofs with finite checks.
+
+## D7 candidates
+
+* Coordinate with the current contact cycle. At seventeen units
+  try to extend the D5 depth cut 12807 to arbitrary initial zeros.
+  Derive the required response windows before truncating. Check
+  whether the leading ratio again removes both labels.
+* Determine which thirteen-unit zero classes survive a common
+  continuation. Distinguish stop measurements from predictive
+  memory, including the extra mergers under sign reversal.
+* For the six matrix controls, seek a structural explanation for
+  the exceptional quadruple 1245 and a smaller witness among
+  arithmetic differences. Keep the formal and word domains separate.
+* In Lean construct the initial substitution stabilizer with its
+  filtered coordinates and count, or connect the concrete projected
+  matrices to the D6 one-slot theorem.
+
+Keep D6 in Chapter 18. No uniform statement across lengths follows.

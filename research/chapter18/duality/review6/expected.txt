@@ -1,0 +1,4 @@
+through fixed point 341 cases 19152
+head, offset and count [((2350, 0), 1368), ((2674, 3), 2736), ((2690, 0), 2736), ((2690, 27), 8208), ((2690, 51), 2736), ((2728, 9), 1368)]
+normalized residuals 7 fixed E tails 5264
+sharp pair at 3932 1 0
