@@ -166,3 +166,63 @@ on every cube column for both controls.
 Keep the track in Chapter 18 while these questions depend on its
 response windows. No determinant, self-duality or realization claim
 has been established.
+
+## D3 · Results and handoff
+
+D3 started on `25564c69e6aa8b944d64029ba515f2f858da51b7`.
+The independent assignments used this D2 base. Vela incorporated
+integrated K2 at `3e2ae8d` before the sample comparison.
+[Two controls](orbit3/prediction.md) `753fbd0`,
+[joint sample](orbit3/joint-prediction.md) `7b2f52b` and
+[wider window](boundary3/prediction.md) `58cd145` record the
+predictions. The reports include commands, exact cuts and output.
+
+1. **Joint orbit recovery fails under both allowed signs taken
+   together.** [Orbit comparison](orbit3/README.md) `25f7c64` on
+   `codex/vela-18-dual3`. Contrary to the forecast, 1221121 and
+   1221122 have depths 396 and 378 but the same joint orbit of
+   projected E below 162 and H below 432, with x and s retained.
+   Reversing the parameter sign is essential. Their residuals
+   $[H]+t^{270}[E]$ are opposite at 431. No unequal-depth pair
+   survives the joint tangent tests among K2's 2,280 ties.
+   The original five-unit K2 collision survives even modulo ninth
+   powers. The third quotient separates it. With both first
+   projections instead, the sharp cuts for that pair are 51 and 141.
+   Vela reviewed the tower and joint readings independently.
+   The contact track was notified of the sign-reversing example.
+2. **Wider boundary.** [Astra Researcher](boundary3/README.md)
+   `ab2011a` on `codex/astra-18-dual3`. The additional auxiliary
+   terms justify T below 4698 for both controls. Joint rank on the
+   162 D2 cube directions rises to 82 at exclusive cut 4376 and
+   reaches 162 at 4616. With synchronized cuts X alone attains
+   this rank. The old multiplier first fails modulo cubes at 4618.
+   The degree-1458 omission causes no V change below 4698, while
+   omitting degree 1461 changes a cube at 4377. The wider window
+   is a paper argument with finite checks, and omissions are formal.
+3. **Lean milestone.** [Astra Lean](formal3/README.md) `b6a2a67`
+   on `codex/lean-18-dual3`. D2's representation now descends to
+   the actual Cohom20 polynomial quotient. The normalized extension
+   criterion is proved on retained generators for the first quotient.
+   The full dependency build and 16 D2/D3 axiom checks passed. No
+   Lean claim covers the orbit census or the wider response formulas.
+
+## D4 candidates
+
+* Coordinate with [the contact track](../contact-class/ROADMAP.md)
+  before expanding the sample. Ask whether joint tangent equivalence
+  forces equal depth on genuine histories. Try successive residuals
+  only while the shift error bound holds. Record the first loss of
+  that bound and test a stabilizer calculation there. Keep the
+  orientation and fixed-coordinate questions distinct.
+* After the degree-4618 failure, classify cube multipliers that could
+  replace the old one on the correction image. Compare with the
+  already proved triangular recovery. A later noncube change in V
+  requires a new justified word window.
+* In Lean, package the tail and its substitution action, then compare
+  higher Frobenius quotients with the graph dual. A separate finite
+  certificate for each orbit witness would isolate its dependence
+  on the response equations.
+
+Keep these questions in Chapter 18 pending synthesis. The collision
+rules out a decoder for the specified observations. It gives no
+obstruction to retaining extra measurements.

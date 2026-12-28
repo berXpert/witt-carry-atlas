@@ -1,0 +1,20 @@
+21111212211 H J (2916, 2) (4374, 1) first noncube X (2431, 1)
+actual X2916 V4374 T4374 T4375 T4618 1 1 2 2 0
+1458 delta V None defect (4374, 1) (4618, 1)
+1461 delta V (4377, 2) defect (4383, 1) (4621, 1)
+4374 fixed X, synced X, joint 81 81 81
+4375 fixed X, synced X, joint 81 81 81
+4376 fixed X, synced X, joint 81 82 82
+4615 fixed X, synced X, joint 81 161 161
+4616 fixed X, synced X, joint 81 162 162
+4698 fixed X, synced X, joint 81 162 162
+021111212211 H J (2916, 2) (4374, 1) first noncube X (2431, 1)
+actual X2916 V4374 T4374 T4375 T4618 1 1 1 1 2
+1458 delta V None defect (4374, 1) (4618, 1)
+1461 delta V (4377, 2) defect (4383, 1) (4621, 1)
+4374 fixed X, synced X, joint 81 81 81
+4375 fixed X, synced X, joint 81 81 81
+4376 fixed X, synced X, joint 81 82 82
+4615 fixed X, synced X, joint 81 161 161
+4616 fixed X, synced X, joint 81 162 162
+4698 fixed X, synced X, joint 81 162 162
