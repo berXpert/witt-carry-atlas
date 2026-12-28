@@ -1,0 +1,33 @@
+seed width 0 keys 12 conflicting 12 [[('11111', 0), ('11112', 1), ('11211', 0), ('11212', 1)]]
+seed width 1 keys 28 conflicting 12 [[('11121', 2), ('11221', 2), ('12112', 5)]]
+seed width 2 keys 36 conflicting 4 [[('11122', 3), ('11222', 3), ('12211', 7)]]
+seed width 3 keys 36 conflicting 4 [[('11122', 3), ('11222', 3), ('12211', 7)]]
+seed width 4 keys 36 conflicting 4 [[('11122', 3), ('11222', 3), ('12211', 7)]]
+zero-sensitive 12211 1112211221212111 [27, 1] [18, 1]
+zero-sensitive 12221 112112211221212111 [18, 1] [18, 2]
+zero-sensitive 12222 112112211221212111 [18, 1] [18, 2]
+zero-sensitive 21111 112112211221212111 [30, 1] [18, 1]
+zero-sensitive 21112 112112211221212111 [30, 1] [18, 1]
+zero-sensitive 21122 2112211221212111 [18, 2] [18, 1]
+proper 111112111 ([2, 0, 1, 0, 0], [2, 0, 2, 0, 0]) (2, (1, 0, 0, 0, 0, 0, 0, 0, 0))
+proper 111221111 ([2, 2, 2, 0, 0], [2, 1, 1, 0, 0]) (2, (1, 0, 0, 0, 0, 0, 0, 0, 0))
+padded 0 11122221122 1 2
+padded 1 11122221122 1 2
+padded 2 11122221122 1 2
+padded 10 11122221122 1 2
+padded 0 1211211222112 3 4
+padded 1 1211211222112 3 4
+padded 2 1211211222112 3 4
+padded 10 1211211222112 3 4
+cycle33 1 (-729, 2, Fraction(4, 189))
+cycle33 2 (27, 1, Fraction(122, 5103))
+width 1 plain lists 54 counts [3, 9]
+width 1 signed lists 54 counts [4, 9]
+width 2 plain lists 486 counts [4, 16, 27]
+width 2 signed lists 486 counts [6, 24, 54]
+reset 1 radius 9
+reset 2 radius 9
+width 3 plain lists 4374 counts [5, 25, 55, 78, 81]
+width 3 signed lists 4374 counts [8, 42, 138, 162]
+width 4 plain lists 39366 counts [6, 34, 86, 175, 239, 243]
+width 4 signed lists 39366 counts [10, 64, 258, 410, 482, 486]
