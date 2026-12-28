@@ -7,9 +7,24 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 30 · What does one bit cost?
+
+[Paper II §11](synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) · [Replay](../../CHECKS.md#cycle-30) · [Cycle 31 questions](ROADMAP.md#resume-here--cycle-31)
+
+On the two mixed signatures a joint cubic labels the parent orbits.
+Giving the child one bit to choose between [two fixed parent
+polynomials](lifts30/README.md) raises the minimum degree to four.
+[Lean](formal30/README.md) proves the earlier obstruction for arbitrary
+outputs and the square formula with the shear and translation supplied.
+
+The [contact decoder](contact30/README.md) needs four fixed linear
+readings for any promised continuation of at least six pairs and
+five to test eligibility as well. The [47-unit endpoint](cost30/README.md)
+is 485825293210.
+
 ## Cycle 29 · One value per parent orbit
 
-[Paper II §9](synthetic2/README.md#9-measuring-an-orbit-by-one-value) · [Replay](../../CHECKS.md#cycle-29) · [Cycle 30 questions](ROADMAP.md#resume-here--cycle-30)
+[Paper II §9](synthetic2/README.md#9-measuring-an-orbit-by-one-value) · [Replay](../../CHECKS.md#cycle-29) · [Cycle 30 questions](ROADMAP.md#cycle-30--results)
 
 For the two mixed children, one quadratic selected using the child
 separates the two parent orbits and is constant on each. Even an

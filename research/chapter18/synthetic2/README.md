@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–29 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–30 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -423,3 +423,99 @@ the reader. The degree bound counts only parent variables.
 used in §8 and the three-reading lower bound under the displayed
 orbit hypotheses. The arithmetic census, upper bounds and §9
 remain research results.
+
+### 11. Selecting a formula or reading the child directly
+
+Cycle 30 · base `e4728979bf40f90815ada9cd5251f99e771cf546` · [Forecast](joint-forecast.md)
+
+For the two mixed signatures of §9 require one constant per orbit.
+There are three ways to supply child information. Their sharp
+degree costs differ. Degree always means total degree after reducing
+each ternary variable by $X^3=X$.
+
+| Child information supplied | Minimum degree | Variables charged |
+|---|---:|---|
+| Coefficients chosen freely from the child | 2 | Parent |
+| One child bit chooses one of two fixed formulas | 4 | Parent |
+| One fixed formula reads child and parent together | 3 | All inputs |
+
+For the first two rows the decoder may use the child to interpret
+the two distinct values. The joint formula below returns precisely
+0 and 1, including when the trigger sign changes. All three rows
+use the same precision, E through 1269 and Y through 423.
+
+**One bit.** Write $x=Y_{405},z=Y_{407},p=Y_{414},q=Y_{423}$.
+After absorbing the linear sign into u, use a tangent parameter
+$f=tG$ with $G=1+ct+kt^2+\cdots$. The signed coordinates satisfy
+$x=u-sc,z=-sc$. Set $a=su$ and $T=q-cp$. Then $T=d-\ell a$,
+where $\ell=0,1$ labels the two orbits and d is the center in §9.
+Select the second formula exactly when $d=2$:
+$$
+ T+a(T^2-T),\qquad (T-2)^2.
+$$
+The [two-formula theorem](../lifts30/README.md) expresses both
+in parent variables alone through degree four. The useful identities
+are $c=Y_{406}z$, $sc=-z$ and $sc^2=Y_{406}-Y_{408}$.
+For the lower bound, at each shear one formula must serve two
+of the three translations. Its cubic part on the varying slots
+would then force a nonzero multiple of $x(q-cp)^2$ in the terms
+linear in x and quadratic in p,q. That part fixes the shear.
+Two cubics cannot serve all three shears.
+
+**A joint cubic.** The following compressed child coefficients
+are raw measurements. In particular the cube positions are essential.
+Put $H_i=E_{3i}$, $c=-H_{407}$ and
+$g_* = H_{423}-H_{409}-H_{411}$. Then
+$$
+ \boxed{\ell=(x-z)\big(g_*-s q-z p-c H_{414}\big).}
+$$
+This reads five E coefficients, four Y coefficients and the sign.
+It avoids choosing a normalizing substitution.
+
+To prove the formula, use the canonical E of §9. Its cube root
+after substitution, through degree 423, is
+$H=f^{378}-f^{402}-f^{406}+f^{408}$.
+Write $G_i=[t^i]G$. Then
+$$
+ H_{407}=-c,\qquad H_{409}=-G_3,\qquad
+ H_{411}=G_3+ck-c-G_5.
+$$
+Indeed $G^{405}$ is constant through degree 80, so the three
+powers beginning at 402,406,408 use $G^{-3},G,G^3$ in this
+window. The 378th power has no term in these three slots.
+
+Let Z denote the actual affine origin of §9. The common terms
+cancel in
+$$
+ D=Z(f)/s-H=f^{324}-f^{378}+f^{408}-f^{422}
+ \pmod{t^{424}}.
+$$
+Thus $D_{414}=k$ and $D_{423}=G_5+c$, giving
+$D_{423}-cD_{414}=-H_{409}-H_{411}$.
+Adding the parent directions to Z changes the last difference
+by $-\ell u$ in $sY-H$, since the b direction cancels.
+Consequently $g_*-sq+scp-cH_{414}=\ell u$. Use $sc=-z$
+and multiply by $x-z=u$ to conclude.
+
+**Why a joint quadratic fails.** Fix a mixed signature. On fixing
+the child, the homogeneous quadratic part in the parent of any
+joint quadratic is independent of that child. Denote its polar
+form by B. For each shear c, constancy along the b direction
+forces $P+cQ$ to pair to zero with itself and with both A and
+$A-sQ$ by comparing the two signs of u. Here A,P,Q are the
+directions of §8 truncated at 423. Hence Q lies in the radical
+on their span as soon as two distinct shears are required. On each
+translated fiber the dependence in direction Q is then linear
+with constant slope. Constancy at opposite u on each of the two
+orbits forces the slope to vanish. Points differing only by Q
+therefore collide. This also rules out quadratic outputs with
+child-dependent interpretation.
+
+Run `python3 -B joint.py` here. It checks both labels on all
+24 canonical points under the 243 compositions of the first five
+steps and each nontrivial single step from 6 through 17. The
+identities above cover arbitrary compositions. These are research
+arguments. [Lift30](../formal30/README.md) verifies the §9
+translation obstruction, the centered square with supplied
+parameters and the parent precision obstruction under the orbit
+hypotheses. The degree bounds in this section remain external.

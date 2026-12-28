@@ -39,6 +39,17 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 30 began at `e4728979bf40f90815ada9cd5251f99e771cf546`.
+[Astra Lean](chapter18/formal30/README.md) `137ddef` proved the §9
+translation obstruction and reviewed [contact](chapter18/contact30/README.md)
+`fc234e1`, independently checking all 5,376 base paths.
+[Vela](chapter18/lifts30/README.md) `ed8c564` proved the quartic bound.
+[Paper II](chapter18/synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly)
+`567f344` gives the joint cubic.
+[Astra Researcher](chapter18/cost30/README.md) `7210b7d` reached 47 units.
+Integration corrected the combined plus gap to 334611.
+See the [cycle 31 questions](chapter18/ROADMAP.md#resume-here--cycle-31).
+
 Cycle 29 began at `e3e891459c6ff0aee17ff70e0726c35a382574c0`.
 [Astra Lean](chapter18/formal29/README.md) `88e59d0` proved the
 conditional three-reading lower bound and reviewed the five-unit
@@ -47,7 +58,7 @@ the polynomial menu sizes. [Paper II](chapter18/synthetic2/README.md)
 `cf62a01` gives sharp mixed-orbit prefixes. [Contact](chapter18/contact29/README.md)
 `31f6cb7` separates promised from full prediction.
 [Astra Researcher](chapter18/cost29/README.md) `573159a` established
-the 45-unit endpoint. See the [cycle 30 questions](chapter18/ROADMAP.md#resume-here--cycle-30).
+the 45-unit endpoint. See the [cycle 30 questions](chapter18/ROADMAP.md#cycle-30--results).
 
 Cycle 28 began at `86edb940fb5e74229dd3ed779cfa0a913e4c0494`.
 [Astra Lean](chapter18/formal28/README.md) `15f0aae` proved the conditional

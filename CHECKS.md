@@ -10,6 +10,20 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 30
+
+Follow the [47-unit replay](research/chapter18/cost30/README.md) for
+the gate recurrence, corrections and remaining eight extensions.
+Use C++17 for contact. The Lean audit checks the §9 formal results.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift30 && lake env lean ../research/chapter18/formal30/Audit.lean)
+(cd research/chapter18/lifts30 && python3 -B check.py | diff -u expected.txt -)
+(cd research/chapter18/contact30 && python3 -B offset.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B check.py && python3 -B separate.py && python3 -B costs.py && python3 -B prefix.py && python3 -B joint.py)
+~~~
+
 ### Cycle 29
 
 Run the [45-unit replay](research/chapter18/cost29/README.md) for
