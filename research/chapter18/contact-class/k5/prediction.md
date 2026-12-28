@@ -25,3 +25,13 @@ D5 6a6eb0a is a reference for test cases only. No orbit extension.
    steering of two prefixes with distinct constants. Test the joint
    action by reverse search through width 4. Compare maximum shortest
    length with the K4 results. Include controls for unknown x.
+
+## Refinement after the nine-unit comparison
+
+The first pass gives nine joint futures over one signed ratio,
+refuting the one-trit guess. Inclusive surplus 11 appears sharp.
+At that cut, find an exact minimum fixed coordinate subset by
+hitting all conflicting supports. Test whether a linear compression
+of the subset improves it. Predict at least three linear trits
+are necessary. Separate this from arbitrary encodings, which
+can index nine labels by two trits. Count smaller ratio widths.
