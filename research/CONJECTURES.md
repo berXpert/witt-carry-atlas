@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.195 · ✅ [Swap38](chapter18/formal38/README.md) verifies equal-length insertion, copies and first changes for admissible loops under the stated matrix hypotheses.
+- C18.196 · 🟢 [Shared words](chapter18/mid38/README.md) realize width m with all four trits in $O(m^2\log\log m/\log m)$ pairs. The $\Omega(m^2/\log m)$ obstruction applies to the specified rotation scheme.
+- C18.197 · 🟢 [Twelve-unit contact](chapter18/contact38/README.md) has depths 6804, 7128 or 7236 at the specified zero position. Only nontied parents attain 7236.
+- C18.198 · 🟢 [Tied ten-unit parents](chapter18/contact38/README.md#what-the-parent-can-predict) with signs supplied need projected degree 2504 in word coordinates for child depth. Full projected tangent orbits can coincide with different child depths.
+- C18.199 · 🟢 [Signed joint survival](chapter18/synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law) has four primitive classes with fair independent signs in the limit and explicit seed-dependent class weights.
+- C18.200 · 🟢 [Conditional sampling](chapter18/synthetic2/README.md#29-fluctuations-at-the-entropy-bound) has a normal-tail lower bound on total variation in the entropy window. Width m mixes if $m^3(1+\log\log(m+3))^2=o(n)$.
+
+- C18.201 · 🔵 [57-unit visibility](chapter18/cost38/README.md) reaches seven divisions and 8,283,200 signed midpoint paths. The plus tests resolve within the proposed cap. At twice the first cutoff 640 minus prefixes require further calculation, including 512 that also remain silent with positive initial zeros.
+
 - C18.187 · ✅ [Offset37](chapter18/formal37/README.md) proves offset propagation under coefficient and gap hypotheses, the survival criterion and the matrix lifts.
 - C18.188 · 🟢 [Simultaneous realization](chapter18/mid37/README.md) takes at most quadratic length times a polylogarithmic factor in width. The lower bound exceeds $5m+5$. Linear length is open.
 - C18.189 · 🟢 [Joint escape](chapter18/synthetic2/README.md#25-joint-escape-and-a-change-of-base-law) has growth factor between 1.963162411 and 1.963162412 per pair before division by four.

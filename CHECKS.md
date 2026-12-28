@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 38
+
+Run the [twelve-unit contact](research/chapter18/contact38/README.md#replay)
+and [57-unit visibility](research/chapter18/cost38/README.md#replay)
+replays in their directories. Run the other checks from the root.
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/mid38 && python3 -B cover.py | diff -u cover.txt - && python3 -B blocks.py | diff -u counts.txt - && python3 -B check.py | diff -u checks.txt -)
+(cd research/chapter18/synthetic2 && python3 -B signed38.py | diff -u signed38.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Swap38 && lake env lean ../research/chapter18/formal38/Audit.lean)
+~~~
+
 ### Cycle 37
 
 The [contact census](research/chapter18/contact37/README.md#checks-and-limits)

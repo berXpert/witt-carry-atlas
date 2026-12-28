@@ -193,6 +193,22 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 38 began at `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8`.
+[Astra Researcher](chapter18/mid38/README.md) `e335d00` shared
+controls across slots. [Astra Lean](chapter18/formal38/README.md)
+`50ec31a` verified the nonidentity baseline swap.
+[Vela](chapter18/contact38/README.md) `2068e95` gave twelve-unit
+depths and the orbit collision. [Paper II](chapter18/synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law)
+`2f2f8a0`, `4a4be6f` gives signed laws and mixing estimates.
+[Visibility](chapter18/cost38/README.md) extended the 57-unit
+calculation. See [cycle 39](chapter18/ROADMAP.md#resume-here--cycle-39).
+
+For the contact class and duality investigations compare
+`12221012112` after twenty zeros and `12221012212` after nineteen.
+The same projected orbit gives different depths on `22`.
+These histories have one interior zero and even unit count.
+Keep them separate from the K4 all-unit domain.
+
 Cycle 37 began at `b760d5453bd9503b6c3511f47042190de7446653`.
 [Astra Researcher](chapter18/mid37/README.md) `bf3a77c` bounded
 four-trit realization length. [Astra Lean](chapter18/formal37/README.md)
@@ -201,7 +217,7 @@ four-trit realization length. [Astra Lean](chapter18/formal37/README.md)
 ties. [Paper II](chapter18/synthetic2/README.md#25-joint-escape-and-a-change-of-base-law)
 `45d37bc`, `2d7b227` establishes joint escape, uniformity and
 a sampling lower bound. [Visibility](chapter18/cost37/README.md)
-`d08da43` bounds dilation loss. See [cycle 38](chapter18/ROADMAP.md#resume-here--cycle-38).
+`d08da43` bounds dilation loss. See [cycle 38](chapter18/ROADMAP.md#cycle-38--results).
 Keep the [K4 quotient](chapter18/contact-class/k4/README.md) on its
 odd all-unit domain when comparing these even-unit results.
 

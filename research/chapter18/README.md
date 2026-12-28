@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 38 · Which information survives a change of parameter?
+
+[Paper II §§28–30](synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law) · [Replay](../../CHECKS.md#cycle-38) · [Cycle 39](ROADMAP.md#resume-here--cycle-39)
+
+Two tied parents can have the same full projected tangent orbit
+and give different depths after the same pair. For [twelve units
+with the specified zero](contact38/README.md), the projected graph
+in the original parameter through degree 2504 suffices with signs
+given. The deepest hits come from nontied parents.
+
+[Shared controls](mid38/README.md) give a subquadratic length
+bound for realizing the sparse lists with four arithmetic trits.
+[Lean](formal38/README.md) checks the earlier swap with a common
+baseline. The [57-unit descent](cost38/README.md) addresses
+visibility on a separate all-unit domain. The 640 remaining prefixes need the second input at a new precision.
+
 ## Cycle 37 · How rare is joint survival?
 
-[Paper II §§25–27](synthetic2/README.md#25-joint-escape-and-a-change-of-base-law) · [Replay](../../CHECKS.md#cycle-37) · [Cycle 38](ROADMAP.md#resume-here--cycle-38)
+[Paper II §§25–27](synthetic2/README.md#25-joint-escape-and-a-change-of-base-law) · [Replay](../../CHECKS.md#cycle-37) · [Cycle 38](ROADMAP.md#cycle-38--results)
 
 The midpoint and the first offset vector survive together at a
 rate of about 0.49079 per pair. Under this conditioning the second
