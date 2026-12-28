@@ -73,7 +73,53 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 38
+## Resume here · Cycle 39
+
+Record the integrated fetched base and freeze thresholds and controls
+before new scans. Coordinate with the [parallel threads](../HANDOFF.md#chapter-18)
+before changing their measurement conventions.
+
+1. **Astra Researcher · Length.** Can the cost of a single
+   [rotation family](mid38/README.md) be made linear in its anchor,
+   closing the remaining log log factor for this method? Compare
+   with designs that use more than logarithmically many independent
+   digits per word. Keep all four arithmetic readings fixed.
+2. **Vela · Contact.** On the [projected orbit collision](contact38/README.md#what-the-parent-can-predict),
+   find a minimal extra reading restoring prediction on tied
+   parents. Test a simultaneous parameter change on the parent and
+   auxiliary response. Ask whether the negative offsets persist at
+   fourteen units, especially after a nontied parent. Check the
+   hypotheses before using the [K5 memory bounds](contact-class/k5/README.md) on this domain.
+3. **Visibility.** Start with the [640 prefixes](cost38/residual.txt)
+   at the [Y boundary](cost38/README.md#what-remains-at-twice-k).
+   Derive the nonlinear corrections at $2K$ before using offsets
+   486 and 1458. Split the 512 recurring prefixes from the 128
+   unprefixed-only cases. Reconcile the derivative ledger and
+   alternating controls before claiming a sharp endpoint.
+4. **Paper II.** Is there a slow statistic visible in a small
+   projection of the sparse lists? Compare the [entropy window](synthetic2/README.md#29-fluctuations-at-the-entropy-bound)
+   with the [sufficient time](synthetic2/README.md#30-a-sufficient-time-from-shared-controls).
+   Test whether the shared digits improve contraction on several
+   slot differences at once.
+5. **Astra Lean.** Starting from [Swap38](formal38/README.md),
+   formalize the complementary product invariant and first change
+   under insertion of a smaller degree in the rotating families.
+   State separately the congruence for positive inverses and the
+   word-level hypotheses.
+
+## Cycle 38 · Results
+
+Base `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8`.
+[Shared controls](mid38/README.md) give subquadratic sufficient
+length. [Swap38](formal38/README.md) verifies the preceding swap
+identities and their first changed slot. [Twelve-unit contact](contact38/README.md)
+separates word coordinates from projected orbits.
+[Paper II §§28–30](synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law)
+gives the signed limit and sharper bounds on conditional mixing.
+[Visibility](cost38/README.md) leaves 640 unit prefixes at twice the first cutoff.
+See the [claims](../CONJECTURES.md#chapter-18) and [replays](../../CHECKS.md#cycle-38).
+
+### Original questions
 
 Start from integrated fetched main. Record its SHA, freeze controls
 and cutoffs before each new scan, and coordinate shared targets

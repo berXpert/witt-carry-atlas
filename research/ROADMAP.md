@@ -10,8 +10,11 @@
 controls the first positive offset and computes the distribution
 conditional on midpoint survival. [Cycle 37](chapter18/ROADMAP.md#cycle-37--results)
 computes joint escape and gives a sharp projected parent cutoff.
-[Cycle 38](chapter18/ROADMAP.md#resume-here--cycle-38) asks about
-vector laws, shared controls, twelve-unit contact and 57-unit descent.
+[Cycle 38](chapter18/ROADMAP.md#cycle-38--results) gives a signed
+survival law, subquadratic realization and a projected orbit
+collision. [Cycle 39](chapter18/ROADMAP.md#resume-here--cycle-39)
+asks what restores child prediction and how far shared controls
+can reduce realization and mixing times.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order
