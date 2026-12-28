@@ -1482,3 +1482,49 @@ They change the limiting base law from $\pi$ to b and leave
 each uniform fiber unchanged. Mixtures over surviving seeds
 have the same limit. This proves the assertion. The cubic mixing
 upper bound in the width remains open to improvement.
+
+### 24. The first positive offset dies faster
+
+The [simultaneous construction](../mid36/README.md) adds two
+trits to the target, the coefficients of A at $3M+1$ for no
+initial zero and for any positive count. Write their vector as
+$\alpha$. The second response at $5M+1$ is always zero from
+five units on. Even complete knowledge of the sparse slots and
+both midpoint values can leave $\alpha$ ambiguous. For example
+`22112` and `22212` give $(1,2)$ and $(2,0)$ for this vector.
+
+Under uniform pair sampling, the survival events of the midpoint
+and the offset are asymptotically rare **even relative to one
+another**. Given either event, the conditional probability of
+the other tends to zero exponentially.
+
+To see this, fix a five-unit seed with $\alpha\ne0$. By the
+[offset recurrence](../mid36/README.md#controls-and-recurrence)
+both components are multiplied by $p(1+qz')$ in the normalized
+notation of §22. This factor is nonzero for both q if $z'=0$,
+and just one q otherwise. The count matrix on z is therefore
+$$
+ L=\begin{pmatrix}0&1&1\\2&0&1\\2&1&0\end{pmatrix}.
+$$
+The exact probability after k further pairs is
+$4^{-k}(L^k\mathbf1)_z$. The positive eigenvalue is
+$\lambda=(1+\sqrt{17})/2<\rho$, as seen on vectors constant
+on the last two states. The two signs both have nonzero seeds
+by the four examples in the construction. Averaging over seeds,
+offset survival has order $(\lambda/4)^k$. Dividing by the
+midpoint survival probability proves the first direction.
+
+For the converse, from every z there is a three-pair path that
+preserves the offset and kills the midpoint regardless of its
+direction. Use the three choices $p=-1$ and take $qz'=1$
+whenever possible. The first nonzero updated constant occurs
+on step one or two, so that step equalizes the two midpoint
+components. The next step kills both. Since $L^3$ is strictly
+positive, the ratio of the smallest to the largest component
+of $L^j\mathbf1$ has a positive lower bound independent of j.
+Given survival of the offset for the whole remaining horizon,
+the probability of that three-step path is at least this bound
+divided by 64 whenever three or more steps remain. Iterating on
+disjoint triples proves the other direction. This argument does
+not assert independence of the two events or determine their
+joint decay exponent.
