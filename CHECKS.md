@@ -10,6 +10,15 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 40
+
+Run the replay blocks in [mid40](research/chapter18/mid40/README.md#replay-and-limits),
+[contact40](research/chapter18/contact40/README.md#replay),
+[cost40](research/chapter18/cost40/README.md#replay) and
+[Paper II §35](research/chapter18/synthetic2/README.md#35-a-single-linear-trit-at-the-entropy-boundary)
+from their respective directories. The [Lean replay](research/chapter18/formal40/README.md#replay)
+starts at the repository root and includes the axiom audit.
+
 ### Cycle 39
 
 Run the [contact](research/chapter18/contact39/README.md#replay)

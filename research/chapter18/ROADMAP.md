@@ -73,7 +73,49 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 40
+## Resume here · Cycle 41
+
+Start from fetched integrated main. Freeze predictions and control
+words before extending the samples. Preserve the stated sign,
+survival and zero-placement domains.
+
+1. **Contact · Vela.** In the [tangent separation](contact40/README.md)
+   find the smallest sufficient truncations of H and the derivative
+   ratio. Give witnesses for any necessary levels. Test whether
+   the negative offsets form the same progression at eighteen units,
+   separating tied and nontied parents before aggregation.
+2. **Visibility.** At [index 1458](cost40/README.md) include the
+   slot-two products with the midpoint, the adjusted input and
+   the stage-one error in stage two. Test the two guards again
+   on the 128 unprefixed-only and 64 recurring words. Audit
+   upstream derivative costs before proposing sharpness.
+3. **Paper II.** Compute limiting deficit frequencies from the
+   [entrance table](synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift).
+   Prove or disprove sharpness of the shifted ratio cutoff.
+   At the entropy boundary bound moving linear trits separately
+   from fixed ones, starting with the transfer on characters.
+4. **Length · Astra Researcher.** Can the [nilpotent lifts](mid40/README.md)
+   be combined to control a growing interval in linear length?
+   Look for a primitive reaching anchors of large signed weight.
+   Compare simultaneous and single-slot cost on the same targets.
+5. **Astra Lean.** Iterate the [reverse equivalence](formal40/README.md)
+   with varying precision. Start at an arbitrary stable degree
+   and state separately the hypotheses needed for diagonal entry.
+
+## Cycle 40 · Results
+
+Base `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41`.
+[Oriented joint orbits](contact40/README.md) recover both children
+on the tied ten-unit sample. The unoriented measurement fails.
+[Paper II §§34–35](synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift)
+recovers the diagonal suffix after a bounded shift and compares
+single linear trits with full measurements. [Lean](formal40/README.md)
+proves exact local precision loss. [Length](mid40/README.md)
+is linear at all-ones anchors. [Visibility](cost40/README.md)
+still has 192 pending words through 1457.
+See [C18.210–217](../CONJECTURES.md#chapter-18) and [checks](../../CHECKS.md#cycle-40).
+
+### Original questions
 
 Fetch the integrated base, record its SHA and freeze controls
 before extending any census. Keep the odd all-unit, even

@@ -14,9 +14,11 @@ computes joint escape and gives a sharp projected parent cutoff.
 survival law, subquadratic realization and a projected orbit
 collision. [Cycle 39](chapter18/ROADMAP.md#cycle-39--results)
 recovers child prediction with one extra trit and identifies a
-reverse decoder. [Cycle 40](chapter18/ROADMAP.md#resume-here--cycle-40)
-targets simultaneous orbits, diagonal offsets, shorter lifts
-and the 192 remaining visibility cases.
+reverse decoder. [Cycle 40](chapter18/ROADMAP.md#cycle-40--results)
+separates oriented from unoriented measurements and restores
+diagonal decoding. [Cycle 41](chapter18/ROADMAP.md#resume-here--cycle-41)
+targets shorter observations, shifted precision, simultaneous
+lifts and the next 57-unit boundary.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

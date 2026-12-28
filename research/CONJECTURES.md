@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.210 · ✅ [Reverse40](chapter18/formal40/README.md) proves propagation and exact one-step loss under the local window and survival hypotheses.
+- C18.211 · 🟢 [Diagonal recovery](chapter18/synthetic2/README.md#34-diagonal-recovery-after-a-bounded-shift) has stable deficit 1, 2 or 4 by six pairs on joint survival.
+- C18.212 · 🔵 [Linear trits](chapter18/synthetic2/trits40.txt) have a first-pair maximizer at each tested width 1–5 and rounded entropy time on that class.
+- C18.213 · 🟢 [Positive lifts](chapter18/mid40/README.md) cost linear length at ternary all-ones anchors and give logarithmically many independent upper-half trits.
+- C18.214 · 🟢 [Signed weight](chapter18/mid40/weight.md) preserves a typical-anchor obstruction within the extended construction rules.
+- C18.215 · 🟢 [Joint projection](chapter18/contact40/README.md) with supplied signs predicts both children on the stated ten-unit ties under tangent changes. A negative linear sign permits a collision.
+- C18.216 · 🟢 [Sixteen units](chapter18/contact40/README.md#sixteen-units) give 1344 ties with five negative offsets in the fixed interior-zero family.
+- C18.217 · 🔵 [Two guards](chapter18/cost40/README.md) leave 192 words unresolved through lattice index 1457 in the 57-unit local comparison.
+
 - C18.202 · ✅ [Rotate39](chapter18/formal39/README.md) verifies positive inverses, rotation, digit variation and the complementary product invariant under the stated lift hypotheses.
 - C18.203 · 🟢 [Recursive rotations](chapter18/mid39/README.md) suffice in $O(m^2 2^{\log_2^*m}/\log m)$ pairs. The matching lower bound applies to the stated construction rules.
 - C18.204 · 🟢 [Signed prediction](chapter18/contact39/README.md#minimal-supplement-to-a-projected-orbit) needs exactly one extra trit over the projected orbit for both legal continuations on tied ten-unit parents with signs supplied and the specified zero.
