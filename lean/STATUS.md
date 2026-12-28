@@ -1,5 +1,7 @@
 # Verification status
 
+**[Swap38](../research/chapter18/formal38/README.md)** proves insertion, length and slot identities under admissibility and matrix hypotheses. Positive loop certificates and the new shared rotations remain external.
+
 **[Offset37](../research/chapter18/formal37/README.md)** proves conditional offset propagation, survival and commutator lifts. The word hypotheses, seed table and realization lengths remain external.
 
 **[Interpolate36](../research/chapter18/formal36/README.md)** proves the three-pair matrices, block variation and simultaneous interpolation modulo a power of x and at one. The arithmetic realization argument and prefix table remain external.

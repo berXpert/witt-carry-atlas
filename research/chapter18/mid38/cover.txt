@@ -1,0 +1,4 @@
+interval 64 127 modulus 5 anchors 31 max slots 4
+interval 128 255 modulus 5 anchors 56 max slots 4
+interval 256 511 modulus 5 anchors 108 max slots 4
+interval 512 1023 modulus 5 anchors 210 max slots 4

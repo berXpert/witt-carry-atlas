@@ -1,0 +1,18 @@
+control
+depth 0 2225024 maximum K 43046721 last 13 potential guards 805984
+depth 1 102992 maximum K 43046721 last 13 potential guards 48736
+depth 2 288 maximum K 531441 last 4 potential guards 64
+plus-control
+depth 0 225112 maximum K 4782969 last 8 potential guards 117060
+minus
+depth 0 7890032 maximum K 129140163 last 14 potential guards 2676816
+depth 1 391792 maximum K 129140163 last 14 potential guards 135488
+depth 2 1376 maximum K 4782969 last 8 potential guards 736
+no zeros 8283200 largest hit 71744535 silent [(0, 531441, 384), (0, 1594323, 448), (0, 4782969, 256), (0, 14348907, 96), (0, 43046721, 256), (1, 1594323, 16)]
+all 3338129600 largest hit 71744535 silent [(0, 531441, 103296), (0, 1594323, 103360), (0, 4782969, 256), (0, 14348907, 96), (0, 43046721, 256), (1, 1594323, 16)]
+plus
+depth 0 358484 maximum K 14348907 last 9 potential guards 199196
+no zeros 148741 largest hit 1594323 silent []
+all 59942623 largest hit 1594323 silent []
+wide 2125120 direct 240 unresolved 640
+wide 856423360 direct 240 unresolved 206464
