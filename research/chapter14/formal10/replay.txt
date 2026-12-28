@@ -1,0 +1,4 @@
+[30, 11295] reduced [0, 1, 0, 0; 2, 0, 1, 0; 0, 1, 0, 2; 0, 0, 2, 0] terms and reduced rank [2, 0, 0, 4]
+row factors [1, 1, 2, 1] normalized [0, 1, 0, 0; 2, 0, 1, 0; 0, 2, 0, 1; 0, 0, 2, 0]
+[3, 11086] reduced [0, 2, 1, 2; 2, 0, 0, 2; 2, 0, 0, 2; 1, 2, 1, 0] terms and reduced rank [1, 0, 1, 2]
+row factors [2, 1, 2, 2] normalized [0, 1, 2, 1; 2, 0, 0, 2; 1, 0, 0, 1; 2, 1, 2, 0]
