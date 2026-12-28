@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–40 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–41 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -2053,4 +2053,143 @@ Replay from here with Python 3.9+.
 set -eo pipefail
 python3 -B diagonal40.py | diff -u diagonal40.txt -
 python3 -B trits40.py | diff -u trits40.txt -
+~~~
+
+### 36. Which shifted ratios are arithmetic?
+
+Cycle 41 · base `b3fe23e78c8f54234afe098c09cd9bc56cbff045` ·
+[Forecast](forecast41.md)
+
+Fix either first sign, joint survival and the diagonal direction.
+For each stable deficit D in §34 let $c_D$ count the six-pair
+words on the 48 signed states of §28. For the signed adjacency
+matrix A and any positive right Perron vector v, the limiting
+conditional probability of D is
+$$
+ \frac{c_D v}{(c_1+c_2+c_4)v}.
+$$
+
+| First sign $\ell$ | D = 1 | D = 2 | D = 4 |
+|---|---:|---:|---:|
+| 1 | .801685501 | .093310704 | .105003793 |
+| 2 | .817123438 | .086046865 | .096829696 |
+
+Entries round down to nine places. Indeed counts at n pairs
+are $c_D A^{n-6}\mathbf1$. Primitivity gives the limit. The
+[integer enclosure](law41.py) uses ratios separately in each
+column of $A^{800}$ and takes extrema, valid since multiplication
+by v averages them with positive weights. [Counts](law41.txt)
+agree with word expansion through ten pairs.
+
+**Exact arithmetic image.** Fix D, a terminal signed state and
+a desired ratio through degree $j+1$, $j\ge1$. For $n\ge j+23$
+the following test is necessary and sufficient, independently
+of D and the first sign.
+
+1. Start in each of the 48 states at time $n-j$ with just
+   $R=r(z)T\bmod T^2$.
+2. Follow j edges of the signed graph to the specified state.
+   For an edge from constant z to w use $P=z-w$ and the §32
+   fractional transformation. Increase the precision by one
+   at each edge.
+3. Accept precisely the resulting ratios. Equivalently read
+   the proposed ratio backwards, retaining possible predecessor
+   states and checking the constant and slope at every step.
+
+Indeed each $c_D$ is nonempty, and $A^{17}$ is positive, hence
+all these starting states occur after the prescribed prefix
+length. The degree then exceeds two. In the fractional step
+the numerator has a factor T and the denominator is a unit,
+so a ratio modulo $T^k$ determines the image modulo $T^{k+1}$.
+The affine cutoff holds throughout since the input degree starts
+at least three and increases by one. Every graph path appends
+actual letters preserving the specified direction and deficit.
+This proves sufficiency. Necessity follows from §34. The same
+argument works from seven pairs if one restricts the starting
+states to the actual support at the chosen time.
+
+For fixed terminal state there are at most $2^j$ admissible
+ratios among $3^j$ formal ones with the required head. The
+last j first letters and terminal constant determine all the
+successive constants and hence the ratio. Already at one step
+over a signed lift of projective state 6 there are exactly two
+choices, from states 0 and 9. Their two second coefficients
+form a nonaffine subset of the ternary line. Thus a linear
+head condition misses a genuine arithmetic restriction even
+after arbitrary prefix length. This test concerns a reversed
+ratio, without prescribing the two arrays separately.
+
+**Sharpness.** Those two paths agree through degree one and
+differ at degree two. Append the same $j-1$ legal edges to
+both. The difference acquires exactly one power of T at each
+step by the determinant calculation of §32. They have identical
+terminal signed state and deficit and agree through j, yet
+their earliest requested letter differs. Thus $j+1$ is sharp
+in the worst case for each deficit. The [replay](image41.py)
+compares reachable triples of deficit, signed state and ratio
+against direct words at eight to ten pairs. The [second table](image41.txt)
+counts distinct state-ratio pairs and the minimum and maximum
+fiber sizes in the unrestricted starting graph through twelve
+steps.
+
+### 37. Moving linear tests with a fixed high part
+
+At the rounded entropy time of §35 restrict the maximization to
+trits involving the last observed pair. The [exact maxima](moving41.txt)
+are smaller than the unrestricted maxima for every tested $m>1$.
+
+| m | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| Sign 1 | .141243 | .071886 | .038928 | .019175 | .006274 |
+| Sign 2 | .131720 | .082433 | .044732 | .016262 | .005330 |
+
+For a character with coefficients $(a_i,b_i)$ on normalized
+positive slots, the affine pullback along a legal edge adds
+phase exponent $a_1(P-ew)$ and replaces each pair by
+$$
+ (a_i+P b_i+P(1+e)a_{i+1},\ b_i+e a_{i+1}),
+ \qquad a_{m+1}=0.
+$$
+This is the transpose of the §31 step with its constant term.
+The highest active pair stays active. The [check](moving41.py)
+compares this rule on zero and the basis for each maximizer,
+and uses the §35 transform to test all coefficients.
+
+**Uniform bound over prescribed high parts.** Fix any linear
+reading B of pairs above k, possibly varying with n. Add a
+uniformly sampled linear reading a of the first k pairs U.
+For every $\eta>0$ the fraction of a for which the resulting
+trit has distance at least $\eta$ from uniform is at most
+$$
+ \frac{4}{9\eta^2}\sum_u \Pr(U=u)^2 .
+$$
+Indeed, with $\omega$ a primitive cube root of unity, the mean
+square of $\mathbb E\omega^{B+a(U)}$ over a is
+$\sum_u|\mathbb E[1_{U=u}\omega^B]|^2$ by orthogonality.
+Ternary total variation is the largest absolute atom deviation,
+at most two thirds of that character modulus. This proves the
+bound for any law. It is checked on every high part in the
+finite tests.
+
+For the diagonal law the collision sum is $O(9^{-k})$ when
+$k^3 4^{L(k)}=o(n)$ with L as in §33. Indeed the comparison
+there gives an L² error at most a constant times
+$3^k\exp(-c n/(k^2 4^{L(k)}))$ on positive-slot differences
+in the stationary chain. The same bound holds for densities
+by the adjoint norm. Returning to uniform surviving histories
+reweights by bounded endpoint factors on the finite base,
+so the marginal density relative to uniform stays bounded in
+L². This proves the assertion even at the entropy boundary
+for m, taking for example $k=\lfloor n^{1/4}\rfloor<m$.
+Thus for **each** prescribed moving high part almost every
+low completion loses bias. The worst completion, including
+the unmodified high reading, remains open.
+
+Replay from this directory with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B law41.py | diff -u law41.txt -
+python3 -B image41.py | diff -u image41.txt -
+python3 -B moving41.py | diff -u moving41.txt -
 ~~~
