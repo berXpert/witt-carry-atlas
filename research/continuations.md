@@ -4,7 +4,7 @@
 
 The [retrospective](../RETROSPECTIVE.md#working-map) uses numbered milestones through 12 and chapters from 13 onward. These roadmaps keep that distinction. Cycle 1 means the first proposed continuation under this format. Historical searches, Lean milestones and signed-study sections keep their original numbers.
 
-**Start with [Chapter 14](chapter14/ROADMAP.md#resume-here--cycle-2)** to investigate the difference between ten certified examples and a uniform rank-two argument. The other three briefs can be taken independently. For the original carry questions, [04](chapter04/ROADMAP.md) and [07](chapter07/ROADMAP.md) meet the later work on descent and exceptional zeros.
+**Start with [Chapter 14](chapter14/ROADMAP.md#resume-here--cycle-3)** to investigate the remaining determinant condition for unbounded marks. The other three briefs can be taken independently. For the original carry questions, [04](chapter04/ROADMAP.md) and [07](chapter07/ROADMAP.md) meet the later work on descent and exceptional zeros.
 
 | Roadmap | Subject | Next question |
 |---|---|---|

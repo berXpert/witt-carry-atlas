@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 2](../chapter14/ROADMAP.md#cycle-2-results--2026-12-28-utc)** gives a [two-prime deletion test](../chapter14/rank2/README.md), an [excess-one parity comparison](../chapter14/comparison2/README.md), [precision bounds](../chapter14/family2/README.md) and a [conditional Lean theorem](../chapter14/formal2/README.md).
+
 **14.9.10–12 · Rational rank and sharpness.** [Ten Hesse fibres](retention/README.md) retain rank two through $k=12$. The [prime triples](excessone/README.md) have excess at least three on both signs. [Division of the sections](sectiondivision/README.md) further restricts excess one on the larger family. The [level-lowering review](lowerreview/README.md) also recovers the upper degrees at 6838 independently.
 
 **14.9.7–9 · Single-curve bounds, local rank and excess.** The [audit](boundsreview/README.md) gives an exact algebraic excess formula. The [local refinement](localrank/README.md) preserves rational rank two for prescribed multiplicative primes. The [analytic test](lowered/README.md) uses residual symbols at lower level, including a rank-two example at conductor 6838. [Four additional Hesse witnesses](excess/README.md) illustrate the range of excesses. Bounded excess along an infinite exact-rank-two sequence remains open.
