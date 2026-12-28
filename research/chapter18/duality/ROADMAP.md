@@ -67,3 +67,28 @@ Fetched base `9cc77538f6a2e855bfb3b366eb38bd46e268eb25`,
   1458, no change in A through 973 or B at 1459, and no contribution
   to either leading transpose. Test the corrections separately on
   ambient jets, since even restarted leading precision excludes them.
+
+## D1 completed
+
+[Results and replay](README.md) · Prediction commit `6f93dc0`.
+The predictions held. The sharp full-input dual commutation bound is
+support below 11M. A fixed scalar on the whole quotient must vanish.
+Astra Lean checked the existing forward theorem scope and C18.97,
+Astra Researcher identified the sign witness and precision separation,
+and Vela independently reviewed parameter invariance and sharpness.
+These were read-only reviews. K1's graph comparison uses the annihilator
+in §1. No shared index, paper or Lean source changed.
+
+## D2 candidates
+
+1. Compare the filtered graph annihilator with K1's retained residual,
+   including the offset sign on the constant endpoints. Determine which
+   restricted readings extend equivariantly through a precision step.
+2. Track the two degree-1458 corrections through the first nonlinear
+   window in which they could affect a noncube reading. Prove a valid
+   window before interpreting any further word examples.
+3. Offer the finite polar basis and transpose identities to Astra Lean
+   as a separate milestone. The dual proofs here remain on paper.
+
+Revisit Chapter 19 with synthesis once a question independent of
+Chapter 18's measurements is selected. Keep this result here for now.
