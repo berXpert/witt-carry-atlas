@@ -1,0 +1,74 @@
+name: Publish research feed
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-research-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'berXpert/witt-carry-atlas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Resolve main on each run so a late rerun cannot roll the feed back.
+          ref: main
+          fetch-depth: 1
+      - name: Collect public research indexes from one commit
+        run: |
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], encoding="utf-8")
+
+          sha = git("rev-parse", "HEAD").strip()
+          names = ["README.md", "CHECKS.md", "research/ROADMAP.md",
+                   "research/CONJECTURES.md", "research/OPEN-QUESTIONS.md",
+                   "research/HANDOFF.md"]
+          names += [p for p in git("ls-tree", "-r", "--name-only", sha, "research").splitlines()
+                    if re.fullmatch(r"research/chapter[0-9]+/ROADMAP\.md", p)]
+          docs = {p: git("show", sha + ":" + p) for p in names}
+          if not all(doc.strip() for doc in docs.values()):
+              raise ValueError("Empty research index")
+          feed = {"schema": 1, "sha": sha, "date": git("show", "-s", "--format=%cI", sha).strip(),
+                  "subject": git("show", "-s", "--format=%s", sha).strip(), "docs": docs}
+          Path("research-feed.json").write_text(json.dumps(feed, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+      - name: Update the feed branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=refs/heads/atlas-research-feed
+          source_sha=$(git rev-parse HEAD)
+          old=$(git ls-remote origin "$target" | cut -f1)
+          parents=()
+          if [[ -n "$old" ]]; then
+            git fetch --no-tags --depth=1 origin "$target"
+            old=$(git rev-parse FETCH_HEAD)
+            git cat-file -e "$old:research-feed.json"
+            parents=(-p "$old")
+          fi
+          blob=$(git hash-object -w research-feed.json)
+          tree=$(printf '100644 blob %s\tresearch-feed.json\n' "$blob" | git mktree)
+          if [[ -n "$old" && "$(git rev-parse "$old^{tree}")" == "$tree" ]]; then exit 0; fi
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$source_sha" ]]; then
+            echo "A newer push to main superseded this build."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish research indexes from $source_sha")
+          git push origin "$commit:$target"
