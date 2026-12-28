@@ -1,0 +1,5 @@
+# C14.164 · Finite tail test fixed before scoring
+
+Base `b26ef9ed8012ea1964fbdef601babbfbf11aa1c9`. Take all three disjoint boxes $13X<m\le14X$, $X<n\le2X$ with $X=1000,2000,4000$. Use the broader finite-panel conditions of the density handoff. Require coprimality, $6\mid m$, the roots 4 and 5 modulo 11 and 23 and valuation one at both. Keep every eligible input in the ledger. Identify exactly two distinct window primes in [47,167] on the two octics together, both simple. Score every such input with an invertible four-prime restriction. Do not select by any remaining factors.
+
+Use PARI factorization with proved primes and exact reconstruction on both sides for the scored set. Compute the full matrix, remove the four marked coordinates and one permitted omission on each side, check ranks and tabulate the tail size, nullity and proposed cost by box and split. Keep odd orders, repeated factors, failures and orders above ten. Report unresolved scores separately with worst-case impact. No sieving of other primes. These small boxes test the statistic on an explicit population and cannot establish the proposed density or asymptotic tail law.
