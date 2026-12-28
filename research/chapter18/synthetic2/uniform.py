@@ -49,12 +49,13 @@ def check_planes():
         assert n in [(0,1,0),(0,0,1)]
         # Normalize d to c or sc. The missing direction is sd.
         d = [c if n[2] else s*c for s,c,u in states]
-        v = [u+s*a for (s,c,u),a in zip(states,d)]
-        inputs = [[1]*12, [s for s,c,u in states], d, v]
-        quad = [[a*b for a,b in zip(x,y)]
-                for x,y in combinations_with_replacement(inputs,2)]
-        target = [u*a for (s,c,u),a in zip(states,d)]
-        assert rank(quad+[target]) == rank(quad)+1
+        for scale in signs:
+            v = [u+scale*s*a for (s,c,u),a in zip(states,d)]
+            inputs = [[1]*12, [s for s,c,u in states], d, v]
+            quad = [[a*b for a,b in zip(x,y)]
+                    for x,y in combinations_with_replacement(inputs,2)]
+            target = [u*a for (s,c,u),a in zip(states,d)]
+            assert rank(quad+[target]) == rank(quad)+1
     assert (planes,passed) == (13,2)
     print(planes,'planes,',passed,'injective, neither supports the cubic')
 

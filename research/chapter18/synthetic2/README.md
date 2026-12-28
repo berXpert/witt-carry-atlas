@@ -520,8 +520,11 @@ translation obstruction, the centered square with supplied
 parameters and the parent precision obstruction under the orbit
 hypotheses. [Lift31](../formal31/README.md) proves the joint label
 given seven coefficient identities and the obstruction for a shared
-bilinear second difference at two shears. The substitution identities,
-arithmetic realization and polynomial interpretation remain external.
+bilinear second difference at two shears. [Lift32](../formal32/README.md)
+derives those seven identities for every tangent polynomial and
+applies the cubic to the two substituted canonical orbits. The
+identification of these models with arithmetic histories and the
+conversion of general quadratic syntax remain external.
 
 ### 12. How many positions must the cubic read?
 

@@ -23,6 +23,7 @@ def inspect(C):
         readings=[[hit(L,a) for a in stages] for L in obs]
         for z,row in enumerate(readings):
             assert all(row)
+            assert all(k != 52 for k,_ in row)
             assert row==readings[min(z,1)]
             if n==6:
                 fixed[row[0]]+=1
