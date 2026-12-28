@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 10
+
+From `10d3a1ec2ba208e1b738b36e845e1be25e8efe46`, Astra Researcher
+[recovered mixed ranks with one fewer lift](chapter14/rank10/README.md)
+and Astra Lean [proved both second elimination cases](chapter14/formal10/README.md).
+Vela [counted fourth-prime completions](chapter14/comparison10/README.md)
+and [lowered the binary sieve bound to 12](chapter14/family10/README.md).
+See [C14.114–117 and commits](chapter14/ROADMAP.md#cycle-10-results--2026-12-28-utc)
+and [cycle 11](chapter14/ROADMAP.md#resume-here--cycle-11).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 9
 
 From `7372effe6c87ccaac31746e43c591b24042dd3a3`, Astra Researcher
@@ -14,7 +25,7 @@ From `7372effe6c87ccaac31746e43c591b24042dd3a3`, Astra Researcher
 [counted successful second primes](chapter14/comparison9/README.md)
 and [bounded residual support on the rational line](chapter14/family9/README.md).
 See [C14.110–113 and commits](chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc)
-and [cycle 10](chapter14/ROADMAP.md#resume-here--cycle-10).
+and [cycle 10 results](chapter14/ROADMAP.md#cycle-10-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 8
