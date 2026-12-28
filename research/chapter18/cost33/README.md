@@ -438,3 +438,5 @@ The optional [ghost comparison](ghost.py) takes the
 rows, pending forms, 1 and a four-line trit file in order
 X,Y for 1068 then X,Y for 1132. The independent raw
 control agreed through 2916 in X and 3416 in Y.
+
+See the [independent ghost replay](../ghost33/README.md) to generate the trit file.

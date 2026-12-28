@@ -18,6 +18,7 @@ src=src.replace('32076+i','9*i').replace('assert(argc==3);','''assert(argc==3);
     std::string tail;
     while(std::cin>>prefix>>tail>>p>>s>>q)jobs[prefix].push_back({tail,p,s,q});''')
 src=src.replace('std::thread a(worker),b(worker);','').replace('a.join();b.join();','')
+src=src.replace('r.run(rec,k);','for(int j=0;j<4;j++)if(!jobs[4*k+j].empty()){r.run(rec,k);break;}')
 with TemporaryDirectory() as tmp:
     cpp=Path(tmp)/'main.cpp'
     cpp.write_text(src)

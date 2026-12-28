@@ -58,5 +58,31 @@ on Apple Silicon.
 set -eo pipefail
 work=$(mktemp -d)
 c++ -std=c++17 -O3 ghost.cpp -lgmpxx -lgmp -o "$work/ghost"
-"$work/ghost" | python3 -B check.py
+"$work/ghost" | tee "$work/ghost.txt" | python3 -B check.py
 ~~~
+
+To compare with the reducer, retain the rows and pending forms
+from the [53-unit replay](../cost33/README.md) in the same
+scratch directory. From this directory run
+
+~~~sh
+(cd ../cost33 && python3 -B ghost.py "$work/rows" "$work/pendingforms" 1 "$work/ghost.txt")
+~~~
+
+## Downstream precision audit
+
+All four stripped arrays also agree through index 3644 with
+[fast_suffix.cpp](../../../exploration/fast_suffix.cpp). Comparing
+with the shorter recursion exposed three incorrect shifts and a
+missing contribution at 648. See the [certified coefficient
+windows](../scale13/precision.md) and [earlier scans](../cost16/README.md).
+The 403-row midpoint and plus replays for cycles 26–32 reproduced
+their archived outputs, as did the cycle 29 and 30 boundary tests.
+Scans for cycles 26–30 now skip prefixes without jobs.
+
+For cycles 31–33 the joint cancellation check starts at 330.
+This treats the first array at thirteen units as unknown from
+offset 729 + 330, covering the correction at 729 + 405.
+The [conservative replay](../cost33/README.md#conservative-replay)
+explains why this suffices and where the separate wide calculation
+enters. Agreement here does not certify arbitrary later coefficients.
