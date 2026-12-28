@@ -1,0 +1,7 @@
+primes, joint classes with signs [166, 76632]
+height, A and B doubles, further hits [1000, [0, 0], 0]
+first hit [2000, 2, 1308, 67, 2423, 352137835552203707567]
+height, A and B doubles, further hits [2000, [0, 1], 0]
+first hit [3000, 1, 1740, 289, 8389, 32219965264334932439]
+first hit [3000, 2, 984, 145, 8627, 2703899571206408807]
+height, A and B doubles, further hits [3000, [1, 1], 0]

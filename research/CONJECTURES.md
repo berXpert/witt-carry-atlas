@@ -883,6 +883,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.123 | In iterated limits the two uniform B sampling rules give upward nullity probability $3^{-s}$ from state $s$. Choosing a jump when available gives $(4\cdot3^{-s}+9^{-s})/5$. | 🟢 [Distribution](chapter14/comparison12/README.md) · 🔵 [Checks](chapter14/comparison12/check.gp) |
 | C14.124 | On the sifted sets the unresolved double prime lies between exponents two and three up to logarithms outside a negligible set. | 🟢 [Cofactor argument](chapter14/family12/README.md) · 🔵 [Local determinants](chapter14/family12/replay.txt) |
 | C14.125 | Lean certifies the two-column criterion on normalized four-coordinate alternating blocks, including identical observations with ranks two and four. | ✅ [Two.lean](chapter14/formal12/Two.lean) · [Scope](chapter14/formal12/README.md) |
+| C14.126 | The fixed query projection test is exact. Adaptive choices can strictly reduce the worst-case cost. | 🟢 [Minimax recurrence](chapter14/rank13/README.md) · 🔵 [Controls](chapter14/rank13/replay.txt) |
+| C14.127 | The two-step B nullity law holds on average at equal prime cutoffs before imposing exact support, under C14.119. | 🟢 [Cubic reduction](chapter14/comparison13/README.md) · 🔵 [Checks](chapter14/comparison13/check.gp) |
+| C14.128 | Projective collisions remove a logarithm from the single-twist count on the sifted sets. A power loss remains above the mass scale. | 🟢 [Proof](chapter14/family13/README.md) · 🔵 [Controls](chapter14/family13/replay.txt) |
+| C14.129 | Lean verifies all three ranks of a free alternating block of order four and the sharp three-query worst case. | ✅ [Free.lean](chapter14/formal13/Free.lean) · [Scope](chapter14/formal13/README.md) |
 
 ## Operator and matrix study
 
