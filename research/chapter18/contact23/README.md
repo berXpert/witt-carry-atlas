@@ -18,7 +18,7 @@ response windows in the original word parameter.
 
 ## What changes at the cut
 
-Write $D=t\\,d/dt$. Use [the centered rows](../blocks/README.md#the-row-and-its-valuation)
+Write $D=t\,d/dt$. Use [the centered rows](../blocks/README.md#the-row-and-its-valuation)
 and orient both seeds to first sign $x=-1$ and second sign 1.
 Direct ghosts give the following orders on the stripped rows A,B
 for both seeds.
@@ -46,7 +46,7 @@ Then the primitive first constant at the old cut is zero by the
 
 Write R = `2112121222`. If the second trit entering R is 1 the
 final trigger is zero. For 2 the suffix valuation is two, so the
-$k+1$ earlier pairs give $d\\le k+3$. For zero the row is
+$k+1$ earlier pairs give $d\le k+3$. For zero the row is
 $$
  T^3(-T-xT^2,1+xT^3).
 $$
@@ -60,7 +60,7 @@ trit is zero, so b drops out. Divide the resulting row by $T^4$.
 
 * If $a=-1$, the first polynomial starts at degree two and the
   second has constant one. The next reverse step gains one T but
-  leaves first constant $a' x\\ne0$ after division, where $a'$ is
+  leaves first constant $a' x\ne0$ after division, where $a'$ is
   that step's first digit. This prevents another gain, or violates
   the seed equation if already at the old cut.
 * If $a=1$, the row is $(T+x)^2(T,1+xT)$ and the current trit is 1.
@@ -68,19 +68,19 @@ trit is zero, so b drops out. Divide the resulting row by $T^4$.
   now apply to the k remaining pairs. They must alternate back to
   trit 1, beginning forward with 22. Their actual first pair is 11.
 
-Thus $d\\le k+3$ for every nonempty insertion under sparse silence.
+Thus $d\le k+3$ for every nonempty insertion under sparse silence.
 
 ## Convert the loss to a graph hit
 
-The target is $51\\cdot81\\cdot3^k$. The first seed has a forced
+The target is $51\cdot81\cdot3^k$. The first seed has a forced
 [boundary coefficient](../contact21/README.md#a-forced-boundary-coefficient)
-at $54\\cdot3^d$. For the second seed the initial 11 has $e=0$
+at $54\cdot3^d$. For the second seed the initial 11 has $e=0$
 and reaches zero before the first loss. The [first-loss proof](../contact22/README.md#stop-at-the-first-pair-that-loses-a-power)
 needs only the bound on d just proved, the initial seed equation
-and the pair updates. With i pairs before the loss, $i\\ge1$,
-$h=81\\cdot3^i$ and $j=d-i$, the hit is no later than
+and the pair updates. With i pairs before the loss, $i\ge1$,
+$h=81\cdot3^i$ and $j=d-i$, the hit is no later than
 $$
- (h+10)3^j\\le253\\cdot3^{k+2}.
+ (h+10)3^j\le253\cdot3^{k+2}.
 $$
 Both bounds are inside the graph window and give the stated fractions.
 For k zero the original record words are unchanged.
@@ -96,7 +96,7 @@ first pair of the original suffix, even at its end.
 Here is a finite proof using [reverse rows](cuts.py). The two
 [additional forecasts](prediction.md) preceded the respective
 computations in commits `6d47ab1` and `e13222c`.
-Only the case $d\\ge k+4$ needs exclusion. Out of $6+k$ reverse
+Only the case $d\ge k+4$ needs exclusion. Out of $6+k$ reverse
 steps, at most two can then fail to gain a power of T.
 
 1. Start with either final trigger s and row $(1+sT,s-T)$, since
