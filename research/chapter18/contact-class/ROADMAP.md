@@ -77,3 +77,38 @@ gives pullback along paths at fixed absolute surplus.
 4. A vanishing jet at 48D gives only a lower bound. Extending the
    transfer, interior zeros and other entrances remain separate
    problems. Keep this track local until shared synthesis is agreed.
+
+## K2 result and Paper III handoff
+
+Integrated start `e6419552126ddee2522d81a361bdd2993674d310`.
+[Forecast](k2/prediction.md) `26e292a`, joint refinement `72dee67`,
+linear costs `78af855`, sign and intermediate layer `078e6d5`.
+[Research note](k2/README.md) · [Signed decoder](k2/decode.py).
+
+The stable-surplus question has a restricted positive answer for
+the actual leading term on the eligible language. The minimal
+signed machine has 453 states. The single projected H orbit fails
+even at full transfer precision. The fixed-coordinate and joint
+questions survived their respective finite tests. The K1 child
+class failure did not give a depth failure.
+
+### Next independent cycle K3
+
+1. Separate joint orbits of projected H and E from single H orbits.
+   Freeze simultaneous substitution constraints and exploit the
+   residual stabilizer of a visible monomial before a larger scan.
+   Keep fixed-coordinate decoding separate. Coordinate any extension
+   of the genuine-history census with the duality track.
+2. Investigate a smaller intrinsic response state for all ties.
+   The K2 machine requires the original pair stream and returns
+   ineligible off its language. It does not transport higher
+   coefficients. Seek unequal child depths from equal parent
+   graph jets or prove descent in a specified smaller domain.
+3. Suggested Astra Lean targets are tangent normalization of a
+   noncube jet and the implication from stable successor partitions
+   to equality on all continuations. Research review should check
+   loop completeness, the negative slot scaling and the linear
+   search independently. These are proposed tasks.
+4. Keep extension beyond 48D and changes of entrance separate.
+   Paper III should distinguish intrinsic classes, coordinate
+   automata, and finite lower bounds.
