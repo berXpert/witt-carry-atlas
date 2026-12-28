@@ -1,0 +1,29 @@
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+from filter import live
+import sys
+
+base=Path('../scale13').resolve()
+src=(base/'reduce.cpp').read_text()
+unit=(base/'unit.cpp').read_text().replace('N=1943','N=2600')
+src=src.replace('#include "unit.cpp"',unit)
+src=src.replace('struct Reduced', '''
+#include <vector>
+#include <tuple>
+std::vector<std::tuple<std::string,int,int,int>> jobs[2048];
+struct Reduced''')
+src=src[:src.index('    void next(')]+Path('plus.inc').read_text()+src[src.index('int main'):]
+src=src.replace('32076+i','9*i').replace('assert(argc==3);','''assert(argc==3);
+    int prefix,p,s,q;
+    std::string tail;
+    while(std::cin>>prefix>>tail>>p>>s>>q)jobs[prefix].push_back({tail,p,s,q});''')
+src=src.replace('std::thread a(worker),b(worker);','').replace('a.join();b.join();','')
+with TemporaryDirectory() as tmp:
+    cpp=Path(tmp)/'main.cpp'
+    cpp.write_text(src)
+    jobs=list(live())
+    print('sparse',len(jobs),flush=True)
+    data=''.join(f"{int(w[:11].translate(str.maketrans('12','01')),2)} {w[11:]} {p} {s} {q}\n" for w,p,s,q in jobs)
+    run(['c++','-I',str(base),'-O3','-std=c++17',str(cpp),'-o',tmp+'/scan'],check=True)
+    run([tmp+'/scan',sys.argv[1],'403'],text=True,input=data,check=True)
