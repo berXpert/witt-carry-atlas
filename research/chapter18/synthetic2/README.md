@@ -1944,3 +1944,11 @@ does not multiply the spectral contraction by the size of S.
 An individual difference is already an allowed test function,
 and orthogonality alone gave the maximum of the individual
 operator norms. A stronger time estimate needs additional input.
+
+**Time consequence.** For slot s the [recursive rotations](../mid39/README.md#faster-rotation)
+at an assigned anchor cost $O(s\,2^{L(s)})$ pairs, where
+$L(s)=\log_2^*s$. The proof of §30 therefore gives a sufficient
+condition $m^3 4^{L(m)}=o(n)$ for the signed limit. The improvement
+comes from shortening the comparison paths. The lower bound for
+this specific way of building rotations is not a lower bound on
+mixing time.
