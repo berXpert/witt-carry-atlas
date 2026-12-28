@@ -911,6 +911,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.135 | At matching parity the limiting full-rank probability before conditioning is about 63.90% under uniform sampling and 69.04% when preferring jumps. | 🟢 [Endpoint law and range](chapter14/comparison15/README.md) · 🔵 [Checks](chapter14/comparison15/check.gp) |
 | C14.136 | At the balanced scale any one block of at most $T^{7/5-\delta}$ Fourier modes per prime saves a power at zero shift for fixed $0<\delta\le1/5$. | 🟢 [Determinant and Fourier proof](chapter14/family15/README.md) · 🔵 [Controls](chapter14/family15/replay.txt) |
 | C14.137 | Lean certifies the weight-three line cover, exclusion of weight four and quotient witnesses for the binary triples. | ✅ [Plane.lean](chapter14/formal15/Plane.lean) · [Scope](chapter14/formal15/README.md) |
+| C14.138 | In the alternating game, savings of three and four first occur at sizes 20 and 26. A size-twelve arithmetic gap of two persists at weight 1,594,426. | 🟢 [Proof](chapter14/rank16/README.md) · 🔵 [Witness](chapter14/rank16/large.gp) |
+| C14.139 | For fixed denominator, local primality weights preserve the limiting rank probabilities. Common-height weights preserve the fixed-length law. | 🟢 [Local factors and limits](chapter14/comparison16/README.md) · 🔵 [Checks](chapter14/comparison16/check.gp) |
+| C14.140 | Disjoint frequency blocks of restricted total length save a power. The high-frequency second moment alone loses a factor of order $T^{5/8}$ after Cauchy–Schwarz. | 🟢 [Estimates](chapter14/family16/README.md) · 🔵 [Controls](chapter14/family16/replay.txt) |
+| C14.141 | Lean verifies the C14.134 projected kernel and the fixed projection test for arbitrary omitted coordinate sets. | ✅ [Kernel.lean](chapter14/formal16/Kernel.lean) · [Scope](chapter14/formal16/README.md) |
 
 ## Operator and matrix study
 
