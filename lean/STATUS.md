@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift28](../research/chapter18/formal28/README.md)** proves the six triangular pivots and the uniform scalar obstruction in Paper II §6 under the stated fiber configurations. The orbit census and §8 cost theorem remain external.
+
 **[Lift27](../research/chapter18/formal27/README.md)** proves the residual exact sequence, negative-sign bijectivity, forgetting and signed substitution laws. The arithmetic orbit census and Paper II separation theorem are external.
 
 **[Lift26](../research/chapter18/formal26/README.md)** proves the first possible change for arbitrary positive substitution step, including tied cancellation and a common coefficient test. Later simultaneous equations remain outside this theorem.

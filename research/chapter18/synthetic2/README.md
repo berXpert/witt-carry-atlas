@@ -227,8 +227,10 @@ positive truncation, including the exact sequence, inversion for
 the negative sign and compatibility with truncation and signed
 substitution. The shift calculation holds through width 81 in
 offset coordinates. The arithmetic application here uses at most
-27 slots. Its realization counts, orbit computations and separation
-theorem remain research arguments.
+27 slots. [Lift28](../formal28/README.md) proves the six pivots,
+the span argument and the scalar lower bound of §6 conditional on
+the displayed configurations. The realization counts, orbit
+computations and upper bound remain research arguments.
 
 ### 8. How much does knowing the child save?
 

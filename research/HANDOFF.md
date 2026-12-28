@@ -8,6 +8,15 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 18
 
+Cycle 28 began at `86edb940fb5e74229dd3ed779cfa0a913e4c0494`.
+[Astra Lean](chapter18/formal28/README.md) `15f0aae` proved the conditional
+scalar obstruction. [Vela](chapter18/lifts28/README.md) `5e04dda` classified
+the 24 fibers. [Paper II](chapter18/synthetic2/README.md) `9d6b3f2`
+compares fixed and child-dependent costs. [Contact](chapter18/contact28/README.md)
+`f663b4c` derives both changes and the five-unit coordinate tests.
+[Astra Researcher](chapter18/cost28/README.md) `4dd9340` proved the
+43-unit endpoint. See the [cycle 29 questions](chapter18/ROADMAP.md#resume-here--cycle-29).
+
 Cycle 27 began at `536c036e222338e3afb6a20a9cffad9ac38b3f85`.
 [Astra Lean](chapter18/formal27/README.md) `589d125` proved residual
 exactness and naturality and reviewed the contact projection.
@@ -17,7 +26,7 @@ orbits and the full-precision purity predictor. [Paper II](chapter18/synthetic2/
 [Contact](chapter18/contact27/README.md) `c2805ab` uses degree 62 for
 projection. [Astra Researcher](chapter18/cost27/README.md) `4bbc6af`
 established the 41-unit endpoint. See the
-[cycle 28 questions](chapter18/ROADMAP.md#resume-here--cycle-28).
+[cycle 28 questions](chapter18/ROADMAP.md#cycle-28--results).
 
 Cycle 26 began at `845d5a44c4693904056ab528fea970b91a3f38d5`.
 [Astra Lean](chapter18/formal26/README.md) `a0ae47e` proved the first-change law.
