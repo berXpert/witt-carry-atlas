@@ -1680,6 +1680,27 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 4
+
+The [cycle 4 results](research/chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc) use the [cycle 2 dependencies](#chapter-14--cycle-2). Run from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+export FLINT_PYTHON="${FLINT_PYTHON:-python3}"
+sh research/chapter14/rank3/check.sh "$gp"
+sh research/chapter14/rank4/check.sh "$gp"
+"$gp" -fq -s 512M research/chapter14/comparison4/check.gp
+"$gp" -fq -s 512M research/chapter14/comparison3/check.gp
+sh research/signed/excessone/check.sh "$gp" --full
+sh research/chapter14/family4/check.sh "$gp"
+sh research/chapter14/formal4/check.sh
+~~~
+
+The deterministic checks cover both weight-16 models, layer orders 50 and 90 in the new transfer, the 4720 control, 89 triples, a second search through the minimum and five new Lean axiom reports. The full replay regenerates the archived Fourier controls before comparing them. The budget script reads the saved files. No moment on the minimum triple was computed.
+
+Separately, `sh research/chapter14/rank4/check.sh "$gp" --attempt` tries both independent rank calculations with a 512 MB stack and a 12-second GP alarm per call. Both returned `e_STACK` here. These attempts supply no rank certificate.
+
 ## Chapter 14 · Cycle 3
 
 The [cycle 3 results](research/chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc) use the [cycle 2 dependencies](#chapter-14--cycle-2). Run from the repository root.

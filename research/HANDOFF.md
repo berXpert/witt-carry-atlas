@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 4
+
+From `9d9c92b8d38f5128412706124c38d364ac037da8`, Astra Researcher
+[reduced the independent rank bound to a ray class test](chapter14/rank4/README.md)
+and Astra Lean [proved the obstruction to deleting two coordinates](chapter14/formal4/README.md).
+Vela [found two unramified classes with no ordinary classes](chapter14/comparison4/README.md)
+and [certified the minimum weight-one triple conductor](chapter14/family4/README.md).
+See [C14.90–93 and commits](chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc)
+and the [cycle 5 briefs](chapter14/ROADMAP.md#resume-here--cycle-5).
+The second weight-16 rank and C14.70 remain open.
+
 ## Chapter 14 · Cycle 3
 
 From `36a6a103c44a2a9a380b4c3952a7710a1698dd97`, Astra Researcher
@@ -14,7 +25,7 @@ From `36a6a103c44a2a9a380b4c3952a7710a1698dd97`, Astra Researcher
 Vela [tested excess two](chapter14/comparison3/README.md) and
 [reduced the direct moment budget](chapter14/family3/README.md).
 See [C14.86–89 and commits](chapter14/ROADMAP.md#cycle-3-results--2026-12-28-utc)
-and the [cycle 4 briefs](chapter14/ROADMAP.md#resume-here--cycle-4).
+and the [cycle 4 results](chapter14/ROADMAP.md#cycle-4-results--2026-12-28-utc).
 The matched controls leave C14.70 open.
 
 ## Chapter 14 · Cycle 2

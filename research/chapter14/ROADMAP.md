@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 4 tests](#resume-here--cycle-4). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 5 tests](#resume-here--cycle-5). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 3 handoff](../HANDOFF.md#chapter-14--cycle-3) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 4 handoff](../HANDOFF.md#chapter-14--cycle-4) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -110,9 +110,30 @@ See the [combined replay](../../CHECKS.md#chapter-14--cycle-3) and the [claim re
 3. **Family boundaries.** Seek a cheaper degree-four test on the first original triple. Compare a lower-level computation and direct moment extraction with the C14.84 budget. Reproduce the zero and nonzero controls and state which period and precision hypotheses survive any shortcut.
 4. **Formal scope.** Formalize the linear algebra step of C14.83. Under a two-dimensional radical hypothesis relate nondegeneracy on the retained coordinates to injectivity of projection on the deleted pair. Test opposite and same-octic deletions. Keep the section and Tate inputs external.
 
-## Resume here · Cycle 4
+## Cycle 4 results · 2026-12-28 UTC
+
+The four assignments began at fetched `9d9c92b8d38f5128412706124c38d364ac037da8`.
+Integration includes Chapter 18 cycle 30 at `cf26492`. See [checks and limits](../../CHECKS.md#chapter-14--cycle-4).
+
+| Task and commit | Result | Remaining limit |
+|---|---|---|
+| 1 · [Independent descent](rank4/README.md) · `9efa5c9` | C14.90. The sections are independent modulo doubles on both weight-16 controls. Rank is at most two plus the 2-rank of a specified cubic ray class group. | Both 512 MB PARI attempts exhausted the stack. The ray class ranks are unknown. At 17306 the interval remains 2–4. |
+| 2 · [Excess two without ordinary classes](comparison4/README.md) · `5deb3d7` | C14.91. At $t=-2661$ the ordinary rational 3-Selmer group vanishes, but two transferred classes span the unramified group. Both weights are 28 and both signed degrees are 30. | The layer-four primitive valuation 50 alone is inconclusive. Equality here uses the parent at 4528 and external arithmetic inputs. |
+| 3 · [Minimum conductor](family4/README.md) · `ec56051` | C14.92. Of 89 weight-one triples through the archived cutoff, $(13,227,1423)$ minimizes the conductor. Independent reverse enumeration agrees. | The direct budget still exceeds one trillion updates. Both degree-four trits remain unknown. |
+| 4 · [All two-coordinate deletions fail](formal4/README.md) · `1fa50eb` | C14.93. Ten distinct radical vectors suffice to force degeneracy. Lean checks the four-dimensional zero pairing. | Identifying the radical and lifting the residual vectors in C14.86 require arithmetic and block calculations outside this proof. |
+
+**C14.70 remains open.** A failed minor cannot distinguish extra rational points from nontrivial 3-torsion in the Tate–Shafarevich group. The independent bound identifies a sufficient test, but it has not certified rank two at 17306.
+
+### Original cycle 4 briefs
 
 1. **Rank retention.** On the six-prime progression compare the two weight-16 controls using a rank bound independent of the obstruction matrix. Can a second descent distinguish extra rational points from extra Selmer classes at $i=17306$? Record model sizes, certification limits and inconclusive results. Keep the question at unbounded marks separate.
 2. **Excess comparison.** At excess two, derive necessary conditions for a vanishing rational unramified group. Try the primitive Fitting bound at the first layer where all marked local obstructions die. Test the case with ordinary dimension at most the prime count and no visible unramified section. Separate an actual vanishing certificate from absence of known points. Use 4720 as a positive control.
 3. **Family boundaries.** Search for smaller conductors within the original triple conditions at weight one. State the cutoff and justify every local condition. Compare the best certified candidate with the C14.88 budget before attempting both signed moments. Keep the larger-family controls separate.
 4. **Formal scope.** Extend C14.89 to the failure case. Show that more than nine radical vectors prevent a nondegenerate restriction after two deletions. Check a four-dimensional example and state which arithmetic inputs would be needed for the weight-16 controls.
+
+## Resume here · Cycle 5
+
+1. **Rank retention.** Separate the real-sign contribution to the C14.90 ray class bound from the ordinary cubic class group. Test the necessary unit signatures and the local square classes on a tractable smaller Hesse control first. State which certificates scale to 12334 and 17306. Keep any heuristic class estimates separate.
+2. **Excess comparison.** Vary the specialization from the 4528 parent while preserving the local identification of the unramified group. Compare the two local projections in C14.91 with a case of lower projection rank. Record what this determines about ordinary Selmer and what further evidence would certify rational rank.
+3. **Family boundaries.** On the C14.92 minimum, design a bounded-memory moment computation. Verify a short block against the existing coefficient generator and recover both larger-family controls. Measure coefficient generation separately from accumulation and give a realistic full-run estimate before scaling.
+4. **Formal scope.** Formalize the kernel lift used at 17306. Given an invertible forced block and a zero Schur complement, construct an injection from the four residual coordinates into the radical. Combine with C14.93 and check a nonzero coupling block. Keep the GP data and arithmetic identification external.
