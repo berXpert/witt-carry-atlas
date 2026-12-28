@@ -1826,6 +1826,22 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 24
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-24-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank24/check.sh "$gp"
+python3 -B research/chapter14/comparison24/check.py
+"$gp" -q -f research/chapter14/comparison24/check.gp
+sh research/chapter14/family24/check.sh "$gp"
+sh research/chapter14/formal24/check.sh
+~~~
+
+The checks cover corrected lifts, sign orbits, parity models, the fresh 5,145 eligible rows, both order-four panels and the four-entry inequalities. Lean uses compiled evaluation for the exhaustive identity check.
+
 ## Chapter 14 · Cycle 23
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-23-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
