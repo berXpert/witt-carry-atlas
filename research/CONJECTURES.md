@@ -834,6 +834,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.95 | At $t=75/47,-171/70$ from the 4528 parent, both have $d_0=\dim U_0=2$, weight 28 and signed degrees $(30,30)$. The respective rational ranks are zero and two. | 🟢 [Local projections, parity and independent rank evidence](chapter14/comparison5/README.md) · 🔵 [Witnesses](chapter14/comparison5/check.gp) |
 | C14.96 | Streaming in blocks of 32,768 reproduces all 432 accumulator entries of the C14.75 controls. The minimum-conductor run was sampled only. | 🔵 [Benchmark and limits](chapter14/family5/README.md) · [Verifier](chapter14/family5/verify.py) |
 | C14.97 | For a compatible pairing with the supplied block laws, a right inverse and zero Schur complement on four residual trits give an injection into the radical, precluding all two-coordinate deletions. | ✅ [Lift.lean](chapter14/formal5/Lift.lean) · [Scope and control](chapter14/formal5/README.md) |
+| C14.98 | On the four C14.94 controls the even-root dyadic prime lies in twice the ray group. All quadratic characters survive, four at $s=2$ and eight at $s=6$. | 🟢 [Positive witness](chapter14/rank6/README.md) · 🔵 [Character tests](chapter14/rank6/replay.txt) |
+| C14.99 | Both old projections vanish at $69/38$ and $4815/176$. A single auxiliary point distinguishes ordinary dimensions two and four, attained by rational points. Both have weight two and signed degrees four. | 🟢 [Alternating obstruction](chapter14/comparison6/README.md) · 🔵 [Witnesses](chapter14/comparison6/check.gp) |
+| C14.100 | Adding tagged slots saves 14,798 trace calls on five spaced windows and none on the contiguous control. Both policies match all four C14.75 rows. | 🔵 [Measured costs](chapter14/family6/README.md) · [Restart test](chapter14/family6/paired.py) |
+| C14.101 | For the supplied matrices at 17306 and 12334 respectively, Lean proves failure of every two-coordinate deletion and verifies a nonzero reduced entry. | ✅ [Matrix.lean](chapter14/formal6/Matrix.lean) · [GP and translation boundary](chapter14/formal6/README.md) |
 
 ## Operator and matrix study
 

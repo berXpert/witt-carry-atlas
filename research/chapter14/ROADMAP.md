@@ -2,13 +2,13 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 6 tests](#resume-here--cycle-6). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 7 tests](#resume-here--cycle-7). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 5 handoff](../HANDOFF.md#chapter-14--cycle-5) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 6 handoff](../HANDOFF.md#chapter-14--cycle-6) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -152,9 +152,30 @@ See the [combined replay](../../CHECKS.md#chapter-14--cycle-5) and [claim regist
 3. **Family boundaries.** On the C14.92 minimum, design a bounded-memory moment computation. Verify a short block against the existing coefficient generator and recover both larger-family controls. Measure coefficient generation separately from accumulation and give a realistic full-run estimate before scaling.
 4. **Formal scope.** Formalize the kernel lift used at 17306. Given an invertible forced block and a zero Schur complement, construct an injection from the four residual coordinates into the radical. Combine with C14.93 and check a nonzero coupling block. Keep the GP data and arithmetic identification external.
 
-## Resume here · Cycle 6
+## Cycle 6 results · 2026-12-28 UTC
+
+The four assignments began at fetched `c2027239c567e188e245f9e985e1a7eea5f11015`.
+See the [combined replay](../../CHECKS.md#chapter-14--cycle-6) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Task and commit | Result | Limit |
+|---|---|---|
+| 1 · [Dyadic prime](rank6/README.md) · `8012786` | C14.98. A totally positive generator shows that the even-root prime is a double in all four ray groups. All four characters survive at $s=2$, all eight at $s=6$. | The two large character counts remain unknown. This local test does not improve the rank bound at 17306. |
+| 2 · [Zero projections](comparison6/README.md) · `b96257e` | C14.99. An auxiliary point at $-75/11$ distinguishes ordinary 3-Selmer dimensions two and four. Independent points prove ranks two and four at $69/38$ and $4815/176$, respectively. | Both curves have full weight two and signed degrees four. Varying the second mark while retaining the required local data remains open. |
+| 3 · [Cache comparison](family6/README.md) · `ba38dbd` | C14.100. The extra cache saved 14,798 trace calls on spaced samples and none on five adjacent blocks. Both strategies reproduced 432 control entries and survived cold restarts. | Keep the dense cache for now. A full sequential run still looks like a year or more on one process. Neither minimum-conductor moment was computed. |
+| 4 · [Concrete matrices](formal6/README.md) · `5b9c731` | C14.101. Lean proves every two-coordinate deletion fails at 17306 and checks a nonzero Schur entry at 12334 for the supplied matrices. | The extraction, translation and arithmetic identification remain external. |
+
+**C14.70 stays open.** The auxiliary point gives a way to test an obstruction without already knowing the rational rank. The rank-two witness has bounded weight. The separate weight-16 control at 17306 still has rank in 2–4.
+
+### Original cycle 6 briefs
 
 1. **Rank retention.** Test whether the even-root dyadic prime survives modulo doubles in the ray group, starting with the two small controls. Compute which quadratic characters remain after imposing its local condition. Separate class group certification from tests that can work on the large cubics without a full group computation.
 2. **Excess comparison.** Seek a projection of rank zero from the same 4528 parent. With two split marks, identify the obstruction that distinguishes ordinary dimensions two and four. Use the existing rank-one and rank-two projections as controls and record cutoffs and inconclusive cases.
 3. **Family boundaries.** Reduce the repeated cost of large-prime traces in the C14.96 stream. Compare two bounded cache strategies on identical windows and both controls, counting calls, peak memory and elapsed time. Include a restart test. Require a new cost estimate before any full moment run.
 4. **Formal scope.** Connect the lift theorem to a finite matrix example with six forced and four residual coordinates. Check the zero Schur identity from supplied entries, including the change to compatible bases if required. Use 12334 as a negative control and keep the arithmetic identification external.
+
+## Resume here · Cycle 7
+
+1. **Rank retention.** Test whether the surviving ray characters on the small controls yield everywhere locally soluble 2-coverings. Compare the resulting independent upper bounds with explicit points. Identify which local or global information would still be needed at 17306.
+2. **Excess comparison.** For the common mark 401, ask whether the auxiliary point can give a nonzero entry at primes of arbitrarily large splitting weight with both old projections zero. Separate conditions on the prime from existence of a specialization with precisely the required split set and independent points. Record the first missing implication.
+3. **Family boundaries.** Test a schedule grouping indices by large prime factor against ordinary descending order, preserving exact Horner rounding. Measure trace reuse on representative sequential spans and verify both controls. Give a bounded memory and I/O budget before any full run.
+4. **Formal scope.** Complete the positive 12334 control by certifying the rank of its reduced matrix and a successful deletion from the supplied entries. State precisely how the resulting minor feeds C14.85 and leave the arithmetic inputs external.
