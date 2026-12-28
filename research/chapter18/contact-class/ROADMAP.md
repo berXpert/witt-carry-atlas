@@ -219,3 +219,38 @@ No new Lean theorem is claimed.
    update and the first-difference rule for probes. Researchers
    can audit the two-fiber commutator and the conflict search.
    Keep these as independent review targets.
+
+## K6 result and Paper III handoff
+
+Integrated start `b07326cf07698c62ecdac07ba757fba690ab5d31`
+with D6. [Forecast](k6/prediction.md) `690d225` ·
+[Paper III note and replay](k6/README.md) ·
+[Four readings](k6/linear.py) · [Lower certificate](k6/lower.txt).
+
+The nine-unit K5 decoder survives every initial zero count.
+The missing-key prediction failed. At the same sharp surplus 11,
+the fixed linear cost is exactly four beyond the signed ratio,
+between two trits of memory and seven individual coordinates.
+The proof uses 1,362 directions on a fifteen-dimensional subspace
+for necessity and 3,648 directions for sufficiency. D6 supplied
+stop controls. K6 reads the ancestor and excludes nineteen units.
+Balanced commutators realize two prescribed centers in at most
+order m to the fourth positive pairs. These are research arguments
+with finite checks, open to independent review.
+
+### Next independent cycle K7
+
+1. Compare D7's stop results with the nine-unit ancestor before
+   adding stops. Freeze the nineteen-unit positive cutoff and
+   check whether a deficit comes from the saved index, linear
+   readings or the full cut. Preserve K6 controls at all zeros.
+2. Determine the minimum support of a four-form decoder. Try
+   deleting coordinates jointly and certify impossibility on
+   smaller supports. Separate fixed maps from ratio-dependent ones.
+3. Compare [Cycle 39 rotations](../mid39/README.md) with simultaneous
+   steering. Require the second fiber to remain fixed during each
+   adjustment. Seek a better positive length bound.
+4. Astra Lean review targets are the third-pair cancellation and
+   the normalized linear exclusion step. Researchers can audit
+   the complete zero chain and replay the restricted search
+   independently. Keep these separate from verified Lean results.
