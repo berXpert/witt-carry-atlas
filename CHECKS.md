@@ -1766,6 +1766,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 15
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-15-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank15/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison15/check.gp
+sh research/chapter14/family15/check.sh "$gp"
+sh research/chapter14/formal15/check.sh
+~~~
+
+The checks cover both omitted primes, the full obstruction rank, 27,132 weighted plane tests, 3,200 sampling states, 486 determinants, 1,852 quadratic congruences, five Fourier controls and the Lean covering proof. Minimax, analytic estimates and the arithmetic comparison remain outside Lean.
+
 ## Chapter 14 · Cycle 14
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc) with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0 from the repository root.
