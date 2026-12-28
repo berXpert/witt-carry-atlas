@@ -1,0 +1,245 @@
+# D1 · Which readings survive a change of parameter?
+
+[Roadmap and predictions](ROADMAP.md) · [Paper I](../synthetic/README.md) · [Paper II](../synthetic2/README.md)
+
+Every linear reading of the cube quotient is a unique polar residue
+in the Cartier kernel. There is **no nonzero scalar reading fixed by
+all parameters on the whole quotient**. Restricting to a filtered
+tail changes the answer. Its first surviving coefficient is the only
+tangent-invariant reading up to scale, and even degree removes the
+remaining sign. This explains exactly what the digit witness uses.
+
+These are research proofs over $k=\mathbf F_3$. Precision is exclusive.
+The word calculations use the [frozen base](ROADMAP.md#d1-prediction-freeze).
+No new Lean theorem is asserted.
+
+## 1. Representing readings
+
+Write $J_N=k[[t]]/(t^N)$, $N\ge1$, and
+$P_N=t^{-N}k[[t]]dt/k[[t]]dt$. The latter retains principal parts
+with pole order at most N. Put $e_i=t^{-i-1}dt$ for $0\le i<N$.
+Then
+$$
+ \langle v,\omega\rangle=\operatorname{Res}(v\omega),
+ \qquad \langle t^j,e_i\rangle=\delta_{ij}.
+$$
+Changing v by order N or changing the differential by a regular one
+adds a regular product. The displayed basis proves perfectness.
+For $q=\lceil N/3\rceil$, $F:J_q\to J_N$ cubes a representative.
+Its transpose is
+$$
+ C:P_N\to P_q,\qquad (Cb)_j=b_{3j}.
+$$
+Indeed $F(t^j)=t^{3j}$. This is the polar part of Cartier, which
+retains exponents $3a+2$ and sends them to a (coefficient cube roots
+are trivial here). Thus for $H_N=J_N/FJ_q$ we have
+$$
+ 0\to H_N^\vee=\ker C\to P_N\xrightarrow C P_q\to0,
+ \qquad H_N^\vee=\bigoplus_{3\nmid i,\ 0\le i<N}k e_i.
+$$
+Surjectivity follows from $e_{3j}\mapsto e_j$. Equivalently these
+are exact polar differentials, since $d(t^{-i})=-i e_i$ and a
+derivative has no surviving Cartier term. Cubing on $J_N$ factors
+through $J_q$, so its endomorphism transpose appends zeros after C.
+On the quotient itself cubing is zero. The annihilator of the
+graph $(v,-Fv)$ in $J_q\oplus J_N$ consists of $(C\eta,\eta)$ by
+evaluation on every v.
+
+For $m\le N$ the transpose of forgetting is inclusion $P_m\subset P_N$,
+by testing monomials. It restricts to the Cartier kernels, and C
+commutes with these inclusions at the corresponding rounded lengths.
+The annihilator of the truncation kernel on H is precisely the
+included dual. In particular the dual of a tail
+$U_d=\ker(H_N\to H_d)$ is a **quotient** by lower readings
+(take $H_0=0$). Compatible continuous readings on the inverse limit
+with discrete target k factor through a finite cut, since their
+kernel is open. Hence the continuous dual is the union of these
+finite polar kernels.
+
+## 2. Moving both entries and fixing a reading
+
+Let $f=\epsilon t+O(t^2)$ with $\epsilon=\pm1$. On functions use
+$S_f v=v(f)$, on differentials $D_f(b\,dt)=b(f)f'dt$.
+Orders and regularity are preserved. For any Laurent monomial
+$\operatorname{Res}(f^a f'dt)=[a=-1]$. To include wild changes,
+lift the coefficients to integers with leading coefficient ±1.
+In characteristic zero the case $a\ne-1$ follows by differentiating
+$f^{a+1}/(a+1)$, and $f'/f$ has residue one. The original product
+has integral Laurent coefficients, so reduce its residue modulo three.
+Only finitely many terms can contribute. This proves
+$$
+ \langle S_f v,D_f\omega\rangle=\langle v,\omega\rangle,
+ \qquad S_f^\vee=D_{f^{-1}} .
+$$
+Since substitution commutes with cubing, transposition also proves
+$CD_f=D_f C$ with the indicated precisions. Dependence on the lift
+of a parameter jet disappears by perfectness. In particular $D_f$
+acts on the annihilator. At $N=3$, $f=t+t^2$, $S_f^\vee e_2=e_2+e_1$
+but $D_f e_2=e_2-e_1$. This first possible mixing already disproves
+using forward pullback for the transpose. At smaller N only the
+constant and linear slots can occur and the signs are self-inverse.
+
+Suppose $U_d\ne0$ and i is its least noncube index. On this tail
+$e_i(S_f v)=\epsilon^i e_i(v)$ because lower cube terms stay cubes.
+Conversely for any higher noncube j use $f=t+t^{j-i+1}$.
+Then $S_f(t^i)-t^i$ begins with $i t^j$. Descending induction in j
+forces every tangent-fixed functional to vanish on all these higher
+monomials. This proves the classification, including the full sign
+test. For $N\ge2$ the whole space starts at 1. For $N=1$ it is zero.
+With any earlier noncube slot k allowed, $t^k$ and its substitution
+by $t+t^{i-k+1}$ already disprove invariance of the i reading.
+On individual classes the first degree and nonvanishing are intrinsic,
+even when its value changes sign.
+
+## 3. The residual keeps cube positions
+
+Use [Paper II §2](../synthetic2/README.md#2-the-difference-between-transports)
+with $q=\lceil w/3\rceil$, $1\le w\le81$, $V=J_q$.
+The linked word identity gives $-D^3$ on parent differences, the
+formal comparison gives $-uD$. Thus $R_u=uI-F$ here uses endomorphism
+cubing. Its transpose on $P_q$ is
+$$
+ (R_u^\vee b)_i=u b_i-b_{3i},\qquad b_j=0\quad(j\ge q).
+$$
+
+| u | kernel of R | image of R | kernel of transpose = image annihilator | image of transpose = kernel annihilator |
+|---|---|---|---|---|
+| +1 | constants | $tV$ | $k e_0$ | $b_0=0$ |
+| −1 | zero | V | zero | $P_q$ |
+
+The constant diagonal is $u-1$ and the positive block is triangular
+with diagonal u, proving every entry even at $q=1$. The plus dual
+sequence inserts $e_0$, applies the transpose, then reads $b_0$.
+Forgetting dualizes to inclusion as above. In offsets the primal
+action is $\epsilon S_f$, since $(f/t)^d=\epsilon\bmod t^q$ for
+$d=405,1215$ by the 81st power. The simultaneous dual action is
+$\epsilon D_f$ and the transpose is $\epsilon D_{f^{-1}}$.
+The twists cancel in evaluation and commute with the residual.
+Already at $q=1$, $f=-t$, the ordinary action would fix constants
+while the offset action negates them. See [Lift27](../formal27/README.md)
+for the forward results. Exactness supplies no arithmetic pair.
+
+## 4. Carry in reverse
+
+Use [Paper I §2](../synthetic/README.md#2-a-category-of-measurements).
+With $M=3^j$, $j\ge2$, set $D=10M$, $z=\beta-a$,
+$\lambda=ax(1+bz)$ for the appended units $(a,b)$.
+For $T(v)=\lambda t^D v$ from $H_N$ to $H_{N+D}$,
+$$
+ T^\vee b=(\lambda b_{D+i})_{0\le i<N,\ 3\nmid i}.
+$$
+This is polar multiplication by $\lambda t^D$ modulo regular forms.
+On the ambient complex the same rule uses all indices and shift
+$D/3$ in degree zero. Reading index $D+3i$ proves the Cartier square.
+The low target readings disappear and any discarded high source
+readings are zero-filled by dual truncation. Thus all cut squares
+commute. For nonzero multiplier the transpose is onto with kernel
+$H_D^\vee$ included from below. For zero it vanishes. These are
+basis statements dual to [Cohom20](../formal20/README.md).
+
+A second pair $(c,d)$ has $\mu=cx(1+d(z-c))$. Applying its transpose
+first and then the first transpose reads $\lambda\mu b_{40M+i}$.
+The [word law](../formal15/README.md) identifies these evaluations
+with actual child readings for initial zeros, five units and further
+unit pairs at the specified scales. Indeed $N\le17M/3-1$ implies
+$N+10M\le17M-1$, as required at $3M$. The raw response recursion
+is nonlinear. Only the labelled class map has been transposed.
+
+For the relative equation of [Paper I §4](../synthetic/README.md#4-transport-of-the-precision-sequence)
+restrict the shift to the tail beginning at $5M$. Its transpose
+therefore uses readings modulo lower ones. For independently supplied
+right sides the two errors $E'-TE$ and $(g'_0)^2-T(g_0^2)$ are
+evaluated separately on the ambient quotient. For either quantity Q,
+$\Delta_{21}Q=\Delta_2 Q+T_2\Delta_1 Q$ by cancellation, so a final
+probe evaluates the second error directly and the first via
+$T_2^\vee$. Compatible genuine data kill both classes by the word
+law and solvability. These errors do not modify the linear adjoint.
+
+### Sharp domain of parameter commutation
+
+For $\lambda\ne0$ the largest subspace where $S_fT=TS_f$ for every f
+is $U_{\max(0,N-M)}$. In fact the defect is represented by
+$\lambda(f^{10M}-t^{10M})v(f)$. Remove all cube terms in v.
+The factor in parentheses has order at least $11M$ by Frobenius
+and evenness. For $f=t+t^2$ its coefficient there is $10=1$ in k.
+If v has visibility $i<N-M$ the leading error at $11M+i$ survives
+the quotient. For example $M=9,N=11,v=t,\lambda=1$ fails at 100,
+the first possible precision for this M. The actual tail beginning
+at $5M-1$ is safe throughout the word window.
+
+Dually, on all source classes the commuting probes are exactly those
+supported below $11M$ (intersect with the available indices).
+Indeed the same tangent substitution gives triangular defects with
+every noncube leading index above $11M$. They span that tail.
+On the safe source tail **all** probes commute after restriction
+of the resulting readings to that tail. This distinction prevents
+a parameter-dependent representative from being mistaken for an
+invariant scalar.
+
+## 5. What the words detect
+
+[Integer ghost replay](words.py) uses the chapter's [reader](../arcs/check.py)
+through degree 3697 inclusive, independently of the transport recursion.
+At M = 81, test exclusive N = 404, 405, 406, 455, 456, 457, 458,
+then N + 810 and N + 3240. Every target noncube basis reading
+is compared with the successive and composite predictions.
+Here are the first (degree, trit) pairs at the widest cuts.
+A dash means no visible term in that window.
+
+| Source | Pairs | Source | Intermediate | Final |
+|---|---|---|---|---|
+| 111212211 | 22, 11 | (404,2) | (1214,1) | (3644,1) |
+| 111212211 | 21, 11 | (404,2) | — | — |
+| 211112122 or 0211112122 | 11, 21 | (406,2) | (1216,1) | — |
+| same two | 11, 22 | (406,2) | (1216,1) | (3646,1) |
+
+In the first two rows $x=2$, $\beta=1$, $a=2$, $z=2$.
+Given this prefix, the child digit equals z exactly when the
+1214 probe is nonzero. The first multiplier is 2 or 0 and the
+second is 1. At precision 1214 the two child classes still agree,
+at 1215 they separate. Degree 1214 is even and earlier noncube
+coefficients vanish. Without that hypothesis a term at 1213
+can feed 1214 under $t+t^2$. This is a conditional witness,
+not a uniform digit decoder for arbitrary prefixes.
+
+### Both C18.97 corrections
+
+Reconstruct the [boundary predictions](../formal20/README.md#separate-finite-check-of-the-cycle-19-boundary)
+for each of the last two source words. Take p = A below 488,
+q = B below 650, zero-extend and put $y=q-p^2$. After 11 the
+actual rows minus $p^3+p^4+p^5-y^2$ below 974 and $y^3+y^4$
+below 1460 are respectively zero and $t^{1458}$ for **each**
+word. Thus the ambient B error pairs with a probe as $b_{1458}$.
+Cartier sends $e_{1458}$ to $e_{486}$, excluding that detector
+from the quotient dual. The A comparison suffices for the square
+below 1460 because both A rows start at 486. Hence even the
+discrepancy correction there is a cube.
+
+The two-step leading comparison reaches at most 1268 in the middle,
+or 1376 with a fresh second start. Neither includes 1458.
+Consequently the checks at 1460 are separate finite evidence.
+Inserting a new linear term in the transpose would be unjustified.
+In particular this does not settle reappearance in nonlinear
+products outside the window.
+
+## Replay and scope
+
+From the repository root, using standard Python 3 with assertions enabled,
+
+```sh
+cd research/chapter18/duality
+python3 -B check.py
+python3 -B words.py > /tmp/witt-d1-words.txt
+diff -u expected.txt /tmp/witt-d1-words.txt
+```
+
+[check.py](check.py) expands differential pullback independently by
+unit inversion and the Jacobian. For N = 1 through 10 it tests both
+signs and all tails through degree min(N,4), higher terms zero.
+It checks basis residues, Frobenius, Cartier and adjacent cuts.
+At q = 1 through 27 it checks both residual signs, triangular pivots,
+transpose entries and offset twists with unit coefficients repeating
+$\epsilon,1,2$. The M = 9 defect tests use $\epsilon t+t^2$
+at N = 10–13 and 47–50. [Expected ghost rows](expected.txt) are
+finite evidence. The proofs above supply the general linear claims.
+No self-duality, determinant formula or realization theorem follows.

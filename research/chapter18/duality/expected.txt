@@ -1,0 +1,9 @@
+exclusive source cuts (404, 405, 406, 455, 456, 457, 458)
+111212211 22 11 multipliers 2 1 first [(404, 2), (1214, 1), (3644, 1)]
+111212211 21 11 multipliers 0 1 first [(404, 2), None, None]
+211112122 A through 973 exact, B correction at 1458,1459 [1, 0]
+211112122 11 21 multipliers 2 0 first [(406, 2), (1216, 1), None]
+211112122 11 22 multipliers 2 1 first [(406, 2), (1216, 1), (3646, 1)]
+0211112122 A through 973 exact, B correction at 1458,1459 [1, 0]
+0211112122 11 21 multipliers 2 0 first [(406, 2), (1216, 1), None]
+0211112122 11 22 multipliers 2 1 first [(406, 2), (1216, 1), (3646, 1)]

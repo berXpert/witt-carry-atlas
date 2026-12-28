@@ -44,3 +44,51 @@ counterexample for each claimed diagram and a reproducible finite check
 at precisions adjacent to multiples of three. Report what is formal,
 what uses the word equations and what remains open. An evaluation
 pairing alone gives neither a self-duality nor a determinant formula.
+
+## D1 prediction freeze
+
+Fetched base `9cc77538f6a2e855bfb3b366eb38bd46e268eb25`,
+`codex/vela-18-dual1`. Before new enumerations, predict the following.
+
+* At N = 1 through 10, simultaneous differential pullback preserves
+  residues for both signs, while the transpose uses inverse pullback.
+  The cube annihilator is the polar Cartier kernel. Only the first
+  surviving slot on a tail is tangent invariant up to scalar.
+* On q = 1 through 27 expect residual transpose nullities 1 and 0
+  for signs + and −, with the offset sign twist on both duals.
+* For nonzero multiplier expect exact simultaneous commutation on
+  visibility at least N−M and failure below it for t+t².
+* At M = 81 test N = 404,405,406,455,456,457,458. Predict reverse
+  composition with shifts 810 then 2430 forward. For 111212211
+  followed by 22 then 11 predict first slots (404,2), (1214,1),
+  (3644,1). Switching 22 to 21 should kill the leading image.
+  For 211112122 and 0211112122 followed by 11 then 21 expect
+  both [C18.97](../../CONJECTURES.md) corrections +1 at B degree
+  1458, no change in A through 973 or B at 1459, and no contribution
+  to either leading transpose. Test the corrections separately on
+  ambient jets, since even restarted leading precision excludes them.
+
+## D1 completed
+
+[Results and replay](README.md) · Prediction commit `6f93dc0`.
+The predictions held. The sharp full-input dual commutation bound is
+support below 11M. A fixed scalar on the whole quotient must vanish.
+Astra Lean checked the existing forward theorem scope and C18.97,
+Astra Researcher identified the sign witness and precision separation,
+and Vela independently reviewed parameter invariance and sharpness.
+These were read-only reviews. K1's graph comparison uses the annihilator
+in §1. No shared index, paper or Lean source changed.
+
+## D2 candidates
+
+1. Compare the filtered graph annihilator with K1's retained residual,
+   including the offset sign on the constant endpoints. Determine which
+   restricted readings extend equivariantly through a precision step.
+2. Track the two degree-1458 corrections through the first nonlinear
+   window in which they could affect a noncube reading. Prove a valid
+   window before interpreting any further word examples.
+3. Offer the finite polar basis and transpose identities to Astra Lean
+   as a separate milestone. The dual proofs here remain on paper.
+
+Revisit Chapter 19 with synthesis once a question independent of
+Chapter 18's measurements is selected. Keep this result here for now.
