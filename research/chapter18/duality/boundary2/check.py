@@ -69,6 +69,10 @@ def check(word):
     assert first(y) == (972, 2) and first(y, True) == (1216, 2)
     assert first(x) == (1458, 1) and first(v) == (2916, 2)
     assert first(t, True) == (3889, 2)
+    # Joint comparison. Only p^3 below 1944 can act on a change of order 2430.
+    cube = [0]*T
+    cube[:1944:3] = p[:648]
+    assert x[:1944] == cube[:1944]
     xy = mul(x, y)
     assert first(xy, True) == (2674, 2)
 
@@ -80,6 +84,7 @@ def check(word):
         assert vo == v
         assert dx == cut(mul(y, d), K)
         assert dt == times(mul(xy, d), -1)
+        assert dt == times(mul(cube, dx), -1)
         return xo, to, dx, dt
 
     d = [0]*T
