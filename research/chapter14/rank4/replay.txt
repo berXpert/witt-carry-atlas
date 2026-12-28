@@ -1,0 +1,4 @@
+i, s, irreducibility prime, residue tests [12334, 79557466311469816966915437042, 5, [[17, 9], [29, 2]]]
+digits |a4|, a6, Delta, N, disc(K), floor(Minkowski) [467, 642, 1401, 468, 467, 233]
+i, s, irreducibility prime, residue tests [17306, 111628142673760511024573352570, 19, [[7, 0], [5, 4]]]
+digits |a4|, a6, Delta, N, disc(K), floor(Minkowski) [469, 646, 1408, 471, 469, 234]
