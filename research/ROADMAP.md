@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
+[Cycle 29](chapter18/README.md) proves sharp precision bounds
+for mixed-orbit separation, compresses five-unit measurements and
+reaches 45 units. [Cycle 30](chapter18/ROADMAP.md#resume-here--cycle-30)
+asks about the degree cost of one child bit, longer continuations
+and the next visibility bound.
+
 [Cycle 28](chapter18/README.md) gives the linear costs on 24
 agreement classes, reduces the contact measurements and reaches
-43 units. [Cycle 29](chapter18/ROADMAP.md#resume-here--cycle-29)
+43 units. [Cycle 29](chapter18/ROADMAP.md#cycle-29--results)
 asks about polynomial separation, linear compression of the
 five-unit label and the next visibility bound.
 

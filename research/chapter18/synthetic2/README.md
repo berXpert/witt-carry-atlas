@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–28 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–29 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -321,3 +321,105 @@ Run `python3 -B costs.py` here to replay the coordinate search on
 the enumerated orbit differences. Tangent steps after six cannot
 change these differences in the stated window. The classification
 and the cost comparison remain research results.
+
+### 9. Measuring an orbit by one value
+
+Cycle 29 · base `e3e891459c6ff0aee17ff70e0726c35a382574c0` · [Precision forecast](prefix-forecast.md)
+
+Section 8 allowed the output to vary within an orbit. Now require
+one value per orbit. Keep either mixed signature and the same
+width-81 orbits even when we reveal fewer coefficients to the
+reader. We seek to recognize these full orbits from partial data.
+Recomputing stabilizers at lower width would change the problem.
+
+**Theorem.** Given the signature and low g, allow an initial segment
+of E to select a polynomial in the parent slots. For both mixed
+classes, the sharp inclusive endpoints are **1269 for E and 423
+for Y**. At these endpoints degree two in the parent is necessary
+and sufficient. Neither endpoint can be reduced even with arbitrary
+functions and all the other slots of the original window.
+
+**The origin matters.** In the notation of §8 the actual parent
+sets are $Z+U$ and $Z+V_s$, where the [arithmetic calculation](../lifts29/README.md)
+gives
+$$
+ Z=s(e_{324}-e_{402}-e_{406}-e_{408}-e_{422}-e_{424}-e_{426}).
+$$
+At the chosen representative, $Y_{423}^2$ reads zero on the
+first orbit and one on the second. A linear part constant on both
+kills A, P and Q, so no affine form separates. Moreover the two
+orbits contain points differing by Q alone up to sign, proving
+the parent lower bound.
+
+**Sufficiency of the child prefix.** Through 1269 the canonical E is
+$$
+ E_0=e_{1134}-e_{1206}-e_{1218}+e_{1224}.
+$$
+Here $e_i$ denotes the monomial in the relevant window. Normalize
+the measured E back to this prefix, acting on the parent at the
+same time. Only steps $t+c_h t^{h+1}$ through h = 17 are needed.
+A sign fixes the canonical E and preserves the two parent sets.
+At step 1 the contributions at 1215 cancel and the slope at
+1221 is 2. At step 2 the contributions from 1206 and 1218 at
+1224 cancel. Choose this step freely. For $3\le h\le17$ the
+unique first change has degree $1218+3h$ and slope 2. Indeed
+$1206+9h$ and $1134+81h$ are later, and the leading coefficient
+at 1218 survives the preceding steps. All visible E degrees in
+this range are multiples of three. The successive pivots determine
+a normalization for each of the three choices at step 2.
+
+For completeness, if two normalizations agree on the child
+prefix, their relative substitution stabilizes that prefix.
+After removing its sign, step 1 must vanish. For each step-2
+choice the same recursion now applied to the canonical jet gives
+the following finite check.
+
+| Step 2 | Normalized Z at 423 for s = 1 | For s = −1 |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 1 | 0 | 0 |
+| 2 | 0 | 0 |
+
+More precisely, with step-2 trit b the relative tangent change
+adds only $bs e_{414}$ to Z through 423, checked in the same
+three cases by the replay. These relative changes preserve P,Q,A
+up to the sign action in
+§8. Steps after 17 cannot change the parent through 423 by its
+displayed support. Hence the square at 423 after any normalization
+reads the required label. Substitution is linear in the parent
+and earlier slots through 404 are fixed by the signature here.
+Equivalently the reading is a centered square with coefficients
+chosen by the child. [prefix.py](prefix.py) implements this
+elimination, checks all three relative choices on the twelve
+points for each sign, and tests individual changes through step 17.
+
+**Necessity of 1269.** Keep E through 1268. Steps 17 through
+25 leave that prefix fixed. They can translate Z by any $qQ$
+without changing A,P,Q. In fact the pivot at $406+h$ has nonzero
+slope $406Z_{406}$ and lets us prescribe successive degrees 423
+through 431. Earlier terms move later. Thus all three translates
+share the same visible child. An orbit-constant reader on them
+has a common value $F(q)$ at $Z\pm A+qQ$ by the first orbit.
+The second forces $F(q-s)=F(q+s)$ for every q. All three values
+coincide, ruling out separation even with vector outputs.
+The first distinguishing E slot for these translations is exactly
+1269. Run `python3 -B prefix.py` here for the finite checks.
+
+**Cost of choosing the polynomial.** The [menu theorem](../lifts29/README.md#exact-menu-sizes)
+gives nine choices for quadratics, or two when higher degree is
+allowed. The same sizes work at the shorter endpoints. The shear
+c is determined at 1221. The common value of $Y_{423}-cY_{414}$
+on the first orbit is determined by the normalization above,
+since the relative ambiguity in Z through 423 is confined to
+414. Transporting that ambiguity forward adds a multiple of
+$e_{414}+ce_{423}$ through 423, which the displayed difference
+kills. Thus both menus use only this prefix.
+This distinction concerns the number of formulas available to
+the reader. The degree bound counts only parent variables.
+
+### 10. Formal comparison
+
+[Lift29](../formal29/README.md) proves the six-step attainment
+used in §8 and the three-reading lower bound under the displayed
+orbit hypotheses. The arithmetic census, upper bounds and §9
+remain research results.

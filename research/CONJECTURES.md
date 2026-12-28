@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.140 · ✅ [Lift29](chapter18/formal29/README.md) proves triangular attainment and the uniform three-reading lower bound assuming the stated orbit configurations.
+- C18.141 · 🟢 [Mixed orbits](chapter18/lifts29/README.md) require child information for orbit-constant separation across parameters. Nine quadratic choices or two unrestricted polynomial choices are sharp.
+- C18.142 · 🟢 [Paper II §9](chapter18/synthetic2/README.md#9-measuring-an-orbit-by-one-value) gives sharp inclusive prefix endpoints E at 1269 and Y at 423 to separate the full width-81 mixed orbits with signature given.
+- C18.143 · 🟢 [Linear compression](chapter18/contact29/README.md) through degree 33 needs five readings for the five-unit label or full eligibility table and four for a promised first hit through 51 on the specified paths.
+- C18.144 · 🟢 [Sixteenth endpoint](chapter18/cost29/README.md) 161941764406 is sharp at the stated 45-unit ties after arbitrary initial zeros given the second sign and filtered class.
+
 - C18.135 · ✅ [Lift28](chapter18/formal28/README.md) proves the triangular span and scalar obstruction conditional on the two configurations in Paper II §6.
 - C18.136 · 🟢 [Orbit separation](chapter18/lifts28/README.md) across all 24 agreement classes at width 81 needs three fixed linear readings for disjoint outputs in every parameter. Linear readings constant on orbits cannot separate the two mixed classes.
 - C18.137 · 🟢 [Paper II §8](chapter18/synthetic2/README.md#8-how-much-does-knowing-the-child-save) classifies optimal coordinate lists. A child bit lowers the uniform cost to two and the canonical cost to one.
