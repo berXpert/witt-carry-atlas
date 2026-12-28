@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 14
+
+From `b14612eed364c772da6818fade787834ab8d18c2`, Astra Researcher
+[bounded adaptive savings sharply](chapter14/rank14/README.md)
+and Astra Lean [proved a strict saving](chapter14/formal14/README.md).
+Vela [extended the prime law to entire paths](chapter14/comparison14/README.md)
+and [isolated the zero-shift discrepancy](chapter14/family14/README.md).
+See [C14.130–133 and commits](chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc)
+and [cycle 15](chapter14/ROADMAP.md#resume-here--cycle-15).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 13
 
 From `3e2ae8daccc42037eb7194a9ca3a145a31d41815`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [certified the four-coordinate worst case](chapter14/formal13/REA
 Vela [treated two simultaneous primes](chapter14/comparison13/README.md)
 and [bounded projective collisions](chapter14/family13/README.md).
 See [C14.126–129 and commits](chapter14/ROADMAP.md#cycle-13-results--2026-12-28-utc)
-and [cycle 14](chapter14/ROADMAP.md#resume-here--cycle-14).
+and [cycle 14 results](chapter14/ROADMAP.md#cycle-14-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 12
