@@ -10,6 +10,23 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 29
+
+Run the [45-unit replay](research/chapter18/cost29/README.md) for
+the stopping rule, boundary corrections and visibility counts.
+The contact decoder requires C++17. The Lean audit covers 21
+declarations. The paper uses the earlier width-81 orbit classification.
+
+~~~sh
+set -eo pipefail
+(cd lean && lake build WittCarryAtlas.Binomial.Lift29 &&
+ lake env lean ../research/chapter18/formal29/Audit.lean)
+(cd research/chapter18/lifts29 && python3 -B check.py | diff -u expected.txt -)
+(cd research/chapter18/contact29 && python3 -B decoder.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B check.py && python3 -B separate.py &&
+ python3 -B costs.py && python3 -B prefix.py)
+~~~
+
 ### Cycle 28
 
 Follow the [43-unit proof and replay](research/chapter18/cost28/README.md)

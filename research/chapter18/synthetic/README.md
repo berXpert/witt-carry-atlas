@@ -319,6 +319,10 @@ At [43 units](../cost28/README.md) the sharp inclusive endpoint
 is **53980588138**. The midpoint test now requires up to two
 divisions before the delayed comparison.
 
+At [45 units](../cost29/README.md) the sharp inclusive endpoint
+is **161941764406**. The remaining midpoint tests require a
+second correction at five thirds of the first cutoff.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In
