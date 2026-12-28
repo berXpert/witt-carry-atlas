@@ -273,3 +273,4 @@ import WittCarryAtlas.Binomial.Lift27
 import WittCarryAtlas.Binomial.Lift28
 import WittCarryAtlas.Binomial.Lift29
 import WittCarryAtlas.Binomial.Lift30
+import WittCarryAtlas.Binomial.Lift31
