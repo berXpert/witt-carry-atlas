@@ -1,0 +1,12 @@
+forced 5
+size 5 covers 0 nodes 0
+size 6 covers 0 nodes 0
+size 7 covers 1 nodes 5
+size 8 covers 75 nodes 912
+size 9 covers 724 nodes 121378
+forced 7
+size 7 covers 0 nodes 0
+size 8 covers 0 nodes 0
+size 9 covers 4 nodes 271
+size 10 covers 70 nodes 73397
+size 11 covers 480 nodes 11390412
