@@ -85,6 +85,46 @@ $$
 Both bounds are inside the graph window and give the stated fractions.
 For k zero the original record words are unchanged.
 
+## Even a free continuation cannot restore equality
+
+**Stronger result.** For either normalized seed, fix the first pair
+to 11 or 12 and take **any** remaining unit pairs, for $6+k$ pairs
+in total with $k>0$. The same strict bounds hold among ties. In
+particular, this excludes nonempty insertions anywhere after the
+first pair of the original suffix, even at its end.
+
+Here is a finite proof using [reverse rows](cuts.py). The two
+[additional forecasts](prediction.md) preceded the respective
+computations in commits `6d47ab1` and `e13222c`.
+Only the case $d\\ge k+4$ needs exclusion. Out of $6+k$ reverse
+steps, at most two can then fail to gain a power of T.
+
+1. Start with either final trigger s and row $(1+sT,s-T)$, since
+   $x=-1$. Keep the current second trit z, loss count and primitive
+   row $(U,V)$. Multiplying by the pair matrix with $e=bz,c=ax$
+   changes z to $z+a$ in reverse. Divide by T exactly when $U_0=0$,
+   otherwise increment the count. Discard counts above two. Degree
+   increases by at most one on a loss and cannot increase on a gain.
+   So **four coefficients per entry are exact**.
+2. For n arbitrary trailing pairs take the union over all four
+   possible reverse steps n times. Pull back once more through
+   11 and impose the necessary seed equations
+   $z=1, U_0=0, U_1=V_0, U_2+V_2=U_3$. Using 12 instead is
+   identical because the required output trit of this pair is zero.
+3. The [exact sets](cuts.txt) before this last pullback have sizes
+   2, 7, 22, 44, 47, 16, 12, 16, 12, 12 for n from 0 to 9.
+   Only n = 5 permits a seed state. The set at n = 10 equals the
+   set at n = 8, including all trits and coefficients. The update
+   is deterministic on sets, hence this covers every n.
+
+The first pair takes the sign to zero without loss, so the same
+first-loss estimate applies. The first seven output lines also
+test each original cut independently by closing under one or more
+arbitrary reverse steps between its fixed suffix and prefix.
+Only the old cut admits a nonempty return under the two-loss budget.
+Acceptance is necessary for matching the record and by itself gives
+no positive-coefficient test.
+
 ## Replay
 
 From this directory with Python 3.9+, C++17 and GMP run
@@ -93,6 +133,7 @@ From this directory with Python 3.9+, C++17 and GMP run
 set -eo pipefail
 tmp=$(mktemp -d)
 c++ -O3 -std=c++17 ../../../exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$tmp/ghost"
+python3 -B cuts.py | diff -u cuts.txt -
 python3 -B check.py "$tmp/ghost" | diff -u expected.txt -
 ~~~
 
