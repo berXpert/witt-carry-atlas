@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 37 · How rare is joint survival?
+
+[Paper II §§25–27](synthetic2/README.md#25-joint-escape-and-a-change-of-base-law) · [Replay](../../CHECKS.md#cycle-37) · [Cycle 38](ROADMAP.md#resume-here--cycle-38)
+
+The midpoint and the first offset vector survive together at a
+rate of about 0.49079 per pair. Under this conditioning the second
+constant is zero about 43.25% of the time in the limit, while
+the positive sparse slots still approach uniformity. [Adaptive
+swaps](mid37/README.md) reduce the sufficient length for prescribing
+all four trits. [Lean](formal37/README.md) verifies the conditional
+offset law and the earlier commutator lifts.
+
+With five units before an interior zero and five after, the
+[ten-unit ties](contact37/README.md) have depths 2268 or 2376.
+The [57-unit gate](cost37/README.md) leaves sharpness open.
+
 ## Cycle 36 · What survives beyond the midpoint?
 
-[Paper II §§22–24](synthetic2/README.md#22-exact-survival-of-the-midpoint) · [Replay](../../CHECKS.md#cycle-36) · [Cycle 37](ROADMAP.md#resume-here--cycle-37)
+[Paper II §§22–24](synthetic2/README.md#22-exact-survival-of-the-midpoint) · [Replay](../../CHECKS.md#cycle-36) · [Cycle 37](ROADMAP.md#cycle-37--results)
 
 The [first offset](mid36/README.md) can distinguish histories
 even with every sparse slot and both midpoints fixed. Under random

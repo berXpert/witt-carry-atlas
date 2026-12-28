@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.187 · ✅ [Offset37](chapter18/formal37/README.md) proves offset propagation under coefficient and gap hypotheses, the survival criterion and the matrix lifts.
+- C18.188 · 🟢 [Simultaneous realization](chapter18/mid37/README.md) takes at most quadratic length times a polylogarithmic factor in width. The lower bound exceeds $5m+5$. Linear length is open.
+- C18.189 · 🟢 [Joint escape](chapter18/synthetic2/README.md#25-joint-escape-and-a-change-of-base-law) has growth factor between 1.963162411 and 1.963162412 per pair before division by four.
+- C18.190 · 🟢 [Positive slots](chapter18/synthetic2/README.md#26-uniformity-within-the-joint-fibers) approach uniformity given joint survival for $m^{3+\varepsilon}=o(n)$ with fixed $\varepsilon>0$.
+- C18.191 · 🟢 [Ten-unit ties](chapter18/contact37/README.md) after the specified zero have depth 2268 or 2376 under the cited transfer windows. The projected parent cutoff is 808 for tied parents with signs and appended pair fixed.
+- C18.192 · 🟢 [Minus pullback](chapter18/cost37/README.md) has first possible error cutoff $K\le729\cdot3^{\max(0,n-9-d)}$ for d divisions stopping at zero by row 15.
+- C18.193 · 🔵 [57-unit gate](chapter18/cost37/gates.txt) counts 10599967356 matching histories. The endpoint 118055546249062 remains a lower bound.
+- C18.194 · 🟢 [Conditional sampling](chapter18/synthetic2/README.md#27-how-much-randomness-reaches-the-slots) remains at total variation distance tending to one when $\limsup n/m<5.32685$ under joint survival.
+
 - C18.180 · ✅ [Interpolate36](chapter18/formal36/README.md) verifies three-pair actions, block variation and joint polynomial interpolation at the truncation and at one.
 - C18.181 · 🟢 [Offset one](chapter18/mid36/README.md) allows both first-response readings for zero and positive counts of leading zeros to be prescribed along with both midpoint trits and a fixed sparse target at all sufficiently large lengths.
 - C18.182 · 🟢 [Returning ties](chapter18/contact36/README.md) after one zero following five units occur at even counts from six exactly when the updated second constant is nonzero. Every such tie admits the prescribed transfer.
