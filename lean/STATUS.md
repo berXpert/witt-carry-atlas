@@ -1,5 +1,7 @@
 # Verification status
 
+**[Lift23](../research/chapter18/formal23/README.md)** proves the eleven-unit parent formula and the first disagreement between the formal shift and linked cubing in the width-30 window. Degree 405 is exceptional. The kernel loses its last possible nonzero parent at r = 28. The enumeration of actual differences is external.
+
 **[Lift22](../research/chapter18/formal22/README.md)** verifies transport from M = 243 to 729 at width 30. It covers the differential square, relative maps, forgetting, connecting maps and formal solvability for transported data. Arithmetic realization remains external.
 
 **[Relative comparison](../research/chapter18/formal21/README.md)** verifies the cokernel equivalence at depth 486 for all 31 local precisions, its compatibility with forgetting, the connecting map and the criterion for formal solvability. The arithmetic comparison on eight fibers remains external.

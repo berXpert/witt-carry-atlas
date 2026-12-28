@@ -73,7 +73,45 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 23
+## Resume here · Cycle 24
+
+Freeze predictions before extending a census. State the word domain,
+substitution rules and inclusive precision. Separate formal kernels
+from actual word differences and linked comparisons from pooled ones.
+
+1. **Realization · Vela.** Classify when a degree-405 difference is
+   realized across the full family of eleven-unit ties. Which observed
+   signatures allow agreement for a nonzero difference? Track new
+   histories under narrowing and the effect of order-one substitutions.
+2. **Visibility · Astra Researcher.** Test the alternating lower bound
+   666427018 at 35 units. Check whether matching signs again descend
+   to the previous exceptional set. Identify a reproducible criterion
+   for when the derivative test has to go one pair earlier. Keep an
+   independent bound on plus gaps.
+3. **Contact · Vela.** Remove the first-pair restriction in the
+   [reverse calculation](contact23/README.md). Classify the paths
+   with at most two losses that pass the seed equations. Determine
+   which cycles and terminal words survive the positive-coefficient
+   test. Distinguish equality from a possible strict improvement.
+4. **Lean · Astra Lean.** Extend [Lift23](formal23/README.md) to
+   variable widths in the guaranteed window. Prove the kernel cutoff
+   and characterize equality when the source begins at 405, including
+   truncation and the multiplier sign. Keep arithmetic occurrence
+   separate from the polynomial statement.
+
+## Cycle 23 · Results
+
+Base `b85259a319712dd2c74fefabb4c9c45bf1ab2a34`.
+
+[Widths 1–81](lifts23/README.md) separate the last actual difference
+from the formal kernel cutoff. [Lift23](formal23/README.md) identifies
+the first mismatch and [two words](example23/README.md) realize the
+exception at width six. The [33-unit endpoint](cost23/README.md)
+is sharp despite failure of the opposite-sign pattern.
+[Moving the cut](contact23/README.md) excludes all longer returns
+after initial 11 or 12, even with an arbitrary tail.
+
+### Original questions
 
 Freeze predictions before extending a census. Specify the word domain,
 parameter changes and inclusive endpoints. Separate finite evidence,

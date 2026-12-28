@@ -1,0 +1,18 @@
+0 11 1 [(2, (0, 1, 1, 1), (1, 0, 0, 2))]
+1 16 0 []
+2 21 0 []
+3 31 0 []
+4 45 0 []
+5 63 0 []
+6 168 0 []
+length 1 2 0
+length 2 7 0
+length 3 22 0
+length 4 44 0
+length 5 47 0
+length 6 16 1
+length 7 12 0
+length 8 16 0
+length 9 12 0
+length 10 12 0
+repeat at 11 from 9

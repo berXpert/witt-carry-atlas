@@ -242,6 +242,17 @@ r = 10, while the formal shift still detects degree 414 through
 r = 27. At r = 28 the source kernel vanishes. Agreement then gives
 no evidence for realization of a nonzero formal direction.
 
+**The first disagreement.** [Lift23](../formal23/README.md)
+derives the negative cube on linked parent differences from an
+eleven-unit identity. At width 30, if the source starts at degree
+j strictly between 405 and 415, the formal shift starts at 810 + j,
+before the cube at 3j. At 405 the degrees coincide. For multiplier
+one the monomial of degree 405 actually gives equality. Occurrence
+of such a direction depends on the fiber. The [width study](../lifts23/README.md)
+finds it after reselecting histories at narrower precision.
+[Two words](../example23/README.md) agree nontrivially at width six
+and separate at seven.
+
 ## 5. What actual words add
 
 **Digit comparison.** For ties after arbitrary initial zeros and the
@@ -268,6 +279,10 @@ branches before the derivative products can meet.
 At [31 units](../cost22/README.md) the sharp inclusive endpoint is
 **74047450**. In all eight exceptional minus cases the second
 derivative product contributes first, at offset 10994 or 11474.
+
+At [33 units](../cost23/README.md) the sharp inclusive endpoint is
+**222142342**. Eight matching signs replace the previous opposite
+signs. In four of them both products start together and add.
 
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
@@ -327,7 +342,9 @@ work on representatives at the specified local window.
 [Alternating descent](../contact19/README.md) uses visibility to
 exclude certain contact improvements. The [single-seed theorem](../contact21/README.md)
 and its [extension](../contact22/README.md) force the same block at either
-specified seed. Neither approach identifies normalized
+specified seed. [Moving the cut](../contact23/README.md) to the first
+zero excludes every longer return even with a free continuation.
+Neither approach identifies normalized
 contact with the filtration of a natural class. That, an intrinsic
 pairing and a uniform criterion for arithmetic realization remain open.
 

@@ -7,9 +7,27 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 23 · When can the two transports agree?
+
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-23) · [Cycle 24 questions](ROADMAP.md#resume-here--cycle-24)
+
+[Two eleven-unit words](example23/README.md) show why the order of
+operations matters. Select histories using six measured coefficients.
+The formal shift and actual append give the same nonzero difference
+on the two available parent slots. A seventh measurement exposes
+a third slot where they disagree. Restricting first to the original
+width-30 histories would have missed this pair.
+
+| Question | Result |
+|---|---|
+| How does width change the comparison? | [All widths 1–81](lifts23/README.md) on the eight populations. At width 81 the four raw refinements lose their last difference at 28, 28, 76 and 76. Joint parameter changes extend this to 79, the formal cutoff. |
+| Where is the first mismatch? | [Lift23](formal23/README.md) proves that a linked difference starting at 405 < j ≤ 414 disagrees at 810 + j in the width-30 window. |
+| How much precision recovers the last digit? | [222142342 inclusive](cost23/README.md) at ties after arbitrary initial zeros and 33 units. Eight matching histories break the previous sign pattern. |
+| Does equality rotate with the cut? | [No](contact23/README.md). For either seed, once the first pair takes the second sign to zero, no continuation longer than six pairs in total reaches the record. |
+
 ## Cycle 22 · When does the arithmetic obstruction disappear?
 
-[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-22) · [Cycle 23 questions](ROADMAP.md#resume-here--cycle-23)
+[Paper I](synthetic/README.md) · [Replay](../../CHECKS.md#cycle-22) · [Cycle 23 questions](ROADMAP.md#cycle-23--results)
 
 At width 30 the formal transport is an isomorphism for a nonzero
 multiplier. On the [eight linked word families](lifts22/README.md)

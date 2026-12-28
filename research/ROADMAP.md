@@ -4,10 +4,17 @@
 
 ## Chapter 18
 
+[Cycle 23](chapter18/README.md) separates agreement on fixed histories
+from agreement after reselecting at a narrower width. It also proves
+the tenth endpoint and excludes longer returns beginning with a zero
+second sign. [Cycle 24](chapter18/ROADMAP.md#resume-here--cycle-24)
+asks which other observations admit agreement, how the derivative
+test scales and which unrestricted tails survive the reverse test.
+
 [Cycle 22](chapter18/README.md) verifies the fixed-width transport in Lean.
 The linked arithmetic obstruction lasts until the source kernel vanishes.
 The ninth endpoint is sharp and either distinguished seed forces the same
-block. [Cycle 23](chapter18/ROADMAP.md#resume-here--cycle-23) varies width,
+block. [Cycle 23](chapter18/ROADMAP.md#cycle-23--results) varies width,
 tests 33 units and changes the insertion cut.
 
 [Cycle 21](chapter18/README.md) proves the local relative comparison in
