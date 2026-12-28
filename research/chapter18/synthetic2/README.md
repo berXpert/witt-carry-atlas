@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Opening draft · Chapter 18 · Cycle 26 · base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–27 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -140,3 +140,85 @@ Across both relevant child orbits, a parent prefix through 426
 at a common representative determines the cutoff, and 425 fails.
 This last statement rests on enumeration of incoming jets.
 The first-change law alone gives no such prediction.
+
+### 6. One reading in a chosen parameter, two uniformly
+
+Cycle 27 · base `536c036e222338e3afb6a20a9cffad9ac38b3f85` · [Forecast](separation.md)
+
+Fix width 81 and one of the five child classes of §4 that require
+distinct histories. Choose the least E in increasing coefficient
+order. The [classification](../lifts27/README.md) gives 2, 2, 3, 3, 3
+parent points in the five fibers. Forgetting 405 gives respectively
+1, 1, 2, 2, 2 projected points. Each full point is fixed by the
+child stabilizer. Thus changing the transport to this E cannot
+change the point assigned to a history. Multiple raw joint jets
+can give the same point. The object to recover here is that point
+within a known fiber.
+
+**Theorem.** At the chosen representatives, one scalar linear
+measurement suffices simultaneously in the five fibers. If the
+same linear measurements must separate the points after every
+common invertible substitution, the minimum is two. The lower
+bound already holds for tangent substitutions. The only pairs
+of individual coefficients that work uniformly are
+$(405,414)$ and $(405,426)$.
+
+Here uniform separation means that the readings are injective
+within each transformed fiber. Their numerical values may change.
+The linear forms are fixed over the ternary field, with no choice
+depending on the child or the change of parameter.
+
+**Finite input.** Write $e_i=t^i$ modulo $t^{432}$. Translate each
+fiber by one of its own points. The [listed tails](../lifts27/expected.txt)
+then give the following sets, with the last two rows using a
+base point selected from the pure pair.
+
+| Signature | Translated points |
+|---|---|
+| 1100000 and 1102200 | $0,-e_{405}$ |
+| 1112200 | $0,e_{405}+e_{411},-e_{405}+e_{411}$ |
+| 2120000, zero at E degree 1292 | $0,e_{405},v$ |
+| 2120000, one at E degree 1292 | $0,-e_{405},-v$ |
+
+Here $v=e_{414}-e_{426}+e_{429}$. Hence $Y_{405}-Y_{414}$
+separates in the displayed coordinates. Translation adds a common
+scalar to all readings in one fiber.
+
+**Lower bound.** Suppose one linear form L works in all parameters.
+Normalize $L(e_{405})=1$ using the pure pair. For any tangent
+substitution f the third signature in the list (1112200) requires
+$$
+ 0,\quad 1+L(f^{411}),\quad -1+L(f^{411})
+$$
+to be distinct. Thus $L(f^{411})=0$ for every such f. Taking the
+identity kills $e_{411}$. Taking $f=t+t^{1+h}$ for h from 1 through
+6, the differences $f^{411}-e_{411}$ have first terms
+$137e_{411+3h}$ and are supported on multiples of three. Their
+triangular coefficient matrix spans all six slots from 414 to 429
+in steps of three. Therefore $L(v)=0$, contradicting separation in
+the first 2120000 row. This argument applies to any collection
+of fibers containing the two indicated configurations.
+
+**Upper bound.** A difference at 405 stays visible there. The only
+remaining comparisons have difference $\pm v$. Under substitution
+the 414 and 426 coefficients of v stay 1 and −1. Indeed 414 is
+divisible by nine, so its later terms miss 426. Both leading powers
+are even. Reading 405 together with either coefficient suffices.
+The identity forces 405 and one of 414,426,429. The step $t+t^2$
+cancels 429 since $426/3=142$ is one in the field. This excludes
+the last candidate.
+
+Run `python3 -B separate.py` here to check the finite differences
+and triangular pivots. The lower bound is for common fixed linear
+forms. A measurement chosen after normalizing the child has the
+one-reading cost above.
+
+### 7. Scope of formal verification
+
+[Lift27](../formal27/README.md) proves the algebra of §2 for every
+positive truncation, including the exact sequence, inversion for
+the negative sign and compatibility with truncation and signed
+substitution. The shift calculation holds through width 81 in
+offset coordinates. The arithmetic application here uses at most
+27 slots. Its realization counts, orbit computations and separation
+theorem remain research arguments.
