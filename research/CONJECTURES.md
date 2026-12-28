@@ -848,6 +848,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.103 | For each fixed $k≥0$, the specified weight-$3^k$ Frobenius conditions with two zero projections and a nonzero auxiliary test have prime density $3^{-k-4}$. | 🟢 [Prime conditions](chapter14/comparison7/README.md) · 🔵 [Finite checks](chapter14/comparison7/check.gp) |
 | C14.104 | Grouping large primes saved 14,065 of 2,000,282 trace calls on two sequential spans at the minimum. Both controls give trits $1,1,2,0$. | 🔵 [Measurements](chapter14/family7/README.md) · [Replay](chapter14/family7/check.py) |
 | C14.105 | Lean certifies a two-dimensional reduced image and an invertible principal minor of size eight at 12334. The rank conclusion requires external inputs. | ✅ [Positive.lean](chapter14/formal7/Positive.lean) · [Scope](chapter14/formal7/README.md) |
+| C14.106 | For $A_h=11p$, $B_h=23bcd$ with six distinct primes and the prescribed residues, one corrected cube test detects 3-Selmer dimension two. Thirty of 45 certified supports pass. | 🟢 [Reduction](chapter14/rank8/README.md) · 🔵 [Full matrices](chapter14/rank8/replay.txt) |
+| C14.107 | Both fixed-pair progressions are admissible for every $k\ge1$. Under Schinzel’s Hypothesis H the refinement gives rank two and both signed degrees $3^k+3$ at full weight $3^k+3$. | 🟢 [Conditional argument](chapter14/comparison8/README.md) · 🔵 [Local checks](chapter14/comparison8/check.gp) |
+| C14.108 | The nine supplied witnesses and one new parent-line fibre give exact rank two and zero excess by C14.71 and transfer, reaching $3^{60}+3$. The separate cold trace baseline with prefix is 505,707,366,781 calls. | 🔵 [Audit and limits](chapter14/family8/README.md) · [Replay](chapter14/family8/check.sh) |
+| C14.109 | Lean proves invertibility of the scaled fixed pair, the normalized six-prime Schur criterion and the two conditional dimension deductions. | ✅ [Pair.lean](chapter14/formal8/Pair.lean) · [External inputs](chapter14/formal8/README.md) |
 
 ## Operator and matrix study
 
