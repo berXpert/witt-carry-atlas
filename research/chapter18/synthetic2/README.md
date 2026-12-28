@@ -380,7 +380,10 @@ the following finite check.
 | 1 | 0 | 0 |
 | 2 | 0 | 0 |
 
-These relative changes preserve P,Q,A up to the sign action in
+More precisely, with step-2 trit b the relative tangent change
+adds only $bs e_{414}$ to Z through 423, checked in the same
+three cases by the replay. These relative changes preserve P,Q,A
+up to the sign action in
 §8. Steps after 17 cannot change the parent through 423 by its
 displayed support. Hence the square at 423 after any normalization
 reads the required label. Substitution is linear in the parent
@@ -407,8 +410,10 @@ gives nine choices for quadratics, or two when higher degree is
 allowed. The same sizes work at the shorter endpoints. The shear
 c is determined at 1221. The common value of $Y_{423}-cY_{414}$
 on the first orbit is determined by the normalization above,
-since the relative choices preserve the normalized 423 reading
-before squaring up to sign. Thus both menus use only this prefix.
+since the relative ambiguity in Z through 423 is confined to
+414. Transporting that ambiguity forward adds a multiple of
+$e_{414}+ce_{423}$ through 423, which the displayed difference
+kills. Thus both menus use only this prefix.
 This distinction concerns the number of formulas available to
 the reader. The degree bound counts only parent variables.
 

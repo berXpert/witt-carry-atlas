@@ -19,7 +19,7 @@ def mixed(s):
     return bytes(e),bytes(y)
 
 
-def normalize(E,e,y,b=0):
+def reduce_pair(E,e,y,b=0):
     """E is canonical. Read observed e only through 1269 and Y through 423."""
     e = bytes(e[:136])+bytes(26)
     y = bytes(y[:100])+bytes(8)
@@ -32,7 +32,11 @@ def normalize(E,e,y,b=0):
         e,y = step(e,1134,h,c),step(y,324,h,c)
         j = 1218+3*h-1134
         assert e[:j+1]==E[:j+1]
-    return y[99]**2%3
+    return y[:100]
+
+
+def normalize(E,e,y,b=0):
+    return reduce_pair(E,e,y,b)[99]**2%3
 
 
 def check(s):
@@ -41,6 +45,9 @@ def check(s):
     assert {i+324:v for i,v in enumerate(Y) if v}=={
         324:s,402:3-s,406:3-s,408:3-s,422:3-s,424:3-s,426:3-s}
     idx = next(i for i,l in enumerate(lines) if l.startswith(str(s)+'110000 '))
+    for b in range(3):
+        z = reduce_pair(E,E,Y,b)
+        assert all((x-Y[i])%3 == (b*s if i==90 else 0)%3 for i,x in enumerate(z))
     for label in range(2):
         orbit = lines[idx+1+label].split()[2:]
         assert len(orbit)==6
