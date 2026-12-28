@@ -1,0 +1,35 @@
+import WittCarryAtlas.Binomial.Basis35
+
+#print axioms WittCarryAtlas.Binomial.Basis35.t
+#print axioms WittCarryAtlas.Binomial.Basis35.a
+#print axioms WittCarryAtlas.Binomial.Basis35.b
+#print axioms WittCarryAtlas.Binomial.Basis35.ratio
+#print axioms WittCarryAtlas.Binomial.Basis35.rev
+#print axioms WittCarryAtlas.Binomial.Basis35.unit_a
+#print axioms WittCarryAtlas.Binomial.Basis35.unit_b
+#print axioms WittCarryAtlas.Binomial.Basis35.ar
+#print axioms WittCarryAtlas.Binomial.Basis35.br
+#print axioms WittCarryAtlas.Binomial.Basis35.inverse_ratio
+#print axioms WittCarryAtlas.Binomial.Basis35.generates
+#print axioms WittCarryAtlas.Binomial.Basis35.powers
+#print axioms WittCarryAtlas.Binomial.Basis35.powers_gen
+#print axioms WittCarryAtlas.Binomial.Basis35.powers_dim
+#print axioms WittCarryAtlas.Binomial.Basis35.plus
+#print axioms WittCarryAtlas.Binomial.Basis35.minus
+#print axioms WittCarryAtlas.Binomial.Basis35.pair_formulas
+#print axioms WittCarryAtlas.Binomial.Basis35.d
+#print axioms WittCarryAtlas.Binomial.Basis35.delta
+#print axioms WittCarryAtlas.Binomial.Basis35.off
+#print axioms WittCarryAtlas.Binomial.Basis35.copy
+#print axioms WittCarryAtlas.Binomial.Basis35.copy_formula
+#print axioms WittCarryAtlas.Binomial.Basis35.height
+#print axioms WittCarryAtlas.Binomial.Basis35.height_formula
+#print axioms WittCarryAtlas.Binomial.Basis35.value
+#print axioms WittCarryAtlas.Binomial.Basis35.block
+#print axioms WittCarryAtlas.Binomial.Basis35.diag
+#print axioms WittCarryAtlas.Binomial.Basis35.unit_diag
+#print axioms WittCarryAtlas.Binomial.Basis35.variation
+#print axioms WittCarryAtlas.Binomial.Basis35.swapped
+#print axioms WittCarryAtlas.Binomial.Basis35.factor
+#print axioms WittCarryAtlas.Binomial.Basis35.value_sum
+#print axioms WittCarryAtlas.Binomial.Basis35.value_bijective

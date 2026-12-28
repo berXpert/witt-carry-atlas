@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–33 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–35 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -1180,3 +1180,148 @@ displayed estimate. No reversibility hypothesis is needed.
 
 This concerns the growing **sparse** projection in word coordinates.
 Simultaneous dense measurements and midpoint constraints remain open.
+
+### 19. The full recognition tradeoff
+
+Cycle 35 · base `e6419552126ddee2522d81a361bdd2993674d310` ·
+[Forecast](tradeoff-forecast.md)
+
+In §17 keep the full width-81 membership question, both possible
+low signatures and the same arithmetic domain. The least inclusive
+child endpoint has just two values.
+
+| Parent precision available | Least E endpoint |
+|---|---:|
+| None, or through any degree at most 419 | 1288 |
+| Through any degree from 420 to 431 | 1260 |
+
+Section 17 proves the first row and sufficiency in the second.
+For the missing lower bound take the two unprefixed outside
+suffixes of §17. In each case a single substitution makes E agree
+through 1259 with the chosen representative and the parent agree
+through **431** with a genuine member above that representative.
+
+Here is why giving the reader twelve more parent slots after 419
+does not eliminate this obstruction. Start with an agreement through
+419 over child degree 1259. Once steps below height 14 are fixed,
+a step of height h from 14 through 25 leaves the child unchanged
+through 1259. The first possible changes from 1134, 1206 and 1218
+are at 1134 + 81h, 1206 + 9h and 1218 + 3h. On the parent the
+first change is at 406 + h, with nonzero slope from degree 406.
+The terms at 324, 402 and 405 move later by Frobenius. Thus one
+can match 420 through 431 successively. The [witness check](tradeoff.py)
+finds the starting agreement, tests all three choices at each of
+these pivots, checks against the twelve canonical parents per sign
+and recomposes the child independently. Run `python3 -B tradeoff.py`
+here. The witnesses first differ at child degree 1260 in those
+parameters. They are outsiders by the full transport test of §17.
+
+### 20. How many random pairs are necessary?
+
+Cycle 35 · [Block forecast](entropy-forecast.md) ·
+[Exact counts](entropy.txt)
+
+Use the sparse states of §18 and independent uniform unit pairs.
+There are two different lower bounds. Complete coverage requires
+at least $(1.9035\ldots)m-O(1)$ pairs, with the exact constant
+below. For **any fixed total variation tolerance below one**,
+mixing requires at least $(1.947-o(1))m$ pairs. The latter is a
+bound on typical mass. Neither result proves a gap between the
+actual coverage and mixing times.
+
+**Count actions instead of words.** At a fixed starting second
+constant z, an eight-pair block acts by a polynomial affine map
+on X,Y. Retain the two linear columns and the translation, without
+truncating the products. Group equal maps by ending constant.
+For either first sign the numbers, ordered by 0,1,2, are
+$$
+ L=\begin{pmatrix}2791&4530&4530\\2339&3910&3487\\2339&3487&3910\end{pmatrix}.
+$$
+Applying these maps to actual jets can identify further outputs.
+The row sums of powers of L bound the number of outputs at block
+lengths. On vectors constant on the last two states this reduces to
+$\left(\begin{smallmatrix}2791&9060\\2339&7397\end{smallmatrix}\right)$.
+Its larger eigenvalue $\rho$ has a positive eigenvector, so the
+row sums are $O(\rho^k)$ after k blocks. At most seven remaining
+pairs change the bound by a constant. Comparing with $3\cdot9^m$
+gives the coefficient $8\log 9/\log\rho$ for coverage.
+
+**Typical block information.** For each starting z write $c_z(a)$
+for the multiplicity of action a among the $4^8$ equiprobable
+blocks. The average conditional information per pair in bits is
+$$
+ h=2-\frac{\sum_{z,a}c_z(a)\log_2 c_z(a)}{8\cdot3\cdot4^8}
+ <1.62735 .
+$$
+The chain on z adds either sign with equal probability at each
+pair. Its eight-step chain has uniform stationary law and contracts
+mean-zero functions by $2^{-8}$. For an observed action the
+information is $16-\log_2 c_z(a)$. Its centered difference from
+its conditional expectation has bounded variance and is orthogonal
+to past differences. The sum of the conditional expectations has
+variance $O(k)$ as well, by the geometric covariance bound for the
+starting constants. Their mean differs from $8kh$ by a bounded
+amount from any starting state. Thus total information divided by
+$8k$ converges in probability to h.
+
+The next starting constant is determined by the previous action.
+Hence the probabilities of action strings factor into precisely
+these conditional probabilities. For every $\delta>0$ a set of
+at most $2^{n(h+\delta)}$ strings carries probability tending to
+one, absorbing any final incomplete block. If $\limsup n/m<\log_2(9)/h$, choose $\delta$ small enough
+that $\limsup(n/m)(h+\delta)<\log_2(9)$. The image of these
+strings under evaluation then has uniform mass tending to zero. Testing on this image gives
+total variation tending to one, proving the claimed lower bound.
+The cubic upper bound of §18 still leaves a gap.
+
+Run `python3 -B entropy.py | diff -u entropy.txt -` with pipe failure
+propagation. [The enumeration](entropy.py) packs the three columns
+in disjoint intervals of length one plus the block length. Each
+step raises degree by at most one, and the block begins at degree
+zero. The integer bit length of the product of multiplicities
+raised to their multiplicities verifies the strict entropy bound.
+Even after ignoring q when its updated constant vanishes, there
+are collisions at four pairs. From z zero the strings `11112120`
+and `22221210` give the same map, with 0 denoting the ignored q.
+
+### 21. Reachable midpoints and typical midpoints
+
+Cycle 35 · [Midpoint construction and seed audit](../mid35/README.md)
+
+In the coordinates of §16 also read $u=A[3M]$, $v=B[5M]$ with
+$M=3^n$. The simultaneous realization theorem supplies every one
+of the nine pairs over **every** sparse target for $m\ge4$ and
+$n\ge30m-45$, even with arbitrary leading zeros. The same unit
+strings work for every leading zero count. The construction
+interpolates at slot variable one as well as near zero, after
+choosing a short prefix. Evaluation at one uses the untruncated
+action polynomials. It would be ill-defined on the sparse quotient.
+
+**Under uniform pair sampling the midpoint instead concentrates
+at zero.** For every $n\ge2$,
+$$
+ \Pr[(u,v)\ne(0,0)]\le (15/16)^{\lfloor(n-2)/3\rfloor}.
+$$
+In fact after five units the [propagation rule](../mid35/README.md#midpoint-propagation-and-a-seed-exception)
+is homogeneous and zero is absorbing. With first sign $\ell$ choose
+$p=-\ell$. The new values obey
+$v'=v-u$ and $u'=qz'v'$, where $z'$ is the updated second
+constant. If $z'\ne0$, one choice of q gives $u'=v'$.
+Another pair with $p=-\ell$ then kills both. If $z'=0$, repeat
+$p=-\ell$ once to obtain a nonzero second constant, choose q
+there to equalize, and use the third pair to kill. In either
+case the probability of absorption in three steps is at least
+$1/16$ from every state. Iterate conditionally. Starting only
+after the second pair avoids the exceptional seed term.
+
+Consequently the joint distribution approaches the product of
+uniform sparse trits and a point mass on the zero midpoint for
+$m=o(n^{1/3})$. Indeed replacing each midpoint by zero changes
+total variation by at most the displayed probability. Then use
+§18 for the marginal. Even conditional on **any specified sparse
+target** in this range the nonzero probability tends uniformly to
+zero. The §18 error is $o(1/D)$ since $n/m^2$ dominates m.
+Divide the absorption bound by the lower bound $(1-o(1))/D$ on
+the probability of that target. This separates existence of a word
+from its frequency, including inside the same sparse fiber.
+No statement about later offsets follows.

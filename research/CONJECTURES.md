@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.173 · ✅ [Basis35](chapter18/formal35/README.md) proves the swap formula, unit diagonal, prefactor and bijective power coordinates in the truncated ring.
+- C18.174 · 🟢 [Joint realization](chapter18/mid35/README.md) attains every sparse target through index m and both exact midpoint trits after any initial zeros, for m ≥ 4 and n ≥ 30m−45 further pairs after the first unit.
+- C18.175 · 🟢 [Paper II §19](chapter18/synthetic2/README.md#19-the-full-recognition-tradeoff) proves the child endpoint 1260 is necessary even given the parent through 431, in the mixed membership problem.
+- C18.176 · 🟢 [Eight-pair actions](chapter18/synthetic2/README.md#20-how-many-random-pairs-are-necessary) give linear lower bounds for sparse coverage and mixing with respective asymptotic coefficients above 1.9035 and 1.947.
+- C18.177 · 🟢 [Absorption](chapter18/synthetic2/README.md#21-reachable-midpoints-and-typical-midpoints) gives exponential concentration at the zero midpoint, including conditional convergence on every sparse fiber when m grows slower than the cube root of n.
+- C18.178 · 🟢 [One interior zero](chapter18/contact35/README.md) after five units rules out the prescribed odd-unit ties. At six units the ten prior pairs split in the relative class under common parameter change despite equal depth.
+- C18.179 · 🔵 [Minus descent](chapter18/cost35/README.md) leaves 2,328,304 midpoint candidates and resolves the first Y uncertainty at 3417 within the tested window. Sharp 55-unit sufficiency remains open.
+
 - C18.167 · ✅ [Shear34](chapter18/formal34/README.md) verifies truncated actions, zero-fiber identities, two-pair formulas and signed accounting. Positive expansion uses a period hypothesis.
 - C18.168 · 🟢 [Sparse coverage](chapter18/cost34/coverage.md) requires linearly many pairs in the slot index m. For m ≥ 4 every count at least 20m−38 suffices.
 - C18.169 · 🟢 [Paper II §17](chapter18/synthetic2/README.md#17-recognizing-the-mixed-child) recognizes mixed children given the low signature at E through 1288 alone or jointly at E through 1260 and Y through 420.

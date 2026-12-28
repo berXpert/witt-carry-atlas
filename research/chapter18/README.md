@@ -7,9 +7,21 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 35 · Which attainable values are typical?
+
+[Paper II §§19–21](synthetic2/README.md#19-the-full-recognition-tradeoff) · [Replay](../../CHECKS.md#cycle-35) · [Cycle 36](ROADMAP.md#resume-here--cycle-36)
+
+[All nine midpoint pairs](mid35/README.md) occur over every
+sparse target for sufficiently long words. With uniform pair
+sampling the probability of a nonzero midpoint decays exponentially.
+[Lean](formal35/README.md) proves the power basis used for sparse
+coverage. [One zero after five units](contact35/README.md)
+prevents the old tie and supplies an earlier test for the filtered
+class. [The minus descent](cost35/README.md) reaches seven divisions.
+
 ## Cycle 34 · What does the child certify?
 
-[Paper II §§17–18](synthetic2/README.md#17-recognizing-the-mixed-child) · [Replay](../../CHECKS.md#cycle-34) · [Cycle 35](ROADMAP.md#resume-here--cycle-35)
+[Paper II §§17–18](synthetic2/README.md#17-recognizing-the-mixed-child) · [Replay](../../CHECKS.md#cycle-34) · [Cycle 35](ROADMAP.md#cycle-35--results)
 
 Given the low signature, E alone recognizes the mixed orbits at
 1288. Reading the parent through 420 reduces that endpoint to
