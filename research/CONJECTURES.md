@@ -860,6 +860,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.107 | Both fixed-pair progressions are admissible for every $k\ge1$. Under Schinzel’s Hypothesis H the refinement gives rank two and both signed degrees $3^k+3$ at full weight $3^k+3$. | 🟢 [Conditional argument](chapter14/comparison8/README.md) · 🔵 [Local checks](chapter14/comparison8/check.gp) |
 | C14.108 | The nine supplied witnesses and one new parent-line fibre give exact rank two and zero excess by C14.71 and transfer, reaching $3^{60}+3$. The separate cold trace baseline with prefix is 505,707,366,781 calls. | 🔵 [Audit and limits](chapter14/family8/README.md) · [Replay](chapter14/family8/check.sh) |
 | C14.109 | Lean proves invertibility of the scaled fixed pair, the normalized six-prime Schur criterion and the two conditional dimension deductions. | ✅ [Pair.lean](chapter14/formal8/Pair.lean) · [External inputs](chapter14/formal8/README.md) |
+| C14.110 | With five distinct B factors after 23 and a prime A quotient, three variable lifts and a fourth row recover full rank under the stated omission hypotheses. Four of eight supports certify rank two. | 🟢 [Elimination](chapter14/rank9/README.md) · 🔵 [Replay](chapter14/rank9/replay.txt) |
+| C14.111 | Fix 61 and root 35. Primes with a successful B root have density $2/9$ among primes. The subclass 5 modulo 9 has density $1/18$. Three examples attain $H=3^k+5$ at rank two. | 🟢 [Frobenius argument](chapter14/comparison9/README.md) · 🔵 [Checks](chapter14/comparison9/check.gp) |
+| C14.112 | For each fixed target on the rational parent line, a binary sieve gives infinitely many parameters with at most 14 distinct residual primes and rank in 2–14. | 🟢 [Internally reviewed argument](chapter14/family9/README.md) · 🔵 [Five finite controls](chapter14/family9/replay.txt) |
+| C14.113 | Lean proves scaling invariance of the corrected test, connects it to the alternating criterion and checks two supplied minors. | ✅ [Scaling.lean](chapter14/formal9/Scaling.lean) · [Scope](chapter14/formal9/README.md) |
 
 ## Operator and matrix study
 

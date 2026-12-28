@@ -1724,6 +1724,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 9
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc) from the repository root with PARI/GP 2.19.1 and Lean 4.30.0.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+sh research/chapter14/rank9/check.sh "$gp"
+"$gp" -fq -s 512M < research/chapter14/comparison9/check.gp
+sh research/chapter14/family9/check.sh "$gp"
+sh research/chapter14/formal9/check.sh "$gp"
+~~~
+
+The checks cover eight five-factor supports, 186,624 scaled matrices, 651 primes, three exact-weight specializations, five forced-mark examples and the Lean proof with warnings as errors. The density and asymptotic sieve arguments require separate mathematical review.
+
 ## Chapter 14 · Cycle 8
 
 Replay the [revised assignments](research/chapter14/ROADMAP.md#cycle-8-results--2026-12-28-utc) from the repository root with Python 3.9+, PARI/GP 2.19.1, a C++17 compiler and Lean 4.30.0.

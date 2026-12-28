@@ -4,7 +4,7 @@
 
 The [retrospective](../RETROSPECTIVE.md#working-map) uses numbered milestones through 12 and chapters from 13 onward. These roadmaps keep that distinction. Cycle 1 means the first proposed continuation under this format. Historical searches, Lean milestones and signed-study sections keep their original numbers.
 
-**Start with [Chapter 14](chapter14/ROADMAP.md#resume-here--cycle-9)** to investigate rank retention with additional prime factors. The other three briefs can be taken independently. For the original carry questions, [04](chapter04/ROADMAP.md) and [07](chapter07/ROADMAP.md) meet the later work on descent and exceptional zeros.
+**Start with [Chapter 14](chapter14/ROADMAP.md#resume-here--cycle-10)** to investigate mixed residual supports and the binary sieve bound. The other three briefs can be taken independently. For the original carry questions, [04](chapter04/ROADMAP.md) and [07](chapter07/ROADMAP.md) meet the later work on descent and exceptional zeros.
 
 | Roadmap | Subject | Next question |
 |---|---|---|
