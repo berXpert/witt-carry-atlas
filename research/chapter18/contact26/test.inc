@@ -10,6 +10,7 @@
                 for(auto [scale,c]:r)
                     for(int i=0;i*scale<cap;i++)v[i*scale]+=c*a[m+i];
             };
+            if(j==2)for(auto [scale,c]:job.U)assert(scale>=3);
             apply(job.U,A); apply(job.V,B);
             int k=54*m;
             for(auto [i,c]:job.D){

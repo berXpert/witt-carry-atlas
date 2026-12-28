@@ -31,8 +31,8 @@ positive coefficients on the final paths.
 The [complete state](../scale13/rows.py) through degree 814 is
 fixed at 402 initial zeros. Use all 403 representatives separately.
 For each, the [row reduction](../scale13/reduce.cpp) supplies the
-stripped nine-unit A,B through 652,490 and eleven-unit rows through
-814. The [driver](driver.py) retains that code up to its next-row
+stripped nine-unit A,B through 652,490 and eleven-unit rows with derivative cutoffs
+652 and 814 respectively. The [driver](driver.py) retains that code up to its next-row
 callback and substitutes [the following tests](test.inc).
 All bounds on degrees here are inclusive unless a modulus is given.
 
@@ -47,8 +47,13 @@ After dividing the derivatives by $t^{h+\delta}$ write them as
 a,b. Use the numerator $aK=AFa+(B+F)b$. To find the first
 positive offset after h when both orders are at least h, remove
 the degree-h multiple of $t^h a$ from $a(W-K)$ before taking
-the order. The denominator a is a unit. The largest required
-input degree is $243+34+405-1=681$.
+the order. The denominator a is a unit. The largest
+index read is $243+34+405-1=681$. For the first derivative
+at h = 243, terms past 652 cannot matter. In K its
+numerator multiplier AF has order at least 162. In the
+positive offset calculation W has order at least 243,
+and the removed monomial also has order 243. Hence
+the needed first-derivative degree is at most $681-162=519$.
 
 The last-zero argument of cycle 25 applies unchanged at scales
 $m\ge729$ and at $m=243$ with $w<m$. At 243 with $w\ge m$
@@ -70,8 +75,21 @@ $$
 $$
 The [derivative errors](../cost19/README.md#the-inherited-comparisons) at $6m,8m$ remain beyond the respective
 cutoffs after division. Only $b/a$ enters K, so $t^{486}\mid b$
-makes 538 coefficients of a sufficient. This needs at most degree
-$243+34+537=814$ of P,Q. At h = 729 the test requires an offset
+makes 538 coefficients of a sufficient. For Q this needs at most degree
+$243+34+537=814$. For P the value cutoff is 537 and
+derivatives through 652 suffice. Indeed $Q=U^3+O(t^{324})$
+up to sign with U the row-10 first response stripped of
+its baseline. Since $w\ge243$, U has order at least 81.
+In the [reduction](../scale13/README.md), its derivative
+has order at least 80. Thus the derivative from $t^{324}U^4$
+starts at least at $324+243+80=647$. In the auxiliary term
+$t^{486}V^2\partial V$, V agrees with a cube below 162.
+Other derivative corrections start at 648 or later.
+Hence q has order at least $647-d$. In the displayed
+quotient $b/a$ both numerator and denominator are linear
+in p,q and a is a unit. Cross multiplying for a change
+in p gives a multiple of $r q\,\Delta p$, of order
+at least $486+(647-d)+(653-d)>1023$. At h = 729 the test requires an offset
 below 295, stronger than the required 486. The output columns
 early, middle, late and offsets count the W-first, K-first with
 $v\ge h$, strict crossing and positive offset tests respectively.
@@ -87,8 +105,17 @@ on the centered rows. Probe each row at t to recover the powers
 below $54n$, then at 1 to recover their total coefficient. The
 remaining powers contribute only at zero. The smallest dilation
 is 81, so only stripped degrees n through $5n/3-1$ enter. For
-n = 729 the last pair uses shifts 486 and 972 and cubing, hence
-needs at most degree $1214-486=728$ of the preceding rows.
+n = 729 a direct calculation would request degree
+$1214-486=728$ of the preceding rows. This exceeds
+the guaranteed value precision of the degree-814 reduction.
+The [test](test.inc) asserts that all 640 paths use only
+dilations at least three on the first row after dividing
+the powers by 81. Thus it needs first-row values only up to
+$729+\lfloor485/3\rfloor=890$, requiring previous degree
+at most $890-486=404$ for the shifted term and 296 for
+the cube. The second row through 1214 needs previous
+degree at most 404 for its cube and 242 at shift 972.
+These requests all fit the original 572 value bound.
 
 Compare the sparse correction off multiples of 81 separately
 and add it on those multiples before testing. Every path hits by

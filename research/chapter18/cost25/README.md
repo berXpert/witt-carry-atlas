@@ -267,7 +267,7 @@ holds through 728. Both formulas are valid through
 justify the longer calculation even when intermediate
 array entries are unknown.
 
-1. Row 15 is initially known through offset 2596,
+1. Row 15 is initially filled through offset 2596,
    giving $d\le409$. Whenever this does not settle
    the test, the pair entering **row 19** satisfies
    $1+bz=0$. Its first output loses the direct
@@ -279,20 +279,37 @@ array entries are unknown.
    already certifies the calculation through 1229.
 2. If 1229 fails, the pair entering **row 15** also
    satisfies $1+bz=0$. The row-13 first response
-   is known through 1138 and the second through 1457.
+   is filled through 1138 and the second through 1457.
    The pair formulas at $n=1458$ determine row 15
    through $2187+728=2915$ despite the unknown
    first-response tail. The cube reads only through
    971. In $aA^4-b(B-aA^2)^2$ through 1457 the
    linear coefficient on that tail is $a\ell(1+bz)=0$.
    A product with another positive term enters no
-   earlier than $1139+486>1457$. The next shift
+   earlier than $1059+486>1457$. The next shift
    at 2916 lies outside the window.
 
-The scanner admits arbitrary entries outside these
-certified ranges, then asserts each needed zero
-multiplier. These checks use only the leading signs.
-No unknown entry is used to classify a path.
+### Precision audit
+
+As in the [preceding audit](../cost24/README.md#precision-audit),
+assume only row-11 values through 572. This fixes the
+second response of row 13 through 1457 and the first
+through 1058. The resulting row-15 uncertainty starts
+in its first response at $d=330$. If the multiplier
+$1+bz$ entering row 15 vanishes, the argument in
+step 2 eliminates it throughout the required range.
+
+For $d<990$ the cubed terms in the array recurrences
+only read indices below 330. For the pair entering row 17
+the first recurrence ends at 728, but whenever $d>409$
+is needed step 1 discards its later terms. The second
+recurrence remains valid. Hence only direct propagation
+through the first arrays can matter in this range.
+The scanner checks that for any hit at $d\ge330$
+some multiplier $1+bz$ entering rows 15,17,19,21
+vanishes, and at $d\ge990$ the one entering 15
+vanishes. This covers all indices through the hit.
+The tests at zero are already below 330.
 
 ### Coverage and results
 

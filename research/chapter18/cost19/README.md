@@ -300,8 +300,10 @@ The [driver](scan.py) uses the [degree-814 reduction](../scale13/README.md#reduc
 and replaces the tests after row 11. The minus derivative
 scan requires X,Y values through 1058 and derivatives
 through 1300,1786. The plus test uses the longer row-13
-second value from the fourth proof. Thus row-11 values
-through 572 and derivatives through 814 suffice. This
+second value from the fourth proof. The scanner checks
+[late derivative cancellation](../cost16/README.md#late-derivative-cancellation)
+with $M=eV,N=J$ after removing s. Thus row-11 values
+through 572 and derivatives through 652 and 814 respectively suffice. This
 uses the complete states with the fixed point after
 402 zeros and all 512 nine-unit words per representative.
 

@@ -266,9 +266,13 @@ matters because the bounds on $h(B)-h(A)$ alone do not
 give a gap of 486. For the remaining products the first
 coefficient begins at least at 486. Thus A,B derivatives
 through 1300,1786 suffice. The longer B request in the
-delay test uses only row-11 values through 450. All row-11
-requests therefore stay inside the earlier 572 value and
-814 derivative limits.
+delay test uses only row-11 values through 450. For $0<g<486$
+the scanner checks $h(A)+g<1625$, below the first
+possible error of $h(B)$, and $h(A)\le1084$ is safe.
+For the later products it checks
+[late derivative cancellation](../cost16/README.md#late-derivative-cancellation)
+with $M=aV,N=J$. Thus row-11 values through 572 and
+derivatives through 652 and 814 respectively suffice.
 
 The two histogram blocks give the unprefixed control and
 all 403 zero-count representatives. Each representative

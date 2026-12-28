@@ -60,6 +60,10 @@
                     if(sum%3)break;
                 }
                 hist[r]++;
+                for(int d=0;1625+d<=r;d++){
+                    int z=k*B[0];
+                    assert(((1+z)*C[486+d]+z*K[d])%3==0);
+                }
                 assert(r<=1786);
             }
         }
