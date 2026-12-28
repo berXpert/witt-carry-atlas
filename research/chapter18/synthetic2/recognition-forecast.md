@@ -9,3 +9,8 @@ including the empty zero prefix and the final fixed state. Maximize
 agreement over both linear signs and all substitution coefficients.
 Compare to full transport through 1295. Keep a closest outsider and
 verify the lower bound by direct polynomial composition.
+
+The first search refutes the 1270 guess for both signs. Before
+adding joint observations, predict the two closest outsiders
+are exactly the complementary suffixes obtained by changing digit
+nine and that the parent through 423 can distinguish them.
