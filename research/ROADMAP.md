@@ -2,6 +2,8 @@
 
 [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Connections](CONNECTIONS.md) · [Handoff](HANDOFF.md) · [Atlas research map](../RESEARCH.md)
 
+[Early research roadmaps](continuations.md) · [Chapter 14 continuation](chapter14/ROADMAP.md)
+
 ## Chapter 18
 
 [Cycle 27](chapter18/README.md) classifies linear measurement
