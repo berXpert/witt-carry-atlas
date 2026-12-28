@@ -33,10 +33,10 @@ struct Reduced:Search {
         add(C,cube(cube(cube(extract(rec,0,4)))),486,1,814);
         Row D=extract(rec,8,221), D9=cube(cube(D)), dD=deriv(D,220);
         Row cost=mul(D9,dD,220);
-        integral(C,cost,486,e,814);
+        integral(C,cost,594,e,814);
         cost=mul(cost,D,112);
-        integral(C,cost,594,-1,814);
-        integral(C,mul(cost,D,4),702,e,814);
+        integral(C,cost,702,-1,814);
+        integral(C,mul(cost,D,4),810,e,814);
         integral(C,mul(B2,deriv(B,328),328),486,-1,814);
         add(C,A5,324,1,814);
         add(C,mul(A4,A3,166),648,-1,814);
