@@ -1,0 +1,10 @@
+K 1183119250257 sqrt 1087712 pi(root) 84821 pi(K) 44214567545
+cache through K/2 trace values=22696198943 payload bytes=90784795772 calls=44214567545
+cache through K/8 trace values=5993421108 payload bytes=23973684432 calls=70818343273
+cache through K/32 trace values=1587742990 payload bytes=6350971960 calls=108912812467
+cache through K/128 trace values=422123726 payload bytes=1688494904 calls=150246055502
+cache through K/256 trace values=217979997 payload bytes=871919988 calls=171960391470
+cache through K/1024 trace values=58318988 payload bytes=233275952 calls=217727952522
+cache through K/2048 trace values=30219868 payload bytes=120879472 calls=241707694783
+active 651478 exact baseline 505707366781
+baseline lower 292880234451 upper 506084471038
