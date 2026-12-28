@@ -88,3 +88,14 @@ for label,fn in [('rho',lambda a:sum(step(a,T))),
     hi=max((fn(a)*scale+sum(a)-1)//sum(a) for a in b)
     print(label,lo,hi)
     assert hi-lo==1
+
+# Products of a row and a column bound the stationary base mass.
+from fractions import Fraction
+ratios=[]
+for row,col in product(b,zip(*b)):
+    mass=[a*c for a,c in zip(row,col)]
+    ratios.append(Fraction(sum(mass[:4]),sum(mass)))
+lo=int(scale*min(ratios))
+hi=-(-scale*max(ratios)//1)
+print('stationary z0',lo,hi)
+assert hi-lo==1
