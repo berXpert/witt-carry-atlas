@@ -226,6 +226,21 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 39 began at `b07326cf07698c62ecdac07ba757fba690ab5d31`.
+[Astra Researcher](chapter18/mid39/README.md) `db62d54` bounded
+recursive rotation costs. [Astra Lean](chapter18/formal39/README.md)
+`c974b61` proved the insertion invariant. [Vela](chapter18/contact39/README.md)
+`50aafd4` found the missing trit and classified fourteen-unit ties.
+[Paper II](chapter18/synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset)
+`29f4979`, `1296cea` gives terminal readings and a reverse decoder.
+[Visibility](chapter18/cost39/README.md) `db4b26a` isolates
+192 prefixes. See [cycle 40](chapter18/ROADMAP.md#resume-here--cycle-40).
+
+For the contact and duality investigations compare `11111012211`
+and `11122012212`. Their H and differential ratio heads agree.
+Their extra trits and futures differ. Equality of the full joint
+projected orbits is open.
+
 Cycle 38 began at `9990d6755e25d3a8f6d28c0b1ebd6e8c8ecd2ef8`.
 [Astra Researcher](chapter18/mid38/README.md) `e335d00` shared
 controls across slots. [Astra Lean](chapter18/formal38/README.md)
@@ -234,7 +249,7 @@ controls across slots. [Astra Lean](chapter18/formal38/README.md)
 depths and the orbit collision. [Paper II](chapter18/synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law)
 `2f2f8a0`, `4a4be6f` gives signed laws and mixing estimates.
 [Visibility](chapter18/cost38/README.md) `7c222cb` extended the 57-unit
-calculation. See [cycle 39](chapter18/ROADMAP.md#resume-here--cycle-39).
+calculation. See [cycle 39](chapter18/ROADMAP.md#cycle-39--results).
 
 For the contact class and duality investigations compare
 `12221012112` after twenty zeros and `12221012212` after nineteen.

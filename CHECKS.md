@@ -10,6 +10,20 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 39
+
+Run the [contact](research/chapter18/contact39/README.md#replay)
+and [visibility](research/chapter18/cost39/README.md#replay)
+checks in their directories. Both can reuse previously generated
+row files. From the repository root run
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/mid39 && python3 -B recursive.py | diff -u costs.txt - && python3 -B compare.py | diff -u comparison.txt - && python3 -B verify.py | diff -u checks.txt -)
+(cd research/chapter18/synthetic2 && python3 -B reverse39.py | diff -u reverse39.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Rotate39 && lake env lean ../research/chapter18/formal39/Audit.lean)
+~~~
+
 ### Cycle 38
 
 Run the [twelve-unit contact](research/chapter18/contact38/README.md#replay)

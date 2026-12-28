@@ -7,9 +7,26 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 39 · What restores child prediction?
+
+[Paper II §§31–33](synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset) · [Replay](../../CHECKS.md#cycle-39) · [Cycle 40](ROADMAP.md#resume-here--cycle-40)
+
+For tied ten-unit parents with the specified interior zero and
+signs supplied, [one extra trit](contact39/README.md) recovers
+the signed answers for both legal next pairs. The reading
+$H[2268]$ is invariant under invertible parameter changes and
+is lost upon deleting cube degrees. Three different futures
+over the same projected orbit prove minimality.
+
+On the all-unit domain, the last sparse slot records the difference
+of the first offset readings. [Recursive rotations](mid39/README.md)
+improve simultaneous realization, [Lean](formal39/README.md) verifies
+the rotation algebra and the [57-unit comparison](cost39/README.md)
+leaves 192 prefixes unresolved.
+
 ## Cycle 38 · Which information survives a change of parameter?
 
-[Paper II §§28–30](synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law) · [Replay](../../CHECKS.md#cycle-38) · [Cycle 39](ROADMAP.md#resume-here--cycle-39)
+[Paper II §§28–30](synthetic2/README.md#28-recovering-both-signed-vectors-in-the-survival-law) · [Replay](../../CHECKS.md#cycle-38) · [Cycle 39](ROADMAP.md#cycle-39--results)
 
 Two tied parents can have the same full projected tangent orbit
 and give different depths after the same pair. For [twelve units

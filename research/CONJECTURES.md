@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.202 · ✅ [Rotate39](chapter18/formal39/README.md) verifies positive inverses, rotation, digit variation and the complementary product invariant under the stated lift hypotheses.
+- C18.203 · 🟢 [Recursive rotations](chapter18/mid39/README.md) suffice in $O(m^2 2^{\log_2^*m}/\log m)$ pairs. The matching lower bound applies to the stated construction rules.
+- C18.204 · 🟢 [Signed prediction](chapter18/contact39/README.md#minimal-supplement-to-a-projected-orbit) needs exactly one extra trit over the projected orbit for both legal continuations on tied ten-unit parents with signs supplied and the specified zero.
+- C18.205 · 🟢 [Fourteen-unit ties](chapter18/contact39/README.md#fourteen-units) hit at 20412, 21384, 21708 or 21816 on that zero pattern.
+- C18.206 · 🟢 [Terminal measurement](chapter18/synthetic2/README.md#31-a-single-moving-slot-remembers-an-offset) satisfies $X_n=\ell(\alpha_+-\alpha_0)$ from five units on.
+- C18.207 · 🟢 [Reverse ratio](chapter18/synthetic2/README.md#32-reading-recent-digits-from-the-opposite-end) through degree j+1 recovers j recent normalized first letters given the terminal constant under nondiagonal joint survival for $1\le j\le n-3$. This ratio cutoff is sharp at sufficiently large n.
+- C18.208 · 🟢 [Shared comparison](chapter18/synthetic2/README.md#33-one-comparison-on-several-slot-differences) gives the sufficient signed mixing condition $m^3 4^{\log_2^*m}=o(n)$.
+- C18.209 · 🔵 [57-unit corrections](chapter18/cost39/README.md) leave 192 prefixes through lattice index 989, including 64 recurring on every positive start. The sharp endpoint remains open.
+
 - C18.195 · ✅ [Swap38](chapter18/formal38/README.md) verifies equal-length insertion, copies and first changes for admissible loops under the stated matrix hypotheses.
 - C18.196 · 🟢 [Shared words](chapter18/mid38/README.md) realize width m with all four trits in $O(m^2\log\log m/\log m)$ pairs. The $\Omega(m^2/\log m)$ obstruction applies to the specified rotation scheme.
 - C18.197 · 🟢 [Twelve-unit contact](chapter18/contact38/README.md) has depths 6804, 7128 or 7236 at the specified zero position. Only nontied parents attain 7236.

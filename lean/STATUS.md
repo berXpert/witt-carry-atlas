@@ -1,5 +1,7 @@
 # Verification status
 
+**[Rotate39](../research/chapter18/formal39/README.md)** proves positive inverse congruences and the complementary product invariant under insertion. The realization costs and digit certificates remain external.
+
 **[Swap38](../research/chapter18/formal38/README.md)** proves insertion, length and slot identities under admissibility and matrix hypotheses. Positive loop certificates and the new shared rotations remain external.
 
 **[Offset37](../research/chapter18/formal37/README.md)** proves conditional offset propagation, survival and commutator lifts. The word hypotheses, seed table and realization lengths remain external.
