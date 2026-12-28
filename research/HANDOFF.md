@@ -149,6 +149,23 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 35 began at `e6419552126ddee2522d81a361bdd2993674d310`.
+[Astra Researcher](chapter18/mid35/README.md) `fa5d638` proved
+simultaneous realization. [Astra Lean](chapter18/formal35/README.md)
+`6d4b4e0` certified the earlier swap and basis identities.
+[Vela](chapter18/contact35/README.md) `e44d91a` found a change of
+tie parity. [Paper II](chapter18/synthetic2/README.md#19-the-full-recognition-tradeoff)
+`0ddc1cb`, `ef1cae3` separates attainable and typical midpoints.
+[Visibility](chapter18/cost35/README.md) `76e3106` records the
+minus descent. [Cycle 36](chapter18/ROADMAP.md#resume-here--cycle-36)
+continues the main thread.
+
+For the independent contact and duality threads the [six-unit
+controls](chapter18/contact35/README.md#earlier-tie-as-a-control-for-the-filtered-class)
+separate ten label pairs in the second quotient despite loss of
+the leading degree. Test independent reparameterization separately.
+The original nine-unit entrance is empty at this zero placement.
+
 Cycle 34 began at `10d3a1ec2ba208e1b738b36e845e1be25e8efe46`.
 [Astra Lean](chapter18/formal34/README.md) `92e06cd` verified
 the shears. [Vela](chapter18/contact34/README.md) `960851d`
@@ -156,7 +173,7 @@ classified the first-hit functions. [Astra Researcher](chapter18/cost34/coverage
 `a6de94b` proved linear coverage. [Paper II](chapter18/synthetic2/README.md#17-recognizing-the-mixed-child)
 `9bd363e` and `163332e` compares joint and child recognition
 and proves a growing-width mixing estimate. The [55-unit gate](chapter18/cost34/README.md)
-`5b762cf` leaves the endpoint open. See [cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35).
+`5b762cf` leaves the endpoint open. See [cycle 35](chapter18/ROADMAP.md#cycle-35--results).
 
 Two threads can start independently. Use the [D1 handoff](chapter18/duality/ROADMAP.md)
 for adjoint measurements and the [K1 handoff](chapter18/contact-class/ROADMAP.md)

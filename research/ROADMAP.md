@@ -6,8 +6,13 @@
 
 ## Chapter 18
 
+[Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
+realizability and concentration and finds an interior-zero order
+obstruction. [Cycle 36](chapter18/ROADMAP.md#resume-here--cycle-36)
+targets later offsets, shifted ties and remaining visibility tests.
+
 [Cycle 34](chapter18/ROADMAP.md#cycle-34--results) proves linear
-coverage and a growing-width mixing bound. [Cycle 35](chapter18/ROADMAP.md#resume-here--cycle-35)
+coverage and a growing-width mixing bound. [Cycle 35](chapter18/ROADMAP.md#cycle-35--results)
 continues arithmetic and contact tests. Two independent threads own
 [duality](chapter18/duality/ROADMAP.md) and the
 [contact class](chapter18/contact-class/ROADMAP.md).

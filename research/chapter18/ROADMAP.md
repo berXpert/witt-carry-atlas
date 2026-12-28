@@ -73,7 +73,52 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 35
+## Resume here · Cycle 36
+
+Record the fetched integrated base. Freeze predictions, allowed
+inputs, precision and comparison controls before new censuses.
+Leave [duality](duality/ROADMAP.md) and the [contact class](contact-class/ROADMAP.md)
+to their independent threads.
+
+1. **Astra Researcher · Realization.** At the [joint targets](mid35/README.md)
+   determine the first positive midpoint offset whose value can vary
+   with the history. Compare exact lengths and prescribe both midpoint
+   trits. Derive its recurrence before extending the construction.
+2. **Vela · Contact.** Classify the returning ties at even unit counts
+   after the same interior zero, starting at eight units. Which admit
+   the chosen transfer? Compare the six-unit graph controls in word
+   coordinates. Give the independent threads explicit histories and
+   distinguish failure of eligibility from coincidence of classes.
+3. **Visibility.** Complete the remaining minus midpoint tests using
+   the [cycle 35 replay](cost35/README.md#replay). Include depth two
+   and all tied corrections strictly below twice the cutoff. Isolate
+   any surviving boundaries before increasing precision. Test the
+   plus branch separately and supply the 55-unit comparison ledger.
+   Retain 39351848749690 as a lower bound until all three steps pass.
+4. **Paper II.** Determine the exact survival law of the nonzero
+   midpoint using the second constant and projective midpoint.
+   Compare the conditional law given survival with the unconditioned
+   sparse law. Seek a mixing estimate between the current linear
+   lower and cubic upper bounds.
+5. **Astra Lean.** Formalize the three-pair matrices and interpolation
+   with evaluation at one on polynomials before truncation. Keep the
+   exceptional second pair, the finite prefix table and arithmetic
+   identification explicit.
+
+## Cycle 35 · Results
+
+Base `e6419552126ddee2522d81a361bdd2993674d310`.
+[Joint realization](mid35/README.md) reaches all nine midpoint
+pairs over every sparse target with linear length. [Paper II §§19–21](synthetic2/README.md#19-the-full-recognition-tradeoff)
+completes the recognition tradeoff, bounds mixing from below and
+proves concentration at the zero midpoint. [Basis35](formal35/README.md)
+checks the swapped-block formula and power basis.
+[One interior zero](contact35/README.md) rules out the specified
+entrance and separates the ten pairs in an earlier relative class.
+[The 55-unit descent](cost35/README.md) leaves 2,328,304 minus
+midpoint candidates. See [C18.173–179](../CONJECTURES.md).
+
+### Original questions
 
 Start from integrated fetched main and record the SHA. Freeze the
 prediction and comparison window before each new census.

@@ -1,5 +1,7 @@
 # Verification status
 
+**[Basis35](../research/chapter18/formal35/README.md)** verifies the swapped-block formula and the basis of powers at every positive truncation. The low table, change of truncation and arithmetic coverage remain external.
+
 **[Shear34](../research/chapter18/formal34/README.md)** verifies the sparse permutations, shear identities, two-pair formulas and signed lengths. Positive expansion assumes a common period. Coverage and mixing remain research arguments.
 
 **[Lift33](../research/chapter18/formal33/README.md)** certifies all 24 literal parent tails and their labels for any order-one common polynomial substitution. The early parent polynomial is supplied. File comparison and exhaustive arithmetic coverage remain external.

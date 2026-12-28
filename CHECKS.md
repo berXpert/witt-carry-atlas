@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 35
+
+Run these from the repository root. The [55-unit minus replay](research/chapter18/cost35/README.md#replay)
+separately requires the degree-814 rows and integer ghost controls.
+
+~~~sh
+set -eo pipefail
+(cd research/chapter18/mid35 && python3 -B verify.py | diff -u expected.txt -)
+(cd research/chapter18/contact35 && python3 -B audit.py | diff -u expected.txt -)
+(cd research/chapter18/synthetic2 && python3 -B tradeoff.py && python3 -B entropy.py | diff -u entropy.txt -)
+(cd lean && lake build WittCarryAtlas.Binomial.Basis35 && lake env lean ../research/chapter18/formal35/Audit.lean)
+~~~
+
 ### Cycle 34
 
 Follow the [55-unit gate and coefficient controls](research/chapter18/cost34/README.md)
