@@ -1,0 +1,39 @@
+sharp relative degree 1304 for 256 and 257 zeros
+labels True parents 48 largest fiber 242 queries 6
+labels False parents 30 largest fiber 484 queries 6
+word 0 best largest branch 82 82
+rank 258 support 258
+word 1 best largest branch 85 81
+rank 258 support 257
+word 2 best largest branch 83 81
+rank 258 support 257
+word 3 best largest branch 82 81
+rank 258 support 255
+cut 3889 largest 1 2 trits 0 1
+cut 3890 largest 2 4 trits 1 2
+cut 3896 largest 4 8 trits 2 2
+cut 3899 largest 5 10 trits 2 3
+cut 3911 largest 11 22 trits 3 3
+cut 3917 largest 14 28 trits 3 4
+cut 3947 largest 29 58 trits 4 4
+cut 3971 largest 41 82 trits 4 5
+cut 4055 largest 83 166 trits 5 5
+cut 4133 largest 122 244 trits 5 6
+cut 4374 largest 242 484 trits 5 6
+head 7046 signatures 8 pairs 19 cut 12807
+last 1386 (459, '11121112112121222', 0) (243, '11121122112121222', 0) 0 2
+minimum 3 options [[[-1, 0, 1215, 1374, 1376], [1368], [1386]]]
+indispensable 1368 (459, '11121112112121222', 0) (243, '11121122111121222', 0)
+indispensable 1386 (459, '11121112112121222', 0) (243, '11121122112121222', 0)
+head 7054 signatures 16 pairs 28 cut 12792
+last 1363 (243, '12211211112121222', 0) (162, '21122122221212111', 0) 0 2
+minimum 1 options [[[1363]]]
+head 8036 signatures 9 pairs 20 cut 11709
+last 756 (27, '11112212211211122', 0) (45, '11112222211211122', 0) 1 0
+minimum 2 options [[[702], [756]]]
+indispensable 756 (27, '11112212211211111', 0) (45, '11112222211211111', 0)
+head 8074 signatures 20 pairs 84 cut 12149
+last 1158 (81, '12212222122121212', 0) (153, '12212222222121212', 0) 0 2
+minimum 3 options [[[-2], [900], [1158]], [[486, 729], [900], [1158]], [[882, 894], [900], [1158]], [[900], [1080, 1098, 1107, 1110, 1125, 1128, 1137, 1140, 1143, 1146], [1158]]]
+indispensable 900 (153, '12212112121111111', 0) (81, '21121211212222122', 0)
+indispensable 1158 (81, '12212222122121212', 0) (153, '12212222222121212', 0)

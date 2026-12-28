@@ -464,3 +464,70 @@ arguments below use finite checks at specified precisions.
 Keep D7 in Chapter 18. The stop results concern initial zeros and
 fixed unit lengths. They do not cover interior zeros or supply a
 uniform decoder.
+
+## D8 results
+
+Started from `b3fe23e78c8f54234afe098c09cd9bc56cbff045` with
+[K7](../contact-class/k7/README.md#comparison-with-d7) integrated.
+K7 confirms the two strict future contact states through nineteen
+units on the four D6 parents. D8 studies the next projected orbit
+on that parent domain and the existing D7 seventeen-unit stops.
+K8's ancestor work remains separate. Cuts below are exclusive.
+
+1. **Extra parent readings.** [Vela](orbit8/README.md) `3ff738e`
+   on `codex/vela-18-dual8`, forecast `2f54ad1`. Given the labeled
+   parent orbit, five extra trits suffice and are necessary for
+   the full next orbit or nontie. The largest fiber has 242
+   answers. Without labels the numbers are six and 484. The
+   forecast of six with labels missed two mergers. Five linear
+   forms chosen by suffix attain the labeled bound. Six adaptive
+   individual E coefficients are optimal in both models. These
+   readings need word coordinates through relative degree 1304.
+   At 256 and 257 zeros even the unprojected parent A,B jets are
+   jointly equivalent at the stated cuts, yet the children split.
+   See the [memory costs by child precision](orbit8/README.md#when-more-memory-becomes-necessary).
+2. **Seventeen-unit readings.** [Slot tests](orbit8/README.md#seventeen-units--sharp-cuts-and-fixed-slots-by-head)
+   in the same commit. Given head 7046, 7054, 8036 or 8074, the
+   respective sharp relative cuts are 12807, 12792, 11709 and
+   12149. Minimum fixed selections from the D7 signatures cost
+   3, 1, 2 and 3 readings. The short replay realizes all 60
+   signatures counted by D7. These are costs after normalization.
+3. **Alignment.** [Vela review](review8/README.md) `972f202`
+   on `codex/vela-18-dual8-review`, forecast `bb2fc57`. The same
+   leading column controls the high-tail error and the initial
+   486-slot agreement. Two successive transfers explain the
+   972-slot gap in the other branch. Both bounds are sharp at
+   each applicable head. Seven integer-ghost controls check the
+   gaps and the first possible defect, assuming D7's head domain.
+4. **Word matrices.** [Astra Researcher](matrix8/README.md)
+   `ef5cbd5` on `codex/astra-18-dual8`, forecast `36cefd2`.
+   A minimum-order determinant gives the sharp extension test.
+   A previous fit through 5022 fails earlier than a fresh fit
+   in 26 of 60 extensions, by up to nine degrees. Both obstruction
+   degrees survive every common parameter change. The arithmetic
+   differences and D6 formal omissions remain separate.
+5. **Lean.** [Astra Lean](formal8/README.md) `8c5c958` on
+   `codex/lean-18-dual8` proves the restoration formula for both
+   shifts through width 1458, including the correction at 729.
+   Eleven audits passed. The normalizing jet is a hypothesis.
+   Numerical censuses and word-window derivations remain research
+   arguments with finite checks.
+
+## D9 candidates
+
+* Can one fixed set of five linear forms work across all labeled
+  parents? Distinguish linear maps chosen after seeing the orbit
+  from a single map, and compare with fixed individual coefficients.
+  Investigate the least additional precision that restores prediction
+  from a common-parameter invariant of A,B beyond the D8 obstruction.
+* At the four difficult heads test linear combinations of canonical
+  slots against the D8 coordinate minima. Specify the orientation
+  convention. Seek an arithmetic explanation of the two exceptional
+  7054 histories before increasing word length.
+* Study extension to several new histories at once and whether a
+  single choice of basis controls their simultaneous precision.
+* In Lean construct the normalizing jet used by D8 or prove the
+  initial filtered stabilizer count for D6–D7.
+
+Coordinate with the contact track before changing the domain.
+Keep the duality investigation local to Chapter 18.
