@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 9](../chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc)** tests [five B factors](../chapter14/rank9/README.md), counts [successful second primes](../chapter14/comparison9/README.md), gives a [binary sieve bound](../chapter14/family9/README.md) and verifies [scaling invariance](../chapter14/formal9/README.md).
+
 **[Cycle 8](../chapter14/ROADMAP.md#cycle-8-results--2026-12-28-utc)** verifies [the fixed-pair proposal and a new target 60](../chapter14/family8/README.md), [refines the progression](../chapter14/comparison8/README.md), allows [three B-side factors](../chapter14/rank8/README.md) and formalizes [both matrix tests](../chapter14/formal8/README.md).
 
 **[Cycle 7](../chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc)** gives [2-covering bounds](../chapter14/rank7/README.md), varies [the second mark](../chapter14/comparison7/README.md), measures [large-prime reuse](../chapter14/family7/README.md) and certifies [the positive minor](../chapter14/formal7/README.md).

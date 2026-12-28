@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 9
+
+From `7372effe6c87ccaac31746e43c591b24042dd3a3`, Astra Researcher
+[tested five B factors](chapter14/rank9/README.md) and Astra Lean
+[proved scaling invariance](chapter14/formal9/README.md). Vela
+[counted successful second primes](chapter14/comparison9/README.md)
+and [bounded residual support on the rational line](chapter14/family9/README.md).
+See [C14.110–113 and commits](chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc)
+and [cycle 10](chapter14/ROADMAP.md#resume-here--cycle-10).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 8
 
 From `f4711f55c852cbb5c566cda2b901262e8594cd53`, Astra Researcher
@@ -14,7 +25,7 @@ From `f4711f55c852cbb5c566cda2b901262e8594cd53`, Astra Researcher
 [audited the progression and transfer](chapter14/comparison8/README.md)
 and [verified the handoff and extended it to target 60](chapter14/family8/README.md).
 See [C14.106–109 and commits](chapter14/ROADMAP.md#cycle-8-results--2026-12-28-utc)
-and [cycle 9](chapter14/ROADMAP.md#resume-here--cycle-9).
+and [cycle 9 results](chapter14/ROADMAP.md#cycle-9-results--2026-12-28-utc).
 C14.70 remains open. The long minimum-conductor run is separate.
 
 ## Chapter 14 · Cycle 7
