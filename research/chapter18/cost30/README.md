@@ -391,7 +391,9 @@ histogram, so all are unprefixed. The [additional replay](extra.txt)
 uses their exact forms with positive d and $K=19683$.
 Four resolve at K, two at $5K/3$ and two at $17K/9$.
 All 4213768 qualifying tests therefore close with largest
-gap $9\cdot32805=295245$, before the correction at 43046721.
+gap $9\cdot37179=334611$, before the correction at 43046721.
+The [combined check](gaps.py) converts the extra histogram from d
+to 9d before comparing it with the first scan's maximum of 295245.
 
 ## Scope and replay
 
@@ -423,4 +425,5 @@ c++ -O3 -std=c++17 filter.cpp -o "$work/filter"
 python3 -B scan.py "$work/rows" "$work/jobs" 403 | diff -u expected.txt -
 python3 -B forms.py expected.txt > "$work/extra"
 python3 -B middle.py "$work/rows" "$work/extra" 1 | diff -u extra.txt -
+python3 -B gaps.py
 ~~~

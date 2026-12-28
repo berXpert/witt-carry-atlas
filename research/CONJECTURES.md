@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.145 · ✅ [Lift30](chapter18/formal30/README.md) proves collapse for common readers at three translates and centered-square separation given shear and translation.
+- C18.146 · 🟢 [Two formulas](chapter18/lifts30/README.md) selected by a child bit require maximum degree four through parent slot 423 on the mixed width-81 orbits.
+- C18.147 · 🟢 [Paper II §11](chapter18/synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly) gives sharp joint degree three for the same orbit labels.
+- C18.148 · 🟢 [Contact](chapter18/contact30/README.md) has sharp fixed linear costs four with eligibility promised and five including eligibility, through offset 51 under the free-tail hypotheses for every N ≥ 6.
+- C18.149 · 🟢 [Seventeenth endpoint](chapter18/cost30/README.md) 485825293210 is sharp at the stated 47-unit ties after initial zeros given the second sign and filtered class.
+
 - C18.140 · ✅ [Lift29](chapter18/formal29/README.md) proves triangular attainment and the uniform three-reading lower bound assuming the stated orbit configurations.
 - C18.141 · 🟢 [Mixed orbits](chapter18/lifts29/README.md) require child information for orbit-constant separation across parameters. Nine quadratic choices or two unrestricted polynomial choices are sharp.
 - C18.142 · 🟢 [Paper II §9](chapter18/synthetic2/README.md#9-measuring-an-orbit-by-one-value) gives sharp inclusive prefix endpoints E at 1269 and Y at 423 to separate the full width-81 mixed orbits with signature given.

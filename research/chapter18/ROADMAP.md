@@ -73,7 +73,46 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 30
+## Resume here · Cycle 31
+
+Record the fetched starting SHA. Freeze the proposed maps, error bounds
+and first possible failures before extending any census.
+
+1. **Vela · Paper II.** How many coefficients must the joint cubic
+   read? At the sharp prefixes of §11, try deleting one of the five
+   child and four parent slots. Allow other positions for a lower
+   bound. Count the sign separately and distinguish raw slots from
+   linear combinations.
+2. **Astra Researcher · Visibility.** Test 1457475879622 at 49 units.
+   Apply the gate recurrence to the 14,272 residuals and follow the
+   eight unprefixed exceptions separately. Bound the first omitted
+   correction beyond 53/27 before expanding the search. Which parts
+   of the stopping rule can be made independent of the length?
+3. **Vela · Contact.** Characterize the 134 moving paths by the
+   retained coefficients. Does the insertion action persist beyond
+   offset 51? Derive the next terms of the free-tail window first.
+   Determine the cost of detecting silence alone on eligible inputs.
+4. **Astra Lean · Joint measurement.** Prove the cubic orbit label
+   given the substitution identities in §11 and isolate the polar
+   obstruction to joint quadratics. List the identities still needed
+   to apply the result to arithmetic inputs.
+
+## Cycle 30 · Results
+
+Starting SHA `e4728979bf40f90815ada9cd5251f99e771cf546`.
+[Paper II §11](synthetic2/README.md#11-selecting-a-formula-or-reading-the-child-directly)
+finds a sharp joint cubic. With the child restricted to choosing
+one of [two parent formulas](lifts30/README.md), degree four is
+necessary and sufficient. [Lift30](formal30/README.md) verifies
+the translation obstruction and the conditional square from §9.
+
+[Contact](contact30/README.md) reduces all eligible lengths to
+6 through 12 by three insertions. One insertion can change the
+answer. Forgetting the trit saves no fixed linear reading.
+[Visibility](cost30/README.md) reaches 47 units with a further
+correction at 53/27. See [C18.145–149](../CONJECTURES.md).
+
+### Original questions
 
 Use fetched main. Freeze forecasts and precision bounds before
 extending the census. Separate the measured child, the parent
