@@ -844,6 +844,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.99 | Both old projections vanish at $69/38$ and $4815/176$. A single auxiliary point distinguishes ordinary dimensions two and four, attained by rational points. Both have weight two and signed degrees four. | 🟢 [Alternating obstruction](chapter14/comparison6/README.md) · 🔵 [Witnesses](chapter14/comparison6/check.gp) |
 | C14.100 | Adding tagged slots saves 14,798 trace calls on five spaced windows and none on the contiguous control. Both policies match all four C14.75 rows. | 🔵 [Measured costs](chapter14/family6/README.md) · [Restart test](chapter14/family6/paired.py) |
 | C14.101 | For the supplied matrices at 17306 and 12334 respectively, Lean proves failure of every two-coordinate deletion and verifies a nonzero reduced entry. | ✅ [Matrix.lean](chapter14/formal6/Matrix.lean) · [GP and translation boundary](chapter14/formal6/README.md) |
+| C14.102 | On the four controls the 2-Selmer dimension is two plus the cubic ray group 2-rank. At $s=2,6$ the pairing lowers the rank bounds to two and three. | 🟢 [Local argument](chapter14/rank7/README.md) · 🔵 [Nine quartic maps and bounds](chapter14/rank7/replay.txt) |
+| C14.103 | For each fixed $k≥0$, the specified weight-$3^k$ Frobenius conditions with two zero projections and a nonzero auxiliary test have prime density $3^{-k-4}$. | 🟢 [Prime conditions](chapter14/comparison7/README.md) · 🔵 [Finite checks](chapter14/comparison7/check.gp) |
+| C14.104 | Grouping large primes saved 14,065 of 2,000,282 trace calls on two sequential spans at the minimum. Both controls give trits $1,1,2,0$. | 🔵 [Measurements](chapter14/family7/README.md) · [Replay](chapter14/family7/check.py) |
+| C14.105 | Lean certifies a two-dimensional reduced image and an invertible principal minor of size eight at 12334. The rank conclusion requires external inputs. | ✅ [Positive.lean](chapter14/formal7/Positive.lean) · [Scope](chapter14/formal7/README.md) |
 
 ## Operator and matrix study
 

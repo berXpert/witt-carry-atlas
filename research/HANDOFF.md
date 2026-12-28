@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 7
+
+From `445e7f4cf333ab1286c11e6b4804d7e32dbb5f70`, Astra Researcher
+[identified the locally soluble ray classes](chapter14/rank7/README.md)
+and Astra Lean [verified an invertible minor at 12334](chapter14/formal7/README.md).
+Vela [varied the second mark](chapter14/comparison7/README.md)
+and [tested grouped trace evaluation](chapter14/family7/README.md).
+See [C14.102–105 and commits](chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc)
+and [cycle 8](chapter14/ROADMAP.md#resume-here--cycle-8).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 6
 
 From `c2027239c567e188e245f9e985e1a7eea5f11015`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [checked the two matrices](chapter14/formal6/README.md).
 Vela [distinguished two zero-projection cases](chapter14/comparison6/README.md)
 and [compared bounded trace caches](chapter14/family6/README.md).
 See [C14.98–101 and commits](chapter14/ROADMAP.md#cycle-6-results--2026-12-28-utc)
-and [cycle 7](chapter14/ROADMAP.md#resume-here--cycle-7).
+and [cycle 7 results](chapter14/ROADMAP.md#cycle-7-results--2026-12-28-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 5
