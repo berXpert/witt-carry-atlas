@@ -871,6 +871,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.111 | Fix 61 and root 35. Primes with a successful B root have density $2/9$ among primes. The subclass 5 modulo 9 has density $1/18$. Three examples attain $H=3^k+5$ at rank two. | 🟢 [Frobenius argument](chapter14/comparison9/README.md) · 🔵 [Checks](chapter14/comparison9/check.gp) |
 | C14.112 | For each fixed target on the rational parent line, a binary sieve gives infinitely many parameters with at most 14 distinct residual primes and rank in 2–14. | 🟢 [Internally reviewed argument](chapter14/family9/README.md) · 🔵 [Five finite controls](chapter14/family9/replay.txt) |
 | C14.113 | Lean proves scaling invariance of the corrected test, connects it to the alternating criterion and checks two supplied minors. | ✅ [Scaling.lean](chapter14/formal9/Scaling.lean) · [Scope](chapter14/formal9/README.md) |
+| C14.114 | After four forced marks and valid opposite-side omissions, the full obstruction rank is four plus the reduced rectangular rank rounded up to even. | 🟢 [Rank argument](chapter14/rank10/README.md) · 🔵 [Mixed controls](chapter14/rank10/replay.txt) |
+| C14.115 | With a nonzero first pivot, primes admitting a successful fourth B root have density $2/9$. The chosen triple gives a weight-compatible subclass of density $4/27$ and examples at $3^k+7$ for $k=1,30,60$. | 🟢 [Frobenius count](chapter14/comparison10/README.md) · 🔵 [Full matrices](chapter14/comparison10/check.gp) |
+| C14.116 | The binary sieve on the rational parent line gives infinitely many parameters at each fixed target with at most twelve distinct residual primes, rank in 2–12 and zero excess. | 🟢 [Sieve audit](chapter14/family10/README.md) · 🔵 [Integral enclosure](chapter14/family10/bound.py) |
+| C14.117 | Lean certifies both second elimination branches for scaled alternating blocks and two supplied reduced ranks. | ✅ [Pivot.lean](chapter14/formal10/Pivot.lean) · [External inputs](chapter14/formal10/README.md) |
 
 ## Operator and matrix study
 
