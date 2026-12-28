@@ -1032,3 +1032,151 @@ full coverage is impossible. The theorem therefore leaves open
 how quickly the measured width may grow with the word. It also
 leaves the simultaneous realization of dense jets and prescribed
 midpoint coefficients open.
+
+### 17. Recognizing the mixed child
+
+Cycle 34 · base `10d3a1ec2ba208e1b738b36e845e1be25e8efe46` · [Forecasts](recognition-forecast.md)
+
+Section 15 assumed membership. Here the input is **any** arithmetic
+tie of §1 with either low signature in §15. The target is membership
+of the full child in the corresponding mixed orbit through 1295.
+All endpoints below are inclusive. Act on both series by the same
+invertible substitution.
+
+| Information given | Sharp recognition endpoint |
+|---|---|
+| Child E alone | 1288 |
+| E through any degree from 1260 to 1287 | Parent Y through 420 |
+| Y through 420 | E through 1260 |
+
+Thus the observations through 1269 and 423 in §11 can both
+**recognize** membership and, on acceptance, **decode** the
+initial-zero predicate. The child by itself at 1269 cannot even
+decide membership. We do not claim 1260 is necessary with a longer
+parent.
+
+**The competing histories.** Normalize E to the mixed representative
+of §9 through 1260. Reject if this is impossible. In any successful
+normalization read the transported coefficient at 420.
+
+| Signature | Accepted suffix | Closest outside suffix | Accepted value | Outside value |
+|---|---|---|---:|---:|
+| 1110000 | 21221111122 | 21221111222 | 0 | 2 |
+| 2110000 | 12112222211 | 12112222111 | 0 | 1 |
+
+Each row allows every initial zero count. Only unit nine changes.
+The early parent through 419 can coincide even with E supplied
+through 1287. Conversely, dropping E to 1259 permits collisions
+through parent degree 420. The forecast that child degree 1270
+already decides membership failed.
+
+**Exhaustion and sharpness.** Run `python3 -B recognition.py`
+here. [The check](recognition.py) uses the full §15 input generator
+before filtering for mixed membership. For each sign there are
+109 distinct raw E jets. After the best change of parameter the
+first mismatch with the target has the following distribution.
+
+| First mismatch | 1134 | 1188 | 1288 | None through 1295 |
+|---|---:|---:|---:|---:|
+| Raw jets per sign | 77 | 12 | 10 | 10 |
+
+A common prefix in arbitrary parameters can be moved to the
+target prefix by composing with the inverse parameter of the target.
+Hence one may fix the target and move only the competitor. Low g
+is unchanged by the [support bounds](../lifts24/README.md). Try
+both signs and then the steps $t+c t^{h+1}$ for increasing h.
+These exhaust all substitutions by matching one new coefficient
+at a time. The term of degree i can first change at
+$i+h3^{v_3(i)}$ or later, even after earlier steps, by factoring
+out the Frobenius power. Prune only a mismatch below every such
+bound. For each sign ordinary polynomial composition also verifies
+the printed collision through 1287.
+
+For the last two columns of the mismatch distribution, keep
+every raw parent and continue varying steps until both measured
+prefixes are fixed. The check uses 104 initial states per suffix,
+including the fixed point. With E normalized through 1260 or 1287
+there are six possible parents through 420 on each side. Their
+420 values are as displayed, and the sets overlap after truncating
+to 419. With E through 1259 the two sets of 18 parents through 420
+coincide. These collisions prove the lower bounds for arbitrary
+readers. The results rely on the same arithmetic windows and
+finite enumeration as §15.
+
+### 18. Mixing at growing sparse width
+
+Cycle 34 · [Control forecast](mixing-forecast.md) · [Linear construction](../cost34/coverage.md)
+
+For the sparse coordinates of §16, **linear length suffices for
+full coverage and cubic length suffices for mixing** at fixed
+total variation tolerance. These are different statements. We
+do not claim the second exponent is sharp.
+
+Fix $m\ge4$, either first sign, $D=3^{2m+1}$ states, and put
+$B=20m-38$. Let P average the four pair permutations on functions
+and let $\pi$ be uniform. For a point start a after n independent
+uniform pairs,
+$$
+ \|P^n(a,\cdot)-\pi\|_{\rm TV}
+ \le \tfrac12\sqrt{D-1}
+ \left(1-\frac1{8748B}\right)^{\lfloor n/B\rfloor/2}.
+$$
+In particular the error tends to zero when $m=o(n^{1/3})$.
+The bound in §16 used the probability of a single prescribed
+word. Here we use many different words from the new construction.
+
+**A common random control.** Let S consist of the starts agreeing
+with the initial state through slot three of both arrays. It has
+mass $1/2187$. There is a probability distribution on length-B
+words, independent of the starting point in S, that gives exactly
+uniform output from *each* such point. This auxiliary distribution
+need not sample the four pairs uniformly.
+
+To see this, choose the desired final second constant z uniformly.
+Reserve the last single pair of the construction if z is nonzero.
+Undoing it takes the z fiber bijectively onto the zero fiber.
+In that zero fiber choose uniformly the five slots
+$X_1,X_2,Y_1,Y_2,Y_3$. Set $X_3=0$ temporarily. Use the construction's
+terminal loops, zero controls and padding to solve backwards for
+the prefix through slot three. Every point of S follows that same
+low computation. The terminal loops preserve differences
+$\Delta X\in(x^3)$ and $\Delta Y\in(x^4)$ in both directions,
+since the contribution of X to the second component carries x.
+This is why the five slots are chosen **before** the final pair.
+
+Now choose the two blocks of controls uniformly and independently.
+For each fixed starting point the first $m-3$ controls give every
+$Y_4,\ldots,Y_m$ once after the middle map and the fixed second
+diagonal action. The second $m-2$ then give every
+$X_3,\ldots,X_m$ once without changing Y. These are precisely
+the two invertible systems of the linear construction. Thus the
+remaining slots are uniform, regardless of the higher starting
+coefficients. Applying the reserved maps gives the claim.
+[The finite check](mixing.py) tests all 19683 control words at
+$m=4$ on each of nine starts for each sign. Run
+`python3 -B mixing.py` from this directory.
+
+**Comparison with ordinary sampling.** Use the uniform probability
+norm on functions. For a pullback U by any one pair and any g,
+$$
+ \|(U-P)g\|_2^2\le4(\|g\|_2^2-\|Pg\|_2^2)
+$$
+by averaging the left side over the four isometries. For any word
+w of length B, telescope its pullback $U_w$ against $P^B$,
+replacing letters from the right. The B differences have the
+form $(U-P)P^i f$ preceded by isometries. Cauchy–Schwarz gives
+$$
+ \|U_w f-P^B f\|_2^2
+ \le4B(\|f\|_2^2-\|P^B f\|_2^2).
+$$
+Average over the common control and restrict the left sum to S.
+At each such start the expected squared difference is at least
+$\operatorname{Var}_\pi f$. Hence the left side after averaging
+is at least $\operatorname{Var}_\pi f/2187$. This proves the stated
+squared contraction on mean-zero functions. The adjoint has the
+same norm there. Iterate on the centered point density, of norm
+$\sqrt{D-1}$, and use the probability norm comparison to get the
+displayed estimate. No reversibility hypothesis is needed.
+
+This concerns the growing **sparse** projection in word coordinates.
+Simultaneous dense measurements and midpoint constraints remain open.
