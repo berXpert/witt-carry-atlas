@@ -20,3 +20,17 @@ signs. Predict a restricted descent of child depth under both
 tie-producing pairs, not child class. Test compression to the
 parent leading term and to the negative sparse row, recording
 failure on any conflicting children. No claim for interior zeros.
+
+## Sparse extension after the eleven-unit scan
+
+Parent negative rows passed through nine units, leading terms
+failed at nine. Test every unit string of odd lengths 11 through
+19 by sparse slots alone (independent of leading zeros). Stop at
+the first unequal child negative depth for equal signed parent
+negative H. Use 15M as a censored value for a silent row.
+Predict a collision. Add E below 5M to H below 15M, predicting
+exact recovery of both sparse lists and hence arbitrary pair
+transport of the negative test. Try withholding E slots successively
+by Q_b. Check on the first collision length and shorter levels.
+For orbit separation record stage counts and the first unsafe
+shift rather than inferring full precision after truncation.
