@@ -6,9 +6,14 @@
 
 ## Chapter 18
 
+[Cycle 30](chapter18/ROADMAP.md#cycle-30--results) proves the joint
+cubic and two-formula quartic bounds, settles the all-length contact
+decoder in its window and reaches 47 units. [Cycle 31](chapter18/ROADMAP.md#resume-here--cycle-31)
+asks about sparse measurements, longer contact windows and 49 units.
+
 [Cycle 29](chapter18/README.md) proves sharp precision bounds
 for mixed-orbit separation, compresses five-unit measurements and
-reaches 45 units. [Cycle 30](chapter18/ROADMAP.md#resume-here--cycle-30)
+reaches 45 units. [Cycle 30](chapter18/ROADMAP.md#cycle-30--results)
 asks about the degree cost of one child bit, longer continuations
 and the next visibility bound.
 

@@ -1,0 +1,6 @@
+path counts [(6, 2816), (7, 2688), (8, 2688), (9, 2688), (10, 2688), (11, 2688), (12, 2688)]
+negative silence, changed [((False, False), 3962), ((False, True), 134), ((True, False), 1280)]
+first change example ('11111112211112111121222', [((52, 0), (27, 2)), ((27, 2), (27, 1)), ((27, 1), (45, 1))])
+labels, promised keys 64 35584
+promise 608 3 none nodes 0 761 1032135 138604 7053 847 67 18 4 2 1
+table 1874 4 none nodes 0 10403 2820672 247598 4933 335 16 6 4 2 1
