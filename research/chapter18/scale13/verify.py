@@ -26,6 +26,10 @@ def scalar():
                     assert (v+Fraction(1,3)).numerator%3==0
                 if j==2 or (j==1 and i<21) or (j==0 and i<9):
                     assert (v+int((j,i)==(2,27))).numerator%3==0
+                if (j,i)==(0,10):
+                    assert (v+b).numerator%3==0
+                if (j,i)==(1,21):
+                    assert (v+1).numerator%3==0
                 y=i*v
                 assert y.denominator%3
                 if y.numerator%3:

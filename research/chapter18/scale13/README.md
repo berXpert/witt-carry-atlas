@@ -88,19 +88,16 @@ matching histories without initial zeros.
 
 ## Reducing the zero-prefix calculation to degree 814
 
-At eleven units we only need R,S through relative offset 814,
-from 486 and 972 respectively. Of these slots, the cube terms
-are needed only through relative offset 572. To see this, changing
-cube slots after 572 leaves the derivatives unchanged, and the
-first possible noncube relative offset of R,S is at least 242.
-In any product of these normalized series the change to the
-derivative starts at offset $573+242=815$ or later. In X the
-noncube corrections start with a shift of 486, in W with a
-shift of 972. Ordinary cube terms $R^3,H^3$ change only at
-relative offset 1719 or later. Thus X is unchanged as a value
-through relative offset 1058 and as a derivative through 1300.
-For W these bounds are 1058 and 1786. This suffices for the P,Q
-calculation, since $\partial X$ starts at relative offset 728.
+**Precision audit** · Starting SHA `b98746a55b712f4703c04a29bf02ba478172e737`.
+The [audit](precision.md) establishes R,S as values through offset
+652 inclusive, measured from 486 and 972. It establishes the Euler
+derivative of S through 814. R can already differ in a noncube
+slot at 653. The earlier argument changing only cube slots beyond
+572 missed the truncation of a square in R. The [last comparison](unit.cpp)
+now tests that the two routes of every later R error cancel on
+each surviving branch. The resulting histogram is unchanged.
+Downstream calculations needing eleven-unit values through 652
+should use the corrected reduction, including its offset-648 term.
 
 Now write A,B for the responses after nine units, i,j for units
 ten and eleven, and $U=B-iA^2$, V for the responses after ten.
@@ -114,15 +111,18 @@ $$
 \end{aligned}
 $$
 The $A^8$ term begins at 1296 and has no noncube term through
-1300, so it can be omitted. The other products need U through
-814, A through 814 and B through 814. V in the S products needs
-only through 652. It remains to compute $C_9,C_{10}$ as values
-through 1058,1544 and derivatives through 1300,1786.
+1300, so it can be omitted. For R through absolute degree 1138, the
+square needs U through 814 and thus both A,B through at most 814.
+For S through 1786 modulo unneeded cube slots, the fourth power
+requires U through 814, and V in the products only through 652.
+The [extended value calculation](precision.md) obtains $C_9,C_{10}$
+through 1138,1624 respectively. The derivative calculations below
+extend through 1300,1786.
 
 ### The surviving scalar cost
 
 Use $D_k$ for the first response after k units and e for unit nine.
-The needed values are
+The original shorter value windows are
 $$
  C_9=A^3+D_6^{27}+O(1059),\qquad
  C_{10}=U^3+D_7^{27}+O(1545).
@@ -157,7 +157,7 @@ $189\cdot12$, for $C_{10}$ they are $81\cdot36$ and
 $189\cdot18$. The subsequent bounds grow on each parity, and
 the earlier zero and root bounds are larger.
 
-For values, the only costs are $-T^9/3$ at position zero and
+For these shorter value windows, the only costs are $-T^9/3$ at position zero and
 $-T^{27}$ at position two, with T the respective argument. In the
 [normalized second ghost](../../../lean/WittCarryAtlas/Ternary/WordRows.lean)
 the divided third power of the second response cancels the
@@ -184,7 +184,8 @@ at nine units and $8\cdot324+404$ at ten, both beyond precision.
 
 The computation needs $D_6$ from 36 through 39, $D_7$ from 54
 through 57, $D_8$ from 108 through 328, and A,B through 814.
-These requests hold uniformly over all initial zero counts.
+[Recovering the offset-six term](precision.md) of $D_6$ uses these same
+records. These requests hold uniformly over all initial zero counts.
 
 ## Finite coverage and replay
 
@@ -216,4 +217,5 @@ c++ -std=c++17 -O3 -pthread reduce.cpp -o "$work/reduce"
 "$work/reduce" "$work/rows" 403 | diff -u reduced.txt -
 c++ -std=c++17 -O3 ../../../exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$work/ghost"
 python3 -B verify.py "$work/ghost" | diff -u verify.txt -
+python3 -B precision.py "$work/ghost" "$work/rows"
 ~~~
