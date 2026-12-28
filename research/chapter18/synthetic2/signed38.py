@@ -32,7 +32,7 @@ for k in range(1,101):
     paths=[set().union(*(paths[j] for j in row)) for row in rows]
     if min(map(len,paths))==48:break
 print('exponent',k,min(map(len,paths)))
-assert min(map(len,paths))==48
+assert k==17 and min(map(len,paths))==48
 
 # Exact continuation counts to each projective terminal state.
 B=[[int(i//4==j) for j in range(12)] for i in range(48)]

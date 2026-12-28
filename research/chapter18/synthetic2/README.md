@@ -1789,3 +1789,31 @@ $C\exp(-\delta\log(2)\sqrt N+o(\sqrt N))$. Its conditional
 mass is at least the corresponding normal tail in the limit.
 Let $\delta$ decrease to zero. The argument works inside
 each fixed offset direction as well as for their mixture.
+
+### 30. A sufficient time from shared controls
+
+The [new construction](../mid38/README.md#adjacent-slots-and-length)
+also sharpens the sufficient time in §§26 and 28. For any one
+of the four classes, or their original mixture, it suffices that
+$$
+ m^3(1+\log\log(m+3))^2=o(n).
+$$
+Here the input is joint survival from a five-unit seed. The
+limit is the signed product law of §28 with the stated class
+weights for the mixture.
+
+Indeed for slot s take just the two families assigned to s by
+the dyadic construction. Freeze all their control digits except
+the one assigned to s in each family. Vary that digit over the
+three choices. The two changes agree with the baseline below s
+and give independent translations at s, since the surrounding
+words have identity constant matrix. These translations also
+preserve the selected midpoint and both offset readings. The
+cost of the two families, including the fixed 17-step path of
+§28, is $B_s=O(s(1+\log\log(s+3)))$. For the finitely many
+small slots use §26. The comparison on difference space s
+contracts by a fixed amount after $O(B_s^2)$ steps. Taking
+the largest bound through m and absorbing the point-start
+factor $3^m$ gives the assertion. Only the cost per family is
+used here. A proof of faster mixing from the number of digits
+controlled by each family would need an additional estimate.
