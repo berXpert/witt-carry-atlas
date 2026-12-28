@@ -2,13 +2,15 @@
 
 [Research index](../signed/README.md) · [Claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation) · [Manuscript](../manuscript/chapter-14.md) · [Earlier chapters](../continuations.md)
 
-**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 8 tests](#resume-here--cycle-8). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
+**Can both signed excesses stay bounded while the total splitting weight grows without bound at exact rational rank two?** This is [C14.70](../OPEN-QUESTIONS.md#after-the-single-curve-and-specialization-audits). Start with the [cycle 9 tests](#resume-here--cycle-9). Cycle 1 audited the arguments through §14.9.12. The original section and claim numbers remain in force.
 
 ## Research handoff
 
+**Current route.** The [cycle 8 review](#cycle-8-results--2026-12-28-utc) keeps the primes 11 and 23 in the rank test while placing large weight on an omitted prime. The parent line now has an exact example at $H=3^{60}+3$. The next objective is to control the remaining factors as the weight grows. The [weight-one moment computation](family8/README.md#separate-trace-count-for-the-minimum) is a separate C14.74–75 experiment.
+
 At [536c036](https://github.com/berXpert/witt-carry-atlas/commit/536c036e222338e3afb6a20a9cffad9ac38b3f85) three statements have different scopes. C14.56 gives simultaneous growth of the two signed analytic degrees at rank two in the non-CM setting. C14.72 supplies ten distinct rational fibres covering k = 1 through 12 with exact rank two and zero excess. C14.73 reaches unbounded weights with zero excess but gives rank intervals. The missing step for the Hesse approach to C14.70 is to retain exact rank two for unbounded k. One successful fibre at each of infinitely many k would suffice. Other approaches to C14.70 may allow nonzero bounded excess.
 
-Read the [cycle 7 handoff](../HANDOFF.md#chapter-14--cycle-7) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
+Read the [cycle 8 handoff](../HANDOFF.md#chapter-14--cycle-8) and the earlier §14.9.10–12 entry, then [the finite examples](../signed/retention/README.md#exact-fibres) and the last paragraph of the sieve argument. The first task below is independent of the other three. Use [the project conventions](../../AGENTS.md) and record a fresh base SHA when starting.
 
 ## Evidence and dependencies
 
@@ -194,9 +196,31 @@ See the [combined replay](../../CHECKS.md#chapter-14--cycle-7) and [claim regist
 3. **Family boundaries.** Test a schedule grouping indices by large prime factor against ordinary descending order, preserving exact Horner rounding. Measure trace reuse on representative sequential spans and verify both controls. Give a bounded memory and I/O budget before any full run.
 4. **Formal scope.** Complete the positive 12334 control by certifying the rank of its reduced matrix and a successful deletion from the supplied entries. State precisely how the resulting minor feeds C14.85 and leave the arithmetic inputs external.
 
-## Resume here · Cycle 8
+## Cycle 8 results · 2026-12-28 UTC
+
+The 28 December proposal changed the priority to testing the fixed pair on the original parent line. All four assignments began at fetched `f4711f55c852cbb5c566cda2b901262e8594cd53`. See the [combined replay](../../CHECKS.md#chapter-14--cycle-8) and [claim register](../CONJECTURES.md#chapter-14--signed-vanishing-and-higher-cancellation).
+
+| Revised assignment and commit | Result | Limit |
+|---|---|---|
+| 1 · [Allow three B-side factors](rank8/README.md) · `2bbeae5` | C14.106. One corrected cubic residue matched 45 full matrices. Thirty certify rank two, including six of eight held-out supports. The largest success has $H=3^{45}+7$. | The raw entry misclassified 14. Failure leaves 3-Selmer dimension four and rational rank unresolved. |
+| 2 · [Audit the digit lift and transfer](comparison8/README.md) · `bc28366` | C14.107. Both progressions are admissible. A refinement fixes $H=3^k+3$ for distinct prime values. GP independently checked all twenty residual primes, local data and sections on ten fibres. | Schinzel’s Hypothesis H would give the required prime pairs. Admissibility alone does not. |
+| 3 · [Replay and extend the proposal](family8/README.md) · `1503f37` | C14.108. All 318 steps of the nine supplied certificates passed. A separate GP search reached $k=60$ at $j=13131$. The separate trace model gives exactly 505,707,366,781 calls including the prefix. | The ten examples use C14.71 and level-32 transfer. No full minimum moment was evaluated. |
+| 4 · [Formalize the fixed block](formal8/README.md) · `43769a7` | C14.109. Lean verifies invertibility up to scaling, the corrected entry criterion and conditional rank conclusions on four and six primes. | The arithmetic comparison, rank of a containing matrix, basis identification and transfer remain external. |
+
+**C14.70 stays open.** For $A_h=11p$ and $B_h=23q$, omitting $p,q$ leaves the fixed invertible pair. For $B_h=23bcd$, omitting $p,d$ leaves one corrected entry to test. Fixing two successful roots in advance returns to simultaneous primality for the two remaining quotients. Allowing the factors to vary requires control of that entry. If $p$ is composite, a congruence on its product alone cannot guarantee the desired weight.
+
+### Original cycle 8 briefs and deferred work
+
+The original rank, 401 and 12334 tasks remain available. The family task now has exact whole-pass call counts and both control counts. Timing by prime size and a cache benchmark remain separate follow-ups.
 
 1. **Rank retention.** At $s=6$, try to exhibit a third independent point by searching the residual covering classes after the pairing test. Record the search bounds, the map to the curve and an independence check. Separate any parity assumption from point evidence.
 2. **Excess comparison.** For the two prescribed marks in C14.103, analyze the remaining quartic factor after imposing the congruences. Test whether local conditions can force it to be nonsplit when prime. Isolate the needed sieve or prime-value hypothesis and keep rank attainment separate.
 3. **Family boundaries.** Profile the remaining trace calls by prime size and cofactor on sequential spans. Bound the savings from perfect reuse across tiles before committing to a larger cache. Compare against the measured costs and reproduce both controls.
 4. **Formal scope.** For the supplied 12334 system, give a Lean certificate for the full image dimension using the forced inverse and the reduced basis. Connect this dimension directly to C14.85 and list the remaining external arithmetic assumptions.
+
+## Resume here · Cycle 9
+
+1. **Rank retention.** Allow five distinct factors of $B_h/23$ with $A_h/11$ prime. Derive a four-coordinate test after eliminating 11 and 23 and omitting one prime per octic. Compare it with full matrices on held-out supports, including cases where individual entries cancel.
+2. **Existence.** Fix a B-side prime and root as in C14.106. Determine which Frobenius conditions on a second B-side prime force the corrected residue to be nonzero. Check compatibility with the exact-weight progression. Separate prime density from the remaining factorization requirements.
+3. **Weight without a prime quotient.** Force a high-weight divisor of $A_h$ directly as in C14.73. Determine which residual support sizes can still admit the required minor and compare the best available sieve bound with that requirement. Give a worked case and identify the first missing implication.
+4. **Formal scope.** Bridge C14.106 and C14.109 by proving invariance of the corrected nonzero test under independent row and column scalings. Check a supplied successful case and a cancellation case against GP entries, keeping the descent inputs external.
