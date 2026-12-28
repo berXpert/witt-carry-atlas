@@ -975,6 +975,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.163 | The central reciprocal-prime endpoint law applies to the selected residue-class mass under the stated inputs. | 🟢 [Audit](chapter14/comparison22/README.md) · 🔵 [Labels](chapter14/comparison22/labels.csv) |
 | C14.164 | Under the listed inputs a positive lower density in the specified boxes has growing weight, zero excess and rank in [2,12]. The remaining test has order at most ten. | 🟢 [Uniform sieve](chapter14/family22/README.md) · 🔵 [Fixed-window panels](chapter14/family22/report.txt) |
 | C14.165 | Lean verifies the corrected pair and scalar inequalities and the supplied 26-coordinate extension. | ✅ [Pair and cost](chapter14/formal22/Tail.lean) · [Inverse](chapter14/formal22/Extended.lean) |
+| C14.166 | Isotropic plane counts determine the projective kernel count. At order four, five-entry marginals need not determine the side of the threshold. | 🟢 [Identity](chapter14/rank23/README.md) · 🔵 [Controls](chapter14/rank23/report.txt) |
+| C14.167 | Under the listed inputs the explicit family has order $X^2$ and admits a common sieve density across classes. | 🟢 [Audit and measure](chapter14/comparison23/README.md) · 🔵 [Checks](chapter14/comparison23/check.py) |
+| C14.168 | All 847 scored rows resolved. The even-only mean was $568/433$ and 300 passed the rank certificate. | 🔵 [Frozen plan](chapter14/family23/PLAN.md) · [Results](chapter14/family23/README.md) |
+| C14.169 | Lean verifies deletion and the bound on residual order under the stated section hypotheses, and the even-order test under parity. | ✅ [Deletion](chapter14/formal23/Deletion.lean) · [Lines](chapter14/formal23/Lines.lean) |
 
 ## Operator and matrix study
 
