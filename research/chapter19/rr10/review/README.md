@@ -1,7 +1,7 @@
 # RR10 independent review · Testing the 415 rows
 
 Base `bcc2a0f4511c98621c4102c06802307d76927ce8` ·
-[Forecast](../forecast.md) `4ad1764` · [Replay](check.py) · [Counts](expected.txt)
+[Forecast](../forecast.md) `f1bd212f` · [Replay](check.py) · [Counts](expected.txt)
 
 The [415 weights](../rows.txt) are independent modulo the span of
 contained plane sums on the [RR8 point image](../../rr8/image/README.md).
