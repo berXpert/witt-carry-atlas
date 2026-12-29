@@ -47,7 +47,7 @@ For z initial zeros and $3^{z+1}\ge N$, multiplication
 by $[1/(1+t)]$ fixes D. At each occupied coordinate i the
 multiplier is $(1+t^{3^i})^{-1}=1$ in this ring. Thus
 $$
- S(f)+D(w)=-[1/(1+t)](S(t)+D(-w)).
+ S(f)+D(w)=-[1/(1+t)]\,(S(t)+D(-w)).
 $$
 To obtain the actual sum $I(w)+[f]$ add back $[1+f]$
 on the left. Likewise add back $[1+t]$ before taking the

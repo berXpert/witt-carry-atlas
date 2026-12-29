@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.267 · ✅ [Loop47](chapter18/formal47/README.md) verifies the signed paths and equality through slot 2n−1 for every probe at n a power of three.
+- C18.268 · 🟢 [Moving bridge](chapter18/synthetic2/README.md#50-exact-width-for-a-moving-bridge) positions first differ at twice the 3-part of their distance, giving liminf one third on this family.
+- C18.269 · 🔵 [Exact widths](chapter18/synthetic2/README.md#51-a-second-probe-saves-one-slot-at-length-twenty) through twenty. At twenty a single common input costs nine slots, two cost eight.
+- C18.270 · 🟢 [Effective paths](chapter18/mid47/README.md) require more than 5.132m+15 or 5.132m+14 pairs by first sign. Dense subtrees can require logarithmically many translations.
+- C18.271 · 🟢 [Next sign](chapter18/contact47/README.md) needs no more than a paired A head. Four classes resolve at 25622, 28 resist every uniform finite H,E precision.
+- C18.272 · 🟢 [First returns](chapter18/contact47/README.md#tighter-first-return-bounds) have common rate at least 3.1472036 and below 3.985630.
+- C18.273 · 🔵 [Row 21](chapter18/cost47/README.md#direct-restart) resolves 624 of the 896 unprefixed histories.
+- C18.274 · 🔵 [Second joint cancellation](chapter18/cost47/README.md#two-joint-cancellations) extends positive silence through j=3644 on all 192 histories per representative.
+
 - C18.259 · ✅ [Reverse46](chapter18/formal46/README.md) proves equality of the chosen outputs iff the stable ratios agree through j+1, at common terminal constant and width at least j.
 - C18.260 · 🟢 [Loop collisions](chapter18/synthetic2/README.md#48-a-lower-bound-even-with-every-probe) require j−4 slots even for the entire action when j=2·3^r+4.
 - C18.261 · 🔵 [Optimal widths](chapter18/synthetic2/README.md#49-optimizing-the-input-and-realizing-it) through length 12 and permanent probe access at prefix lengths 31, 33, 39 for widths 1–3.

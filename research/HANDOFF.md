@@ -343,6 +343,15 @@ Use the [shared notation](chapter18/synthesis/README.md) and
 main, contact and duality threads. The comparison uses the D7
 state descriptions and K11 transport as arithmetic inputs.
 
+Cycle 47 began at [manuscript](chapter18/papers/README.md) merge `02c0e2987b8cc39ab805d637f542d2e7919d08d1`.
+[Astra Researcher](chapter18/mid47/README.md) `200a21a` bounded simultaneous coverage.
+[Astra Lean](chapter18/formal47/README.md) `b2056f5` proved the loop collision.
+[Vela](chapter18/contact47/README.md) `39e30e7` separated precision and sign recovery.
+[Paper II](chapter18/synthetic2/README.md#50-exact-width-for-a-moving-bridge)
+`7120528` classified split loops and the probe gap.
+[Visibility](chapter18/cost47/README.md) `da43bf4` tested row 21 and the second guard.
+Resume at [cycle 48](chapter18/ROADMAP.md#resume-here--cycle-48).
+
 Cycle 46 began at S1 merge `f8682965edac8ab642cac62745936e7a855e812f`.
 [Astra Researcher](chapter18/mid46/README.md) `e38be95` improved
 simultaneous realization. [Astra Lean](chapter18/formal46/README.md)
@@ -351,7 +360,7 @@ simultaneous realization. [Astra Lean](chapter18/formal46/README.md)
 [Paper II](chapter18/synthetic2/README.md#48-a-lower-bound-even-with-every-probe)
 `a41bbd6` established the width obstruction.
 [Visibility](chapter18/cost46/README.md) `3c410da` resolved depth one.
-Resume at [cycle 47](chapter18/ROADMAP.md#resume-here--cycle-47).
+See [cycle 47](chapter18/ROADMAP.md#cycle-47--results).
 
 Cycle 45 began at `0367447fe00c8e105fc1801ef653cbce8228963c`.
 [Astra Researcher](chapter18/mid45/README.md) `3e4b57e` proved

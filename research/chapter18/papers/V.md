@@ -184,9 +184,9 @@ binary target still has size two.
 For [II §§50–51](../synthetic2/README.md#50-exact-width-for-a-moving-bridge)
 fix the signed terminal and ask for the entire stable ratio. At
 length twenty the action at width eight separates the answers.
-Every choice of one common input at that width identifies some
-distinct answers, possibly at different terminals for different
-choices of input. Two inputs chosen before knowing the terminal
+Every choice of one common input at that width fails to distinguish
+two answers within some terminal group. The group can depend
+on the chosen input. Two inputs chosen before knowing the terminal
 suffice. Alternatively a single input at width nine suffices.
 Here the additional reading and the increase in precision both
 work. This distinction disappears on the moving-bridge subfamily

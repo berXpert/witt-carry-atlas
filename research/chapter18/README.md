@@ -14,9 +14,23 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 47 · When does a second reading help?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-48) · [Checks](../../CHECKS.md#cycle-47)
+
+At length twenty, [Paper II](synthetic2/README.md#51-a-second-probe-saves-one-slot-at-length-twenty)
+needs nine slots for a common input, eight with two. For the
+[one-zero family](contact47/README.md) a second reading recovers
+the sign where no uniform increase of graph precision suffices.
+[Paper V](papers/V.md#5-two-ways-a-measurement-can-fall-short)
+compares these questions. [Loop47](formal47/README.md) verifies
+the signed collision, [effective paths](mid47/README.md) give
+linear lower bounds, and [row 21](cost47/README.md) leaves
+272 unprefixed histories.
+
 ## Cycle 46 · How much can extra probes save?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-47) · [Checks](../../CHECKS.md#cycle-46)
+[Cycle 47](ROADMAP.md#cycle-47--results) · [Checks](../../CHECKS.md#cycle-46)
 
 At length j one input of width j identifies the stable reading,
 now [verified in Lean](formal46/README.md). Yet for infinitely

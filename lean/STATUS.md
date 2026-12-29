@@ -1,5 +1,7 @@
 # Verification status
 
+**[Loop47](../research/chapter18/formal47/README.md)** proves the signed loop collision below width 2n when n is a power of three. The exact first difference remains a research proof.
+
 **[Reverse46](../research/chapter18/formal46/README.md)** proves the one-probe equivalence for normalized signed paths. Arithmetic availability and minimal width remain external.
 
 **[Reverse45](../research/chapter18/formal45/README.md)** verifies the affine low permutation and its dependence on the stable ratio and terminal constant. Reverse46 adds the one-probe converse.

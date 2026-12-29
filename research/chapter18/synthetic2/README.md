@@ -2730,6 +2730,8 @@ Both loops therefore fix **every** input through slot $2n-1$.
 Since the intervening bridge acts by the same affine map, the
 two experiments agree to that width.
 
+The [Lean proof](../formal47/README.md) verifies both signed paths and this equality for all common probes.
+
 The first difference is exact. Put $M_\pm=[u]D_\pm$ and
 $L=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$.
 At slot one the bridge sends v to $Lv+(1,0)^t$ by the first-slot
