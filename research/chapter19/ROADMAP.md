@@ -1,5 +1,31 @@
 # Chapter 19 roadmap
 
+## RR17 · Closed
+
+[Compatible residual lines](rr17/README.md) from `584f7419` ·
+[Forecast](rr17/forecast.md) `0131a65` · [Selections](rr17/selections.txt)
+`1b5f4ce` · [Projection proof](rr17/lines/README.md) `49040a8` ·
+[Independent audit](rr17/review/README.md) `d43df0b` ·
+[Lean](rr17/formal/README.md) `4711674` · [Replay](../../CHECKS.md#chapter-19-rr17)
+
+Exactly 27 selections occur in every pattern. Three independent trits
+specify the ten lines. All 1,944 combinations have 37-site witnesses.
+
+## RR18 · Proposed next test
+
+Which sites can the seven residual pairs omit simultaneously? Start
+from fetched main and record a forecast and budget before testing.
+
+1. Index the 1,944 RR17 cases. Separate forced omissions outside
+   the image from choices on complete lines. Test whether the RR17
+   transformations reduce the enumeration to representative cases.
+2. Use second moments and the omitted-point identity to bound the
+   allowed tuples. Allow the grid completion to vary. Distinguish
+   necessary conditions from confirmed 37-site realizations.
+3. Verify witnesses on the full image and count distinct residual
+   supports separately from full extensions. Formalize a moment
+   compatibility identity in Lean.
+
 ## RR16 · Closed
 
 [Sixteen parallel lines](rr16/README.md) from `935933ac` ·
@@ -13,7 +39,7 @@ RR15 direction. All 72 combinations of residual group sizes and grid
 allocation occur. Two or four residual pairs have no third point on
 the arithmetic image.
 
-## RR17 · Proposed next test
+## RR17 · Original assignment
 
 Which ten residual lines can occur together on an optimal union?
 Start from fetched main and record a forecast and budget.

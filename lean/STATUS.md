@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR17](../research/chapter19/rr17/formal/README.md)** proves the cubic
+moment expansion on a ternary line and the omitted-site and weight
+recovery formulas. The line classification remains external.
+
 **[RR16](../research/chapter19/rr16/formal/README.md)** proves two
 selector identities and three vector lemmas for residual alignment.
 The group counts, arithmetic hypotheses and completions remain external.
