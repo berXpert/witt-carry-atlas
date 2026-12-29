@@ -1872,6 +1872,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 29
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-29-results--2026-12-29-utc) from the root with Python 3.9+ and Lean 4.30.0.
+
+~~~sh
+set -eu
+d=research/chapter14
+python3 -B "$d/rank29/check.py" | diff -u "$d/rank29/report.txt" -
+python3 -B "$d/comparison29/check.py" | diff -u "$d/comparison29/report.txt" -
+sh "$d/family29/check.sh"
+sh "$d/formal29/check.sh"
+~~~
+
+These verify local reading examples, parity statistics on archived panels, the [switch enclosure and two sieve grids](research/chapter14/family29/README.md) and [finite Lean implications](research/chapter14/formal29/README.md). The growing-family moment estimate remains open.
+
 ## Chapter 14 · Cycle 28
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-28-results--2026-12-29-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.

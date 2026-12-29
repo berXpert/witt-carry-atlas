@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 29](../chapter14/ROADMAP.md#cycle-29-results--2026-12-29-utc)** proves [one-pass costs](../chapter14/rank29/README.md), derives a [parity estimate](../chapter14/comparison29/README.md), certifies the [switch bounds](../chapter14/family29/README.md) and verifies [order filters in Lean](../chapter14/formal29/README.md).
+
 **[Cycle 28](../chapter14/ROADMAP.md#cycle-28-results--2026-12-29-utc)** gives [optimal adaptive readings](../chapter14/rank28/README.md), a [low-band sieve bound](../chapter14/comparison28/README.md), [composite-tail comparisons](../chapter14/family28/README.md) and [local Lean proofs](../chapter14/formal28/README.md).
 
 **[Cycle 27](../chapter14/ROADMAP.md#cycle-27-results--2026-12-29-utc)** classifies [sign comparisons](../chapter14/rank27/README.md), prescribes a [matching before the factor cap](../chapter14/comparison27/README.md), resolves [archived ambiguities](../chapter14/family27/README.md) and verifies the [witness bound](../chapter14/formal27/README.md).
