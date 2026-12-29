@@ -1,15 +1,16 @@
+11 residual identities checked on 61 basis rows for each of 3 shifts
 27 projected words, moments checked in all 14 buckets
 ABC  residual  grid  lower
 001        16     8     24
 010        12     8     20
 011        16     8     24
 012        16     8     24
-100         3     0     15
+100         0     0     15
 101        19    11     30
 102        19    11     30
 110        12     8     20
-111        16     8     24
-112        16     8     24
+111        19    11     30
+112        19    11     30
 120        12     8     20
-121        16     8     24
-122        16     8     24
+121        19    11     30
+122        19    11     30

@@ -29,15 +29,20 @@ def pattern(b, c, k):
     return tuple(moment(*key, b, c, k) for key in buckets) + (b, c)
 
 
-# D = U0 on R. Verify D*q and q = U9 are bucket constants, including
-# depth 32814, and that D*q is even under bucket negation.
-dq = {}
-for p, key in zip(R, rr['buckets']):
-    assert dq.setdefault(key, (p[5]*p[8] % 3, p[8])) == (p[5]*p[8] % 3, p[8])
-for key, value in dq.items():
-    assert dq[tuple(-i % 3 for i in key)] == (value[0], -value[1] % 3)
+def vanishing(p, alpha):
+    x, s, w, d, u = p[0], p[15], p[20], p[5], p[14]
+    q = p[8] - alpha*d
+    correction = (1-alpha**2)*(x-s) - alpha*w*(s != x)
+    assert (p[8] - correction - x*(s != x and (w+alpha*x)%3 == 0))%3 == 0
+    return (w*(s != x)*u*u, d*u*u, q, x*q, d*q, q*q, x*q*q,
+            d*q*q, x*q*u, q*q*u, d*q*u)
+
 
 F = range(3)
+for alpha in F:
+    columns = list(zip(*(vanishing(p, alpha) for p in R)))
+    assert all(not any(rr['values'](v, columns)) for v in rr['span'].values())
+print('11 residual identities checked on 61 basis rows for each of 3 shifts')
 assert words == {pattern(*t) for t in product(F, repeat=3)}
 print('27 projected words, moments checked in all 14 buckets')
 print('ABC  residual  grid  lower')
@@ -45,9 +50,9 @@ for a, b, c in product(F, repeat=3):
     if next((t for t in (a,b,c) if t), 0) != 1:
         continue
     n = min(sum(map(bool, pattern(b,c,k)[:-2])) for k in F)
-    extra = 3 if a and not b else 0
+    extra = 3 if a and c else 0
     r = 2*n + extra
-    g = 11 if a and c and not b else 8 if b or c else 0
+    g = 11 if a and c else 8 if b or c else 0
     # A alone also has the general nonplane support bound of RR11.
     lower = max(15, r+g)
     print(f'{a}{b}{c}  {r:8d}  {g:4d}  {lower:5d}')
