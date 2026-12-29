@@ -111,12 +111,31 @@ def parent(p,m):
     return p[:m-1]+p[m:2*m-1]+p[-2:]
 
 
+def compare_shape(q,children,m):
+    # After the independent first run, check each forecast over its parent.
+    pairs = {(0,0)}
+    if m==21:
+        equal = q[0]==q[m-1]
+        h = q[-2]+32805
+        if h==32814:
+            pairs = {(0,t) for t in range(3)}
+        elif h==32805 and not equal:
+            pairs = {(-t%3,t) for t in range(3)}
+        elif h==32805:
+            D = (q[m-1+OFF.index(27)]-q[OFF.index(27)])%3
+            pairs = {(D,-D%3)}
+    assert set(children)==pairs
+
+
 def project(G,R,m,report):
     old = Counter()
     shapes = Counter()
     for p,n in G.items():
         q = parent(p,m)
         assert q not in old and not p[2*m-1]
+        if report:
+            target = -q[m-1+OFF.index(15)]%3 if m==21 else 0
+            assert p[m-1]==target
         old[q] = n
         shapes[p[m-1]] += 3**(m-1-FIRST)
     if report:
@@ -127,6 +146,8 @@ def project(G,R,m,report):
         groups.setdefault(q,{})[p[m-1],p[2*m-1]] = n
     out,shapes = Counter(),Counter()
     for q,children in groups.items():
+        if report:
+            compare_shape(q,children,m)
         assert len(set(children.values()))==1
         n = sum(children.values())
         assert n%3==0
@@ -205,6 +226,21 @@ def evaluate(G,R,m):
     for d,(i,j,k) in enumerate(zip(g,r,x)):
         assert max(i,j)<=k<=i+j
         print(d,i,j,k,i+j-k)
+    if cut==45:
+        # Post-audit intervention only. Keep the measured grid unchanged.
+        alternate = []
+        for p in R:
+            q = bytearray(p[:-2])
+            if p[-2]==0 and p[0]==p[m]:
+                q[m-1] = q[2*m-1] = 0
+            alternate.append(bytes(q))
+        assert len(set(alternate))==len(R)
+        alternate.sort()
+        rr,xx = ranks(alternate),ranks(alternate+sample)
+        print('zero-shift control d H_G H_R H_X defect')
+        for d,(i,j,k) in enumerate(zip(g,rr,xx)):
+            print(d,i,j,k,i+j-k)
+            assert r[d]-j==x[d]-k
 
 
 def main():

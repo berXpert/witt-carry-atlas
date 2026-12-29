@@ -1,0 +1,66 @@
+cut 45
+trials 535692528 sites 19132584 fiber loss 516559944
+fiber size and frequency [(4, 19131876), (118098, 648), (3188646, 24), (6377292, 24), (12754584, 12)]
+joint conflicts 0
+grid 19131876 residual 708
+d H_G H_R H_X defect
+0 1 1 1 1
+1 17 15 25 7
+2 151 67 200 18
+3 921 169 1061 29
+4 4302 307 4573 36
+zero-shift control d H_G H_R H_X defect
+0 1 1 1 1
+1 17 15 25 7
+2 151 65 198 18
+3 921 165 1057 29
+4 4302 304 4570 36
+grid parent counts by appended sum [(0, 2125764), (1, 2125764), (2, 2125764)]
+residual group 32805 equal ((0, 0),) 12
+residual group 32805 equal ((1, 2),) 6
+residual group 32805 equal ((2, 1),) 6
+residual group 32805 opposite ((0, 0), (1, 2), (2, 1)) 108
+residual group 32814 equal ((0, 0), (0, 1), (0, 2)) 108
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+cut 42
+trials 178564176 sites 6377568 fiber loss 172186608
+fiber size and frequency [(4, 6377292), (118098, 216), (1062882, 24), (2125764, 24), (4251528, 12)]
+joint conflicts 0
+grid 6377292 residual 276
+d H_G H_R H_X defect
+0 1 1 1 1
+1 16 13 23 6
+2 134 51 172 13
+3 771 115 870 16
+4 3397 184 3567 14
+grid parent counts by appended sum [(0, 2125764)]
+residual group 32805 equal ((0, 0),) 24
+residual group 32805 opposite ((0, 0),) 108
+residual group 32814 equal ((0, 0),) 108
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+cut 39
+trials 59521392 sites 2126040 fiber loss 57395352
+fiber size and frequency [(4, 2125764), (39366, 216), (354294, 24), (708588, 24), (1417176, 12)]
+joint conflicts 0
+grid 2125764 residual 276
+d H_G H_R H_X defect
+0 1 1 1 1
+1 15 13 22 6
+2 118 51 156 13
+3 638 115 737 16
+4 2641 184 2811 14
+grid parent counts by appended sum [(0, 708588)]
+residual group 32805 equal ((0, 0),) 24
+residual group 32805 opposite ((0, 0),) 108
+residual group 32814 equal ((0, 0),) 108
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+RR8 all labeled multiplicities matched
