@@ -1,5 +1,9 @@
 # Verification status
 
+[RR31](../research/chapter19/rr31/formal/README.md) proves the
+interpolation and obstruction criteria and a conditional injection.
+The concrete parent embedding, intersections and exact costs are external.
+
 [RR30](../research/chapter19/rr30/formal/README.md) proves the graded
 generation and irredundancy criteria modulo degree-one multiples.
 The concrete parent algebras and generator tables are external.

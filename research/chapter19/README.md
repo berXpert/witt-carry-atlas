@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR31](rr31/README.md) classifies separately vanishing classes
+that survive jointly and computes the degree needed to combine
+the three local equations.
+
 [RR30](rr30/README.md) determines all minimal kernel generators for
 the RR29 profiles. The two parent algebras share a square-zero ideal
 that contains every slice kernel.

@@ -1,5 +1,27 @@
 # Chapter 19 roadmap
 
+## RR31 · Closed
+
+[Separate and joint vanishing](rr31/README.md) from `05d4b384` ·
+[Scope](rr31/plan.md) `1cf4d65` ·
+[Parent embedding](rr31/bounds/README.md) `03f8e4d` ·
+[Full child kernel](rr31/review/README.md) `484a4fd` ·
+[Interpolation](rr31/verify.py) `5bbf02f` ·
+[Lean](rr31/formal/README.md) `2b9d684` · [Replay](../../CHECKS.md#chapter-19-rr31)
+
+Exactly 1,980 of 2,484 minimum supports have nonzero parent
+intersections. The signed distinction moves from degree one to
+degree two under the fixed shift. Two extra degrees always suffice.
+
+## RR32 · Proposed next test
+
+Compare the space of arbitrary triples of local grid readings
+modulo joint grid readings with the image of the RR31 child kernel.
+Compute the cokernel degree by degree across all minima. Determine
+when one child polynomial realizes every obstruction and whether
+the answer depends only on the seven slice profiles. Keep any new
+cutoff forecast separate from this existing census.
+
 ## RR30 · Closed
 
 [Minimal generators](rr30/README.md) from `813ca3a2` ·
@@ -13,7 +35,7 @@ The sign-dependent line generates the two unshifted split kernels.
 At actual 45 its ideal needs one additional quadratic. All 7,452
 slice occurrences are covered and no new cubics are needed.
 
-## RR31 · Proposed next test
+## RR31 · Original proposal
 
 Compute the intersection of the three parent-to-slice kernels for
 every RR29 profile. Determine which classes vanish separately yet

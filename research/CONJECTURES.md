@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR31](chapter19/rr31/README.md)** 🟢 🟣 Parent classes lost on
+all three slices embed in the joint quotient. Nonzero intersections
+occur in 1,980 of 2,484 cases. Joint agreement costs one extra
+degree for Z-divisible nonzero classes and two otherwise.
+✅ [Lean](chapter19/rr31/formal/README.md) proves interpolation and
+the obstruction criterion. The injection assumes reflection of parent
+classes, verified externally at the concrete cutoffs.
+
 **[RR30](chapter19/rr30/README.md)** 🟢 🟣 The RR29 parent-to-slice
 kernels are generated in degrees at most two. At actual 45 the split
 zero slice requires a quadratic alongside its sign-dependent line.
