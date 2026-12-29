@@ -1,0 +1,14 @@
+Raw supports and chart conditions through 45 verified on 56 words
+Raw labels per chart and words per label [(('equal', 2), 4), (('grid', 4), 2), (('opposite', 2), 2), (('special', 2), 2), (('zero', 2), 8), (('zero', 4), 4)]
+Cut 39
+Sites [('equal', 24), ('grid', 2125764), ('opposite', 108), ('special', 108), ('zero', 36)]
+Fiber size and frequency [(4, 2125764), (39366, 216), (354294, 24), (708588, 24), (1417176, 12)]
+Trials 59521392 sites 2126040 fiber loss 57395352
+Cut 42
+Sites [('equal', 24), ('grid', 6377292), ('opposite', 108), ('special', 108), ('zero', 36)]
+Fiber size and frequency [(4, 6377292), (118098, 216), (1062882, 24), (2125764, 24), (4251528, 12)]
+Trials 178564176 sites 6377568 fiber loss 172186608
+Cut 45
+Sites [('equal', 24), ('grid', 19131876), ('opposite', 324), ('special', 324), ('zero', 36)]
+Fiber size and frequency [(4, 19131876), (118098, 648), (3188646, 24), (6377292, 24), (12754584, 12)]
+Trials 535692528 sites 19132584 fiber loss 516559944
