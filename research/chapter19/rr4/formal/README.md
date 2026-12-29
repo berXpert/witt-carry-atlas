@@ -45,9 +45,12 @@ using the following nonsilent witnesses, matching the census.
 | 2,1 | 1200 | 1111111212122 · 10854 | 1212121111112 · 10926 |
 | 2,2 | 220000 | 1112122111112 · 10908 | 1211121212122 · 10926 |
 
-The formal input consists of the sparse recurrence and six row
-expressions below degree 10935. Witt identification, any later raw
-term and contact transfer remain outside this proof.
+The formal input consists of the sparse recurrence and seven row
+expressions below degree 10935. The final row at 10934 is
+$sA_6+xs(xA_6)$ because $B_6=0$. It can be nonzero on a formal
+state, but never supplies the first surviving row on this census.
+Witt identification, any later raw term and contact transfer remain
+outside this proof.
 
 Replay from the repository root with the pinned Lean and Std.
 

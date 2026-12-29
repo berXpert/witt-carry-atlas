@@ -48,7 +48,7 @@ def two (r : State) : Two := (r.x,r.s,r.a,r.b,r.c,r.d)
 def three (r : State) : Three := (two r,r.e,r.f)
 def four (r : State) : Four := (three r,r.g,r.h)
 
-/-- Scan all six sparse graph rows. -/
+/-- Scan all seven sparse graph rows. -/
 def depth (r : State) : Option Nat :=
   let u := r.x*r.s
   let b := r.s*r.b + r.x*r.a
@@ -61,7 +61,8 @@ def depth (r : State) : Option Nat :=
   if r.s*r.c + u*d + f ≠ 0 then some 10854 else
   if r.s*r.e + u*f + h ≠ 0 then some 10908 else
   if r.s*r.g + u*h + j ≠ 0 then some 10926 else
-  if r.s*r.i + u*j + r.x*r.k ≠ 0 then some 10932 else none
+  if r.s*r.i + u*j + r.x*r.k ≠ 0 then some 10932 else
+  if r.s*r.k + u*(r.x*r.k) ≠ 0 then some 10934 else none
 
 def firstThree (p : Three) : Option Nat :=
   let ((x,s,a,b,c,d),e,f) := p
