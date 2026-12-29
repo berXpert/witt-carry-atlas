@@ -85,3 +85,26 @@ for a,b,gap in ((33,36,40),(42,45,38),(42,'control',40)):
     assert A[-2:]==[0,0] and E==[0,0,2,6,7,4,1,0,0,0,0]
     assert 3*m-n==gap
     print(a,'to',b,'triple',3*m,'observed',n,'shortfall',gap)
+
+# Slice each concrete witness by a=-U_c and compute the old cost profile.
+for label,parent,sizes in [('36',33,[38,18,18]),('45',42,[70,57,57]),
+                           ('45-control',42,[74,54,54])]:
+    W = load(Path(sys.argv[1])/f'witness-{label}.txt',sum(sizes))
+    m = len(W[0])//2
+    R = load(Path(sys.argv[1])/f'{parent}.txt',132 if parent==33 else 276)
+    Q = ranks([p for p in R if small_chart(p)=='O'])[2]
+    full = data[parent][1]
+    assert [u-v for u,v in zip(full,Q)]==[0,2,4,3,1]+[0]*6
+    for a,size in enumerate(sizes):
+        S = sorted({p[:m-1]+p[m:-1] for p in W if -p[m-1]%3==a})
+        assert len(S)==size and set(S)<=set(R)
+        D = ranks(S)[2]
+        expected = (Q if a else full).copy()
+        if label=='45':
+            if a:
+                expected[1] += 1
+            else:
+                expected[2] -= 1
+                expected[3] -= 1
+        assert D==expected
+        print(label,'slice',a,'parents',size,'defect',*D)
