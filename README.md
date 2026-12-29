@@ -33,6 +33,9 @@ their full dimension at degree six. The full image saturates at 18.
 [RR10](research/chapter19/rr10/README.md) supplies the 415 missing
 cubic constraints and a [checker](research/chapter19/rr10/test_reading.py)
 for arbitrary readings on this image.
+[RR11](research/chapter19/rr11/README.md) proves twelve-point tests span
+412 dimensions. Completing the basis requires supports of at least
+15, 20 and 24 for the last three rows. All three bounds are attained.
 
 
 

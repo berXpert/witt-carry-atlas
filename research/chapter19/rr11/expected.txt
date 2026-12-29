@@ -1,0 +1,12 @@
+last three pairings [(2, 0, 0), (0, 1, 0), (0, 1, 1)]
+support 12 independent rows 412
+support 15 independent rows 413
+support 20 independent rows 414
+support 24 independent rows 415
+total support 5003
+383 RR8 targets (0, 0, 0, 1, 2, 2)
+384 RR8 targets (0, 0, 0, 0, 0, 2)
+387 RR8 targets (0, 0, 0, 1, 2, 1)
+389 RR8 targets (0, 0, 0, 1, 2, 2)
+RR10 215 short rows, target rank 2
+RR11 412 short rows, target rank 2

@@ -21,8 +21,10 @@ separates depth from leading coefficient even at infinite A precision.
 on all 26,376 joint observations. [RR9](chapter19/rr9/README.md)
 derives the full dimension formula with a correction supported in
 degrees one through six of the graded series. [RR10](chapter19/rr10/README.md)
-constructs all 415 missing cubic tests. [RR11](chapter19/ROADMAP.md#rr11--proposed-next-test)
-asks how many can be chosen with minimum support twelve.
+constructs all 415 missing cubic tests. [RR11](chapter19/rr11/README.md)
+from `e6f3a5cf` gives rank 412 at twelve points and a sharp maximum
+support of 24. [RR12](chapter19/ROADMAP.md#rr12--proposed-next-test)
+asks for the minimum support in each of the 13 remaining directions up to scale.
 
 ## Chapter 18
 

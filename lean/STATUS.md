@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR11](../research/chapter19/rr11/formal/README.md)** proves diagonal
+polarization, the line split and mixed cancellation identities. The rank
+and support bounds combine research arguments with external finite checks.
+
 **[RR10](../research/chapter19/rr10/formal/README.md)** verifies the
 tensor tests on cubics, their surviving fourth moments and the index
 count of 372 grid tests. Jet membership and completeness of the

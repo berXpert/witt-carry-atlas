@@ -1,0 +1,11 @@
+residual lines 224 directions 19
+residual planes 20 rank 18
+pure rows 1521 rank 53 modulo planes 35
+direction U18,U27 0 1 lines 24 mixed pairs 36
+direction U18,U27 1 0 lines 12 mixed pairs 30
+direction U18,U27 1 1 lines 12 mixed pairs 30
+direction U18,U27 1 2 lines 12 mixed pairs 30
+mixed restrictions 126 rank 24 cubic moment rank 5 combined 58
+RR10 413 (2, 0, 0)
+RR10 414 (0, 1, 1)
+RR10 415 (0, 2, 1)

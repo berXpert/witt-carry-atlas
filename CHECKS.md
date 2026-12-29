@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR11
+
+Run `bash research/chapter19/rr11/replay.sh` with Python 3.10+ and
+the pinned Lean toolchain. Using tracked RR8 and RR10 data, this checks
+both line counts, regenerates the [basis](research/chapter19/rr11/rows.txt),
+replays the RR10 verifier, checks separator and target pairings and
+compiles the [Lean identities](research/chapter19/rr11/formal/README.md).
+
 ### Chapter 19 RR10
 
 Use Python 3.10+ and the pinned Lean toolchain. The [replay](research/chapter19/rr10/replay.sh)
