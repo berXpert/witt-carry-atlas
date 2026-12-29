@@ -13,8 +13,9 @@ units and identifies both cubic obstructions. [RR3](chapter19/rr3/README.md)
 finds three missing constraints on the full equal-sign image at eleven
 units. [RR4](chapter19/rr4/README.md) recovers depth on all thirteen-unit
 ties and finds two silent fibers with opposite leading coefficients.
-[RR5](chapter19/ROADMAP.md#rr5--proposed-next-test) asks which extra
-measurement resolves them and tests silence at fifteen units.
+[RR5](chapter19/rr5/README.md) recovers the missing trit and tests
+all 32,768 fifteen-unit words. [RR6](chapter19/ROADMAP.md#rr6--proposed-next-test)
+asks which fifteen-unit readings survive reparametrization.
 
 ## Chapter 18
 

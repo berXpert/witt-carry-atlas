@@ -1,5 +1,11 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR5 · Recovering the missing trit](rr5/README.md)** gives an
+intrinsic reading on the four thirteen-unit silent histories. At
+fifteen units all seven sparse pairs can lose depth. Four pairs and
+two additional A coefficients recover both outputs in word coordinates.
+
+
 **[RR4 · Thirteen units](rr4/README.md)** finds four silent histories.
 The slots recover their common depth but lose the leading coefficient.
 The depth 10926 indicator passes all tested plane constraints and still

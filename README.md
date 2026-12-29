@@ -11,9 +11,13 @@ At [eleven units](research/chapter19/rr3/README.md) exactly three
 pairs determine contact in every sign sector. Plane sums miss some cubic
 constraints on general readings at equal signs, yet suffice for functions
 of contact alone on the full image.
+
 At [thirteen units](research/chapter19/rr4/README.md) four histories
 fall silent. The measured coefficients still determine depth but lose
 the leading trit. Plane sums now miss a constraint on depth itself.
+[RR5](research/chapter19/rr5/README.md) recovers that trit. At fifteen
+units even depth can disappear from all seven sparse pairs. Two extra
+coefficients restore both depth and leading trit in word coordinates.
 
 
 

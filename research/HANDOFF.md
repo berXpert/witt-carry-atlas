@@ -344,8 +344,10 @@ signs separate. [RR3](chapter19/rr3/README.md) closes the eleven-unit census fro
 `7c77d646`. Keep depth functions distinct from arbitrary readings.
 [RR4](chapter19/rr4/README.md) checked all thirteen-unit parents from
 `755a76d0`. The two silent fibers at depth 10962 lose the leading trit.
-Begin [RR5](chapter19/ROADMAP.md#rr5--proposed-next-test) with the four
-silent histories, then benchmark the fifteen-unit extension.
+[RR5](chapter19/rr5/README.md) recovers their trit and closes the
+fifteen-unit census from `79abfffb`. Read the full integer verification
+alongside the sparse study. Start [RR6](chapter19/ROADMAP.md#rr6--proposed-next-test)
+with the 56 silent histories. The two new A readings use word coordinates.
 
 ## Chapter 18
 

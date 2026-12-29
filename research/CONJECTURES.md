@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR5.1 · 🟢 [RR4 recovery](chapter19/rr5/trit/README.md) needs one raw coefficient in word coordinates or exactly three in the stated jets with an unknown common parameter.
+- C19.RR5.2 · 🔴 [Full-slot collisions](chapter19/rr5/ghost/README.md) refute depth recovery at fifteen units. The [integer tree](chapter19/rr5/all_words.txt) confirms all 32,768 parents and 21,760 tied heads.
+- C19.RR5.3 · ✅ [Lean](chapter19/rr5/formal/README.md) proves the sharp four-pair sparse rule and a fifth-digit flip preserving silence. Later raw terms are external.
+- C19.RR5.4 · 🔵 [Additional readings](chapter19/rr5/extra.txt) recover depth and trit with two A coefficients. No single fixed coefficient in the two tested windows suffices across signs for either target.
+- C19.RR5.5 · 🟢 [Plane criterion](chapter19/rr5/README.md#5-plane-sums-suffice-again-for-depth-functions) holds for readable depth functions at all seven prefixes. General functions remain outside this test.
+
+
 - C19.RR4.1 · 🔵 [Integer ghosts](chapter19/rr4/ghost/README.md) cover 8,192 parents and 5,504 ties. Four silent histories give raw depth 10962 with both trits at each equal sign. Ratios use Paper III transfer.
 - C19.RR4.2 · ✅ [Lean](chapter19/rr4/formal/README.md) proves the sparse classification, four silent histories and sharp prefixes of four and three pairs. The raw silent depth is external.
 - C19.RR4.3 · 🔴 [Plane study](chapter19/rr4/planes/README.md) shows the equal-sign 10926 indicator passes every contained plane and shared-line difference at four to six pairs but is noncubic.
