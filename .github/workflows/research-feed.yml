@@ -22,31 +22,12 @@ jobs:
         with:
           # Resolve main on each run so a late rerun cannot roll the feed back.
           ref: main
-          fetch-depth: 1
+          # Path history must extend past the most recent change to every index.
+          fetch-depth: 0
+      - name: Test research feed
+        run: python3 -I .github/scripts/test_research_feed.py
       - name: Collect public research indexes from one commit
-        run: |
-          python3 -I - <<'PY'
-          import json
-          from pathlib import Path
-          import re
-          import subprocess
-
-          def git(*args):
-              return subprocess.check_output(["git", *args], encoding="utf-8")
-
-          sha = git("rev-parse", "HEAD").strip()
-          names = ["README.md", "CHECKS.md", "research/ROADMAP.md",
-                   "research/CONJECTURES.md", "research/OPEN-QUESTIONS.md",
-                   "research/HANDOFF.md"]
-          names += [p for p in git("ls-tree", "-r", "--name-only", sha, "research").splitlines()
-                    if re.fullmatch(r"research/chapter[0-9]+/ROADMAP\.md", p)]
-          docs = {p: git("show", sha + ":" + p) for p in names}
-          if not all(doc.strip() for doc in docs.values()):
-              raise ValueError("Empty research index")
-          feed = {"schema": 1, "sha": sha, "date": git("show", "-s", "--format=%cI", sha).strip(),
-                  "subject": git("show", "-s", "--format=%s", sha).strip(), "docs": docs}
-          Path("research-feed.json").write_text(json.dumps(feed, ensure_ascii=False) + "\n", encoding="utf-8")
-          PY
+        run: python3 -I .github/scripts/research_feed.py > research-feed.json
       - name: Update the feed branch only
         shell: bash
         run: |
