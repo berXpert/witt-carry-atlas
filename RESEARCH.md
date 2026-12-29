@@ -13,6 +13,9 @@ Each study keeps its notes, scripts and data together so its original commands s
 [RR8](research/chapter19/rr8/README.md) gives exact degrees for five depth indicators and the leading trit. Two cubic constraints escape every contained plane.
 [RR9](research/chapter19/rr9/README.md) computes the full dimension series and the residual correction to complementary degrees. Plane sums miss 415 cubic constraints on arbitrary readings.
 [RR10](research/chapter19/rr10/README.md) constructs all 415 tests explicitly. Each uses 12 to 24 observations. Two 12-point tests detect both RR8 obstructions.
+[RR11](research/chapter19/rr11/README.md) proves twelve-point tests span
+412 dimensions. Completing the basis requires supports of at least
+15, 20 and 24 for the last three rows. All three bounds are attained.
 
 
 

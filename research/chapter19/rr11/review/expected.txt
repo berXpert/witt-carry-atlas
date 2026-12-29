@@ -1,0 +1,17 @@
+residual directions, lines 19 224
+grid direction 000000000000001000000000000002 24
+grid direction 000000000001000000000000002000 12
+grid direction 000000000001001000000000002002 12
+grid direction 000000000001002000000000002001 12
+residual pairs 1521 mixed pairs 126
+planes 18 plus residual 53
+plus mixed 58
+RR10 missing 413
+RR10 missing 414
+RR10 missing 415
+final 61
+separator pairings [(2, 0, 0), (0, 1, 1), (0, 1, 2)]
+RR10 twelve projection rank 39 target rank 2
+all twelve + planes projection rank 58 target rank 2
+all cubic tests projection rank 61 target rank 2
+14 bucket masses zero, moment rank 3, lower bounds 16+8 and 12+8

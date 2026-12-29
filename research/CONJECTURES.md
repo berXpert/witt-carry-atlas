@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR11](chapter19/rr11/README.md) proves the successive ranks modulo planes
+  are 412, 413, 414 and 415 at supports 12, 15, 20 and 24 on the RR8 image.
+  The minimum total support of a basis is 5,003.
+- 🟣 [Independent review](chapter19/rr11/review/README.md) reproduces the
+  short rank and bounds the cost of detecting the last two readings.
+- ✅ [Lean](chapter19/rr11/formal/README.md) verifies polarization,
+  the line split and mixed cancellation. Enumeration and ranks remain external.
+
 - C19.RR10.1 · 🟢 [Explicit tests](chapter19/rr10/README.md) complete the contained plane sums with 10 local, 224 further within-sector and 181 further pooled constraints.
 - C19.RR10.2 · 🟣 [Independent review](chapter19/rr10/review/README.md) verifies all 415 rows and their independence modulo planes on the RR8 image.
 - C19.RR10.3 · 🟢 [Support theorem](chapter19/rr10/review/README.md#what-equality-at-twelve-forces) gives minimum support twelve outside the plane span, attained by 215 rows. Every such shortest test is a shared-line difference.

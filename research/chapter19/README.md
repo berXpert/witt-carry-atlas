@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR11 · The exact support thresholds](rr11/README.md)** shows that
+twelve-point tests span 412 of the 415 dimensions. The [optimal basis](rr11/rows.txt)
+uses 5,003 observations counting repeated sites across rows.
+
 **[RR10 · Completing the plane tests](rr10/README.md)** gives 415
 independent additional tests. Together with the contained planes they
 decide cubic readability on every RR8 observation. The shortest tests

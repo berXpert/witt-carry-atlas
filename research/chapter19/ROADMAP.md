@@ -1,5 +1,33 @@
 # Chapter 19 roadmap
 
+## RR11 · Closed
+
+[Exact support thresholds](rr11/README.md) from `e6f3a5cf` ·
+[Forecast](rr11/forecast.md) `94b8d80` · [Mixed lines](rr11/mixed/README.md)
+`82a83df6` · [Optimal basis](rr11/rows.txt) `e33f3eb6` ·
+[Independent review](rr11/review/README.md) `9e1de12a` ·
+[Lean](rr11/formal/README.md) `046108bd` · [Replay](../../CHECKS.md#chapter-19-rr11)
+
+Twelve-point tests give 372 grid dimensions, 35 residual and five
+mixed modulo planes. They detect both RR8 target obstructions.
+For arbitrary readings the last three dimensions require 15, 20
+and 24 points. The basis attains all three minima simultaneously.
+
+## RR12 · Proposed next test
+
+Which combinations of the three remaining constraints cost more
+than their individual rank thresholds? Start from fetched main and
+record a forecast and budget before searching.
+
+1. Use the RR11 pairings on A, B and C as quotient coordinates.
+   Normalize the first nonzero entry to one to obtain 13 directions
+   from the 26 nonzero triples over the ternary field.
+2. Give an explicit test per direction and bound its minimum support
+   using residual bucket moments and the required grid contribution.
+   Separate attained bounds from unresolved intervals.
+3. Independently check each witness against all cubics and its claimed
+   triple. Select a moment identity for Lean.
+
 ## RR10 · Closed
 
 [Completing the plane tests](rr10/README.md) from `bcc2a0f4` ·
@@ -13,7 +41,7 @@ blocks within sectors and 181 across sectors. All 415 tests use at
 most 24 points. Among them 215 attain the sharp lower bound of twelve,
 including two that together detect both RR8 target obstructions.
 
-## RR11 · Proposed next test
+## RR11 · Original assignment
 
 What is the rank of all twelve-point cubic tests modulo contained
 plane sums? Start from fetched integrated main and freeze a rank
