@@ -10,6 +10,18 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR3
+
+From the root use Python 3.10+, NumPy, C++17, GMP, pkg-config and
+the pinned Lean toolchain. The [RR3 replay](research/chapter19/rr3/replay.sh)
+checks all 2,048 parents with up to six ghost processes, compares degree
+and plane certificates, then checks the standalone Lean proof.
+
+~~~sh
+bash research/chapter19/rr3/replay.sh
+~~~
+
+
 ### Chapter 19 RR2
 
 From the root, use Python 3.10+, C++17, GMP, pkg-config and the pinned

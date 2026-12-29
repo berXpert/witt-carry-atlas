@@ -7,6 +7,11 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
 **[Chapter 19 · Toward a Riemann–Roch theory of Witt carries](research/chapter19/README.md)** asks when a polynomial in observed coefficients can recover contact. In the [Chapter 18 small model](research/chapter18/small-model/README.md) two coefficient pairs give [sharp quadratic formulas](research/chapter19/review/README.md) at seven units. At [nine units](research/chapter19/rr2/README.md) two affine planes explain why two indicators require quartics even with every slot.
+At [eleven units](research/chapter19/rr3/README.md) exactly three
+pairs determine contact in every sign sector. Plane sums miss some cubic
+constraints on general readings at equal signs, yet suffice for functions
+of contact alone on the full image.
+
 
 **[Synthetic Cohomology of Witt Carries I](research/chapter18/synthetic/README.md)** introduces a filtered theory for ternary unit pairs. It compares digit visibility with the obstruction to recovering a parent and explains how both tests move under a carry.
 

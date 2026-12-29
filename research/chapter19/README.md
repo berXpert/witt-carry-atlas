@@ -1,5 +1,11 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR3 · Eleven units](rr3/README.md)** proves the sharp three-pair
+threshold in the sparse model. Three contained planes suffice for
+depth functions at equal signs, while eight miss constraints on
+general readings.
+
+
 **[RR2 · Nine units](rr2/README.md)** finds a sharp three-pair
 threshold at opposite signs. Two plane sums characterize cubic
 interpolation and two indicators still require quartics.

@@ -340,8 +340,10 @@ leave C14.70 open.
 [review](chapter19/review/README.md) supplies explicit indicators and
 lower bounds. [RR2](chapter19/rr2/README.md) closes the nine-unit
 test from `dbd66211`. Keep the reachable image, word multiplicities and
-signs separate. [RR3](chapter19/ROADMAP.md#rr3--proposed-next-test)
-compares the plane span with the cubic defect at eleven units.
+signs separate. [RR3](chapter19/rr3/README.md) closes the eleven-unit census from
+`7c77d646`. Keep depth functions distinct from arbitrary readings.
+Start [RR4](chapter19/ROADMAP.md#rr4--proposed-next-test) by checking
+raw graph depths on silent thirteen-unit histories.
 
 ## Chapter 18
 
