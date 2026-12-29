@@ -1,0 +1,6 @@
+quartet: fixed, adaptive, leading triple zero 36 468 27
+order, total entries, adaptive cost, success mass 2 1 1 2/3
+order, total entries, adaptive cost, success mass 4 6 4 52/81
+order, total entries, adaptive cost, success mass 6 15 9 12584/19683
+order, total entries, adaptive cost, success mass 8 28 16 27508624/43046721
+four-tail pullbacks 504
