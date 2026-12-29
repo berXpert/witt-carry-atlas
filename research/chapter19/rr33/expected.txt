@@ -1,0 +1,7 @@
+36 32 relations {2: 105, 4: 5} classes 1 each 252
+36 38 relations {2: 69, 4: 4} classes 1 each 126
+45-control 68 relations {2: 121, 4: 7} classes 1 each 756
+45-control 74 relations {2: 79, 4: 6} classes 1 each 378
+45 64 relations {2: 247, 3: 1, 4: 7} classes 54 each 6
+45 66 relations {2: 247, 4: 7} classes 108 each 3
+45 70 relations {2: 248, 4: 6} classes 324 each 1
