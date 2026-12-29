@@ -796,6 +796,16 @@ shows the strict refinements with witnesses.
    with 4,872 direct checks. The width-three coordinate can depend
    quadratically on the preceding trit.
 
+## Orbit recovery after D13
+
+[Fixed and adaptive recovery](recovery/README.md) compares fault models
+on the 1,024 normalized classes. The D12 and D13 payloads both reach
+8 outputs for one erasure and 10 for one substitution or two erasures.
+Feedback lowers the latter to 9 with two-term questions. The next
+questions are whether 9 suffice for one substitution without a trusted
+orientation and whether 8 fixed outputs suffice with a known suffix.
+These are separate from the direct linear measurement question below.
+
 ## D14 candidates
 
 [S2 assignments and acceptance tests](../synthesis/s2/assignments.md#d14--can-five-new-common-readings-predict-every-child)

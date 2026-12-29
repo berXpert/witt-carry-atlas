@@ -82,6 +82,11 @@ directly. Seven is the information lower bound since $3^6<1024$.
 Existence of seven linear readings remains open. These linear forms
 act on a normalized vector, and need not be linear on raw jets.
 
+**Follow-up.** [D12](../review12/README.md) reached seven and
+[D13](../review13/README.md) removed the separate sign read by lookup.
+[Orbit recovery](../recovery/README.md) compares protection of the
+eight trits above with protection after choosing new linear forms.
+
 ## Replay and scope
 
 Run `bash replay.sh` with C++17, GMP, pkg-config, Python 3 and NumPy,

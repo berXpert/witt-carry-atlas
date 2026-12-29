@@ -17,6 +17,14 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Fixed and adaptive orbit recovery
+
+[One wrong answer](duality/recovery/README.md) needs ten fixed trits.
+Nine adaptive answers suffice if each question can combine two slots.
+Adaptive single-coordinate queries still need ten. These are exact
+minima on the 1,024 oriented D11 states, with fresh answer faults.
+[Replay and scope](duality/recovery/README.md#replay)
+
 ## Cycle 47 · When does a second reading help?
 
 [Next assignments](ROADMAP.md#resume-here--cycle-48) · [Checks](../../CHECKS.md#cycle-47)
