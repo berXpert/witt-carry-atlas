@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR13](chapter19/rr13/README.md) proves joint support 37 for three
+  independent quotient tests. Every optimum uses [23 residual and 14 grid
+  points](chapter19/rr13/bounds/README.md) and has cubic evaluation rank 34.
+- 🟣 [Review](chapter19/rr13/review/README.md) checks all thirteen
+  combinations of the exhibited basis and 70,928 moments.
+- ✅ [Lean](chapter19/rr13/formal/README.md) proves the incidence identity
+  and the 37-site bound assuming the RR12 minima.
+
 - 🟢 [RR12](chapter19/rr12/README.md) gives exact support minima for
   all thirteen directions. Nonzero A and C together require 19 residual
   and 11 grid sites. The [bounds](chapter19/rr12/bounds/README.md)

@@ -38,6 +38,8 @@ for arbitrary readings on this image.
 15, 20 and 24 for the last three rows. All three bounds are attained.
 [RR12](research/chapter19/rr12/README.md) determines the exact cost of
 all 13 projective directions. Six combinations require 30 points each.
+[RR13](research/chapter19/rr13/README.md) proves that three independent
+quotient tests together need exactly 37 observations, 23 residual and 14 grid.
 
 
 

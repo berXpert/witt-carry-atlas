@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR13](../research/chapter19/rr13/formal/README.md)** proves the
+incidence identity and the 37-site lower bound assuming the RR12 costs.
+The attaining construction and the separate bounds remain external.
+
 **[RR12](../research/chapter19/rr12/formal/README.md)** proves the translation
 law for the three residual pairings and the four grid moment equations.
 Image membership, the projection and minimum supports remain external.

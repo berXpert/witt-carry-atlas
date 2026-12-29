@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR13
+
+Run `bash research/chapter19/rr13/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This regenerates the [three tests](research/chapter19/rr13/rows.txt),
+compares all RR12 triples, audits the thirteen combinations, checks
+the grid allocations and cubic rank, and verifies the Lean bound.
+
 ### Chapter 19 RR12
 
 Run `bash research/chapter19/rr12/replay.sh` with Python 3.10+ and the

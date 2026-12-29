@@ -1,5 +1,31 @@
 # Chapter 19 roadmap
 
+## RR13 · Closed
+
+[Joint support](rr13/README.md) from `a433a1ef` ·
+[Forecast](rr13/forecast.md) `99c3a2b` · [Three witnesses](rr13/rows.txt)
+`9af2e55` · [Separate bounds](rr13/bounds/README.md) `2e28550` ·
+[Independent review](rr13/review/README.md) `3ebe804` ·
+[Lean](rr13/formal/README.md) `f089adc` · [Replay](../../CHECKS.md#chapter-19-rr13)
+
+Every optimal triple uses 23 residual and 14 grid sites. All six
+incidences above the sum of RR12 minima occur on the grid.
+The exhibited basis attains ten of thirteen individual minima.
+
+## RR14 · Proposed next test
+
+Which of the 31 grid allocations surviving the RR13 line count
+can occur on an optimal union? Start from fetched main and record
+a forecast and budget before testing.
+
+1. Label allocations by the fixed RR11 coordinates. Recover the
+   projective weight multiplicities from the line sums.
+2. Use block masses and moment constraints to rule out candidates.
+   Seek 37-site witnesses for the rest, allowing different unions
+   from the one in the RR12 list.
+3. Check each witness against all cubics and distinguish excluded,
+   realized and unresolved allocations. Formalize a line count in Lean.
+
 ## RR12 · Closed
 
 [Minimum supports](rr12/README.md) from `4418171b` ·
@@ -11,7 +37,7 @@
 One direction costs 15, three cost 20, three cost 24 and six cost 30.
 The forecast underestimated every combination with A and C nonzero.
 
-## RR13 · Proposed next test
+## RR13 · Original assignment
 
 How many distinct observations suffice to support tests spanning
 the three-dimensional quotient by plane and twelve-point tests?

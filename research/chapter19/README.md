@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR13 · Three independent tests on 37 observations](rr13/README.md)**
+proves the sharp joint support and the forced split into 23 residual
+and 14 grid points. The [basis](rr13/rows.txt) attains all three
+coordinate minima using 22 fewer sites than separate counts suggest.
+
 **[RR12 · Minimum support in all thirteen directions](rr12/README.md)**
 finds one direction costing 15, three costing 20, three costing 24
 and six costing 30. The extra six points are necessary exactly when
