@@ -1,5 +1,12 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR26](rr26/README.md).** At 51 the entire compatibility
+quotient survives on 192 of 720 observations. Twelve are indispensable.
+A linear equation explains why separately sufficient choices in two
+charts can fail together once the other charts shrink. This measures
+the redundancy of the defect at one cutoff. Predicting that defect
+from the carry equations across arbitrary cutoffs remains open.
+
 **Update after [RR25](rr25/README.md).** The repeated correction
 fails. At 51 the defect gains t + t². At 54 it multiplies by
 1 + t + t² exactly. The proof bounds the new compatibility cost

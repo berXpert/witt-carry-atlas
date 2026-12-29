@@ -384,8 +384,10 @@ from `18630e9e` verifies the law at 39, 42 and 45. The cubic cost
 rises to 29 at 45, with the same product correction as at 36.
 [RR25](chapter19/rr25/README.md) from `8d26ee91` finds new costs
 in degrees one and two at 51. The correction vanishes at 54.
-[RR26](chapter19/ROADMAP.md#rr26--proposed-next-test) asks when a
-subset of residual observations determines the entire defect.
+[RR26](chapter19/rr26/README.md) from `dc7583bd` proves a sharp
+minimum of 192 sites at 51 and finds 3,888 minimizing sets.
+[RR27](chapter19/ROADMAP.md#rr27--proposed-next-test) asks whether
+576 sites are necessary at 54.
 
 ## Chapter 18
 

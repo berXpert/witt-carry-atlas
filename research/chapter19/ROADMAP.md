@@ -1,5 +1,27 @@
 # Chapter 19 roadmap
 
+## RR26 · Closed
+
+[Minimum at 51](rr26/README.md) from `dc7583bd` ·
+[Plan](rr26/plan.md) `ddc1c7e` · [Witness](rr26/witness.txt) `b8150c9` ·
+[Bounds](rr26/bounds/README.md) `66f9300` ·
+[Independent review](rr26/review/README.md) `ce22715` ·
+[Classification](rr26/classify.py) `9dcef55` ·
+[Lean](rr26/formal/README.md) `67bd4c8` · [Replay](../../CHECKS.md#chapter-19-rr26)
+
+The minimum is 192 of 720 sites, or 396 if restricted to whole charts.
+Exactly 2,916 of the 3,888 minima lie inside the RR25 certificate.
+The broader comparisons in the original proposal remain open.
+
+## RR27 · Proposed next test
+
+Determine the minimum at offset 54. Lift the 192-site witness along
+the three grid-direction values and verify the resulting 576 sites.
+Test whether partial fibers or other directions can improve this
+bound. Separate a bound for unrestricted subsets from one for unions
+of complete lines. Keep the cross-cutoff comparison at 36 and 45
+and a frozen forecast for the next extension on the longer agenda.
+
 ## RR25 · Closed
 
 [The correction vanishes at 54](rr25/README.md) from `8d26ee91` ·
@@ -13,7 +35,7 @@ At 48 the cost stays fixed. At 51 the new linear and quadratic
 classes change the starting polynomial. At 54 the product correction
 is zero, already contradicting the old correction in degree two.
 
-## RR26 · Proposed next test
+## RR26 · Original proposal
 
 When do residual parents carrying the grid direction determine
 the entire compatibility quotient?

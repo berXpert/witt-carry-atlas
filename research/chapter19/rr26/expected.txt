@@ -1,0 +1,12 @@
+preserving whole charts OEM 396
+preserving whole charts OEMT 720
+forced xw 1 survivors 1944
+forced xw 2 survivors 1944
+first loss (0 means success) [(0, 3888), (1, 7776)]
+candidates 11664 distinct optima 3888
+O frequency and sites [(2040, 324)]
+E frequency and sites [(1296, 24)]
+M frequency and sites [(0, 12), (324, 24), (3888, 12)]
+T frequency and sites [(0, 324)]
+optima inside the RR25 certificate 2916
+all 36 degree-one relations verified

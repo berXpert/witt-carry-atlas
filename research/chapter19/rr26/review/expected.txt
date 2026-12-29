@@ -1,0 +1,12 @@
+sites, local ranks C K, representatives, distinct supports 24 18 17 729 727
+support sizes [(8, 3), (10, 12), (12, 36), (13, 24), (14, 108), (15, 96), (16, 171), (17, 96), (18, 108), (19, 24), (20, 36), (22, 12), (24, 1)]
+sites, local ranks C K, representatives, distinct supports 48 45 44 27 24
+support sizes [(12, 1), (18, 2), (32, 18), (36, 1), (42, 2)]
+M size, candidates, survivors 12 1 0
+M size, candidates, survivors 13 36 0
+M size, candidates, survivors 14 630 12
+joint E8, M14 choices with both large charts retained 36
+witness partition [('E', 8), ('M', 14), ('O', 170)]
+witness residual ranks 1 12 38 73 111 146 172 186 191 192 192
+witness grid-vanishing ranks 0 4 19 44 75 111 146 172 186 191 192
+common compatibility costs 1 8 19 29 36 35 26 14 5 1 0

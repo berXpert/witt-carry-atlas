@@ -1,5 +1,9 @@
 # Verification status
 
+[RR26](../research/chapter19/rr26/formal/README.md) proves the
+restriction criterion and support obstructions. The sharp 192-site
+bound and classification are external finite checks.
+
 **[RR25](../research/chapter19/rr25/formal/README.md)** proves the
 five-point argument and conditional degree-one quotient splitting
 at 51. The chart hypotheses, higher degrees and product at 54 remain

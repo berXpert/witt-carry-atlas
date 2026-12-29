@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR26](chapter19/rr26/README.md)** 🟢 🟣 At offset 51 with G fixed,
+the minimum preserving all defect dimensions is 192. Exactly 3,888
+sets attain it. ✅ [Lean](chapter19/rr26/formal/README.md) establishes
+the abstract restriction and support results. The counts use finite
+ternary elimination.
+
 - 🟢 [RR25](chapter19/rr25/README.md) refutes the repeated correction.
   The defect grows by t + t² at 51 and the product is exact at 54.
 - 🟣 [Independent audit](chapter19/rr25/review/README.md) confirms the
