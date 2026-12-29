@@ -1,0 +1,17 @@
+trials 2204496 sites 78864 fiber loss 2125632
+fiber size and frequency [(4, 78732), (4374, 72), (13122, 24), (26244, 24), (52488, 12)]
+joint conflicts 0
+RR8 multiplicities x3 matched, lift histogram [(1, 132), (3, 26244)]
+grid 78732 residual 132
+grid RR8 parents 26244 shapes [(((0, 0), (1, 2), (2, 1)), 26244)]
+grid child multiplicities [((4, 4, 4), 26244)]
+residual RR8 parents 132 shapes [(((0, 0),), 132)]
+residual child multiplicities [((4374,), 72), ((13122,), 24), ((26244,), 24), ((52488,), 12)]
+d H_G H_R H_X defect
+0 1 1 1 1
+1 12 11 18 5
+2 76 39 106 9
+3 331 79 402 8
+4 1102 112 1210 4
+5 2968 128 3095 1
+6 6700 132 6832 0

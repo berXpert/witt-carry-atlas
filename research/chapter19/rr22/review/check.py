@@ -1,7 +1,6 @@
 """RR22. Regenerate the longer jets and evaluate on a certified Newton set."""
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from math import comb
 from pathlib import Path
 from runpy import run_path
 from subprocess import check_output
@@ -32,8 +31,10 @@ def action(k, c):
     out = []
     for i, (o, j) in enumerate(POS):
         # Use the unreduced binomial coefficient on the original exponent.
+        binomial = 1
         for r in range(1, (30-j)//k+1):
-            a = comb(o+j, r) * pow(c, r, 3) % 3
+            binomial = binomial*(o+j+1-r)//r
+            a = binomial * pow(c, r, 3) % 3
             if a:
                 out.append((i, POS.index((o, j+r*k)), a))
     return out
