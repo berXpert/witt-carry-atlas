@@ -22,6 +22,9 @@ all 13 projective directions. Six combinations require 30 points each.
 quotient tests together need exactly 37 observations, 23 residual and 14 grid.
 [RR14](research/chapter19/rr14/README.md) proves exactly three of the
 31 grid allocations occur. Every optimum attains ten individual minima.
+[RR15](research/chapter19/rr15/README.md) proves the two triples and
+four pairs lie on parallel grid lines. Only $U_{27}$ and $V_{27}$
+change, by opposite amounts, in every optimum.
 
 
 

@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR15](../research/chapter19/rr15/formal/README.md)** proves five
+conditional vector lemmas for collinearity, parallelism and the fixed
+direction. The arithmetic hypotheses and image checks remain external.
+
 **[RR14](../research/chapter19/rr14/formal/README.md)** proves projective
 line counts and inversion for column multiplicities. The arithmetic
 classification and witnesses remain external.

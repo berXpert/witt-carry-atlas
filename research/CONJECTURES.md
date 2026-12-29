@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR15](chapter19/rr15/README.md) proves the two grid triples and
+  four pairs are [parallel](chapter19/rr15/geometry/README.md) with
+  direction $e_{U_{27}}-e_{V_{27}}$ in every optimum. A quadratic
+  identity fixes this direction across unions.
+- 🟣 [Review](chapter19/rr15/review/README.md) derives rank seven for
+  the selector equations and audits all three RR14 examples.
+- ✅ [Lean](chapter19/rr15/formal/README.md) proves conditional vector
+  identities for triple separation, line formation and slope equality.
+
 - 🟢 [RR14](chapter19/rr14/README.md) proves exactly three allocations
   occur. The [grid proof](chapter19/rr14/grid/README.md) forces two
   triples and four pairs, ruling out the other 28 by column counts.

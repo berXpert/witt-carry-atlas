@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR15
+
+Run `bash research/chapter19/rr15/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This checks the [quadratic identity](research/chapter19/rr15/README.md)
+on all 26,376 observations, verifies grid closure, audits the three
+RR14 examples and checks five Lean lemmas. RR14 supplies the cell theorem.
+
 ### Chapter 19 RR14
 
 Run `bash research/chapter19/rr14/replay.sh` with Python 3.10+ and the
