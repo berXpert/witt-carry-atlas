@@ -1,0 +1,11 @@
+33 actual [(12, 11), (27, 26), (2, 1), (13, 10), (33, 30), (50, 49)]
+36 actual [(12, 11), (27, 26), (2, 1), (13, 10), (33, 30), (50, 49)]
+42 actual [(12, 11), (27, 26), (2, 1), (13, 10), (33, 30), (50, 49)]
+45 control [(12, 11), (27, 26), (2, 1), (13, 10), (33, 30), (50, 49)]
+normalized dual representatives 531441 supports through 7 [(4, 6), (6, 24), (7, 24)]
+normalized dual representatives 19683 supports through 9 [(6, 1)]
+size 13 exclusions 118776
+45 actual [(16, 15), (30, 29), (2, 1), (15, 12), (37, 34), (53, 52)]
+normalized dual representatives 6561 supports through 8 [(8, 9)]
+normalized dual representatives 729 supports through 6 [(6, 1)]
+45 actual minimum E8 M6 choices 3

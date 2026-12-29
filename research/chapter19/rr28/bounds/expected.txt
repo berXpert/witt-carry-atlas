@@ -1,0 +1,15 @@
+33 extra half xw 1 ranks in degrees 2,3,4 [(3, 2), (9, 7), (14, 13)]
+33 extra half xw 2 ranks in degrees 2,3,4 [(3, 2), (9, 7), (14, 13)]
+33 O top degree 5 forced half 18 minimum with rest granted 24
+36 extra half xw 1 ranks in degrees 2,3,4 [(4, 3), (14, 12), (27, 26)]
+36 extra half xw 2 ranks in degrees 2,3,4 [(4, 3), (14, 12), (27, 26)]
+36 O top degree 7 forced half 54 minimum with rest granted 60
+42 extra half xw 1 ranks in degrees 2,3,4 [(4, 3), (14, 12), (27, 26)]
+42 extra half xw 2 ranks in degrees 2,3,4 [(4, 3), (14, 12), (27, 26)]
+42 O top degree 7 forced half 54 minimum with rest granted 60
+45 extra half xw 1 ranks in degrees 2,3,4 [(5, 3), (20, 17), (46, 45)]
+45 extra half xw 2 ranks in degrees 2,3,4 [(5, 3), (20, 17), (46, 45)]
+45 O top degree 9 forced half 162 minimum with rest granted 170
+45 control extra half xw 1 ranks in degrees 2,3,4 [(5, 4), (20, 18), (46, 45)]
+45 control extra half xw 2 ranks in degrees 2,3,4 [(5, 4), (20, 18), (46, 45)]
+45 control O top degree 9 forced half 162 minimum with rest granted 168

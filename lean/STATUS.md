@@ -1,5 +1,9 @@
 # Verification status
 
+[RR28](../research/chapter19/rr28/formal/README.md) proves the
+supported restriction criterion and combines bounds on disjoint
+charts. The concrete bounds, witnesses and tripling tests are external.
+
 [RR27](../research/chapter19/rr27/formal/README.md) proves the
 slice implication and the conditional 576-site bound. The carry
 model, RR26 numerical bound, witness and classification are external.

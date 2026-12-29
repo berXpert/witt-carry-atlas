@@ -56,6 +56,9 @@ from 36 and 45 disappears.
 residual observations suffice at 51 and classifies all 3,888 minima.
 [RR27](research/chapter19/rr27/README.md) proves that the minimum
 triples to 576 at 54. All 26,244 minima consist of complete lines.
+[RR28](research/chapter19/rr28/README.md) finds minima 38, 74, 74
+and 184 at 33, 36, 42 and 45. Equal defect corrections give different
+shortfalls from tripling.
 
 
 

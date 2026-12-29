@@ -1,0 +1,35 @@
+33 sites 132 blocks 18 6 8 6 0 witness 38
+witness C 1 8 21 32 37 38 38 38 38 38 38
+witness K 0 3 12 24 33 37 38 38 38 38 38
+common defect 1 5 9 8 4 1 0 0 0 0 0
+36 sites 276 blocks 54 6 8 6 0 witness 74
+witness C 1 9 26 45 60 69 73 74 74 74 74
+witness K 0 3 13 29 46 60 69 73 74 74 74
+common defect 1 6 13 16 14 9 4 1 0 0 0
+42 sites 276 blocks 54 6 8 6 0 witness 74
+witness C 1 9 26 45 60 69 73 74 74 74 74
+witness K 0 3 13 29 46 60 69 73 74 74 74
+common defect 1 6 13 16 14 9 4 1 0 0 0
+45 sites 708 blocks 162 6 8 6 2 witness 184
+witness C 1 10 33 66 103 138 164 178 183 184 184
+witness K 0 3 15 37 67 103 138 164 178 183 184
+common defect 1 7 18 29 36 35 26 14 5 1 0
+without pair, restored 0 loss 0 0 1 1 0 0 0 0 0 0 0
+without pair, restored 1 loss 0 0 0 1 0 0 0 0 0 0 0
+without pair, restored 1 loss 0 0 0 1 0 0 0 0 0 0 0
+45-control sites 708 blocks 162 6 8 6 0 witness 182
+witness C 1 10 32 64 101 136 162 176 181 182 182
+witness K 0 3 14 35 65 101 136 162 176 181 182
+common defect 1 7 18 29 36 35 26 14 5 1 0
+33 to 36 triple 114 observed 74 shortfall 40
+42 to 45 triple 222 observed 184 shortfall 38
+42 to control triple 222 observed 182 shortfall 40
+36 slice 0 parents 38 defect 1 5 9 8 4 1 0 0 0 0 0
+36 slice 1 parents 18 defect 1 3 5 5 3 1 0 0 0 0 0
+36 slice 2 parents 18 defect 1 3 5 5 3 1 0 0 0 0 0
+45 slice 0 parents 70 defect 1 6 12 15 14 9 4 1 0 0 0
+45 slice 1 parents 57 defect 1 5 9 13 13 9 4 1 0 0 0
+45 slice 2 parents 57 defect 1 5 9 13 13 9 4 1 0 0 0
+45-control slice 0 parents 74 defect 1 6 13 16 14 9 4 1 0 0 0
+45-control slice 1 parents 54 defect 1 4 9 13 13 9 4 1 0 0 0
+45-control slice 2 parents 54 defect 1 4 9 13 13 9 4 1 0 0 0
