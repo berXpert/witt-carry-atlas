@@ -1,0 +1,6 @@
+nonzero directions 26
+trees 65535
+shift checks 162 direct full products 2
+baselines 583 largest 38 counts 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 1 1
+four brackets 26
+positive changes 243
