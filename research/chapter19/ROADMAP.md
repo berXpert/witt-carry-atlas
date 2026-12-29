@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR34 · Closed
+
+[The slope criterion](rr34/README.md) from `72eb0503` ·
+[Plan](rr34/plan.md) `692d2fc` ·
+[Carry charts](rr34/review/README.md) `ea2b403` ·
+[Quadratic propagation](rr34/bounds/README.md) `2123a38` ·
+[Dual](rr34/check.py) `e2eb55b` ·
+[Lean](rr34/formal/README.md) `9132c41` · [Replay](../../CHECKS.md#chapter-19-rr34)
+
+At actual 45, $A+C=0$ predicts one new cubic and otherwise none.
+The dual detects it on all 324 minima at 64. Propagation settles
+66 and 70. The separate control check covers 1,134 minima.
+
+## RR35 · Proposed next test
+
+Determine how many of the 54, 108 and 324 fixed-ring classes at
+actual 45 remain distinct under invertible linear changes of child
+variables fixing Z. Try normalizing J, K, B and the small layout
+directly in the carry charts. Require explicit intertwining maps
+for identifications and invariants for separations.
+
 ## RR33 · Closed
 
 [Minimal relations](rr33/README.md) from `40e9188a` ·
@@ -12,14 +33,6 @@
 Across all 2,484 minima, the 64-parent profile alone needs a cubic.
 At actual 45 the 64, 66 and 70 profiles have 54, 108 and 324
 fixed-coordinate classes respectively.
-
-## RR34 · Proposed next test
-
-Derive from the Witt carry equations why the extra pair at C=0
-makes the cubic follow from quadratic relations at 66, while the
-pair at C=-A leaves one independent cubic at 64. Seek a direct
-certificate on the optional sites. Test it against the 70-parent
-profile and the zero-shift control before extending the cutoff.
 
 ## RR32 · Closed
 

@@ -1,5 +1,9 @@
 # Verification status
 
+[RR34](../research/chapter19/rr34/formal/README.md) proves conditional
+dual detection and quadratic propagation. The actual carry identities
+and evaluation of the functional remain external.
+
 [RR33](../research/chapter19/rr33/formal/README.md) proves a quotient
 bijection for a commuting square, including independence of lifts.
 Minimal presentation counts and isomorphism tests remain external.

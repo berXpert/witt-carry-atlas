@@ -69,6 +69,8 @@ vanish separately but survive jointly on 1,980 of 2,484 minima.
 cokernel series and gives explicit local readings outside the image.
 [RR33](research/chapter19/rr33/README.md) finds one additional minimal
 cubic relation at 64 parents that distinguishes the two equal series.
+[RR34](research/chapter19/rr34/README.md) derives the cubic from the
+two slopes on the optional opposite sites.
 
 
 

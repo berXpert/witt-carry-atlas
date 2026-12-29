@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR34](rr34/README.md).** The carry charts and minimum
+incidences now predict the extra cubic at 64 parents. Opposite slopes
+have the same square, removing the difference that otherwise propagates
+a quadratic relation. The resulting local criterion concerns the
+presentation of the cokernel. A general defect formula is still open.
+
 **Update after [RR33](rr33/README.md).** Multiplication detects a
 difference that the Hilbert series misses. The 64-parent modules need
 one additional cubic relation. The 66-parent modules need none. This
