@@ -27,6 +27,9 @@ from the full A series up to substitution and have opposite leading trits.
 [RR8](research/chapter19/rr8/README.md) finds the minimum degrees for
 all 26,376 joint observations. The leading trit requires a quartic
 across signs, a cubic at equal signs and a quadratic at opposite signs.
+[RR9](research/chapter19/rr9/README.md) derives a dimension formula in
+every degree. The 132 points outside the four affine spaces contribute
+their full dimension at degree six. The full image saturates at 18.
 
 
 

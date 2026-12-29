@@ -351,9 +351,11 @@ closes intrinsic recovery on all 56 from `7c548494`. Keep the odd head
 in its graded line. [RR7](chapter19/rr7/README.md)
 from `e02749d1` settles A-only depth and all-order sign loss.
 [RR8](chapter19/rr8/README.md) from `ecfaf931` closes the joint degree
-test. Use the [full table](chapter19/rr8/image/rows.txt) for
-[RR9](chapter19/ROADMAP.md#rr9--proposed-next-test). The 348-point
-RR6 sample omits 26,028 observations, all at depth 32808.
+test. [RR9](chapter19/rr9/README.md) from `7ffdc2cd` gives the rank in every
+degree on that [full table](chapter19/rr8/image/rows.txt). Start
+[RR10](chapter19/ROADMAP.md#rr10--proposed-next-test) with the ten
+blocks in [the plane calculation](chapter19/rr9/planes.md). Preserve
+the distinction between all functions and the six RR8 targets.
 
 ## Chapter 18
 

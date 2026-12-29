@@ -18,8 +18,10 @@ all 32,768 fifteen-unit words. [RR6](chapter19/rr6/README.md)
 recovers all 56 silent heads in an unknown parameter. [RR7](chapter19/rr7/README.md)
 separates depth from leading coefficient even at infinite A precision.
 [RR8](chapter19/rr8/README.md) gives the sharp degrees after substitution
-on all 26,376 joint observations. [RR9](chapter19/ROADMAP.md#rr9--proposed-next-test)
-asks for the full dimension formula using the four large affine spaces.
+on all 26,376 joint observations. [RR9](chapter19/rr9/README.md)
+derives the full dimension formula with a correction supported in
+degrees one through six of the graded series. [RR10](chapter19/ROADMAP.md#rr10--proposed-next-test)
+asks for explicit tests completing the plane sums.
 
 ## Chapter 18
 

@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR9.1 · 🟢 [Full dimension series](chapter19/rr9/README.md) has grid term $(1+t)^2(1+t+t^2)^8$ and additional increments 6, 24, 41, 37, 19, 5 at degrees 1–6. The complete image saturates at 18.
+- C19.RR9.2 · 🟣 [Newton sampling](chapter19/rr9/review/README.md) independently verifies the ranks. Either supplied sign gives the same dimension as both from degree five onward.
+- C19.RR9.3 · 🟢 [Plane span](chapter19/rr9/planes.md) on arbitrary readings has rank 25,634 and misses 415 cubic constraints.
+- C19.RR9.4 · ✅ [Lean](chapter19/rr9/formal/README.md) proves complementary counts, weighted monomial vanishing and the pooled identity under the stated rank hypotheses.
+
 - C19.RR8.1 · 🔵 [Complete image](chapter19/rr8/image/README.md) has 26,376 points from 734,832 trials. Four affine spaces of dimension eight account for depth 32808.
 - C19.RR8.2 · 🟢 [Exact degrees](chapter19/rr8/degrees/README.md) of both deepest indicators and the observed leading trit are three at fixed equal signs, two at fixed opposite signs and four across signs.
 - C19.RR8.3 · 🟢 [Restricted cubic dual](chapter19/rr8/planes.md) has rank two on the six pooled targets. All contained plane sums vanish there.

@@ -10,6 +10,18 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR9
+
+Use Python 3.10+ and the pinned Lean toolchain. The [replay](research/chapter19/rr9/replay.sh)
+uses the tracked RR8 observations, checks the residual rank and independent
+Newton calculation, compares dimension tables, verifies the plane counts
+and runs the standalone Lean module. To regenerate the observations use
+the RR8 replay below.
+
+~~~sh
+bash research/chapter19/rr9/replay.sh
+~~~
+
 ### Chapter 19 RR8
 
 Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.

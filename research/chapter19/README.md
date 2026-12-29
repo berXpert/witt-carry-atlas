@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR9 · The dimension formula](rr9/README.md)** separates the product
+of two binary and eight ternary coordinates from 132 residual points.
+The resulting complementary-degree identity covers every degree.
+Plane sums account for 25,634 of the 26,049 cubic constraints.
+
 **[RR8 · Minimum degrees for intrinsic recovery](rr8/README.md)**
 checks 26,376 joint observations. The leading trit and both deepest
 indicators have sharp degree four across signs. Two signed sums

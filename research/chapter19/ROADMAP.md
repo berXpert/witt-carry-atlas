@@ -1,5 +1,35 @@
 # Chapter 19 roadmap
 
+## RR9 · Closed
+
+[Dimension formula](rr9/README.md) from `7ffdc2cd` · [Forecast](rr9/forecast.md)
+`4ad1764` · [Residual ideal](rr9/residual/README.md) `957bcdc2` ·
+[Newton review](rr9/review/README.md) `44107f73` · [Planes](rr9/planes.md)
+`eb9af9a` · [Lean](rr9/formal/README.md) `5577b13c` ·
+[Replay](../../CHECKS.md#chapter-19-rr9)
+
+The four large spaces form a product with two binary and eight ternary
+coordinates. The 132 residual points contribute their full dimension
+by degree six. The entire image saturates at 18. All contained plane
+sums together miss 415 independent cubic constraints.
+
+## RR10 · Proposed next test
+
+Can one write down the missing cubic tests explicitly? Start from
+fetched integrated main and freeze a support forecast and rank budget
+before the search.
+
+1. Use the ten RR9 blocks. Seek ten independent additional tests
+   within the small blocks, then 224 combining blocks within sectors
+   and 181 combining sectors. Work modulo plane sums throughout.
+2. Use interpolation samples on the four large spaces to compress
+   the comparison. Verify membership, annihilation and independence
+   of every test. Record support sizes and seek small geometric
+   representatives for the two RR8 target obstructions.
+3. Compare the resulting tests with the weighted grid dual and
+   residual extension in RR9. Select a short identity for Lean.
+   Distinguish spanning from minimal support.
+
 ## RR8 · Closed
 
 [Minimum degrees](rr8/README.md) from `ecfaf931` · [Forecast](rr8/forecast.md)
@@ -13,7 +43,7 @@ and the observed trit require quartics across signs. The sharp degrees
 drop to three or two when the signs are fixed. Plane sums miss both
 independent cubic obstructions on the pooled target space.
 
-## RR9 · Proposed next test
+## RR9 · Original assignment
 
 Can the geometry of the RR8 image predict the dimension of polynomial
 readings in every degree? Start from fetched integrated main and
