@@ -1,5 +1,36 @@
 # Chapter 19 roadmap
 
+## RR10 · Closed
+
+[Completing the plane tests](rr10/README.md) from `bcc2a0f4` ·
+[Forecast](rr10/forecast.md) `f1bd212f` · [Local tests](rr10/local/README.md)
+`ebd3462a` · [All 415 rows](rr10/rows.txt) `e41aecd1` ·
+[Review](rr10/review/README.md) `72eb3ba2` · [Lean](rr10/formal/README.md)
+`8ef4108a` · [Replay](../../CHECKS.md#chapter-19-rr10)
+
+The missing constraints split into 10 within small blocks, 224 between
+blocks within sectors and 181 across sectors. All 415 tests use at
+most 24 points. Among them 215 attain the sharp lower bound of twelve,
+including two that together detect both RR8 target obstructions.
+
+## RR11 · Proposed next test
+
+What is the rank of all twelve-point cubic tests modulo contained
+plane sums? Start from fetched integrated main and freeze a rank
+forecast and search budget before the calculation.
+
+1. Use the shared-line theorem to classify candidate plane pairs.
+   Work in the 415-dimensional quotient and exploit the four large
+   spaces without listing all their planes. Separate candidates wholly
+   on the grid, wholly residual and meeting both.
+2. Give an independent upper bound or a separating reading if these
+   tests fail to span. Compare the result with the 215 shortest rows
+   of RR10 and record the two target pairings separately.
+3. Improve the largest support in a complete basis if possible.
+   Distinguish witnessed support, minimum support in one class and
+   the minimum achievable maximum over bases. Choose a small
+   geometric identity for Lean.
+
 ## RR9 · Closed
 
 [Dimension formula](rr9/README.md) from `7ffdc2cd` · [Forecast](rr9/forecast.md)
@@ -13,7 +44,7 @@ coordinates. The 132 residual points contribute their full dimension
 by degree six. The entire image saturates at 18. All contained plane
 sums together miss 415 independent cubic constraints.
 
-## RR10 · Proposed next test
+## RR10 · Original assignment
 
 Can one write down the missing cubic tests explicitly? Start from
 fetched integrated main and freeze a support forecast and rank budget

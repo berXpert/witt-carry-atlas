@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR10 · Completing the plane tests](rr10/README.md)** gives 415
+independent additional tests. Together with the contained planes they
+decide cubic readability on every RR8 observation. The shortest tests
+use twelve points and arise from two planes sharing a line.
+
 **[RR9 · The dimension formula](rr9/README.md)** separates the product
 of two binary and eight ternary coordinates from 132 residual points.
 The resulting complementary-degree identity covers every degree.

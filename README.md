@@ -30,6 +30,9 @@ across signs, a cubic at equal signs and a quadratic at opposite signs.
 [RR9](research/chapter19/rr9/README.md) derives a dimension formula in
 every degree. The 132 points outside the four affine spaces contribute
 their full dimension at degree six. The full image saturates at 18.
+[RR10](research/chapter19/rr10/README.md) supplies the 415 missing
+cubic constraints and a [checker](research/chapter19/rr10/test_reading.py)
+for arbitrary readings on this image.
 
 
 

@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR10](../research/chapter19/rr10/formal/README.md)** verifies the
+tensor tests on cubics, their surviving fourth moments and the index
+count of 372 grid tests. Jet membership and completeness of the
+415 rows modulo plane sums are separate finite checks.
+
 **[RR9](../research/chapter19/rr9/formal/README.md)** verifies complementary
 counts and weighted moments for mixed binary and ternary coordinates.
 The pooled dimension identity assumes the rank decomposition and

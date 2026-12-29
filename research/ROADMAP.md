@@ -20,8 +20,9 @@ separates depth from leading coefficient even at infinite A precision.
 [RR8](chapter19/rr8/README.md) gives the sharp degrees after substitution
 on all 26,376 joint observations. [RR9](chapter19/rr9/README.md)
 derives the full dimension formula with a correction supported in
-degrees one through six of the graded series. [RR10](chapter19/ROADMAP.md#rr10--proposed-next-test)
-asks for explicit tests completing the plane sums.
+degrees one through six of the graded series. [RR10](chapter19/rr10/README.md)
+constructs all 415 missing cubic tests. [RR11](chapter19/ROADMAP.md#rr11--proposed-next-test)
+asks how many can be chosen with minimum support twelve.
 
 ## Chapter 18
 

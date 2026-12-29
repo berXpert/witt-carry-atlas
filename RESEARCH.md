@@ -12,6 +12,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 [RR7](research/chapter19/rr7/README.md) gives the exact A-only depth cutoff and explains why one sign from B can remain essential at every precision.
 [RR8](research/chapter19/rr8/README.md) gives exact degrees for five depth indicators and the leading trit. Two cubic constraints escape every contained plane.
 [RR9](research/chapter19/rr9/README.md) computes the full dimension series and the residual correction to complementary degrees. Plane sums miss 415 cubic constraints on arbitrary readings.
+[RR10](research/chapter19/rr10/README.md) constructs all 415 tests explicitly. Each uses 12 to 24 observations. Two 12-point tests detect both RR8 obstructions.
 
 
 
