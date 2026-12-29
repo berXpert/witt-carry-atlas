@@ -76,6 +76,14 @@ def project(states, m):
     for grid in (True, False):
         shapes = Counter(mask for q, mask in masks.items() if (q[-2]==3)==grid)
         decode = lambda mask: tuple(divmod(i,3) for i in range(9) if mask >> i & 1)
+        if m==18:
+            normalized = Counter()
+            for q,mask in masks.items():
+                if (q[-2]==3)==grid:
+                    v12 = q[m-1+9]
+                    shape = tuple(sorted(((u+v+v12)%3,v) for u,v in decode(mask)))
+                    normalized[shape] += 1
+            print('grid' if grid else 'residual', 'normalized lifts', sorted(normalized.items()))
         print('grid' if grid else 'residual', 'lifts',
               sorted((decode(mask), n) for mask,n in shapes.items()))
     for q,n in parents.items():
