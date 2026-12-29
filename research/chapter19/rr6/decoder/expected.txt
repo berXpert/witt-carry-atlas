@@ -1,0 +1,37 @@
+RR5 witness 212111212222122 32832 1 0 1 0
+RR5 witness 212112121111122 32856 2 0 2 1
+verified 56 parents and 54 substitutions each
+1 1 32805 2 4
+1 1 32808 1 4
+1 1 32814 1 2
+1 1 32832 1 4
+1 1 32832 2 2
+1 1 32856 2 2
+1 2 32805 2 2
+1 2 32832 1 2
+1 2 32832 2 4
+1 2 32856 1 2
+2 1 32805 1 2
+2 1 32832 1 2
+2 1 32832 2 4
+2 1 32856 1 2
+2 2 32805 1 4
+2 2 32808 1 4
+2 2 32814 1 2
+2 2 32832 1 4
+2 2 32832 2 2
+2 2 32856 2 2
+mixed 1 1
+21 sample jets, adaptive >= 3 fixed >= 3
+all with supplied signs 1 1
+147 sample jets, adaptive >= 4 fixed >= 5
+mixed 1 2
+27 sample jets, adaptive >= 3 fixed >= 3
+mixed 2 1
+27 sample jets, adaptive >= 3 fixed >= 3
+mixed 2 2
+21 sample jets, adaptive >= 3 fixed >= 3
+all with supplied signs 2 2
+147 sample jets, adaptive >= 4 fixed >= 5
+all without labels
+348 sample jets, adaptive >= 5 fixed >= 5
