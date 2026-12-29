@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR22
+
+Run `bash research/chapter19/rr22/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and pinned Lean. Check the raw carries,
+[forecast](research/chapter19/rr22/forecast.txt), full substitution census,
+Newton ranks through six, direct sum through saturation and
+[Lean quotient equivalence](research/chapter19/rr22/formal/README.md).
+
 ### Chapter 19 RR21
 
 Run `bash research/chapter19/rr21/replay.sh` from the root with Python

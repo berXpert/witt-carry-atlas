@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR22](rr22/README.md).** The prediction also passed
+beyond the original observation window. A grid extension containing
+the zero section preserves the compatibility quotient when the residual
+extends only by zero. The carry equations establish these hypotheses
+at offset 30. Their range of validity remains open.
+
 **Update after [RR21](rr21/README.md).** The proposed prediction test
 below passed for the shorter joint cutoff. The carry equations now
 give both compatibility polynomials without a transformed census.
