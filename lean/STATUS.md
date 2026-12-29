@@ -1,5 +1,10 @@
 # Verification status
 
+[RR29](../research/chapter19/rr29/formal/README.md) proves the
+surjection from a projected slice quotient onto the parent chart
+quotient and describes its kernel under horizontal lift hypotheses.
+The concrete profile and kernel enumeration is external.
+
 [RR28](../research/chapter19/rr28/formal/README.md) proves the
 supported restriction criterion and combines bounds on disjoint
 charts. The concrete bounds, witnesses and tripling tests are external.

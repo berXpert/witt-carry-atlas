@@ -390,8 +390,10 @@ minimum of 192 sites at 51 and finds 3,888 minimizing sets.
 at 54 is 576 and classifies 26,244 minima.
 [RR28](chapter19/rr28/README.md) from `c2b89475` proves minima
 38, 74, 74 and 184. The shortfalls from tripling are 40 and 38.
-[RR29](chapter19/ROADMAP.md#rr29--proposed-next-test) asks which
-slice profiles occur among all minimum sets at 36 and 45.
+[RR29](chapter19/rr29/README.md) from `0476aa40` classifies all
+seven profiles and finds different lost classes at equal dimensions.
+[RR30](chapter19/ROADMAP.md#rr30--proposed-next-test) asks which
+equations generate the slice kernels.
 
 ## Chapter 18
 

@@ -1,5 +1,28 @@
 # Chapter 19 roadmap
 
+## RR29 · Closed
+
+[All slice profiles](rr29/README.md) from `0476aa40` ·
+[Plan](rr29/plan.md) `4b4aa4e` ·
+[Opposite chart](rr29/bounds/README.md) `185072c` ·
+[Equal and mixed](rr29/review/README.md) `a54dff3` ·
+[Joint classification](rr29/classify.py) `a1c0413` ·
+[Lean](rr29/formal/README.md) `c59ff99` · [Replay](../../CHECKS.md#chapter-19-rr29)
+
+Two profiles occur at 36, three at 45 and two in the control.
+At actual 45 the extra pair splits across the nonzero slices in
+648 minima and lies at zero in 324. Three profiles conceal two
+different zero-slice kernels each.
+
+## RR30 · Proposed next test
+
+Determine minimal homogeneous generators of the parent-to-slice
+kernels in RR29, including both signs in the three split cases.
+Test whether the linear distinction generates all higher differences
+or whether independent quadratic or cubic equations are required.
+Compare the two transitions and the zero-shift control. Keep the
+forecast for a new cutoff separate from this existing census.
+
 ## RR28 · Closed
 
 [Different shortfalls from tripling](rr28/README.md) from `c2b89475` ·
@@ -13,7 +36,7 @@ The sharp minima at 33, 36, 42 and 45 are 38, 74, 74 and 184.
 The shortfall is 40 at 36 and 38 at 45. Removing the fixed shift
 at 45 restores the shortfall of 40 with the same defect series.
 
-## RR29 · Proposed next test
+## RR29 · Original proposal
 
 Classify the possible slice sizes and projected parent defects of
 minimum sets at 36 and 45, including the zero-shift control. Decide

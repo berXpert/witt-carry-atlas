@@ -79,6 +79,8 @@ triples to 576 at 54. All 26,244 minima consist of complete lines.
 [RR28](research/chapter19/rr28/README.md) finds minima 38, 74, 74
 and 184 at 33, 36, 42 and 45. Equal defect corrections give different
 shortfalls from tripling.
+[RR29](research/chapter19/rr29/README.md) classifies seven slice
+profiles across 2,484 minimum sets, including the zero-shift control.
 
 
 

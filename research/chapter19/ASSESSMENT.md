@@ -1,5 +1,12 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR29](rr29/README.md).** Among the 2,484 minimum
+supports across three cases, the two nonzero slices always lose
+the same parent classes within each case. Three zero-slice profiles
+admit different kernels at identical dimensions. The sign of the
+compulsory half determines which of two linear classes is lost.
+This makes the difference visible on explicit polynomial readings.
+
 **Update after [RR28](rr28/README.md).** The arithmetic correction
 alone cannot predict how far minimum support falls below tripling.
 At 45 resetting twelve equal-sign observations leaves every defect

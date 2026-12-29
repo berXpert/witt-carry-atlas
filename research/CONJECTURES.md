@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR29](chapter19/rr29/README.md)** 🟢 🟣 There are 378 minima at 36,
+972 at 45 and 1,134 in the control. Three of the seven size and defect
+profiles each give two distinct zero-slice kernels. ✅
+[Lean](chapter19/rr29/formal/README.md) proves the conditional
+slice-to-chart surjection and kernel criterion. The counts and
+parent-to-slice kernel comparisons are external.
+
 **[RR28](chapter19/rr28/README.md)** 🟢 🟣 The fixed-grid minima
 are 38, 74, 74 and 184 at offsets 33, 36, 42 and 45. Equal product
 corrections do not imply equal shortfalls from tripling. The control
