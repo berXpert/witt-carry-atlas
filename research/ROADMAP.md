@@ -39,8 +39,10 @@ from `f69072a0` classifies all six-line extensions and counts 2,008,846,980
 optimal supports. [RR20](chapter19/rr20/README.md) from `f8bfc1a5`
 counts all 26,376 site frequencies. There are five classes, 48 unused
 sites and no mandatory ones. The [assessment](chapter19/ASSESSMENT.md)
-proposes [RR21](chapter19/ROADMAP.md#rr21--proposed-next-test) to predict
-the compatibility cost from carry equations at another jet cutoff.
+led to [RR21](chapter19/rr21/README.md) from `04b68cb1`. Carry charts
+predicted the compatibility costs 1, 4, 4, 1 and then zero at cut 24.
+All 8,780 sites passed the dimension audit. [RR22](chapter19/ROADMAP.md#rr22--proposed-next-test)
+asks whether the rule predicts the next longer jet.
 
 ## Chapter 18
 

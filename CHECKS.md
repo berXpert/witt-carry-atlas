@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR21
+
+Run `bash research/chapter19/rr21/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and pinned Lean. Check raw ghost hypotheses,
+reproduce the [frozen predictions](research/chapter19/rr21/forecast.txt),
+test the cubic identity, audit projected dimensions and bases, and
+verify [Lean exactness](research/chapter19/rr21/formal/README.md).
+
 ### Chapter 19 RR20
 
 Run `bash research/chapter19/rr20/replay.sh` from the root with Python

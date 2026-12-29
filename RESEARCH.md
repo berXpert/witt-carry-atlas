@@ -39,6 +39,9 @@ optimal 37-site supports.
 [RR20](research/chapter19/rr20/README.md) counts all 26,376 observations
 across those supports. The [Chapter 19 assessment](research/chapter19/ASSESSMENT.md)
 identifies the remaining arithmetic prediction problem.
+[RR21](research/chapter19/rr21/README.md) derives the compatibility
+defect from raw carry charts and predicts the shorter jet dimensions
+before testing all 8,780 projected observations.
 
 
 

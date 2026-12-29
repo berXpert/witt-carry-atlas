@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR21](rr21/README.md).** The proposed prediction test
+below passed for the shorter joint cutoff. The carry equations now
+give both compatibility polynomials without a transformed census.
+The general family problem remains open. The assessment below records
+the position at RR20.
+
 [Chapter](README.md) · [Roadmap](ROADMAP.md) · [RR9](rr9/README.md) · [RR20](rr20/README.md)
 
 **We have a predictive calculation on one known image and a general
