@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 25](../chapter14/ROADMAP.md#cycle-25-results--2026-12-29-utc)** gives [optimal bounds](../chapter14/rank25/README.md), an [order-four filter](../chapter14/comparison25/README.md), a [fresh comparison](../chapter14/family25/README.md) and [Lean inequalities](../chapter14/formal25/README.md).
+
 **[Cycle 24](../chapter14/ROADMAP.md#cycle-24-results--2026-12-28-utc)** isolates [four-cycle signs](../chapter14/rank24/README.md), audits [parity](../chapter14/comparison24/README.md), tests [four-entry sufficient bounds](../chapter14/family24/README.md) and verifies [order-four identities in Lean](../chapter14/formal24/README.md).
 
 **[Cycle 23](../chapter14/ROADMAP.md#cycle-23-results--2026-12-28-utc)** relates [kernel lines to isotropic planes](../chapter14/rank23/README.md), defines the [averaging family](../chapter14/comparison23/README.md), checks [fresh panels](../chapter14/family23/README.md) and verifies [section deletion in Lean](../chapter14/formal23/README.md).
