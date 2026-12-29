@@ -1,0 +1,5 @@
+Raw hypotheses verified per depth (32805, 12) (32808, 8) (32814, 4) (32832, 24) (32856, 8)
+Cut 27 ('equal', 24) ('grid', 26244) ('opposite', 36) ('special', 36) ('zero', 36)
+Trials 734832 sites 26376 fiber loss 708456
+Cut 24 ('equal', 4) ('grid', 8748) ('opposite', 12) ('special', 12) ('zero', 4)
+Trials 244944 sites 8780 fiber loss 236164
