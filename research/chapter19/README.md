@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR30](rr30/README.md) determines all minimal kernel generators for
+the RR29 profiles. The two parent algebras share a square-zero ideal
+that contains every slice kernel.
+
 [RR29](rr29/README.md) classifies all minimum supports at 36, 45 and
 the zero-shift control. Seven slice profiles yield ten triples of
 restriction kernels when counted separately by case.

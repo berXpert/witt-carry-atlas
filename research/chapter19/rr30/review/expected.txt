@@ -1,0 +1,8 @@
+independent parent-to-O monomials [('X', 'Y'), ('XU', 'XZ', 'YU', 'YZ'), ('XUZ', 'YUU', 'YUZ'), ('YUUZ',)]
+annihilation and truncation relations verified
+kernel 1 generators ['Y', 'XU', 'XZ'] dimensions [1, 4, 3, 1] new [1, 2, 0, 0]
+kernel 70 generators ['XU'] dimensions [0, 1, 1, 0] new [0, 1, 0, 0]
+kernel 66 generators ['XU', 'YU'] dimensions [0, 2, 3, 1] new [0, 2, 0, 0]
+kernel 64 generators ['L', 'XU'] dimensions [1, 3, 3, 1] new [1, 1, 0, 0]
+kernel -64 generators ['R', 'XU'] dimensions [1, 3, 3, 1] new [1, 1, 0, 0]
+actual 45 minima 972 slice counts [(-64, 162), (1, 1944), (64, 162), (66, 324), (70, 324)]
