@@ -1,0 +1,5 @@
+six-bucket interpolation, annihilator and double-bucket moments passed
+45 projected layouts 18 normalized lifts per additional coordinate 3
+36 actual O layouts 18 extra slice sizes and counts [((0, 3, 3), 12), ((6, 0, 0), 6)]
+45 actual O layouts 324 extra slice sizes and counts [((0, 4, 4), 108), ((2, 3, 3), 108), ((6, 1, 1), 108)]
+45 control O layouts 54 extra slice sizes and counts [((0, 3, 3), 36), ((6, 0, 0), 18)]
