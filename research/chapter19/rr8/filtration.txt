@@ -1,0 +1,30 @@
+(1, 1) points 13161 target rank 6
+0 evaluation 1 target intersection 1 quotient columns [0, 1, 2, 3, 5]
+1 evaluation 15 target intersection 3 quotient columns [0, 3, 5]
+2 evaluation 71 target intersection 4 quotient columns [3, 5]
+3 evaluation 232 target intersection 6 quotient columns []
+4 evaluation 617 target intersection 6 quotient columns []
+(1, 2) points 27 target rank 4
+0 evaluation 1 target intersection 1 quotient columns [0, 3, 5]
+1 evaluation 6 target intersection 3 quotient columns [3]
+2 evaluation 14 target intersection 4 quotient columns []
+3 evaluation 22 target intersection 4 quotient columns []
+4 evaluation 26 target intersection 4 quotient columns []
+(2, 1) points 27 target rank 4
+0 evaluation 1 target intersection 1 quotient columns [0, 3, 5]
+1 evaluation 6 target intersection 3 quotient columns [3]
+2 evaluation 14 target intersection 4 quotient columns []
+3 evaluation 22 target intersection 4 quotient columns []
+4 evaluation 26 target intersection 4 quotient columns []
+(2, 2) points 13161 target rank 6
+0 evaluation 1 target intersection 1 quotient columns [0, 1, 2, 3, 5]
+1 evaluation 15 target intersection 3 quotient columns [0, 3, 5]
+2 evaluation 71 target intersection 4 quotient columns [3, 5]
+3 evaluation 232 target intersection 6 quotient columns []
+4 evaluation 617 target intersection 6 quotient columns []
+pooled points 26376 target rank 6
+0 evaluation 1 target intersection 1 quotient columns [0, 1, 2, 3, 5]
+1 evaluation 17 target intersection 1 quotient columns [0, 1, 2, 3, 5]
+2 evaluation 94 target intersection 4 quotient columns [3, 5]
+3 evaluation 327 target intersection 4 quotient columns [3, 5]
+4 evaluation 890 target intersection 6 quotient columns []
