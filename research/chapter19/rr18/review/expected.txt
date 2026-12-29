@@ -1,0 +1,8 @@
+distinct case and omission keys 122472
+distinct residual supports 40824
+distinct full supports witnessed 122472
+rows checked including repeats 367416 moments per row 5456
+kappa 0 cases by number of tuples [(27, 648)]
+kappa 1 cases by number of tuples [(81, 648)]
+kappa 2 cases by number of tuples [(81, 648)]
+sorted key SHA256 1acb288764b39ddbe468689ea2bbe114f81ca072745dacf97606ed746f776635
