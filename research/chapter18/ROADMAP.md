@@ -1,5 +1,15 @@
 # Chapter 18 roadmap
 
+## SM1 · Small model complete
+
+[Paper III at five and seven units](small-model/README.md) distinguishes
+the cost of rejecting impossible observations from that of recovering
+contact. At seven units a second pair resolves precisely the opposite-sign
+ambiguity. The [review](small-model/review/README.md) explains both images.
+The [formal result](small-model/formal/README.md) covers the five-unit
+finite model. K14, D14 and Cycle 48 remain separate.
+
+
 ## S2 · Papers III–V · 29 December 2026 UTC
 
 [Results and assumptions](synthesis/s2/README.md) ·

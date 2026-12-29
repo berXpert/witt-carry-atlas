@@ -4,14 +4,42 @@
 [Earlier five-unit collision](../contact-class/k2/README.md) ·
 [Replay](check.py) · [Census](expected.txt)
 
-Base `e70fd5299ecf1e5c9f0e613d9e47e41635185231` · Proposed cycle SM1.
-Finite research calculation in word coordinates. No Lean claim.
+Base `e70fd5299ecf1e5c9f0e613d9e47e41635185231` · Calibration for the completed cycle SM1.
+Finite research calculation in word coordinates. The formal component has separate scope.
 
 **One trit is enough on a line. Two linear readings are necessary on the
 plane.** The task is to reject an impossible observation or return the
 normalized contact shared by every word realizing it. This tests whether
 contact descends to a partial observation. We never assign a contact to
 an impossible observation.
+
+## SM1 results at seven units
+
+[Exhaustive calculation](sm1/README.md) · [Independent derivation](review/README.md) · [Five-unit Lean model](formal/README.md)
+
+From integrated `0953589edec0d7ade06e585cc1c466662b8148b5`, the first
+coefficient pair gives different answers depending on the supplied signs.
+The columns count distinct observations at each prefix of the three
+pairs. The final column counts linear trits at the **first** prefix
+where the joint question has an answer, including rejection throughout
+that prefix's formal space.
+
+| Signs | One pair | Two pairs | Three pairs | Earliest sufficient prefix | Linear trits |
+|---|---:|---:|---:|---:|---:|
+| Equal | 9 | 16 | 16 | 1 | 2 |
+| Opposite | 4 | 8 | 8 | 2 | 4 |
+
+For $(x,s)=(2,1)$, `1111112` and `1212122` both give $(0,1)$ at the
+first pair. Their depths 396 and 402 give different excesses 234 and
+240 at the same denominator 10206. No choice of decoder on these two
+coordinates can recover the answer. In contrast, the entire plane occurs
+at equal signs. Neither image has the five-unit missing-line pattern.
+
+At two and three pairs the support size is prime to three. A nonzero
+linear kernel would force the support to be a union of triples, so even
+membership needs all coordinates. Asking for more precision changes
+what has to be rejected. This explains why the number of required
+readings can grow even when the number of reachable points stays fixed.
 
 ## Smallest example
 
@@ -99,6 +127,9 @@ python3 -B check.py "$tmp/ghost" | diff -u expected.txt -
 ```
 
 ## Proposed first cycle SM1 · Does the separation persist?
+
+The following is the original forecast frozen in `db75e387`. See the
+[completed cycle](#sm1-results-at-seven-units) above.
 
 Freeze the line and plane above as the calibration case. The first test
 outside it is **all 128 seven-unit words**, no zeros, grouped by the four

@@ -10,6 +10,25 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Small model SM1
+
+From the root, use Python 3.10+, C++17, GMP, pkg-config and the pinned
+Lean toolchain. Compare the five- and seven-unit ghost calculations
+with their saved tables. The [independent sparse review](research/chapter18/small-model/review/README.md)
+prints six rows for comparison with its table.
+
+~~~sh
+set -eo pipefail
+tmp=$(mktemp -d)
+c++ -O3 -std=c++17 exploration/fast_suffix.cpp $(pkg-config --cflags --libs gmp) -o "$tmp/ghost"
+model=research/chapter18/small-model
+for dir in "$model" "$model/sm1"; do
+  python3 -B "$dir/check.py" "$tmp/ghost" | diff -u "$dir/expected.txt" -
+done
+python3 -B "$model/review/check.py"
+(cd lean && lean WittCarryAtlas/SmallModel18.lean)
+~~~
+
 ### Fixed and adaptive orbit recovery
 
 [Recovery](research/chapter18/duality/recovery/README.md#replay)
