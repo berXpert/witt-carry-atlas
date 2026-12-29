@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR17](chapter19/rr17/README.md) classifies the residual lines
+  by three free trits. [Seven linear restrictions](chapter19/rr17/lines/README.md)
+  leave 27 of 59,049 choices for every RR16 pattern.
+- 🟣 [Independent audit](chapter19/rr17/review/README.md) reconstructs
+  all 1,944 combinations and checks 31,819,392 monomial sums.
+- ✅ [Lean](chapter19/rr17/formal/README.md) verifies the line moment
+  expansion and omitted-point and recovery identities for zero mass.
+
 - 🟢 [RR16](chapter19/rr16/README.md) proves alignment of the 23 residual
   sites with the grid. All [72 group and allocation patterns](chapter19/rr16/groups/README.md)
   occur. The whole support consists of five triples and eleven pairs.

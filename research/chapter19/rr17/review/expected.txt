@@ -1,0 +1,4 @@
+distinct pattern and selection keys 1944
+vanishing monomial sums 31819392
+patterns by number of selections [(27, 72)]
+sorted key SHA256 9d93a068ce16061359b86c77454946ecd9eec415e2d7da729d1608a72f28deb2

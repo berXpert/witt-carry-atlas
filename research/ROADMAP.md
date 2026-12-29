@@ -31,8 +31,10 @@ from `c4539d6c` realizes three allocations and excludes the other 28.
 [RR15](chapter19/rr15/README.md) from `9a4fdc68` proves that all six
 grid lines share one fixed direction in every optimum.
 [RR16](chapter19/rr16/README.md) from `935933ac` proves the ten
-residual lines have the same direction. [RR17](chapter19/ROADMAP.md#rr17--proposed-next-test)
-asks which individual residual lines can occur together.
+residual lines have the same direction. [RR17](chapter19/rr17/README.md)
+from `584f7419` classifies all 27 compatible line selections per pattern.
+[RR18](chapter19/ROADMAP.md#rr18--proposed-next-test) asks which points
+the seven residual pairs can omit simultaneously.
 
 ## Chapter 18
 

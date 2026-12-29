@@ -1,0 +1,4 @@
+12 groups with 3 line labels each, 6 identities on 61 residual basis rows
+kappa 0 rank 7, 27 of 59049 labels survive
+kappa 1 rank 7, 27 of 59049 labels survive
+kappa 2 rank 7, 27 of 59049 labels survive

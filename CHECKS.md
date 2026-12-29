@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR17
+
+Run `bash research/chapter19/rr17/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This checks both derivations of the [line choices](research/chapter19/rr17/selections.txt),
+generates 1,944 witness triples in a temporary file, audits all
+31,819,392 monomial sums and verifies the Lean identities.
+
 ### Chapter 19 RR16
 
 Run `bash research/chapter19/rr16/replay.sh` with Python 3.10+ and the

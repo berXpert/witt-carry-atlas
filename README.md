@@ -48,6 +48,8 @@ change, by opposite amounts, in every optimum.
 [RR16](research/chapter19/rr16/README.md) extends the direction to all
 23 residual observations. Every optimal union occupies 16 parallel
 lines. Two or four of the missing third points lie outside the image.
+[RR17](research/chapter19/rr17/README.md) classifies the ten residual
+lines. Exactly 27 selections work in each of the 72 patterns.
 
 
 

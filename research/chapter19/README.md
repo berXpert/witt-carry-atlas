@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR17 · Compatible residual lines](rr17/README.md)** reduces the ten
+line labels to three independent trits. All [27 choices](rr17/selections.txt)
+occur for each of the 72 patterns, giving 1,944 verified constructions.
+
 **[RR16 · Sixteen parallel lines](rr16/README.md)** proves the 23
 residual sites form three triples and seven pairs in the grid direction.
 All [72 patterns](rr16/groups/README.md) of residual group sizes and
