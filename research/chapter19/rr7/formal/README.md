@@ -26,6 +26,23 @@ compares the two branch tests and the recovered trits given
 $q\ne0$ and $D=-sqK$. That compatibility relation requires the
 arithmetic input and does not follow from translation invariance.
 
+## Normalized A reading
+
+Theorem `normalize` eliminates a pivot of value r by taking the edit
+coefficient $xr$ when the pivot multiplier is $2x$. For the normalized
+reading Y at 6786 and raw reading Z at 7064, `deep_split` verifies
+$$
+-s(Y+(1-Y^2)Z)=
+\begin{cases}
+-xs & Y=x,\\
+xs & Y=-x,\\
+-sZ & Y=0.
+\end{cases}
+$$
+Theorem `deep_unit` gives a nonzero result for nonzero s and Z.
+The identification of these cases with the word heads uses the
+[arithmetic review](../review/check.py).
+
 ## Infinite triangular lift
 
 For the A calculation write offsets from 6561. A relative unit

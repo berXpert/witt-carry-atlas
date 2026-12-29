@@ -39,6 +39,19 @@ theorem even : ∀ x s q d k : T, s ≠ 0 → q ≠ 0 → d = (0-s)*q*k →
     ((d = 0 ↔ k = 0) ∧ x*d = (0-x)*s*q*k) := by
   decide +kernel
 
+/-- Eliminate a pivot with current coefficient r by the edit c = x*r. -/
+theorem normalize : ∀ x r : T, x ≠ 0 → r + 2*x*(x*r) = 0 := by decide
+
+def deep (s y z : T) : T := (0-s)*(y + (1-y^2)*z)
+
+/-- The ternary polynomial selects the appropriate observed trit on all three branches. -/
+theorem deep_split : ∀ x s y z : T, x ≠ 0 →
+    ((y = x ∨ y = 0-x ∨ y = 0) ∧
+      deep s y z = (if y = x then (0-x)*s else if y = 0-x then x*s else (0-s)*z)) := by
+  decide +kernel
+
+theorem deep_unit : ∀ s y z : T, s ≠ 0 → z ≠ 0 → deep s y z ≠ 0 := by decide
+
 /-- Competing pivot offsets from A at 6534, 6714 and 7064. -/
 def first (k : Nat) := 27*k-27
 def second (k : Nat) := 153+9*k
