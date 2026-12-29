@@ -353,3 +353,34 @@ $m^2 2^{\log_2^*m}/\log m$. Research proofs with finite checks.
    and the running-minimum rotation invariant. Researchers
    can audit the first scalar projection and signed descent
    counts independently.
+
+## K10 result and Paper III handoff
+
+Base `3bc6334a686215a8505cfefe8f3bcd5664e1ae1f` ·
+[Forecast](k10/prediction.md) `cfabdfb` · [D10](../duality/orbit10/README.md)
+integrated at `29d876f` · [Paper III note](k10/README.md) ·
+[Decoder](k10/contact23.py) · [Rotations](k10/rotation.md).
+
+At 23 units the arbitrary-zero decision clipped at 729 with K2
+answers retained has 257 states. Exact contact for zero or one
+initial zero gives 265 and splits K9's four readings. Every
+rank-one change preserving K8 separation keeps the same kernel.
+The parent sign law follows by pulling the centered row back
+through Frobenius matrices. Four-pair blocks give linear positive
+rotations at all-ones anchors. Research proofs with finite checks.
+
+### Next independent cycle K11
+
+1. Resolve the 2,048 positive-count misses beyond one initial
+   zero, removing the K9 parent cases already settled. First
+   group by eleven-unit prefix and replay the D7 complete
+   chain on the missing cases only. Check the 729 boundary,
+   five readings and full cuts before identifying any states.
+2. Seek a new four-form kernel meeting the 23-unit constraints.
+   It can share at most two independent rows with K9.
+3. Test which other branch products carry the parent class
+   under the same gap hypotheses. Compare D11 separately.
+   Explore positive blocks for anchors of mixed ternary digits.
+4. Suggested Astra Lean targets are the polynomial pullback
+   and projective commutator coefficient. Researchers can audit
+   the eight final refinements and the 40 rank calculations.
