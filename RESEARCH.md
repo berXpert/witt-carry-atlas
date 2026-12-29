@@ -11,6 +11,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 [RR6](research/chapter19/rr6/README.md) gives sharp joint and B-only readings on the 56 silent histories and eleven explicit planes for the cubic test.
 [RR7](research/chapter19/rr7/README.md) gives the exact A-only depth cutoff and explains why one sign from B can remain essential at every precision.
 [RR8](research/chapter19/rr8/README.md) gives exact degrees for five depth indicators and the leading trit. Two cubic constraints escape every contained plane.
+[RR9](research/chapter19/rr9/README.md) computes the full dimension series and the residual correction to complementary degrees. Plane sums miss 415 cubic constraints on arbitrary readings.
 
 
 

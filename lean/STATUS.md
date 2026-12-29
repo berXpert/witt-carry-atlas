@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR9](../research/chapter19/rr9/formal/README.md)** verifies complementary
+counts and weighted moments for mixed binary and ternary coordinates.
+The pooled dimension identity assumes the rank decomposition and
+residual saturation proved separately in the research notes.
+
 **[RR8](../research/chapter19/rr8/formal/README.md)** verifies two
 signed sums killing cubics on the 36 deep observations, their independent
 obstructions and matching quartic identities. Realization of this
