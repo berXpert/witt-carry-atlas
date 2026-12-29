@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 25
+
+From `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`, Astra Researcher
+[optimized the four-entry certificates](chapter14/rank25/README.md)
+and Astra Lean [verified the earlier inequalities](chapter14/formal25/README.md).
+Vela [isolated order four](chapter14/comparison25/README.md)
+and [tested both margins](chapter14/family25/README.md).
+See [C14.174–177 and commits](chapter14/ROADMAP.md#cycle-25-results--2026-12-29-utc)
+and [cycle 26](chapter14/ROADMAP.md#resume-here--cycle-26).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 24
 
 From `b3fe23e78c8f54234afe098c09cd9bc56cbff045`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [verified the order-four counts](chapter14/formal24/README.md).
 Vela [audited parity and repeated factors](chapter14/comparison24/README.md)
 and [compared 378 order-four matrices](chapter14/family24/README.md).
 See [C14.170–173 and commits](chapter14/ROADMAP.md#cycle-24-results--2026-12-28-utc)
-and [cycle 25](chapter14/ROADMAP.md#resume-here--cycle-25).
+and [cycle 25 results](chapter14/ROADMAP.md#cycle-25-results--2026-12-29-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 23

@@ -1,0 +1,14 @@
+panel 25 187
+actual lines 284 C14.172 3753/5
+maximum lines
+extremal coordinates 1 0 0 0 0 3 0
+dual slack 2:60 8:60 10:60 12:12 18:12 33:12
+total 524 zero 1 one 65
+maximum negative single-matching count
+extremal coordinates 1 0 0 0 0 3 0
+dual slack 2:6 8:6 10:6 12:3 18:3 33:3
+total -65 zero 1 one 65
+line mean upper 524/187 single-matching fraction lower 65/187
+integer tables 8
+integer optimum 524 coordinates 1 0 0 0 0 3 0
+integer optimum -65 coordinates 1 0 0 0 0 3 0
