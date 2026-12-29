@@ -359,8 +359,10 @@ from `e6f3a5cf` gives rank 412 at twelve points and a sharp maximum
 support of 24. [RR12](chapter19/rr12/README.md)
 from `4418171b` determines all 13 minimum supports. Six reach 30.
 [RR13](chapter19/rr13/README.md) from `a433a1ef` proves joint support
-37 with 23 residual and 14 grid points. [RR14](chapter19/ROADMAP.md#rr14--proposed-next-test)
-asks which of the 31 candidate allocations of grid excess occur.
+37 with 23 residual and 14 grid points. [RR14](chapter19/rr14/README.md)
+from `c4539d6c` realizes three allocations and excludes the other 28.
+[RR15](chapter19/ROADMAP.md#rr15--proposed-next-test) asks whether the
+two triples and four pairs must lie on parallel lines in the full image.
 
 ## Chapter 18
 

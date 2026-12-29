@@ -1,5 +1,31 @@
 # Chapter 19 roadmap
 
+## RR14 · Closed
+
+[Three realizable allocations](rr14/README.md) from `c4539d6c` ·
+[Forecast](rr14/forecast.md) `e18f4ab` · [Nine witness rows](rr14/rows.txt)
+`fc212de` · [Grid proof](rr14/grid/README.md) `9dd0a05` ·
+[Independent review](rr14/review/README.md) `ce93e3a` ·
+[Lean](rr14/formal/README.md) `b6f9a1b` · [Replay](../../CHECKS.md#chapter-19-rr14)
+
+Only [IDs 01, 18 and 26](rr14/allocations.txt) occur. The direction
+with four extra sites can be 001, 011 or 012. The two remaining
+excesses are one each. The witnesses share all residual data.
+
+## RR15 · Proposed next test
+
+Do the two triples and four pairs of every optimal grid support lie
+on parallel lines in the full 30 coordinates? Start from fetched main
+and record a forecast and budget before testing.
+
+1. Normalize the direction by unit change in u. Determine whether
+   the two triples must be collinear individually and whether all
+   six directions agree for each RR14 allocation.
+2. Use mixed cubic moments with the remaining grid coordinates.
+   Prove any forced alignment or give a 37-site counterexample.
+3. Audit any witnesses on the full image and choose a vector
+   moment identity for Lean. Distinguish alignment from uniqueness.
+
 ## RR13 · Closed
 
 [Joint support](rr13/README.md) from `a433a1ef` ·
@@ -12,7 +38,7 @@ Every optimal triple uses 23 residual and 14 grid sites. All six
 incidences above the sum of RR12 minima occur on the grid.
 The exhibited basis attains ten of thirteen individual minima.
 
-## RR14 · Proposed next test
+## RR14 · Original assignment
 
 Which of the 31 grid allocations surviving the RR13 line count
 can occur on an optimal union? Start from fetched main and record

@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR14](chapter19/rr14/README.md) proves exactly three allocations
+  occur. The [grid proof](chapter19/rr14/grid/README.md) forces two
+  triples and four pairs, ruling out the other 28 by column counts.
+- 🟣 [Review](chapter19/rr14/review/README.md) checks all 31 inversions
+  and verifies the three witnesses through 212,784 moment sums.
+- ✅ [Lean](chapter19/rr14/formal/README.md) proves the line count,
+  the grid incidence filter and recovery of column multiplicities.
+
 - 🟢 [RR13](chapter19/rr13/README.md) proves joint support 37 for three
   independent quotient tests. Every optimum uses [23 residual and 14 grid
   points](chapter19/rr13/bounds/README.md) and has cubic evaluation rank 34.
