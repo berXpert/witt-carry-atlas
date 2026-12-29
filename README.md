@@ -56,6 +56,9 @@ extends to all three grid allocations.
 [RR19](research/chapter19/rr19/README.md) classifies the 13,122 grid
 line sets per residual support and counts 2,008,846,980 distinct
 optimal 37-site supports.
+[RR20](research/chapter19/rr20/README.md) counts all 26,376 observations
+across those supports. The [Chapter 19 assessment](research/chapter19/ASSESSMENT.md)
+identifies the remaining arithmetic prediction problem.
 
 
 

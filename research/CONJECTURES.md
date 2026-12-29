@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR20 incidence law](chapter19/rr20/law/README.md) gives five
+  frequencies, 48 unused sites and no compulsory site.
+- 🟣 [Independent reconstruction](chapter19/rr20/review/README.md)
+  agrees on all 26,376 observations.
+- ✅ [Lean](chapter19/rr20/formal/README.md) proves double counting,
+  conditional grid incidence, sign balance and numerical totals.
+  [A predictive arithmetic defect](chapter19/ASSESSMENT.md) remains open.
+
 - 🟢 [RR19](chapter19/rr19/README.md) proves 13,122 grid line sets
   per residual support. Each has [three or six site completions](chapter19/rr19/cells/README.md),
   giving 2,008,846,980 distinct optimal supports.

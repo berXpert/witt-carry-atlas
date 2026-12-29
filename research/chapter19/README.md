@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR20 · Incidence of every observation](rr20/README.md)** gives five
+frequencies. Every optimum uses five of six opposite-sign sites at
+depth 32856. The [assessment](ASSESSMENT.md) separates this support
+geometry from the open problem of predicting information dimensions.
+
 **[RR19 · Every six-line grid extension](rr19/README.md)** gives 4,374
 sets of lines per residual support and allocation. The [generator](rr19/complete.py)
 produces every completion for a specified set. Counting placements
