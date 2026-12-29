@@ -1,0 +1,2 @@
+66 graded graph [6, 11, 16, 20, 19, 12, 5, 1, 0] mapped sites outside source 12
+70 graded graph [6, 10, 15, 20, 19, 12, 5, 1, 0] mapped sites outside source 16
