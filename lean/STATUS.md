@@ -1,5 +1,11 @@
 # Verification status
 
+**[RR5](../research/chapter19/rr5/formal/README.md)** verifies four-pair
+sparse head recovery on fifteen-unit ties, sharp nonsilent conflicts
+and a silent fifth-digit flip. Raw recovery and parameter changes are
+separate research results.
+
+
 **[RR4](../research/chapter19/rr4/formal/README.md)** classifies all
 four silent histories and verifies the sharp thirteen-unit sparse
 decoder. The first raw head after silence, transfer and degree tests

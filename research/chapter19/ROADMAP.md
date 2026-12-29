@@ -1,5 +1,40 @@
 # Chapter 19 roadmap
 
+## RR5 · Closed
+
+[RR5 synthesis](rr5/README.md) from `79abfffb` · [Forecast](rr5/forecast.md)
+`9da5f18` · [Trit recovery](rr5/trit/README.md) `8b8fa094` ·
+[Census](rr5/ghost/README.md) `70d32497` · [Lean](rr5/formal/README.md)
+`221eca19` · [Budget](rr5/estimate.md) `4234910` ·
+[Integer tree and extra readings](rr5/extra.txt) `18ada7f` ·
+[Replay](../../CHECKS.md#chapter-19-rr5)
+
+At thirteen units one extra raw coefficient recovers the leading
+trit in word coordinates. A linear combination of three readings
+survives a common parameter change. All 32,768 fifteen-unit words
+were checked directly. Even seven sparse pairs lose depth and trit.
+Four pairs plus A at 6561 and 6723 recover both on all 21,760 ties.
+Plane sums suffice on readable functions of depth at every prefix.
+
+## RR6 · Proposed next test
+
+Does the fifteen-unit two-coefficient decoder admit an intrinsic
+version? Start from freshly fetched integrated main and freeze the
+forecast before calculations. Work first on the 56 silent histories.
+
+1. Compare fixed-coordinate readings with their orbits under one
+   common invertible substitution on both series. Record which head
+   coefficients change sign under reversal and specify the orientation
+   or graded line before attempting recovery.
+2. Determine the least joint precision separating distinct depths on
+   each mixed fiber. Look for an invariant formula or an explicit
+   pair of substituted jets ruling out recovery at the proposed cuts.
+   Count raw queries separately from designed linear measurements.
+3. Explain the return of the plane criterion on depth functions by
+   finding small explicit plane bases. Do not infer spanning on general
+   functions. Select a short comparison certificate for Lean.
+
+
 ## RR4 · Closed
 
 [Thirteen-unit synthesis](rr4/README.md) from `755a76d0` · [Forecast](rr4/forecast.md)
@@ -15,7 +50,7 @@ Recognizing silence costs ten raw coordinates at degree three, five
 at degree four and four at degree five. At equal signs even the
 augmented plane tests miss the obstruction for depth 10926.
 
-## RR5 · Proposed next test
+## RR5 · Original assignment
 
 Which extra observation recovers the missing trit, and does silence
 continue to determine depth at fifteen units? Start from fetched

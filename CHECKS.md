@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR5
+
+From the root use Python 3.10+, C++17, GMP, pkg-config and the pinned
+Lean toolchain. The [full replay](research/chapter19/rr5/replay.sh)
+tests the RR4 trit formula, sparse census, silent cases, extra readings
+and plane constraints. It then checks all 32,768 integer parents with
+eight shared-prefix workers alongside the standalone Lean module.
+
+~~~sh
+bash research/chapter19/rr5/replay.sh
+~~~
+
+
 ### Chapter 19 RR4
 
 From the root use Python 3.10+, NumPy, C++17, GMP, pkg-config and the

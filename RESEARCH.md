@@ -7,6 +7,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 [Chapter 19](research/chapter19/README.md) studies interpolation on arithmetic images. [RR1](research/chapter19/ROADMAP.md) separates conflicting histories from degree constraints. [RR2](research/chapter19/rr2/README.md) computes the supported dual by affine pullbacks and identifies the two cubic obstructions at nine units.
 [RR3](research/chapter19/rr3/README.md) checks all 2,048 eleven-unit words and separates cubic tests on depth functions from tests on arbitrary readings.
 [RR4](research/chapter19/rr4/README.md) checks all 8,192 thirteen-unit words and shows how degree limits change the cost of recognizing silence.
+[RR5](research/chapter19/rr5/README.md) recovers the missing trit and verifies the fifteen-unit depth collisions on all 32,768 integer parents.
 
 
 
