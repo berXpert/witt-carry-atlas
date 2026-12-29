@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR21](../research/chapter19/rr21/formal/README.md)** proves exactness
+of the abstract ternary quotient sequence. The interpretation by
+homogeneous ideals and the arithmetic predictions remain external.
+
 **[RR20](../research/chapter19/rr20/formal/README.md)** proves incidence
 double counting, conditional grid frequency, weighted sign balance and
 the numerical totals. The per-site classification remains external.

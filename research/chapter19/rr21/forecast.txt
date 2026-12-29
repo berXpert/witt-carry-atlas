@@ -1,0 +1,23 @@
+cut 27 linear defects 6
+d grid residual defect pooled | quotient monomials
+0 1 1 1 1 | 1
+1 11 11 5 17 | U0 U18 U27 U9 Z
+2 64 39 9 94 | U0*U27 U0*Z U18*U18 U18*U27 U18*Z U27*U27 U27*U9 U27*Z U9*Z
+3 256 79 8 327 | U0*U27*Z U18*U18*U27 U18*U18*Z U18*U27*U27 U18*U27*Z U27*U27*U9 U27*U27*Z U27*U9*Z
+4 782 112 4 890 | U18*U18*U27*U27 U18*U18*U27*Z U18*U27*U27*Z U27*U27*U9*Z
+5 1930 128 1 2057 | U18*U18*U27*U27*Z
+6 3988 132 0 4120 | -
+7 7076 132 0 7208 | -
+sites 26376 trials 734832 loss 708456
+candidates 7383
+cut 24 linear defects 5
+d grid residual defect pooled | quotient monomials
+0 1 1 1 1 | 1
+1 10 9 4 15 | U0 U18 U9 Z
+2 53 22 4 71 | U0*Z U18*U18 U18*Z U9*Z
+3 193 30 1 222 | U18*U18*Z
+4 536 32 0 568 | -
+5 1201 32 0 1233 | -
+6 2251 32 0 2283 | -
+sites 8780 trials 244944 loss 236164
+candidates 2070

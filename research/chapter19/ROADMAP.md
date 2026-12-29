@@ -1,5 +1,30 @@
 # Chapter 19 roadmap
 
+## RR21 · Closed
+
+[Two-cut prediction](rr21/README.md) from `04b68cb1` ·
+[Protocol](rr21/plan.md) `4a69cf3` · [Frozen forecast](rr21/forecast.txt)
+`19c01d3` · [Carry charts](rr21/carry/README.md) `bb1b39a` ·
+[Independent audit](rr21/review/README.md) `8ab648d` ·
+[Transition](rr21/transition.py) `208ffb0` · [Lean](rr21/formal/README.md)
+`5ce1b51` · [Replay](../../CHECKS.md#chapter-19-rr21)
+
+At offset 24 the defect drops to 1, 4, 4, 1 and then zero. The
+8,780-site audit confirms every prediction through degree six.
+Four observations lose both depth and leading-trit recovery.
+
+## RR22 · Proposed next test
+
+Does the carry calculation extend beyond the RR8 observation window?
+
+1. Derive the raw supports and substitution action through joint
+   offset 30. Check whether new strata appear or existing charts split.
+2. Freeze a budget, fiber counts, local dimensions, defect polynomial
+   and a proposed transition from 27 before constructing the image.
+3. Independently generate the longer jets. Test the predictions and
+   identify any new relations. Keep general claims conditional on
+   proving the chart hypotheses across a family.
+
 ## RR20 · Closed
 
 [Incidence of every observation](rr20/README.md) from `f8bfc1a5` ·
@@ -12,7 +37,7 @@ The [26,376 counts](rr20/incidence.tsv) fall into five classes.
 No site is mandatory. Besides the predicted 36 unused sites at
 32814, twelve more at 32832 never appear.
 
-## RR21 · Proposed next test
+## RR21 · Original assignment
 
 Can the [RR9 compatibility cost](ASSESSMENT.md) be predicted from
 the carry equations at another jet cutoff?

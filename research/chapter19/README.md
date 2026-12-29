@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR21 · The two-cut defect law](rr21/README.md)** computes the
+compatibility cost from Witt carry charts. At offset 24 the predicted
+cubic dimension is 193 + 30 − 1 = 222. The independent audit confirms
+the dimensions and quotient bases on all 8,780 observations.
+
 **[RR20 · Incidence of every observation](rr20/README.md)** gives five
 frequencies. Every optimum uses five of six opposite-sign sites at
 depth 32856. The [assessment](ASSESSMENT.md) separates this support

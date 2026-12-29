@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR21](chapter19/rr21/README.md) derives both compatibility
+  polynomials on the 56 silent histories by symbolic carry charts.
+  A general formula for other carry strata is open.
+- 🟣 [Independent audit](chapter19/rr21/review/README.md) confirms
+  the offset-24 degree predictions and bases through degree six.
+- ✅ [Lean](chapter19/rr21/formal/README.md) verifies the abstract
+  quotient sequence through injectivity, kernel and surjectivity.
+
 - 🟢 [RR20 incidence law](chapter19/rr20/law/README.md) gives five
   frequencies, 48 unused sites and no compulsory site.
 - 🟣 [Independent reconstruction](chapter19/rr20/review/README.md)
