@@ -1,0 +1,5 @@
+45 64 324 two slopes
+45 66 324 quadratic chain
+45 70 324 quadratic chain
+45-control 68 756 xg ordinary
+45-control 74 378 xg ordinary
