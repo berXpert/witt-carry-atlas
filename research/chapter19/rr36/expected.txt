@@ -1,0 +1,3 @@
+64 lifts 324 sites 59616 invertible jet blocks 6804 annihilator checks 83592
+66 lifts 324 sites 59616 invertible jet blocks 6804 annihilator checks 83592
+70 lifts 324 sites 59616 invertible jet blocks 6804 annihilator checks 83592
