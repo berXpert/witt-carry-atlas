@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR37](rr37/README.md).** Even with every grid
+observation fixed, the same three module types remain. The 108
+support orbits show that the module loses information about the
+placement of optional observations. The joint effect of pointwise
+fixation and preservation of every paired cutoff remains open.
+
 **Update after [RR36](rr36/README.md).** The three module types
 persist when coordinate changes must preserve the grid ideal.
 The selected readings leave room to modify the ambient maps,

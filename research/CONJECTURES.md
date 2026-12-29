@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR37](chapter19/rr37/README.md) gives three graded module orbits
+and 108 selected-support orbits under pointwise grid symmetry
+at actual 45. The calculation uses RR29 selection and the RR33
+presentations. Lean proves conditional transport and invariance.
+
 [RR36](chapter19/rr36/README.md) preserves the RR35 classification
 under grid symmetries fixing Z. Two constructions cover all 972
 actual minima. The second respects paired jet cutoffs. Lean proves

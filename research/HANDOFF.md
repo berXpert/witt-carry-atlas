@@ -406,8 +406,10 @@ by cancellation of the two optional slopes.
 coordinate orbits at actual 45, distinguished in degree two.
 [RR36](chapter19/rr36/README.md) from `a8d81707` lifts every
 normalization to a grid symmetry respecting paired jet cutoffs.
-[RR37](chapter19/ROADMAP.md#rr37--proposed-next-test) asks which
-equivalences survive fixing every grid point.
+[RR37](chapter19/rr37/README.md) from `5f527267` finds three module
+orbits and 108 support orbits under pointwise grid symmetry.
+[RR38](chapter19/ROADMAP.md#rr38--proposed-next-test) asks whether
+the module classification survives simultaneous cutoff preservation.
 
 ## Chapter 18
 
