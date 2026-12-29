@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR27](chapter19/rr27/README.md)** 🟢 🟣 At offset 54 the minimum
+is 576 among arbitrary subsets with fixed grid. All 26,244 minima
+consist of 192 complete lines. ✅ [Lean](chapter19/rr27/formal/README.md)
+proves the conditional lower bound by slicing. The classification
+uses a separate averaging argument and finite ternary elimination.
+
 **[RR26](chapter19/rr26/README.md)** 🟢 🟣 At offset 51 with G fixed,
 the minimum preserving all defect dimensions is 192. Exactly 3,888
 sets attain it. ✅ [Lean](chapter19/rr26/formal/README.md) establishes

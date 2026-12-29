@@ -1,5 +1,9 @@
 # Verification status
 
+[RR27](../research/chapter19/rr27/formal/README.md) proves the
+slice implication and the conditional 576-site bound. The carry
+model, RR26 numerical bound, witness and classification are external.
+
 [RR26](../research/chapter19/rr26/formal/README.md) proves the
 restriction criterion and support obstructions. The sharp 192-site
 bound and classification are external finite checks.

@@ -1,5 +1,13 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR27](rr27/README.md).** A minimum parent certificate
+carrying the grid direction forces sharp tripling of minimum support
+in this ternary product model. At 54 the minimum is 576. Every
+optimizer uses complete lines, yet none of the 2,520 sites belongs
+to all optimizers. The twelve indispensable parents at 51 survive
+through different lifts. The argument relies on horizontal lines
+and leaves the nonzero corrections at 36 and 45 to investigate.
+
 **Update after [RR26](rr26/README.md).** At 51 the entire compatibility
 quotient survives on 192 of 720 observations. Twelve are indispensable.
 A linear equation explains why separately sufficient choices in two

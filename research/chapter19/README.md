@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR27](rr27/README.md) proves that 576 of 2,520 sites suffice at 54
+and fewer cannot work. Every minimum uses complete lines.
+
 [RR26](rr26/README.md) determines the smallest residual subset
 preserving the offset-51 defect. Exactly 3,888 sets of size 192 work.
 
