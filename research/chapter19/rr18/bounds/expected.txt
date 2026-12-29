@@ -1,0 +1,6 @@
+61 projected basis rows, rank 8 on 12 second moments, both differences constant
+all 27 label choices, forced omissions and paired full-line shifts checked
+kappa 0 cases 648 physical tuples per case 27 projection bound 27
+kappa 1 cases 648 physical tuples per case 243 projection bound 81
+kappa 2 cases 648 physical tuples per case 243 projection bound 81
+total physical tuples 332424 upper bound 122472
