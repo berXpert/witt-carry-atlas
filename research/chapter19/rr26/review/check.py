@@ -5,7 +5,7 @@ from pathlib import Path
 from runpy import run_path
 import sys
 
-if not __debug__ or len(sys.argv)!=3:
+if not __debug__ or (__name__=='__main__' and len(sys.argv)!=3):
     raise SystemExit('usage: python3 -B check.py 51.txt witness.txt')
 
 # Use only the low-level bit-pair field primitives.
@@ -139,44 +139,45 @@ def passes(table,n,mask):
     return all(defect(pair,n,mask)==0 for pair in table)
 
 
-R,W = load(sys.argv[1],720), load(sys.argv[2],192)
-assert set(W)<=set(R)
-profile = [1,8,19,29,36,35,26,14,5,1,0]
-groups = {name:[p for p in R if small_chart(p)==name] for name in 'EMOT'}
-E,M = groups['E'],groups['M']
-big = groups['O']+groups['T']
-assert list(map(len,(E,M,big)))==[24,48,648]
+if __name__=='__main__':
+    R,W = load(sys.argv[1],720), load(sys.argv[2],192)
+    assert set(W)<=set(R)
+    profile = [1,8,19,29,36,35,26,14,5,1,0]
+    groups = {name:[p for p in R if small_chart(p)==name] for name in 'EMOT'}
+    E,M = groups['E'],groups['M']
+    big = groups['O']+groups['T']
+    assert list(map(len,(E,M,big)))==[24,48,648]
 
-table = list(filtration(E+M+big))
-assert [len(C)-len(K) for C,K in table]==profile
-assert len(table[-1][1])==720
-masks = supports(*table[3],24)
-assert min(map(weight,masks))==8
-e8 = {f for f in masks if weight(f)==8}
-assert e8=={select(E,lambda p:(2*p[14]-p[37]-c*p[0])%3==0) for c in range(3)}
+    table = list(filtration(E+M+big))
+    assert [len(C)-len(K) for C,K in table]==profile
+    assert len(table[-1][1])==720
+    masks = supports(*table[3],24)
+    assert min(map(weight,masks))==8
+    e8 = {f for f in masks if weight(f)==8}
+    assert e8=={select(E,lambda p:(2*p[14]-p[37]-c*p[0])%3==0) for c in range(3)}
 
-tabM = list(filtration(M+E+big,4))
-masks = supports(*tabM[4],48)
-base = select(M,lambda p:p[0]!=p[23] and (p[37]+p[14]+p[45])%3==0)
-assert weight(base)==12 and {f for f in masks if weight(f)<=14}=={base}
-for k in range(3):
-    choices = list(complete(M,base,k))
-    valid = [f for f in choices if passes(tabM,48,f)]
-    assert k==2 or not valid
-    print('M size, candidates, survivors',12+k,len(choices),len(valid))
-m14 = set(valid)
-assert m14=={base | (1<<i) | (1<<M.index(tuple(-x%3 for x in p)))
-             for i,p in enumerate(M) if p[0]==p[23]}
-assert len(m14)==12 and len(e8)==3
-assert all(passes(table,72,e|(m<<24)) for e in e8 for m in m14)
-print('joint E8, M14 choices with both large charts retained',len(e8)*len(m14))
+    tabM = list(filtration(M+E+big,4))
+    masks = supports(*tabM[4],48)
+    base = select(M,lambda p:p[0]!=p[23] and (p[37]+p[14]+p[45])%3==0)
+    assert weight(base)==12 and {f for f in masks if weight(f)<=14}=={base}
+    for k in range(3):
+        choices = list(complete(M,base,k))
+        valid = [f for f in choices if passes(tabM,48,f)]
+        assert k==2 or not valid
+        print('M size, candidates, survivors',12+k,len(choices),len(valid))
+    m14 = set(valid)
+    assert m14=={base | (1<<i) | (1<<M.index(tuple(-x%3 for x in p)))
+                 for i,p in enumerate(M) if p[0]==p[23]}
+    assert len(m14)==12 and len(e8)==3
+    assert all(passes(table,72,e|(m<<24)) for e in e8 for m in m14)
+    print('joint E8, M14 choices with both large charts retained',len(e8)*len(m14))
 
-witness = list(filtration(W))
-assert [len(C)-len(K) for C,K in witness]==profile
-assert len(witness[-1][1])==len(W)
-selected = set(W)
-assert select(E,lambda p:p in selected) in e8 and select(M,lambda p:p in selected) in m14
-print('witness partition',sorted(Counter(map(small_chart,W)).items()))
-print('witness residual ranks',*[len(C) for C,K in witness])
-print('witness grid-vanishing ranks',*[len(K) for C,K in witness])
-print('common compatibility costs',*profile)
+    witness = list(filtration(W))
+    assert [len(C)-len(K) for C,K in witness]==profile
+    assert len(witness[-1][1])==len(W)
+    selected = set(W)
+    assert select(E,lambda p:p in selected) in e8 and select(M,lambda p:p in selected) in m14
+    print('witness partition',sorted(Counter(map(small_chart,W)).items()))
+    print('witness residual ranks',*[len(C) for C,K in witness])
+    print('witness grid-vanishing ranks',*[len(K) for C,K in witness])
+    print('common compatibility costs',*profile)
