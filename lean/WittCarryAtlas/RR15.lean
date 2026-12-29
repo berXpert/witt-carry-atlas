@@ -61,4 +61,11 @@ theorem across_halves (v w : Point ι)
   have cancel : ∀ a b : T, (-1 : T)*a + 1*b = 0 → a = b := by decide
   exact funext fun i => cancel _ _ (signed i)
 
+/-- Two equal grid contributions cancel a residual contribution exactly
+when that contribution equals the common grid direction. -/
+theorem fixed_direction (v d : Point ι)
+    (balance : ∀ i, v i + v i + d i = 0) : v = d := by
+  have cancel : ∀ a b : T, a + a + b = 0 → a = b := by decide
+  exact funext fun i => cancel _ _ (balance i)
+
 end WittCarryAtlas.RR15

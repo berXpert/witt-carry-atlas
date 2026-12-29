@@ -27,6 +27,10 @@ coordinates and distinguish $u=U_{27}$. The
 * `across_halves` equates the two common slopes when their signed
   difference vanishes. This is the B component after using the
   $qu$ moment of one in each half.
+* `fixed_direction` proves $v=d$ from $v+v+d=0$ componentwise.
+  In the B test the grid halves each contribute $v$ to the $q p$
+  moment and the residual contribution is $d=e_{U_{27}}-e_{V_{27}}$.
+  The residual quadratic identity is supplied by the research proof.
 
 These conditional identities hold for arbitrary coordinate types.
 Deriving the hypotheses from the arithmetic image, placing the pairs
