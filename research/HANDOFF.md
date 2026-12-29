@@ -400,8 +400,10 @@ intersections and the exact one- or two-degree cost of gluing.
 realization cokernel on all 2,484 minima. Six series occur.
 [RR33](chapter19/rr33/README.md) from `40e9188a` determines minimal
 relations on all 2,484 minima. Only 64 parents require a new cubic.
-[RR34](chapter19/ROADMAP.md#rr34--proposed-next-test) asks for a
-carry-equation explanation of this difference.
+[RR34](chapter19/rr34/README.md) from `72eb0503` explains the cubic
+by cancellation of the two optional slopes.
+[RR35](chapter19/ROADMAP.md#rr35--proposed-next-test) asks which
+classes persist under linear changes of the child variables.
 
 ## Chapter 18
 

@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR34](chapter19/rr34/README.md) derives the minimal cubic count
+$[A+C=0]$ for actual 45 from the carry charts and RR29 minima,
+assuming RR32 generation. Lean checks conditional certificate lemmas.
+The control has no pair and is outside the criterion.
+
 [RR33](chapter19/rr33/README.md) is a finite presentation calculation
 on the RR29 list. Only 64 parents produce a minimal degree-three
 relation. The fixed-ring classes at actual 45 number 54, 108 and 324

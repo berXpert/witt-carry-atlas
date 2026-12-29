@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR34](rr34/README.md) proves that the optional slopes sum to zero
+exactly when a new cubic is needed at actual offset 45.
+
 [RR33](rr33/README.md) computes minimal relations on all 2,484 minima.
 A cubic separates the equal series at 64 and 66 parents.
 

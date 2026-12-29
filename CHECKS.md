@@ -10,6 +10,17 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR34
+
+```sh
+bash research/chapter19/rr34/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and pinned Lean. Rebuilds
+the RR28 cuts, verifies carry charts, quadratic identities and the
+symmetric dual, compares to the committed RR33 counts and compiles
+the two conditional criteria. Run RR33 separately to rebuild its tables.
+
 ### Chapter 19 RR33
 
 ```sh
