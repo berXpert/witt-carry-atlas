@@ -384,3 +384,32 @@ rotations at all-ones anchors. Research proofs with finite checks.
 4. Suggested Astra Lean targets are the polynomial pullback
    and projective commutator coefficient. Researchers can audit
    the eight final refinements and the 40 rank calculations.
+
+## K11 result and Paper III handoff
+
+Base `2df05d3f62a8d3ff262150fc21216918a0a78989` · [Forecast](k11/prediction.md)
+`6727cc5` · [D11](../duality/orbit11/README.md) integrated at
+`2518354` · [Paper III note](k11/README.md) · [All-length theorem](k11/transport.md).
+
+All 2,048 positive gaps close by transporting local errors
+backwards. Exact contact through 23 uses 265 ratio-retaining
+states. The primitive polynomial row gives the strict four-state
+future of the D6 parents at every length, carrying the K9 trit
+on silent returns. Mixed anchors have linear rotations for a
+fixed number of added ternary places. Research proofs with
+finite checks, separate from the D11 Lean group results.
+
+### Next independent cycle K12
+
+1. Freeze the 25-unit test at M = 531441 and exclusive H cut
+   15M + 39366. Start with the primitive test, then transport
+   local errors from K6. Keep K2 recognition. Check the five
+   readings and full cut independently before reindexing.
+2. For the primitive cases still missing a positive term below
+   27, classify the first nonlinear correction at the boundary.
+   Seek all-length transport of the next graded coefficient.
+3. Seek four readings on the K11 domain using a different first
+   scalar or a joint choice of two. Compare D12 separately.
+4. Astra Lean targets are the reverse column identity, primitive
+   annihilator and row valuation. Researchers can audit the
+   transported truncation errors and the nine coordinate covers.
