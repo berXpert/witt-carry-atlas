@@ -388,8 +388,10 @@ in degrees one and two at 51. The correction vanishes at 54.
 minimum of 192 sites at 51 and finds 3,888 minimizing sets.
 [RR27](chapter19/rr27/README.md) from `245636c3` proves the minimum
 at 54 is 576 and classifies 26,244 minima.
-[RR28](chapter19/ROADMAP.md#rr28--proposed-next-test) asks how nonzero
-product correction affects minimum support at 36 and 45.
+[RR28](chapter19/rr28/README.md) from `c2b89475` proves minima
+38, 74, 74 and 184. The shortfalls from tripling are 40 and 38.
+[RR29](chapter19/ROADMAP.md#rr29--proposed-next-test) asks which
+slice profiles occur among all minimum sets at 36 and 45.
 
 ## Chapter 18
 

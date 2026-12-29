@@ -1,5 +1,13 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR28](rr28/README.md).** The arithmetic correction
+alone cannot predict how far minimum support falls below tripling.
+At 45 resetting twelve equal-sign observations leaves every defect
+dimension unchanged and lowers minimum support from 184 to 182.
+The extra two sites are required on the opposite-sign chart. A law
+for the number of compatibility classes can therefore leave open
+how many observations are needed to retain them.
+
 **Update after [RR27](rr27/README.md).** A minimum parent certificate
 carrying the grid direction forces sharp tripling of minimum support
 in this ternary product model. At 54 the minimum is 576. Every

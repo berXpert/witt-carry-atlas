@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR28 · Closed
+
+[Different shortfalls from tripling](rr28/README.md) from `c2b89475` ·
+[Scope](rr28/plan.md) `3f11ea9` · [Witnesses](rr28/verify.py) `c64d7e7` ·
+[Opposite chart](rr28/bounds/README.md) `cb34e780` ·
+[Equal and mixed](rr28/review/README.md) `3a39ea3` ·
+[Slices](rr28/expected.txt) `a17a852` · [Lean](rr28/formal/README.md)
+`5d1051f` · [Replay](../../CHECKS.md#chapter-19-rr28)
+
+The sharp minima at 33, 36, 42 and 45 are 38, 74, 74 and 184.
+The shortfall is 40 at 36 and 38 at 45. Removing the fixed shift
+at 45 restores the shortfall of 40 with the same defect series.
+
+## RR29 · Proposed next test
+
+Classify the possible slice sizes and projected parent defects of
+minimum sets at 36 and 45, including the zero-shift control. Decide
+which features of the RR28 witnesses are forced. Test whether the
+two extra sites at 45 always split across the nonzero slices.
+Freeze a separate forecast before extending the jet census.
+
 ## RR27 · Closed
 
 [Sharp tripling at 54](rr27/README.md) from `245636c3` ·
@@ -12,7 +33,7 @@ Exactly 576 sites are necessary and sufficient even with arbitrary
 partial fibers allowed. The 26,244 minima each use 192 complete
 lines. They have no common site.
 
-## RR28 · Proposed next test
+## RR28 · Original proposal
 
 Compare minimum support at 36 and 45, where the product corrections
 agree and are nonzero. Determine the corresponding parent minima

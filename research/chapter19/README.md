@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR28](rr28/README.md) proves that the shortfalls from support
+tripling are 40 at 36 and 38 at 45 despite equal defect corrections.
+
 [RR27](rr27/README.md) proves that 576 of 2,520 sites suffice at 54
 and fewer cannot work. Every minimum uses complete lines.
 

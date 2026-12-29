@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR28](chapter19/rr28/README.md)** 🟢 🟣 The fixed-grid minima
+are 38, 74, 74 and 184 at offsets 33, 36, 42 and 45. Equal product
+corrections do not imply equal shortfalls from tripling. The control
+at 45 requires 182. ✅ [Lean](chapter19/rr28/formal/README.md)
+proves the supported restriction criterion and combination of local
+bounds. Concrete minima are external.
+
 **[RR27](chapter19/rr27/README.md)** 🟢 🟣 At offset 54 the minimum
 is 576 among arbitrary subsets with fixed grid. All 26,244 minima
 consist of 192 complete lines. ✅ [Lean](chapter19/rr27/formal/README.md)
