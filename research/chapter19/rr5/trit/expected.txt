@@ -1,0 +1,6 @@
+word x A2196 A2214 B3672 H10962
+2122221212111 1 1 0 2 1
+2122222212111 1 1 1 1 2
+1211111121222 2 0 0 1 2
+1211112121222 2 0 1 0 1
+162 substitutions per word, nine head pairs per word under tangent changes
