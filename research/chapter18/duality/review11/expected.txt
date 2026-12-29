@@ -1,0 +1,6 @@
+signed representatives 2048 slots [485, 569, 632, 638, 650, 653, 665, 668, 671, 674]
+parity 0 classes 1012
+parity 1 classes 514
+oriented slots [620, 638, 650, 659, 662, 668, 671] plus one form of support 106
+forced [668, 671, 674] residual pairs 19380 distinct constraints 10082
+nine coordinates excluded
