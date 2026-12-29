@@ -14,6 +14,8 @@ from a finite decoder through 27 units. The latter needs exactly
 291 states even when the decoder can discard the signed ratio.
 The last two sections treat one interior zero separately.
 
+[Smallest worked example](../small-model/README.md) · Three observations distinguish an impossible jet and two normalized contacts at five units.
+
 ### 1. What the measurement retains
 
 Work over $k=\mathbf F_3$. After any initial zeros and $2j+1$
