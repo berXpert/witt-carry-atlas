@@ -284,3 +284,4 @@ import WittCarryAtlas.Binomial.Swap38
 import WittCarryAtlas.Binomial.Rotate39
 import WittCarryAtlas.Binomial.Reverse40
 import WittCarryAtlas.Binomial.Reverse41
+import WittCarryAtlas.Binomial.Reverse42
