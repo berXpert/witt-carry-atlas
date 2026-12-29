@@ -1,0 +1,5 @@
+# C14.176 · Independent test fixed before scoring
+
+Base `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`. Repeat the [C14.172 protocol](../family24/PLAN.md) at 8000, 16000 and 32000, changing only the denominator class to $n\equiv5\pmod{12}$. This is disjoint from both previous classes 1 and 7. Retain every eligible row. Score every positive even simple [37,997] window with invertible marked restriction. Require full factorizations, primality and rank checks. Use the same deletion, ordering and alternating normalization for all order-four rows.
+
+Primary comparison is pooled over the three heights, one vote per order-four fraction. Test both C14.172 margins separately, $\sum U-9\sum B$ and $\sum V-9\sum B$, against strict positivity. Also evaluate their maximum after summation and compare both upper bounds with the exact line mean. Report by height, residual A/B split before deletion and window length, with matching counts, zero matrices, failures and unresolved worst cases. No selection by outcome or change of cutoff. Any additional optimized bound is exploratory.

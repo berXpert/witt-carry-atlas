@@ -1001,6 +1001,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.171 | For positive mass, the signed parity correction reduces to middle-range doubles on either or both sides under the stated inputs. | 🟢 [Audit](chapter14/comparison24/README.md) · 🔵 [Checks](chapter14/comparison24/check.py) |
 | C14.172 | Four-entry zero marginals give a sufficient mean bound met in two finite panels. | 🟢 [Inequalities](chapter14/family24/README.md) · 🔵 [Comparison](chapter14/family24/report.csv) |
 | C14.173 | Lean checks the order-four identities and equal-marginal examples using compiled evaluation for the exhaustive step. | ✅ [Planes](chapter14/formal24/Planes.lean) · [Counts](chapter14/formal24/Counts.lean) |
+| C14.174 | Four-entry zero laws give sharp sign-independent line and single-matching bounds via seven coordinates. | 🟢 [Argument](chapter14/rank25/README.md) · 🔵 [Certificates](chapter14/rank25/sharp.py) |
+| C14.175 | The sieve restricts each side to eight factors on positive mass under earlier inputs. Three cosine sums detect order four. | 🟢 [Reduction](chapter14/comparison25/README.md) · 🔵 [Checks](chapter14/comparison25/check.py) |
+| C14.176 | Both frozen margins miss on 187 new cases. The symmetric majorant is sharp at $88/27$ for independent uniform-trit zero marginals. | 🟢 [Bound](chapter14/family25/README.md) · 🔵 [Panel](chapter14/family25/report.csv) |
+| C14.177 | Lean verifies the C14.172 inequalities and choice after summation. The final implication uses C14.173 compiled evaluation. | ✅ [Bounds](chapter14/formal25/Bounds.lean) |
 
 ## Operator and matrix study
 
