@@ -1,0 +1,1 @@
+Base 02c0e2987b8cc39ab805d637f542d2e7919d08d1. Before the row-21 replay I predict some of the 896 will remain unresolved, with no earlier nonzero than their prior cuts. For the positive states I expect the joint guard to constrain at least one post-boundary path before j=2970. Test the common lattice first.
