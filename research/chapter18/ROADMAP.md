@@ -1,5 +1,19 @@
 # Chapter 18 roadmap
 
+## Dedicated synthesis milestone · S1
+
+[Common definitions and comparison](synthesis/README.md) ·
+[Five-paper plan and next handoffs](synthesis/series.md) ·
+[Replay](../../CHECKS.md#synthesis-s1)
+
+S1 integrates Cycle 45, K11 and D11. The comparison derives the
+48 labeled parent classes from the joint unlabeled orbit and
+strict contact future, and gives the exact sizes of their fibers
+in the 1,024-state prediction problem. Use the [comparison record](synthesis/series.md#standard-record-for-a-comparison)
+for new results. The three research tracks continue at
+[46](#resume-here--cycle-46), [K12](contact-class/ROADMAP.md#next-independent-cycle-k12)
+and [D12](duality/ROADMAP.md#d12-candidates).
+
 [Definitions and examples](README.md) · [Cycle 1 assignments](assignments.md) · [Claim register](../CONJECTURES.md)
 
 Planning base on fetched origin/main is `31c7e7a334b62f37f3a178d9857427b886ffa640`.

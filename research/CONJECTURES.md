@@ -16,6 +16,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.S1.1 · 🟢 [Graph and polar comparison](chapter18/synthesis/README.md#2-one-graph-two-kinds-of-obstruction-and-their-duals) identifies the root injection dual with Cartier at each rounded cut.
+- C18.S1.2 · 🟠 [Four-parent comparison](chapter18/synthesis/README.md#4-a-common-arithmetic-example) under D6, D7 and K11 gives exactly 48 joint classes and next-orbit fiber sizes 1, 2 and 242.
+- C18.S1.3 · 🔵 [Continuation tests](chapter18/synthesis/expected.txt) separate all four strict futures with two fixed four-pair strings. No single test through six pairs does so.
+
 - C18.251 · ✅ [Reverse45](chapter18/formal45/README.md) proves that stable normalized paths with the same terminal constant and ratio through j+1 induce the same low affine permutation.
 - C18.252 · 🟢 [One probe](chapter18/synthetic2/README.md#46-one-input-identifies-the-reading) at width j recovers the legal reading given the terminal constant. The zero probe can fail for every j ≥ 2.
 - C18.253 · 🟢 [Uniform readings](chapter18/synthetic2/README.md#47-uniform-readings-in-a-prescribed-endpoint-fiber) realize each low endpoint pair with relative frequency asymptotic to 9^(−m) under the stated mixing bound.

@@ -2,6 +2,8 @@
 
 ## Arithmetic realizability and parameter geometry
 
+[Series I–V](../synthesis/series.md) · [Comparison across domains](../synthesis/README.md#5-what-carries-across-domains)
+
 Draft · Chapter 18 · Cycles 26–45 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a

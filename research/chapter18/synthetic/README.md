@@ -2,6 +2,8 @@
 
 ## Filtered Frobenius obstructions, arithmetic realizability and carry transport
 
+[Series I–V](../synthesis/series.md) · [Graph and polar comparison](../synthesis/README.md#2-one-graph-two-kinds-of-obstruction-and-their-duals)
+
 Chapter 18 · Cycle 20 · Base `c03f0a53a48cd9db9d742a0dd8f3ce05bebee562`
 
 [Chapter](../README.md) · [Original local model](../cohomology/README.md) · [Lean quotient](../formal20/README.md) · [Checks](check.py) · [Research agenda](../ROADMAP.md) · [Paper II](../synthetic2/README.md)

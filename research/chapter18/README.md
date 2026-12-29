@@ -1,5 +1,12 @@
 # Chapter 18 · Witt arcs and normalized contact
 
+**[Synthesis milestone S1](synthesis/README.md)** · [Papers I–V and assignments](synthesis/series.md)
+
+On the same thirteen-unit parents, predicting every later contact
+takes four states while predicting the next projected orbit takes
+1,024. S1 explains the difference using the graph obstruction,
+its Cartier dual and the information retained by each observation.
+
 [Roadmap](ROADMAP.md) · [First assignments](assignments.md) · [Previous study](../arithmetic/astra/normalized-excess/README.md) · [Chapter 17](../chapter17/README.md)
 
 **How closely can a Witt arc follow one fixed binomial curve, relative
