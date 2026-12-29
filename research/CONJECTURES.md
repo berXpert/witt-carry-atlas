@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.S2.1 · 🟢 [III §6](chapter18/papers/III.md#6-exact-finite-contact) requires exactly 291 unrestricted states for the nine-unit entrance with odd stops 11–27 and later K2 recognition. The ratio is already determined by the answers at 13, 15 and 17.
+- C18.S2.2 · 🟢 [IV §8](chapter18/papers/IV.md#a-bound-on-reusing-readings) rules out a nonzero centered function shared with any one of the three old spaces. Balance on all projective directions characterizes successful completion on the four large fibers for fixed merger choices.
+- C18.S2.3 · 🟠 [V §2](chapter18/papers/V.md#shortest-tests-on-the-four-parents) under K11 gives sharp horizons 4, 10, 14 for two restarted tests, a trace and a final response on the four D6 parents.
+- C18.S2.4 · 🟣 [Vela's second implementations](chapter18/synthesis/s2/README.md#independent-verification) verify the [review](audits/chapter18/README.md) by 384 separating tests, direct capacity counts and all 357,913,940 nonempty strings through fourteen pairs. The upstream arithmetic models are shared.
+
 - C18.267 · ✅ [Loop47](chapter18/formal47/README.md) verifies the signed paths and equality through slot 2n−1 for every probe at n a power of three.
 - C18.268 · 🟢 [Moving bridge](chapter18/synthetic2/README.md#50-exact-width-for-a-moving-bridge) positions first differ at twice the 3-part of their distance, giving liminf one third on this family.
 - C18.269 · 🔵 [Exact widths](chapter18/synthetic2/README.md#51-a-second-probe-saves-one-slot-at-length-twenty) through twenty. At twenty a single common input costs nine slots, two cost eight.

@@ -1,0 +1,25 @@
+one pair [('outside domain', 1164)]
+11-unit depth counts [('0', 940), ('1', 264), ('2', 90), ('3', 42), ('4', 8), ('nontie', 704)]
+units, classes, classes crossing ratios 13 96 16
+units, classes, classes crossing ratios 15 122 4
+units, classes, classes crossing ratios 17 146 0
+units, classes, classes crossing ratios 19 187 0
+units, classes, classes crossing ratios 21 231 0
+units, classes, classes crossing ratios 23 260 0
+units, classes, classes crossing ratios 25 272 0
+units, classes, classes crossing ratios 27 291 0
+orbit12/weights.txt
+by suffix [22, 20, 22, 20] by number of suffixes [64, 32, 23, 2, 0]
+orbit13/gram.txt
+by suffix [28, 24, 22, 15] by number of suffixes [54, 49, 14, 4, 0]
+orbit13/relaxed.txt
+by suffix [12, 12, 5, 10] by number of suffixes [87, 29, 5, 0, 0]
+silent returns per sign at 1..14 pairs [0, 0, 0, 1, 6, 8, 20, 7, 128, 432, 1506, 5031, 9780, 30023]
+first single terminal tests ['1121122212222121122111221112', '1221211111122212212211211222', '1222112111221112112221222112', '2111221222112221221112111221', '2112122222211121121122122111', '2212211121111212211222112221']
+sign, k, multiplier 1 5 2
+terminal 1 1 1/531441 2
+terminal 1 2 1/531441 1
+sign, k, multiplier 2 6 1
+terminal 2 1 1/177147 1
+terminal 2 2 1/177147 2
+first separating traces ['11211111112121121212', '11211122122221222111', '22122211211112111222', '22122222221212212121']

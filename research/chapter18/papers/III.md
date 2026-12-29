@@ -10,8 +10,9 @@ obstruction gives normalized contact in an explicit transfer window,
 including leading terms erased by the ordinary cube quotient.
 We prove a reverse transport formula, locate the first nonlinear
 correction, and distinguish an all-length result on four parents
-from a finite decoder through 27 units. The last section treats
-one interior zero under a separate entrance hypothesis.
+from a finite decoder through 27 units. The latter needs exactly
+291 states even when the decoder can discard the signed ratio.
+The last two sections treat one interior zero separately.
 
 ### 1. What the measurement retains
 
@@ -545,19 +546,58 @@ the gap argument. We make no necessity claim for either family.
 
 ### 6. Exact finite contact
 
-Use the nine-unit entrance with any number of initial zeros.
-Retain the signed ratio and supply the continuation after saving
-the measurements. Require all unit-pair stops through 27 units
-and keep K2 recognition beyond them. Include nonties. Use genuine
-word coordinates through 254 in A and 416 in B.
+Take any number of initial zeros followed by nine units, with no
+interior zeros. Save a measurement of the genuine word coefficients
+through A254 and B416 inclusive before receiving the continuation.
+At every odd stop from 11 through 27 units return nontie or the
+normalized offset, centered C trit and normalized contact. Keep
+K2 recognition beyond 27.
 
-The [K13 calculation](../contact-class/k13/README.md) gives
-**291 states** in this model. Of the 272 classes through 25 units,
-thirteen split in two and three split in three. The largest fiber
-over a signed ratio now has twelve states. Consequently three
-additional stored trits are necessary and sufficient. The same
-five fixed linear readings suffice to compute the stored label.
-These are different cost measures.
+**Finite theorem.** Exactly **291 states** are necessary and sufficient
+without external labels. Thus six unrestricted stored trits are sharp,
+since $3^5<291\le3^6$. If the signed ratio is supplied, three
+additional stored trits are sharp. Five fixed linear readings beyond
+the ratio suffice to compute the label.
+
+**Upper bound.** The [K13 calculation](../contact-class/k13/README.md)
+handles stops 13, 15, 17, 19, 21, 23, 25 and 27 and later recognition.
+Of the 272 classes through 25 units, thirteen split in two and three
+split in three. The largest fiber over one ratio has twelve states.
+Indexing within that fiber uses three trits. Alternatively enumerate
+the 291 states globally, recovering the ratio from the state.
+
+For the additional stop at 11 units, $M=243$. The [sparse test](../../audits/chapter18/states.py)
+on all 2,048 unit words gives 704 nonties and respectively 940, 264,
+90, 42 and 8 first hits at depths 0 through 4. No tie is silent.
+The ratio therefore supplies the answer by K4 independently of the
+initial zeros. At depth i return $r/M=-3^{-i}$ with the corresponding
+C trit. Use [`decode_all`](../contact-class/k13/contact27.py) to include
+this stop. The original `decode` retains the K13 domain starting at 13.
+
+**Lower bound.** Start with a single class of all reachable labels.
+Refine only by answers to common continuations, omitting the 11-unit
+stop and later K2 questions. The [first calculation](../../audits/chapter18/README.md)
+and [independent check](../synthesis/s2/quotient.py) give the following
+cumulative counts.
+
+| Last stop | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Distinct response functions | 96 | 122 | 146 | 187 | 231 | 260 | 272 | 291 |
+| Classes crossing signed ratios | 16 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Through 17 we use all 336 continuations of two to four pairs.
+Every remaining class now determines one signed ratio, so later
+negative hits and nonties agree within it. Compare the silent
+dictionaries on their common keys. For every pair of labels whose
+entries differ at a stop, select its first differing suffix in
+lexicographic order. The [second calculation](../synthesis/s2/expected.txt)
+uses just 48 more distinct suffixes across the five later stops.
+It checks the resulting 384 tests on all 291 states with no ratio
+in the answer signature. Every state is separated. This also proves
+the conditional lower bound inside the twelve-state fiber. The
+intermediate counts omit questions beyond the displayed horizon,
+so the 260 at 23 and K11's 265 with later recognition concern
+different partitions.
 
 For example take one initial zero and either prefix
 `211112222` or `211222111`. Both previously had label
@@ -589,8 +629,9 @@ covering the whole positive chain.
 All 128 positive overflows hit strictly below $3D$. The
 [precision certificates](../contact-class/k13/README.md#precision-beyond-twice-the-boundary)
 use the downstream row to bound omitted terms. The largest offset
-is 111537. The four parents of §4 still require only the sign and graded trit for their strict
-future at arbitrary pair length.
+is 111537. On the four parents of §4, the sign and graded trit
+still suffice for arbitrary pair length. [Paper V §2](V.md#shortest-tests-on-the-four-parents)
+recovers them from a single final answer.
 
 ### 7. A separate entrance with one interior zero
 

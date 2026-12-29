@@ -6,6 +6,10 @@ Base `02c0e2987b8cc39ab805d637f542d2e7919d08d1` on
 [Replay transcript](results.txt) · [Independent roadmap](../ROADMAP.md)
 
 **All 27-unit stops close with 291 ratio-retaining states.**
+[S2](../../synthesis/s2/README.md) proves the same minimum when the
+ratio can be discarded. Use `contact27.decode_all(saved,t)` for
+every odd stop from 11 through 27 and later K2 recognition.
+The original `decode` keeps the exact stops from 13 through 27.
 The largest fiber grows from nine to twelve. The same five
 readings still work. [Paper III §6](../../papers/III.md#6-exact-finite-contact)
 gives the separation proof and one three-way split appears
@@ -128,5 +132,6 @@ NumPy, C++17, pkg-config and GMP. An optional absolute argument
 reuses a K6 row file. Keep assertions enabled. For the decoder
 use `PYTHONPATH=k13:k12:k11:k10:k9:k8:k7:k5`, then
 `contact27.save(A,B)` on absolute word coefficients through
-254 and 416 and `contact27.decode(saved,t)` on the supplied
-unit continuation. Use `legacy=True` for K2 recognition.
+254 and 416 and `contact27.decode_all(saved,t)` on the supplied
+unit continuation. Use `contact27.decode(saved,t,legacy=True)`
+for the earlier K2 recognition mode.

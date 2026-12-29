@@ -463,6 +463,12 @@ checks, separate from Astra Lean's D13 kernel count.
 
 ### Next independent cycle K14
 
+[S2 assignments and acceptance tests](../synthesis/s2/assignments.md#k14--can-a-reachable-cancellation-actually-be-silent)
+start from the unrestricted 291-state minimum in III §6. Keep
+the 11-unit extension in `decode_all` and the historical K13
+entry point separate. Start the all-length investigation with
+120 zero-count and 108 positive-count prefixes still unresolved.
+
 1. Freeze 29 units at M = 4782969 with exclusive graph cut
    15M + 354294. Keep K2 recognition. Test the K13 labels,
    five readings and full cut separately before reindexing.

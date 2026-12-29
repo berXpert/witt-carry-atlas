@@ -798,9 +798,14 @@ shows the strict refinements with witnesses.
 
 ## D14 candidates
 
-* Vary the final differences at and above 67. Can any single
-  D12 output direction survive a fourth-moment test together
-  with new readings? Seek a smaller binary refinement.
+[S2 assignments and acceptance tests](../synthesis/s2/assignments.md#d14--can-five-new-common-readings-predict-every-child)
+replace the old D12 line-retention question. [IV §8](../papers/IV.md#a-bound-on-reusing-readings)
+excludes every old direction by exact counts.
+
+* Search new common five-dimensional spans, varying the final
+  differences at and above 67. Fix the merger pattern per suffix
+  before testing balance. Check the small fibers too. Separately
+  try to reduce the 25 ambiguous keys needing the conditional bit.
 * Decide direct seven-output decoding on both orientations, or
   improve the oriented support bounds of 10 through 65.
 * Explain the asymmetry of four-repair patterns in terms of
