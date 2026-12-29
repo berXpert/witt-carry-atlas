@@ -1,0 +1,13 @@
+future 4
+joint 48
+labeled 48
+orbit 30
+labeled fiber sizes and frequencies [(1, 32), (2, 12), (242, 4)]
+strict contact fiber sizes [256, 256, 256, 256]
+pairs 1 cumulative 2 single-suffix classes [(2, 4)]
+pairs 2 cumulative 2 single-suffix classes [(1, 2), (2, 14)]
+pairs 3 cumulative 2 single-suffix classes [(1, 2), (2, 62)]
+pairs 4 cumulative 4 single-suffix classes [(1, 28), (2, 226), (3, 2)]
+pairs 5 cumulative 4 single-suffix classes [(1, 66), (2, 946), (3, 12)]
+pairs 6 cumulative 4 single-suffix classes [(1, 362), (2, 3718), (3, 16)]
+dual basis checks through 81, iterates through 5

@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Synthesis S1
+
+From [the synthesis directory](research/chapter18/synthesis/README.md#replay-and-evidence)
+run `python3 -B check.py | diff -u expected.txt -` with pipe failure
+enabled. This checks the comparison using D7 representatives and the
+K11 decoder. The underlying arithmetic enumerations have separate replays.
+
 ### Cycle 45
 
 Run [mid45](research/chapter18/mid45/README.md#replay),

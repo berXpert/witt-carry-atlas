@@ -314,6 +314,13 @@ leave C14.70 open.
 
 ## Chapter 18
 
+**Synthesis S1** begins at `ae21e56f50afa1853531880343df8e91e771f136`
+with [predictions](chapter18/synthesis/forecast.md) `051ae59`.
+Use the [shared notation](chapter18/synthesis/README.md) and
+[paper assignments](chapter18/synthesis/series.md) across the
+main, contact and duality threads. The comparison uses the D7
+state descriptions and K11 transport as arithmetic inputs.
+
 Cycle 45 began at `0367447fe00c8e105fc1801ef653cbce8228963c`.
 [Astra Researcher](chapter18/mid45/README.md) `3e4b57e` proved
 the polylogarithmic overhead. [Astra Lean](chapter18/formal45/README.md)

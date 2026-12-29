@@ -6,6 +6,10 @@
 
 ## Chapter 18
 
+[Synthesis S1](chapter18/synthesis/README.md) compares Cycle 45,
+K11 and D11 using common definitions. See the [series plan](chapter18/synthesis/series.md)
+for Papers I–V and the next cross-thread questions.
+
 [Cycle 36](chapter18/ROADMAP.md#cycle-36--results) reaches 55 units,
 controls the first positive offset and computes the distribution
 conditional on midpoint survival. [Cycle 37](chapter18/ROADMAP.md#cycle-37--results)
