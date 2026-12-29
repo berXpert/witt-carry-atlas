@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR33](chapter19/rr33/README.md) is a finite presentation calculation
+on the RR29 list. Only 64 parents produce a minimal degree-three
+relation. The fixed-ring classes at actual 45 number 54, 108 and 324
+for 64, 66 and 70 parents. Lean proves the abstract quotient step.
+A carry-based criterion beyond these data remains open.
+
 **[RR32](chapter19/rr32/README.md)** 🟢 🟣 Child realization fails
 in degrees 1–6 at 36 and 1–8 at 45 and its control. Six distinct
 series occur on the seven profiles. ✅ [Lean](chapter19/rr32/formal/README.md)

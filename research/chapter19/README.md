@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR33](rr33/README.md) computes minimal relations on all 2,484 minima.
+A cubic separates the equal series at 64 and 66 parents.
+
 [RR32](rr32/README.md) computes the cokernel of child realization
 for every RR29 minimum and gives explicit bases and degree bounds.
 

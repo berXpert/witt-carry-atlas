@@ -65,8 +65,10 @@ linear and quadratic generators for all RR29 restriction kernels.
 intersections and the exact one- or two-degree cost of gluing.
 [RR32](chapter19/rr32/README.md) from `737af688` computes the
 realization cokernel on all 2,484 minima. Six series occur.
-[RR33](chapter19/ROADMAP.md#rr33--proposed-next-test) asks which
-relations distinguish the graded cokernels at equal dimensions.
+[RR33](chapter19/rr33/README.md) from `40e9188a` determines minimal
+relations on all 2,484 minima. Only 64 parents require a new cubic.
+[RR34](chapter19/ROADMAP.md#rr34--proposed-next-test) asks for a
+carry-equation explanation of this difference.
 
 ## Chapter 18
 
