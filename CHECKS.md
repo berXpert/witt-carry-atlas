@@ -8,6 +8,18 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 19
+
+[RR1](research/chapter19/README.md) uses the sparse recurrence. From
+the root run both implementations and compare the six review rows to
+the [certificate table](research/chapter19/review/README.md).
+
+~~~sh
+set -eo pipefail
+python3 -B research/chapter19/check.py | diff -u research/chapter19/expected.txt -
+python3 -B research/chapter19/review/check.py
+~~~
+
 ## Chapter 18
 
 ### Small model SM1

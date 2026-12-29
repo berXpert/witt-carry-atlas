@@ -14,6 +14,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 19
+
+- C19.RR1.1 · 🟢 [Finite duality](chapter19/README.md) identifies the dual interpolation obstruction with complementary-degree functions supported on the image. Conflicting histories contribute a separate quotient.
+- C19.RR1.2 · 🔵 [Five- and seven-unit profiles](chapter19/expected.txt) check restriction and supported point-mass constraints on all SM1 sign sectors at seven units and (2,1) at five.
+- C19.RR1.3 · 🔴 A bijection after adding the third pair need not preserve linear rank. In both seven-unit sign types rank rises from five to six.
+- C19.RR1.4 · 🟣 [Independent certificates](chapter19/review/README.md) give exact degree two for each indicator on reachable seven-unit observations at two and three pairs. Rejection is excluded.
+
 ## Chapter 18
 
 - C18.SM1.1 · 🔵 [Ghost census](chapter18/small-model/sm1/README.md) tests all 128 seven-unit words. The first pair decides contact exactly in the equal-sign sectors. Two pairs suffice in all four sectors.

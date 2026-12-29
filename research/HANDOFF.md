@@ -334,6 +334,13 @@ From fetched `e3e891459c6ff0aee17ff70e0726c35a382574c0`, Astra Researcher
 The [results and commits](chapter14/ROADMAP.md#cycle-1-results--2026-12-28-utc)
 leave C14.70 open.
 
+## Chapter 19
+
+[RR1](chapter19/README.md) starts from SM1 merge `86d1791f`. The
+[review](chapter19/review/README.md) supplies explicit indicators and
+lower bounds. Follow the [RR2 proposal](chapter19/ROADMAP.md) for
+nine units. Retain both the reachable image and word multiplicities.
+
 ## Chapter 18
 
 **SM1 complete.** [Five-unit calibration and seven-unit test](chapter18/small-model/README.md)
