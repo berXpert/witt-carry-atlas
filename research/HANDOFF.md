@@ -382,8 +382,10 @@ through 35. At 36 the opposite-sign depth-32805 chart doubles the
 cubic cost from eight to sixteen. [RR24](chapter19/rr24/README.md)
 from `18630e9e` verifies the law at 39, 42 and 45. The cubic cost
 rises to 29 at 45, with the same product correction as at 36.
-[RR25](chapter19/ROADMAP.md#rr25--proposed-next-test) asks whether the
-correction repeats at 54.
+[RR25](chapter19/rr25/README.md) from `8d26ee91` finds new costs
+in degrees one and two at 51. The correction vanishes at 54.
+[RR26](chapter19/ROADMAP.md#rr26--proposed-next-test) asks when a
+subset of residual observations determines the entire defect.
 
 ## Chapter 18
 

@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR25](chapter19/rr25/README.md) refutes the repeated correction.
+  The defect grows by t + t² at 51 and the product is exact at 54.
+- 🟣 [Independent audit](chapter19/rr25/review/README.md) confirms the
+  predicted ranks through four. [Residual checks](chapter19/rr25/verify.py)
+  verify the remaining coefficients through stabilization.
+- ✅ [Lean](chapter19/rr25/formal/README.md) proves the five-point
+  detection argument and degree-one splitting under chart hypotheses.
+
 - 🟢 [RR24](chapter19/rr24/README.md) verifies the defect law at
   offsets 39, 42 and 45, including cancellation of the shift correction.
 - 🟣 [Compressed audit](chapter19/rr24/review/README.md) checks all

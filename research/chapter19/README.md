@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR25 · The correction vanishes at 54](rr25/README.md)** finds
+invariance at 48 and two new classes at 51. At 54 a subset of 384
+residual parents forces the full ternary product.
+
 **[RR24 · The transition law survives a fixed shift](rr24/README.md)**
 finds unchanged costs at 39 and 42. At 45 the cubic cost rises to 29.
 The product correction equals the one at 36 even though twelve shifts

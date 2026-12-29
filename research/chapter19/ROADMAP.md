@@ -1,5 +1,30 @@
 # Chapter 19 roadmap
 
+## RR25 · Closed
+
+[The correction vanishes at 54](rr25/README.md) from `8d26ee91` ·
+[Protocol](rr25/plan.md) `c94d434` · [Frozen forecast](rr25/forecast.txt)
+`3cffd0d` · [Raw charts](rr25/carry/README.md) `150c681` ·
+[Independent audit](rr25/review/README.md) `ba0cda4` ·
+[Comparison](rr25/verify.py) `43e9792` · [Lean](rr25/formal/README.md)
+`78f1c73` · [Replay](../../CHECKS.md#chapter-19-rr25)
+
+At 48 the cost stays fixed. At 51 the new linear and quadratic
+classes change the starting polynomial. At 54 the product correction
+is zero, already contradicting the old correction in degree two.
+
+## RR26 · Proposed next test
+
+When do residual parents carrying the grid direction determine
+the entire compatibility quotient?
+
+1. Test which chart subsets suffice at 51. Start from the 384-parent
+   certificate and distinguish sufficiency from minimality.
+2. Compare the lower and upper bounds at 36, 45 and 54. Identify
+   the role of partial fibers, fixed displacements and diagonal lines.
+3. Freeze predictions for the next extension before its census
+   and formalize the quotient bounds under the verified hypotheses.
+
 ## RR24 · Closed
 
 [Transition with a fixed shift](rr24/README.md) from `18630e9e` ·
@@ -13,7 +38,7 @@ The cubic cost stays at 16 through 44 and reaches 29 at 45.
 The product corrections at 36 and 45 agree. The twelve shifted
 sites change the compatibility equations in degrees two and three.
 
-## RR25 · Proposed next test
+## RR25 · Original assignment
 
 Does the product correction repeat at 54?
 
