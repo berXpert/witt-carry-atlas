@@ -1,0 +1,10 @@
+model 1 5 300 444 468 468
+model 2 4 300 408 408 468
+model 3 3 300 364 372 468
+model 4 2 300 408 408 468
+model 5 1 300 444 468 468
+checked forms 10935
+id scored order4 repeat W single any extra certified ok
+23 847 188 0 20 80 101 2 103 122
+24 848 190 0 35 81 108 2 110 130
+25 886 187 0 23 71 92 2 94 116
