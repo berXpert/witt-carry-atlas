@@ -1,0 +1,6 @@
+linear grid parametrization verified on 26244 points
+per allocation and transverse class: 1134 supports with S=0, 3402 with S nonzero
+distinct grid sextets 118098 per residual support 13122 per support and allocation 4374
+joint selections 535692528
+full optimal supports 2008846980
+all placements and shifts on one layout per RR17 case: 7290 supports
