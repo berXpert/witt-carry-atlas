@@ -650,3 +650,57 @@ strict contact tests use a different target. No stop domain changes.
   the counted generators to D6 normal forms.
 
 Coordinate any change of stop domain with the contact track.
+
+## D11 results
+
+Base `2df05d3f62a8d3ff262150fc21216918a0a78989`. Coordinated
+with K11 on the distinction between its ratio-retaining contact
+states through 23 units and our full orbit prediction from 13 to
+15 units. The duality stop domain is unchanged.
+
+1. **Simultaneous moments.** [Vela](orbit11/README.md) `035007f`,
+   forecast `36a3813`, on `codex/vela-18-dual11`. Five common
+   linear readings of E with labels require at least **14 positions**
+   below relative cut 1305. At thirteen one support passes all
+   four individual Gram rank bounds. Adding the first two matrices
+   gives rank 18 against a bound of 16. On the unrestricted prefix
+   independent columns can satisfy all completed moments through
+   degree four while failing prediction. Through degree eight,
+   163 distinct completed outputs per suffix suffice together with
+   the moment and merger equations on the large classes.
+2. **Normalized readings.** [Vela review](review11/README.md)
+   `ca0e50f`, forecast `0eee8aa`, on `codex/vela-18-dual11-review`.
+   At D10's projected cuts, ten coordinates of normalized B are
+   necessary and sufficient. The chosen ten separate all 2,048
+   signed representatives before identifying orientations.
+   Eight linear outputs distinguish the 1,024 classes after using
+   slot 135 internally to orient. This counts outputs after
+   normalization. Seven remain open.
+3. **Matched lengths.** [Astra Researcher](matrix11/README.md)
+   `f9673e6`, forecast `2feae5b`, on `codex/astra-18-dual11`.
+   For each row test 20 triangle fits subject to divisibility
+   and 15 pair fits omitting the other input. This covers all
+   matched lengths through 378. There are 1,068 maximal requests,
+   yet shortening a length can destroy feasibility. The replay
+   includes 186 direct row checks.
+4. **Truncated group.** [Astra Lean](formal11/README.md)
+   `4ded390` on `codex/lean-18-dual11`. The initial stabilizer
+   has a verified group law and unique ordered generator forms
+   at the parameter cut. All 64 audits passed. Higher matrix
+   windows and numerical classifications remain separate.
+
+## D12 candidates
+
+* For the labeled five-form problem, combine the moment conditions
+  with actual separation on nested final row sets. Determine how
+  far one can extend a partial solution on the unrestricted prefix.
+* Decide seven linear outputs on the oriented projected orbit or
+  reduce support for eight. Distinguish orientation access from
+  the number of output trits.
+* Describe which one-slot reductions lose matched feasibility and
+  when an additional reduction restores it. Compare independent
+  input and output cuts.
+* In Lean extend the parameter action to the absolute matrix
+  windows and identify the kernel introduced by truncation.
+
+Coordinate any change of stop domain with the contact track.
