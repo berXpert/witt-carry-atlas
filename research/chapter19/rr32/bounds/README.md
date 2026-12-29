@@ -37,7 +37,7 @@ Since the full kernel has series $h+tP$, and H injects by the
 degree are
 
 $$
-\dim D(F)_d = \dim L_d - \dim K_d - [t^d](h+tP),\qquad
+\dim D(F)_d = \dim L_d - \dim K_d - [t^d]\bigl(h+tP\bigr),\qquad
 \dim D_{\rm parent}(F)_d = \dim D(F)_d + [t^d]tP.
 $$
 
