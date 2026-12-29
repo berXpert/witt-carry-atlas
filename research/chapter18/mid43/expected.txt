@@ -1,0 +1,9 @@
+blocks 1 projective 2
+blocks 2 projective 4
+blocks 3 projective 8
+blocks 4 projective 16
+blocks 5 projective 32
+blocks 6 projective 64
+separator cases 466560 needed 5184
+sign 1 surviving squared bias numerator 1090684 denominator 45832900 uniform 0
+sign 2 surviving squared bias numerator 1156528 denominator 54878464 uniform 0
