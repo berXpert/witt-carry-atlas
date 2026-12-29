@@ -11,7 +11,8 @@ and successive carries. The graph obstruction of Paper III instead
 allows every polar functional, with a prescribed reading on the
 root. We determine which scalar tests survive reparametrization
 and explain the preprocessing needed for a sharp seven-output
-arithmetic measurement.
+arithmetic measurement. We compare a single graded residue with
+the additional readings required for next-orbit prediction.
 
 In §§1–4 C denotes Cartier, written $\mathcal C$ in the series.
 A polar reading acts on an absolute jet before any stripping.
@@ -270,3 +271,84 @@ It implies neither an invariant linear map on unnormalized jets
 nor optimal input support. See [D1 replay](../duality/README.md#replay-and-scope)
 for the underlying finite tests. A determinant construction and
 global duality outside these windows remain open.
+
+### Recovering orientation from the support
+
+The [D13 seven-output map](../duality/review13/seven.txt) reduces
+the support to **65** slots of normalized B. It uses ten odd slots
+already in that support to determine the orientation. Their tuples
+on the chosen representatives form a set of size 412 disjoint from
+its negative. Membership decides whether to negate the odd slots
+before applying the seven forms. This lookup is nonlinear. Without
+it the same matrix gives only 1,586 codes on 2,048 signed rows and
+changes every code upon reversal. Hence some different classes
+collide. Whether seven linear readings alone admit a decoder for
+both signs remains open.
+
+An alternative on **24** slots has no orientation step. Write X
+for the tangent-normalized B vector starting at absolute degree
+4184. Take the [seven even forms](../duality/review13/even.txt)
+and append the bit
+$$
+ (X_{659}-X_{671})^2.
+$$
+The even forms have 894 joint values. Reversal fixes these and
+negates the last difference. Squaring it resolves every remaining
+tie on either orientation. An invariant linear form on the entire
+vector space can use only even positions, since each odd coordinate
+changes sign. Even the complete even part has just 1,012 values
+on this table. The final quadratic therefore does essential work.
+
+The [finite checks](../duality/review13/README.md) also distinguish
+coordinate selection from linear compression. The particular ten
+slots of D11 realize all $3^{10}$ ordered differences on oriented
+rows. Every rank-deficient linear map on those slots kills a
+realized nonzero difference. This argument leaves other ten-slot
+supports open.
+
+## 8. One parent trit and a 242-way prediction problem
+
+Use the four words with arbitrary initial zeros from
+[Paper V §2](V.md#2-a-common-arithmetic-example). Both tasks start
+on the same domain. Their input conventions determine which dual
+readings can be compared.
+
+**Recovering the graded trit.** With $x=s$ we have
+$\tau=xsH_{10962}$. The direct reading in §6 uses a cube slot.
+For projected E and H in a common parameter, set
+$$
+ i=3698,\quad j=11474,\quad U=2t^{-i}[E],\quad
+ R=[H]+t^{7290}[E].
+$$
+At relative cut 1413 from degrees 2916 and 10206,
+[D6](../duality/orbit6/README.md#the-trit-residue) gives
+$$
+ \tau=1+2[t^{144}]\,t^{1-j}R' U^{143}.
+$$
+This is one output trit after preprocessing. The measured pair
+suffices without the labels, although constructing the pair from a
+word uses s. The shift commutes with substitution through the cut,
+and normalization fixes the indicated residual coefficient even
+under reversal. The first two suffixes at zero initial zeros
+coincide after normalization one slot earlier. Thus the cut is
+sharp. The formula does not put the original cube-slot functional
+in the annihilator of cubes.
+
+**Predicting the next orbit.** Supply the labeled parent orbit at
+relative cut 1458. On a fixed suffix with at least 14 initial zeros
+the trit and the whole supplied orbit are constant, yet there are
+242 distinct next-orbit answers. Four additional trits cannot
+separate them. The [D8 five-form maps](../duality/orbit8/README.md)
+may depend on the suffix. In contrast, for one common linear map
+on E in the original word parameter below relative cut 1305,
+[D11](../duality/orbit11/README.md) excludes five forms on thirteen
+or fewer positions. [D13](../duality/orbit13/README.md) uses five
+common trits on 324 positions, with a sixth linear form tested
+only for zero on 25 ambiguous keys. The extra form uses 20 of the
+same positions. This supplies a decoder with a conditional bit
+and leaves five common linear readings alone undecided.
+
+The normalized seven-output theorem in §7 uses projected A and B,
+with no labeled parent supplied. Its support counts slots after
+joint reduction. Neither that count nor the number of trits in the
+residue formula measures the cost of constructing the input jets.
