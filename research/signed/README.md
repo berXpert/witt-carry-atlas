@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 27](../chapter14/ROADMAP.md#cycle-27-results--2026-12-29-utc)** classifies [sign comparisons](../chapter14/rank27/README.md), prescribes a [matching before the factor cap](../chapter14/comparison27/README.md), resolves [archived ambiguities](../chapter14/family27/README.md) and verifies the [witness bound](../chapter14/formal27/README.md).
+
 **[Cycle 26](../chapter14/ROADMAP.md#cycle-26-results--2026-12-29-utc)** proves [sharp radii](../chapter14/rank26/README.md), classifies [six-coordinate supports](../chapter14/comparison26/README.md), passes the [frozen symmetric test](../chapter14/family26/README.md) and checks the [joint witness in Lean](../chapter14/formal26/README.md).
 
 **[Cycle 25](../chapter14/ROADMAP.md#cycle-25-results--2026-12-29-utc)** gives [optimal bounds](../chapter14/rank25/README.md), an [order-four filter](../chapter14/comparison25/README.md), a [fresh comparison](../chapter14/family25/README.md) and [Lean inequalities](../chapter14/formal25/README.md).

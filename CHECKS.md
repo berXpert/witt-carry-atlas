@@ -1847,6 +1847,18 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 27
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-27-results--2026-12-29-utc) from the root with Python 3.9+ and Lean 4.30.0.
+
+~~~sh
+set -eu
+sh research/chapter14/family27/replay.sh
+sh research/chapter14/formal27/check.sh
+~~~
+
+These check the 10,935 abstract forms, local arithmetic identities and exponents, all 781 archived rows, agreement of the two deletion models on 1,058 labeled graphs and the [Lean witness](research/chapter14/formal27/README.md). Cycle 26 gives the underlying PARI replay. The analytic sieve and occurrence of prime quotients are outside these checks.
+
 ## Chapter 14 · Cycle 26
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-26-results--2026-12-29-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.

@@ -1019,6 +1019,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.179 | A unique matching or five-clique is optimal for support alone under the two disjoint radical constraints. | 🟢 [Argument](chapter14/comparison26/README.md) · 🔵 [Replay](chapter14/comparison26/report.txt) |
 | C14.180 | The frozen test passes on 216 rows. The sharp four-position radius for existence alone is $32/297$. | 🟢 [Certificate](chapter14/family26/README.md) · 🔵 [Comparison](chapter14/family26/report.csv) |
 | C14.181 | Lean verifies the symmetric bound, projections, extremizer and joint witness. Enumerated counts inherit compiled evaluation. | ✅ [Symmetric](chapter14/formal26/Symmetric.lean) |
+| C14.182 | One signed matching comparison resolves fully active ambiguous graphs. Four normalized cases need two when inactive vertices are allowed. | 🟢 [Classification](chapter14/rank27/README.md) · 🔵 [Exhaustion](chapter14/rank27/report.txt) |
+| C14.183 | Under earlier inputs a prescribed matching has positive mass before the twelve-factor cap, with both tails rough at $X^{0.28}$. | 🟢 [Research argument](chapter14/comparison27/README.md) · 🔵 [Finite checks](chapter14/comparison27/check.py) |
+| C14.184 | All 42 fully active ambiguous labeled graphs occur. One comparison resolves 75 missed successes and 81 controls. | 🔵 [Audit](chapter14/family27/README.md) · [Pairs](chapter14/family27/report.txt) |
+| C14.185 | Lean proves the strict $32/297$ witness threshold for weighted lists and checks all 15 boundary distances. | ✅ [Witness](chapter14/formal27/Witness.lean) |
 
 ## Operator and matrix study
 
