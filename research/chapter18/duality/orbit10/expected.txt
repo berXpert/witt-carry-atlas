@@ -1,0 +1,8 @@
+six forms, positions 122 keys 1032
+choices 0011 tail (1294, 1297, 1298, 1300, 1303, 1304) sets 1005
+choices 0011 tail (1294, 1295, 1297, 1298, 1300, 1303, 1304) sets 446
+choices 1111 tail (1297, 1298, 1300, 1301, 1303, 1304) sets 1927
+choices 1111 tail (1295, 1297, 1298, 1300, 1301, 1303, 1304) sets 458
+choices 1111 tail (1294, 1297, 1298, 1300, 1301, 1303, 1304) sets 499
+choices 1111 tail (1294, 1295, 1297, 1298, 1300, 1301, 1303, 1304) sets 46
+viable masks 44 candidates 4381 rank survivors 70096 Gram survivors 0
