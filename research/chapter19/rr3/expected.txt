@@ -1,0 +1,140 @@
+1 1 1 ranks 1 3 6 8 9 9
+3402 degree=2 P=+1-a-b+aa-ab+bb w=222000000
+3564 conflict 21111122121 21111222212
+3618 conflict 21111122121 21121211111
+3636 conflict 21111122121 21111222212
+3642 conflict 21111122121 21211222211
+1 1 2 ranks 1 5 15 31 50 65 67 67
+3402 degree=2 P=+1-a-b+aa-ab+bb w=2000002000000020000000000000000000000000000000000000000000000000000
+3564 degree=4 P=+a+b-aa-ac-ad-bb+bc+bd-aab+aac+aad-abb+acc-acd+add-bbc-bbd+bcc-bcd+bdd-aabb-aabc-aabd-aacc+aacd-aadd+abbc+abbd+abcc-abcd+abdd-bbcc+bbcd-bbdd w=2112120002220010212021212110212001221000000000000002110221012201120
+3618 conflict 21111122121 21121211111
+3636 conflict 21111122121 21121211111
+3642 conflict 21211222211 21222111122
+1 1 3 ranks 1 7 28 78 115 116 116
+3402 degree=2 P=+1-a-b+aa-ab+bb w=22121100110021010111212111102122200110211220222112010010021101120000010212222021220102201120122202022121012210211011
+3564 degree=4 P=+a+c-e-f-aa+ab-ac-ad-bc-bd-bf+cf+df-ee-ef+ff+aab+aac-aae-abd+abe-abf+acc-acd-ace-acf-add-aef+bbc-bbe-bbf-bcc+bce+bcf+bdd+bde-bdf+bee+bef+bff-ccd+cce+ccf+cdd-cde-cdf+cee-cff-dee+dff-eef-aabb-aabe-aadd-aaee-aaef+aaff-abbc-abbd+abbe-abbf-abce+abde+abee+abef-acce+accf-acdd-acdf-acee-acef w=11110121001022222012021111202011210220202011112001100102201210220002221010202022211001000020100220022112002121011001
+3618 degree=4 P=-b+d+f-ab-ad-af+bb+bd+be+bf-cc+cd-dd+de+df-ef-ff+aab+aac-aae-aaf+abc+abd+abf+acc-acf-add-adf-aef-aff-bbd+bbe+bbf+bcc-bcd+bce+bcf-bdd-bde+bef-bff+ccd+ccf-cdd+cde-cef-cff-ddf-dee-eef+aabb-aabc-aabd-aabe+aacc+aace+aacf-aadd-aade+aadf-aaee-aaef+aaff-abbc+abbd-abbe+abcd+abcf-abde+abdf-abee+abef+abff+accd+acce+accf-acdd+acde-acdf+acee w=22220212002012101000010122101112122210002022221002200221111121101010111120221011122002001210002110101221001212022002
+3636 degree=4 P=-a+b+c+d-e+f-aa+ab+ac-ad+ae+af-bb+bc-bf-ce-de+df-ee+ef+aab-aac+aad-aae-aaf-abd+abe-acc-ace-acf-add+ade-adf-aee+aef-aff-bbc-bbd-bbe+bbf-bcc+bce+bcf+bdd-bde+bdf-bee-bff+ccd+cce+cdd-cde+cee-cef-cff-ddf-dee-dff+eef+eff-aabe+aacc-aacd-aace+aacf-aadd+aade-aadf-aaef+aaff-abbc+abbd-abbe+abbf+abcc-abce+abcf-abde-abdf+abee+abef-abff+acce-accf-acde-acdf+acee-acef w=11110121001022222012021111202011210220202011112001100102201210220002221010202022211001000020100220022112002121011001
+3642 degree=4 P=+a+b+c+d-e-f+aa-ae-bb-be+bf+cc-cd+ce-cf+dd-ee+ef-aac-aad-aaf-abc+abd+abe-acc+acd-ace-ade-adf+aee+aef-aff-bbd+bbe-bbf+bcc+bcd-bdd+bde+bef+bff-ccd+cce+ccf-cdd+cde+cdf+cee-cef-ddf+eef-eff+aabc+aabd+aacc+aacd+aacf-aaee-abbd+abbe-abcc-abcd-abce+abcf+abde-abee-accd-acce-accf-acdd-acee-acef w=11110121001022222012021111202011210220202011112001100102201210220002221010202022211001000020100220022112002121011001
+quotient 3
+1 1 4 ranks 1 9 45 110 120 121 121
+3402 degree=2 P=+1-a-b+aa-ab+bb w=0102112201121121110110120122011001122201221211022121202000122210111002201202101002201011210121220000020200222001101212012
+3564 degree=4 P=+b-c-d+f+aa+ad+ae-ag-ah-bb-bd+be+bg-bh+cd+ce+cg+ch-dd+dg+ef-eg+eh-fg-fh-gh-hh+aac-aad-aaf+aag+aah+abb-abc-abd-abf-abg+abh+acd+acf-acg+ach+add+ade-adh+aeg-aff+afh+agg+bbc+bbd+bbe+bbf-bbg-bce-bcf-bcg+bdd-bef+beh-bff-ccd-ccf-ccg-cch-cde+cdg-aacc w=0000000000000000000000000000002000020001010000000000000000000000000001100200020000000000000000000000000000002000001100200
+3618 degree=4 P=-a-d+e-g+h-aa-ab+ac-ad+ae-af-ah-bc+be-bf-bg+cc-cd-cf-cg+ch-dd-de-df+ee+ef+eg+ff+fh+gg+gh-hh-aab-aac-aag+aah-abf-abg-abh+acd+acf+acg-ach-add+ade+adf+adg-adh-aef+afg+afh+agh+ahh+bbc+bbg-bbh-bcc+bcd+bce-bcg-bde-bdf-bdg+bee+bef-beg-beh-bff-bfg-ccg+cch-cde+cdg+aacc-aacf-aacg+aadg w=0100100000100011210120022002000220011222010200222002000200012101021110001000001000010010010011201022220021001020101200202
+3636 degree=4 P=-a+c-d-e-f-g+h-aa-ab-ac+ae-af-ag+ah+bc+bd+be-bf-bg+bh-cc-ce+cf-cg-ch-dd+de-df+dg-ee-ef-eg+eh+fg+fh+hh+aab+aad-aag-aah-abb+abc+abd-abf+abg+acd-acg-ach+ade+adf-adg+adh-aeg-aeh+afh+agg-agh+ahh+bbc-bbd-bbe-bbf+bcc-bcd-bcf-bcg+bch-bdd+bde-bdf+bdg-bee+bef+beg+bff+bfg+bgg+ccd-ccf+cch-cde-cdg+aacf+aacg w=0000000000000020100210021000002100012001020000000000000010021002010202100120021000000000000021002010000210000000000000000
+3642 degree=4 P=-g+h-af-ag+ah-bf+bg+cg-ch-df+dg-ef+eg+eh-ff-fh-gg+hh+aaf+aag-aah+abg+acf+acg+ach+adf+adh+aef+aeh+aff-afg+agg+ahh+bbh-bcf-bch-bdf-bef+bff-bgg-ccf-ccg-cch-cdg-aadg w=0200200000200022120210011001000110022111020100111001000100021202012220002000002000020020020022102011110012002010202100101
+i degree=3 P=-h+ah+bh-ch+dh+eh+ach+aeh+afh+agh-bch w=2022021022120111111022022221021212220201102112002200201022110211120012002110001220200111121221210100202200020001220021000
+j zero
+quotient 3
+1 1 5 ranks 1 10 54 110 120 121 121
+3402 degree=2 P=+1-a-b+aa-ab+bb w=1102101200200012200020121201000210002002110201122022001101212022221211202010121001010210120002201111220112002020120200210
+3564 degree=4 P=-b+d-e+f+h+aa-ab+ac-ag-ah-ai+bb-bc+bd+be+bf+bg-bh-cc+cd-cf+cg-ch+ci+dd+de-dg-dh-ee+ef-eh-fg-fh+fi+gh+hh-hi-aac-aae+aaf-aag+aah-aai-abb-abc-abd+abe+abh+abi+acc-acd+ace+acf+acg-ade+adf-adg+aee+aef+aeg+aff+agg-bbc+bbd+bbf-bbg-bcd+bce+bcg+bdd+bde-bdf-bdg+bee-bef+beg+bff-bfg-bgg+ccf+ccg+cde-aacc w=0000000000000000000000000000002000020001010000000000000000000000000001100200020000000000000000000000000000002000001100200
+3618 degree=4 P=-a+b+c+d-g+h-aa+ab-ac+ad-af+ai-bb+bc-bd+be-bg+bh-cd-ce+cf-cg-ch-ci+dd-df+dg+dh+ef-eg+ff+fh+fi+gg-gh-gi+hh+hi-aab+aad-aae-aaf-aah-aai+abb+abe-abh+acc-acd+ace+acf+add-ade-adf+aee-aff+afg-bbc-bbe+bbg-bcc+bcf+bcg+bdf+bdg-bee+bef+bff+bfg-bgg+ccd-ccf+ccg+cde+aacc-aacf-aacg+aadg w=0100100000100011210120022002000220011222010200222002000200012101021110001000001000010010010011201022220021001020101200202
+3636 degree=4 P=-a-b-f-g+i-aa+ac+ad-ae-af-ag-ah-ai+bb-bc-bd+be+bf-bg-bh-cf-cg-ch+ci-df+dh+di-ef+eg-ei+fg-fi+gh+hi+aab-aac+aae+aaf+aag+aai+abb+abc+abd-abe+abf-abi-acc-ace+add-aee-aef-aeg+aff+agg-bbd-bbf+bcc+bce+bcf-bdd-bdg+bee+bef-bff-bfg-bgg+ccg+aacf+aacg w=0000000000000020100210021000002100012001020000000000000010021002010202100120021000000000000021002010000210000000000000000
+3642 degree=4 P=-b-c+d+e-g+h-i+ab-ac+ad+ae-af-ag-ah+ai+bb+bc+bd+bf+bg+bh+cc+ce+cf+cg-ci+dd-de-df-dh-di+ee-ef+eh+ei-ff-fi-gg-gh+gi+hh-hi-aac-aad+aae-aaf+aai-abb-abe-abf-acc-acd-ace+acf-acg+add-ade+adg-aee-aff-afg+agg-bbc+bbe+bcd+bce+bcf+bcg-bde+bdg-bee-bef-beg-bff+bfg-ccd+cde-aadg w=0200200000200022120210011001000110022111020100111001000100021202012220002000002000020020020022102011110012002010202100101
+quotient 3
+1 2 1 ranks 1 3 6 8 9 9
+3402 degree=2 P=+1+a-b+aa+ab+bb w=222000000
+3564 conflict 21111111121 21111211112
+3618 conflict 21111111121 22111121111
+3636 conflict 21111111121 21111211112
+3642 conflict 21111111222 21211111122
+1 2 2 ranks 1 5 15 31 50 65 69 69
+3402 degree=2 P=+1+a-b+aa+ab+bb w=200000020000020000000000000000000000000000000000000000000000000000000
+3564 degree=4 P=-a+b-aa+ac-ad-bb+bc-bd-aab+aac-aad+abb-acc-acd-add-bbc+bbd+bcc+bcd+bdd-aabb-aabc+aabd-aacc-aacd-aadd-abbc+abbd-abcc-abcd-abdd-bbcc-bbcd-bbdd w=210212121122121021010222211100000000011122200001201201221012121212201
+3618 degree=6 P=+c-ab+ad+bd-cc+aab-aac+aad-abb-abc-abd+acd+add-bbc-bbd-bcd-bdd-cdd+aabb+aabc+aabd+aacc+aacd+aadd+abbc+abbd-abcd-acdd+bbcc+bbcd+bbdd+bccd+ccdd-aabbd-aabcd-aabdd-abbcc+abbcd-abbdd+abcdd+accdd+bbccd-bccdd-aabbcd-aabbdd w=120121212211212012020110202102112211210210221000022222200111000000111
+3636 conflict 21211111122 21222111111
+3642 conflict 21211111122 21222111111
+1 2 3 ranks 1 7 28 78 88 88
+3402 degree=2 P=+1+a-b+aa+ab+bb w=1112012201201112122100201102212022222011101021202221122200120020200022222200111122201022
+3564 degree=4 P=+1+a+b+d+e+f-ac+ad-ae+af+bb+bc-be+cc+cd+cf+dd+de-ef+ff+aac+aae+abb-abc+abd-abf+acc+acd-acf+add-adf+aee-aef+aff+bbc+bcc-bcd-bce+bdd+bde+bef-bff+ccd+cce+ccf-cdd+cde-cdf+cef-dde-ddf+dee-def-eef+aabb+aabc+aabf+aacc-aacd-aace w=2021202202210200001110010011200200102200222021020211022020010201112211022212102111012201
+3618 degree=4 P=-a-b-c-d+e+aa-ac-ad+ae-bb-bc-be-bf-cd-cf+dd+de-df+ee+ff+aaf-abb-abe-abf-acd+ace+acf-adf+aef+aff-bbf+bcd-bce+bdd+bdf+bff+cce+ccf-cdd-cde-cdf+dde+ddf-dee-def+eff-aabc+aabe-aabf+aacc-aacd+aade w=2212101022001100010210212102222101221202121221111002110222021001100120112021210120200211
+3636 degree=4 P=+1-a+c+f-ab+ad-af-bb-bd-be+bf-cc-ce+cf-dd-df-ee-ef+aab+aac-aad-aae+aaf+abc+abd-abf+acc+acd-aee+aff+bbc+bbf+bdd+bde+bee+bef+ccd+cce+ccf-cef-cff+dde-dee+eff+aabb-aabc+aabd-aabe-aace+aacf+aade w=2212101022001100010210212102222101221202121221111002110222021001100120112021210120200211
+3642 degree=4 P=+1+b+e+f+aa-ac-ad+bd+ce-cf-dd+de-df-ef+ff-aab+aac+aad+aaf+abd+abe+acc-acd-ace-add-adf+bbc-bcc-bce+bde-bdf-bee+bef+ccd-cdd-cdf+cff-dde+dee-def+eef+eff+aabb+aabc-aabd+aacc-aacd-aace-aacf+aade w=2212101022001100010210212102222101221202121221111002110222021001100120112021210120200211
+quotient 3
+1 2 4 ranks 1 9 45 90 90
+3402 degree=2 P=+1+a-b+aa+ab+bb w=100011012222210222212201101201211020102221010010201101111011110201200020101021000111210112
+3564 degree=3 P=-a+b-c-e+h+aa-ac+ad-ae-bb+bd+be+bf-bg-bh+cc+cd-ce+cg+ch-de+df+dg+dh-ee-eg-fg-fh-gg-gh-hh+aab+aac+aad-abb+abc+abd-abe+abg+ace-acf-acg+ach-add-ade+adg-adh-aee-aeg-aeh-aff+agh+ahh-bbc-bbd+bbg-bce-bcf+bdf w=200012002100110220220021102002021002220020120000101211122000020201200220011200202212102222
+3618 degree=3 P=-1+b+c+d+e+f-g-aa+ac-ad+ae+af+ag+ah-bb+bc-bd+be+bf-bg-bh+cf-cg-ch-de-df+dg-ee-ef+eg+eh-ff+fh+gh+hh+aab-aac-aaf-aag+abb-abd-abe-abf+abg+abh+acc+ace-acf-acg+ach-add+ade+adf+adh-aee+aef-aeg-aeh-aff-afg-bbf-bbg+bce+bcf w=022021100001202201200002000011022212001000220202000112200101100201221002000102221101202002
+3636 degree=3 P=-1+b+c+d+e-f+g-aa-ac-ad+af+ah-bb+bc-be+bf+cc-cd-cf+cg+df-dg+ee+eg+eh-fg+fh-gh+hh-aab-aae-aaf-aag+abd+abe-abg-abh-acc-acd+ace+acf-ach-add-ade-adf+adh+aee+aef-aeh-afg-agg+agh+bbc-bbd-bbf-bbh+bcd+bce-bdf w=100021001200220110110012201001012001110010210000202122211000010102100110022100101121201111
+3642 degree=3 P=-1+b-c+d-e-h-ab+ac+ad+af-ag+ah-bb+bc-be-bg-bh+cc+ce-cg-de-df-dg-dh+ee+ef-eg+eh+ff-fg-fh+gg+gh-hh-aab-aad+aae-aaf-aag-abc-abd+abe+abf-abg+acd+acf-acg-ach+ade-adg-adh+aee+aef-aeg-aff-afg+agg+agh-ahh-bbd-bbf+bbh-bcd-bce w=120111001102110022221000021000012111222122101002021022011021010200120221121100212210201222
+i degree=3 P=+a+b+c-e+f+g-h+aa+ab+ac+ad-ae-af+bb+be+bf+bg+cd+cf+cg-ch-de-ef+eg-eh+ff+fh+gg-gh-hh-aac-aae+abb+abc+abd+abh-acd-acf+acg-ach+add-adf-adh-aef-aeh+aff-agh+bbg-bbh-bcc-bcd-bce+bdf w=200012002100110220220021102002021002220020120000101211122000020201200220011200202212102222
+j zero
+quotient 0
+1 2 5 ranks 1 10 54 90 90
+3402 degree=2 P=+1+a-b+aa+ab+bb w=200221110000100121102002012022000012001100020102200002221201020012000002200210102001000002
+3564 degree=3 P=-a-b+c-g-i+aa-ab+ac+ad-ag-ai+bc+bd+be+bf+bi+cd+ce+cf-ch+ci-de+df-dh-di+ee-ef+eg-ei-fi+gg+gh+gi-hh+hi+aab-aaf-aag+abb+abc+abd-abe+abf-abg-abh-abi+acc-ace-acg+ade+adf+adg+aee+aeg+aff+agg-bbd+bbg+bcd-bcf w=011012200002101102100001000022011121002000110101000221100202200102112001000201112202101001
+3618 degree=3 P=+1-a+d+e+g-h+i-ac+ad-bb-be-bf-bg-bi-cc-cf-cg+ch+dd-de+df-dg+ee-eg+eh+ei-ff+fg-fh+fi-gg-hi+aac-aad+aae+aag+abb-abc-abd+abg+abh-abi+acc+acd-ace+acg+add+adg+aee-aef-aeg-bbc-bbd-bbg+bce+bcf w=022021100001202201200002000011022212001000220202000112200101100201221002000102221101202002
+3636 degree=3 P=+1-a-b+c+d+f+g-h+ab+ac+ad+ae+ah+ai+bb-bc+bd-bf-bg+cc-cd+ce-cf-cg+dd+dg+dh+ee-ef-fg-fh-fi+gh+hi+aab+aaf-aag+abb-abc+abd-abe+abg-abh+acc+ace+acf-acg-ade+adg+aee-aef+aeg-aff+agg-bbc+bbd w=222222111002102100101021222010002220001202011001200111022202100021200002220012122200101000
+3642 degree=3 P=+1-a+c+d-e-f-g-h+aa-ab-ac-ae+ag-ah-bb+bd+bf-bg+ce+cf-cg-ci+dd-de+df+di-ef-eh+ff-fh+fi+gh-gi+hh-hi+aab-aac+aad-aae+aag+abc-abd-abe-abf-abg+abh-abi-acd+ace-acf+acg-add-adf-aef-aeg+agg-bbc+bbd-bcd-bce w=220102002002000102001012222001021112002102011002220111222021020002220001110200010001102000
+quotient 0
+2 1 1 ranks 1 3 6 8 9 9
+3402 degree=2 P=+1-a+b+aa+ab+bb w=222000000
+3564 conflict 11111112111 11121111211
+3618 conflict 11111112111 11121111211
+3636 conflict 11111112111 11121222121
+3642 conflict 11111112212 12121222211
+2 1 2 ranks 1 5 15 31 50 65 69 69
+3402 degree=2 P=+1-a+b+aa+ab+bb w=200000020000000020000000000000000000000000000000000000000000000000000
+3564 degree=4 P=+a-b-aa+ac-ad-bb+bc-bd+aab-aac+aad-abb+acc+acd+add+bbc-bbd-bcc-bcd-bdd-aabb-aabc+aabd-aacc-aacd-aadd-abbc+abbd-abcc-abcd-abdd-bbcc-bbcd-bbdd w=211201220112020121211202102102112210212112021222000111111000222000000
+3618 degree=6 P=-c-ab+ad+bd-cc-aab+aac-aad+abb+abc+abd-acd-add+bbc+bbd+bcd+bdd+cdd+aabb+aabc+aabd+aacc+aacd+aadd+abbc+abbd-abcd-acdd+bbcc+bbcd+bbdd+bccd+ccdd+aabbd+aabcd+aabdd+abbcc-abbcd+abbdd-abcdd-accdd-bbccd+bccdd-aabbcd-aabbdd w=122102110221010212122100022222200111000000111120012012120201120121221
+3636 conflict 12111222122 12121222211
+3642 conflict 12111222122 12121222211
+2 1 3 ranks 1 7 28 78 88 88
+3402 degree=2 P=+1-a+b+aa+ab+bb w=1121102221121200001220111102200022202002120220212221120102212020222021222100122110121210
+3564 degree=4 P=+1-a-b-d-e-f-ac+ad-ae+af+bb+bc-be+cc+cd+cf+dd+de-ef+ff-aac-aae-abb+abc-abd+abf-acc-acd+acf-add+adf-aee+aef-aff-bbc-bcc+bcd+bce-bdd-bde-bef+bff-ccd-cce-ccf+cdd-cde+cdf-cef+dde+ddf-dee+def+eef+aabb+aabc+aabf+aacc-aacd-aace w=2020221011000111010020020212120201110211112101021220222112000222100211020020022002221020
+3618 degree=4 P=+a+b+c+d-e+aa-ac-ad+ae-bb-bc-be-bf-cd-cf+dd+de-df+ee+ff-aaf+abb+abe+abf+acd-ace-acf+adf-aef-aff+bbf-bcd+bce-bdd-bdf-bff-cce-ccf+cdd+cde+cdf-dde-ddf+dee+def-eff-aabc+aabe-aabf+aacc-aacd+aade w=2210112002011201012202110200201112010001122110200121001222222211210102102022101022121112
+3636 degree=4 P=+1+a-c-f-ab+ad-af-bb-bd-be+bf-cc-ce+cf-dd-df-ee-ef-aab-aac+aad+aae-aaf-abc-abd+abf-acc-acd+aee-aff-bbc-bbf-bdd-bde-bee-bef-ccd-cce-ccf+cef+cff-dde+dee-eff+aabb-aabc+aabd-aabe-aace+aacf+aade w=2210112002011201012202110200201112010001122110200121001222222211210102102022101022121112
+3642 degree=4 P=+1-b-e-f+aa-ac-ad+bd+ce-cf-dd+de-df-ef+ff+aab-aac-aad-aaf-abd-abe-acc+acd+ace+add+adf-bbc+bcc+bce-bde+bdf+bee-bef-ccd+cdd+cdf-cff+dde-dee+def-eef-eff+aabb+aabc-aabd+aacc-aacd-aace-aacf+aade w=2210112002011201012202110200201112010001122110200121001222222211210102102022101022121112
+quotient 3
+2 1 4 ranks 1 9 45 90 90
+3402 degree=2 P=+1-a+b+aa+ab+bb w=100101022122001222110122102221210012010002111211201010001021121201020210011101111220101010
+3564 degree=3 P=+a-b+c+e-h+aa-ac+ad-ae-bb+bd+be+bf-bg-bh+cc+cd-ce+cg+ch-de+df+dg+dh-ee-eg-fg-fh-gg-gh-hh-aab-aac-aad+abb-abc-abd+abe-abg-ace+acf+acg-ach+add+ade-adg+adh+aee+aeg+aeh+aff-agh-ahh+bbc+bbd-bbg+bce+bcf-bdf w=200201022220002000112021101000220202010002212220122110220202202021200121012000121021000020
+3618 degree=3 P=-1-b-c-d-e-f+g-aa+ac-ad+ae+af+ag+ah-bb+bc-bd+be+bf-bg-bh+cf-cg-ch-de-df+dg-ee-ef+eg+eh-ff+fh+gh+hh-aab+aac+aaf+aag-abb+abd+abe+abf-abg-abh-acc-ace+acf+acg-ach+add-ade-adf-adh+aee-aef+aeg+aeh+aff+afg+bbf+bbg-bce-bcf w=021122022001010000200002020101200000210122100200221002112201200102212011000110202002020220
+3636 degree=3 P=-1-b-c-d-e+f-g-aa-ac-ad+af+ah-bb+bc-be+bf+cc-cd-cf+cg+df-dg+ee+eg+eh-fg+fh-gh+hh+aab+aae+aaf+aag-abd-abe+abg+abh+acc+acd-ace-acf+ach+add+ade+adf-adh-aee-aef+aeh+afg+agg-agh-bbc+bbd+bbf+bbh-bcd-bce+bdf w=100102011110001000221012202000110101020001121110211220110101101012100212021000212012000010
+3642 degree=3 P=-1-b+c-d+e+h-ab+ac+ad+af-ag+ah-bb+bc-be-bg-bh+cc+ce-cg-de-df-dg-dh+ee+ef-eg+eh+ff-fg-fh+gg+gh-hh+aab+aad-aae+aaf+aag+abc+abd-abe-abf+abg-acd-acf+acg+ach-ade+adg+adh-aee-aef+aeg+aff+afg-agg-agh+ahh+bbd+bbf-bbh+bcd+bce w=120101102222201010000011101200210212100021212220210211210200102222111002211102210121200201
+i degree=3 P=+a+b+c-e+f+g-h-aa-ab-ac-ad+ae+af-bb-be-bf-bg-cd-cf-cg+ch+de+ef-eg+eh-ff-fh-gg+gh+hh-aac-aae+abb+abc+abd+abh-acd-acf+acg-ach+add-adf-adh-aef-aeh+aff-agh+bbg-bbh-bcc-bcd-bce+bdf w=100102011110001000221012202000110101020001121110211220110101101012100212021000212012000010
+j zero
+quotient 0
+2 1 5 ranks 1 10 54 90 90
+3402 degree=2 P=+1-a+b+aa+ab+bb w=201102211021122020200101000000020020221000000200001000220112000100210200001120222100010220
+3564 degree=3 P=+a+b-c+g+i+aa-ab+ac+ad-ag-ai+bc+bd+be+bf+bi+cd+ce+cf-ch+ci-de+df-dh-di+ee-ef+eg-ei-fi+gg+gh+gi-hh+hi-aab+aaf+aag-abb-abc-abd+abe-abf+abg+abh+abi-acc+ace+acg-ade-adf-adg-aee-aeg-aff-agg+bbd-bbg-bcd+bcf w=012211011002020000100001010202100000120211200100112001221102100201121022000220101001010110
+3618 degree=3 P=+1+a-d-e-g+h-i-ac+ad-bb-be-bf-bg-bi-cc-cf-cg+ch+dd-de+df-dg+ee-eg+eh+ei-ff+fg-fh+fi-gg-hi-aac+aad-aae-aag-abb+abc+abd-abg-abh+abi-acc-acd+ace-acg-add-adg-aee+aef+aeg+bbc+bbd+bbg-bce-bcf w=021122022001010000200002020101200000210122100200221002112201200102212011000110202002020220
+3636 degree=3 P=+1+a+b-c-d-f-g+h+ab+ac+ad+ae+ah+ai+bb-bc+bd-bf-bg+cc-cd+ce-cf-cg+dd+dg+dh+ee-ef-fg-fh-fi+gh+hi-aab-aaf+aag-abb+abc-abd+abe-abg+abh-acc-ace-acf+acg+ade-adg-aee+aef-aeg+aff-agg+bbc-bbd w=221222211000212010122111020201000020212002200000110202202110000102022211002220120200200111
+3642 degree=3 P=+1+a-c-d+e+f+g+h+aa-ab-ac-ae+ag-ah-bb+bd+bf-bg+ce+cf-cg-ci+dd-de+df+di-ef-eh+ff-fh+fi+gh-gi+hh-hi-aab+aac-aad+aae-aag-abc+abd+abe+abf+abg-abh+abi+acd-ace+acf-acg+add+adf+aef+aeg-agg+bbc-bbd+bcd+bce w=220200110002202010221020000200020010120022000000121101020001200201211211202102122100200211
+quotient 0
+2 2 1 ranks 1 3 6 8 9 9
+3402 degree=2 P=+1+a+b+aa-ab+bb w=222000000
+3564 conflict 11111121111 11111212221
+3618 conflict 11111121111 11111212221
+3636 conflict 11112111112 11112212122
+3642 conflict 11112111112 12121111122
+2 2 2 ranks 1 5 15 31 50 65 67 67
+3402 degree=2 P=+1+a+b+aa-ab+bb w=2000002000000020000000000000000000000000000000000000000000000000000
+3564 degree=4 P=-a-b-aa-ac-ad-bb+bc+bd+aab-aac-aad+abb-acc+acd-add+bbc+bbd-bcc+bcd-bdd-aabb-aabc-aabd-aacc+aacd-aadd+abbc+abbd+abcc-abcd+abdd-bbcc+bbcd-bbdd w=2121211200121200000222000000021102210012211202112012000000010221021
+3618 conflict 11112111112 12121121121
+3636 conflict 11112111112 12121121121
+3642 conflict 11112212122 12121111122
+2 2 3 ranks 1 7 28 78 115 116 116
+3402 degree=2 P=+1+a+b+aa-ab+bb w=22120111001112102112102020101021111201211021222020012110121011121202101220212022220220001211200012222020110201201110
+3564 degree=4 P=-a-c+e+f-aa+ab-ac-ad-bc-bd-bf+cf+df-ee-ef+ff-aab-aac+aae+abd-abe+abf-acc+acd+ace+acf+add+aef-bbc+bbe+bbf+bcc-bce-bcf-bdd-bde+bdf-bee-bef-bff+ccd-cce-ccf-cdd+cde+cdf-cee+cff+dee-dff+eef-aabb-aabe-aadd-aaee-aaef+aaff-abbc-abbd+abbe-abbf-abce+abde+abee+abef-acce+accf-acdd-acdf-acee-acef w=11111001120101202222001120202222112120021022121001002120011010122011000200212200011110110200102012200102202022201021
+3618 degree=4 P=+b-d-f-ab-ad-af+bb+bd+be+bf-cc+cd-dd+de+df-ef-ff-aab-aac+aae+aaf-abc-abd-abf-acc+acf+add+adf+aef+aff+bbd-bbe-bbf-bcc+bcd-bce-bcf+bdd+bde-bef+bff-ccd-ccf+cdd-cde+cef+cff+ddf+dee+eef+aabb-aabc-aabd-aabe+aacc+aace+aacf-aadd-aade+aadf-aaee-aaef+aaff-abbc+abbd-abbe+abcd+abcf-abde+abdf-abee+abef+abff+accd+acce+accf-acdd+acde-acdf+acee w=22222002210211101120002212200112121010000011212002001210022020211022102101001120022220220100200122120111121111011112
+3636 degree=4 P=+a-b-c-d+e-f-aa+ab+ac-ad+ae+af-bb+bc-bf-ce-de+df-ee+ef-aab+aac-aad+aae+aaf+abd-abe+acc+ace+acf+add-ade+adf+aee-aef+aff+bbc+bbd+bbe-bbf+bcc-bce-bcf-bdd+bde-bdf+bee+bff-ccd-cce-cdd+cde-cee+cef+cff+ddf+dee+dff-eef-eff-aabe+aacc-aacd-aace+aacf-aadd+aade-aadf-aaef+aaff-abbc+abbd-abbe+abbf+abcc-abce+abcf-abde-abdf+abee+abef-abff+acce-accf-acde-acdf+acee-acef w=11111001120101202222001120202222112120021022121001002120011010122011000200212200011110110200102012200102202022201021
+3642 degree=4 P=-a-b-c-d+e+f+aa-ae-bb-be+bf+cc-cd+ce-cf+dd-ee+ef+aac+aad+aaf+abc-abd-abe+acc-acd+ace+ade+adf-aee-aef+aff+bbd-bbe+bbf-bcc-bcd+bdd-bde-bef-bff+ccd-cce-ccf+cdd-cde-cdf-cee+cef+ddf-eef+eff+aabc+aabd+aacc+aacd+aacf-aaee-abbd+abbe-abcc-abcd-abce+abcf+abde-abee-accd-acce-accf-acdd-acee-acef w=11111001120101202222001120202222112120021022121001002120011010122011000200212200011110110200102012200102202022201021
+quotient 3
+2 2 4 ranks 1 9 45 110 120 121 121
+3402 degree=2 P=+1+a+b+aa-ab+bb w=0102211120212102012212001122111120112100110221011002110220021021210211221220200000012110120202122022200112001012011102021
+3564 degree=4 P=-b+c+d-f+aa+ad+ae-ag-ah-bb-bd+be+bg-bh+cd+ce+cg+ch-dd+dg+ef-eg+eh-fg-fh-gh-hh-aac+aad+aaf-aag-aah-abb+abc+abd+abf+abg-abh-acd-acf+acg-ach-add-ade+adh-aeg+aff-afh-agg-bbc-bbd-bbe-bbf+bbg+bce+bcf+bcg-bdd+bef-beh+bff+ccd+ccf+ccg+cch+cde-cdg-aacc w=0000000000000200000110000020000000000000000000000000000020000200000110000000000000000000000000000011020002000000000000000
+3618 degree=4 P=+a+d-e+g-h-aa-ab+ac-ad+ae-af-ah-bc+be-bf-bg+cc-cd-cf-cg+ch-dd-de-df+ee+ef+eg+ff+fh+gg+gh-hh+aab+aac+aag-aah+abf+abg+abh-acd-acf-acg+ach+add-ade-adf-adg+adh+aef-afg-afh-agh-ahh-bbc-bbg+bbh+bcc-bcd-bce+bcg+bde+bdf+bdg-bee-bef+beg+beh+bff+bfg+ccg-cch+cde-cdg+aacc-aacf-aacg+aadg w=0100010000010022002120220011021012002100210000110000101010200220000211101220021222002002202002002100000100001001002112110
+3636 degree=4 P=+a-c+d+e+f+g-h-aa-ab-ac+ae-af-ag+ah+bc+bd+be-bf-bg+bh-cc-ce+cf-cg-ch-dd+de-df+dg-ee-ef-eg+eh+fg+fh+hh-aab-aad+aag+aah+abb-abc-abd+abf-abg-acd+acg+ach-ade-adf+adg-adh+aeg+aeh-afh-agg+agh-ahh-bbc+bbd+bbe+bbf-bcc+bcd+bcf+bcg-bch+bdd-bde+bdf-bdg+bee-bef-beg-bff-bfg-bgg-ccd+ccf-cch+cde+cdg+aacf+aacg w=0000000000000210000210000012010021002000120000000000000000000000000000201000212001000000000000000012020101200102001021200
+3642 degree=4 P=+g-h-af-ag+ah-bf+bg+cg-ch-df+dg-ef+eg+eh-ff-fh-gg+hh-aaf-aag+aah-abg-acf-acg-ach-adf-adh-aef-aeh-aff+afg-agg-ahh-bbh+bcf+bch+bdf+bef-bff+bgg+ccf+ccg+cch+cdg-aadg w=0200020000020011001210110022012021001200120000220000202020100110000122202110012111001001101001001200000200002002001221220
+i degree=3 P=-h-ah-bh+ch-dh-eh+ach+aeh+afh+agh-bch w=1011121101201212011022021110022221101221101010011222220000011000221001122101100010212210020101100201001202201122121000212
+j zero
+quotient 3
+2 2 5 ranks 1 10 54 110 120 121 121
+3402 degree=2 P=+1+a+b+aa-ab+bb w=1102020020110021000121010002022011212000200100120021102020200201002201002220111121102011211002022121020110102021122122202
+3564 degree=4 P=+b-d+e-f-h+aa-ab+ac-ag-ah-ai+bb-bc+bd+be+bf+bg-bh-cc+cd-cf+cg-ch+ci+dd+de-dg-dh-ee+ef-eh-fg-fh+fi+gh+hh-hi+aac+aae-aaf+aag-aah+aai+abb+abc+abd-abe-abh-abi-acc+acd-ace-acf-acg+ade-adf+adg-aee-aef-aeg-aff-agg+bbc-bbd-bbf+bbg+bcd-bce-bcg-bdd-bde+bdf+bdg-bee+bef-beg-bff+bfg+bgg-ccf-ccg-cde-aacc w=0000000000000200000110000020000000000000000000000000000020000200000110000000000000000000000000000011020002000000000000000
+3618 degree=4 P=+a-b-c-d+g-h-aa+ab-ac+ad-af+ai-bb+bc-bd+be-bg+bh-cd-ce+cf-cg-ch-ci+dd-df+dg+dh+ef-eg+ff+fh+fi+gg-gh-gi+hh+hi+aab-aad+aae+aaf+aah+aai-abb-abe+abh-acc+acd-ace-acf-add+ade+adf-aee+aff-afg+bbc+bbe-bbg+bcc-bcf-bcg-bdf-bdg+bee-bef-bff-bfg+bgg-ccd+ccf-ccg-cde+aacc-aacf-aacg+aadg w=0100010000010022002120220011021012002100210000110000101010200220000211101220021222002002202002002100000100001001002112110
+3636 degree=4 P=+a+b+f+g-i-aa+ac+ad-ae-af-ag-ah-ai+bb-bc-bd+be+bf-bg-bh-cf-cg-ch+ci-df+dh+di-ef+eg-ei+fg-fi+gh+hi-aab+aac-aae-aaf-aag-aai-abb-abc-abd+abe-abf+abi+acc+ace-add+aee+aef+aeg-aff-agg+bbd+bbf-bcc-bce-bcf+bdd+bdg-bee-bef+bff+bfg+bgg-ccg+aacf+aacg w=0000000000000210000210000012010021002000120000000000000000000000000000201000212001000000000000000012020101200102001021200
+3642 degree=4 P=+b+c-d-e+g-h+i+ab-ac+ad+ae-af-ag-ah+ai+bb+bc+bd+bf+bg+bh+cc+ce+cf+cg-ci+dd-de-df-dh-di+ee-ef+eh+ei-ff-fi-gg-gh+gi+hh-hi+aac+aad-aae+aaf-aai+abb+abe+abf+acc+acd+ace-acf+acg-add+ade-adg+aee+aff+afg-agg+bbc-bbe-bcd-bce-bcf-bcg+bde-bdg+bee+bef+beg+bff-bfg+ccd-cde-aadg w=0200020000020011001210110022012021001200120000220000202020100110000122202110012111001001101001001200000200002002001221220
+quotient 3
