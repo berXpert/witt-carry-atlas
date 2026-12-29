@@ -402,8 +402,10 @@ realization cokernel on all 2,484 minima. Six series occur.
 relations on all 2,484 minima. Only 64 parents require a new cubic.
 [RR34](chapter19/rr34/README.md) from `72eb0503` explains the cubic
 by cancellation of the two optional slopes.
-[RR35](chapter19/ROADMAP.md#rr35--proposed-next-test) asks which
-classes persist under linear changes of the child variables.
+[RR35](chapter19/rr35/README.md) from `aa4e54dd` finds exactly three
+coordinate orbits at actual 45, distinguished in degree two.
+[RR36](chapter19/ROADMAP.md#rr36--proposed-next-test) asks how
+requiring preservation of the grid changes the classification.
 
 ## Chapter 18
 

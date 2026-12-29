@@ -10,6 +10,17 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR35
+
+```sh
+bash research/chapter19/rr35/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and pinned Lean. Rebuilds
+the cuts and tests normalization, projective ranks, transport of
+the committed RR33 presentations and the Lean criterion. Run RR33
+separately to regenerate the presentations.
+
 ### Chapter 19 RR34
 
 ```sh
