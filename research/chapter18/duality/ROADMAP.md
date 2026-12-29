@@ -595,3 +595,58 @@ child-orbit problem. Cuts are exclusive.
 
 Coordinate with the contact track before extending the stop
 domain. Keep this work in Chapter 18.
+
+## D10 results
+
+Base `e18d176a9795d5b173f2e6bf485c0738c338355a`. Coordinated with
+K10 on its contact and continuation questions. The prediction target
+here stays the full fifteen-unit child orbit or nontie from the four
+D6 thirteen-unit suffixes with arbitrary initial zero counts. K10's
+strict contact tests use a different target. No stop domain changes.
+
+1. **Fixed measurements.** [Vela](orbit10/README.md) `f633814`,
+   forecast `ac32fd2`, on `codex/vela-18-dual10`. Six common forms
+   on E below relative 1305 in the original parameter now use 122
+   positions, down from 249, without sign labels. With labels five
+   forms would require at least 12 positions. Forced mergers leave
+   4,381 support cases through eleven. Completing the outputs to
+   all 243 codes excludes all 70,096 merger assignments by a Gram
+   rank test. Unrestricted existence remains open.
+2. **Independent cuts.** [Vela review](review10/README.md)
+   `6da99ea`, forecast `32c7550`, on `codex/vela-18-dual10-review`.
+   In one common parameter of either orientation, the two responses
+   alone suffice. Sharp exclusive stripped lengths are (1456, 1942)
+   raw and (1457, 1943) if either is projected modulo cubes.
+   Extra precision on one axis cannot compensate for a shorter
+   measurement on the other. Projecting both at the minimum gives
+   exactly the 1,024 predictive classes.
+3. **Unequal row lengths.** [Astra Researcher](matrix10/README.md)
+   `900e10f`, forecast `1b7e1e0`, on `codex/astra-18-dual10`.
+   For the six histories with full inputs, 20 of 400 maximal
+   independent requests admit one common triangle. Signed gap
+   spread at most one suffices for feasible requests. Spread two
+   can fail. Matching input truncations preserve the full-input
+   tests for gaps from −78 through 82.
+4. **Initial stabilizer.** [Astra Lean](formal10/README.md)
+   `3dd1f7d` on `codex/lean-18-dual10`. The free slots S of the
+   powered unit parameterize exactly the stabilizing jets, giving
+   cardinality 3^|S|. A single free trit at d first changes the
+   parameter at d+1. The numerical classifications above remain
+   research arguments and finite checks.
+
+## D11 candidates
+
+* For the labeled five-form problem, impose the four completed
+  Gram conditions together. Test higher moments or construct a
+  common five-dimensional space. The support bound alone does
+  not decide existence.
+* On the minimal projected response orbit, seek fixed readings
+  of normalized coordinates separating the 1,024 classes. Specify
+  how orientation is chosen and how much precision it consumes.
+* Characterize simultaneous fits beyond the matched-input gap
+  interval with the off-diagonal divisibility conditions imposed
+  directly. Compare to the six-history direct systems.
+* In Lean supply the truncated jet composition law and connect
+  the counted generators to D6 normal forms.
+
+Coordinate any change of stop domain with the contact track.
