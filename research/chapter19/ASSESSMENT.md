@@ -1,5 +1,13 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR32](rr32/README.md).** Every tested minimum has
+local obstruction classes that no child polynomial realizes in the
+same degree. The compulsory half gives a common quotient by direct
+interpolation. Additional terms occur only through degree three.
+At actual 45 the 64- and 66-parent zero slices have different RR31
+kernel series yet the same cokernel series. The exact sequence
+separates polynomial realizability from the choice of local equations.
+
 **Update after [RR31](rr31/README.md).** The intersection of the
 three slice kernels survives in the joint quotient. At actual 45
 the common parent obstruction over all minima has basis

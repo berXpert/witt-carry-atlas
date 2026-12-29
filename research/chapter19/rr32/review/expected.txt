@@ -1,0 +1,21 @@
+36 sizes 32 21 21 minima 252
+obstruction 0 4 10 16 16 11 5 1 0 0 0
+cokernel 0 3 6 9 7 4 1 0 0 0 0 sum 30
+36 sizes 38 18 18 minima 126
+obstruction 0 2 7 13 15 11 5 1 0 0 0
+cokernel 0 2 5 8 7 4 1 0 0 0 0 sum 27
+45-control sizes 68 57 57 minima 756
+obstruction 0 4 12 25 36 39 31 17 6 1 0
+cokernel 0 3 8 16 20 19 12 5 1 0 0 sum 84
+45-control sizes 74 54 54 minima 378
+obstruction 0 2 9 22 35 39 31 17 6 1 0
+cokernel 0 2 7 15 20 19 12 5 1 0 0 sum 81
+45 sizes 64 60 60 minima 324
+obstruction 0 6 16 26 36 39 31 17 6 1 0
+cokernel 0 6 11 16 20 19 12 5 1 0 0 sum 90
+45 sizes 66 59 59 minima 324
+obstruction 0 6 15 26 36 39 31 17 6 1 0
+cokernel 0 6 11 16 20 19 12 5 1 0 0 sum 90
+45 sizes 70 57 57 minima 324
+obstruction 0 6 13 23 35 39 31 17 6 1 0
+cokernel 0 6 10 15 20 19 12 5 1 0 0 sum 88
