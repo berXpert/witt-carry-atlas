@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR26](rr26/README.md) determines the smallest residual subset
+preserving the offset-51 defect. Exactly 3,888 sets of size 192 work.
+
 **[RR25 · The correction vanishes at 54](rr25/README.md)** finds
 invariance at 48 and two new classes at 51. At 54 a subset of 384
 residual parents forces the full ternary product.
