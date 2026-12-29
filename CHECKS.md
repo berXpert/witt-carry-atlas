@@ -10,6 +10,20 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR2
+
+From the root, use Python 3.10+, C++17, GMP, pkg-config and the pinned
+Lean toolchain. The [RR2 replay](research/chapter19/rr2/replay.sh)
+compares parent ghosts, degree certificates and dual ranks, checks both
+planes and compiles the standalone Lean module.
+
+~~~sh
+bash research/chapter19/rr2/replay.sh
+~~~
+
+### Chapter 19 RR1
+
+
 [RR1](research/chapter19/README.md) uses the sparse recurrence. From
 the root run both implementations and compare the six review rows to
 the [certificate table](research/chapter19/review/README.md).

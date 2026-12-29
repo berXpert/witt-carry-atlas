@@ -1,0 +1,25 @@
+512 parents, 352 ties, censored 0
+h 1134 parents 238 conditional J/d 4/189
+h 1188 parents 78 conditional J/d 13/567
+h 1206 parents 20 conditional J/d 40/1701
+h 1212 parents 16 conditional J/d 121/5103
+signs 1 1 words 80 depths [(1134, 54), (1188, 18), (1206, 4), (1212, 4)]
+ pairs 1 points 9 missing 0 multiplicities [(4, 2), (8, 1), (10, 4), (12, 2)] mixed 2 first (('211111112', 1188), ('211212122', 1206), '02')
+ pairs 2 points 30 missing 51 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None
+ pairs 3 points 30 missing 699 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None
+ pairs 4 points 30 missing 6531 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None
+signs 1 2 words 96 depths [(1134, 65), (1188, 21), (1206, 6), (1212, 4)]
+ pairs 1 points 9 missing 0 multiplicities [(10, 4), (11, 4), (12, 1)] mixed 2 first (('211211122', 1188), ('212212112', 1206), '10')
+ pairs 2 points 39 missing 42 multiplicities [(1, 13), (2, 15), (3, 2), (4, 4), (5, 1), (6, 3), (8, 1)] mixed 1 first (('212112222', 1206), ('221211112', 1212), '0221')
+ pairs 3 points 44 missing 685 multiplicities [(1, 16), (2, 19), (4, 7), (6, 1), (8, 1)] mixed 0 first None
+ pairs 4 points 44 missing 6517 multiplicities [(1, 16), (2, 19), (4, 7), (6, 1), (8, 1)] mixed 0 first None
+signs 2 1 words 96 depths [(1134, 65), (1188, 21), (1206, 6), (1212, 4)]
+ pairs 1 points 9 missing 0 multiplicities [(10, 4), (11, 4), (12, 1)] mixed 2 first (('111122121', 1212), ('111222212', 1188), '01')
+ pairs 2 points 39 missing 42 multiplicities [(1, 13), (2, 15), (3, 2), (4, 4), (5, 1), (6, 3), (8, 1)] mixed 1 first (('111122121', 1212), ('121211111', 1206), '0112')
+ pairs 3 points 44 missing 685 multiplicities [(1, 16), (2, 19), (4, 7), (6, 1), (8, 1)] mixed 0 first None
+ pairs 4 points 44 missing 6517 multiplicities [(1, 16), (2, 19), (4, 7), (6, 1), (8, 1)] mixed 0 first None
+signs 2 2 words 80 depths [(1134, 54), (1188, 18), (1206, 4), (1212, 4)]
+ pairs 1 points 9 missing 0 multiplicities [(4, 2), (8, 1), (10, 4), (12, 2)] mixed 2 first (('111111121', 1188), ('111211112', 1212), '22')
+ pairs 2 points 30 missing 51 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None
+ pairs 3 points 30 missing 699 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None
+ pairs 4 points 30 missing 6531 multiplicities [(2, 21), (4, 8), (6, 1)] mixed 0 first None

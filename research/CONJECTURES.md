@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR2.1 · 🔵 [Ghost replay](chapter19/rr2/ghost/README.md) checks all 512 parents, 352 ties and no censored depth. Normalized ratios use the Paper III transfer.
+- C19.RR2.2 · 🔴 [Degree certificates](chapter19/rr2/degree/README.md) refute quadratic recovery at two pairs. Two opposite-sign indicators require quartics even after four pairs.
+- C19.RR2.3 · 🟢 [Moment recurrence and plane criterion](chapter19/rr2/README.md) recover the finite images and supported dual spaces. At opposite signs and three or four pairs two plane sums characterize cubic readability.
+- C19.RR2.4 · ✅ [Lean](chapter19/rr2/formal/README.md) verifies three-pair sufficiency on ties in the sparse model, both opposite-sign two-pair failures and a cubic lower bound on one plane at (1,2).
+
+
 - C19.RR1.1 · 🟢 [Finite duality](chapter19/README.md) identifies the dual interpolation obstruction with complementary-degree functions supported on the image. Conflicting histories contribute a separate quotient.
 - C19.RR1.2 · 🔵 [Five- and seven-unit profiles](chapter19/expected.txt) check restriction and supported point-mass constraints on all SM1 sign sectors at seven units and (2,1) at five.
 - C19.RR1.3 · 🔴 A bijection after adding the third pair need not preserve linear rank. In both seven-unit sign types rank rises from five to six.

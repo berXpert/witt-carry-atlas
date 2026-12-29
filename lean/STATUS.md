@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR2](../research/chapter19/rr2/formal/README.md)** checks the
+nine-unit sparse decoder, two opposite-sign collisions and a one-plane
+cubic obstruction. Ghost comparison, full ranks and transfer are external.
+
+
 **[SM1](../research/chapter18/small-model/formal/README.md)** proves
 the five-unit sparse measurement tests and affine lower bound. The
 seven-unit census and the final-word comparison are separate calculations.
