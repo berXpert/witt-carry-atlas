@@ -1,0 +1,15 @@
+trials 244944 sites 8780 fiber loss 236164
+fiber size and frequency [(4, 8748), (1458, 24), (8748, 4), (34992, 4)]
+site loss from RR8 17596
+depth conflicting sites 4
+head trit conflicting sites 4
+joint conflicts 4 [(((32832, 1), (32832, 2), (32856, 1)), 2), (((32832, 1), (32832, 2), (32856, 2)), 2)]
+grid 8748 residual 32
+d H_G H_R H_X defect
+0 1 1 1 1
+1 10 9 15 4
+2 53 22 71 4
+3 193 30 222 1
+4 536 32 568 0
+5 1201 32 1233 0
+6 2251 32 2283 0
