@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–42 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–43 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -2327,4 +2327,149 @@ python3 -B language42.py | diff -u language42.txt -
 c++ -O3 -std=c++17 moving42.cpp -o "$d/moving"
 python3 -B seeds42.py | "$d/moving" | diff -u moving42.txt -
 python3 -B verify42.py
+~~~
+
+### 41. How many histories give one ratio?
+
+Cycle 43 · base `1b3f59581c2189e2aa73400ba966b4a021628b6a` ·
+[Forecast](forecast43.md) · [Lean reachability](../formal43/README.md)
+
+Fix the first sign, a diagonal deficit D, a terminal signed
+state t and a suffix length j. Let $a=n-j$ be the prefix length
+in pairs, at least seven. Count raw unit histories, with each
+pair of offset readings attached to a single unit string.
+Let $c_a(i)$ count surviving prefixes of deficit D at signed
+state i, propagated from §36. Given a legal reversed ratio R,
+let S be its final predecessor subset from §38 and Z the number
+of zero destinations among its j steps. Its exact multiplicity is
+
+$$
+ m_a(R)=2^Z\sum_{i\in S}c_a(i).
+$$
+
+Indeed t and the ratio fix every normalized first letter and
+all the constants. From each allowed predecessor the signed
+path is deterministic. At nonzero destinations the second
+letter is forced. At zero destinations either choice works,
+with identical actions on all retained data. This proves the
+formula, including rejection when the prefix mass is zero.
+For the histogram, start at the singleton t and counter zero.
+Add one to the counter whenever the **current** subset has
+constant zero before moving backwards. Merge equal subset and
+counter pairs by adding counts of strings. After j steps group
+their counts by the displayed multiplicity.
+
+**Exactly one exceptional string.** Among the 97 subsets there
+are 48 singletons, 48 triples and the empty set. From a singleton
+letter one always gives a singleton, while letter two either
+fails or gives a triple. No triple returns to a singleton. Thus
+only the all-ones first-letter string has a unique predecessor
+state. This says nothing about uniqueness of its raw history.
+
+Let $J_0$ count projective edges with duplicate choices at zero
+removed. The number of distinct readings ending at a particular
+signed lift of projective state t, for $a\ge23$, is exactly
+$$
+ C_j(t)=\frac{(\mathbf1^t J_0^j)_t+2}{3}.
+$$
+Each projective edge bijects the four signed lifts. Hence the
+column sum counts signed paths to that lift, with one path for
+the exceptional string and three per other string. This reduces
+the counting recurrence to twelve states even though the
+deterministic recognition problem needs 25.
+
+[The multiplicity replay](fibers43.py) checks every signed
+endpoint through twelve steps against §36 and compares raw
+ratio histograms at ten pairs with seven-pair prefixes.
+[The output](fibers43.txt) gives multiplicity and frequency
+in the raw rows. At twelve steps after a 23-pair prefix it
+reports state-ratio pairs, distinct multiplicities, minimum,
+maximum and total word count for each sign and deficit.
+
+### 42. Sampling histories versus sampling readings
+
+In the same domain take $a\ge23$ and let j grow. Give each
+projective edge into constant zero weight $2^s$, every other
+edge weight one. Write $J_s$ for this matrix and
+$P(s)=\log\rho(J_s)$. Thus $J_1$ is the path matrix of §25.
+For every fixed real s the sum of $2^{sZ}$ over distinct
+ratios equals the weighted column sum of §41 plus twice the
+weight of the exceptional string, all divided by three. In
+particular its exponential rate in natural logarithms is P(s).
+
+Write p for the ratio law obtained by sampling the admissible
+words uniformly. The positive normalized prefix masses are
+bounded away from zero uniformly in a by primitivity and §36.
+The total mass at t is comparable to $\sigma^j$ times the
+prefix total, with $\sigma=\rho(J_1)$. Thus
+$$
+ \log p(R)=Z\log 2-jP(1)+O(1),\qquad
+ \log\sum_R p(R)^s=j(P(s)-sP(1))+O_s(1).
+$$
+The first estimate uses the one-or-three bound and holds
+uniformly over ratios. For the mean of Z under p use the
+signed weighted transfer matrix with the normalized prefix row
+and terminal column t. Its Perron root equals that of $J_s$ by
+lifting the positive right eigenvector, and its support remains
+primitive. The analytic projection argument of §29 gives
+$\mathbb E_p Z=jP'(1)/\log 2+O(1)$, uniformly for these prefix
+rows. This proves the entropy rates below, in nats per step.
+
+| Law or statistic | Rate | Approximation |
+|---|---|---:|
+| Raw continuation count per unit prefix mass | $P(1)$ | .674557 |
+| Uniform reading entropy | $P(0)$ | .428127 |
+| Entropy of the induced ratio law | $P(1)-P'(1)$ | .412481 |
+| Collision entropy of that law | $2P(1)-P(2)$ | .401001 |
+
+**The two sampling laws separate.** The zero frequency Z/j
+concentrates at .329074 for uniform readings and .378096 for
+uniform histories (rounded). Indeed their exponential moments
+at argument $u\log 2$ have log rates $P(u)-P(0)$ and
+$P(1+u)-P(1)$ respectively. Analyticity and exponential Markov
+bounds give exponentially small tails outside any fixed
+neighborhood of the respective derivatives divided by log two.
+The test $Z/j>0.35$ therefore separates the laws with exponentially
+small errors. Total variation tends to one even though the
+supports agree. The relative entropy per step of p against the
+uniform reading law tends to about .015646.
+
+[The enclosure](pressure43.py) uses integer powers for s zero,
+one and two. As in §27, the stationary mass at zero is
+$P'(s)/\log 2$. [Output](pressure43.txt) gives lower and upper
+bounds scaled by $10^{11}$ for the Perron root and this mass,
+followed by floating point logarithms for orientation.
+
+### 43. Two additional low pairs
+
+The first full prefix lengths for the 48 signed states together
+with both trits in each of the first two positive slots are
+
+| First sign | D = 1 | D = 2 | D = 4 |
+|---|---:|---:|---:|
+| 1 | 30 | 37 | 36 |
+| 2 | 29 | 37 | 36 |
+
+Use the [six-pair supports](law41.txt) with their actual low
+slots retained. The [replay](fibers43.py) propagates all
+surviving extensions until the set has $48\cdot81=3888$
+elements. The preceding size is 3887 for deficits one and two,
+3883 for four. Each edge permutes the low data by triangularity
+and every base state has an incoming edge. Full coverage thus
+persists, so these thresholds are exact for the complete product.
+
+At or beyond the applicable prefix length any legal ratio can
+coexist with any terminal low pair of slots. Invert the suffix
+action on both slots, then choose the required prefix at a
+predecessor in S. For exact counts replace $c_a(i)$ in §41 by
+the count with that inverse low value. With both low endpoints
+supplied one must also check the unique affine update. These
+claims allow a fixed deficit and exact terminal signs.
+
+Replay §§41–43 here with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B fibers43.py | diff -u fibers43.txt -
+python3 -B pressure43.py | diff -u pressure43.txt -
 ~~~
