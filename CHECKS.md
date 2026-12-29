@@ -10,6 +10,15 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 44
+
+Run [mid44](research/chapter18/mid44/README.md#replay),
+[contact44](research/chapter18/contact44/README.md#replay),
+[cost44](research/chapter18/cost44/README.md#replay) and
+[Paper II](research/chapter18/synthetic2/README.md#45-information-gained-from-a-second-endpoint)
+from their respective directories. Start [Reverse44](research/chapter18/formal44/README.md#boundary-and-replay)
+at the repository root. The plus census uses a five-pair inverse table.
+
 ### Cycle 43
 
 Run [mid43](research/chapter18/mid43/README.md),

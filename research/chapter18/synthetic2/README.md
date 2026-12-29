@@ -2473,3 +2473,98 @@ set -eo pipefail
 python3 -B fibers43.py | diff -u fibers43.txt -
 python3 -B pressure43.py | diff -u pressure43.txt -
 ~~~
+
+### 44. The graph of a reading
+
+Cycle 44 · base `aa4beaabe64cc055009aa1544bc5db7357042913` ·
+[Forecast](forecast44.md) · [Lean predecessor theorem](../formal44/README.md)
+
+Use §41 with $a\ge7$. Let U and V be the normalized positive
+slots 1 through m of both arrays at the cut a and the terminal
+time $a+j$, respectively. Write $c_a(i,u)$ for the refined
+prefix count. A legal ratio R through degree $j+1$ at t gives
+one affine bijection $F_R$ of the $N=9^m$ low values. Exactly
+$$
+ 2^{Z(R)}\,{\bf1}_{v=F_R(u)}\sum_{i\in S_R}c_a(i,u)
+$$
+raw histories realize $(R,u,v)$. Indeed §41 fixes the sequence
+of constants and first letters. The update in §37 depends only
+on these data, and the signed path exists from every member
+of the predecessor set. In each slot the diagonal block is
+a shear, so the full affine action is invertible. The [formal
+result](../formal44/README.md) counts the potential starting
+states. The refined prefix counts are arithmetic input.
+
+**Sharp finite thresholds.** For three low pairs, simultaneous
+coverage of every signed state and every u first occurs at
+35, 41 and 42 prefix pairs for deficits 1, 2 and 4 respectively,
+for either first sign. When prefix coverage is full, we can
+instead fix both low values and ask if *some* ratio works for
+each t. The first suffix lengths giving every triple $(u,v,t)$
+are as follows.
+
+| m | j | Missing triples at j−1 after forgetting both terminal signs |
+|---:|---:|---:|
+| 1 | 15 | 6 |
+| 2 | 23 | 12 |
+| 3 | 29 | 126 |
+
+The [calculation](joint44.py) starts with every state and the
+identity relation, then unions input masks at each output.
+For each projective edge all four signed lifts at the source
+cover the four destination lifts, checked directly. Once full,
+coverage persists since each state has an incoming edge acting
+by a permutation. The same argument applies to prefix coverage.
+[Replay data](joint44.txt) include the previous prefix sizes
+and a check of the formula at $a=7,j=3,m=3$ on all surviving
+ten-pair diagonal words, decoding their actual ratios backwards.
+
+### 45. Information gained from a second endpoint
+
+Sample histories uniformly at fixed first sign, diagonal deficit
+and terminal signed state. Put $b(m)=m^3 4^{L(m)}$ as in §33.
+For $b(m)=o(a)$, **either endpoint separately** costs asymptotically
+no ratio information, uniformly in j. In fact on the support of R,
+$$
+ \Pr(U=u\mid R)=\frac{1+o(1)}N,\qquad
+ \Pr(V=v\mid R)=\frac{1+o(1)}N .
+$$
+These are relative estimates even for rare ratios. Given R, the
+two endpoints together have entropy $\log N+o(1)$ in nats.
+
+To see this, start the signed stationary transition of §§26–28
+at any point over one base state. By §37 the density difference
+from starting uniformly over its low fiber has L² norm at most
+$C3^m\exp(-c k/(m^2 4^{L(m)}))$ after k steps. Each stationary
+atom has mass at least a constant times $1/N$. Thus the difference
+in density is bounded everywhere by
+$C' N\exp(-c k/(m^2 4^{L(m)}))=o(1)$ when $b(m)=o(k)$.
+For the uniform start on that fiber the final density depends
+only on the base and converges uniformly to one by primitivity.
+Fixing both base states makes all raw paths equiprobable by
+telescoping the Perron weights. Consequently any such bridge
+has terminal low probabilities $(1+o(1))/N$ from every low
+start. Apply this from each six-pair seed for $k=a-6$, then
+mix over starts and the predecessors in §44. The permutation
+gives the second marginal and the conditional entropy.
+
+If also $b(m)=o(j)$, the same bridge estimate on the suffix
+gives $\Pr(V=v\mid U=u)=(1+o(1))/N$ uniformly, by mixing over
+starting states conditional on u and arrival at t. Therefore
+$$
+ I(R;U,V)=\log N+o(1),\qquad
+ H(R\mid U,V)=j(P(1)-P'(1))-m\log 9+O(1)
+$$
+by §42 and the entropy chain rule. In particular a ratio drawn
+from its history law carries a specified u to a specified v
+with probability $(1+o(1))/N$. Indeed conditioning on U changes
+all ratio masses by factors $1+o(1)$. The entropy identity
+averages over endpoint pairs. It does not assert equal sizes
+of all individual ratio fibers or cover the uniform reading law.
+
+Replay §§44–45 from here with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B joint44.py | diff -u joint44.txt -
+~~~

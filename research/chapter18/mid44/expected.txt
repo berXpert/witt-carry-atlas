@@ -1,0 +1,3 @@
+nonzero directions 26
+trees 65535
+shift checks 162 direct full products 2

@@ -1,5 +1,7 @@
 # Verification status
 
+**[Reverse44](../research/chapter18/formal44/README.md)** proves the one-or-three signed predecessor theorem. Raw prefix multiplicity remains external.
+
 **[Reverse43](../research/chapter18/formal43/README.md)** discharges the 17-step reachability hypothesis of Reverse42 in the kernel. The word model and nonempty arithmetic seeds remain external.
 
 **[Reverse42](../research/chapter18/formal42/README.md)** proves signed-path recognition for specified starting support, conditional on the arithmetic model. Universal recognition uses nonempty seeds and graph reachability.

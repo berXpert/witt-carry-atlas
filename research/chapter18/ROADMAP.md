@@ -73,7 +73,62 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 44
+## Resume here · Cycle 45
+
+Fetch main, record its SHA and freeze new tests before running them.
+Use the comparison below to choose the target before optimizing cost.
+
+1. **Astra Researcher.** Independently audit the shared shifts
+   and projective correction in [mid44](mid44/README.md). Seek
+   a quantitative subpower overhead by varying h with scale.
+   Can deterministic shifts or more concentrated branching give
+   a positive fraction of freely prescribed slots at linear cost?
+2. **Paper II.** Determine when a low affine action identifies
+   its ratio. Compare one input with simultaneous tests on a
+   basis. Seek endpoint information bounds for uniform readings
+   and for individual endpoint fibers. Keep existential coverage
+   separate from probabilistic mixing.
+3. **Vela.** At the eighteen-unit stop remove sign labels or
+   allow both parameter orientations, changing one assumption
+   at a time. Seek a recurrence for first returns beyond gap
+   eight. Keep K11's uninterrupted histories separate.
+4. **Visibility.** Extend sparse descent to 16 entries, checking
+   the two 59-unit screens independently. Save weighted residual
+   histories by depth. Test the plus cap and restart the minus
+   branch only after checking the terminal and derivative windows.
+5. **Astra Lean.** Prove diagonal entrance with a stated finite
+   seed table or formalize the low permutation over signed paths.
+   Record the remaining interface to the ghost calculation.
+
+## Cycle 44 · Results
+
+Base `aa4beaabe64cc055009aa1544bc5db7357042913`.
+[Full prescribed slots](mid44/README.md) cost $O_\varepsilon(m^{1+\varepsilon})$
+pairs for every fixed ε > 0. [Paper II §§44–45](synthetic2/README.md#44-the-graph-of-a-reading)
+give the exact joint graph and its conditional information.
+[Lean](formal44/README.md) proves the predecessor count.
+[Contact](contact44/README.md) resolves the signed tangent cut
+and [visibility](cost44/README.md) counts the two initial gates.
+See [claims C18.243–250](../CONJECTURES.md#chapter-18) and
+[replay](../../CHECKS.md#cycle-44).
+
+### Which observations can be compared?
+
+| Domain | Orientation | Observation | Continuation | Target | Precision or cost |
+|---|---|---|---|---|---|
+| [Paper II](synthetic2/README.md#44-the-graph-of-a-reading), diagonal survival at fixed sign, deficit and terminal state | normalized word | reversed ratio and low input | j pairs after a ≥ 7 | low output and multiplicity | ratio through j+1, m positive slot pairs |
+| [Vela](contact44/README.md), five units, zero, specified tails to 18 | common tangent, signs supplied | H and E modulo cubes | current stop | current trit | sharp exclusive relative cut 25586 |
+| [D10](duality/orbit10/README.md), four D6 parents at 13 | original, no sign labels | parent orbit and E modulo cubes | any next pair | full child orbit or nontie | six forms on 122 positions below relative 1305 |
+| [K9](contact-class/k9/README.md), nine-unit entrance | original, signed ratio | A through 254, B through 416 | unit continuations through 21 and K2 | normalized contact or nontie | four extra forms, sharp |
+| [K10](contact-class/k10/README.md), same entrance | same | same | add 23 | clipped at 729 retaining K2 for any initial zeros | K9 forms suffice, 257 states |
+| [K10 exact](contact-class/k10/README.md), zero or one initial zero | same | same | add 23 | exact within tested window | 265 states, K9 forms fail, five suffice |
+
+In the last row two outputs have offset 4374 and opposite centered
+trits. An order test alone misses that distinction. [K11](contact-class/ROADMAP.md#next-independent-cycle-k11)
+owns the remaining initial-zero problem. [D11](duality/ROADMAP.md#d11-candidates)
+separately tests the five-form question with labels.
+
+### Cycle 44 assignments
 
 Fetch integrated main and freeze predictions before new scans.
 For cycle 45 prepare a common table of domain, orientation,
