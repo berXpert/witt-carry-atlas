@@ -46,6 +46,9 @@ before testing all 8,780 projected observations.
 30. The grid triples while the compatibility defect stays fixed.
 [RR23](research/chapter19/rr23/README.md) proves invariance through
 35 and derives the increase at 36 from one shared direction.
+[RR24](research/chapter19/rr24/README.md) tests three more cutoffs.
+At 45 twelve fixed shifts change the equations while preserving the
+predicted defect dimensions.
 
 
 

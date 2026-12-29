@@ -1,5 +1,29 @@
 # Chapter 19 roadmap
 
+## RR24 · Closed
+
+[Transition with a fixed shift](rr24/README.md) from `18630e9e` ·
+[Protocol](rr24/plan.md) `268c683` · [Frozen forecast](rr24/forecast.txt)
+`13dac0f` · [Raw charts](rr24/carry/README.md) `4ee857b` ·
+[Independent audit](rr24/review/README.md) `802a8f8` ·
+[Comparison](rr24/verify.py) `2745f1f` · [Lean](rr24/formal/README.md)
+`2a1e3a4` · [Replay](../../CHECKS.md#chapter-19-rr24)
+
+The cubic cost stays at 16 through 44 and reaches 29 at 45.
+The product corrections at 36 and 45 agree. The twelve shifted
+sites change the compatibility equations in degrees two and three.
+
+## RR25 · Proposed next test
+
+Does the product correction repeat at 54?
+
+1. Derive the raw charts at 48, 51 and 54. Account for the terms
+   with stride 27 that can reach 54 and test the grid parametrization.
+2. Freeze the expected product corrections and compression budget
+   before the census. Separate free directions from fixed shifts.
+3. Check the predicted dimensions and equations independently.
+   Compare kernels against a control if another shift appears.
+
 ## RR23 · Closed
 
 [Where invariance breaks](rr23/README.md) from `7cf8c712` ·
@@ -13,7 +37,7 @@ The defect is constant from 27 through 35. At 36 the shared direction
 adds 36 classes across degrees one through seven. The cubic dimension
 is 521 + 115 − 16 = 620 on 708,864 observations.
 
-## RR24 · Proposed next test
+## RR24 · Original assignment
 
 Can the shared direction rule predict the next transition?
 

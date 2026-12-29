@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR24](../research/chapter19/rr24/formal/README.md)** proves the two
+projections to a common quotient are surjective and identifies their
+kernels. The calculated dimensions and carry application remain external.
+
 **[RR23](../research/chapter19/rr23/formal/README.md)** proves the
 additive compatibility quotient splitting under block hypotheses.
 The carry charts, representative bases and numerical dimensions

@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR24](rr24/README.md).** The transition law holds at
+39, 42 and 45. At 45 twelve fixed displacements add four cubic
+readings relative to a zero-shift control. The cost agrees with the
+control, yet one quadratic and one cubic class change. A dimension
+law alone cannot decide membership for a prescribed target.
+
 **Update after [RR23](rr23/README.md).** Invariance holds through
 35. At 36 a shared free coordinate adds two shifted copies of the
 compatibility space for the grid and one residual chart. A second

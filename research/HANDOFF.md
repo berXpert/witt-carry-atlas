@@ -379,8 +379,11 @@ from `fee8567e` proves defect invariance at offset 30 and confirms
 the predicted ranks through degree six on the 78,864-site model.
 [RR23](chapter19/rr23/README.md) from `7cf8c712` proves invariance
 through 35. At 36 the opposite-sign depth-32805 chart doubles the
-cubic cost from eight to sixteen. [RR24](chapter19/ROADMAP.md#rr24--proposed-next-test)
-asks for a transition law across the next three active cuts.
+cubic cost from eight to sixteen. [RR24](chapter19/rr24/README.md)
+from `18630e9e` verifies the law at 39, 42 and 45. The cubic cost
+rises to 29 at 45, with the same product correction as at 36.
+[RR25](chapter19/ROADMAP.md#rr25--proposed-next-test) asks whether the
+correction repeats at 54.
 
 ## Chapter 18
 
