@@ -1,0 +1,5 @@
+7 forms, 70 slots plus orientation, 161 nonzero entries, 1024 classes
+weights [24, 21, 26, 20, 25, 18, 27]
+8 forms, 26 slots plus orientation, 55 nonzero entries, 1024 classes
+weights [9, 7, 8, 6, 5, 4, 7, 9]
+first differences from 4 anchors: 89 groups of 4 and 83 groups of 8
