@@ -1,6 +1,6 @@
 # Papers I–V · Editorial handoff
 
-[S1 common definitions and comparison](README.md) · [Chapter roadmap](../ROADMAP.md)
+[Manuscripts I–V](../papers/README.md) · [S1 common definitions and comparison](README.md) · [Chapter roadmap](../ROADMAP.md)
 
 S1 is a dedicated milestone within Chapter 18. It fixes a common
 language for Cycle 45, Contact K11 and Duality D11. The next research

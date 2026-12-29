@@ -2,11 +2,11 @@
 
 ## Arithmetic realizability and parameter geometry
 
-[Series I–V](../synthesis/series.md) · [Comparison across domains](../synthesis/README.md#5-what-carries-across-domains)
+[Manuscripts I–V](../papers/README.md) · [Series I–V](../synthesis/series.md) · [Comparison across domains](../synthesis/README.md#5-what-carries-across-domains)
 
 Draft · Chapter 18 · Cycles 26–46 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
-[Paper I](../synthetic/README.md) answers a linear question. When can a
+**Abstract.** [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
 two such lifts can come from the same arithmetic history. We first
 compare the linear transport with appending two digits. We then separate

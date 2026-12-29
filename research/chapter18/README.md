@@ -1,6 +1,6 @@
 # Chapter 18 · Witt arcs and normalized contact
 
-**[Synthesis milestone S1](synthesis/README.md)** · [Papers I–V and assignments](synthesis/series.md)
+[Manuscripts I–V](papers/README.md) · **[Synthesis milestone S1](synthesis/README.md)** · [Papers I–V and assignments](synthesis/series.md)
 
 On the same thirteen-unit parents, predicting every later contact
 takes four states while predicting the next projected orbit takes
