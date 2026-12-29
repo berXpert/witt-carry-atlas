@@ -20,8 +20,10 @@ diagonal decoding. [Cycle 41](chapter18/ROADMAP.md#cycle-41--results)
 characterizes arithmetic reversed ratios and isolates four
 silent interior-zero tails. [Cycle 42](chapter18/ROADMAP.md#cycle-42--results)
 counts arithmetic ratios and closes the last 57-unit comparisons.
-[Cycle 43](chapter18/ROADMAP.md#resume-here--cycle-43) targets ratio
-multiplicities, predictive precision and uniform visibility.
+[Cycle 43](chapter18/ROADMAP.md#cycle-43--results) separates word and reading laws and gives an all-length rule
+for negative contact after the specified zero.
+[Cycle 44](chapter18/ROADMAP.md#resume-here--cycle-44) targets
+joint fibers, predictive precision and the 59-unit gate.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order
