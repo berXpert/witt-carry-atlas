@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR12 · Minimum support in all thirteen directions](rr12/README.md)**
+finds one direction costing 15, three costing 20, three costing 24
+and six costing 30. The extra six points are necessary exactly when
+the first and third RR11 pairings are both nonzero.
+
 **[RR11 · The exact support thresholds](rr11/README.md)** shows that
 twelve-point tests span 412 of the 415 dimensions. The [optimal basis](rr11/rows.txt)
 uses 5,003 observations counting repeated sites across rows.

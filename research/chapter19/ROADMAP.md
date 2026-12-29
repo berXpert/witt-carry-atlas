@@ -1,5 +1,30 @@
 # Chapter 19 roadmap
 
+## RR12 · Closed
+
+[Minimum supports](rr12/README.md) from `4418171b` ·
+[Forecast](rr12/forecast.md) `abd3273` · [Thirteen witnesses](rr12/rows.txt)
+`f3d93e4` · [Lower bounds](rr12/bounds/README.md) `b2689d4` ·
+[Independent review](rr12/review/README.md) `514e597` ·
+[Lean](rr12/formal/README.md) `d8140cc` · [Replay](../../CHECKS.md#chapter-19-rr12)
+
+One direction costs 15, three cost 20, three cost 24 and six cost 30.
+The forecast underestimated every combination with A and C nonzero.
+
+## RR13 · Proposed next test
+
+How many distinct observations suffice to support tests spanning
+the three-dimensional quotient by plane and twelve-point tests?
+Start from fetched main and record a forecast and search budget.
+
+1. Count each site in the union once. Compare independent triples from
+   RR12 with new triples allowing each row to exceed its own minimum.
+2. Bound the union using the supports of all 13 projective combinations.
+   Each occupied site occurs in nine directions by linearity. Refine
+   the resulting bound separately on the grid and residual pieces.
+3. Check independence and cubic annihilation directly. Report any
+   remaining gap and formalize the incidence count in Lean.
+
 ## RR11 · Closed
 
 [Exact support thresholds](rr11/README.md) from `e6f3a5cf` ·
@@ -13,7 +38,7 @@ mixed modulo planes. They detect both RR8 target obstructions.
 For arbitrary readings the last three dimensions require 15, 20
 and 24 points. The basis attains all three minima simultaneously.
 
-## RR12 · Proposed next test
+## RR12 · Original assignment
 
 Which combinations of the three remaining constraints cost more
 than their individual rank thresholds? Start from fetched main and

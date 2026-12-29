@@ -36,6 +36,8 @@ for arbitrary readings on this image.
 [RR11](research/chapter19/rr11/README.md) proves twelve-point tests span
 412 dimensions. Completing the basis requires supports of at least
 15, 20 and 24 for the last three rows. All three bounds are attained.
+[RR12](research/chapter19/rr12/README.md) determines the exact cost of
+all 13 projective directions. Six combinations require 30 points each.
 
 
 
