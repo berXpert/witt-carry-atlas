@@ -1,0 +1,14 @@
+verified 26376 points 734832 trials
+points by sector [((1, 1), 13161), ((1, 2), 27), ((2, 1), 27), ((2, 2), 13161)]
+equal 1 line support 3 excludes below 2 pairings 2 0 0 0 1 2
+equal 1 parallel support 6 excludes below 3 pairings 0 0 0 2 1 1
+opposite 1 line support 3 excludes below 2 pairings 0 0 0 2 1 1
+equal 2 line support 3 excludes below 2 pairings 2 0 0 0 1 2
+equal 2 parallel support 6 excludes below 3 pairings 0 0 0 2 1 1
+opposite 2 line support 3 excludes below 2 pairings 0 0 0 2 1 1
+special 32808 121000110000000101000221001001
+free 32808 support 4 excludes below 2 pairings 0 2 0 0 1 1
+special 32814 100100000000002121100001001000
+free 32814 support 4 excludes below 2 pairings 0 0 2 0 1 1
+free box support 16 excludes below 4 pairings 0 0 0 1 2 0
+free strip support 12 excludes below 4 pairings 0 0 0 0 0 2
