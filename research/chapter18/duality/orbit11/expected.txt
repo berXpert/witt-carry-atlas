@@ -1,0 +1,5 @@
+last support [1231, 1238, 1247, 1273, 1279, 1280, 1292, 1294, 1297, 1298, 1300, 1303, 1304] pattern (0, 0, 1, 1) ranks [16, 16, 16, 16, 18]
+pattern-mask cases 91
+budget 11 Gram tests and survivors [4381, 0, 0, 0, 0]
+budget 12 Gram tests and survivors [30248, 897, 32, 2, 0]
+budget 13 Gram tests and survivors [2115319, 448717, 130536, 44843, 1]
