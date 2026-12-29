@@ -97,3 +97,28 @@ assert {p for p in R if freq[p]==len(seen)}==set(baseM)
 print('candidates',tested,'distinct optima',len(seen))
 for c,pts in groups.items():
     print(c,'frequency and sites',sorted(Counter(freq[p] for p in pts).items()))
+
+# RR25 also needs the full horizontal line over each retained parent.
+def horizontal(p):
+    return p[2]!=0 and (p[28]!=0 or (p[37]-p[23]*p[0]*p[14])%3!=p[45])
+
+
+eligible = set(filter(horizontal,R))
+assert len(eligible)==384 and witness<=eligible
+assert sum(F<=eligible for F in seen)==2916
+print('optima inside the RR25 certificate',sum(F<=eligible for F in seen))
+
+# Check the analytic degree-one obstruction on mismatched pairs.
+C,K = next(pair for i,pair in enumerate(filtration(R,1)) if i==1)
+pack = ops['pack']
+assert insert(K.copy(),pack(p[22] for p in reversed(R)))
+for c,e in enumerate(choicesE):
+    for m in choicesM:
+        p = m[0]
+        z = (2*p[14]-p[37]-p[45])%3
+        def relation(p):
+            x,s = p[0],p[23]
+            return (p[14]+p[37]+p[45]-p[8]+2*z*(x+s)+(1-c+z)*p[22])%3
+        assert not any(map(relation,O+e+baseM+m))
+        assert not insert(K.copy(),pack((relation(p)-(z-c)*p[22])%3 for p in reversed(R)))
+print('all 36 degree-one relations verified')

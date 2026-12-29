@@ -8,3 +8,5 @@ O frequency and sites [(2040, 324)]
 E frequency and sites [(1296, 24)]
 M frequency and sites [(0, 12), (324, 24), (3888, 12)]
 T frequency and sites [(0, 324)]
+optima inside the RR25 certificate 2916
+all 36 degree-one relations verified
