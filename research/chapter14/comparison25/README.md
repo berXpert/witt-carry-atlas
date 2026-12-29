@@ -37,7 +37,7 @@ Use the [C14.167 sieve parameters and copies](../comparison23/README.md#multipli
 $$
  J(a)=\sum_{z\le p<w,\ p\mid a}\left(1-\frac{\log p}{\log w}\right),\qquad c=4.3.
 $$
-One may retain the intermediate Richert sum in the [proof of Schindler–Sofos Theorem 4.4, pp. 29–30](https://arxiv.org/pdf/1705.09133#page=29), multiplying their weight with parameter $1/c$ by $c$. Explicitly the lower sieve for the rough count gives $f(12)$ and the upper sieves for the marked divisibility sums cost $2I$, both in units $Y\prod_{p<z}(1-g(p))$ up to $o(1)$. These are the two terms before conversion to the factor-count bound, with the [C14.116 integral](../family10/README.md#integral-certificate). The coefficient for $c-J$ is at least
+One may retain the intermediate Richert sum in the [proof of Schindler–Sofos Theorem 4.4, pp. 29–30](https://arxiv.org/pdf/1705.09133#page=29), taking the parameter $\lambda=c$ in their displayed weight. Explicitly the lower sieve for the rough count gives $f(12)$ and the upper sieves for the marked divisibility sums cost $2I$, both in units $Y\prod_{p<z}(1-g(p))$ up to $o(1)$. These are the two terms before conversion to the factor-count bound, with the [C14.116 integral](../family10/README.md#integral-certificate). The coefficient for $c-J$ is at least
 $$
  c f(12)-2I > 4.3\cdot0.957-2\cdot2.044>0.
 $$

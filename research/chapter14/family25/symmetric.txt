@@ -1,0 +1,5 @@
+Sharp for independent trit zero marginals 88/27
+panel count dual_total dual_mean actual_total
+23 188 672 168/47 300
+24 190 620 62/19 240
+25 187 656 656/187 284
