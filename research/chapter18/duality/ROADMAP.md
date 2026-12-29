@@ -757,3 +757,55 @@ zeros and the full fifteen-unit child orbit or nontie.
   with explicit stability hypotheses.
 
 Coordinate any change of stop domain with the contact track.
+
+## D13 results
+
+Base `02c0e2987b8cc39ab805d637f542d2e7919d08d1`. Coordinated
+with K13 on [Paper III](../papers/III.md). The D13 target remains
+the full fifteen-unit orbit or nontie from the four D6 thirteen-unit
+suffixes with arbitrary initial zeros. [Paper IV §§7–9](../papers/IV.md#7-optimal-output-count-after-normalization)
+compares the parent trit with the 242-way fiber and gives the window
+kernel count. [Paper V §2](../papers/V.md#a-sufficient-measurement-can-split-a-predictive-class)
+shows the strict refinements with witnesses.
+
+1. **Common readings.** [Vela](orbit13/README.md), forecast
+   `82ec218`, initial result `8c2b844` on `codex/vela-18-dual13`.
+   Fixing D12 centered values only from z = 67 forces a unique
+   separated extension to 37 and none to 36. Ambiguous keys fall
+   from 82 to 74 with all Gram equations or 25 without them.
+   A full solution can retain at most one independent combination
+   of D12 or the new Gram readings and none of the relaxed readings.
+   Five common linear trits alone remain open.
+2. **Orientation.** [Vela review](review13/README.md) `2a912f0`,
+   forecast `0637eac` on `codex/vela-18-dual13-review`. Seven
+   normalized outputs use 65 slots with sign lookup on ten of
+   those slots. Seven even forms and one squared odd form work
+   directly on 24 slots. The particular D11 ten-slot solution
+   admits no linear compression. Other supports remain open.
+3. **Repair supports.** [Astra Researcher](matrix13/README.md)
+   `380cbca`, forecast `b655934` on `codex/astra-18-dual13`.
+   A loss admits at most four repairs. All patterns with one
+   through three repairs occur. For four, 4 of 60 patterns occur
+   for failing row one and 54 for row two. Two weighted pivots
+   leave at most five residual tests for independent cuts.
+4. **Absolute kernel.** [Astra Lean](formal13/README.md) `57b5d67`
+   on `codex/lean-18-dual13`. For widths at least four the
+   cardinality is three to the number of invisible free shifts.
+   All nine new audits passed. [Paper IV §9](../papers/IV.md#9-counting-substitutions-invisible-on-an-entire-window)
+   extends the count to shorter widths by a separate argument,
+   with 4,872 direct checks. The width-three coordinate can depend
+   quadratically on the preceding trit.
+
+## D14 candidates
+
+* Vary the final differences at and above 67. Can any single
+  D12 output direction survive a fourth-moment test together
+  with new readings? Seek a smaller binary refinement.
+* Decide direct seven-output decoding on both orientations, or
+  improve the oriented support bounds of 10 through 65.
+* Explain the asymmetry of four-repair patterns in terms of
+  valuations. Test how many independent-cut residuals are essential.
+* In Lean handle the small widths, especially the quadratic
+  visible coordinate, and compare kernel counts under truncation.
+
+Coordinate any change of stop domain with the contact track.

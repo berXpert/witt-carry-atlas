@@ -1,0 +1,4 @@
+seven oriented outputs, 65 slots, dictionary size 412
+without sign correction, changed codes 1024 distinct outputs 1586
+eight direct outputs, 24 slots, even codes 894 raw codes 1684
+D11 ten slots, realized differences 59049

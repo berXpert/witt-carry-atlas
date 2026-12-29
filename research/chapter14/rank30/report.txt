@@ -1,0 +1,8 @@
+M 3 histograms 4845 fibers 3025 integer-only witnesses 0
+M 4 histograms 20349 fibers 6776 integer-only witnesses 301
+detail.csv odd excluded 75
+B 0 hist 57 11 0 0 0 N S T 68 11 11 real 57 57 integer 57 57 actual 57
+B 1 hist 28 8 0 0 N S T 36 8 8 real 28 28 integer 28 28 actual 28
+extra-detail.csv odd excluded 40
+B 0 hist 28 4 0 0 0 N S T 32 4 4 real 28 28 integer 28 28 actual 28
+B 1 hist 10 3 0 0 N S T 13 3 3 real 10 10 integer 10 10 actual 10
