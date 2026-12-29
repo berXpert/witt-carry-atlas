@@ -6,6 +6,17 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
+## Chapter 14 · Cycle 28
+
+From `54925582d562a06b2474e0a44769c3cd4b6b6f57`, Astra Researcher
+[proved the adaptive cost](chapter14/rank28/README.md)
+and Astra Lean [checked the quartet and plane](chapter14/formal28/README.md).
+Vela [audited the eleven-factor bound](chapter14/comparison28/README.md)
+and [replayed the handoff and two frozen studies](chapter14/family28/README.md).
+See [C14.186–189 and commits](chapter14/ROADMAP.md#cycle-28-results--2026-12-29-utc)
+and [cycle 29](chapter14/ROADMAP.md#resume-here--cycle-29).
+C14.70 remains open.
+
 ## Chapter 14 · Cycle 27
 
 From `3bc6334a686215a8505cfefe8f3bcd5664e1ae1f`, Astra Researcher
@@ -14,7 +25,7 @@ and Astra Lean [checked the witness bound](chapter14/formal27/README.md).
 Vela [prescribed a matching before the factor cap](chapter14/comparison27/README.md)
 and [audited all 781 rows](chapter14/family27/README.md).
 See [C14.182–185 and commits](chapter14/ROADMAP.md#cycle-27-results--2026-12-29-utc)
-and [cycle 28](chapter14/ROADMAP.md#resume-here--cycle-28).
+and [cycle 28 results](chapter14/ROADMAP.md#cycle-28-results--2026-12-29-utc).
 C14.70 remains open.
 
 ## Chapter 14 · Cycle 26

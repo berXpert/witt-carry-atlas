@@ -1,0 +1,14 @@
+cells per unit 12000
+excluded alpha range via f at 102991/12000
+excluded alpha range via F at 8017/1000
+small threshold < 10.98749376 penalty < 3.48893607 cap 11
+narrow threshold < 14.99135991 penalty < 3.76110556 cap 15
+narrow rough threshold < 21.83804971 penalty < 6.98245551 cap 22
+original threshold < 22.84586277 penalty < 7.37767834 cap 23
+cells per unit 24000
+excluded alpha range via f at 17149/2000
+excluded alpha range via F at 192293/24000
+small threshold < 10.98733740 penalty < 3.48877971 cap 11
+narrow threshold < 14.99113961 penalty < 3.76088526 cap 15
+narrow rough threshold < 21.83761785 penalty < 6.98202365 cap 22
+original threshold < 22.84540535 penalty < 7.37722091 cap 23
