@@ -445,3 +445,35 @@ positive initial zeros. Research proofs with finite checks.
 4. Suggested Astra Lean targets are the two remainder formulas
    and the gap above 27. Researchers can independently audit
    the eight deep positive cases and the search flags.
+
+## K13 result and Paper III handoff
+
+[Proof, checks and decoder](k13/README.md) · [Paper III](../papers/III.md)
+· [Paper V comparison](../papers/V.md) · [D13](../duality/ROADMAP.md#d13-results)
+
+Forward registers classify the three corrections. Exact decisions
+at all later stops follow on 404 positive-count prefixes and 392
+zero-count prefixes. The 128 positive overflows at 27 units all
+hit below three times the boundary with no positive-count split.
+All 27-unit stops close. There are 291 ratio-retaining states.
+The largest fiber is twelve, so three additional stored trits
+are sharp. Five readings suffice. Four further scalar lines
+are excluded on K11. These are research arguments and finite
+checks, separate from Astra Lean's D13 kernel count.
+
+### Next independent cycle K14
+
+1. Freeze 29 units at M = 4782969 with exclusive graph cut
+   15M + 354294. Keep K2 recognition. Test the K13 labels,
+   five readings and full cut separately before reindexing.
+2. Incorporate normalized 51 and 53 and test whether any
+   reachable cancellations cannot be extended to silent ties.
+   Derive the next correction through 3D, including the first
+   higher Frobenius image. Track positive-count dependence.
+3. Seek replacements on the five failed minimum supports beyond
+   two changed columns. Compare the K13 six missed directions
+   with D14's measurement restrictions.
+4. Suggested Astra Lean target is the forward pivot inversion
+   and tightness criterion in Paper III §5. Independent checks
+   should prioritize the two thirteen-unit ghost inputs and
+   the split of 22121201.
