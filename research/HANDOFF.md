@@ -292,6 +292,16 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 43 began at `1b3f59581c2189e2aa73400ba966b4a021628b6a`.
+[Astra Researcher](chapter18/mid43/README.md) `4488022` proved
+the square-root projection bound. [Vela](chapter18/contact43/README.md)
+`370a08b` reduced all negative stops in the specified family.
+[Astra Lean](chapter18/formal43/README.md) `7b19c1a` certified
+17-step reachability. [Paper II](chapter18/synthetic2/README.md#41-how-many-histories-give-one-ratio)
+`b07da7a` counted arithmetic fibers. [Visibility](chapter18/cost43/README.md)
+`92e6867` checked the last hits from row 21.
+Resume at [cycle 44](chapter18/ROADMAP.md#resume-here--cycle-44).
+
 Cycle 42 began at `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`.
 [Astra Researcher](chapter18/mid42/README.md) `fa48210` constructed
 arbitrary sparse projections. [Vela](chapter18/contact42/README.md)
@@ -299,7 +309,7 @@ arbitrary sparse projections. [Vela](chapter18/contact42/README.md)
 `7cf2272` proved conditional recognition. [Paper II](chapter18/synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
 `dcd2657` counts the image. [Visibility](chapter18/cost42/README.md)
 `207f500` closes the local comparison with four longer prefixes.
-Resume at [cycle 43](chapter18/ROADMAP.md#resume-here--cycle-43).
+See [cycle 43](chapter18/ROADMAP.md#cycle-43--results).
 
 Cycle 41 began at `b3fe23e78c8f54234afe098c09cd9bc56cbff045`.
 [Astra Researcher](chapter18/mid41/README.md) `006ed15` constructed

@@ -10,6 +10,16 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 43
+
+Run [mid43](research/chapter18/mid43/README.md),
+[contact43](research/chapter18/contact43/README.md#replay),
+[cost43](research/chapter18/cost43/README.md#replay) and
+[Paper II §43](research/chapter18/synthetic2/README.md#43-two-additional-low-pairs)
+from their respective directories. For [Lean reachability](research/chapter18/formal43/README.md#replay)
+start at the repository root. The later restart uses four new
+integer ghost computations and existing upstream censuses.
+
 ### Cycle 42
 
 Run [mid42](research/chapter18/mid42/README.md),

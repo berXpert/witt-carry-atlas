@@ -16,6 +16,16 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.234 · ✅ [Reverse43](chapter18/formal43/README.md) verifies walks of exactly 17 steps for every ordered pair of signed states. Recognition still assumes the arithmetic interface and nonempty seed.
+- C18.235 · 🟢 [Ratio fibers](chapter18/synthetic2/README.md#41-how-many-histories-give-one-ratio) have one predecessor for the all-ones string and three for every other accepted string with unrestricted starting support.
+- C18.236 · 🟢 [Sampling laws](chapter18/synthetic2/README.md#42-sampling-histories-versus-sampling-readings) have total variation tending to one for fixed diagonal sign, deficit and terminal state in the stable regime.
+- C18.237 · 🟢 [Two low pairs](chapter18/synthetic2/README.md#43-two-additional-low-pairs) have full signed support by 37 prefix pairs across all six sign and deficit classes.
+- C18.238 · 🟢 [Designed controls](chapter18/mid43/README.md) prescribe both trits on Ω(√m) chosen slots in linear length with the stated low and arithmetic data.
+- C18.239 · 🟢 [Negative contact](chapter18/contact43/README.md) after five units and a zero reduces to the odd suffix with degrees multiplied by 18, for arbitrary initial zeros and every even stop below center.
+- C18.240 · 🔵 [Current trit](chapter18/contact43/README.md#joint-tangent-tests-at-eighteen-units) needs exclusive relative cut 25586 on sixteen controls. This is a lower bound on the full family.
+- C18.241 · 🟢 [Ordinary restart](chapter18/cost43/README.md#exact-first-possible-error-scale) gives the first possible nonlinear error scale from the common dilation order under the inherited pair windows.
+- C18.242 · 🔵 [Later ghost audit](chapter18/cost43/README.md) reproduces the 64 last 57-unit hits. The 59-unit alternating lower bound is 354166638747178.
+
 - C18.226 · ✅ [Reverse42](chapter18/formal42/README.md) verifies exact-support path recognition and the universal version under word, seed and reachability assumptions.
 - C18.227 · 🟢 [Ratio language](chapter18/synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test) needs 25 states for the decoded language with selectable terminal state. Distinct ratios have exponential rate 1.534380442926… .
 - C18.228 · 🟢 [One low pair](chapter18/synthetic2/README.md#39-adding-the-first-positive-slot-pair) may be prescribed at the terminal end for any accepted diagonal ratio once the prefix has at least 31 pairs.
