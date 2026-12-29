@@ -1,15 +1,20 @@
-"""Check the frozen C14.176 population and evaluate both bounds exactly."""
+"""Check the frozen C14.176 or C14.180 population and evaluate bounds exactly."""
 from ast import literal_eval
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import gcd, prod
+from math import comb, gcd, prod
+from argparse import ArgumentParser
 from pathlib import Path
 
 if not __debug__:
     raise RuntimeError("assertions required")
 
-here = Path(__file__).resolve().parent
+parser = ArgumentParser()
+parser.add_argument('--cycle26', action='store_true')
+fresh = parser.parse_args().cycle26
+panel, residue = (26,11) if fresh else (25,5)
+here = Path(__file__).resolve().parent.parent / f"family{panel}"
 primes = [p for p in range(37,998) if all(p%i for i in range(2,p))]
 
 
@@ -25,13 +30,13 @@ def population():
         for m in range(13*X+1,14*X+1):
             if m%6:
                 continue
-            n0 = 5 + 12*((c*m-5)*pow(12,-1,2783)%2783)
+            n0 = residue + 12*((c*m-residue)*pow(12,-1,2783)%2783)
             for n in range(X+1+(n0-X-1)%33396,2*X+1,33396):
                 if gcd(m,n)!=1:
                     continue
                 A = 27*m**8-18*m**4*n**4+24*m*m*n**6-n**8
                 B = 243*m**8-648*m**6*n*n+54*m**4*n**4-n**8
-                assert n%12==5 and (m-4*n)%121==(m-5*n)%23==0
+                assert n%12==residue and (m-4*n)%121==(m-5*n)%23==0
                 assert A%11==B%23==0 and gcd(A,B)==1
                 if A%121 and B%529:
                     box.append((n,m,A,B))
@@ -57,7 +62,12 @@ def score(t):
         if sum(i in S and 5-i in S for i in range(3))==1:
             v += Q(active*(sum(bool(t[i]) for i in S)==2),4)
     assert (u,v)==(U,V) and max(U,V)<=int(h==1)<=good and B>=zero
-    return h,good,zero,U,V,B,lines
+    s = sum(map(bool,t))
+    D = 40-16*s+4*comb(s,2)-12*h+8*h*(s-2)-4*comb(s,4)
+    F = 4-4*(h==1)+36*zero
+    assert lines <= F <= D <= 40
+    assert D == F+20*(s==1)+8*(s==2 and h==0)
+    return h,good,zero,U,V,B,D,lines
 
 
 for vector in product(range(3),repeat=6):
@@ -66,11 +76,11 @@ for vector in product(range(3),repeat=6):
 rows = read(here/'panel.txt')
 expected = list(population())
 assert len(expected)==len(rows)
-for cycle in (23,24):
+for cycle in range(23,panel):
     old = read(here.parent/f'family{cycle}'/'panel.txt')
     assert not ({tuple(r[1:3]) for r in old} & {tuple(r[1:3]) for r in rows})
 raw = read(here/'entries.txt')
-entries = {tuple(r[1:4]):r[4:] for r in raw if r[0]==25}
+entries = {tuple(r[1:4]):r[4:] for r in raw if r[0]==panel}
 assert len(entries)==len(raw)
 groups = defaultdict(list)
 stages = defaultdict(Counter)
@@ -110,13 +120,13 @@ assert not entries
 print("X,eligible,empty,odd,repeat_even,singular,scored,order4")
 for X,S in stages.items():
     print(X,*(S[key] for key in ('eligible','empty','odd','repeat','singular','scored','order4')),sep=',')
-print("group,N,h0,h1,h2,h3,success,zero,sumU,sumV,sumB,marginU,marginV,boundU,boundV,best,mean")
+print("group,N,h0,h1,h2,h3,success,zero,sumU,sumV,sumB,marginU,marginV,boundU,boundV,best,mean" + (",lines,sumD,marginD,boundD" if fresh else ""))
 for group,G in sorted(groups.items()):
     N = len(G)
     hist = Counter(r[0] for r in G)
-    good,zero,U,V,B,lines = map(sum,list(zip(*G))[1:])
+    good,zero,U,V,B,D,lines = map(sum,list(zip(*G))[1:])
     u,v = U-9*B,V-9*B
     bounds = [4-4*x/N for x in (u,v)]
     assert Q(lines,N)<=min(bounds) and lines==4*(N-good)+36*zero
     print(group,N,*(hist[i] for i in range(4)),good,zero,U,V,B,u,v,
-          *bounds,min(bounds),Q(lines,N),sep=',')
+          *bounds,min(bounds),Q(lines,N),*([lines,D,4*N-D,Q(D,N)] if fresh else []),sep=',')
