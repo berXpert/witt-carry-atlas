@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR8.1 · 🔵 [Complete image](chapter19/rr8/image/README.md) has 26,376 points from 734,832 trials. Four affine spaces of dimension eight account for depth 32808.
+- C19.RR8.2 · 🟢 [Exact degrees](chapter19/rr8/degrees/README.md) of both deepest indicators and the observed leading trit are three at fixed equal signs, two at fixed opposite signs and four across signs.
+- C19.RR8.3 · 🟢 [Restricted cubic dual](chapter19/rr8/planes.md) has rank two on the six pooled targets. All contained plane sums vanish there.
+- C19.RR8.4 · ✅ [Lean](chapter19/rr8/formal/README.md) verifies the two independent obstructions and quartic identities on the deep restriction. Its arithmetic realization is external.
+
 - C19.RR7.1 · 🟢 [Sharp A cuts](chapter19/rr7/orbits/README.md) on 56 silent histories are +225 for depth and +503 for the head given s. The [independent calculation](chapter19/rr7/review/README.md) gives seven successive cancellations.
 - C19.RR7.2 · 🔴 [Eight opposite-trit pairs](chapter19/rr7/review/README.md#eight-formal-collisions) refute head recovery from the entire A series in an unknown parameter, even under tangent substitutions.
 - C19.RR7.3 · 🟢 [Sign-free linear costs](chapter19/rr7/linear.md) at the RR6 joint cut are three adaptive and five fixed for the observed head.

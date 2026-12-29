@@ -10,6 +10,18 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR8
+
+Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.
+The [replay](research/chapter19/rr8/replay.sh) regenerates the full
+observation table and multiplicities from the 56 silent RR5 inputs,
+checks polynomial formulas and lower certificates, compares plane
+constraints and filtered ranks, then runs the standalone Lean module.
+
+~~~sh
+bash research/chapter19/rr8/replay.sh
+~~~
+
 ### Chapter 19 RR7
 
 Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.

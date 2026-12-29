@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR8 · Minimum degrees for intrinsic recovery](rr8/README.md)**
+checks 26,376 joint observations. The leading trit and both deepest
+indicators have sharp degree four across signs. Two signed sums
+detect the constraints missed by all contained planes.
+
 **[RR7 · What A alone can recover](rr7/README.md)** finds a sharp depth
 cut at offset 225. With the sign from B, offset 503 recovers the head.
 Eight pairs lose that sign even after matching the infinite series.
