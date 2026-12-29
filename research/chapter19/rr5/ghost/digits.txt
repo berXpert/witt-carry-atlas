@@ -1,0 +1,18 @@
+0 digits, full slots on silent words: depth / trit 0 0
+1 digits, full slots on silent words: depth / trit 0 0
+2 digits, full slots on silent words: depth / trit 0 0
+3 digits, full slots on silent words: depth / trit 14 14
+(4, 5, 6) depth / trit conflicts with 2,3,4 pairs (136, 140) (0, 6) (0, 0)
+(4, 5, 7) depth / trit conflicts with 2,3,4 pairs (160, 174) (10, 26) (0, 0)
+(4, 5, 8) depth / trit conflicts with 2,3,4 pairs (130, 139) (2, 14) (0, 0)
+(4, 5, 9) depth / trit conflicts with 2,3,4 pairs (174, 173) (8, 15) (0, 0)
+(4, 5, 10) depth / trit conflicts with 2,3,4 pairs (130, 139) (4, 20) (0, 0)
+(4, 5, 11) depth / trit conflicts with 2,3,4 pairs (150, 176) (10, 16) (0, 0)
+(4, 5, 12) depth / trit conflicts with 2,3,4 pairs (124, 141) (4, 16) (0, 0)
+(5, 6, 14) depth / trit conflicts with 2,3,4 pairs (126, 140) (0, 10) (0, 0)
+(5, 7, 14) depth / trit conflicts with 2,3,4 pairs (156, 175) (8, 20) (0, 0)
+(5, 8, 14) depth / trit conflicts with 2,3,4 pairs (134, 145) (2, 6) (0, 0)
+(5, 9, 14) depth / trit conflicts with 2,3,4 pairs (166, 172) (4, 11) (0, 0)
+(5, 10, 14) depth / trit conflicts with 2,3,4 pairs (122, 141) (4, 14) (0, 0)
+(5, 11, 14) depth / trit conflicts with 2,3,4 pairs (142, 168) (8, 10) (0, 0)
+(5, 12, 14) depth / trit conflicts with 2,3,4 pairs (138, 140) (2, 16) (0, 0)
