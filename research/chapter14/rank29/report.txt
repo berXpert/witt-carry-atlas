@@ -1,0 +1,8 @@
+size, invertible, unrestricted, one pass 2 2 1 1
+size, invertible, unrestricted, one pass 4 468 4 4
+size, invertible, unrestricted, one pass 6 9173736 9 11
+size, invertible, unrestricted, one pass 8 14619210647184 16 22
+quartets, column rescalings each, wins 729 8 468
+separated prefixes through size five 116
+sampled final decisions 6 64
+sampled final decisions 8 64
