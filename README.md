@@ -50,6 +50,9 @@ change, by opposite amounts, in every optimum.
 lines. Two or four of the missing third points lie outside the image.
 [RR17](research/chapter19/rr17/README.md) classifies the ten residual
 lines. Exactly 27 selections work in each of the 72 patterns.
+[RR18](research/chapter19/rr18/README.md) classifies simultaneous omissions
+on the seven residual pairs. Each of 40,824 distinct residual supports
+extends to all three grid allocations.
 
 
 

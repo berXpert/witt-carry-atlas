@@ -1,5 +1,32 @@
 # Chapter 19 roadmap
 
+## RR18 · Closed
+
+[Simultaneous omissions](rr18/README.md) from `d7d4c69c` ·
+[Forecast](rr18/forecast.md) `08788a8` · [Classification](rr18/classify.py)
+`6af2b94` · [Projection](rr18/bounds/README.md) `b74a860` ·
+[Independent audit](rr18/review/README.md) `456174b` ·
+[Lean](rr18/formal/README.md) `62a208b` · [Replay](../../CHECKS.md#chapter-19-rr18)
+
+There are 27 tuples per case for zero omission parameter and 81
+otherwise. Every one of the 40,824 residual supports extends to all
+three allocations. The 122,472 examples use one grid completion apiece.
+
+## RR19 · Proposed next test
+
+Which sets of six grid lines can extend a given residual support and
+allocation? Start from fetched main and freeze a forecast and budget.
+
+1. Use RR17 transports and RR18 weight changes to check which residual
+   data affect the grid intercepts. Allow the grid lines to vary beyond
+   the witnesses used so far.
+2. Derive conditions on the six intercepts from first moments and
+   the RR14 cells. Check whether every compatible set admits the
+   required triples and pairs.
+3. Count line selections separately from choices of omitted grid sites.
+   Audit representatives on the full image and formalize a compatibility
+   identity in Lean.
+
 ## RR17 · Closed
 
 [Compatible residual lines](rr17/README.md) from `584f7419` ·
@@ -11,7 +38,7 @@
 Exactly 27 selections occur in every pattern. Three independent trits
 specify the ten lines. All 1,944 combinations have 37-site witnesses.
 
-## RR18 · Proposed next test
+## RR18 · Original assignment
 
 Which sites can the seven residual pairs omit simultaneously? Start
 from fetched main and record a forecast and budget before testing.

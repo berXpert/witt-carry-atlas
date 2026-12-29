@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR18](chapter19/rr18/README.md) classifies residual omissions
+  across all 1,944 cases. The [second moments](chapter19/rr18/bounds/README.md)
+  force opposite omissions on the two complete equal-sign lines when present.
+- 🟣 [Review](chapter19/rr18/review/README.md) verifies 122,472 distinct
+  full supports covering 40,824 residual supports in all three allocations.
+- ✅ [Lean](chapter19/rr18/formal/README.md) verifies the correction
+  formula for simultaneous changes at fixed lines and first moments.
+
 - 🟢 [RR17](chapter19/rr17/README.md) classifies the residual lines
   by three free trits. [Seven linear restrictions](chapter19/rr17/lines/README.md)
   leave 27 of 59,049 choices for every RR16 pattern.
