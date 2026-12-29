@@ -1,0 +1,5 @@
+324 pairs of halves, 18 compatible antipodal layouts
+01 layouts 6 placements by residual sum 12 6 6
+18 layouts 6 placements by residual sum 12 6 6
+26 layouts 6 placements by residual sum 12 6 6
+all 18 layouts have exactly three second-moment shifts per placement

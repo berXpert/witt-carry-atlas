@@ -1,5 +1,31 @@
 # Chapter 19 roadmap
 
+## RR19 · Closed
+
+[All grid extensions](rr19/README.md) from `f69072a0` ·
+[Forecast](rr19/forecast.md) `2efac6c` · [Generator](rr19/complete.py)
+`80c2dd8` · [Cell and placement proof](rr19/cells/README.md) `f94dd15` ·
+[Independent audit](rr19/review/README.md) `8601a2b` ·
+[Lean](rr19/formal/README.md) `ef7db11` · [Replay](../../CHECKS.md#chapter-19-rr19)
+
+Each of the 40,824 residual supports admits 13,122 six-line grid sets.
+There are three or six ways to occupy each set. The classification
+gives exactly 2,008,846,980 optimal 37-site supports.
+
+## RR20 · Proposed next test
+
+How often does each of the 26,376 observations occur among optimal
+supports? Start from fetched main and freeze a forecast and budget.
+
+1. Count distinct supports through each site, separating grid and
+   residual sites. Use the RR19 parametrization to aggregate over
+   shifts and placements. Account for multiplicity when S vanishes.
+2. Identify never-used or mandatory sites. Determine which coordinates
+   and depth strata explain the remaining incidence classes.
+3. Check the two incidence sums against 14 and 23 times the total
+   count, independently audit representative sites and choose a
+   counting identity for Lean.
+
 ## RR18 · Closed
 
 [Simultaneous omissions](rr18/README.md) from `d7d4c69c` ·
@@ -12,7 +38,7 @@ There are 27 tuples per case for zero omission parameter and 81
 otherwise. Every one of the 40,824 residual supports extends to all
 three allocations. The 122,472 examples use one grid completion apiece.
 
-## RR19 · Proposed next test
+## RR19 · Original assignment
 
 Which sets of six grid lines can extend a given residual support and
 allocation? Start from fetched main and freeze a forecast and budget.

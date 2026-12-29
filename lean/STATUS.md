@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR19](../research/chapter19/rr19/formal/README.md)** proves the transverse
+moment equivalence for two halves. Grid membership, extension and
+the enumeration of optimal supports remain external.
+
 **[RR18](../research/chapter19/rr18/formal/README.md)** proves the effect
 of single and simultaneous omission changes at fixed first moments.
 The arithmetic constraints, completions and enumeration remain external.
