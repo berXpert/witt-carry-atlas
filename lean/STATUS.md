@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR18](../research/chapter19/rr18/formal/README.md)** proves the effect
+of single and simultaneous omission changes at fixed first moments.
+The arithmetic constraints, completions and enumeration remain external.
+
 **[RR17](../research/chapter19/rr17/formal/README.md)** proves the cubic
 moment expansion on a ternary line and the omitted-site and weight
 recovery formulas. The line classification remains external.

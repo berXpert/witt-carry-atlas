@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR18 · Simultaneous residual omissions](rr18/README.md)** gives 27
+or 81 tuples per RR17 case. All 40,824 residual supports admit each
+grid allocation, with [122,472 verified witnesses](rr18/review/README.md).
+
 **[RR17 · Compatible residual lines](rr17/README.md)** reduces the ten
 line labels to three independent trits. All [27 choices](rr17/selections.txt)
 occur for each of the 72 patterns, giving 1,944 verified constructions.

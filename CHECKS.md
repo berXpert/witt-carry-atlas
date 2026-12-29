@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR18
+
+Run `bash research/chapter19/rr18/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. The pipeline checks the [projection](research/chapter19/rr18/bounds/README.md),
+classifies 332,424 candidate tuples, streams 122,472 witness triples
+through the independent audit and verifies the Lean identities.
+
 ### Chapter 19 RR17
 
 Run `bash research/chapter19/rr17/replay.sh` with Python 3.10+ and the

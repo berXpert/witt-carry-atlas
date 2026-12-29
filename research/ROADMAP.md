@@ -33,8 +33,9 @@ grid lines share one fixed direction in every optimum.
 [RR16](chapter19/rr16/README.md) from `935933ac` proves the ten
 residual lines have the same direction. [RR17](chapter19/rr17/README.md)
 from `584f7419` classifies all 27 compatible line selections per pattern.
-[RR18](chapter19/ROADMAP.md#rr18--proposed-next-test) asks which points
-the seven residual pairs can omit simultaneously.
+[RR18](chapter19/rr18/README.md) from `d7d4c69c` gives 40,824 residual
+supports, each extending to every allocation. [RR19](chapter19/ROADMAP.md#rr19--proposed-next-test)
+asks which six grid lines can extend them.
 
 ## Chapter 18
 
