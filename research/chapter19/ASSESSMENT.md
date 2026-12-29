@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR25](rr25/README.md).** The repeated correction
+fails. At 51 the defect gains t + t². At 54 it multiplies by
+1 + t + t² exactly. The proof bounds the new compatibility cost
+using the residual parents that admit the full grid direction.
+This gives a sufficient condition for zero correction.
+
 **Update after [RR24](rr24/README.md).** The transition law holds at
 39, 42 and 45. At 45 twelve fixed displacements add four cubic
 readings relative to a zero-shift control. The cost agrees with the

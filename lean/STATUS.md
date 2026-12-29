@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR25](../research/chapter19/rr25/formal/README.md)** proves the
+five-point argument and conditional degree-one quotient splitting
+at 51. The chart hypotheses, higher degrees and product at 54 remain
+external.
+
 **[RR24](../research/chapter19/rr24/formal/README.md)** proves the two
 projections to a common quotient are surjective and identifies their
 kernels. The calculated dimensions and carry application remain external.

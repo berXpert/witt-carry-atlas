@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR25
+
+Run `bash research/chapter19/rr25/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and pinned Lean. Replay the [forecast](research/chapter19/rr25/forecast.txt),
+compressed census, ranks through four, control kernels, residual
+dimensions through stabilization, 384-parent test and [Lean proof](research/chapter19/rr25/formal/README.md).
+
 ### Chapter 19 RR24
 
 Run `bash research/chapter19/rr24/replay.sh` from the root with Python

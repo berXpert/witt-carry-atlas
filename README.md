@@ -69,6 +69,9 @@ before testing all 8,780 projected observations.
 [RR24](research/chapter19/rr24/README.md) tests three more cutoffs.
 At 45 twelve fixed shifts change the equations while preserving the
 predicted defect dimensions.
+[RR25](research/chapter19/rr25/README.md) finds two new compatibility
+classes at 51. At 54 the ternary product is exact and the correction
+from 36 and 45 disappears.
 
 
 
