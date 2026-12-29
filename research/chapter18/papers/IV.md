@@ -352,3 +352,44 @@ The normalized seven-output theorem in §7 uses projected A and B,
 with no labeled parent supplied. Its support counts slots after
 joint reduction. Neither that count nor the number of trits in the
 residue formula measures the cost of constructing the input jets.
+
+## 9. Counting substitutions invisible on an entire window
+
+Fix a tangent substitution $tU$ with $U(0)=1$, keeping its unit
+through degree n. Suppose it fixes the class of $t^I$ modulo cubes
+below $I+e$, where $3\nmid I$ and $0\le e\le n+1$. Consider the
+action on the projected absolute window $[J,J+w)$, $0\le w\le n+1$.
+The kernel fixes every vector there. A particular arithmetic jet
+can have a larger stabilizer.
+
+**Count.** Call a shift $1\le d\le n$ free if $d\ge e$ or
+$3\mid I+d$. Call it visible if some i and $i+d$ both lie in the
+window and neither is divisible by three. If D counts the free
+shifts that are invisible, the kernel has cardinality $3^D$.
+
+Indeed [D10](../duality/formal10/README.md) gives independent
+coordinates $[t^d]U^I$ at the free shifts. For $w\ge4$,
+[D12](../duality/formal12/README.md) forces $U-1$ to have order
+at least $w-2$ in the kernel. Its square then vanishes below w.
+All positive coefficients of $U^i$ in range are therefore i times
+those of U. Conversely, three consecutive possible sources always
+include one surviving source with surviving destination. Vanishing
+of the visible powered coordinates thus forces the same initial
+depth on U by power reflection. The remaining column equations
+are exactly vanishing at the visible shifts.
+
+**Short windows.** Widths zero and one see no positive shift.
+At width two only shift one can occur and its equation is linear.
+At width three write $U=1+at+bt^2$ modulo $t^3$. For
+$J\equiv0,1\pmod3$ only shift one is visible, forcing $a=0$.
+For $J\equiv2$ only shift two is visible. The equation is
+$2b+a^2=0$, since $U^3=1$ modulo $t^3$. For $I\equiv2$ this
+sets the second powered coordinate to zero, possibly already
+required. For $I\equiv1$ the second coordinate is b and is always
+free. The equation prescribes it uniquely from a. Hence the same
+count holds even though the visible coordinate need not vanish.
+
+The short-window argument is a paper proof. A
+[direct replay](../duality/orbit13/windows.py) compares the count
+with substitution for $0\le n\le6$, $I\in\{1,2,4,5\}$,
+$0\le J\le5$ and every allowed e and w.
