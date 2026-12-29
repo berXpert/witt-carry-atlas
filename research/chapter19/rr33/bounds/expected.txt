@@ -1,0 +1,4 @@
+36 unshifted split 0 supports 126 ring variables 37 minimal relations in degrees 2 and 4 69 4
+36 unshifted split 1 supports 252 ring variables 37 minimal relations in degrees 2 and 4 105 5
+45 unshifted split 0 supports 378 ring variables 43 minimal relations in degrees 2 and 4 79 6
+45 unshifted split 1 supports 756 ring variables 43 minimal relations in degrees 2 and 4 121 7
