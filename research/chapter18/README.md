@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 43 · Which readings are typical?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-44) · [Checks](../../CHECKS.md#cycle-43)
+
+Choosing a surviving word uniformly and choosing a ratio uniformly
+give different limiting frequencies of zero destinations. [Paper II](synthetic2/README.md#42-sampling-histories-versus-sampling-readings)
+shows that one frequency test separates the laws. [Lean](formal43/README.md)
+proves signed reachability. [Designed controls](mid43/README.md)
+prescribe a square-root number of arbitrary slots in linear length.
+
+After initial zeros, five units and one zero, [the odd suffix](contact43/README.md)
+determines every negative stop. Recovering the current trit after
+silence is a separate problem. A [row-21 audit](cost43/README.md)
+reproduces the last 57-unit comparisons. The 59-unit endpoint
+remains a lower bound.
+
 ## Cycle 42 · How many arithmetic readings survive?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-43) · [Checks](../../CHECKS.md#cycle-42)
+[Cycle 43](ROADMAP.md#cycle-43--results) · [Checks](../../CHECKS.md#cycle-42)
 
 [Paper II](synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
 reduces the backward test to 25 states, including rejection.

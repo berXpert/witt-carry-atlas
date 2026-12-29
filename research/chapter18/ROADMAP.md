@@ -73,7 +73,51 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 43
+## Resume here · Cycle 44
+
+Fetch integrated main and freeze predictions before new scans.
+For cycle 45 prepare a common table of domain, orientation,
+observation, continuation, target and precision. Compare
+[D9](duality/ROADMAP.md#d9-results) on orbit prediction with
+[K9](contact-class/ROADMAP.md#k9-result-and-paper-iii-handoff)
+on contact. A six-form unlabeled orbit result and a four-form
+contact result answer different questions.
+
+1. **Paper II · Arithmetic fibers.** Use the [one-or-three rule](synthetic2/README.md#41-how-many-histories-give-one-ratio)
+   to study a ratio together with its low endpoints. Determine
+   how growing low windows affect entropy and identify joint
+   compatibility conditions beyond the two-pair threshold.
+2. **Vela · Contact.** Test whether the [25586 lower bound](contact43/README.md#joint-tangent-tests-at-eighteen-units)
+   suffices across all earlier histories. Reduce the remaining
+   head classes before enumerating. Use the all-length negative
+   rule to classify repeated silence beyond the first stop.
+3. **Visibility.** At 59 units freeze a sparse gate audit before
+   extending the census. Bound restart depth using the [order
+   identity](cost43/README.md#exact-first-possible-error-scale).
+   Check the separate plus branch and inherited tie exclusions.
+4. **Astra Researcher · Realization.** Can a larger uniform
+   initialization or successive applications of [the band construction](mid43/README.md)
+   improve the square-root bound? Quantify the advantage over
+   independent lifts and separate constructive and existential costs.
+5. **Astra Lean.** After [signed reachability](formal43/README.md),
+   certify diagonal entrance from a stated finite seed table
+   or formalize the one-or-three subset invariant. Keep the
+   ghost-to-seed interface explicit.
+
+## Cycle 43 · Results
+
+Base `1b3f59581c2189e2aa73400ba966b4a021628b6a`.
+[Paper II §§41–43](synthetic2/README.md#41-how-many-histories-give-one-ratio)
+counts histories per reading and separates two sampling laws.
+[Lean](formal43/README.md) checks all ordered pairs of states.
+[Realization](mid43/README.md) reaches a square-root number of
+arbitrary slots. [Contact](contact43/README.md) reduces negative
+silence at all even stops to the ordinary odd-unit criterion.
+[Visibility](cost43/README.md) verifies the last 64 hits from a
+later row and bounds the first possible error after a restart.
+See [C18.234–242](../CONJECTURES.md#chapter-18) and [checks](../../CHECKS.md#cycle-43).
+
+### Original questions
 
 Start from fetched integrated main. Record the base and freeze
 predictions before scans. Align the cycle 45 synthesis with
