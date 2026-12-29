@@ -2,7 +2,7 @@
 
 Base `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`,
 `codex/astra-18-dual9`. [Forecast](prediction.md) committed as
-`16e8d9c` before the simultaneous tests. All cuts are exclusive.
+`e6d3613` before the simultaneous tests. All cuts are exclusive.
 
 **One triangle suffices even when every history requests a different
 cut.** Choose it by weighting the input determinant order by the
