@@ -1,0 +1,7 @@
+33 nonspecial 96
+36 nonspecial 168
+42 nonspecial 168
+45 nonspecial 384
+cubic witness (64, 60, 60) 324
+cubic witness (66, 59, 59) 324
+cubic witness (70, 57, 57) 324
