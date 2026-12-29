@@ -1,0 +1,3 @@
+residual (millionths) 107148 -422 -330
+residual (millionths) 107164 496 587
+All 16 switch cells enclose the target strictly between .95 and .99
