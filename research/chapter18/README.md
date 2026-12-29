@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 45 · Can one input identify the action?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-46) · [Checks](../../CHECKS.md#cycle-45)
+
+[Lean](formal45/README.md) proves that a stable ratio and terminal
+constant fix the low affine permutation. [Paper II](synthetic2/README.md#46-one-input-identifies-the-reading)
+gives a converse. With the terminal constant supplied, one input
+with first X trit one and every other positive trit zero identifies
+the length-j reading at width j. Zero alone can fail at every width.
+
+[Prescribing sparse slots](mid45/README.md) now costs a polylogarithmic
+factor above linear. [Current contact](contact45/README.md) survives
+forgetting both orientation and sign labels on the constructed jets,
+even though the next tie can change. [The 59-unit scan](cost45/README.md)
+leaves explicit minus histories for further comparison.
+
 ## Cycle 44 · What do two endpoints reveal?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-45) · [Comparison](ROADMAP.md#which-observations-can-be-compared) · [Checks](../../CHECKS.md#cycle-44)
+[Cycle 45](ROADMAP.md#cycle-45--results) · [Comparison](ROADMAP.md#which-observations-can-be-compared) · [Checks](../../CHECKS.md#cycle-44)
 
 At fixed sign, deficit and terminal state each arithmetic ratio
 acts by one permutation on the low slots. Once both stretches

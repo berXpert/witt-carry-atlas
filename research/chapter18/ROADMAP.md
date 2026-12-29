@@ -73,7 +73,59 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 45
+## Resume here · Cycle 46
+
+Fetch integrated main, record the base and freeze predictions before
+new searches. Keep formal, arithmetic and probabilistic results distinct.
+
+1. **Paper II.** Close the width gap in §46. Find infinite families
+   of collisions on the specified probe and test if an optimized
+   common input beats it. Compare a prescribed low input under
+   uniform readings with one available from a short arithmetic prefix.
+2. **Astra Researcher.** Audit the insertion argument and seek a
+   saving in the number of shifted copies or aligned windows.
+   Quantify the tradeoff between search cost and pair count.
+3. **Vela.** Among the 40 unlabeled classes classify which predict
+   the next tie and which need one more trit. Look for a growth
+   rate for first returns and compare it with the constant-state
+   construction. Preserve the one-interior-zero hypothesis.
+4. **Visibility.** Start with the [saved cases](cost45/README.md#restart-and-remaining-cases).
+   Separate the 1504 no-zero depth-zero words from the 176 at depth
+   one. For the 7040 positive cases per state prove a reduction
+   before reusing any direct ghost. Test row 19 and account for
+   direct division terms. The 59-unit upper bound is open.
+5. **Astra Lean.** Prove the chosen-probe converse, including the
+   degree-one entrance and restoration of the omitted top coefficient.
+   Keep the ghost and stable-seed assumptions visible.
+
+## Cycle 45 · Results
+
+Base `0367447fe00c8e105fc1801ef653cbce8228963c`.
+[Paper II §§46–47](synthetic2/README.md#46-one-input-identifies-the-reading)
+recovers a length-j reading with one input of width j and counts
+uniform readings for every endpoint pair under the mixing bound.
+[Lean](formal45/README.md) proves the forward action theorem.
+[Realization](mid45/README.md) reduces the overhead to a
+polylogarithmic factor. [Contact](contact45/README.md) removes
+both sign labels and a fixed orientation from the current-trit
+decoder on constructed jets. [Visibility](cost45/README.md)
+resolves the local plus test and saves weighted minus cases.
+See [C18.251–258](../CONJECTURES.md#chapter-18) and
+[replay](../../CHECKS.md#cycle-45).
+
+The [comparison table](#which-observations-can-be-compared)
+records the earlier domains. Two parallel conclusions now extend it.
+
+* [D11](duality/ROADMAP.md#d11-results) gives ten necessary and
+  sufficient normalized B coordinates at the projected cuts.
+  Eight linear outputs suffice after using slot 135 to orient.
+  Seven outputs remain open.
+* [K11](contact-class/k11/README.md) extends the exact 23-unit
+  result to arbitrary initial zeros with 265 ratio-retaining states.
+  The all-length law concerns the four D6 parents. K11 excludes
+  interior zeros, so the 40 classes above address a separate domain.
+
+### Cycle 45 assignments
 
 Fetch main, record its SHA and freeze new tests before running them.
 Use the comparison below to choose the target before optimizing cost.

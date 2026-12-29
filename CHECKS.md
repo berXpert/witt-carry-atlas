@@ -10,6 +10,15 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 45
+
+Run [mid45](research/chapter18/mid45/README.md#replay),
+[contact45](research/chapter18/contact45/README.md#replay),
+[cost45](research/chapter18/cost45/README.md#replay) and
+[Paper II](research/chapter18/synthetic2/README.md#47-uniform-readings-in-a-prescribed-endpoint-fiber)
+from their respective directories. Start [Reverse45](research/chapter18/formal45/README.md#replay)
+at the repository root. The full comparison replay uses 403 initial states.
+
 ### Cycle 44
 
 Run [mid44](research/chapter18/mid44/README.md#replay),
