@@ -1,0 +1,1 @@
+Base 02c0e2987b8cc39ab805d637f542d2e7919d08d1. Predict that the first-slot probe 1 attains full-action width at lengths 13–18. For a loop split at a positions versus b predict first disagreement at 2 times the 3-part of a−b on every probe.
