@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR19
+
+Run `bash research/chapter19/rr19/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. It checks the cell equations, all 122,472 RR18
+keys and the placement count, then audits a 37-site witness for each
+of 118,098 grid line sets. See the [generator](research/chapter19/rr19/README.md#generate-and-verify)
+for individual completions.
+
 ### Chapter 19 RR18
 
 Run `bash research/chapter19/rr18/replay.sh` with Python 3.10+ and the

@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR19](chapter19/rr19/README.md) proves 13,122 grid line sets
+  per residual support. Each has [three or six site completions](chapter19/rr19/cells/README.md),
+  giving 2,008,846,980 distinct optimal supports.
+- 🟣 [Review](chapter19/rr19/review/README.md) checks a full witness
+  for each of 118,098 distinct grid line sets.
+- ✅ [Lean](chapter19/rr19/formal/README.md) proves the transverse
+  moment equations are equivalent to one vector with opposite signs.
+
 - 🟢 [RR18](chapter19/rr18/README.md) classifies residual omissions
   across all 1,944 cases. The [second moments](chapter19/rr18/bounds/README.md)
   force opposite omissions on the two complete equal-sign lines when present.

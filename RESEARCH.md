@@ -33,6 +33,9 @@ lines. Exactly 27 selections work in each of the 72 patterns.
 [RR18](research/chapter19/rr18/README.md) classifies simultaneous omissions
 on the seven residual pairs. Each of 40,824 distinct residual supports
 extends to all three grid allocations.
+[RR19](research/chapter19/rr19/README.md) classifies the 13,122 grid
+line sets per residual support and counts 2,008,846,980 distinct
+optimal 37-site supports.
 
 
 

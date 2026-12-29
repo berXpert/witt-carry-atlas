@@ -367,8 +367,10 @@ grid lines share one fixed direction in every optimum.
 residual lines have the same direction. [RR17](chapter19/rr17/README.md)
 from `584f7419` classifies all 27 compatible line selections per pattern.
 [RR18](chapter19/rr18/README.md) from `d7d4c69c` gives 40,824 residual
-supports, each extending to every allocation. [RR19](chapter19/ROADMAP.md#rr19--proposed-next-test)
-asks which six grid lines can extend them.
+supports, each extending to every allocation. [RR19](chapter19/rr19/README.md)
+from `f69072a0` classifies all six-line extensions and counts 2,008,846,980
+optimal supports. [RR20](chapter19/ROADMAP.md#rr20--proposed-next-test)
+asks how often each observation occurs among these supports.
 
 ## Chapter 18
 

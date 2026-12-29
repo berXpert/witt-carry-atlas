@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR19 · Every six-line grid extension](rr19/README.md)** gives 4,374
+sets of lines per residual support and allocation. The [generator](rr19/complete.py)
+produces every completion for a specified set. Counting placements
+and shifts gives 2,008,846,980 optimal 37-site supports.
+
 **[RR18 · Simultaneous residual omissions](rr18/README.md)** gives 27
 or 81 tuples per RR17 case. All 40,824 residual supports admit each
 grid allocation, with [122,472 verified witnesses](rr18/review/README.md).
