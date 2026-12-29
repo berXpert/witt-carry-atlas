@@ -1,0 +1,7 @@
+36 zero slice 38 full kernel 0 0 2 5 8 7 4 1 0 0 0 total 27
+36 zero slice 32 full kernel 0 1 4 7 9 7 4 1 0 0 0 total 33
+45-control zero slice 74 full kernel 0 0 2 7 15 20 19 12 5 1 0 total 81
+45-control zero slice 68 full kernel 0 1 4 9 16 20 19 12 5 1 0 total 87
+45 zero slice 70 full kernel 0 0 3 8 15 20 19 12 5 1 0 total 83
+45 zero slice 66 full kernel 0 0 4 10 16 20 19 12 5 1 0 total 87
+45 zero slice 64 full kernel 0 0 5 10 16 20 19 12 5 1 0 total 88
