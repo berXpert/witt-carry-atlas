@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–41 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–42 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -2192,4 +2192,139 @@ set -eo pipefail
 python3 -B law41.py | diff -u law41.txt -
 python3 -B image41.py | diff -u image41.txt -
 python3 -B moving41.py | diff -u moving41.txt -
+~~~
+
+### 38. Counting arithmetic ratios by a minimal backward test
+
+Cycle 42 · base `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470` ·
+[Forecast](forecast42.md) · [Conditional Lean theorem](../formal42/README.md)
+
+Fix either sign, a diagonal deficit and one signed terminal
+state. At $n\ge j+23$ let $C_j$ count the ratios in §36 through
+degree $j+1$. Then
+$$
+ C_j=\Theta(\rho^j),\qquad
+ 1.534380442926<\rho<1.534380442927.
+$$
+This counts distinct measurements. Repeated edges and distinct
+histories giving a common ratio contribute only once. In
+particular the realizable fraction of the $3^j$ formal heads
+decays like $(\rho/3)^j$ up to constant factors.
+
+**Reduction to a language.** Read normalized first letters
+from last to first. At fixed terminal constant each such
+string gives at most one ratio by the forward rule of §36,
+and distinct legal strings have distinct ratios by §32.
+The arithmetic test is therefore to start at the terminal
+singleton and repeatedly replace a subset by the union of
+its predecessors with the requested letter. Accept precisely
+nonempty subsets at the end. For a proposed ratio also check
+its head and the inverse congruences at each step. The
+minimality below concerns the language of decoded letters,
+with selectable terminal state and all lengths. It does
+not count the cost of extracting letters from coefficients.
+
+[Subset closure and refinement](language42.py) give 97 subsets
+including the empty one. Color by acceptance, then replace each
+color by the triple of old color and colors of its two successors.
+The numbers of colors are 2, 3, 7, 14, 22, 24, 25 and then
+stable. After r refinements equality means agreement on every
+test of length at most r by induction. Stability suffices for
+all lengths. Every color is reached from some terminal singleton
+(the empty set already occurs after one forbidden letter).
+Thus 25 states including the rejecting state are necessary and
+sufficient. The four signed lifts of each projective terminal
+state have the same language.
+
+**Recurrence.** Number colors as in [the table](language42.txt).
+Row i lists its two successors u,v. Start with $c_0(i)=1$
+except zero at color 12, and put
+$$
+ c_{j+1}(i)=c_j(u)+c_j(v).
+$$
+Read $C_j$ at the starting color 0 to 11. At length twelve
+there are between 12 and 138 ratios depending on that color,
+3052 state-ratio pairs summed over the 48 signed states.
+The earlier direct enumeration agrees through twelve.
+
+The first twelve colors form a cycle under letter one, with
+exits into the sink or colors 13–24. Every starting color can
+reach this latter block. Its adjacency matrix has positive
+thirteenth power. Newton identities give its characteristic
+polynomial
+$$
+ x^{12}-x^{10}-x^8-2x^7+x^6-2x^5-3x^4-3x-2.
+$$
+Its Perron root exceeds the cycle radius one. Applying
+Perron–Frobenius to the block and summing over the possible
+initial cycle lengths gives the stated growth. The replay bounds
+the root by the extreme coordinate ratios of consecutive powers
+249 and 250 on the ones column, using integer arithmetic.
+
+### 39. Adding the first positive slot pair
+
+For each sign and deficit, every signed state occurs with
+**every** normalized first positive pair $(X_1,Y_1)$ from
+31 pairs onward. Start with the actual degree-classified
+six-pair support and propagate sets under all surviving labels.
+The [finite check](language42.txt) reaches $48\cdot9=432$
+states first at 23 pairs for deficit one and 31 for the other
+two. This support persists since each state has an incoming
+edge and each edge acts on the extra pair by the permutation
+$$
+ (a,b)\longmapsto(a+P-ew,b+Pa).
+$$
+
+Consequently at $n\ge j+31$ prescribing the terminal first
+slot pair alone removes **no** ratio from §38. Given an
+accepted signed path, invert its pair action to select a
+realizable starting pair. If both endpoint pairs are prescribed,
+there is exactly one compatible terminal pair per starting
+pair and legal ratio. Indeed the ratio fixes the letters and
+constants, so all witnessing paths act by the same permutation.
+This is an exact extra compatibility condition independent
+of hidden signs. Earlier times require actual starting support.
+
+### 40. A bound for every later moving test at fixed width
+
+[Forecast](envelope42.md) · [Counts](moving42.txt)
+
+At a reference time, condition on joint survival in the diagonal
+class and separately on each of the twelve projective endpoints
+of positive mass. Let B be the maximum total variation from a
+uniform trit over these conditional laws and every linear form
+involving pair m. Then B bounds the same tests at **all later
+times** at this width, even with a projective endpoint supplied.
+
+Condition on the reference state and the subsequent edge labels.
+Future survival and labels depend on the past only via that
+state. The affine pullback of §37 preserves the highest active
+pair, and its translation only permutes the trit values. Each
+component therefore has distance at most B, and convexity
+gives the bound for the mixture. The argument does not condition
+on hidden endpoint signs.
+
+At $m=6$, $N=n-2=32$, the worst unconditional distances are
+about .00225 and .00228. For both signs all such distances
+are **below .019 for every $n\ge34$**, including with the
+projective endpoint given. The [integer transform](moving42.cpp)
+retains endpoint histograms before summing, using the
+[signed seed projection](seeds42.py). Columns are sign, m, N,
+total, aggregate score, maximizing conditional score and that
+state's count. Divide each score by three times its count as
+in §35. The signed 64-bit transform is safe since there are
+at most $4\cdot3^{32}$ paths and each coefficient is a
+difference of disjoint counts. Fraction comparisons use 128 bits.
+The [check](verify42.py) recovers all ten earlier maxima.
+These fixed-width bounds leave uniform decay as m grows open.
+
+Replay §§38–40 here with Python 3.9+ and C++17.
+
+~~~sh
+set -eo pipefail
+d=$(mktemp -d)
+python3 -B language42.py | diff -u language42.txt -
+c++ -O3 -std=c++17 moving42.cpp -o "$d/moving"
+python3 -B seeds42.py | "$d/moving" | diff -u moving42.txt -
+python3 -B verify42.py
 ~~~

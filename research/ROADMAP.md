@@ -18,9 +18,10 @@ reverse decoder. [Cycle 40](chapter18/ROADMAP.md#cycle-40--results)
 separates oriented from unoriented measurements and restores
 diagonal decoding. [Cycle 41](chapter18/ROADMAP.md#cycle-41--results)
 characterizes arithmetic reversed ratios and isolates four
-silent interior-zero tails. [Cycle 42](chapter18/ROADMAP.md#resume-here--cycle-42)
-targets predictive quotients, ratio counting and the 64 remaining
-57-unit paths.
+silent interior-zero tails. [Cycle 42](chapter18/ROADMAP.md#cycle-42--results)
+counts arithmetic ratios and closes the last 57-unit comparisons.
+[Cycle 43](chapter18/ROADMAP.md#resume-here--cycle-43) targets ratio
+multiplicities, predictive precision and uniform visibility.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

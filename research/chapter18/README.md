@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 42 · How many arithmetic readings survive?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-43) · [Checks](../../CHECKS.md#cycle-42)
+
+[Paper II](synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
+reduces the backward test to 25 states, including rejection.
+Distinct ratios grow by a factor about 1.53438 per step in the
+stable regime. [Lean](formal42/README.md) checks the conditional
+path criterion. [Paired rotations](mid42/README.md) let the
+observer choose where to prescribe sparse readings.
+
+The [four silent tails](contact42/README.md) hit 486 after the
+center. A truncated observation predicts the next observation
+but can lose the current hit trit. The separate [57-unit test](cost42/README.md)
+resolves all 64 remaining words at or just after three K.
+
 ## Cycle 41 · Which readings come from words?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-42) · [Checks](../../CHECKS.md#cycle-41)
+[Cycle 42](ROADMAP.md#cycle-42--results) · [Checks](../../CHECKS.md#cycle-41)
 
 On the surviving diagonal class, [Paper II](synthetic2/README.md#36-which-shifted-ratios-are-arithmetic)
 characterizes attainable reversed ratios by paths in a signed

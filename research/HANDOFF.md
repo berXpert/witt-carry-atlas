@@ -281,6 +281,15 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 42 began at `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`.
+[Astra Researcher](chapter18/mid42/README.md) `fa48210` constructed
+arbitrary sparse projections. [Vela](chapter18/contact42/README.md)
+`239d7eb` resolved the four survivors. [Astra Lean](chapter18/formal42/README.md)
+`7cf2272` proved conditional recognition. [Paper II](chapter18/synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
+`dcd2657` counts the image. [Visibility](chapter18/cost42/README.md)
+`207f500` closes the local comparison with four longer prefixes.
+Resume at [cycle 43](chapter18/ROADMAP.md#resume-here--cycle-43).
+
 Cycle 41 began at `b3fe23e78c8f54234afe098c09cd9bc56cbff045`.
 [Astra Researcher](chapter18/mid41/README.md) `006ed15` constructed
 simultaneous interval controls. [Vela](chapter18/contact41/README.md)
@@ -289,7 +298,7 @@ simultaneous interval controls. [Vela](chapter18/contact41/README.md)
 iterated suffix equivalence. [Paper II](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic)
 `2d08943` characterized the ratio image. [Visibility](chapter18/cost41/README.md)
 `d4acd37` reduced the outstanding list to 64 unprefixed words.
-Resume at [cycle 42](chapter18/ROADMAP.md#resume-here--cycle-42).
+See [cycle 42](chapter18/ROADMAP.md#cycle-42--results).
 
 Cycle 40 began at `bec6f05ab89349c6ddc754c8e1d5fb21085d2f41`.
 [Astra Researcher](chapter18/mid40/README.md) `c206cf9` found
