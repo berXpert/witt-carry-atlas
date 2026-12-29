@@ -10,6 +10,19 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR6
+
+Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.
+The [replay](research/chapter19/rr6/replay.sh) identifies the 56 silent
+histories, regenerates their integer jets, checks both decoders and
+lower witnesses, computes the plane trees from the RR5 tie census
+and runs the standalone Lean module. To regenerate the entire reference
+census use the RR5 replay below.
+
+~~~sh
+bash research/chapter19/rr6/replay.sh
+~~~
+
 ### Chapter 19 RR5
 
 From the root use Python 3.10+, C++17, GMP, pkg-config and the pinned

@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR6 · Intrinsic recovery](rr6/README.md)** resolves all 56 fifteen-unit
+silent histories through offsets (27, 27), or with B alone through 57.
+Eleven planes explain the cubic criterion on readable depth functions.
+
 **[RR5 · Recovering the missing trit](rr5/README.md)** gives an
 intrinsic reading on the four thirteen-unit silent histories. At
 fifteen units all seven sparse pairs can lose depth. Four pairs and

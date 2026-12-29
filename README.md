@@ -18,6 +18,9 @@ the leading trit. Plane sums now miss a constraint on depth itself.
 [RR5](research/chapter19/rr5/README.md) recovers that trit. At fifteen
 units even depth can disappear from all seven sparse pairs. Two extra
 coefficients restore both depth and leading trit in word coordinates.
+[RR6](research/chapter19/rr6/README.md) recovers the head on all 56
+silent histories after any common parameter change. Only the 12 heads
+at depth 32805 change sign under reversal.
 
 
 

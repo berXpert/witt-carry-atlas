@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR6](../research/chapter19/rr6/formal/README.md)** verifies cubic
+vanishing on a ternary plane, both supplied plane kernels, projection
+under class mergers and quadratic interpolation. Plane enumeration,
+integer ghosts and parameter changes remain external.
+
 **[RR5](../research/chapter19/rr5/formal/README.md)** verifies four-pair
 sparse head recovery on fifteen-unit ties, sharp nonsilent conflicts
 and a silent fifth-digit flip. Raw recovery and parameter changes are
