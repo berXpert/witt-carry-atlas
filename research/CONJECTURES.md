@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR36](chapter19/rr36/README.md) preserves the RR35 classification
+under grid symmetries fixing Z. Two constructions cover all 972
+actual minima. The second respects paired jet cutoffs. Lean proves
+conditional preservation of vanishing and module transport.
+
 [RR35](chapter19/rr35/README.md) gives three coordinate orbits on
 the actual 45 list, conditional on RR29 selection and RR32 generation.
 Explicit maps fixing Z identify each profile. Degree-two multiplication

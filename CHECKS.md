@@ -10,6 +10,16 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR36
+
+```sh
+bash research/chapter19/rr36/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and pinned Lean. Rebuilds
+cuts, audits compressed grid bases, checks both lifts, replays RR35
+presentation and rank tests, and compiles the grid transport theorem.
+
 ### Chapter 19 RR35
 
 ```sh

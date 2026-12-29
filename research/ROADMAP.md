@@ -71,8 +71,10 @@ relations on all 2,484 minima. Only 64 parents require a new cubic.
 by cancellation of the two optional slopes.
 [RR35](chapter19/rr35/README.md) from `aa4e54dd` finds exactly three
 coordinate orbits at actual 45, distinguished in degree two.
-[RR36](chapter19/ROADMAP.md#rr36--proposed-next-test) asks how
-requiring preservation of the grid changes the classification.
+[RR36](chapter19/rr36/README.md) from `a8d81707` lifts every
+normalization to a grid symmetry respecting paired jet cutoffs.
+[RR37](chapter19/ROADMAP.md#rr37--proposed-next-test) asks which
+equivalences survive fixing every grid point.
 
 ## Chapter 18
 

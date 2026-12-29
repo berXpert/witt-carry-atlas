@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR36 · Closed
+
+[Grid-preserving orbits](rr36/README.md) from `a8d81707` ·
+[Plan](rr36/plan.md) `e30a474` ·
+[Frame construction](rr36/bounds/README.md) `d46f417` ·
+[Grid audit](rr36/review/README.md) `62528ce` ·
+[Triangular construction](rr36/check.py) `75400de` ·
+[Lean](rr36/formal/README.md) `6613d4a` · [Replay](../../CHECKS.md#chapter-19-rr36)
+
+Only 81 of the original maps preserve the grid as written. All 972
+admit extensions fixing Z, preserving the homogeneous grid ideal and
+respecting the paired jet cutoffs. There are still three orbits.
+
+## RR37 · Proposed next test
+
+Classify the same modules under invertible changes fixing Z and
+each grid site individually. Such changes must act identically
+modulo the grid linear equations. Test which normalizations can
+meet this condition and check for alternative module equivalences
+before concluding that any orbit splits.
+
 ## RR35 · Closed
 
 [Three coordinate orbits](rr35/README.md) from `aa4e54dd` ·
@@ -12,14 +33,6 @@
 All 486 fixed-ring classes at actual 45 give three orbits under
 invertible linear changes fixing Z. The rank-three counts in
 degree-one multiplication are 6, 12 and 27 for 64, 66 and 70.
-
-## RR36 · Proposed next test
-
-Classify the same modules under changes fixing Z that also preserve
-the homogeneous grid ideal at 45. Determine which normalizations
-extend to grid symmetries, allowing changes invisible on the selected
-sites. Give explicit maps for identifications and intrinsic obstructions
-for any splitting of the three RR35 orbits.
 
 ## RR34 · Closed
 
