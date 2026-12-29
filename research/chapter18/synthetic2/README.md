@@ -2568,3 +2568,103 @@ Replay §§44–45 from here with Python 3.9+.
 set -eo pipefail
 python3 -B joint44.py | diff -u joint44.txt -
 ~~~
+
+### 46. One input identifies the reading
+
+Cycle 45 · base `0367447fe00c8e105fc1801ef653cbce8228963c` ·
+[Forecast](forecast45.md) · [Lean action](../formal45/README.md)
+
+Fix the terminal constant w and length $j\ge1$. On the legal
+ratios of §44 the map $R\mapsto F_R(u_*)$ is injective already
+at **width j**, where $u_*$ has $X_1=1$ and every other positive
+trit zero. Thus one common input suffices even without observing
+its image relative to the image of zero. Full prefix support
+ensures the probe is available at each required signed state.
+Without that hypothesis the assertion concerns evaluation of
+the abstract action. The actual prefix of a measured history
+need not equal this probe.
+
+To prove it, pad the probe by zeros and propagate the positive
+slots by the rule of §37. Before step d, for $1\le d\le j$,
+X has exact degree d and Y has degree below d. After the step
+$$
+ Y'_d=P X_d,\qquad X'_{d+1}=P(1+e)X_d,\qquad e=[w\ne0].
+$$
+This proves the induction and restores the omitted final
+$X_{j+1}$ from $Y_j$ and w. For $d\ge2$ compute
+$$
+ c=\frac{Y'_{d-1}X'_{d+1}-Y'_d X'_d}{(X'_{d+1})^2}
+   =P(r(z)-1),\qquad z=w+P.
+$$
+Indeed $Y_{d-1}=r(z)X_d$ by the preceding step, and
+$X'_d=X_d+P X_{d-1}+eY'_{d-1}$. Thus $P=c$ if nonzero
+and $P=-w$ otherwise. Undo the affine step in ascending
+order and continue with destination z. At d one simply read
+$P=Y'_1$. Now §36 gives the unique ratio through degree j+1.
+[Reverse45](../formal45/README.md) formalizes the forward
+implication from equal stable ratios to equal affine actions.
+This converse on the chosen input is a research proof.
+
+**A bad probe stays bad.** From the all-zero positive input,
+strings 11 and 22 ending at w one give the same positive output
+$(X_1,Y_1)=(2,2)$, $(X_2,Y_2)=(1,0)$ and zeros above.
+They are legal at the same terminal state with midpoint (1,1)
+and offset scalar one. Their starting constants are zero and
+two. Append any common surviving continuation. Equal probes
+remain equal while the ratios differ by §38. Thus for every
+$j\ge2$ zero can fail even if all positive slots are supplied.
+For any separating single input, counting outputs gives
+$m\ge jP(0)/\log 9-O(1)$ by §38 at a fixed terminal state.
+The linear order of the sufficient width is therefore necessary.
+
+[Finite replay](action45.py) checks all legal strings at one
+lift per projective endpoint through length fourteen. The other
+lifts have identical languages by §38. [Columns](action45.txt)
+are length, total strings with endpoint, and the first common
+separating widths for zero, the specified probe, and all three
+inputs zero and the two first-slot basis vectors. Zero in a
+width column denotes failure even through j+1, where these
+outputs end. At fourteen the latter two widths are both eight.
+These minima compare specified experiments only.
+
+### 47. Uniform readings in a prescribed endpoint fiber
+
+Let $C_j(t)$ count legal readings at the signed endpoint t with
+unrestricted starting support. Assume $m^3 4^{L(m)}=o(j)$.
+For **every** pair of low values u,v, uniformly,
+$$
+ \#\{R:F_R(u)=v\}=(1+o(1))C_j(t)/9^m .
+$$
+In particular the entropy of a uniform choice among these
+readings is $\log C_j(t)-m\log9+o(1)$, for each pair separately.
+For the arithmetic interpretation assume full prefix support
+at width m, for instance by the prefix estimate in §45.
+This experiment weights distinct readings equally.
+
+To prove the estimate, count paths on the signed graph with
+coincident choices at zero destinations identified. Its base
+matrix has the same primitive support and projects to $J_0$.
+The low mixing proof of §§26–33 applies with these weights.
+Indeed every comparison path still exists, each specified step
+has stationary conditional probability bounded below by a fixed
+positive constant, and the stationary base masses are bounded
+below on the finite graph. The alternatives used to translate
+a slot still act by the same permutations, so any identified
+paths have identical action. In particular distinct translations
+cannot coalesce. The path comparison uses these bounds and the
+length of the controls, with no factor exponential in their
+length. Thus §45 gives relative error $o(1)$ from every u to
+every v on each signed bridge of length j. Sum the path counts
+over starting states. Each reading has three paths except the
+all-ones reading, which has one by §41 and Reverse44. Restoring
+that exception changes either count after division by three by
+at most one. This is negligible since $C_j(t)/9^m$ grows
+exponentially by §38. This argument does not estimate individual
+raw-history entropies conditioned on rare endpoint pairs.
+
+Replay from here with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B action45.py | diff -u action45.txt -
+~~~
