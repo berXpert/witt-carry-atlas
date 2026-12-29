@@ -45,4 +45,17 @@ theorem aligned (p q d : Point ι) (u : ι)
   intro i
   exact scalar _ _ _ _ _ (congrFun h i)
 
+
+/-- Selector on the sector of opposite signs, with q = -x*w². -/
+theorem opposite_selector : ∀ x w h b q : T, x ≠ 0 → h ≠ 0 → q = -x*w^2 →
+    2*((1+h*x)*(1-b^2) + 2*b*(w+h*x*w) - w^2 + h*q) =
+      (if x = h ∧ w = b then 1 else 0) := by decide +kernel
+
+/-- Selector on the sector of equal signs. On the target half h the
+occupied w values belong to the two-element set {b,c}. -/
+theorem equal_selector : ∀ x w h b c : T, x ≠ 0 → h ≠ 0 → b ≠ c →
+    (x = h → w = b ∨ w = c) →
+    2*(b-c)*((w+h*x*w) - c*(1+h*x)) =
+      (if x = h ∧ w = b then 1 else 0) := by decide +kernel
+
 end WittCarryAtlas.RR16

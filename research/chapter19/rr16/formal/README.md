@@ -11,7 +11,7 @@ uses Std. From the repository root with the pinned toolchain run
 For a point $p$, a prescribed direction $d$ and the distinguished
 coordinate $u$, define the transverse value $T(p)=p-p_u d$.
 Use $u=U_{27}$ and $d=e_{U_{27}}-e_{V_{27}}$ from
-[RR15](../../rr15/README.md) in the application. The three theorems
+[RR15](../../rr15/README.md) in the application. The three vector theorems
 in namespace `WittCarryAtlas.RR16` work for arbitrary coordinate types
 over the ternary field.
 
@@ -25,6 +25,12 @@ over the ternary field.
 * `aligned` deduces $p-q=(p_u-q_u)d$ from $T(p)=T(q)$. Thus when
   the two coordinates differ, their normalized difference is $d$.
 
-The hypotheses concern each group separately. The arithmetic
+Two scalar selector lemmas check the indicator of $x=h,w=b$ for
+nonzero x and h. On the opposite-sign sector, `opposite_selector`
+uses $q=-xw^2$. On the equal-sign sector, `equal_selector` assumes
+that the target half has $w$ in the pair $b,c$ with $b\ne c$.
+Both proofs check all ternary inputs by kernel reduction.
+
+The vector hypotheses concern each group separately. The arithmetic
 derivation of these hypotheses, the group counts and membership of
 any missing third point in the image remain external to Lean.
