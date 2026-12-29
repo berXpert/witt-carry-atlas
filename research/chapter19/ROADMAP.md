@@ -1,5 +1,42 @@
 # Chapter 19 roadmap
 
+## RR4 · Closed
+
+[Thirteen-unit synthesis](rr4/README.md) from `755a76d0` · [Forecast](rr4/forecast.md)
+`09fb35d` · [Ghost census](rr4/ghost/README.md) `483c8e2b` ·
+[Plane budget](rr4/planes/estimate.md) `07fb69a` · [Tests](rr4/planes/README.md)
+`385cc3b4` · [Lean](rr4/formal/README.md) `2f193859` ·
+[Reading costs](rr4/silence.txt) `4680f717` · [Replay](../../CHECKS.md#chapter-19-rr4)
+
+All 8,192 parents were checked. The four silent ties share depth 10962.
+The seventh digit changes the leading trit while fixing all six pairs.
+Depth needs four pairs at equal signs and three at opposite signs.
+Recognizing silence costs ten raw coordinates at degree three, five
+at degree four and four at degree five. At equal signs even the
+augmented plane tests miss the obstruction for depth 10926.
+
+## RR5 · Proposed next test
+
+Which extra observation recovers the missing trit, and does silence
+continue to determine depth at fifteen units? Start from fetched
+integrated main. Freeze the forecast and benchmark raw multiplication
+before a larger run.
+
+1. On the four RR4 silent words locate the first additional A or B
+   coefficient distinguishing the two words within each fixed sign.
+   Test a common position for both signs and its behavior under common
+   parameter changes. Keep fixed-coordinate and intrinsic tests separate.
+2. Enumerate 32,768 fifteen-unit words without zeros. At M = 2187
+   group by signs and all seven prefixes. Use the sparse comparison
+   below 32805, then check the silent histories by raw ghosts through
+   13121 with H below 34992. Report any censoring and distinguish
+   direct ghost coverage from conclusions relying on the sparse rule.
+3. Check depth and leading trit separately. Seek a short witness of
+   failure or a prefix decoder for the sparse outcomes. Compare cubic
+   constraints on depth functions with plane tests only after budgeting
+   the enumeration. Select a small certificate for Lean.
+
+
 ## RR3 · Closed
 
 [Eleven-unit synthesis](rr3/README.md) from `7c77d646` · [Forecast](rr3/forecast.md)
@@ -14,7 +51,7 @@ eleven cubic constraints. Shared-line differences recover those three.
 Three contained planes suffice for functions of depth alone. With
 opposite signs every function on the full image is cubic.
 
-## RR4 · Proposed next test
+## RR4 · Original assignment
 
 At thirteen units the [sparse comparison](../chapter18/support/README.md)
 can be silent. Can one recover depth from all six pairs in that case?

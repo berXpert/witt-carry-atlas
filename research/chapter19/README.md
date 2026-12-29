@@ -1,5 +1,11 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR4 · Thirteen units](rr4/README.md)** finds four silent histories.
+The slots recover their common depth but lose the leading coefficient.
+The depth 10926 indicator passes all tested plane constraints and still
+requires a quartic at equal signs.
+
+
 **[RR3 · Eleven units](rr3/README.md)** proves the sharp three-pair
 threshold in the sparse model. Three contained planes suffice for
 depth functions at equal signs, while eight miss constraints on

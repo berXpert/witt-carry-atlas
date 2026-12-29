@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR4.1 · 🔵 [Integer ghosts](chapter19/rr4/ghost/README.md) cover 8,192 parents and 5,504 ties. Four silent histories give raw depth 10962 with both trits at each equal sign. Ratios use Paper III transfer.
+- C19.RR4.2 · ✅ [Lean](chapter19/rr4/formal/README.md) proves the sparse classification, four silent histories and sharp prefixes of four and three pairs. The raw silent depth is external.
+- C19.RR4.3 · 🔴 [Plane study](chapter19/rr4/planes/README.md) shows the equal-sign 10926 indicator passes every contained plane and shared-line difference at four to six pairs but is noncubic.
+- C19.RR4.4 · 🟢 [Degree and subset tests](chapter19/rr4/README.md) give sharp equal-sign silence costs of ten, five and four fixed raw slots at degrees three, four and five on reachable points.
+
+
 - C19.RR3.1 · 🔵 [Ghost replay](chapter19/rr3/ghost/README.md) checks 2,048 eleven-unit words, 1,344 ties and no censored depth. Normalized ratios assume Paper III transfer.
 - C19.RR3.2 · 🔴 [Plane certificates](chapter19/rr3/planes/README.md) disprove spanning on the full equal-sign image. Eight plane sums and three shared-line differences suffice there.
 - C19.RR3.3 · 🟢 [Depth criterion](chapter19/rr3/README.md) separates the cubic costs for depth readings and general functions. The moment and ghost calculations agree on all 20 cuts.

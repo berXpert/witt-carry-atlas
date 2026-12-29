@@ -1,5 +1,11 @@
 # Verification status
 
+**[RR4](../research/chapter19/rr4/formal/README.md)** classifies all
+four silent histories and verifies the sharp thirteen-unit sparse
+decoder. The first raw head after silence, transfer and degree tests
+remain separate calculations.
+
+
 **[RR3](../research/chapter19/rr3/formal/README.md)** proves the
 eleven-unit sparse decoder, sharp prefix length in every sign sector
 and deepest prefix. Witt identification, transfer and interpolation
