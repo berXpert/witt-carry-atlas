@@ -4,7 +4,7 @@
 
 [Manuscripts I–V](../papers/README.md) · [Series I–V](../synthesis/series.md) · [Comparison across domains](../synthesis/README.md#5-what-carries-across-domains)
 
-Draft · Chapter 18 · Cycles 26–46 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–47 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 **Abstract.** [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -17,7 +17,7 @@ Two later results distinguish existence from recovery. The
 [positive insertion construction](../mid46/README.md) realizes
 a prescribed width m and four arithmetic readings at every large
 enough exact length, with a polylogarithmic overhead above m.
-[Sections 44–49](#44-the-graph-of-a-reading) study surviving
+[Sections 44–51](#44-the-graph-of-a-reading) study surviving
 diagonal histories. They describe the low endpoints compatible
 with a ratio and recover that ratio from one chosen input.
 The length bound for unrestricted realization does not establish
@@ -2785,4 +2785,89 @@ Replay from here with Python 3.9+.
 set -eo pipefail
 python3 -B loop46.py | diff -u loop46.txt -
 python3 -B probe46.py | diff -u probe46.txt -
+~~~
+
+### 50. Exact width for a moving bridge
+
+Cycle 47 · base 02c0e2987b8cc39ab805d637f542d2e7919d08d1 ·
+[Forecast](forecast47.md) · [Signed graph test](split47.py)
+
+Fix $N\ge1$. In §48 put the bridge at any one of $N+1$ positions
+$$
+ W_a=(21)^a\,1121\,(12)^{N-a},\qquad 0\le a\le N .
+$$
+The same signed endpoints are available throughout. Each loop
+negates the offset scalar, which commutes with the bridge's scalar
+multiplier, and fixes its midpoint vector. For $a>b$ write
+$a-b=dt$ with $d=3^{v_3(a-b)}$. **On every common input**, the
+first difference $W_b-W_a$ of the outputs occurs at slot $2d$
+and equals $t(1,1)^t$ there (column notation).
+
+Indeed remove the shared prefix, replacing the input by its image.
+Each loop power of length d in loops has matrix $I+u^{2d-2}D_\pm$
+by §48. Raising this matrix to t multiplies its first nonconstant
+coefficient by t since $2d-1>0$. The bridge computation in §48
+therefore gives precisely the displayed difference. Reattaching
+the common suffix preserves that coefficient because the loop
+matrix has identity constant term.
+
+Let P be the smallest power of three with $2P>m$. At width m
+equality is exactly congruence of positions modulo P. Consequently
+there are $\min(N+1,P)$ observable classes. The minimum width for
+this family is $2\cdot3^{\lfloor\log_3 N\rfloor}$ even with only
+one probe. This proves the forecast and gives liminf **one third**
+and limsup **one** relative to $2N+4$, by taking N just below
+and at powers of three. The [replay](split47.txt) lists N, number
+of positions and width. Resolving the full liminf requires either
+other families of collisions or upper bounds for all legal paths.
+
+### 51. A second probe saves one slot at length twenty
+
+Supply the terminal as in §48 and choose probes uniformly across
+terminals. The [enumeration](width47.txt) gives the following
+exact widths. The last column lists all optimal probes supported
+in slot one, encoded by $X_1+3Y_1$.
+
+| j | Entire action | One input | Slot-one codes attaining action width |
+|---:|---:|---:|---|
+| 13 | 7 | 7 | 2,4,5,6,7 |
+| 14–16 | 8 | 8 | 1,2,4,5,6 |
+| 17 | 8 | 8 | 1,2,4,5 |
+| 18 | 8 | 8 | 1,4 |
+| 19 | 8 | 8 | 4 |
+| 20 | 8 | 9 | none |
+
+Thus the forecast for code 1 fails already at 13. At 20 the
+two probes **zero and code 1** together attain eight. A single
+probe with only $X_3=1$ nonzero attains nine.
+
+**Certificate for the single-input lower bound.** At width m
+write an action as $v\mapsto c+Lv$ in the slot variable. Two
+actions agreeing on a probe with only its first r slots supplied
+(and zeros thereafter) agree on every completion exactly when
+their matrices agree modulo $u^{m-r}$. Indeed a change starts at
+$u^{r+1}$ and we discard $u^{m+1}$. For necessity use each of
+the two coordinate changes at the first free slot. For $r=m$
+the condition is vacuous.
+
+[The program](width47.py) enumerates backwards from one lift per
+projective terminal as in §49. The three evaluations there give
+both the full-action test and the matrix columns by subtraction.
+Within each terminal group, collect actions agreeing in translation
+and both columns through the first $m-r$ slots of their evaluations.
+A collision on the zero completion within such a group eliminates
+all completions. At $m=8$ all **81** two-slot prefixes are
+eliminated this way. The pair witnessing failure can depend on
+the prefix. No single fixed pair of actions is identical at eight.
+The possible heads in the transcript refer only to this local
+test. At nine the search continues to a full separating input.
+
+These are algebraic experiments on the stable domain. Realizing
+their probes on actual paths at a specified prefix length remains
+a separate constraint. Run both checks in this directory.
+
+~~~sh
+set -eo pipefail
+python3 -B split47.py | diff -u split47.txt -
+python3 -B width47.py | diff -u width47.txt -
 ~~~
