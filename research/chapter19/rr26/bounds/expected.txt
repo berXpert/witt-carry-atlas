@@ -1,0 +1,6 @@
+degree 9 dimensions 718 717 dual bases verified
+xw 1 supported dimensions [(5, 3), (20, 17), (46, 45)] half defect [1, 5, 14, 26, 35, 35, 26, 14, 5, 1, 0]
+xw 2 supported dimensions [(5, 3), (20, 17), (46, 45)] half defect [1, 5, 14, 26, 35, 35, 26, 14, 5, 1, 0]
+projected masks: 7 of 18 none, 8 of 18 18
+normalized lifts per additional coordinate 3
+layouts per choice of extra sign class 162
