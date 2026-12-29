@@ -1,0 +1,6 @@
+(1, 1, False) points 21 cubic 16 planes 5 rank 4 additional 1 class minima [(12, 2)]
+(1, 1, True) points 18 cubic 14 planes 2 rank 2 additional 2 class minima [(12, 8)]
+(1, 2, False) points 27 cubic 22 planes 3 rank 3 additional 2 class minima [(12, 8)]
+(2, 1, False) points 27 cubic 22 planes 3 rank 3 additional 2 class minima [(12, 8)]
+(2, 2, False) points 21 cubic 16 planes 5 rank 4 additional 1 class minima [(12, 2)]
+(2, 2, True) points 18 cubic 14 planes 2 rank 2 additional 2 class minima [(12, 8)]

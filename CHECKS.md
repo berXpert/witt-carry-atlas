@@ -10,6 +10,24 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR10
+
+Use Python 3.10+ and the pinned Lean toolchain. The [replay](research/chapter19/rr10/replay.sh)
+regenerates 415 rows from the RR8 table, checks actual support,
+annihilation and independence modulo plane sums, runs the reading
+controls and checks the standalone Lean module.
+
+~~~sh
+bash research/chapter19/rr10/replay.sh
+~~~
+
+To [test a reading](research/chapter19/rr10/README.md#using-the-tests)
+supply one ternary value per RR8 observation in table order.
+
+~~~sh
+python3 -B research/chapter19/rr10/test_reading.py values.txt
+~~~
+
 ### Chapter 19 RR9
 
 Use Python 3.10+ and the pinned Lean toolchain. The [replay](research/chapter19/rr9/replay.sh)

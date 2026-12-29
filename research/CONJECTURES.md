@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR10.1 · 🟢 [Explicit tests](chapter19/rr10/README.md) complete the contained plane sums with 10 local, 224 further within-sector and 181 further pooled constraints.
+- C19.RR10.2 · 🟣 [Independent review](chapter19/rr10/review/README.md) verifies all 415 rows and their independence modulo planes on the RR8 image.
+- C19.RR10.3 · 🟢 [Support theorem](chapter19/rr10/review/README.md#what-equality-at-twelve-forces) gives minimum support twelve outside the plane span, attained by 215 rows. Every such shortest test is a shared-line difference.
+- C19.RR10.4 · ✅ [Lean](chapter19/rr10/formal/README.md) verifies cubic annihilation and fourth moments for the tensor families and the 372 grid index count. Global ranks remain external.
+
 - C19.RR9.1 · 🟢 [Full dimension series](chapter19/rr9/README.md) has grid term $(1+t)^2(1+t+t^2)^8$ and additional increments 6, 24, 41, 37, 19, 5 at degrees 1–6. The complete image saturates at 18.
 - C19.RR9.2 · 🟣 [Newton sampling](chapter19/rr9/review/README.md) independently verifies the ranks. Either supplied sign gives the same dimension as both from degree five onward.
 - C19.RR9.3 · 🟢 [Plane span](chapter19/rr9/planes.md) on arbitrary readings has rank 25,634 and misses 415 cubic constraints.

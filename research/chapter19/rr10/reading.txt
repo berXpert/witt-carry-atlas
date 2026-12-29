@@ -1,0 +1,6 @@
+32805 failed rows 0 pairings 387 and 389 0 0
+32808 failed rows 0 pairings 387 and 389 0 0
+32814 failed rows 0 pairings 387 and 389 0 0
+32832 failed rows 8 pairings 387 and 389 1 1
+32856 failed rows 8 pairings 387 and 389 2 2
+L failed rows 10 pairings 387 and 389 1 2

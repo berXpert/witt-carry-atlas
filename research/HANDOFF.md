@@ -352,10 +352,12 @@ in its graded line. [RR7](chapter19/rr7/README.md)
 from `e02749d1` settles A-only depth and all-order sign loss.
 [RR8](chapter19/rr8/README.md) from `ecfaf931` closes the joint degree
 test. [RR9](chapter19/rr9/README.md) from `7ffdc2cd` gives the rank in every
-degree on that [full table](chapter19/rr8/image/rows.txt). Start
-[RR10](chapter19/ROADMAP.md#rr10--proposed-next-test) with the ten
-blocks in [the plane calculation](chapter19/rr9/planes.md). Preserve
-the distinction between all functions and the six RR8 targets.
+degree on that [full table](chapter19/rr8/image/rows.txt). [RR10](chapter19/rr10/README.md)
+from `bcc2a0f4` supplies the 415 independent [test rows](chapter19/rr10/rows.txt).
+For [RR11](chapter19/ROADMAP.md#rr11--proposed-next-test) use the
+[shared-line characterization](chapter19/rr10/review/README.md#what-equality-at-twelve-forces).
+The number of twelve-point rows in one basis is a lower bound for
+the dimension they can span modulo planes.
 
 ## Chapter 18
 
