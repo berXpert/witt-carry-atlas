@@ -1,0 +1,4 @@
+33 parent-to-O dimensions 2 4 3 1
+33 both principal dimensions 1 2 2 1, jet action and cubic relation verified
+42 parent-to-O dimensions 2 4 3 1
+42 both principal dimensions 1 2 2 1, jet action and cubic relation verified
