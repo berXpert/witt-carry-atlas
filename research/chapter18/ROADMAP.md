@@ -11,7 +11,7 @@ S1 integrates Cycle 45, K11 and D11. The comparison derives the
 strict contact future, and gives the exact sizes of their fibers
 in the 1,024-state prediction problem. Use the [comparison record](synthesis/series.md#standard-record-for-a-comparison)
 for new results. The three research tracks continue at
-[48](#resume-here--cycle-48), [K13](contact-class/ROADMAP.md#next-independent-cycle-k13)
+[48](#resume-here--cycle-48), [K14](contact-class/ROADMAP.md#next-independent-cycle-k14)
 and [D14](duality/ROADMAP.md#d14-candidates).
 
 [Definitions and examples](README.md) · [Cycle 1 assignments](assignments.md) · [Claim register](../CONJECTURES.md)

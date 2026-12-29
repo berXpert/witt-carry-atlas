@@ -10,7 +10,7 @@ obstruction gives normalized contact in an explicit transfer window,
 including leading terms erased by the ordinary cube quotient.
 We prove a reverse transport formula, locate the first nonlinear
 correction, and distinguish an all-length result on four parents
-from a finite decoder through 25 units. The last section treats
+from a finite decoder through 27 units. The last section treats
 one interior zero under a separate entrance hypothesis.
 
 ### 1. What the measurement retains
@@ -479,46 +479,118 @@ longer comparison is necessary for each of the remaining
 prefixes. The finite [25-unit theorem](../contact-class/k12/README.md) resolves
 the overflows at that stop separately.
 
+#### Reading the correction in forward order
+
+At every silent tie one can read three normalized correction
+coefficients with finite memory, without knowing k or the remaining
+pairs. Divide the corrections at $27,45,54$ times $3^k$ by $g_k$.
+Start two registers $(a,d)$ at the constant coefficients of R
+and three accumulators at zero. At a pair put $c=px$ and
+$$
+ f=ca-d,\qquad b=d-ef.
+$$
+Write $A,C,H$ for the coefficients of P at $2m/3,8m/9,m$
+and $B,E,L$ for those of Q. Put $W_1=B+cA$, $W_2=E+cC$,
+$W_0=L+cH$. Add the following entries in order to the three
+accumulators.
+$$
+ \left(
+ -pdA^2-qfW_1^2+bqz^2,\quad
+ pdAC+qfW_1W_2+bqzW_1,\quad
+ pdAH+qfW_1W_0+bqzW_0
+ \right).
+$$
+If b vanishes, return the accumulators. Otherwise set
+$(a,d)=(0,b)$ and continue. The sparse and constant updates
+close on these six coefficients and the two leading constants.
+In particular $C'=C+cA+eW_1$, $E'=W_2$.
+
+To prove this rule, let $r_i$ be the common order of the pulled
+row just before pair i, meaning the minimum of its two orders.
+Then $r_i+i$ starts at k and never decreases. Call a pair tight
+when $r_i+i=k$. At a tight pair the registers give the row
+coefficients at $j=k-i$, divided by $g_k$. By multiplication by N,
+$$
+ (a,d)=(c((1+e)f+b),ef+b),\qquad
+ (f,b)=(U_j,V_{j-1})/g_k.
+$$
+This inverts to the stated rule since $c^2=1$. The next pair
+can be tight only for $b\ne0$, when the coefficient at order
+$j-1$ is exactly $(0,b)$ after normalization. For $j=0$ the
+second pivot b is automatically zero. Once tightness ends both
+contributing coefficients vanish at every subsequent pair.
+Substitution into the two remainders proves the formulas.
+The cross terms use $2=-1$ and the shift contributes its first
+tail at 45.
+
+For an all-length sufficient test suppose the positive primitive
+part vanishes below 27. At integer normalized offsets from 27
+through 54 the only possible correction sites are
+$27,45,51,53,54$, by the two offset formulas above. A nonzero
+primitive coefficient elsewhere in this interval guarantees
+a hit through twice the boundary. Otherwise search the finite
+graph of register states, allowing all four pairs at every
+step until b vanishes. Discard repeated states. If no terminal
+triple cancels the primitive entries at 27, 45 and 54, a hit
+is again guaranteed. This allows paths that need never extend
+to a silent tie, so reachability alone proves no overflow.
+
+The [finite search](../contact-class/k13/profile.py) guarantees
+all-length decisions for **404 of 512** prefixes with positive
+initial zeros. Beyond the 376 early hits, four have a term in
+a gap and 24 exclude simultaneous cancellation. For zero initial
+zeros the corresponding numbers are 359, 14 and 19, giving 392.
+The exceptional positive jets distinguished at 35 are covered by
+the gap argument. We make no necessity claim for either family.
+
 ### 6. Exact finite contact
 
-The [K12 computation](../contact-class/k12/README.md) uses genuine
-nine-unit word coordinates through 254 in A and 416 in B, with
-arbitrary initial zeros. Supply the continuation after saving
-the measurements. Keep nonties and the K2 recognition convention
-beyond the tested stops. Seven earlier classes split, giving 272
-states retaining the signed ratio, with maximum fiber size nine.
-At 25 units M is 531441 and the exclusive graph cut is 15M+39366.
-The largest measured offset is 37179.
+Use the nine-unit entrance with any number of initial zeros.
+Retain the signed ratio and supply the continuation after saving
+the measurements. Require all unit-pair stops through 27 units
+and keep K2 recognition beyond them. Include nonties. Use genuine
+word coordinates through 254 in A and 416 in B.
 
-of silent suffixes. The 118 signed ratios determine the sparse
-series through degree thirteen. The [K4 update](../contact-class/k4/future.py)
-therefore handles all negative hits and nonties.
+The [K13 calculation](../contact-class/k13/README.md) gives
+**291 states** in this model. Of the 272 classes through 25 units,
+thirteen split in two and three split in three. The largest fiber
+over a signed ratio now has twelve states. Consequently three
+additional stored trits are necessary and sufficient. The same
+five fixed linear readings suffice to compute the stored label.
+These are different cost measures.
 
-For example start without zeros. Prefixes `212112222` and
-`212122222` both had state `11221000`. Append
-`2111212211121222`. The offsets are both 729 and the trits
-are 2 and 1 respectively. The [transcript](../contact-class/k12/results.txt)
-gives a witness for every split.
+For example take one initial zero and either prefix
+`211112222` or `211222111`. Both previously had label
+`11000010`. Append `211211112111121222`. The offsets are
+13122 and zero, both with trit one. The [transcript](../contact-class/k13/results.txt)
+records the separating comparisons. A new state retains its old
+label and a dictionary of silent suffixes. All 118 signed ratios
+determine the sparse series through degree fourteen, so the
+[K4 update](../contact-class/k4/future.py) handles negative
+hits and nonties. Distinct labels within one ratio have either
+an old separator or a common continuation with different answers.
 
 #### Certifying the new answers
 
-The sparse enumeration specializes [K9](../contact-class/k9/silent.cpp) to
-thirteen slots. Exactly 33,052 of the $2^{25}$ strings give a
-tie with every negative comparison zero. The rows below count
-strings still requiring a decision. Each positive-count entry
-covers the entire positive chain.
+At 27 units $M=1594323$ and the exclusive graph cut is
+$15M+118098$. The [sparse enumeration](../contact-class/k9/silent.cpp)
+uses fourteen slots. Of the $2^{27}$ strings, 112,780 give a
+tie with every negative comparison zero. Each row counts the
+strings still requiring a decision, with the positive column
+covering the whole positive chain.
 
 | After this check | No zeros | Positive zeros |
 |---|---:|---:|
-| Negative tests | 33,052 | 33,052 |
-| Primitive row, first boundary and K2 | 2,070 | 1,448 |
-| Nonlinear correction through twice the boundary | 188 | 8 |
+| Negative tests | 112,780 | 112,780 |
+| Primitive row, first boundary and K2 | 8,230 | 5,482 |
+| Nonlinear correction through twice the boundary | 1,104 | 128 |
 | Further pair calculation | 0 | 0 |
 
-The [finite certificates and replay](../contact-class/k12/README.md#comparison-with-d12-and-verification)
-give the remaining calculations. The 272 states refer to this
-recognition problem. For the four parents in §4 the strict future
-at arbitrary pair length uses only the sign and graded trit.
+All 128 positive overflows hit strictly below $3D$. The
+[precision certificates](../contact-class/k13/README.md#precision-beyond-twice-the-boundary)
+use the downstream row to bound omitted terms. The largest offset
+is 111537. The four parents of §4 still require only the sign and graded trit for their strict
+future at arbitrary pair length.
 
 ### 7. A separate entrance with one interior zero
 
