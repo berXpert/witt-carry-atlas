@@ -343,6 +343,11 @@ At [55 units](../cost36/README.md) the sharp inclusive endpoint
 is **39351848749690**. The last 32 unprefixed cases cancel at
 531441 and resolve at 532170.
 
+At [57 units](../cost42/README.md) the comparison gives
+**118055546249062** under the inherited branch reductions and
+finite censuses. Restarting the last 64 tests at nineteen units
+gives hits at 1595052 and 4782969.
+
 For $15+2i$ units the [alternating examples](../delay15/README.md)
 force $n\ge11286\cdot3^i+4$ at every scale. A lower bound on one
 family cannot establish sufficiency on all trajectories. In

@@ -1,5 +1,7 @@
 # Verification status
 
+**[Reverse42](../research/chapter18/formal42/README.md)** proves signed-path recognition for specified starting support, conditional on the arithmetic model. Universal recognition uses nonempty seeds and graph reachability.
+
 **[Reverse41](../research/chapter18/formal41/README.md)** proves iterated reverse precision and suffix equivalence for stable arrays. Signed path reachability and arithmetic sharpness remain external.
 
 **[Reverse40](../research/chapter18/formal40/README.md)** verifies terminal propagation and the exact precision loss of one reverse step. Arithmetic seeds and diagonal entrances are external.

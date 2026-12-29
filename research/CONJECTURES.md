@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.226 · ✅ [Reverse42](chapter18/formal42/README.md) verifies exact-support path recognition and the universal version under word, seed and reachability assumptions.
+- C18.227 · 🟢 [Ratio language](chapter18/synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test) needs 25 states for the decoded language with selectable terminal state. Distinct ratios have exponential rate 1.534380442926… .
+- C18.228 · 🟢 [One low pair](chapter18/synthetic2/README.md#39-adding-the-first-positive-slot-pair) may be prescribed at the terminal end for any accepted diagonal ratio once the prefix has at least 31 pairs.
+- C18.229 · 🟢 [Moving tests](chapter18/synthetic2/README.md#40-a-bound-for-every-later-moving-test-at-fixed-width) involving pair six have distance below .019 from uniform for both diagonal signs from 34 pairs, even given a projective endpoint.
+- C18.230 · 🟢 [Paired rotations](chapter18/mid42/README.md) cover arbitrary selected slots within the stated logarithmic budget at linear cost with low and arithmetic readings.
+- C18.231 · 🟢 [Four survivors](chapter18/contact42/README.md) reach 197316 with signed H coefficient −bj for the specified interior-zero pattern.
+- C18.232 · 🟢 [Tangent prediction](chapter18/contact42/README.md#contact-and-tangent-observations-under-one-more-pair) at 729 terms per visible head predicts the next such orbit on the tied continuations but can lose the current trit.
+- C18.233 · 🟠 [57-unit endpoint](chapter18/cost42/README.md) is 118055546249062 under the inherited branch reductions and recorded finite tests. All 64 outstanding unprefixed comparisons resolve.
+
 - C18.218 · ✅ [Reverse41](chapter18/formal41/README.md) proves the iterated precision equivalence and derives suffix recovery under stable sparse updates.
 - C18.219 · 🟢 [Diagonal laws](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic) give three positive limiting deficit masses for each sign.
 - C18.220 · 🟢 [Ratio image](chapter18/synthetic2/README.md#36-which-shifted-ratios-are-arithmetic) is exactly the signed path image for $n\ge j+23$, with worst-case sharp degree $j+1$ for each deficit.

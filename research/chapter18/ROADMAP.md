@@ -73,7 +73,46 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 42
+## Resume here · Cycle 43
+
+Start from fetched integrated main. Record the base and freeze
+predictions before scans. Align the cycle 45 synthesis with
+[D8 and successors](duality/ROADMAP.md) and [K8 and successors](contact-class/ROADMAP.md).
+Distinguish present contact, future contact and full orbit prediction.
+
+1. **Paper II · Realizability.** For the [minimal language](synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
+   determine the distribution of arithmetic histories per ratio.
+   Compare path growth, distinct readings and the entropy of the
+   induced law. Find effective joint thresholds for two low pairs.
+2. **Vela · Contact.** Starting with the [four survivors](contact42/README.md),
+   test whether the missing current trit returns at greater joint
+   precision. Prove an arbitrary-length criterion for negative
+   silence or a new recurrence for this interior-zero position.
+3. **Visibility.** Independently audit the [57-unit ledger](cost42/README.md)
+   and its inherited windows. For 59 units separate the alternating
+   lower bound from sufficiency. Seek a uniform restart criterion
+   by comparing the last two scales before enlarging the census.
+4. **Astra Researcher · Length.** Can [paired rotations](mid42/README.md)
+   support more than logarithmically many arbitrary slots? Compare
+   character decay for chosen controls with the law of actual
+   surviving words. Keep these probability measures distinct.
+5. **Astra Lean.** Discharge finite reachability in [Reverse42](formal42/README.md)
+   or certify the 25-state refinement. Separate graph data from
+   arithmetic seed and affine update assumptions.
+
+## Cycle 42 · Results
+
+Base `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`.
+[Paper II §§38–40](synthetic2/README.md#38-counting-arithmetic-ratios-by-a-minimal-backward-test)
+counts distinct ratios and adds a low pair. [Lean](formal42/README.md)
+proves conditional recognition. [Realization](mid42/README.md)
+handles arbitrary selected slots within a logarithmic budget.
+[Contact](contact42/README.md) resolves all four silent tails.
+[Visibility](cost42/README.md) closes the local tests and gives
+the 57-unit endpoint under the inherited comparison and censuses.
+See [C18.226–233](../CONJECTURES.md#chapter-18) and [checks](../../CHECKS.md#cycle-42).
+
+### Original questions
 
 Use fetched integrated main, record the SHA and freeze predictions
 before extending the samples. Keep the [D7](duality/ROADMAP.md)

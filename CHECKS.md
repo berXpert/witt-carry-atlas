@@ -10,6 +10,17 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Cycle 42
+
+Run [mid42](research/chapter18/mid42/README.md),
+[contact42](research/chapter18/contact42/README.md#replay),
+[cost42](research/chapter18/cost42/README.md#replay) and
+[Paper II §40](research/chapter18/synthetic2/README.md#40-a-bound-for-every-later-moving-test-at-fixed-width)
+from their respective directories. For the [Lean build and audit](research/chapter18/formal42/README.md#replay)
+start at the repository root. The cost42 replay checks the new
+boundary and numerical ledger. Earlier large censuses have separate
+reproduction commands.
+
 ### Cycle 41
 
 Run the replay commands in [mid41](research/chapter18/mid41/README.md),
