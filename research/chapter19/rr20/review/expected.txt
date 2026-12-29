@@ -1,0 +1,8 @@
+placements by S [(0, 61236), (1, 45927), (2, 45927)]
+grid site counts by D before transport [(1, 1071630), (2, 1071630)]
+grid and residual sums 28123857720 46203480540
+incidence and class size [(0, 48), (1071630, 26244), (382637520, 42), (558013050, 36), (1674039150, 6)]
+grid replay S 0 D counts [(1, 14), (2, 14)]
+grid replay S 1 D counts [(1, 7), (2, 7)]
+grid replay S 2 D counts [(1, 7), (2, 7)]
+all 26376 incidences agree
