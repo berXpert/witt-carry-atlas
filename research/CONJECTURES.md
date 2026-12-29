@@ -1041,6 +1041,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.183 | Under earlier inputs a prescribed matching has positive mass before the twelve-factor cap, with both tails rough at $X^{0.28}$. | 🟢 [Research argument](chapter14/comparison27/README.md) · 🔵 [Finite checks](chapter14/comparison27/check.py) |
 | C14.184 | All 42 fully active ambiguous labeled graphs occur. One comparison resolves 75 missed successes and 81 controls. | 🔵 [Audit](chapter14/family27/README.md) · [Pairs](chapter14/family27/report.txt) |
 | C14.185 | Lean proves the strict $32/297$ witness threshold for weighted lists and checks all 15 boundary distances. | ✅ [Witness](chapter14/formal27/Witness.lean) |
+| C14.186 | Adaptive linear trit readings have exact cost $m^2$ at order $2m$. The quartet accepts $52/81$ of the limiting prescribed-root measure under earlier inputs. | 🟢 [Proof](chapter14/rank28/README.md) · 🔵 [Checks](chapter14/rank28/report.txt) |
+| C14.187 | Under the stated inputs including the external sieve bracket, low or absent bands give a positive proportion with at most eleven remaining factors, seven per side. | 🟢 [Argument](chapter14/comparison28/README.md) · 🔵 [Two grids](chapter14/comparison28/report.txt) |
+| C14.188 | Four remaining primes gave 28 of 39 passes after adaptive acceptance in the planned boxes and 10 of 14 separately. | 🔵 [Comparison](chapter14/family28/README.md) · 🟢 [Filter](chapter14/family28/README.md#a-shorter-occurrence-filter) |
+| C14.189 | Lean verifies the adaptive pairing, acceptance counts, local sign rules and corrected plane test. | ✅ [Reading](chapter14/formal28/Reading.lean) |
 
 ## Operator and matrix study
 
