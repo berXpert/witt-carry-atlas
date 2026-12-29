@@ -1,0 +1,4 @@
+01 all 3 omissions and 8 triple sign choices passed
+18 all 3 omissions and 8 triple sign choices passed
+26 all 3 omissions and 8 triple sign choices passed
+33 distinct rows checked against 5456 monomials each
