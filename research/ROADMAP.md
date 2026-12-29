@@ -6,6 +6,10 @@
 
 ## Chapter 18
 
+[SM1](chapter18/small-model/README.md) closes the small-model test.
+One pair suffices at equal signs. Opposite signs need two at seven units.
+
+
 [Synthesis S2](chapter18/synthesis/s2/README.md) closes the finite
 291-state theorem in III and the four-parent test problem in V.
 IV excludes reuse of all directions from each tested output space.

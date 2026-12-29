@@ -290,3 +290,4 @@ import WittCarryAtlas.Binomial.Reverse44
 import WittCarryAtlas.Binomial.Reverse45
 import WittCarryAtlas.Binomial.Reverse46
 import WittCarryAtlas.Binomial.Loop47
+import WittCarryAtlas.SmallModel18

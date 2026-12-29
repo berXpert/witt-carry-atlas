@@ -1,5 +1,9 @@
 # Verification status
 
+**[SM1](../research/chapter18/small-model/formal/README.md)** proves
+the five-unit sparse measurement tests and affine lower bound. The
+seven-unit census and the final-word comparison are separate calculations.
+
 **[Loop47](../research/chapter18/formal47/README.md)** proves the signed loop collision below width 2n when n is a power of three. The exact first difference remains a research proof.
 
 **[Reverse46](../research/chapter18/formal46/README.md)** proves the one-probe equivalence for normalized signed paths. Arithmetic availability and minimal width remain external.

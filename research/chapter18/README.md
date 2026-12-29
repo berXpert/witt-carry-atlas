@@ -17,6 +17,13 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## The smallest contact experiment
+
+[Start with three observations](small-model/README.md). At five units
+one is impossible and the other two give distinct normalized contacts.
+[At seven units](small-model/sm1/README.md) the first pair can hide a
+difference in contact even between two actual words.
+
 ## Fixed and adaptive orbit recovery
 
 [One wrong answer](duality/recovery/README.md) needs ten fixed trits.

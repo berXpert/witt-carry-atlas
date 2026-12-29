@@ -336,6 +336,12 @@ leave C14.70 open.
 
 ## Chapter 18
 
+**SM1 complete.** [Five-unit calibration and seven-unit test](chapter18/small-model/README.md)
+use fixed word coordinates. Preserve the sign labels, the distinction
+between image and multiplicity, and the full formal space for rejection.
+The original forecast is retained for comparison.
+
+
 **Synthesis S2** integrated the review `cf75a282` on `f6cada44`.
 [Independent checks](chapter18/synthesis/s2/README.md) `8d7dfdf7`
 verify the 291-state bound, the exclusion of all old output

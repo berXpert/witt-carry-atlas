@@ -16,6 +16,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.SM1.1 · 🔵 [Ghost census](chapter18/small-model/sm1/README.md) tests all 128 seven-unit words. The first pair decides contact exactly in the equal-sign sectors. Two pairs suffice in all four sectors.
+- C18.SM1.2 · 🟣 [Sparse review](chapter18/small-model/review/README.md) checks the projected images, label descent and linear minima separately from final-word ghosts.
+- C18.SM1.3 · ✅ [Finite five-unit model](chapter18/small-model/formal/README.md) verifies the sparse tests and the two-reading minimum. Transfer to final Witt words remains external.
+
 - C18.S2.1 · 🟢 [III §6](chapter18/papers/III.md#6-exact-finite-contact) requires exactly 291 unrestricted states for the nine-unit entrance with odd stops 11–27 and later K2 recognition. The ratio is already determined by the answers at 13, 15 and 17.
 - C18.S2.2 · 🟢 [IV §8](chapter18/papers/IV.md#a-bound-on-reusing-readings) rules out a nonzero centered function shared with any one of the three old spaces. Balance on all projective directions characterizes successful completion on the four large fibers for fixed merger choices.
 - C18.S2.3 · 🟠 [V §2](chapter18/papers/V.md#shortest-tests-on-the-four-parents) under K11 gives sharp horizons 4, 10, 14 for two restarted tests, a trace and a final response on the four D6 parents.
