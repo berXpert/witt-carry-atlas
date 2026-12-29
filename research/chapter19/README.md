@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR24 · The transition law survives a fixed shift](rr24/README.md)**
+finds unchanged costs at 39 and 42. At 45 the cubic cost rises to 29.
+The product correction equals the one at 36 even though twelve shifts
+change which equations hold.
+
 **[RR23 · Where defect invariance breaks](rr23/README.md)** proves
 the defect stays fixed through offset 35. Two residual charts gain
 a trit at 36. Only the chart sharing the grid direction contributes

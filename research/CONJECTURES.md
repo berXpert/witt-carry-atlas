@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR24](chapter19/rr24/README.md) verifies the defect law at
+  offsets 39, 42 and 45, including cancellation of the shift correction.
+- 🟣 [Compressed audit](chapter19/rr24/review/README.md) checks all
+  lift shapes and ranks through degree four. The [residual check](chapter19/rr24/verify.py)
+  verifies the costs and the two comparison kernels through stabilization.
+- ✅ [Lean](chapter19/rr24/formal/README.md) proves the projections and
+  kernel characterizations for the common quotient.
+
 - 🟢 [RR23](chapter19/rr23/README.md) proves invariance through
   offset 35 and identifies the new shared direction at 36.
 - 🟣 [Independent regeneration](chapter19/rr23/review/README.md)
