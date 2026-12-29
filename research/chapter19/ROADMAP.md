@@ -1,5 +1,31 @@
 # Chapter 19 roadmap
 
+## RR15 · Closed
+
+[Fixed direction](rr15/README.md) from `9a4fdc68` ·
+[Forecast](rr15/forecast.md) `715b4ab` · [Alignment](rr15/geometry/README.md)
+`69ba07e` · [Quadratic certificate](rr15/direction.py) `ab612b4` ·
+[Independent review](rr15/review/README.md) `99432d3` ·
+[Lean](rr15/formal/README.md) `cb9836d` · [Replay](../../CHECKS.md#chapter-19-rr15)
+
+All six grid lines are parallel in all three allocations. The
+normalized direction is always $e_{U_{27}}-e_{V_{27}}$. The full
+lines belong to the grid even when only two points are used.
+
+## RR16 · Proposed next test
+
+How far does the fixed grid direction extend to the 23 residual
+points? Start from fetched main and record a forecast and budget.
+
+1. Determine which of the fourteen residual groups occur and how
+   many sites each must contain. Use simultaneous equality of all
+   thirteen RR13 residual bounds.
+2. Within each occupied group test whether differences must be
+   parallel to the RR15 direction. Distinguish an affine line in
+   the ambient space from a line entirely on the arithmetic image.
+3. Verify any counterexample on the full image and check all
+   allocations. Choose a residual moment identity for Lean.
+
 ## RR14 · Closed
 
 [Three realizable allocations](rr14/README.md) from `c4539d6c` ·
@@ -12,7 +38,7 @@ Only [IDs 01, 18 and 26](rr14/allocations.txt) occur. The direction
 with four extra sites can be 001, 011 or 012. The two remaining
 excesses are one each. The witnesses share all residual data.
 
-## RR15 · Proposed next test
+## RR15 · Original assignment
 
 Do the two triples and four pairs of every optimal grid support lie
 on parallel lines in the full 30 coordinates? Start from fetched main

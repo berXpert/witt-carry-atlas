@@ -1,0 +1,3 @@
+selector and quadratic identity: 26376 sites, 791280 scalar identities
+normalized direction 000000000000001000000000000002
+grid closed under translation: 26244 sites on 8748 parallel lines

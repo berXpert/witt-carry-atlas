@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR15 · A fixed direction for every optimal grid support](rr15/README.md)**
+proves parallelism in all 30 coordinates. The direction
+$e_{U_{27}}-e_{V_{27}}$ is common to every optimal union. All six
+lines lie in the grid, including each pair’s unused third site.
+
 **[RR14 · Three realizable allocations](rr14/README.md)** settles all
 [31 candidates](rr14/allocations.txt) on 37 sites. The 14 grid points
 form two triples and four pairs. The six excess incidences always

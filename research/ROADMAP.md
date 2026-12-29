@@ -28,8 +28,10 @@ from `4418171b` determines all 13 minimum supports. Six reach 30.
 [RR13](chapter19/rr13/README.md) from `a433a1ef` proves joint support
 37 with 23 residual and 14 grid points. [RR14](chapter19/rr14/README.md)
 from `c4539d6c` realizes three allocations and excludes the other 28.
-[RR15](chapter19/ROADMAP.md#rr15--proposed-next-test) asks whether the
-two triples and four pairs must lie on parallel lines in the full image.
+[RR15](chapter19/rr15/README.md) from `9a4fdc68` proves that all six
+grid lines share one fixed direction in every optimum.
+[RR16](chapter19/ROADMAP.md#rr16--proposed-next-test) asks how far
+this alignment extends to the 23 residual points.
 
 ## Chapter 18
 
