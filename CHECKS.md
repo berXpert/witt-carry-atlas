@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR12
+
+Run `bash research/chapter19/rr12/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This regenerates the [thirteen rows](research/chapter19/rr12/rows.txt),
+checks all 70,928 moments, verifies the residual identities and compares
+the witness costs with the [lower bounds](research/chapter19/rr12/bounds/README.md).
+It also checks the Lean translation law and grid equations.
+
 ### Chapter 19 RR11
 
 Run `bash research/chapter19/rr11/replay.sh` with Python 3.10+ and

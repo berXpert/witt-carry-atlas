@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR12](../research/chapter19/rr12/formal/README.md)** proves the translation
+law for the three residual pairings and the four grid moment equations.
+Image membership, the projection and minimum supports remain external.
+
 **[RR11](../research/chapter19/rr11/formal/README.md)** proves diagonal
 polarization, the line split and mixed cancellation identities. The rank
 and support bounds combine research arguments with external finite checks.

@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR12](chapter19/rr12/README.md) gives exact support minima for
+  all thirteen directions. Nonzero A and C together require 19 residual
+  and 11 grid sites. The [bounds](chapter19/rr12/bounds/README.md)
+  use finite projections and a grid interpolation argument.
+- 🟣 [Review](chapter19/rr12/review/README.md) checks all thirteen
+  witnesses directly and derives the residual bound by a second method.
+- ✅ [Lean](chapter19/rr12/formal/README.md) proves the translation law
+  and grid moment equations. The cost classification is external.
+
 - 🟢 [RR11](chapter19/rr11/README.md) proves the successive ranks modulo planes
   are 412, 413, 414 and 415 at supports 12, 15, 20 and 24 on the RR8 image.
   The minimum total support of a basis is 5,003.

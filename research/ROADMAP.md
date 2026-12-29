@@ -23,8 +23,10 @@ derives the full dimension formula with a correction supported in
 degrees one through six of the graded series. [RR10](chapter19/rr10/README.md)
 constructs all 415 missing cubic tests. [RR11](chapter19/rr11/README.md)
 from `e6f3a5cf` gives rank 412 at twelve points and a sharp maximum
-support of 24. [RR12](chapter19/ROADMAP.md#rr12--proposed-next-test)
-asks for the minimum support in each of the 13 remaining directions up to scale.
+support of 24. [RR12](chapter19/rr12/README.md)
+from `4418171b` determines all 13 minimum supports. Six reach 30.
+[RR13](chapter19/ROADMAP.md#rr13--proposed-next-test) asks how few
+distinct observations can support three independent quotient tests.
 
 ## Chapter 18
 
