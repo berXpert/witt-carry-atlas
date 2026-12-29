@@ -1,0 +1,33 @@
+total, distinct, RR6, missing 734832 26376 348 26028
+32808 x,delta,free tuples 1 1 6561
+32808 x,delta,free tuples 1 2 6561
+32808 x,delta,free tuples 2 1 6561
+32808 x,delta,free tuples 2 2 6561
+signs 1 1 distinct 13161 RR6 147
+  32805 1 points 6 RR6 6 multiplicities [(4374, 6)]
+  32805 2 points 6 RR6 6 multiplicities [(4374, 6)]
+  32808 1 points 13122 RR6 108 multiplicities [(4, 13122)]
+  32814 1 points 18 RR6 18 multiplicities [(1458, 18)]
+  32832 1 points 3 RR6 3 multiplicities [(17496, 3)]
+  32832 2 points 3 RR6 3 multiplicities [(8748, 3)]
+  32856 2 points 3 RR6 3 multiplicities [(8748, 3)]
+signs 1 2 distinct 27 RR6 27
+  32805 1 points 9 RR6 9 multiplicities [(1458, 9)]
+  32805 2 points 9 RR6 9 multiplicities [(1458, 9)]
+  32832 1 points 3 RR6 3 multiplicities [(8748, 3)]
+  32832 2 points 3 RR6 3 multiplicities [(17496, 3)]
+  32856 1 points 3 RR6 3 multiplicities [(8748, 3)]
+signs 2 1 distinct 27 RR6 27
+  32805 1 points 9 RR6 9 multiplicities [(1458, 9)]
+  32805 2 points 9 RR6 9 multiplicities [(1458, 9)]
+  32832 1 points 3 RR6 3 multiplicities [(8748, 3)]
+  32832 2 points 3 RR6 3 multiplicities [(17496, 3)]
+  32856 1 points 3 RR6 3 multiplicities [(8748, 3)]
+signs 2 2 distinct 13161 RR6 147
+  32805 1 points 6 RR6 6 multiplicities [(4374, 6)]
+  32805 2 points 6 RR6 6 multiplicities [(4374, 6)]
+  32808 1 points 13122 RR6 108 multiplicities [(4, 13122)]
+  32814 1 points 18 RR6 18 multiplicities [(1458, 18)]
+  32832 1 points 3 RR6 3 multiplicities [(17496, 3)]
+  32832 2 points 3 RR6 3 multiplicities [(8748, 3)]
+  32856 2 points 3 RR6 3 multiplicities [(8748, 3)]
