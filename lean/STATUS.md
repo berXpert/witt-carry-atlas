@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR16](../research/chapter19/rr16/formal/README.md)** proves two
+selector identities and three vector lemmas for residual alignment.
+The group counts, arithmetic hypotheses and completions remain external.
+
 **[RR15](../research/chapter19/rr15/formal/README.md)** proves five
 conditional vector lemmas for collinearity, parallelism and the fixed
 direction. The arithmetic hypotheses and image checks remain external.

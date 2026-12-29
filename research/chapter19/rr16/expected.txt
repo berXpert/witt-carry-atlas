@@ -1,0 +1,7 @@
+kappa 0 ten selectors verified on 78 possible sites
+kappa 1 ten selectors verified on 84 possible sites
+kappa 2 ten selectors verified on 84 possible sites
+01 pair completions (on, off) and counts [((7, 4), 8), ((9, 2), 16)]
+18 pair completions (on, off) and counts [((7, 4), 8), ((9, 2), 16)]
+26 pair completions (on, off) and counts [((7, 4), 8), ((9, 2), 16)]
+joint supports distinct across the 72 cases: 72

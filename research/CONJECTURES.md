@@ -16,6 +16,14 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR16](chapter19/rr16/README.md) proves alignment of the 23 residual
+  sites with the grid. All [72 group and allocation patterns](chapter19/rr16/groups/README.md)
+  occur. The whole support consists of five triples and eleven pairs.
+- 🟣 [Review](chapter19/rr16/review/README.md) checks residual line
+  intersections on the full image and audits all three RR14 examples.
+- ✅ [Lean](chapter19/rr16/formal/README.md) verifies the two selector
+  formulas on their active sectors and three conditional vector lemmas.
+
 - 🟢 [RR15](chapter19/rr15/README.md) proves the two grid triples and
   four pairs are [parallel](chapter19/rr15/geometry/README.md) with
   direction $e_{U_{27}}-e_{V_{27}}$ in every optimum. A quadratic
