@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR30](chapter19/rr30/README.md)** 🟢 🟣 The RR29 parent-to-slice
+kernels are generated in degrees at most two. At actual 45 the split
+zero slice requires a quadratic alongside its sign-dependent line.
+✅ [Lean](chapter19/rr30/formal/README.md) proves abstract generation
+and minimality criteria. Concrete generators and ranks are external.
+
 **[RR29](chapter19/rr29/README.md)** 🟢 🟣 There are 378 minima at 36,
 972 at 45 and 1,134 in the control. Three of the seven size and defect
 profiles each give two distinct zero-slice kernels. ✅

@@ -1,5 +1,27 @@
 # Chapter 19 roadmap
 
+## RR30 · Closed
+
+[Minimal generators](rr30/README.md) from `813ca3a2` ·
+[Scope](rr30/plan.md) `c9a5653` ·
+[Unshifted cases](rr30/bounds/README.md) `92f2cc0` ·
+[Actual 45](rr30/review/README.md) `74179b3` ·
+[Joint verification](rr30/verify.py) `77a7fd2` ·
+[Lean](rr30/formal/README.md) `920da79` · [Replay](../../CHECKS.md#chapter-19-rr30)
+
+The sign-dependent line generates the two unshifted split kernels.
+At actual 45 its ideal needs one additional quadratic. All 7,452
+slice occurrences are covered and no new cubics are needed.
+
+## RR31 · Proposed next test
+
+Compute the intersection of the three parent-to-slice kernels for
+every RR29 profile. Determine which classes vanish separately yet
+survive as parent readings in the child quotient. Test whether
+degree bounds on combining the three grid equations explain this
+loss of information and how the fixed displacement changes it.
+Keep the next cutoff forecast separate from this finite comparison.
+
 ## RR29 · Closed
 
 [All slice profiles](rr29/README.md) from `0476aa40` ·
@@ -14,7 +36,7 @@ At actual 45 the extra pair splits across the nonzero slices in
 648 minima and lies at zero in 324. Three profiles conceal two
 different zero-slice kernels each.
 
-## RR30 · Proposed next test
+## RR30 · Original proposal
 
 Determine minimal homogeneous generators of the parent-to-slice
 kernels in RR29, including both signs in the three split cases.

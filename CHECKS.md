@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR30
+
+Run `bash research/chapter19/rr30/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and the pinned Lean toolchain. This
+rebuilds the census and support classification, tests both parent
+algebras, checks all 7,452 projected slice occurrences and compiles
+the Lean minimality proof.
+
 ### Chapter 19 RR29
 
 Run `bash research/chapter19/rr29/replay.sh` from the root with Python

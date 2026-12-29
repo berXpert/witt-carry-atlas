@@ -1,5 +1,9 @@
 # Verification status
 
+[RR30](../research/chapter19/rr30/formal/README.md) proves the graded
+generation and irredundancy criteria modulo degree-one multiples.
+The concrete parent algebras and generator tables are external.
+
 [RR29](../research/chapter19/rr29/formal/README.md) proves the
 surjection from a projected slice quotient onto the parent chart
 quotient and describes its kernel under horizontal lift hypotheses.

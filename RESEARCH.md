@@ -61,6 +61,8 @@ and 184 at 33, 36, 42 and 45. Equal defect corrections give different
 shortfalls from tripling.
 [RR29](research/chapter19/rr29/README.md) classifies seven slice
 profiles across 2,484 minimum sets, including the zero-shift control.
+[RR30](research/chapter19/rr30/README.md) determines minimal
+generators for every slice kernel. Degrees one and two suffice.
 
 
 
