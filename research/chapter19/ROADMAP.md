@@ -1,5 +1,27 @@
 # Chapter 19 roadmap
 
+## RR32 · Closed
+
+[Realization cokernels](rr32/README.md) from `737af688` ·
+[Plan](rr32/plan.md) `20a766d` ·
+[Common quotient](rr32/bounds/README.md) `3ea5867` ·
+[Independent audit](rr32/review/README.md) `0222a52` ·
+[Full calculation](rr32/verify.py) `d99ce6c` ·
+[Lean](rr32/formal/README.md) `5c1b811` · [Replay](../../CHECKS.md#chapter-19-rr32)
+
+All 2,484 supports give six distinct cokernel series across seven
+profiles. One extra degree leaves the same residual ranks within
+each experiment. Two extra degrees always suffice.
+
+## RR33 · Proposed next test
+
+Determine the minimal homogeneous relations among the degree-one
+generators of the RR32 cokernels over the child polynomial ring.
+At actual 45 compare the 64- and 66-parent profiles. Decide whether
+their identical graded dimensions and homogenizer ranks conceal
+different coordinate actions. Test dependence on the compulsory
+sign and the equal and mixed choices before proposing a general law.
+
 ## RR31 · Closed
 
 [Separate and joint vanishing](rr31/README.md) from `05d4b384` ·
@@ -13,7 +35,7 @@ Exactly 1,980 of 2,484 minimum supports have nonzero parent
 intersections. The signed distinction moves from degree one to
 degree two under the fixed shift. Two extra degrees always suffice.
 
-## RR32 · Proposed next test
+## RR32 · Original proposal
 
 Compare the space of arbitrary triples of local grid readings
 modulo joint grid readings with the image of the RR31 child kernel.

@@ -1,5 +1,10 @@
 # Verification status
 
+[RR32](../research/chapter19/rr32/formal/README.md) proves exactness
+of child realization and projection, identifies the cokernel inside
+the ambient quotient and characterizes surjectivity. The concrete
+dimensions and representatives are external.
+
 [RR31](../research/chapter19/rr31/formal/README.md) proves the
 interpolation and obstruction criteria and a conditional injection.
 The concrete parent embedding, intersections and exact costs are external.

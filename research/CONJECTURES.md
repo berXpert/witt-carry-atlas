@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+**[RR32](chapter19/rr32/README.md)** 🟢 🟣 Child realization fails
+in degrees 1–6 at 36 and 1–8 at 45 and its control. Six distinct
+series occur on the seven profiles. ✅ [Lean](chapter19/rr32/formal/README.md)
+identifies the abstract cokernel and proves the surjectivity criterion.
+Ranks and realization-degree tests are external.
+
 **[RR31](chapter19/rr31/README.md)** 🟢 🟣 Parent classes lost on
 all three slices embed in the joint quotient. Nonzero intersections
 occur in 1,980 of 2,484 cases. Joint agreement costs one extra

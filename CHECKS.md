@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR32
+
+Run `bash research/chapter19/rr32/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and the pinned Lean toolchain. It rebuilds
+the census and support tests, compares two degreewise cokernel
+calculations on 2,484 minima, checks basis representatives and degree
+increases, and compiles the Lean exactness proof.
+
 ### Chapter 19 RR31
 
 Run `bash research/chapter19/rr31/replay.sh` from the root with Python

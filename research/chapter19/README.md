@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR32](rr32/README.md) computes the cokernel of child realization
+for every RR29 minimum and gives explicit bases and degree bounds.
+
 [RR31](rr31/README.md) classifies separately vanishing classes
 that survive jointly and computes the degree needed to combine
 the three local equations.

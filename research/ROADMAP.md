@@ -63,8 +63,10 @@ seven profiles and finds different lost classes at equal dimensions.
 linear and quadratic generators for all RR29 restriction kernels.
 [RR31](chapter19/rr31/README.md) from `05d4b384` computes all seven
 intersections and the exact one- or two-degree cost of gluing.
-[RR32](chapter19/ROADMAP.md#rr32--proposed-next-test) asks which
-obstructions come from a single polynomial reading.
+[RR32](chapter19/rr32/README.md) from `737af688` computes the
+realization cokernel on all 2,484 minima. Six series occur.
+[RR33](chapter19/ROADMAP.md#rr33--proposed-next-test) asks which
+relations distinguish the graded cokernels at equal dimensions.
 
 ## Chapter 18
 
