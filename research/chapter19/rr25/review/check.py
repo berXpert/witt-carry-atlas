@@ -111,12 +111,40 @@ def parent(p,m):
     return p[:m-1]+p[m:2*m-1]+p[-2:]
 
 
+def compare_shape(q,children,m):
+    # Compare measured residual lifts to the raw chart inside each fiber.
+    x,s = q[0],q[m-1]
+    h = q[-2]+32805
+    v18 = q[m-1+OFF.index(18)]
+    d = (q[m-1+OFF.index(27)]-s*x*q[OFF.index(27)])%3
+    target = {(0,0)}
+    if m==23:  # 51
+        if h==32805 and x==s:
+            target = {(3-x,x)}
+        elif h in (32832,32856):
+            target = {(0,z) for z in (3-s,s)
+                      if (d,z) in ((0,3-s),(s,3-s),(s,s),(3-s,s))}
+    elif m==24:  # 54
+        if h==32814:
+            target = {(-v18%3,t) for t in range(3)}
+        elif h==32805 and x!=s:
+            target = {((-v18-t)%3,t) for t in range(3)}
+        elif h in (32832,32856) and d==q[m-1+OFF.index(51)]:
+            target = {(t,s*x*t%3) for t in range(3)}
+        else:
+            target = {(u,v) for u in range(3) for v in range(3)}
+    assert set(children)==target, (q, set(children), target)
+
+
 def project(G,R,m,report):
     old = Counter()
     shapes = Counter()
     for p,n in G.items():
         q = parent(p,m)
         assert q not in old and not p[2*m-1]
+        if report:
+            target = (q[m-1+OFF.index(6)]-q[m-1+OFF.index(18)])%3 if m==24 else 0
+            assert p[m-1]==target
         old[q] = n
         shapes[p[m-1]] += 3**(m-1-FIRST)
     if report:
@@ -127,6 +155,8 @@ def project(G,R,m,report):
         groups.setdefault(q,{})[p[m-1],p[2*m-1]] = n
     out,shapes = Counter(),Counter()
     for q,children in groups.items():
+        if report:
+            compare_shape(q,children,m)
         assert len(set(children.values()))==1
         n = sum(children.values())
         assert n%3==0
