@@ -105,8 +105,8 @@ need positive order. For example on histories 01, first-row length
 
 Here is a test using determinants of size at most three. Choose
 an anchor with largest $l_i$, subtract its observations, and omit
-it. Denote the five remaining input difference columns by X and Z
-(two columns of height five) and the target difference column by Y.
+it. Denote the two remaining input difference columns by X and Z
+(each of height five) and the target difference column by Y.
 Take
 $$
  C=[u^{d_1}X, u^{d_2}Z],\qquad C'=[C,Y].
