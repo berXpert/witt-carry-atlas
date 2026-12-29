@@ -1,0 +1,42 @@
+012 order 3 off-diagonal 84 83 limits [378, 378, 378, 85, 84, 84] [378, 378, 378, 83, 83, 83]
+013 order 2 off-diagonal 84 81 limits [378, 378, 86, 378, 84, 84] [378, 378, 84, 378, 83, 83]
+014 order 4 off-diagonal 83 79 limits [378, 378, 83, 82, 378, 83] [378, 378, 82, 81, 378, 82]
+015 order 3 off-diagonal 85 80 limits [378, 378, 84, 83, 84, 378] [378, 378, 83, 82, 83, 378]
+023 order 2 off-diagonal 84 81 limits [378, 86, 378, 378, 84, 84] [378, 84, 378, 378, 83, 83]
+024 order 3 off-diagonal 88 80 limits [378, 84, 378, 83, 378, 84] [378, 83, 378, 82, 378, 83]
+025 order 5 off-diagonal 82 78 limits [378, 82, 378, 81, 82, 378] [378, 81, 378, 80, 81, 378]
+034 order 2 off-diagonal 84 81 limits [378, 84, 84, 378, 378, 86] [378, 83, 83, 378, 378, 84]
+035 order 2 off-diagonal 84 81 limits [378, 84, 84, 378, 86, 378] [378, 83, 83, 378, 84, 378]
+045 order 3 off-diagonal 84 82 limits [378, 84, 84, 85, 378, 378] [378, 83, 83, 83, 378, 378]
+123 order 3 off-diagonal 84 82 limits [85, 378, 378, 378, 84, 84] [83, 378, 378, 378, 83, 83]
+124 order 4 off-diagonal 83 81 limits [83, 378, 378, 83, 378, 87] [82, 378, 378, 82, 378, 85]
+125 order 4 off-diagonal 83 81 limits [83, 378, 378, 83, 87, 378] [82, 378, 378, 82, 85, 378]
+134 order 3 off-diagonal 83 80 limits [83, 378, 84, 378, 378, 84] [82, 378, 83, 378, 378, 83]
+135 order 4 off-diagonal 82 79 limits [82, 378, 83, 378, 83, 378] [81, 378, 82, 378, 82, 378]
+145 order 4 off-diagonal 83 81 limits [83, 378, 87, 83, 378, 378] [82, 378, 85, 82, 378, 378]
+234 order 3 off-diagonal 83 80 limits [83, 84, 378, 378, 378, 84] [82, 83, 378, 378, 378, 83]
+235 order 3 off-diagonal 83 80 limits [83, 84, 378, 378, 84, 378] [82, 83, 378, 378, 83, 378]
+245 order 4 off-diagonal 83 81 limits [83, 87, 378, 83, 378, 378] [82, 85, 378, 82, 378, 378]
+345 order 3 off-diagonal 84 83 limits [85, 84, 84, 378, 378, 378] [83, 83, 83, 378, 378, 378]
+row 1 limits [81, 82, 83, 84, 85, 86, 87, 378]
+row 2 limits [80, 81, 82, 83, 84, 85, 378]
+0123 primitive orders 86 84
+0124 primitive orders 84 83
+0125 primitive orders 84 83
+0134 primitive orders 84 83
+0135 primitive orders 84 83
+0145 primitive orders 84 83
+0234 primitive orders 84 83
+0235 primitive orders 84 83
+0245 primitive orders 84 83
+0345 primitive orders 86 84
+1234 primitive orders 84 83
+1235 primitive orders 84 83
+1245 primitive orders 87 85
+1345 primitive orders 84 83
+2345 primitive orders 84 83
+maximal pairs 400 common 20
+row 1 (84, 84, 84, 81, 85, 81) full fits ['024', '034', '035', '045', '345']
+row 2 (83, 84, 83, 80, 83, 80) full fits ['012', '013', '015', '023', '123']
+row 1 sharp matched gap 82
+row 2 sharp matched gap 78
