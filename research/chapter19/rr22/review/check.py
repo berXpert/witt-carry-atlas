@@ -87,6 +87,13 @@ def audit(states):
     G, R = pieces[True], pieces[False]
     assert G.isdisjoint(R) and len(G)+len(R) == len(counts)
     print('grid', len(G), 'residual', len(R))
+    for name, sites in [('grid', G), ('residual', R)]:
+        parents = {p[:15]+p[16:31] for p in sites}
+        shapes = Counter(tuple(sorted(lifts[k])) for k in parents)
+        splits = Counter(tuple(sorted(counts[k[:15]+(u,)+k[15:]+(v,)]
+                                      for u,v in lifts[k])) for k in parents)
+        print(name, 'RR8 parents', len(parents), 'shapes', sorted(shapes.items()))
+        print(name, 'child multiplicities', sorted(splits.items()))
     return G, R
 
 
