@@ -10,6 +10,13 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR16
+
+Run `bash research/chapter19/rr16/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This verifies the [group constructions](research/chapter19/rr16/groups/README.md),
+audits the RR14 examples and residual line census, checks the quadratic
+selectors and all 72 completion patterns, and verifies the Lean lemmas.
+
 ### Chapter 19 RR15
 
 Run `bash research/chapter19/rr15/replay.sh` with Python 3.10+ and the

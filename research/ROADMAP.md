@@ -30,8 +30,9 @@ from `4418171b` determines all 13 minimum supports. Six reach 30.
 from `c4539d6c` realizes three allocations and excludes the other 28.
 [RR15](chapter19/rr15/README.md) from `9a4fdc68` proves that all six
 grid lines share one fixed direction in every optimum.
-[RR16](chapter19/ROADMAP.md#rr16--proposed-next-test) asks how far
-this alignment extends to the 23 residual points.
+[RR16](chapter19/rr16/README.md) from `935933ac` proves the ten
+residual lines have the same direction. [RR17](chapter19/ROADMAP.md#rr17--proposed-next-test)
+asks which individual residual lines can occur together.
 
 ## Chapter 18
 

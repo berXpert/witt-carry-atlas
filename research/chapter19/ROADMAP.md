@@ -1,5 +1,32 @@
 # Chapter 19 roadmap
 
+## RR16 · Closed
+
+[Sixteen parallel lines](rr16/README.md) from `935933ac` ·
+[Forecast](rr16/forecast.md) `f95e2b9` · [Group patterns](rr16/groups/README.md)
+`1187e93` · [Selectors](rr16/selectors.py) `d820935` ·
+[Independent census](rr16/review/README.md) `c59d8e9` ·
+[Lean](rr16/formal/README.md) `95ad887` · [Replay](../../CHECKS.md#chapter-19-rr16)
+
+The 23 residual points occupy three triples and seven pairs with the
+RR15 direction. All 72 combinations of residual group sizes and grid
+allocation occur. Two or four residual pairs have no third point on
+the arithmetic image.
+
+## RR17 · Proposed next test
+
+Which ten residual lines can occur together on an optimal union?
+Start from fetched main and record a forecast and budget.
+
+1. Label each line by its intercept at $U_{27}=0$, even when that
+   intercept lies outside the image. For each occupied group there
+   are three possible lines. Separate line choice from site choice.
+2. Derive compatibility conditions from the cubic moments after
+   subtracting the common direction. Classify the possible line
+   selections across the 72 RR16 patterns or bound unresolved cases.
+3. Verify realizations on the full image, distinguish necessary
+   conditions from sufficient ones and choose a moment identity for Lean.
+
 ## RR15 · Closed
 
 [Fixed direction](rr15/README.md) from `9a4fdc68` ·
@@ -12,7 +39,7 @@ All six grid lines are parallel in all three allocations. The
 normalized direction is always $e_{U_{27}}-e_{V_{27}}$. The full
 lines belong to the grid even when only two points are used.
 
-## RR16 · Proposed next test
+## RR16 · Original assignment
 
 How far does the fixed grid direction extend to the 23 residual
 points? Start from fetched main and record a forecast and budget.

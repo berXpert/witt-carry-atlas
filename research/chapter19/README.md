@@ -1,5 +1,11 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR16 · Sixteen parallel lines](rr16/README.md)** proves the 23
+residual sites form three triples and seven pairs in the grid direction.
+All [72 patterns](rr16/groups/README.md) of residual group sizes and
+grid allocations occur. Seven or nine of the eleven pairs in the full
+union admit a third point on the arithmetic image.
+
 **[RR15 · A fixed direction for every optimal grid support](rr15/README.md)**
 proves parallelism in all 30 coordinates. The direction
 $e_{U_{27}}-e_{V_{27}}$ is common to every optimal union. All six
