@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR14](../research/chapter19/rr14/formal/README.md)** proves projective
+line counts and inversion for column multiplicities. The arithmetic
+classification and witnesses remain external.
+
 **[RR13](../research/chapter19/rr13/formal/README.md)** proves the
 incidence identity and the 37-site lower bound assuming the RR12 costs.
 The attaining construction and the separate bounds remain external.

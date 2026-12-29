@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR14
+
+Run `bash research/chapter19/rr14/replay.sh` with Python 3.10+ and the
+pinned Lean toolchain. This regenerates the [nine rows](research/chapter19/rr14/rows.txt)
+and [31 decisions](research/chapter19/rr14/allocations.txt), audits
+all 39 combinations and verifies the line count in Lean. The grid
+argument uses the RR12 and RR13 inputs checked below.
+
 ### Chapter 19 RR13
 
 Run `bash research/chapter19/rr13/replay.sh` with Python 3.10+ and the

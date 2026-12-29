@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR14 · Three realizable allocations](rr14/README.md)** settles all
+[31 candidates](rr14/allocations.txt) on 37 sites. The 14 grid points
+form two triples and four pairs. The six excess incidences always
+split as four, one and one.
+
 **[RR13 · Three independent tests on 37 observations](rr13/README.md)**
 proves the sharp joint support and the forced split into 23 residual
 and 14 grid points. The [basis](rr13/rows.txt) attains all three
