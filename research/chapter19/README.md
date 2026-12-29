@@ -1,5 +1,8 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR36](rr36/README.md) constructs grid symmetries preserving the
+three orbits and respecting every paired jet cutoff through 45.
+
 [RR35](rr35/README.md) classifies all 972 actual offset-45 minima
 up to graded module equivalence under linear changes fixing Z.
 Three orbits remain, one per zero-slice size.

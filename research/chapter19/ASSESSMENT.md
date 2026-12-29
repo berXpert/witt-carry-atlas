@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR36](rr36/README.md).** The three module types
+persist when coordinate changes must preserve the grid ideal.
+The selected readings leave room to modify the ambient maps,
+including a construction that respects each paired cutoff. The
+result allows grid permutations. Pointwise preservation is open.
+
 **Update after [RR35](rr35/README.md).** Each zero-slice size at
 actual 45 determines one coordinate orbit. The count of degree-one
 directions whose linear multiples span dimension three distinguishes

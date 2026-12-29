@@ -1,0 +1,4 @@
+invertible frames 3 variables 43
+parents 64 grid-preserving lifts 324
+parents 66 grid-preserving lifts 324
+parents 70 grid-preserving lifts 324

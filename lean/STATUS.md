@@ -1,5 +1,9 @@
 # Verification status
 
+[RR36](../research/chapter19/rr36/formal/README.md) combines grid
+vanishing in both directions and graded module transport under
+compatible changes. The concrete lifts and orbit counts are external.
+
 [RR35](../research/chapter19/rr35/formal/README.md) proves graded
 quotient equivalence from reversible site maps and compatible changes
 of variables and generators. The three concrete orbits are external.

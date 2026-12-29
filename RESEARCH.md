@@ -73,6 +73,8 @@ cubic relation at 64 parents that distinguishes the two equal series.
 two slopes on the optional opposite sites.
 [RR35](research/chapter19/rr35/README.md) reduces 486 fixed-coordinate
 classes to three orbits under invertible linear changes fixing Z.
+[RR36](research/chapter19/rr36/README.md) shows that all three orbits
+remain intact under changes preserving the homogeneous grid ideal.
 
 
 
