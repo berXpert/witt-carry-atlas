@@ -1,0 +1,5 @@
+grid size 19131876 span 17 grid linear equations 26
+support rank 10, restricted grid-linear rank 3, new sign rank 1
+64 linear failure 270 sign failure 27 preserved 27
+66 linear failure 270 sign failure 27 preserved 27
+70 linear failure 270 sign failure 27 preserved 27
