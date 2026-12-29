@@ -1,10 +1,16 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR23](rr23/README.md).** Invariance holds through
+35. At 36 a shared free coordinate adds two shifted copies of the
+compatibility space for the grid and one residual chart. A second
+chart of equal size grows in a different direction and adds no
+cost. This explains the first change beyond RR22.
+
 **Update after [RR22](rr22/README.md).** The prediction also passed
 beyond the original observation window. A grid extension containing
 the zero section preserves the compatibility quotient when the residual
 extends only by zero. The carry equations establish these hypotheses
-at offset 30. Their range of validity remains open.
+at offset 30.
 
 **Update after [RR21](rr21/README.md).** The proposed prediction test
 below passed for the shorter joint cutoff. The carry equations now

@@ -1,5 +1,29 @@
 # Chapter 19 roadmap
 
+## RR23 · Closed
+
+[Where invariance breaks](rr23/README.md) from `7cf8c712` ·
+[Protocol](rr23/plan.md) `c22e33e` · [Frozen forecast](rr23/forecast.txt)
+`45760ce` · [Raw charts](rr23/carry/README.md) `e2c95ab` ·
+[Independent audit](rr23/review/README.md) `ca018a9` ·
+[Basis check](rr23/verify.py) `3025ccf` · [Lean](rr23/formal/README.md)
+`1336bc5` · [Replay](../../CHECKS.md#chapter-19-rr23)
+
+The defect is constant from 27 through 35. At 36 the shared direction
+adds 36 classes across degrees one through seven. The cubic dimension
+is 521 + 115 − 16 = 620 on 708,864 observations.
+
+## RR24 · Proposed next test
+
+Can the shared direction rule predict the next transition?
+
+1. Derive the carry charts at offsets 39, 42 and 45. Test whether
+   linear coordinate changes separate grid and residual directions.
+2. Freeze a budget and forecasts for the extension shapes and costs
+   before enumeration. Use parameter symmetry to limit census size.
+3. Independently check the transitions and identify which hypotheses
+   suffice for a general formula across successive cuts.
+
 ## RR22 · Closed
 
 [Compatibility under a grid extension](rr22/README.md) from `fee8567e` ·
@@ -13,7 +37,7 @@ At offset 30 each grid site extends three ways, each residual site
 only by zero. The defect remains 1, 5, 9, 8, 4, 1 and then zero.
 All predicted ranks through six agree with the independent audit.
 
-## RR23 · Proposed next test
+## RR23 · Original assignment
 
 How far does the zero-section argument extend beyond offset 30?
 

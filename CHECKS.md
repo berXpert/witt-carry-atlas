@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR23
+
+Run `bash research/chapter19/rr23/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and pinned Lean. Reproduce the raw
+checks and [forecasts](research/chapter19/rr23/forecast.txt), regenerate
+both images, check Newton ranks through four, verify the residual
+bases through stabilization and run the [Lean proof](research/chapter19/rr23/formal/README.md).
+
 ### Chapter 19 RR22
 
 Run `bash research/chapter19/rr22/replay.sh` from the root with Python
