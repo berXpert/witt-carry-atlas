@@ -1,0 +1,5 @@
+31 allocations checked by inversion
+triple 1 grid excess 001+4 101+1 102+1
+triple 2 grid excess 011+4 111+1 122+1
+triple 3 grid excess 012+4 112+1 121+1
+distinct witnessed allocations 3 vanishing moments 212784
