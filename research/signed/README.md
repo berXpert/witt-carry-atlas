@@ -2,6 +2,8 @@
 
 [Working manuscript](../manuscript/README.md) · [Atlas CSV](atlas/atlas.csv) · [Exact modular symbols](atlas/README.md) · [Balanced moments](reflection/README.md) · [Higher determinants](determinant/README.md) · [Lean](formal/README.md) · [Chapter 13 continuation](../cyclotomic/continuation/README.md)
 
+**[Cycle 30](../chapter14/ROADMAP.md#cycle-30-results--2026-12-29-utc)** gives [sharp moment bounds](../chapter14/rank30/README.md), a [marked pair with bounded cofactors](../chapter14/comparison30/README.md), an [independent switch audit](../chapter14/family30/README.md) and [weighted Lean identities](../chapter14/formal30/README.md).
+
 **[Cycle 29](../chapter14/ROADMAP.md#cycle-29-results--2026-12-29-utc)** proves [one-pass costs](../chapter14/rank29/README.md), derives a [parity estimate](../chapter14/comparison29/README.md), certifies the [switch bounds](../chapter14/family29/README.md) and verifies [order filters in Lean](../chapter14/formal29/README.md).
 
 **[Cycle 28](../chapter14/ROADMAP.md#cycle-28-results--2026-12-29-utc)** gives [optimal adaptive readings](../chapter14/rank28/README.md), a [low-band sieve bound](../chapter14/comparison28/README.md), [composite-tail comparisons](../chapter14/family28/README.md) and [local Lean proofs](../chapter14/formal28/README.md).

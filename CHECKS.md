@@ -1881,6 +1881,21 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 30
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-30-results--2026-12-29-utc) from the root with Python 3.9+ and Lean 4.30.0.
+
+~~~sh
+set -eu
+d=research/chapter14
+python3 -B "$d/rank30/check.py" | diff -u "$d/rank30/report.txt" -
+python3 -B "$d/comparison30/check.py" | diff -u "$d/comparison30/report.txt" -
+sh "$d/family30/check.sh"
+sh "$d/formal30/check.sh"
+~~~
+
+These check 25,194 histograms, 154 formal factor configurations, the [independent switch calculation and two sieve grids](research/chapter14/family30/README.md) and [weighted parity identities](research/chapter14/formal30/README.md). Positivity on a growing family remains open.
+
 ## Chapter 14 · Cycle 29
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-29-results--2026-12-29-utc) from the root with Python 3.9+ and Lean 4.30.0.

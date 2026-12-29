@@ -1,0 +1,12 @@
+12000 penalty < 3.39310122 threshold < 12.80273977
+level saving 23/10000 size slack 1/125 cutoffs 163/900 13529/9000
+size 7.82 doubles 0 gap below 9 26912/67645
+size 15.64 doubles 0 gap below 14 13237/67645
+size 7.82 doubles 1 gap below 8 3977/67645
+size 15.64 doubles 2 gap below 13 35012/67645
+24000 penalty < 3.39292089 threshold < 12.80255944
+level saving 23/10000 size slack 1/125 cutoffs 163/900 13529/9000
+size 7.82 doubles 0 gap below 9 26912/67645
+size 15.64 doubles 0 gap below 14 13237/67645
+size 7.82 doubles 1 gap below 8 3977/67645
+size 15.64 doubles 2 gap below 13 35012/67645

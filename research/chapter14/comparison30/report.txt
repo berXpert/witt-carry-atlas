@@ -1,0 +1,7 @@
+level slack, size slack, z and w powers 49/10000 1/125 163/900 13529/9000
+side caps 8 7 product caps 13 13 12
+cells by d,e 58 37 37 22
+r 4 5 6 7 8 9 10 11 12 13 14 15
+inside 1 4 8 12 16 18 13 4 0 0 0 0
+outside 0 0 0 0 0 2 9 18 20 14 11 4
+largest model cost 221321/67645
