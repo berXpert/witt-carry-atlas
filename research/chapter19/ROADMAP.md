@@ -1,5 +1,35 @@
 # Chapter 19 roadmap
 
+## RR8 · Closed
+
+[Minimum degrees](rr8/README.md) from `ecfaf931` · [Forecast](rr8/forecast.md)
+`508f6d3` · [Image](rr8/image/README.md) `a99fca20` ·
+[Degree certificates](rr8/degrees/README.md) `c79937a2` ·
+[Filtered ranks](rr8/planes.md) `b5c4ede` · [Lean](rr8/formal/README.md)
+`f9e2dec8` · [Replay](../../CHECKS.md#chapter-19-rr8)
+
+The full joint image has 26,376 observations. Both deepest indicators
+and the observed trit require quartics across signs. The sharp degrees
+drop to three or two when the signs are fixed. Plane sums miss both
+independent cubic obstructions on the pooled target space.
+
+## RR9 · Proposed next test
+
+Can the geometry of the RR8 image predict the dimension of polynomial
+readings in every degree? Start from fetched integrated main and
+freeze a forecast and rank budget before lifting the degree cutoff.
+
+1. Separate the four affine spaces at depth 32808 from the remaining
+   132 observations. Compute the dimensions on the union of the four
+   spaces and the extra dimensions contributed by the residual points.
+   Account for the cost of using one polynomial across signs.
+2. Seek a complementary-degree dimension formula through saturation.
+   Check it against RR8 degrees zero through four and independent
+   calculations on the smaller sectors. Keep multiplicity separate.
+3. Determine how much of the cubic dual on general readings comes
+   from contained planes. Use the affine decomposition to avoid
+   enumerating every plane. Select a small dimension identity for Lean.
+
 ## RR7 · Closed
 
 [A-only recovery](rr7/README.md) from `e02749d1` · [Forecast](rr7/forecast.md)
@@ -13,7 +43,7 @@ A precision universally replaces this sign. At the RR6 joint cut,
 without signs, the observed head needs three adaptive or five fixed
 linear measurements.
 
-## RR8 · Proposed next test
+## RR8 · Original assignment
 
 What polynomial degrees does intrinsic recovery require? Start from
 freshly fetched integrated main. Freeze the forecast and rank budget

@@ -17,8 +17,9 @@ ties and finds two silent fibers with opposite leading coefficients.
 all 32,768 fifteen-unit words. [RR6](chapter19/rr6/README.md)
 recovers all 56 silent heads in an unknown parameter. [RR7](chapter19/rr7/README.md)
 separates depth from leading coefficient even at infinite A precision.
-[RR8](chapter19/ROADMAP.md#rr8--proposed-next-test) asks for the minimum
-polynomial degrees on the joint image after substitution.
+[RR8](chapter19/rr8/README.md) gives the sharp degrees after substitution
+on all 26,376 joint observations. [RR9](chapter19/ROADMAP.md#rr9--proposed-next-test)
+asks for the full dimension formula using the four large affine spaces.
 
 ## Chapter 18
 

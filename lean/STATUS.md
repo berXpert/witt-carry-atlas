@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR8](../research/chapter19/rr8/formal/README.md)** verifies two
+signed sums killing cubics on the 36 deep observations, their independent
+obstructions and matching quartic identities. Realization of this
+restriction, full-image degrees and filtered ranks remain external.
+
 **[RR7](../research/chapter19/rr7/formal/README.md)** verifies the
 ternary motion identities, normalized trit formula, pivot comparisons
 and an infinite lifting theorem under a triangular hypothesis. The

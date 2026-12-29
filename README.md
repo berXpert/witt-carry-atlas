@@ -24,6 +24,9 @@ at depth 32805 change sign under reversal.
 [RR7](research/chapter19/rr7/README.md) finds that A alone recovers
 depth through offset 225. Eight pairs remain indistinguishable even
 from the full A series up to substitution and have opposite leading trits.
+[RR8](research/chapter19/rr8/README.md) finds the minimum degrees for
+all 26,376 joint observations. The leading trit requires a quartic
+across signs, a cubic at equal signs and a quadratic at opposite signs.
 
 
 
