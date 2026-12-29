@@ -531,3 +531,67 @@ K8's ancestor work remains separate. Cuts below are exclusive.
 
 Coordinate with the contact track before changing the domain.
 Keep the duality investigation local to Chapter 18.
+
+## D9 results
+
+Started from `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470` with
+[K8](../contact-class/k8/README.md) integrated. Coordinated with
+K9 on the distinction between contact and the next projected
+orbit. K8 distinguishes all four D6 suffixes at the extended
+contact domain without splitting zero counts. D9 retains D8's
+child-orbit problem. Cuts are exclusive.
+
+1. **Fixed parent measurements.** [Vela](orbit9/README.md)
+   `26a9756` on `codex/vela-18-dual9`, forecast `4d14e8d`.
+   On the E prefix below relative cut 1305 a single six-form
+   map works even without labels. It is optimal without labels.
+   With labels the cost is five or six. D8's five forms depend
+   on the suffix. Fixed individual coefficients cost nine in
+   both models. All 4,429 minimum labeled supports need at least
+   eight linear readings, and one attains eight. The 17 minimum
+   supports without labels all need nine. A fixed five-form map
+   with labels would therefore require at least ten positions.
+2. **Parent precision.** In the [same investigation](orbit9/README.md#how-much-more-of-the-raw-parent-is-needed),
+   given the labeled D6 orbit, keep the A length 1458. The least
+   B length recovering prediction from the joint orbit is 1942
+   for raw jets or 1943 modulo cubes. The 256/257-zero obstruction
+   clears one step earlier with raw jets because degree 1941
+   relative to B is divisible by three.
+3. **Seventeen units.** [Vela review](review9/README.md)
+   `fc30604` on `codex/vela-18-dual9-review`, forecast `3e3afcf`.
+   At heads 7046, 7054, 8036 and 8074 the optimal linear counts
+   on D8 canonical signatures are 2, 1, 1 and 1. A five-unit
+   coefficient explains why exactly two unprefixed histories at
+   7054 reach offset 243. The short replay uses D7's total counts.
+4. **Simultaneous extension.** [Astra Researcher](matrix9/README.md)
+   `c55b8be` on `codex/astra-18-dual9`, forecast `e6d3613`,
+   theorem `8fb1b31`. A weighted determinant selects one triangle
+   for both residue rows with unequal cuts. The six actual histories
+   have 20 maximal cut vectors. Every five- or six-word set has
+   common cut 4139. The replay compares 117,649 endpoint vectors
+   and solves 41 direct systems.
+5. **Lean.** [Astra Lean](formal9/README.md) `f7c3916` on
+   `codex/lean-18-dual9`. The normalizing jet for a chosen
+   representative exists, is unique modulo the cut and respects
+   truncation. The D8 restoration theorem now uses this construction.
+   All 22 combined audits passed. The word and orbit censuses
+   remain research results with finite checks.
+
+## D10 candidates
+
+* Decide the labeled five-form question on the D8 E prefix beyond
+  nine positions. For each suffix at least one of 251/252 or
+  254/255 must collide. Use these required kernel directions
+  before searching for a common linear map. Seek smaller support
+  for the six-form certificate without labels.
+* Vary both raw response cuts in D9. Determine which tradeoffs
+  preserve prediction, and whether the two exceptional final
+  comparisons suffice without a supplied D6 orbit.
+* Test simultaneous extension when the normalized row lengths
+  differ by more than one. Identify the exact hypotheses needed
+  for a shared triangle.
+* In Lean link the constructed jet to the coefficient residue
+  recursion or construct and count the initial stabilizer.
+
+Coordinate with the contact track before extending the stop
+domain. Keep this work in Chapter 18.

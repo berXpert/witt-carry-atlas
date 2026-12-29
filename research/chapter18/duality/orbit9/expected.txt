@@ -1,0 +1,10 @@
+16 direct raw jet checks
+six fixed forms, support 249 keys 1032
+labeled True pairs 118588 nine sets 4429 first (901, 1265, 1280, 1288, 1294, 1298, 1300, 1303, 1304)
+supports 4429 complete 3880 most missing 165 planes 0 solids 0
+labeled False pairs 237694 nine sets 17 first (1003, 1268, 1285, 1286, 1298, 1300, 1301, 1303, 1304)
+eight linear readings on the labeled nine-column example
+suffix 0 projected cut 1943, raw last disagreements 1925 1941
+suffix 1 projected cut 1943, raw last disagreements 1925 1941
+suffix 2 projected cut 1943, raw last disagreements 1925 1941
+suffix 3 projected cut 1943, raw last disagreements 1925 1941
