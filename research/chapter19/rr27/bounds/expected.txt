@@ -1,0 +1,4 @@
+eligible E and M patterns 9
+degrees 4 3 2, successive displacement constraints 11 7 2
+free trits 2 displacements per parent set 9
+minimum sets 26244

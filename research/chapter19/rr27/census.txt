@@ -1,0 +1,2 @@
+available b by parent [((), 330), ((0,), 330), ((0, 1, 2), 60)]
+raw sites 2520 parents 720 horizontal witness 576

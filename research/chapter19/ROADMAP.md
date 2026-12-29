@@ -1,5 +1,27 @@
 # Chapter 19 roadmap
 
+## RR27 · Closed
+
+[Sharp tripling at 54](rr27/README.md) from `245636c3` ·
+[Plan](rr27/plan.md) `02c0437` · [Census and witness](rr27/witness.txt)
+`eaa4dae` · [Direct ranks and rigidity](rr27/review/README.md) `55a5189` ·
+[Displacements](rr27/bounds/README.md) `a03b369` ·
+[Lean](rr27/formal/README.md) `6000db6` · [Replay](../../CHECKS.md#chapter-19-rr27)
+
+Exactly 576 sites are necessary and sufficient even with arbitrary
+partial fibers allowed. The 26,244 minima each use 192 complete
+lines. They have no common site.
+
+## RR28 · Proposed next test
+
+Compare minimum support at 36 and 45, where the product corrections
+agree and are nonzero. Determine the corresponding parent minima
+at 33 and 42. Identify which parent classes the quadratic slice
+argument still detects and bound the loss caused by incomplete or
+shifted fibers. Test whether the same correction forces the same
+departure from tripling. Keep the forecast for the next new cutoff
+separate and freeze it before its census.
+
 ## RR26 · Closed
 
 [Minimum at 51](rr26/README.md) from `dc7583bd` ·
@@ -13,7 +35,7 @@ The minimum is 192 of 720 sites, or 396 if restricted to whole charts.
 Exactly 2,916 of the 3,888 minima lie inside the RR25 certificate.
 The broader comparisons in the original proposal remain open.
 
-## RR27 · Proposed next test
+## RR27 · Original proposal
 
 Determine the minimum at offset 54. Lift the 192-site witness along
 the three grid-direction values and verify the resulting 576 sites.

@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR27
+
+Run `bash research/chapter19/rr27/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and the pinned Lean toolchain. This
+regenerates both cuts, checks RR26 bounds and classification, matches
+the raw 576-site witness, compares full and lifted ranks, verifies the
+26,244 minimum sets and compiles the Lean slicing proof.
+
 ### Chapter 19 RR26
 
 Run `bash research/chapter19/rr26/replay.sh` from the root with Python

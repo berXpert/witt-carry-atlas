@@ -1,0 +1,3 @@
+ghost and chart keys agree for 2520 sites and 576 witness rows
+parent minima 3888 admitting lines 2916
+distinct minima 26244 common sites 0
