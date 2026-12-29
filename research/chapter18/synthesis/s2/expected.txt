@@ -1,0 +1,24 @@
+11-unit nonties and ties 704 1344
+units, new tests, signatures 13 16 96
+units, new tests, signatures 15 64 122
+units, new tests, signatures 17 256 146
+units, new tests, signatures 19 13 187
+units, new tests, signatures 21 8 231
+units, new tests, signatures 23 11 260
+units, new tests, signatures 25 7 272
+units, new tests, signatures 27 9 291
+orbit12/weights.txt directions within capacity on 0..4 suffixes [64, 32, 23, 2, 0]
+orbit13/gram.txt directions within capacity on 0..4 suffixes [54, 49, 14, 4, 0]
+orbit13/relaxed.txt directions within capacity on 0..4 suffixes [87, 29, 5, 0, 0]
+trace 11211111112121121212 earlier sign 1 at 9
+trace 11211122122221222111 earlier sign 1 at 7
+final 1121122212222121122111221112 (k,unit) 8 2 / 7 1
+final 1221211111122212212211211222 (k,unit) 6 1 / 5 2
+final 1222112111221112112221222112 (k,unit) 6 1 / 5 2
+final 2111221222112221221112111221 (k,unit) 5 2 / 6 1
+final 2112122222211121121122122111 (k,unit) 5 2 / 6 1
+final 2212211121111212211222112221 (k,unit) 7 1 / 8 2
+trace 22122211211112111222 earlier sign 2 at 7
+trace 22122222221212212121 earlier sign 2 at 9
+visited 357913940
+returns per sign 0 0 0 1 6 8 20 7 128 432 1506 5031 9780 30023

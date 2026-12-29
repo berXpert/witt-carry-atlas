@@ -40,3 +40,18 @@ def decode(saved,t,legacy=False):
             raise AssertionError('missing silent suffix')
     u=Fraction(r,1594323)
     return u,c,(9+u)/378
+
+
+def decode_all(saved,t):
+    """Include eleven units. Keep decode() on the archived K13 stop list."""
+    if len(t)!=2 or set(t)-set('12'):
+        return decode(saved,t)
+    # K8 reports negative offsets on its own scale 3^10.
+    result=contact.negative(table()['series'][saved[:6]],t)
+    if result=='nontie':
+        return result
+    if result is None:
+        raise AssertionError('unexpected silent eleven-unit word')
+    r,c=result
+    u=Fraction(r,3**10)
+    return u,c,(9+u)/378
