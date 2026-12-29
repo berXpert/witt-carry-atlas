@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR29
+
+Run `bash research/chapter19/rr29/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and the pinned Lean toolchain. This
+rebuilds the RR28 census and lower bounds, enumerates the opposite,
+equal and mixed layouts, checks all 2,484 supports and their projected
+kernels, and compiles the Lean slicing result.
+
 ### Chapter 19 RR28
 
 Run `bash research/chapter19/rr28/replay.sh` from the root with Python

@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR29](rr29/README.md) classifies all minimum supports at 36, 45 and
+the zero-shift control. Seven slice profiles yield ten triples of
+restriction kernels when counted separately by case.
+
 [RR28](rr28/README.md) proves that the shortfalls from support
 tripling are 40 at 36 and 38 at 45 despite equal defect corrections.
 

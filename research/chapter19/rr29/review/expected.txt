@@ -1,0 +1,6 @@
+supports through 8 [(4, 6), (6, 24), (7, 24), (8, 411)]
+supports through 10 [(6, 1)]
+common joint 21 by E count [(4, 18), (8, 3)]
+supports through 8 [(8, 9)]
+supports through 6 [(6, 1)]
+shifted joint 3 by E count [(8, 3)]
