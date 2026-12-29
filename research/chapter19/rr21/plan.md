@@ -15,3 +15,7 @@ through degree six, distinct sites and trial loss by stabilization,
 with no new image rows or measured ranks as inputs. Stop at degree
 eight if stabilization needs more steps. Budget 100,000 polynomial
 candidates per cut and one million trials for the independent audit.
+
+Prediction for the new cut: four ambiguous observations for depth
+and leading trit, one per mixed sign pair at zero origin readings.
+Numerical predictions and quotient bases are in forecast.txt.
