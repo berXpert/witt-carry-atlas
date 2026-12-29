@@ -1,5 +1,9 @@
 # Verification status
 
+[RR39](../research/chapter19/rr39/formal/README.md) proves exactness
+for loss and gain under inclusion of lifted parent equations. Chart
+identities and the dimension calculations remain external.
+
 [RR38](../research/chapter19/rr38/formal/README.md) proves a filtered
 pointwise criterion and invariance of simultaneous multiplication
 rank counts. Concrete counts and the five orbits remain external.

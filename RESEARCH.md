@@ -79,7 +79,9 @@ remain intact under changes preserving the homogeneous grid ideal.
 and 108 support orbits when every grid observation is fixed.
 [RR38](research/chapter19/rr38/README.md) finds five module orbits
 when each paired cutoff is preserved too. The [assessment](research/chapter19/ASSESSMENT.md)
-evaluates the independent dimension predictions through offset 54.
+covers predictions through offset 57. [RR39](research/chapter19/rr39/README.md)
+finds that three cubic conditions disappear and two enter, reducing
+the compatibility cost from 56 to 55.
 
 
 
