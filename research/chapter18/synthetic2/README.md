@@ -4,7 +4,7 @@
 
 [Series I–V](../synthesis/series.md) · [Comparison across domains](../synthesis/README.md#5-what-carries-across-domains)
 
-Draft · Chapter 18 · Cycles 26–45 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–46 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -2679,4 +2679,110 @@ Replay from here with Python 3.9+.
 ~~~sh
 set -eo pipefail
 python3 -B action45.py | diff -u action45.txt -
+~~~
+
+### 48. A lower bound even with every probe
+
+Cycle 46 · base `f8682965edac8ab642cac62745936e7a855e812f` ·
+[Forecast](forecast46.md) · [S1 conventions](../synthesis/README.md)
+
+For length j supply the signed terminal state and consider all legal
+readings of §36 with unrestricted starting support. Let $a_j$ be
+the least positive width separating the readings at every terminal
+by their **entire affine actions**. Let $b_j$ require one common
+input chosen before the terminal is supplied. The observations are
+in normalized word coordinates. Then for every $n=3^r$, $r\ge0$,
+$$
+ j=2n+4\quad\Longrightarrow\quad j-4\le a_j\le b_j\le j.
+$$
+Thus both widths divided by j have limsup one. In particular no
+fixed proportional saving works uniformly, even with adaptive
+access to the low action. For every $j\ge6$, using the largest such
+n with $2n+4\le j$ also gives $a_j>(j-4)/3$ by appending the same
+surviving continuation. This leaves open the liminf and the best
+additive saving.
+
+**Two loops.** At projective state $(1,[2:1])$ the normalized
+labels 21 return to that state. The bridge 1121 goes from there
+to $(2,[1:1])$, where 12 returns. These assertions follow from
+the signed edges of §28. Each fixed path permutes the four lifts
+between its two endpoints. Consequently
+$$
+ (21)^n\,1121,\qquad 1121\,(12)^n
+$$
+can terminate at the very same signed state. The ratios are
+different by §32. In fact the lifts can also start together,
+since the two loops both fix the midpoint vector and negate
+the offset scalar.
+
+Write u for the **slot variable**, and encode positive-slot
+columns starting at degree one. The two loops have no affine
+translation because the first letter equals the destination
+constant at each step. Their matrices are $I+D_+$ and $I+D_-$,
+respectively. Multiplying the two shears of §37 gives
+$$
+ D_+=u\binom{-1-u}{1}(1,1),\qquad
+ D_-=u\binom{1-u}{1}(1,-1).
+$$
+Each satisfies $D^2=-u^2D$. Thus in characteristic three
+$(I+D)^n=I+u^{2n-2}D$ for odd powers of three, including one.
+Both loops therefore fix **every** input through slot $2n-1$.
+Since the intervening bridge acts by the same affine map, the
+two experiments agree to that width.
+
+The first difference is exact. Put $M_\pm=[u]D_\pm$ and
+$L=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$.
+At slot one the bridge sends v to $Lv+(1,0)^t$ by the first-slot
+update. Since $M_-L=LM_+$, subtracting the first experiment
+from the second at slot $2n$ gives $M_-(1,0)^t=(1,1)^t$
+independently of the input. The [basis check](loop46.py)
+tests this through $n=27$ on the signed graph.
+The upper bound is [§46](#46-one-input-identifies-the-reading).
+
+### 49. Optimizing the input and realizing it
+
+The [finite search](probe46.py) gives these first separating widths.
+
+| j | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Entire action | 1 | 1 | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 6 | 6 | 7 |
+| One common input | 1 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 6 | 6 | 7 |
+
+Subtracting the zero output isolates the linear part, a matrix of
+polynomials in the slot variable acting by multiplication modulo
+$u^{m+1}$. The two degree-one coordinate inputs therefore determine
+it on the whole positive module by shifts. Together with zero they
+give an exact test for equality of actions. Starting at this lower
+bound, try common inputs in base-nine order with digit $X_i+3Y_i$
+and slot one least significant. For widths above three the §46
+input already attains the lower bound in this table. At j nine,
+$(X_1,Y_1)=(1,2)$ with zero higher slots succeeds at width three,
+while §46's fixed input needs four. One signed lift per projective
+terminal suffices by §38.
+
+**Arithmetic access.** Testing the action at a chosen input assumes
+that input is available. For the §46 probe and widths 1, 2, 3
+respectively, simultaneous availability at all 48 signed starting
+states for both first signs and all three deficits holds at every
+prefix length from **31, 33, 39** pairs onwards. These uniform
+thresholds are sharp. They concern separate histories for the
+requested states. For comparison the first full coverage of *all*
+inputs across the same classes is at 31, 37, 42 pairs.
+
+The [output](probe46.txt) gives length, action width, one-input
+width and input code, then width, sign, deficit, first success,
+permanent success and full coverage. The distinction matters.
+At width one, sign one and deficit one the probe succeeds at 20,
+fails at 21 and succeeds from 22. Propagate the six-pair supports
+of §36 with their actual normalized slots until full coverage,
+which persists by incoming bijections. Checking each intervening
+length proves the thresholds. No monotonicity of probe access
+before full coverage was assumed.
+
+Replay from here with Python 3.9+.
+
+~~~sh
+set -eo pipefail
+python3 -B loop46.py | diff -u loop46.txt -
+python3 -B probe46.py | diff -u probe46.txt -
 ~~~

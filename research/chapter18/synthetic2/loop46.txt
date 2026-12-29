@@ -1,0 +1,4 @@
+1 6 1 2 basis plus zero 5
+3 10 5 6 basis plus zero 13
+9 22 17 18 basis plus zero 37
+27 58 53 54 basis plus zero 109
