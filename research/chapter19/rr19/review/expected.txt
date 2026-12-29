@@ -1,0 +1,7 @@
+grid lines checked for closure 8748
+allocation witnesses RR18-keys cell-sets sextets grid-supports full-supports
+01 39366 9 6 39366 39366 39366
+18 39366 9 6 39366 39366 39366
+26 39366 9 6 39366 39366 39366
+distinct sextets across allocations 118098
+rows including repeats 354294 monomials per row 5456
