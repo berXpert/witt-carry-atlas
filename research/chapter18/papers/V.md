@@ -164,10 +164,12 @@ on opposite sides of a bridge. Both loop powers act trivially
 through slot j−5. Thus equality of partitions at sufficient
 precision can conceal a large cost in the filtration.
 
-At the nine-unit entrance [K12](../contact-class/k12/README.md)
-extends the 265-state test to 272 states through 25 units. This
-refines a fixed family of questions. It neither changes the
-four-parent domain nor supplies an all-length quotient there by
-counting alone. The [S1 replay](../synthesis/README.md#replay-and-evidence)
-checks the representative maps and finite continuations. The
-all-length input remains K11's arithmetic transport theorem.
+At the nine-unit entrance [Paper III §6](III.md#6-exact-finite-contact)
+gives 291 states through 27 units when the signed ratio is
+retained, up from 272 through 25 units. The largest fiber grows
+from nine to twelve, so the label beyond the ratio requires
+three stored trits. The same five fixed readings suffice.
+A longer list of contact questions can therefore increase storage
+without requiring any change in the measurements. The
+[four-parent theorem](../contact-class/k11/transport.md) concerns
+strict continuation at arbitrary length on a different domain.
