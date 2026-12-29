@@ -320,3 +320,36 @@ with finite checks. No Lean numerical classification is claimed.
 4. Suggested Astra Lean targets are the asymmetric surplus step
    and the weakly decreasing rotation identity. Researchers can
    independently audit the extended zero chain and D8 distinction.
+
+## K9 result and Paper III handoff
+
+Independent base `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470` ·
+[Forecast](k9/prediction.md) `f1e1a6a` · [D9](../duality/orbit9/README.md)
+integrated at `1e4a5bb` · [Paper III note](k9/README.md) ·
+[Four readings](k9/four.py) · [Rotations](k9/rotation.md).
+
+The sharp linear cost is four on the K8 domain. One scalar
+reading leaves 1,517 of 6,201 directions and three further
+readings finish the separation. The D6 projected residual
+gives an even graded class detecting the parent trit. The
+four strict futures persist on adding the 23-unit tests for
+these parents. Elsewhere the K8 saved index already splits.
+The positive two-center bound is now order
+$m^2 2^{\log_2^*m}/\log m$. Research proofs with finite checks.
+
+### Next independent cycle K10
+
+1. On the frozen 23-unit window classify the remaining 10,084
+   silent strings outside the D6 parents. Check the K8 full
+   cut, four readings, and saved index separately. Preserve
+   K2 recognition and bound any unresolved positive tail.
+2. Seek a structural transport of the graded parent class
+   explaining the sign change from 21 to 23. Compare D10
+   at the same parent and keep next-orbit prediction separate.
+3. Seek smaller support for four K8 forms. For rotations test
+   whether another pair of positive primitives with identical
+   held action escapes the diagonal parity obstruction.
+4. Astra Lean review targets are the even residual comparison
+   and the running-minimum rotation invariant. Researchers
+   can audit the first scalar projection and signed descent
+   counts independently.

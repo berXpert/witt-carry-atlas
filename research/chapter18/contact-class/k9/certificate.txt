@@ -1,0 +1,2 @@
+directions remaining [6201, 1517, 451, 119, 0]
+ratios 118 measurements 1032 states 251
