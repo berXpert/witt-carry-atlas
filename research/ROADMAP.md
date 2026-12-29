@@ -11,8 +11,10 @@ test and sharp quadratic contact readings on two pairs at seven units.
 [RR2](chapter19/rr2/README.md) refutes the quadratic extension to nine
 units and identifies both cubic obstructions. [RR3](chapter19/rr3/README.md)
 finds three missing constraints on the full equal-sign image at eleven
-units. [RR4](chapter19/ROADMAP.md#rr4--proposed-next-test) asks what
-happens when the sparse comparison is silent at thirteen units.
+units. [RR4](chapter19/rr4/README.md) recovers depth on all thirteen-unit
+ties and finds two silent fibers with opposite leading coefficients.
+[RR5](chapter19/ROADMAP.md#rr5--proposed-next-test) asks which extra
+measurement resolves them and tests silence at fifteen units.
 
 ## Chapter 18
 

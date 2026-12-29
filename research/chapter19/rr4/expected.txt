@@ -1,0 +1,72 @@
+1 1 1 points 9 mixed 3 ranks 1 3 6 8 9 9
+  blocks and degrees 10206=2 10692+10854+10908+10926+10962=2
+  quotient 0 checks
+1 1 2 points 80 mixed 5 ranks 1 5 15 31 50 66 76 80 80
+  blocks and degrees 10206=2 10692=4 10854+10908+10926+10962=4
+  quotient 1 checks 012
+1 1 3 points 240 mixed 2 ranks 1 7 28 78 168 240 240
+  blocks and degrees 10206=2 10692=4 10854=5 10908+10926+10962=5
+  quotient 2 checks 0102 0012
+1 1 4 points 274 mixed 0 ranks 1 9 45 157 274 274
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=4
+  quotient 4 checks 010002 001002 000102 000012
+1 1 5 points 275 mixed 0 ranks 1 11 66 243 275 275
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=3
+  quotient 3 checks 010020 001020 000120
+1 1 6 points 275 mixed 0 ranks 1 12 77 243 275 275
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=3
+  quotient 3 checks 010020 001020 000120
+1 2 1 points 9 mixed 3 ranks 1 3 6 8 9 9
+  blocks and degrees 10206=2 10692+10854+10908+10926+10932=2
+  quotient 0 checks
+1 2 2 points 81 mixed 7 ranks 1 5 15 31 50 66 76 80 81 81
+  blocks and degrees 10206=2 10692=4 10854+10908+10926+10932=4
+  quotient 1 checks 012
+1 2 3 points 299 mixed 0 ranks 1 7 28 78 168 294 299 299
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=6
+  quotient 4 checks 010002 001002 000102 000012
+1 2 4 points 350 mixed 0 ranks 1 9 45 157 338 348 350 350
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+1 2 5 points 352 mixed 0 ranks 1 11 66 243 340 350 352 352
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+1 2 6 points 352 mixed 0 ranks 1 12 77 243 340 350 352 352
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+2 1 1 points 9 mixed 3 ranks 1 3 6 8 9 9
+  blocks and degrees 10206=2 10692+10854+10908+10926+10932=2
+  quotient 0 checks
+2 1 2 points 81 mixed 7 ranks 1 5 15 31 50 66 76 80 81 81
+  blocks and degrees 10206=2 10692=4 10854+10908+10926+10932=4
+  quotient 1 checks 012
+2 1 3 points 299 mixed 0 ranks 1 7 28 78 168 294 299 299
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=6
+  quotient 4 checks 010002 001002 000102 000012
+2 1 4 points 350 mixed 0 ranks 1 9 45 157 338 348 350 350
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+2 1 5 points 352 mixed 0 ranks 1 11 66 243 340 350 352 352
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+2 1 6 points 352 mixed 0 ranks 1 12 77 243 340 350 352 352
+  blocks and degrees 10206=2 10692=4 10854=6 10908=6 10926=6 10932=4
+  quotient 4 checks 010002 001002 000102 000012
+2 2 1 points 9 mixed 3 ranks 1 3 6 8 9 9
+  blocks and degrees 10206=2 10692+10854+10908+10926+10962=2
+  quotient 0 checks
+2 2 2 points 80 mixed 5 ranks 1 5 15 31 50 66 76 80 80
+  blocks and degrees 10206=2 10692=4 10854+10908+10926+10962=4
+  quotient 1 checks 012
+2 2 3 points 240 mixed 2 ranks 1 7 28 78 168 240 240
+  blocks and degrees 10206=2 10692=4 10854=5 10908+10926+10962=5
+  quotient 2 checks 0102 0012
+2 2 4 points 274 mixed 0 ranks 1 9 45 157 274 274
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=4
+  quotient 4 checks 010002 001002 000102 000012
+2 2 5 points 275 mixed 0 ranks 1 11 66 243 275 275
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=3
+  quotient 3 checks 010020 001020 000120
+2 2 6 points 275 mixed 0 ranks 1 12 77 243 275 275
+  blocks and degrees 10206=2 10692=4 10854=4 10908=4 10926=4 10962=3
+  quotient 3 checks 010020 001020 000120

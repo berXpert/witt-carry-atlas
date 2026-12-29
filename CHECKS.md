@@ -10,6 +10,21 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR4
+
+From the root use Python 3.10+, NumPy, C++17, GMP, pkg-config and the
+pinned Lean toolchain. The [full replay](research/chapter19/rr4/replay.sh)
+checks 8,192 parent ghosts with eight workers by default. It compares
+the moment, interpolation, silence and plane results, then checks the
+standalone Lean module. Pass `--jobs 2` to reduce ghost concurrency.
+Pass `--quick` to use sparse predictions for the 8,188 nonsilent or
+nontied histories and recompute ghosts only for the four silent words.
+
+~~~sh
+bash research/chapter19/rr4/replay.sh
+~~~
+
+
 ### Chapter 19 RR3
 
 From the root use Python 3.10+, NumPy, C++17, GMP, pkg-config and
