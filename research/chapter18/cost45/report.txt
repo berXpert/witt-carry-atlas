@@ -1,0 +1,13 @@
+plus signed 585924 largest K 14348907 last tie 9
+zero 236859 last hit 3188646 pending 0
+all 95454177 last hit 3188646 pending 0
+minus signed 31388408 largest K 387420489 last tie 15
+zero 31388408 last hit 215233605 pending 11536
+all 12649528424 last hit 215233605 pending 2841616
+pending by depth, cutoff, status: zero, per positive state
+0 531441 -1 704 512
+0 1594323 -1 2160 1280
+0 4782969 -1 3264 2304
+0 14348907 -1 2416 768
+0 43046721 -1 2816 2048
+1 1594323 -1 176 128
