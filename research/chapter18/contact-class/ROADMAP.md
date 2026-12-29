@@ -413,3 +413,35 @@ finite checks, separate from the D11 Lean group results.
 4. Astra Lean targets are the reverse column identity, primitive
    annihilator and row valuation. Researchers can audit the
    transported truncation errors and the nine coordinate covers.
+
+## K12 result and Paper III handoff
+
+Base `f8682965edac8ab642cac62745936e7a855e812f` ·
+[Forecast](k12/prediction.md) `12b74f8` · [D12](../duality/orbit12/README.md)
+integrated at `8830ca8` · [Paper III note](k12/README.md) ·
+[Nonlinear theorem](k12/nonlinear.md) · [Decoder](k12/contact25.py).
+
+All 25-unit cases close. Seven old states split, giving 272
+ratio-retaining states and maximum fiber nine. The K8 five
+readings survive. Seven first scalar choices are excluded for
+four-form recovery already on K11. At any later silent stop
+the first nonlinear correction through twice the boundary
+has a gap above its first slot. This extends the guaranteed
+all-length family from 376 to 380 nine-unit prefixes for
+positive initial zeros. Research proofs with finite checks.
+
+### Next independent cycle K13
+
+1. Freeze 27 units at M = 1594323 and exclusive H cut
+   15M + 118098. Retain K2 and test the K12 keys, five
+   readings and full cut before reindexing. Start with the
+   54-slot theorem and group the remaining suffixes by
+   their tight steps.
+2. Seek a finite classification of the correction at normalized
+   slots 27, 45 and 54. Determine when cancellation at 54
+   forces deeper dependence on the positive zero count.
+3. For four readings try first scalars outside the seven
+   excluded lines. Compare D13 in the S1 conventions.
+4. Suggested Astra Lean targets are the two remainder formulas
+   and the gap above 27. Researchers can independently audit
+   the eight deep positive cases and the search flags.
