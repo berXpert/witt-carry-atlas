@@ -1,0 +1,11 @@
+width 1 suffix 15 previous missing projective triples 6
+width 2 suffix 23 previous missing projective triples 12
+width 3 suffix 29 previous missing projective triples 126
+prefix 1 1 35 34988 34992
+prefix 1 2 41 34988 34992
+prefix 1 4 42 34991 34992
+raw 1 92 874
+prefix 2 1 35 34990 34992
+prefix 2 2 41 34988 34992
+prefix 2 4 42 34991 34992
+raw 2 105 960
