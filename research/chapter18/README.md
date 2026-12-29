@@ -14,9 +14,24 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 46 · How much can extra probes save?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-47) · [Checks](../../CHECKS.md#cycle-46)
+
+At length j one input of width j identifies the stable reading,
+now [verified in Lean](formal46/README.md). Yet for infinitely
+many lengths even the entire low action needs at least j−4 slots.
+[Paper II](synthetic2/README.md#48-a-lower-bound-even-with-every-probe)
+exhibits the collisions and computes optimal widths through twelve.
+
+[Realization](mid46/README.md) uses one prefix tree for many
+insertion degrees. [Contact](contact46/README.md) determines
+which eight of the 40 unlabeled classes predict the next tie.
+[The 59-unit restart](cost46/README.md) leaves only depth zero.
+
 ## Cycle 45 · Can one input identify the action?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-46) · [Checks](../../CHECKS.md#cycle-45)
+[Cycle 46](ROADMAP.md#cycle-46--results) · [Checks](../../CHECKS.md#cycle-45)
 
 [Lean](formal45/README.md) proves that a stable ratio and terminal
 constant fix the low affine permutation. [Paper II](synthetic2/README.md#46-one-input-identifies-the-reading)

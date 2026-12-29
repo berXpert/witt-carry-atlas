@@ -14,10 +14,10 @@ the freedom of a parameter from the choice of a word. Both sources of
 freedom occur even when the two transports agree exactly.
 
 Two later results distinguish existence from recovery. The
-[positive insertion construction](../mid45/README.md) realizes
+[positive insertion construction](../mid46/README.md) realizes
 a prescribed width m and four arithmetic readings at every large
 enough exact length, with a polylogarithmic overhead above m.
-[Sections 44–47](#44-the-graph-of-a-reading) study surviving
+[Sections 44–49](#44-the-graph-of-a-reading) study surviving
 diagonal histories. They describe the low endpoints compatible
 with a ratio and recover that ratio from one chosen input.
 The length bound for unrestricted realization does not establish
@@ -2737,7 +2737,7 @@ update. Since $M_-L=LM_+$, subtracting the first experiment
 from the second at slot $2n$ gives $M_-(1,0)^t=(1,1)^t$
 independently of the input. The [basis check](loop46.py)
 tests this through $n=27$ on the signed graph.
-The upper bound is [§46](#46-one-input-identifies-the-reading).
+The upper bound is [§46](#46-one-input-identifies-the-reading), now [verified on signed paths](../formal46/README.md).
 
 ### 49. Optimizing the input and realizing it
 

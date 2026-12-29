@@ -11,8 +11,8 @@ S1 integrates Cycle 45, K11 and D11. The comparison derives the
 strict contact future, and gives the exact sizes of their fibers
 in the 1,024-state prediction problem. Use the [comparison record](synthesis/series.md#standard-record-for-a-comparison)
 for new results. The three research tracks continue at
-[46](#resume-here--cycle-46), [K12](contact-class/ROADMAP.md#next-independent-cycle-k12)
-and [D12](duality/ROADMAP.md#d12-candidates).
+[47](#resume-here--cycle-47), [K12](contact-class/ROADMAP.md#next-independent-cycle-k12)
+and [D13](duality/ROADMAP.md#d13-candidates).
 
 [Definitions and examples](README.md) · [Cycle 1 assignments](assignments.md) · [Claim register](../CONJECTURES.md)
 
@@ -87,7 +87,56 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 46
+## Resume here · Cycle 47
+
+Fetch the integrated base and freeze predictions before scans.
+Use the [S1 comparison record](synthesis/series.md#standard-record-for-a-comparison)
+to distinguish widths, sign information and continuation targets.
+
+1. **Paper II.** At lengths between the powers-of-three examples,
+   determine the liminf of required width divided by length.
+   Test if a common input attains the entire-action minimum beyond
+   the first twelve lengths. Separate arithmetic availability from
+   algebraic evaluation.
+2. **Astra Researcher.** Audit the projective insertion and search
+   tradeoff. Can a family of shifts sharing one prefix remove
+   the logarithmic number of copies? Seek a lower bound on the
+   cost of fixed-length simultaneous controls.
+3. **Vela.** On the 32 ambiguous classes ask for the least
+   additional intrinsic measurement that determines the sign.
+   Test whether higher precision alone suffices before adding
+   labels. Improve the first-return growth bounds independently.
+4. **Visibility.** Use [the two residual lists](cost46/README.md#next-inputs).
+   Restart the 896 unprefixed histories at row 21 or later using
+   their actual prior cuts. For the 192 per positive state track
+   stage-three terms on the post-boundary lattice. Check when
+   the current input reduction ceases to apply.
+5. **Astra Lean.** Verify the two-loop matrix power and low-slot
+   collision of §48, including the bridge and signed path
+   assumptions. Maintain a separate statement for probe access.
+
+## Cycle 46 · Results
+
+Base `f8682965edac8ab642cac62745936e7a855e812f`, after publication
+of S1. [Paper II §§48–49](synthetic2/README.md#48-a-lower-bound-even-with-every-probe)
+gives an infinite family where even every probe together needs
+at least j−4 slots. [Lean](formal46/README.md) proves the
+single-input equivalence at width j. [Realization](mid46/README.md)
+improves the pair bound and trades length for search time.
+[Contact](contact46/README.md) classifies next ties and bounds
+the common first-return rate. [Visibility](cost46/README.md)
+closes all remaining depth-one tests at 59 units. Sufficiency
+of the alternating endpoint remains open.
+See [C18.259–266](../CONJECTURES.md#chapter-18) and
+[replay](../../CHECKS.md#cycle-46).
+
+The parallel [D12 result](duality/review12/README.md) closes
+D11's seven-output question on the 1,024 oriented normalized
+classes. Slot 135 is used internally for orientation. This still
+leaves [five E readings with labels](duality/orbit12/README.md)
+open on the full domain.
+
+### Cycle 46 assignments
 
 Fetch integrated main, record the base and freeze predictions before
 new searches. Keep formal, arithmetic and probabilistic results distinct.

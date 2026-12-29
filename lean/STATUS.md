@@ -1,6 +1,8 @@
 # Verification status
 
-**[Reverse45](../research/chapter18/formal45/README.md)** verifies the affine low permutation and its dependence on the stable ratio and terminal constant. The one-probe converse remains a research proof.
+**[Reverse46](../research/chapter18/formal46/README.md)** proves the one-probe equivalence for normalized signed paths. Arithmetic availability and minimal width remain external.
+
+**[Reverse45](../research/chapter18/formal45/README.md)** verifies the affine low permutation and its dependence on the stable ratio and terminal constant. Reverse46 adds the one-probe converse.
 
 **[Reverse44](../research/chapter18/formal44/README.md)** proves the one-or-three signed predecessor theorem. Raw prefix multiplicity remains external.
 

@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.259 · ✅ [Reverse46](chapter18/formal46/README.md) proves equality of the chosen outputs iff the stable ratios agree through j+1, at common terminal constant and width at least j.
+- C18.260 · 🟢 [Loop collisions](chapter18/synthetic2/README.md#48-a-lower-bound-even-with-every-probe) require j−4 slots even for the entire action when j=2·3^r+4.
+- C18.261 · 🔵 [Optimal widths](chapter18/synthetic2/README.md#49-optimizing-the-input-and-realizing-it) through length 12 and permanent probe access at prefix lengths 31, 33, 39 for widths 1–3.
+- C18.262 · 🟢 [Positive insertions](chapter18/mid46/README.md) give full sparse width in O(m log m (log log m)^(1+o(1))) pairs, including the four readings.
+- C18.263 · 🟢 [Next tie](chapter18/contact46/README.md) is determined on eight unlabeled classes. The other 32 require one additional binary choice.
+- C18.264 · 🟢 [First returns](chapter18/contact46/README.md#a-common-exponential-rate-for-first-returns) have a common rate between 3.1384874 and 4(1−1/1024)^(1/4) in the stated one-zero family.
+- C18.265 · 🔵 [Direct row 19](chapter18/cost46/README.md#later-restart) closes 624 unprefixed 59-unit cases, including all 176 remaining depth-one histories.
+- C18.266 · 🔵 [Doubled cutoff](chapter18/cost46/README.md#at-twice-k) leaves 896 unprefixed and 192 per positive state after combining with the restart. The endpoint remains open.
+
 - C18.S1.1 · 🟢 [Graph and polar comparison](chapter18/synthesis/README.md#2-one-graph-two-kinds-of-obstruction-and-their-duals) identifies the root injection dual with Cartier at each rounded cut.
 - C18.S1.2 · 🟠 [Four-parent comparison](chapter18/synthesis/README.md#4-a-common-arithmetic-example) under D6, D7 and K11 gives exactly 48 joint classes and next-orbit fiber sizes 1, 2 and 242.
 - C18.S1.3 · 🔵 [Continuation tests](chapter18/synthesis/expected.txt) separate all four strict futures with two fixed four-pair strings. No single test through six pairs does so.

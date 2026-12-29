@@ -29,8 +29,10 @@ for negative contact after the specified zero.
 [Cycle 44](chapter18/ROADMAP.md#cycle-44--results) gives joint endpoint information,
 near-linear sparse coverage and the signed tangent cutoff.
 [Cycle 45](chapter18/ROADMAP.md#cycle-45--results) gives one-probe recovery and
-a polylogarithmic realization overhead. [Cycle 46](chapter18/ROADMAP.md#resume-here--cycle-46)
-targets optimal probe width, next-tie prediction and the remaining minus cases.
+a polylogarithmic realization overhead. [Cycle 46](chapter18/ROADMAP.md#cycle-46--results)
+bounds worst-case probe width, classifies next ties and resolves
+depth one. [Cycle 47](chapter18/ROADMAP.md#resume-here--cycle-47)
+targets intermediate lengths, intrinsic sign recovery and later restarts.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

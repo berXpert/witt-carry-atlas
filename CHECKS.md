@@ -17,6 +17,15 @@ run `python3 -B check.py | diff -u expected.txt -` with pipe failure
 enabled. This checks the comparison using D7 representatives and the
 K11 decoder. The underlying arithmetic enumerations have separate replays.
 
+### Cycle 46
+
+Run [mid46](research/chapter18/mid46/README.md#replay),
+[contact46](research/chapter18/contact46/README.md#replay),
+[cost46](research/chapter18/cost46/README.md#replay) and
+[Paper II](research/chapter18/synthetic2/README.md#49-optimizing-the-input-and-realizing-it)
+from their respective directories. Start [Reverse46](research/chapter18/formal46/README.md#replay)
+at the repository root. Row 19 uses 88 distinct unprefixed inputs.
+
 ### Cycle 45
 
 Run [mid45](research/chapter18/mid45/README.md#replay),
