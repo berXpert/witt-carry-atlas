@@ -19,6 +19,29 @@ def read(path):
     return weights[:, None] // 3**np.arange(6) % 3
 
 
+def retained(D):
+    # One representative per projective direction in the output dual.
+    P = np.array([v for v in product(range(3), repeat=5)
+                  if next((x for x in v if x), 0) == 1])
+    assert P.shape == (121, 5)
+    U = D[14:] @ P.T % 3
+    possible = np.ones((121, 121), dtype=bool)
+    for w in range(4):
+        x = U[:,w]
+        some = np.zeros_like(possible)
+        for rows in ([238], [241], [238,241]):
+            V = np.delete(x, rows, axis=0)
+            if len(rows) == 2:
+                V = np.vstack((V, -V.sum(0) % 3))
+            linear = (x[rows] == x[np.array(rows)-1]).all(0) & (V.sum(0) % 3 == 0)
+            G = V.T @ V % 3
+            single = linear & (G.diagonal() == 0)
+            cubic = (V.T**2 @ V % 3 == 0)
+            some |= single[:,None] & single[None,:] & (G == 0) & cubic & cubic.T
+        possible &= some
+    return int(possible.diagonal().sum()), int(np.triu(possible,1).sum())
+
+
 def verify(E, driver):
     X = (E - E[257]) % 3
     cols = np.flatnonzero(X[14:].any(axis=(0, 1)))
@@ -27,6 +50,8 @@ def verify(E, driver):
     ref = read(here.parent / 'orbit12' / 'weights.txt')
     D = X @ ref[cols, :5] % 3
     assert len(cols) == 324
+    assert all(len(set(v)) == 220 for v in (D[37:] @ powers).T)
+    print('D12 surviving directions and pairs', retained(D))
     assert len({q12(z) for z in range(14, 258)}) == 1
     assert [(i,j) for i in range(14,258) for j in range(14,i)
             if q256(i)==q256(j)] == [(252,251), (255,254)]
@@ -36,6 +61,8 @@ def verify(E, driver):
         assert np.array_equal((values[37:, :, :5]-values[257, :, :5]) % 3, D[37:])
         assert np.all(L[cols, :5].any(axis=1))
         assert not np.delete(L, cols, axis=0).any()
+        print(name, 'surviving directions and pairs',
+              retained((values[:,:,:5]-values[257,:,:5]) % 3))
         H = values[:, :, :5] @ powers
         assert all(len(set(v)) == 220 for v in H[37:].T)
         assert np.array_equal(H[254], H[255])

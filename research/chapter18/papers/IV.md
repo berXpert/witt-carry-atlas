@@ -353,6 +353,29 @@ with no labeled parent supplied. Its support counts slots after
 joint reduction. Neither that count nor the number of trits in the
 residue formula measures the cost of constructing the input jets.
 
+### A bound on reusing readings
+
+View the five readings as functions on the four large parent
+classes, subtracting the value at 257 zeros in each suffix.
+A full common five-trit solution could share **at most one
+independent function** with the span of the D12 readings, even
+after changing basis. With the span of the D13 relaxed readings
+it could share none.
+
+Indeed on each suffix there are 244 rows with only two allowed
+mergers. At least one must occur. Drop one row per merger, adding
+the negative sum as a final row if both occur. A solution then
+lists all 243 five-vectors once. Two independent retained functions
+u and v would take each ordered trit pair 27 times. The sums of
+$u,v,u^2,uv,v^2,u^2v,uv^2$ must vanish on these completed rows.
+The [D13 enumeration](../duality/orbit13/README.md#how-many-old-readings-can-a-full-solution-retain)
+allows every merger choice separately per suffix. None of the
+7,260 pairs of projective directions passes on all four suffixes.
+For D12 each of the 121 directions separately passes the first
+two moment tests. For the relaxed readings each direction already
+fails on its own. Thus a measurement with few undecided keys can
+still require changing every independent output.
+
 ## 9. Counting substitutions invisible on an entire window
 
 Fix a tangent substitution $tU$ with $U(0)=1$, keeping its unit
@@ -389,7 +412,8 @@ required. For $I\equiv1$ the second coordinate is b and is always
 free. The equation prescribes it uniquely from a. Hence the same
 count holds even though the visible coordinate need not vanish.
 
-The short-window argument is a paper proof. A
+For widths at least four the [Lean proof](../duality/formal13/README.md)
+verifies the count. The short-window argument is a paper proof. A
 [direct replay](../duality/orbit13/windows.py) compares the count
 with substitution for $0\le n\le6$, $I\in\{1,2,4,5\}$,
 $0\le J\le5$ and every allowed e and w.

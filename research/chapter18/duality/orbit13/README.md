@@ -51,6 +51,42 @@ Both fail the necessary cubic conditions. Their collision counts
 show why a small number of ties alone does not certify that a
 candidate can be extended to a bijection.
 
+## How many old readings can a full solution retain?
+
+Center every reading by subtracting its value at 257 in each suffix,
+and regard it as a function on z = 14 through 257 and all four
+suffixes together. The five functions of each witness are independent
+because one separated tail already has 220 codes, more than 3⁴.
+
+**A full five-trit solution shares at most a line of this function
+space with either Gram-constrained witness, and only zero with the
+relaxed witness.** This covers all merger patterns. In particular a
+correction to the five outputs must have rank at least four or five,
+respectively, even after changing output basis. Indeed every linear
+combination annihilating the correction is retained.
+
+To prove the bound, enumerate one representative of each of the
+121 projective directions in the five outputs. Distinct directions
+give independent functions. If two are retained, complete the rows
+of each suffix using the full solution's actual mergers as in D11.
+The two old functions must agree across each merged pair. Drop
+the later index of each such pair and if both pairs merged, append
+the negative sum of the remaining values. This operation commutes
+with taking linear combinations.
+
+On the resulting 243 rows each ordered trit pair must occur 27
+times, since the completed solution lists every five-vector once.
+Thus for the two columns u and v, the sums of u, v, u², uv, v²,
+u²v and uv² must all vanish in the ternary field. For one column
+alone use the first and second moments. Allow any one of the three
+merger patterns separately per suffix, requiring the same pattern
+for both columns there. Intersect the passing pairs across suffixes.
+The [checker](check.py) tests all 7,260 unordered pairs. None
+survive for D12 or either D13 witness. For D12 and the new Gram
+witness every single direction survives, as expected from their
+Gram conditions. For the relaxed witness none survives even alone.
+These are necessary tests. Passing does not establish extendibility.
+
 ## Exploring changes of the final readings
 
 Order the 324 varying positions increasingly. For each z from 256

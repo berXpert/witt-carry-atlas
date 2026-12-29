@@ -1,5 +1,8 @@
+D12 surviving directions and pairs (121, 0)
+gram surviving directions and pairs (121, 0)
 gram keys 954 ambiguous 74 refined 1028 flag support 71
 nonzero sums 0 Gram entries 0 cubics [21, 20, 20, 24]
+relaxed surviving directions and pairs (0, 0)
 relaxed keys 1003 ambiguous 25 refined 1028 flag support 20
 nonzero sums 12 Gram entries 63 cubics [20, 19, 19, 20]
 extensions 66 down to 36 [1, 120, 38, 18, 1473, 452, 119, 8833, 2413, 662, 39087, 9042, 1836, 80085, 13070, 1834, 59134, 7004, 747, 16429, 1274, 108, 1739, 104, 5, 86, 9, 1, 4, 1, 0]
