@@ -1,0 +1,18 @@
+first increase [(8, [3, 5])]
+anchor 8, width 11 passes
+all ones 4 [3, 1] 72
+all ones 13 [9, 3, 1] 405
+all ones 40 [27, 9, 3, 1] 2349
+all ones 121 [81, 27, 9, 3, 1] 14094
+all ones 364 [243, 81, 27, 13] 21870
+all ones 1093 [729, 243, 81, 39, 1] 129033
+all ones 3280 [2187, 729, 243, 121] 196830
+all ones 9841 [6561, 2187, 729, 363, 1] 1200663
+all ones 29524 [19683, 6561, 2187, 1089, 3, 1] 7203978
+all ones 88573 [59049, 19683, 6561, 3267, 13] 10805967
+width 2 all digit differences and held fibers pass
+width 3 all digit differences and held fibers pass
+width 4 all digit differences and held fibers pass
+width 5 all digit differences and held fibers pass
+width 6 all digit differences and held fibers pass
+width 7 all digit differences and held fibers pass
