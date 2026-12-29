@@ -303,6 +303,16 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 44 began at `aa4beaabe64cc055009aa1544bc5db7357042913`.
+[Astra Researcher](chapter18/mid44/README.md) `54128df` proved
+near-linear coverage. [Astra Lean](chapter18/formal44/README.md)
+`7adc917` certified predecessor counts. [Vela](chapter18/contact44/README.md)
+`22bafc1` proved the signed cutoff and first returns.
+[Paper II](chapter18/synthetic2/README.md#44-the-graph-of-a-reading)
+`8b1198a` treated joint fibers. [Visibility](chapter18/cost44/README.md)
+`96ddac5` counted both screens.
+Resume at [cycle 45](chapter18/ROADMAP.md#resume-here--cycle-45).
+
 Cycle 43 began at `1b3f59581c2189e2aa73400ba966b4a021628b6a`.
 [Astra Researcher](chapter18/mid43/README.md) `4488022` proved
 the square-root projection bound. [Vela](chapter18/contact43/README.md)
@@ -311,7 +321,7 @@ the square-root projection bound. [Vela](chapter18/contact43/README.md)
 17-step reachability. [Paper II](chapter18/synthetic2/README.md#41-how-many-histories-give-one-ratio)
 `b07da7a` counted arithmetic fibers. [Visibility](chapter18/cost43/README.md)
 `92e6867` checked the last hits from row 21.
-Resume at [cycle 44](chapter18/ROADMAP.md#resume-here--cycle-44).
+See [cycle 44](chapter18/ROADMAP.md#cycle-44--results).
 
 Cycle 42 began at `4a3ef22d95360e1f5dc652f12b6bd0bc33feb470`.
 [Astra Researcher](chapter18/mid42/README.md) `fa48210` constructed

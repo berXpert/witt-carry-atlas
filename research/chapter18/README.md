@@ -7,9 +7,25 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## Cycle 44 · What do two endpoints reveal?
+
+[Next assignments](ROADMAP.md#resume-here--cycle-45) · [Comparison](ROADMAP.md#which-observations-can-be-compared) · [Checks](../../CHECKS.md#cycle-44)
+
+At fixed sign, deficit and terminal state each arithmetic ratio
+acts by one permutation on the low slots. Once both stretches
+mix, either endpoint alone reveals vanishing ratio information.
+Together they reveal one window's worth. [Paper II](synthetic2/README.md#45-information-gained-from-a-second-endpoint)
+proves this for growing widths under a sufficient time bound.
+[Lean](formal44/README.md) proves the signed predecessor rule.
+
+[Realization](mid44/README.md) reaches full width in $O_\varepsilon(m^{1+\varepsilon})$
+pairs. [Contact](contact44/README.md) proves a sharp 25586 cut
+for the signed current trit. [Visibility](cost44/README.md)
+screens 59 units, where sharp sufficiency remains open.
+
 ## Cycle 43 · Which readings are typical?
 
-[Next assignments](ROADMAP.md#resume-here--cycle-44) · [Checks](../../CHECKS.md#cycle-43)
+[Cycle 44](ROADMAP.md#cycle-44--results) · [Checks](../../CHECKS.md#cycle-43)
 
 Choosing a surviving word uniformly and choosing a ratio uniformly
 give different limiting frequencies of zero destinations. [Paper II](synthetic2/README.md#42-sampling-histories-versus-sampling-readings)

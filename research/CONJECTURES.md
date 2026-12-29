@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.243 · ✅ [Reverse44](chapter18/formal44/README.md) proves one signed predecessor exactly for all ones and three for every other accepted string on the unrestricted graph.
+- C18.244 · 🟢 [Joint fibers](chapter18/synthetic2/README.md#44-the-graph-of-a-reading) lie on the affine graph of the ratio and have exact refined prefix counts.
+- C18.245 · 🔵 [Full suffix coverage](chapter18/synthetic2/joint44.txt) first occurs at 15, 23 and 29 pairs for widths one through three given full prefix support.
+- C18.246 · 🟢 [Information](chapter18/synthetic2/README.md#45-information-gained-from-a-second-endpoint) from both endpoints is m log 9 + o(1) nats under the two mixing bounds and uniform surviving histories.
+- C18.247 · 🟢 [Full realization](chapter18/mid44/README.md) holds in $O_\varepsilon(m^{1+\varepsilon})$ pairs for every ε > 0, including four arithmetic readings. Linear full coverage is open.
+- C18.248 · 🟢 [Negative silence](chapter18/contact44/README.md) in the specified one-zero family recurs at minimum spacing four pairs, indefinitely attainable.
+- C18.249 · 🟢 [Current trit](chapter18/contact44/README.md#the-eighteen-unit-test) has sharp exclusive cut 25586 for supplied signs and common tangent orientation on the four tails.
+- C18.250 · 🔵 [59-unit screens](chapter18/cost44/README.md) give 43621503248 matching minus passes and 585924 plus passes. The alternating lower bound remains unproved as an upper bound.
+
 - C18.234 · ✅ [Reverse43](chapter18/formal43/README.md) verifies walks of exactly 17 steps for every ordered pair of signed states. Recognition still assumes the arithmetic interface and nonempty seed.
 - C18.235 · 🟢 [Ratio fibers](chapter18/synthetic2/README.md#41-how-many-histories-give-one-ratio) have one predecessor for the all-ones string and three for every other accepted string with unrestricted starting support.
 - C18.236 · 🟢 [Sampling laws](chapter18/synthetic2/README.md#42-sampling-histories-versus-sampling-readings) have total variation tending to one for fixed diagonal sign, deficit and terminal state in the stable regime.
