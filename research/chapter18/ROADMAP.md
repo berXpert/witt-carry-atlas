@@ -10,6 +10,9 @@ The [formal result](small-model/formal/README.md) covers the five-unit
 finite model. K14, D14 and Cycle 48 remain separate.
 
 
+[Chapter 19](../chapter19/README.md) uses these fibers to distinguish
+polynomial degree from the number of linear readings.
+
 ## S2 · Papers III–V · 29 December 2026 UTC
 
 [Results and assumptions](synthesis/s2/README.md) ·

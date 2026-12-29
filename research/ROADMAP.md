@@ -4,6 +4,13 @@
 
 [Early research roadmaps](continuations.md) · [Chapter 14 continuation](chapter14/ROADMAP.md)
 
+## Chapter 19
+
+[RR1](chapter19/README.md) establishes the finite complementary-degree
+test and sharp quadratic contact readings on two pairs at seven units.
+[RR2](chapter19/ROADMAP.md#rr2--proposed-next-test) asks whether these
+bounds persist at nine units and how the carry recurrence controls ranks.
+
 ## Chapter 18
 
 [SM1](chapter18/small-model/README.md) closes the small-model test.

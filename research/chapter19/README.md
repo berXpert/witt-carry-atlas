@@ -1,0 +1,159 @@
+# Chapter 19 · Toward a Riemann–Roch theory of Witt carries
+
+## I. Measurement complexes and Euler characteristics
+
+[Roadmap](ROADMAP.md) · [Forecast](forecast.md) · [Replay](check.py) ·
+[Output](expected.txt) · [Independent review](review/README.md) ·
+[Chapter 18 laboratory](../chapter18/small-model/README.md)
+
+Base `86d1791f1393cee79d66ebc600b15f5ddeb02c44` · RR1 research note
+
+**Can another coefficient make a measurement simpler even when it
+distinguishes no additional histories?** Yes. On the seven-unit image
+the third pair supplies a quadratic function of the first two pairs as
+a linear coordinate. It separates no new words. Conversely, in one sign
+sector the second pair separates histories whose normalized contacts
+differ. The first effect concerns degree, the second concerns information.
+
+We separate these effects with an evaluation complex. The duality below
+is the elementary ternary Reed–Muller duality argument applied to the
+arithmetic image. Its finite Riemann–Roch form identifies the obstruction
+space by complementary degree and support. The Euler count alone follows
+from linear algebra. This gives no general formula predicting the image
+of a Witt family or its contact from ambient dimensions.
+
+### 1. What can prevent a reading?
+
+Let W be a finite set of histories with fixed signs. Let $p:W\to X$
+report n trits in word coordinates, $X=\mathbf F_3^n$, $Y=p(W)$.
+For integer d let $P_d$ consist of reduced polynomials on X, each
+exponent at most two and total degree at most d. Negative degrees give
+zero. Write $N_d=\sum_{i\le d}[z^i](1+z+z^2)^n$.
+The two-term complex in degrees zero and one is
+$$
+P_d \xrightarrow{f\mapsto f\circ p} \mathbf F_3^W .
+$$
+Its kernel consists of low-degree equations of the arithmetic image.
+Its cokernel records obstructions to prescribing a trit on each word.
+Allow arbitrary values outside Y. Testing membership on all of X,
+as in SM1, is a different question.
+
+Write $I_d(S)$ for the subspace of $P_d$ vanishing on S, and
+$D_d(Y)=\mathbf F_3^Y/(P_d|_Y)$. Pullback gives the exact sequence
+$$
+0\to D_d(Y)\to H^1\to
+\mathbf F_3^W/p^*\mathbf F_3^Y\to0 .
+$$
+The last quotient detects disagreements inside fibers. Its dimension
+is $|W|-|Y|$ even when a fiber size vanishes in the field. We never
+divide by multiplicities. Once a target is constant on fibers, only
+$D_d(Y)$ remains.
+
+### 2. A complementary-degree formula
+
+**Finite identity.** Put $b=2n-d-1$. There is a natural pairing
+$D_d(Y)^*\simeq I_b(X\setminus Y)$, and hence
+$$
+\boxed{\dim I_d(Y)-\dim I_b(X\setminus Y)=N_d-|Y|.}
+$$
+For the word complex subtract $|W|-|Y|$ on both sides to obtain
+$\chi=N_d-|W|$. The extra content is an explicit test for a particular
+target g on Y. It is readable in degree d exactly when
+$$
+\sum_{y\in Y}g(y)q(y)=0
+\quad\text{for every } q\in I_b(X\setminus Y).
+$$
+
+**Proof.** Reduced monomials form a basis of functions by univariate
+interpolation in each coordinate. Under the sum pairing on X, products
+from $P_d P_b$ have degree below $2n$. Every monomial then has a variable
+of exponent zero or one, whose sum over the field vanishes. Complementing
+each exponent i by $2-i$ gives $N_b=3^n-N_d$, proving equality with the
+annihilator. A functional on Y extends by zero on the complement.
+It kills the restricted polynomials exactly when this extension belongs
+to $P_b$. This proves the pairing. Taking dimensions of the restriction
+map proves the formula. The same proof covers d outside the degree range.
+
+**Independent way to compute the obstruction.** Write the extension as
+$\sum_{y\in Y}c_y\prod_i(1-(X_i-y_i)^2)$. Set every coefficient
+of degree above b equal to zero. These constraints on c must have the
+same row span as evaluating the allowed monomials on Y. The replay
+checks the spans in both directions at every degree, including endpoints.
+Both use the same input points and row reduction.
+
+### 3. Deriving the five-unit image without a census
+
+Use [the sparse update](../chapter18/support/README.md) with signs
+$(x,s)=(2,1)$. Write the digits as $1,a,b,c,e$, each letter a unit.
+The leading B slot after one pair is $z=1-a$. The final sign forces
+$c=-a$. The two measured slots then satisfy
+$$
+u=A_{24}=-bz^2-e,\qquad v=B_{42}=1-abz^2.
+$$
+If $a=1$, then $v=1$ and $u=-e$. The choice of b is free.
+If $a=-1$, then $v=1+b$ and $u=-b-e$. Thus the affine coordinates
+$R=u+v-1$, $T=v-u-1$ range over exactly
+$\mathbf F_3^\times\times\mathbf F_3$, since $R=-e$ and v is arbitrary.
+This derives six points from eight histories. The two points with
+$v=1$ have multiplicity two. The missing line is $R=0$.
+
+The [SM1 graph comparison](../chapter18/small-model/README.md) gives
+depth 132 at $T=0$ and 126 elsewhere on Y. Equivalently the normalized
+contacts are $13/567$ and $4/189$. The deep indicator is $1-T^2$.
+It cannot be affine even on one line of fixed R, since it sums to one
+over T. On Y the basis $R^i T^j$, $i<2$, $j<3$, respects degree by
+$R^2=1$. Hence the rank profile is $1,3,5,6,6$ for degrees 0 to 4.
+At degree two the missing dimension has the concrete dual witness R,
+supported on Y. It annihilates both contact indicators. Thus we can
+recover contact before we can interpolate arbitrary functions. At that
+degree $H^1$ has dimension three, one from the degree bound and two
+from repeated histories.
+
+### 4. Seven units as the first test outside the plane
+
+Use [SM1](../chapter18/small-model/sm1/README.md) with the first k pairs
+of $(A_{72},B_{126}),(A_{78},B_{132}),(A_{80},B_{134})$. Each row
+describes one fixed sign pair. Both representatives were checked.
+Ranks start in degree zero and stop at saturation. The last three columns
+give minimum degrees for the indicators of depths 378, 396, 402, hence
+of contacts $4/189,13/567,40/1701$, respectively.
+
+| Signs | k | Words | Points | Ranks | 378 | 396 | 402 |
+|---|---:|---:|---:|---|---:|---:|---:|
+| equal | 1 | 24 | 9 | 1,3,6,8,9 | 2 | 4 | 4 |
+| equal | 2 | 24 | 16 | 1,5,14,16 | 2 | 2 | 2 |
+| equal | 3 | 24 | 16 | 1,6,15,16 | 2 | 2 | 2 |
+| opposite | 1 | 16 | 4 | 1,3,4 | 2 | conflict | conflict |
+| opposite | 2 | 16 | 8 | 1,5,8 | 2 | 2 | 2 |
+| opposite | 3 | 16 | 8 | 1,6,8 | 2 | 2 | 2 |
+
+At equal signs the first plane has a single deepest point. Its
+indicator pairs nontrivially with the constant function, excluding
+degree three by §2. The two middle-depth points also have nonzero
+total mass. At opposite signs the two conflicting indicators disagree
+within a fiber. Increasing degree alone can never repair this.
+[Independent formulas](review/README.md) give quadratics once k reaches two.
+
+**Failed prediction.** Projection from three pairs to two is bijective
+on each image. Yet the linear ranks rise from five to six. The slot
+$B_{134}$ is zero, and $A_{80}$ has minimum degree two on the second
+image in all four cases. The inverse of the projection therefore fails
+to preserve degree one. At equal signs even the quadratic rank increases
+from 14 to 15 while all three contact costs stay at two.
+
+### Replay and scope
+
+Run from the repository root with Python 3.10+ and assertions enabled.
+
+~~~sh
+python3 -B research/chapter19/check.py | diff -u research/chapter19/expected.txt -
+~~~
+
+The finite experiment uses the chapter's sparse recurrence and first
+surviving slot rule, checked against integer ghosts in SM1. It tests
+degrees 0 through 2n, n = 2, 4, 6 as applicable, with no intervening
+zeros. The general pairing proof does not depend on the recurrence.
+Its polynomial degree is neither a number of linear probes nor a jet
+precision. The evaluation complex is distinct from Paper III's graph
+complex. All Chapter 19 results here are research arguments or finite
+checks, with no Lean claim.
