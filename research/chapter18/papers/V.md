@@ -104,6 +104,36 @@ six pairs with the K11 decoder. It confirms that a single test
 still has at most three outputs through six pairs. Whether some
 longer single test separates all four is open here.
 
+### A sufficient measurement can split a predictive class
+
+Consider the [D13 relaxed readings](../duality/orbit13/README.md).
+Keep the labeled parent and read five trits of E in the word
+parameter. This yields 1,003 keys. Exactly 25 keys each contain
+two possible answers, and all others contain one. Thus the
+largest number of answers per key drops from 242 to two.
+One further bit is necessary for this particular measurement.
+Testing a fixed sixth form for zero on these keys suffices.
+
+For instance, take suffix 1211111121222 with 30 or 78 initial
+zeros. Both have the saturated parent and output 00220. The
+sixth form takes values 0 and 1 respectively. In the other
+direction, 251 and 252 initial zeros on that suffix give the
+same next-orbit answer but distinct outputs 12201 and 12210.
+Consequently the unrefined measurement and the next-orbit
+partition are incomparable. The refined measurement strictly
+refines the predictive partition, with 1,028 keys for 1,024
+answers. The four extra keys come from splitting 251 and 252
+once per suffix.
+
+There is also a restriction on changing the code. Center the
+five outputs by subtracting the value at 257 within each suffix.
+Fix the [D12](../duality/orbit12/README.md) centered values only
+from 67 onward. Among common linear readings at that same cut,
+there is exactly one separated extension of these values through
+37 and none through 36, by the D13 finite enumeration. This
+obstruction concerns the chosen readings. The five-trit
+information bound in §2 allows an arbitrary encoding per parent.
+
 ## 3. What carries across domains?
 
 [Paper II §§44–47](../synthetic2/README.md#44-the-graph-of-a-reading)
