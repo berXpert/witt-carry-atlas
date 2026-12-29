@@ -6,9 +6,15 @@
 
 ## Chapter 18
 
-[Synthesis S1](chapter18/synthesis/README.md) compares Cycle 45,
-K11 and D11 using common definitions. See the [series plan](chapter18/synthesis/series.md)
-for Papers I–V and the next cross-thread questions.
+[Synthesis S2](chapter18/synthesis/s2/README.md) closes the finite
+291-state theorem in III and the four-parent test problem in V.
+IV excludes reuse of all directions from each tested output space.
+[Next assignments](chapter18/synthesis/s2/assignments.md) cover
+silent cancellation and the 29-unit extension (K14), new common
+reading spaces (D14) and second observations (Cycle 48).
+
+[S1](chapter18/synthesis/README.md) records common definitions
+and the [original series plan](chapter18/synthesis/series.md).
 
 [Cycle 36](chapter18/ROADMAP.md#cycle-36--results) reaches 55 units,
 controls the first positive offset and computes the distribution

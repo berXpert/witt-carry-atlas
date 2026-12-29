@@ -10,6 +10,22 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Synthesis S2
+
+[Independent checks](research/chapter18/synthesis/s2/README.md#reproduction)
+use Python with NumPy, C++17, GMP and pkg-config. From the root run
+
+~~~sh
+bash research/chapter18/synthesis/s2/replay.sh
+bash research/audits/chapter18/replay.sh
+~~~
+
+The first run regenerates K6 and D6 inputs, separates 291 states,
+checks all three output spaces and scans every nonempty continuation
+through 14 pairs. The second uses the original review methods. For
+upstream K13 and D13 commands see the
+[audit](research/audits/chapter18/README.md#reproduction).
+
 ### Synthesis S1
 
 From [the synthesis directory](research/chapter18/synthesis/README.md#replay-and-evidence)

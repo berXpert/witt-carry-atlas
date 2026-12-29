@@ -3,7 +3,9 @@
 The manuscripts use [S1 conventions](../synthesis/README.md) and begin
 at `0bc0deaeede08a446d70136ad17a98e8b94dfa75`. I and II are maintained
 in place. III–V adapt the linked chapter proofs and computations.
-V is a first synthesis on restricted domains.
+[S2](../synthesis/s2/README.md) gives a sharp finite state count
+in III, excludes reuse of three output spaces in IV and settles
+the shortest four-parent tests in V.
 
 | Research manuscript | Central question |
 |---|---|
@@ -18,5 +20,6 @@ with the sign can predict strict future contact without determining
 the full projected orbit. The [claim register](../../CONJECTURES.md)
 separates arithmetic arguments, finite experiments and formal statements.
 The [S1 replay](../synthesis/README.md#replay-and-evidence) checks
-the common example. See the [editorial handoff](../synthesis/series.md)
-for open questions.
+the common example. See the [S2 assignments](../synthesis/s2/assignments.md)
+for open questions and the [original plan](../synthesis/series.md)
+for the scope of S1.

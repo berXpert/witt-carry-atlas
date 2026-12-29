@@ -1,9 +1,28 @@
 # Chapter 18 roadmap
 
+## S2 · Papers III–V · 29 December 2026 UTC
+
+[Results and assumptions](synthesis/s2/README.md) ·
+[Research assignments](synthesis/s2/assignments.md) ·
+[Replay](../../CHECKS.md#synthesis-s2)
+
+From integrated `f6cada44` and review `cf75a282`, fresh checks
+`8d7dfdf7` confirm all three results. III §6 needs exactly 291
+states without supplied labels. IV §8 excludes every nonzero centered
+direction in each old candidate space separately. V §2 settles
+the shortest horizons of 4, 10 and 14 pairs. See C18.S2.1–4 in
+the [claim register](../CONJECTURES.md).
+
+| Resume | First decision |
+|---|---|
+| [K14](contact-class/ROADMAP.md#next-independent-cycle-k14) | Which reachable cancellations extend to silent ties? Keep the 29-unit check separate. |
+| [D14](duality/ROADMAP.md#d14-candidates) | Which new spans pass the exact frequency constraints on all four suffixes? |
+| [Cycle 48](#resume-here--cycle-48) | What can a second reading recover with the initial count or terminal fixed? |
+
 ## Dedicated synthesis milestone · S1
 
 [Common definitions and comparison](synthesis/README.md) ·
-[Five-paper plan and next handoffs](synthesis/series.md) ·
+[Original five-paper plan](synthesis/series.md) ·
 [Replay](../../CHECKS.md#synthesis-s1)
 
 S1 integrates Cycle 45, K11 and D11. The comparison derives the
@@ -89,7 +108,8 @@ missing class. A bounded list of scales cannot settle a fixed ray.
 
 ## Resume here · Cycle 48
 
-Start from fetched and integrated main. Freeze predictions before
+Use the [S2 assignments](synthesis/s2/assignments.md#cycle-48--which-second-observations-suffice)
+from fetched and integrated main. Freeze predictions before
 scans. Preserve the [S1 conventions](synthesis/README.md) in the
 [manuscript series](papers/README.md). Keep arithmetic availability
 separate from the freedom to choose a formal input.

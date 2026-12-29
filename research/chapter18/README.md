@@ -1,11 +1,14 @@
 # Chapter 18 · Witt arcs and normalized contact
 
-[Manuscripts I–V](papers/README.md) · **[Synthesis milestone S1](synthesis/README.md)** · [Papers I–V and assignments](synthesis/series.md)
+[Manuscripts I–V](papers/README.md) · **[Synthesis S2](synthesis/s2/README.md)** · [K14, D14 and Cycle 48](synthesis/s2/assignments.md)
 
 On the same thirteen-unit parents, predicting every later contact
 takes four states while predicting the next projected orbit takes
-1,024. S1 explains the difference using the graph obstruction,
-its Cartier dual and the information retained by each observation.
+1,024. [S1](synthesis/README.md) explains this difference.
+[S2](synthesis/s2/README.md) recovers the four contact futures with
+one final reading at fourteen pairs, or one trace at ten. It also
+proves the 291-state minimum at the nine-unit entrance and excludes
+reuse of any direction of the three tested five-trit orbit codes.
 
 [Roadmap](ROADMAP.md) · [First assignments](assignments.md) · [Previous study](../arithmetic/astra/normalized-excess/README.md) · [Chapter 17](../chapter17/README.md)
 

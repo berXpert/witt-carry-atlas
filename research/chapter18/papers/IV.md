@@ -13,6 +13,8 @@ root. We determine which scalar tests survive reparametrization
 and explain the preprocessing needed for a sharp seven-output
 arithmetic measurement. We compare a single graded residue with
 the additional readings required for next-orbit prediction.
+Exact scalar frequencies exclude every nonzero direction of three
+candidate spaces from any common five-trit solution.
 
 In §§1–4 C denotes Cartier, written $\mathcal C$ in the series.
 A polar reading acts on an absolute jet before any stripping.
@@ -355,26 +357,61 @@ residue formula measures the cost of constructing the input jets.
 
 ### A bound on reusing readings
 
-View the five readings as functions on the four large parent
-classes, subtracting the value at 257 zeros in each suffix.
-A full common five-trit solution could share **at most one
-independent function** with the span of the D12 readings, even
-after changing basis. With the span of the D13 relaxed readings
-it could share none.
+Center each function at 257 initial zeros separately on each of
+the four suffixes. Work on $14\le z\le257$. A full common linear
+five-trit solution has **zero intersection** with each of the
+[D12](../duality/orbit12/README.md), [D13 Gram and D13 relaxed](../duality/orbit13/README.md)
+centered output spaces separately. Thus even after changing basis,
+the correction to any of these maps must have rank five.
 
-Indeed on each suffix there are 244 rows with only two allowed
-mergers. At least one must occur. Drop one row per merger, adding
-the negative sum as a final row if both occur. A solution then
-lists all 243 five-vectors once. Two independent retained functions
-u and v would take each ordered trit pair 27 times. The sums of
-$u,v,u^2,uv,v^2,u^2v,uv^2$ must vanish on these completed rows.
-The [D13 enumeration](../duality/orbit13/README.md#how-many-old-readings-can-a-full-solution-retain)
-allows every merger choice separately per suffix. None of the
-7,260 pairs of projective directions passes on all four suffixes.
-For D12 each of the 121 directions separately passes the first
-two moment tests. For the relaxed readings each direction already
-fails on its own. Thus a measurement with few undecided keys can
-still require changing every independent output.
+**Proof.** Each candidate has 220 codes on a single suffix from 37
+through 257, so its five centered functions are independent. On
+each suffix a successful solution must distinguish 242 predictions
+among 244 rows. Only (251,252) and (254,255) may merge. At least
+one merger is necessary. Delete the later row of each merged pair.
+If both pairs merge, append the negative sum of the remaining
+vectors, which is the one missing code. The completed list contains
+every element of $\mathbf F_3^5$ once.
+
+Each nonzero linear combination must therefore take each trit
+**exactly 81 times** on the completed list. The
+[frequency check](../../audits/chapter18/balance.py) tests all
+121 directions of each old space. It permits the three merger
+patterns separately per suffix, requiring agreement at each merged
+pair. Here is the number of directions passing on each number of
+suffixes.
+
+| Old space | 0 | 1 | 2 | 3 | All 4 |
+|---|---:|---:|---:|---:|---:|
+| D12 | 64 | 32 | 23 | 2 | 0 |
+| D13 Gram | 54 | 49 | 14 | 4 | 0 |
+| D13 relaxed | 87 | 29 | 5 | 0 | 0 |
+
+An [independent count](../synthesis/s2/capacity.py) obtains the same
+table without choosing mergers. A scalar value can occur on at most
+81 distinct predictions, since only 81 five-vectors map to it.
+Count a prediction twice across different scalar values if its two
+rows take different values. Centering just permutes the three bins.
+Every old direction violates capacity on at least one suffix.
+Any nonzero combination annihilating the correction would give a
+shared direction, proving the rank assertion. D13's lower moments
+alone allowed all 121 individual D12 directions. Existence with
+entirely new readings remains open.
+
+**Exact criterion for the four large fibers.** Fix one merger
+pattern per suffix for the entire map and enforce its equalities.
+On the completed lists balance in all 121 directions is also
+sufficient. Count unordered pairs of rows agreeing after projecting
+onto a direction. Summed over directions, the count on each list is
+$$
+  121\cdot3\binom{81}{2}=40\binom{243}{2}.
+$$
+Distinct five-vectors agree in exactly $(3^4-1)/2=40$ projective
+directions, those annihilating their difference. Equal vectors agree
+in all 121. Equality of the counts forces every completed vector
+to be distinct. The smaller labeled parent fibers must still be
+checked separately. This test can reject a partial span as soon as
+one of its directions fails balance.
 
 ## 9. Counting substitutions invisible on an entire window
 

@@ -336,6 +336,15 @@ leave C14.70 open.
 
 ## Chapter 18
 
+**Synthesis S2** integrated the review `cf75a282` on `f6cada44`.
+[Independent checks](chapter18/synthesis/s2/README.md) `8d7dfdf7`
+verify the 291-state bound, the exclusion of all old output
+directions and the 4, 10, 14 horizons. [Papers III–V](chapter18/papers/README.md)
+include the proofs. Preserve `decode_all` for the extended stop list.
+Start [K14, D14 and Cycle 48](chapter18/synthesis/s2/assignments.md)
+from fetched main containing the S2 merge. Record its SHA before
+new scans and keep the three domains separate.
+
 **Synthesis S1** begins at `ae21e56f50afa1853531880343df8e91e771f136`
 with [predictions](chapter18/synthesis/forecast.md) `051ae59`.
 Use the [shared notation](chapter18/synthesis/README.md) and

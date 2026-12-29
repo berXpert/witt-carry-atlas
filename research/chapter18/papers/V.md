@@ -8,6 +8,8 @@ Research draft · [Series](README.md) · [Conventions](../synthesis/README.md#1-
 orbit can retain far more information than is required to predict
 every future contact. We identify the relevant partitions on a
 common arithmetic domain and compute their joint refinement.
+For four parents the minimum horizon is four pairs with two
+separate tests, ten with a trace and fourteen with one final reading.
 For stable low actions we give a second comparison where one
 carefully chosen input retains the entire reading.
 
@@ -95,14 +97,52 @@ After 12 the projected child orbits first split at relative cut
 merge without labels, but a pair beginning in 2 is a nontie for
 the first and a tie for the fourth.
 
-**Two fixed tests suffice at the earliest horizon.** Through
-three appended pairs only two strict response functions occur.
-At four pairs, 11211221 and 22122112 together distinguish all
-four futures. No single continuation through that length does.
-The [replay](../synthesis/expected.txt) enumerates all supplied strings up to
-six pairs with the K11 decoder. It confirms that a single test
-still has at most three outputs through six pairs. Whether some
-longer single test separates all four is open here.
+### Shortest tests on the four parents
+
+A test appends a fixed string of unit pairs in word coordinates.
+A trace observes the response after each pair, continuing through
+nonties. Only strict later stops count. With two tests one can
+restart from the same parent. The horizon is the longest string
+in pairs.
+
+| Observations | Minimum horizon | Example |
+|---|---:|---|
+| Two final answers after restarting | 4 | `11211221` and `22122112` |
+| One trace | 10 | `11211111112121121212` |
+| One final answer | 14 | `2112122222211121121122122111` |
+
+**Proof.** Within a sign, only a silent return can distinguish
+the two values of $\tau$. By [III §4](III.md#4-primitive-transport-for-arbitrary-continuation-length)
+its normalized offset is $27\cdot3^k/(729\cdot3^n)$ after n pairs
+and its trit is $g_k\tau$, with $g_k$ nonzero. Thus a single final
+answer separates all four exactly when both signs return silently
+and the two orders k differ. Equal orders give the same two trits
+in some order at the same offset.
+
+For the displayed fourteen-pair example the two pulled rows give
+
+| x | k | $g_k$ | $r/M$ | C trit |
+|---|---:|---:|---:|---|
+| 1 | 5 | 2 | $1/531441$ | $2\tau$ |
+| 2 | 6 | 1 | $1/177147$ | $\tau$ |
+
+The offset identifies x, after which the trit identifies $\tau$.
+This applies to every initial zero count by the parent theorem.
+In the trace example the ninth stop separates the two parents
+with x = 1 and has a negative hit for x = 2. The tenth separates
+the parents with x = 2. The ninth stop also distinguishes the signs.
+
+For minimality, the [first search](../../audits/chapter18/returns.py)
+matches forward and backward polynomial columns. The [second search](../synthesis/s2/forward.cpp)
+propagates both signs directly on every one of the 357,913,940
+nonempty strings through fourteen pairs. Neither sign returns
+through three pairs. At four the [two S1 tests](../synthesis/expected.txt)
+suffice. Through nine no trace has a return for both signs, even at
+different stops. Four traces first do so at ten, each with a
+one-sign return separating the signs. Through thirteen there is no
+simultaneous return. The six at fourteen all have distinct orders
+between signs. The [transcript](../synthesis/s2/expected.txt)
+gives each witness and multiplier.
 
 ### A sufficient measurement can split a predictive class
 
@@ -133,6 +173,9 @@ there is exactly one separated extension of these values through
 37 and none through 36, by the D13 finite enumeration. This
 obstruction concerns the chosen readings. The five-trit
 information bound in §2 allows an arbitrary encoding per parent.
+[Paper IV §8](IV.md#a-bound-on-reusing-readings) further shows
+that every nonzero direction of each of the three tested output
+spaces must change in any common five-trit solution.
 
 ## 3. What carries across domains?
 
@@ -165,14 +208,15 @@ through slot j−5. Thus equality of partitions at sufficient
 precision can conceal a large cost in the filtration.
 
 At the nine-unit entrance [Paper III §6](III.md#6-exact-finite-contact)
-gives 291 states through 27 units when the signed ratio is
-retained, up from 272 through 25 units. The largest fiber grows
-from nine to twelve, so the label beyond the ratio requires
-three stored trits. The same five fixed readings suffice.
-A longer list of contact questions can therefore increase storage
-without requiring any change in the measurements. The
-[four-parent theorem](../contact-class/k11/transport.md) concerns
-strict continuation at arbitrary length on a different domain.
+gives exactly 291 predictive states through 27 units, up from 272
+through 25. Even when the encoder may discard the signed ratio,
+the answers at 13, 15 and 17 recover it. The whole label needs six
+unrestricted trits. Conditional on the ratio, the maximum fiber
+grows from nine to twelve and the additional storage from two
+trits to three. The same five linear readings beyond the ratio
+still suffice. These counts use a finite list of exact stops and
+later K2 recognition. The four-parent comparison in §2 uses strict
+continuations of arbitrary length on a different domain.
 
 The [S1 replay](../synthesis/README.md#replay-and-evidence)
 checks the four representative maps and finite continuations.

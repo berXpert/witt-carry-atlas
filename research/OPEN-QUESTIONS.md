@@ -2,6 +2,12 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 18
+
+* [K14](chapter18/contact-class/ROADMAP.md#next-independent-cycle-k14) · Which of the remaining 120 zero-count and 108 positive-count prefixes can realize cancellation on an actual silent continuation?
+* [D14](chapter18/duality/ROADMAP.md#d14-candidates) · Does a new common five-trit space separate all labeled predictions? S2 excludes reuse of any nonzero direction of the tested spaces individually.
+* [Cycle 48](chapter18/ROADMAP.md#resume-here--cycle-48) · At fixed zero count, does precision recover the next sign? In the stable model do two probes always attain the action width?
+
 ## Chapter 17
 
 Does the [branch cancellation](chapter17/last/README.md) favor 210
