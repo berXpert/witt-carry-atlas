@@ -303,6 +303,16 @@ leave C14.70 open.
 
 ## Chapter 18
 
+Cycle 45 began at `0367447fe00c8e105fc1801ef653cbce8228963c`.
+[Astra Researcher](chapter18/mid45/README.md) `3e4b57e` proved
+the polylogarithmic overhead. [Astra Lean](chapter18/formal45/README.md)
+`7c19b4e` certified the action. [Vela](chapter18/contact45/README.md)
+`6e4ee32` classified unlabeled current trits and return signs.
+[Paper II](chapter18/synthetic2/README.md#46-one-input-identifies-the-reading)
+`ea94a57` proved the one-input converse. [Visibility](chapter18/cost45/README.md)
+`b92f3dc` completed both screens and the first direct restart.
+Resume at [cycle 46](chapter18/ROADMAP.md#resume-here--cycle-46).
+
 Cycle 44 began at `aa4beaabe64cc055009aa1544bc5db7357042913`.
 [Astra Researcher](chapter18/mid44/README.md) `54128df` proved
 near-linear coverage. [Astra Lean](chapter18/formal44/README.md)
@@ -311,7 +321,7 @@ near-linear coverage. [Astra Lean](chapter18/formal44/README.md)
 [Paper II](chapter18/synthetic2/README.md#44-the-graph-of-a-reading)
 `8b1198a` treated joint fibers. [Visibility](chapter18/cost44/README.md)
 `96ddac5` counted both screens.
-Resume at [cycle 45](chapter18/ROADMAP.md#resume-here--cycle-45).
+See [cycle 45](chapter18/ROADMAP.md#cycle-45--results).
 
 Cycle 43 began at `1b3f59581c2189e2aa73400ba966b4a021628b6a`.
 [Astra Researcher](chapter18/mid43/README.md) `4488022` proved

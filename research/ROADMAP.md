@@ -24,8 +24,9 @@ counts arithmetic ratios and closes the last 57-unit comparisons.
 for negative contact after the specified zero.
 [Cycle 44](chapter18/ROADMAP.md#cycle-44--results) gives joint endpoint information,
 near-linear sparse coverage and the signed tangent cutoff.
-[Cycle 45](chapter18/ROADMAP.md#resume-here--cycle-45) targets
-affine recovery, orientation, quantitative costs and sparse descent.
+[Cycle 45](chapter18/ROADMAP.md#cycle-45--results) gives one-probe recovery and
+a polylogarithmic realization overhead. [Cycle 46](chapter18/ROADMAP.md#resume-here--cycle-46)
+targets optimal probe width, next-tie prediction and the remaining minus cases.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

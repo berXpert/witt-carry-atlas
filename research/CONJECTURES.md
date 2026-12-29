@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 18
 
+- C18.251 · ✅ [Reverse45](chapter18/formal45/README.md) proves that stable normalized paths with the same terminal constant and ratio through j+1 induce the same low affine permutation.
+- C18.252 · 🟢 [One probe](chapter18/synthetic2/README.md#46-one-input-identifies-the-reading) at width j recovers the legal reading given the terminal constant. The zero probe can fail for every j ≥ 2.
+- C18.253 · 🟢 [Uniform readings](chapter18/synthetic2/README.md#47-uniform-readings-in-a-prescribed-endpoint-fiber) realize each low endpoint pair with relative frequency asymptotic to 9^(−m) under the stated mixing bound.
+- C18.254 · 🟢 [Positive insertions](chapter18/mid45/README.md) give full sparse realization in O(m log² m (log log m)³) pairs including four arithmetic readings.
+- C18.255 · 🟢 [Current contact](chapter18/contact45/README.md) has sharp cut 25586 even without labels and with either orientation on the specified constructed jets.
+- C18.256 · 🟢 [First returns](chapter18/contact45/README.md) to silence can attain either ending sign at every gap of at least eight pairs in the specified one-zero family.
+- C18.257 · 🔵 [59-unit scans](chapter18/cost45/README.md) close the local plus test through the proposed cap. Minus descent reaches depth nine without exhaustion.
+- C18.258 · 🔵 [Row 17](chapter18/cost45/README.md#restart-and-remaining-cases) resolves 9856 additional unprefixed depth-zero histories. Sufficiency of 354166638747178 remains open.
+
 - C18.243 · ✅ [Reverse44](chapter18/formal44/README.md) proves one signed predecessor exactly for all ones and three for every other accepted string on the unrestricted graph.
 - C18.244 · 🟢 [Joint fibers](chapter18/synthetic2/README.md#44-the-graph-of-a-reading) lie on the affine graph of the ratio and have exact refined prefix counts.
 - C18.245 · 🔵 [Full suffix coverage](chapter18/synthetic2/joint44.txt) first occurs at 15, 23 and 29 pairs for widths one through three given full prefix support.

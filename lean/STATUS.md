@@ -1,5 +1,7 @@
 # Verification status
 
+**[Reverse45](../research/chapter18/formal45/README.md)** verifies the affine low permutation and its dependence on the stable ratio and terminal constant. The one-probe converse remains a research proof.
+
 **[Reverse44](../research/chapter18/formal44/README.md)** proves the one-or-three signed predecessor theorem. Raw prefix multiplicity remains external.
 
 **[Reverse43](../research/chapter18/formal43/README.md)** discharges the 17-step reachability hypothesis of Reverse42 in the kernel. The word model and nonempty arithmetic seeds remain external.

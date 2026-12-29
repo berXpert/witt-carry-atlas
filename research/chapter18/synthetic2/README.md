@@ -2,7 +2,7 @@
 
 ## Arithmetic realizability and parameter geometry
 
-Draft · Chapter 18 · Cycles 26–43 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
+Draft · Chapter 18 · Cycles 26–45 · opening base `845d5a44c4693904056ab528fea970b91a3f38d5`
 
 [Paper I](../synthetic/README.md) answers a linear question. When can a
 partial observation lift through the carry equation? Here we ask when
@@ -10,6 +10,16 @@ two such lifts can come from the same arithmetic history. We first
 compare the linear transport with appending two digits. We then separate
 the freedom of a parameter from the choice of a word. Both sources of
 freedom occur even when the two transports agree exactly.
+
+Two later results distinguish existence from recovery. The
+[positive insertion construction](../mid45/README.md) realizes
+a prescribed width m and four arithmetic readings at every large
+enough exact length, with a polylogarithmic overhead above m.
+[Sections 44–47](#44-the-graph-of-a-reading) study surviving
+diagonal histories. They describe the low endpoints compatible
+with a ratio and recover that ratio from one chosen input.
+The length bound for unrestricted realization does not establish
+the same threshold under fixed diagonal deficit and signed state.
 
 ### 1. The realization problem
 
