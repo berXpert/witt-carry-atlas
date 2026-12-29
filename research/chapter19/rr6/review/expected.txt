@@ -1,0 +1,13 @@
+56 sparse and ghost histories checked, 54 parameter choices per history
+sector 1 1 histories 12
+offsets 162 26 transformed 212112121111122 equals 212111212222122
+offsets 26 56 transformed 212112121111122 equals 212122121111122
+sector 1 2 histories 10
+offsets 162 26 transformed 212112121111111 equals 212111212222111
+offsets 26 56 transformed 212112121111111 equals 212122121111111
+sector 2 1 histories 10
+offsets 162 26 transformed 121221212222122 equals 121222121111122
+offsets 26 56 transformed 121221212222122 equals 121211212222122
+sector 2 2 histories 12
+offsets 162 26 transformed 121221212222111 equals 121222121111111
+offsets 26 56 transformed 121221212222111 equals 121211212222111
