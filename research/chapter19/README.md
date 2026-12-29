@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR35](rr35/README.md) classifies all 972 actual offset-45 minima
+up to graded module equivalence under linear changes fixing Z.
+Three orbits remain, one per zero-slice size.
+
 [RR34](rr34/README.md) proves that the optional slopes sum to zero
 exactly when a new cubic is needed at actual offset 45.
 

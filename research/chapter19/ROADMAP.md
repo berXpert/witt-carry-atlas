@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR35 · Closed
+
+[Three coordinate orbits](rr35/README.md) from `aa4e54dd` ·
+[Plan](rr35/plan.md) `f1bf458` ·
+[Normalization](rr35/bounds/README.md) `76804b4` ·
+[Rank audit](rr35/review/README.md) `5b580a4` ·
+[Presentation transport](rr35/check.py) `fd4de87` ·
+[Lean](rr35/formal/README.md) `56471b5` · [Replay](../../CHECKS.md#chapter-19-rr35)
+
+All 486 fixed-ring classes at actual 45 give three orbits under
+invertible linear changes fixing Z. The rank-three counts in
+degree-one multiplication are 6, 12 and 27 for 64, 66 and 70.
+
+## RR36 · Proposed next test
+
+Classify the same modules under changes fixing Z that also preserve
+the homogeneous grid ideal at 45. Determine which normalizations
+extend to grid symmetries, allowing changes invisible on the selected
+sites. Give explicit maps for identifications and intrinsic obstructions
+for any splitting of the three RR35 orbits.
+
 ## RR34 · Closed
 
 [The slope criterion](rr34/README.md) from `72eb0503` ·
@@ -12,14 +33,6 @@
 At actual 45, $A+C=0$ predicts one new cubic and otherwise none.
 The dual detects it on all 324 minima at 64. Propagation settles
 66 and 70. The separate control check covers 1,134 minima.
-
-## RR35 · Proposed next test
-
-Determine how many of the 54, 108 and 324 fixed-ring classes at
-actual 45 remain distinct under invertible linear changes of child
-variables fixing Z. Try normalizing J, K, B and the small layout
-directly in the carry charts. Require explicit intertwining maps
-for identifications and invariants for separations.
 
 ## RR33 · Closed
 

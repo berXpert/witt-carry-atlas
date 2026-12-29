@@ -1,5 +1,9 @@
 # Verification status
 
+[RR35](../research/chapter19/rr35/formal/README.md) proves graded
+quotient equivalence from reversible site maps and compatible changes
+of variables and generators. The three concrete orbits are external.
+
 [RR34](../research/chapter19/rr34/formal/README.md) proves conditional
 dual detection and quadratic propagation. The actual carry identities
 and evaluation of the functional remain external.

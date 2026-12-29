@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR35](chapter19/rr35/README.md) gives three coordinate orbits on
+the actual 45 list, conditional on RR29 selection and RR32 generation.
+Explicit maps fixing Z identify each profile. Degree-two multiplication
+separates them even if Z moves. Lean proves the transport criterion.
+
 [RR34](chapter19/rr34/README.md) derives the minimal cubic count
 $[A+C=0]$ for actual 45 from the carry charts and RR29 minima,
 assuming RR32 generation. Lean checks conditional certificate lemmas.

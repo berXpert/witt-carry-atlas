@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR35](rr35/README.md).** Each zero-slice size at
+actual 45 determines one coordinate orbit. The count of degree-one
+directions whose linear multiples span dimension three distinguishes
+all three profiles. Whether these same identifications respect the
+grid is open. The general arithmetic defect law remains open too.
+
 **Update after [RR34](rr34/README.md).** The carry charts and minimum
 incidences now predict the extra cubic at 64 parents. Opposite slopes
 have the same square, removing the difference that otherwise propagates
