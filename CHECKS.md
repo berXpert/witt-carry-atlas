@@ -10,6 +10,16 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR39
+
+```sh
+bash research/chapter19/rr39/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and pinned Lean. Replays the
+raw identities, frozen prediction, compressed census, independent
+ranks through four, paired elimination through saturation and Lean.
+
 ### Chapter 19 RR38
 
 ```sh

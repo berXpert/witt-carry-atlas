@@ -1,10 +1,12 @@
-# Chapter 19 after RR38 · How much arithmetic information does a measurement contain?
+# Chapter 19 after RR39 · How much arithmetic information does a measurement contain?
 
 **Verdict. The fifteen-unit laboratory has an independently predictive
 dimension formula for a finite family. A general Riemann–Roch law
 for Witt measurements remains open.** The decisive advance came in
 RR21–25, when the right side was computed from local carry data before
 the joint census. RR26–38 explain what this number leaves out.
+[RR39](rr39/README.md) predicts a change of sign in the transition
+and separates lost conditions from new ones.
 
 [Chapter](README.md) · [Roadmap](ROADMAP.md) · [RR38 classification](rr38/README.md) · [Forecast comparison](rr38/assessment.txt)
 
@@ -34,8 +36,8 @@ cannot serve this purpose by itself.
 
 ## The formula and its independent inputs
 
-Write $B=1+t+t^2$ and $D_c(t)=\sum_d\delta_{c,d}t^d$. At the eleven
-tested offsets $24,27,\ldots,54$ the result is
+Write $B=1+t+t^2$ and $D_c(t)=\sum_d\delta_{c,d}t^d$. At the twelve
+tested offsets $24,27,\ldots,57$ the result is
 $$
 \boxed{\displaystyle
 \chi(\mathcal M_{c,d})=H_{X_c}(d)=
@@ -53,7 +55,7 @@ content is the following calculation.
 2. Pull the jets back to the residual carry charts. Reduce powers by
    the sign, trit and Boolean equations. The dimension of the resulting
    degree-bounded span gives $H_{R_c}(d)$. The [RR25 predictor](rr25/predict.py)
-   shows the calculation at the largest cuts.
+   supplies the parent boxes for [RR39](rr39/predict.py).
 3. Compute the cost by restricting grid equations to the same charts
    and reducing modulo their multiples. This uses local linear algebra
    and the arithmetic of the common substitution. It needs no measured
@@ -67,7 +69,8 @@ D_{24}&=1+4t+4t^2+t^3,\\
 D_{27}=D_{30}=D_{33}&=1+5t+9t^2+8t^3+4t^4+t^5,\\
 D_{36}=D_{39}=D_{42}&=D_{33}+(t+t^2)(1+t)B^2,\\
 D_{45}=D_{48}&=D_{42}+(t+t^2)(1+t)B^3,\\
-D_{51}&=D_{48}+t+t^2,\qquad D_{54}=B D_{51}.
+D_{51}&=D_{48}+t+t^2,\qquad D_{54}=B D_{51},\\
+D_{57}&=D_{54}+t(1+t)B(1-t-t^2).
 \end{aligned}
 $$
 
@@ -89,9 +92,16 @@ vanishes at 54. Repeating the previous correction would have given
 | 45 | 921 | 169 | 29 | 1,061 |
 | 51 | 1,276 | 182 | 29 | 1,429 |
 | 54 | 1,483 | 323 | 56 | 1,750 |
+| 57 | 1,711 | 350 | 55 | 2,006 |
+
+At 57 each residual site lifts uniquely. The arithmetic equations
+still change. The [frozen forecast](rr39/forecast.txt) separates
+the three lost and two new cubic conditions. Independent direct
+ranks agree through degree four. The [paired check](rr39/verify.py)
+verifies all 39 rows through degree 38 using regenerated sites.
 
 The [retrospective check](rr38/assessment.py) recomputes the grid
-term and the transition polynomials and checks all 276 published
+term and the transition polynomials and checks the 276 pre-RR39
 degree rows using the archived local residual dimensions. That
 comparison is a consistency check. The predictive evidence comes
 from the earlier frozen forecasts and separate audits. RR21 used
@@ -121,14 +131,11 @@ A proposed defect defined by subtracting the observed global rank
 would fail the independence test. A target-recovery theorem would
 additionally have to decide membership after descent.
 
-**Recommended RR39.** Return to the defect. Derive a rule for the
-next extension from the carry equations, identifying which fibers
-contain the grid direction and how fixed displacements change the
-two local spaces. Freeze the local dimensions and defect series
-for the joint defect at offset 57 before the transformed census.
-Compare every coefficient through saturation, retaining a failed
-prediction if necessary. A successful new test would strengthen
-the evidence. The proof obligation remains a uniform criterion.
+The [RR39 graph criterion](rr39/README.md) gives a uniform step
+when the grid adds a line and the residual adds two graph functions
+with zero product. A family theorem still needs to derive which
+extensions occur and how to compute their costs from the carries.
+[RR40](ROADMAP.md#rr40--proposed-next-test) tests that issue at 60.
 
 ---
 

@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR39](chapter19/rr39/README.md) derives a conditional graph rule.
+At joint 57 the frozen cubic prediction is 1,711 + 350 − 55 = 2,006.
+Independent ranks verify degrees zero through four. Paired ideal
+calculations verify the losses and gains through saturation. Lean
+proves conditional exactness. Uniformity in the cutoff remains open.
+
 [RR38](chapter19/rr38/README.md) gives five module types on the actual
 45 list under simultaneous pointwise and prefix constraints. Lean
 proves the conditional rank invariant. The [assessment](chapter19/ASSESSMENT.md)

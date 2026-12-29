@@ -1,0 +1,41 @@
+grid parent counts by appended sum [(0, 516560652)]
+residual group 32805 equal ((0, 0),) distinct weights 1 parents 72
+residual group 32805 equal ((1, 2),) distinct weights 1 parents 72
+residual group 32805 equal ((2, 1),) distinct weights 1 parents 72
+residual group 32805 opposite ((0, 0),) distinct weights 1 parents 972
+residual group 32814 equal ((0, 0),) distinct weights 1 parents 972
+residual group 32832 equal ((0, 0),) distinct weights 1 parents 42
+residual group 32832 equal ((0, 1),) distinct weights 1 parents 42
+residual group 32832 equal ((0, 2),) distinct weights 1 parents 42
+residual group 32832 opposite ((0, 0),) distinct weights 1 parents 42
+residual group 32832 opposite ((0, 1),) distinct weights 1 parents 42
+residual group 32832 opposite ((0, 2),) distinct weights 1 parents 42
+residual group 32856 equal ((0, 0),) distinct weights 1 parents 18
+residual group 32856 equal ((0, 1),) distinct weights 1 parents 18
+residual group 32856 equal ((0, 2),) distinct weights 1 parents 18
+residual group 32856 opposite ((0, 0),) distinct weights 1 parents 18
+residual group 32856 opposite ((0, 1),) distinct weights 1 parents 18
+residual group 32856 opposite ((0, 2),) distinct weights 1 parents 18
+RR25 all labeled multiplicities matched
+cut 57
+trials 43391094768 sites 1549684476 fiber loss 41841410292
+fiber size and frequency [(4, 1549681956), (3188646, 1944), (28697814, 216), (57395628, 324), (172186884, 36)]
+joint conflicts 0
+grid 1549681956 residual 2520
+d H_G H_R H_X defect
+0 1 1 1 1
+1 21 21 32 10
+2 229 115 315 29
+3 1711 350 2006 55
+4 9787 740 10446 81
+cut 54
+trials 14463698256 sites 516563172 fiber loss 13947135084
+fiber size and frequency [(4, 516560652), (1062882, 1944), (9565938, 216), (19131876, 324), (57395628, 36)]
+joint conflicts 0
+grid 516560652 residual 2520
+d H_G H_R H_X defect
+0 1 1 1 1
+1 20 19 30 9
+2 208 104 284 28
+3 1483 323 1750 56
+4 8096 704 8716 84

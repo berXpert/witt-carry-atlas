@@ -77,8 +77,9 @@ normalization to a grid symmetry respecting paired jet cutoffs.
 orbits and 108 support orbits under pointwise grid symmetry.
 [RR38](chapter19/rr38/README.md) from `95d4c592` finds five module
 orbits with both constraints. The [assessment](chapter19/ASSESSMENT.md)
-reviews eleven joint cutoffs. [RR39](chapter19/ROADMAP.md#rr39--proposed-next-test)
-returns to the arithmetic defect and proposes a joint test at 57.
+reviews twelve joint cutoffs. [RR39](chapter19/rr39/README.md) from
+`8dbe651e` matches the frozen offset 57 prediction through degree 38.
+[RR40](chapter19/ROADMAP.md#rr40--proposed-next-test) proposes offset 60.
 
 ## Chapter 18
 

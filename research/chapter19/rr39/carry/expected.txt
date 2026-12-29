@@ -1,0 +1,5 @@
+Raw RR25 hypotheses and offset 57 identities passed for 56 words
+Cut 57
+Sites [('equal', 216), ('grid', 1549681956), ('opposite', 972), ('special', 972), ('zero', 360)]
+Fiber size and frequency [(4, 1549681956), (3188646, 1944), (28697814, 216), (57395628, 324), (172186884, 36)]
+Trials 43391094768 sites 1549684476 fiber loss 41841410292
