@@ -21,6 +21,9 @@ coefficients restore both depth and leading trit in word coordinates.
 [RR6](research/chapter19/rr6/README.md) recovers the head on all 56
 silent histories after any common parameter change. Only the 12 heads
 at depth 32805 change sign under reversal.
+[RR7](research/chapter19/rr7/README.md) finds that A alone recovers
+depth through offset 225. Eight pairs remain indistinguishable even
+from the full A series up to substitution and have opposite leading trits.
 
 
 

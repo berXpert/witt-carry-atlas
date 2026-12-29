@@ -9,6 +9,7 @@ Each study keeps its notes, scripts and data together so its original commands s
 [RR4](research/chapter19/rr4/README.md) checks all 8,192 thirteen-unit words and shows how degree limits change the cost of recognizing silence.
 [RR5](research/chapter19/rr5/README.md) recovers the missing trit and verifies the fifteen-unit depth collisions on all 32,768 integer parents.
 [RR6](research/chapter19/rr6/README.md) gives sharp joint and B-only readings on the 56 silent histories and eleven explicit planes for the cubic test.
+[RR7](research/chapter19/rr7/README.md) gives the exact A-only depth cutoff and explains why one sign from B can remain essential at every precision.
 
 
 

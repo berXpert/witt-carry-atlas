@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR7 · What A alone can recover](rr7/README.md)** finds a sharp depth
+cut at offset 225. With the sign from B, offset 503 recovers the head.
+Eight pairs lose that sign even after matching the infinite series.
+
 **[RR6 · Intrinsic recovery](rr6/README.md)** resolves all 56 fifteen-unit
 silent histories through offsets (27, 27), or with B alone through 57.
 Eleven planes explain the cubic criterion on readable depth functions.

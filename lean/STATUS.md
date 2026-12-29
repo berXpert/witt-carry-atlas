@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR7](../research/chapter19/rr7/formal/README.md)** verifies the
+ternary motion identities, normalized trit formula, pivot comparisons
+and an infinite lifting theorem under a triangular hypothesis. The
+arithmetic data and series substitution law remain external.
+
 **[RR6](../research/chapter19/rr6/formal/README.md)** verifies cubic
 vanishing on a ternary plane, both supplied plane kernels, projection
 under class mergers and quadratic interpolation. Plane enumeration,

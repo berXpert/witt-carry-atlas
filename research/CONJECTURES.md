@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR7.1 · 🟢 [Sharp A cuts](chapter19/rr7/orbits/README.md) on 56 silent histories are +225 for depth and +503 for the head given s. The [independent calculation](chapter19/rr7/review/README.md) gives seven successive cancellations.
+- C19.RR7.2 · 🔴 [Eight opposite-trit pairs](chapter19/rr7/review/README.md#eight-formal-collisions) refute head recovery from the entire A series in an unknown parameter, even under tangent substitutions.
+- C19.RR7.3 · 🟢 [Sign-free linear costs](chapter19/rr7/linear.md) at the RR6 joint cut are three adaptive and five fixed for the observed head.
+- C19.RR7.4 · ✅ [Lean](chapter19/rr7/formal/README.md) proves finite motion identities, the trit split and infinite lifting under the stated triangular law. Arithmetic identification remains external.
+
 - C19.RR6.1 · 🟢 [Joint decoder](chapter19/rr6/decoder/README.md) recovers all 56 silent heads through offsets (27, 27) under every common invertible substitution. Reversal changes just the 12 odd coefficients.
 - C19.RR6.2 · 🟣 [Independent review](chapter19/rr6/review/README.md) checks those heads, gives B-only recovery through offset 57 and exhibits collisions through (162, 26) and (26, 56) in each mixed fiber.
 - C19.RR6.3 · 🟢 [Query costs](chapter19/rr6/README.md#what-a-measurement-costs) with signs supplied at the common cut are three fixed or two adaptive linear measurements on the silent set.

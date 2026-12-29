@@ -1,5 +1,37 @@
 # Chapter 19 roadmap
 
+## RR7 · Closed
+
+[A-only recovery](rr7/README.md) from `e02749d1` · [Forecast](rr7/forecast.md)
+`5b6d291` · [Orbits](rr7/orbits/README.md) `053d319a` · [Review](rr7/review/README.md)
+`3b18722d` · [Linear costs](rr7/linear.md) `074717f` ·
+[Lean](rr7/formal/README.md) `6cdf4996` · [Replay](../../CHECKS.md#chapter-19-rr7)
+
+Depth is readable from A through offset 225 on all 56 silent histories.
+The head needs offset 503 with the B sign. Eight pairs prove that no
+A precision universally replaces this sign. At the RR6 joint cut,
+without signs, the observed head needs three adaptive or five fixed
+linear measurements.
+
+## RR8 · Proposed next test
+
+What polynomial degrees does intrinsic recovery require? Start from
+freshly fetched integrated main. Freeze the forecast and rank budget
+before constructing the full joint image.
+
+1. Use the same 56 histories through A degree 6588 and B degree 10962.
+   Generate all effective common substitutions, including both
+   orientations. Deduplicate observations and retain multiplicities
+   and the observed head. Compare the image with the 54-substitution
+   witness set in RR6.
+2. For each depth indicator and the observed leading coefficient, test
+   minimum degree with and without supplied signs. Give explicit
+   polynomials and matching lower certificates on the reachable image.
+   Keep polynomial degree distinct from linear query count.
+3. Compare the supported dual on these targets with contained plane
+   sums. Select a small certificate for Lean, recording the image
+   calculation as an external input.
+
 ## RR6 · Closed
 
 [Intrinsic recovery](rr6/README.md) from `7c548494` · [Forecast](rr6/forecast.md)
@@ -14,7 +46,7 @@ sign under reversal. With signs supplied, adaptation saves one linear
 measurement at the joint cut. The plane trees explain the return of
 the cubic criterion on readable depth functions at all seven prefixes.
 
-## RR7 · Proposed next test
+## RR7 · Original assignment
 
 Can a longer A jet replace B? Start from freshly fetched integrated
 main. Freeze the forecast and a computation budget before extending

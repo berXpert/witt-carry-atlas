@@ -10,6 +10,18 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR7
+
+Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.
+The [replay](research/chapter19/rr7/replay.sh) regenerates parent jets
+on the 56 silent RR5 rows, checks the two A calculations and the B
+comparison, verifies precision witnesses and linear costs, then checks
+the standalone Lean module. The reference heads come from RR5.
+
+~~~sh
+bash research/chapter19/rr7/replay.sh
+~~~
+
 ### Chapter 19 RR6
 
 Use Python 3.10+, C++17, GMP, pkg-config and the pinned Lean toolchain.
