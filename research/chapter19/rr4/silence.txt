@@ -1,0 +1,25 @@
+size 1 separating 0
+size 2 separating 0
+size 3 separating 0
+size 4 separating 9
+slots 1 2 3 8 degree 7
+slots 1 2 4 7 degree 7
+slots 1 2 5 8 degree 6
+slots 1 3 6 8 degree 8
+slots 1 5 6 8 degree 7
+slots 1 6 7 8 degree 6
+slots 2 7 8 9 degree 5
+slots 3 5 6 8 degree 7
+slots 7 8 9 10 degree 5
+quartic slots 1 7 8 9 10
+omit 1 cubic False
+omit 2 cubic False
+omit 3 cubic False
+omit 4 cubic False
+omit 5 cubic False
+omit 6 cubic False
+omit 7 cubic False
+omit 8 cubic False
+omit 9 cubic False
+omit 10 cubic False
+omit 11 cubic True
