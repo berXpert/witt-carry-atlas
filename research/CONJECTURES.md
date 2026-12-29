@@ -16,6 +16,15 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR23](chapter19/rr23/README.md) proves invariance through
+  offset 35 and identifies the new shared direction at 36.
+- 🟣 [Independent regeneration](chapter19/rr23/review/README.md)
+  confirms the extension shapes and ranks through degree four.
+  [Residual verification](chapter19/rr23/verify.py) checks every
+  predicted quotient basis through stabilization.
+- ✅ [Lean](chapter19/rr23/formal/README.md) proves the conditional
+  additive quotient decomposition.
+
 - 🟢 [RR22](chapter19/rr22/README.md) proves the offset-30 grid
   extension preserves the compatibility quotient on the RR5 family.
 - 🟣 [Independent audit](chapter19/rr22/review/README.md) verifies all

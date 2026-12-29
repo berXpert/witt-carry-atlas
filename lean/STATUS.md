@@ -1,5 +1,10 @@
 # Verification status
 
+**[RR23](../research/chapter19/rr23/formal/README.md)** proves the
+additive compatibility quotient splitting under block hypotheses.
+The carry charts, representative bases and numerical dimensions
+remain external.
+
 **[RR22](../research/chapter19/rr22/formal/README.md)** proves the
 conditional additive quotient equivalence for a grid extension.
 The raw carry hypotheses and dimension calculation remain external.

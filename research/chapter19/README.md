@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR23 · Where defect invariance breaks](rr23/README.md)** proves
+the defect stays fixed through offset 35. Two residual charts gain
+a trit at 36. Only the chart sharing the grid direction contributes
+to the new compatibility cost.
+
 **[RR22 · Compatibility under a grid extension](rr22/README.md)**
 extends offset 27 to 30. The cubic dimension grows from 327 to 402
 while the gluing cost remains eight. The independent census covers

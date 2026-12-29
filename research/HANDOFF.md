@@ -377,8 +377,10 @@ predicted the compatibility costs 1, 4, 4, 1 and then zero at cut 24.
 All 8,780 sites passed the dimension audit. [RR22](chapter19/rr22/README.md)
 from `fee8567e` proves defect invariance at offset 30 and confirms
 the predicted ranks through degree six on the 78,864-site model.
-[RR23](chapter19/ROADMAP.md#rr23--proposed-next-test) asks how far
-the grid extension argument applies.
+[RR23](chapter19/rr23/README.md) from `7cf8c712` proves invariance
+through 35. At 36 the opposite-sign depth-32805 chart doubles the
+cubic cost from eight to sixteen. [RR24](chapter19/ROADMAP.md#rr24--proposed-next-test)
+asks for a transition law across the next three active cuts.
 
 ## Chapter 18
 

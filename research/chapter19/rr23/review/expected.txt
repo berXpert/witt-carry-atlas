@@ -1,0 +1,56 @@
+cut 36
+trials 19840464 sites 708864 fiber loss 19131600
+fiber size and frequency [(4, 708588), (13122, 216), (118098, 24), (236196, 24), (472392, 12)]
+joint conflicts 0
+grid 708588 residual 276
+d H_G H_R H_X defect
+0 1 1 1 1
+1 14 13 21 6
+2 103 51 141 13
+3 521 115 620 16
+4 2017 184 2187 14
+uniform sibling multiplicities 236328
+grid normalized lifts [(((0, 0), (0, 1), (0, 2)), 236196)]
+grid lifts [(((0, 0), (1, 2), (2, 1)), 78732), (((0, 1), (1, 0), (2, 2)), 78732), (((0, 2), (1, 1), (2, 0)), 78732)]
+residual group 32805 equal ((0, 0),) 24
+residual group 32805 opposite ((0, 0), (1, 2), (2, 1)) 36
+residual group 32814 equal ((0, 0), (0, 1), (0, 2)) 36
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+residual normalized lifts [(((0, 0),), 60), (((0, 0), (0, 1), (0, 2)), 36), (((0, 0), (1, 1), (2, 2)), 36)]
+residual lifts [(((0, 0),), 60), (((0, 0), (0, 1), (0, 2)), 36), (((0, 0), (1, 2), (2, 1)), 36)]
+cut 33
+trials 6613488 sites 236328 fiber loss 6377160
+fiber size and frequency [(4, 236196), (13122, 72), (39366, 24), (78732, 24), (157464, 12)]
+joint conflicts 0
+grid 236196 residual 132
+d H_G H_R H_X defect
+0 1 1 1 1
+1 13 11 19 5
+2 89 39 119 9
+3 419 79 490 8
+4 1509 112 1617 4
+uniform sibling multiplicities 78864
+grid lifts [(((0, 0), (1, 2), (2, 1)), 78732)]
+residual group 32805 equal ((0, 0),) 24
+residual group 32805 opposite ((0, 0),) 36
+residual group 32814 equal ((0, 0),) 36
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+residual lifts [(((0, 0),), 132)]
+cut 30
+uniform sibling multiplicities 26376
+grid lifts [(((0, 0), (1, 2), (2, 1)), 26244)]
+residual group 32805 equal ((0, 0),) 24
+residual group 32805 opposite ((0, 0),) 36
+residual group 32814 equal ((0, 0),) 36
+residual group 32832 equal ((0, 0),) 12
+residual group 32832 opposite ((0, 0),) 12
+residual group 32856 equal ((0, 0),) 6
+residual group 32856 opposite ((0, 0),) 6
+residual lifts [(((0, 0),), 132)]
+RR8 all labeled multiplicities matched
