@@ -1,0 +1,6 @@
+prefix pairs 120 latest split 4
+anchor 3 separated 120
+anchor 6 separated 120
+anchor 9 separated 120
+anchor 12 separated 120
+toy sets 1023 max shifts 60 full set 6

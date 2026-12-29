@@ -332,6 +332,16 @@ Use the [shared notation](chapter18/synthesis/README.md) and
 main, contact and duality threads. The comparison uses the D7
 state descriptions and K11 transport as arithmetic inputs.
 
+Cycle 46 began at S1 merge `f8682965edac8ab642cac62745936e7a855e812f`.
+[Astra Researcher](chapter18/mid46/README.md) `e38be95` improved
+simultaneous realization. [Astra Lean](chapter18/formal46/README.md)
+`b8b221f` proved probe equivalence. [Vela](chapter18/contact46/README.md)
+`bb7a60c` classified the next ties and bounded return growth.
+[Paper II](chapter18/synthetic2/README.md#48-a-lower-bound-even-with-every-probe)
+`a41bbd6` established the width obstruction.
+[Visibility](chapter18/cost46/README.md) `3c410da` resolved depth one.
+Resume at [cycle 47](chapter18/ROADMAP.md#resume-here--cycle-47).
+
 Cycle 45 began at `0367447fe00c8e105fc1801ef653cbce8228963c`.
 [Astra Researcher](chapter18/mid45/README.md) `3e4b57e` proved
 the polylogarithmic overhead. [Astra Lean](chapter18/formal45/README.md)
@@ -340,7 +350,7 @@ the polylogarithmic overhead. [Astra Lean](chapter18/formal45/README.md)
 [Paper II](chapter18/synthetic2/README.md#46-one-input-identifies-the-reading)
 `ea94a57` proved the one-input converse. [Visibility](chapter18/cost45/README.md)
 `b92f3dc` completed both screens and the first direct restart.
-Resume at [cycle 46](chapter18/ROADMAP.md#resume-here--cycle-46).
+See [cycle 46](chapter18/ROADMAP.md#cycle-46--results).
 
 Cycle 44 began at `aa4beaabe64cc055009aa1544bc5db7357042913`.
 [Astra Researcher](chapter18/mid44/README.md) `54128df` proved
