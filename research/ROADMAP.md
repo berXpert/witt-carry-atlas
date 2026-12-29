@@ -41,8 +41,11 @@ counts all 26,376 site frequencies. There are five classes, 48 unused
 sites and no mandatory ones. The [assessment](chapter19/ASSESSMENT.md)
 led to [RR21](chapter19/rr21/README.md) from `04b68cb1`. Carry charts
 predicted the compatibility costs 1, 4, 4, 1 and then zero at cut 24.
-All 8,780 sites passed the dimension audit. [RR22](chapter19/ROADMAP.md#rr22--proposed-next-test)
-asks whether the rule predicts the next longer jet.
+All 8,780 sites passed the dimension audit. [RR22](chapter19/rr22/README.md)
+from `fee8567e` proves defect invariance at offset 30 and confirms
+the predicted ranks through degree six on the 78,864-site model.
+[RR23](chapter19/ROADMAP.md#rr23--proposed-next-test) asks how far
+the grid extension argument applies.
 
 ## Chapter 18
 

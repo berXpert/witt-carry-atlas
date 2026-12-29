@@ -311,3 +311,4 @@ import WittCarryAtlas.RR18
 import WittCarryAtlas.RR19
 import WittCarryAtlas.RR20
 import WittCarryAtlas.RR21
+import WittCarryAtlas.RR22

@@ -1,5 +1,10 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR22 · Compatibility under a grid extension](rr22/README.md)**
+extends offset 27 to 30. The cubic dimension grows from 327 to 402
+while the gluing cost remains eight. The independent census covers
+2,204,496 trials and 78,864 distinct observations.
+
 **[RR21 · The two-cut defect law](rr21/README.md)** computes the
 compatibility cost from Witt carry charts. At offset 24 the predicted
 cubic dimension is 193 + 30 − 1 = 222. The independent audit confirms

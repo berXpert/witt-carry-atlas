@@ -42,6 +42,8 @@ identifies the remaining arithmetic prediction problem.
 [RR21](research/chapter19/rr21/README.md) derives the compatibility
 defect from raw carry charts and predicts the shorter jet dimensions
 before testing all 8,780 projected observations.
+[RR22](research/chapter19/rr22/README.md) extends the jets to offset
+30. The grid triples while the compatibility defect stays fixed.
 
 
 

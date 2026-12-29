@@ -1,5 +1,30 @@
 # Chapter 19 roadmap
 
+## RR22 · Closed
+
+[Compatibility under a grid extension](rr22/README.md) from `fee8567e` ·
+[Protocol](rr22/plan.md) `76a5652` · [Forecast](rr22/forecast.txt)
+`6647092` · [Carry charts](rr22/carry/README.md) `c4c8d57` ·
+[Independent audit](rr22/review/README.md) `a8dbe50` ·
+[Direct sum](rr22/compare.py) `25b9c81` · [Lean](rr22/formal/README.md)
+`75b6102` · [Replay](../../CHECKS.md#chapter-19-rr22)
+
+At offset 30 each grid site extends three ways, each residual site
+only by zero. The defect remains 1, 5, 9, 8, 4, 1 and then zero.
+All predicted ranks through six agree with the independent audit.
+
+## RR23 · Proposed next test
+
+How far does the zero-section argument extend beyond offset 30?
+
+1. Check raw support and parameter pivots at 33 and the next multiple
+   of nine, 36. Identify any new residual motion or grid relation.
+2. Freeze a budget and predictions before constructing longer images.
+   Distinguish a free grid coordinate from a redundant reading.
+3. Audit the extension counts and dimensions independently. Derive
+   the first change in the defect if the hypotheses fail, or prove
+   the range of continued invariance if they persist.
+
 ## RR21 · Closed
 
 [Two-cut prediction](rr21/README.md) from `04b68cb1` ·
@@ -13,7 +38,7 @@ At offset 24 the defect drops to 1, 4, 4, 1 and then zero. The
 8,780-site audit confirms every prediction through degree six.
 Four observations lose both depth and leading-trit recovery.
 
-## RR22 · Proposed next test
+## RR22 · Original assignment
 
 Does the carry calculation extend beyond the RR8 observation window?
 

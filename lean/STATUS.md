@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR22](../research/chapter19/rr22/formal/README.md)** proves the
+conditional additive quotient equivalence for a grid extension.
+The raw carry hypotheses and dimension calculation remain external.
+
 **[RR21](../research/chapter19/rr21/formal/README.md)** proves exactness
 of the abstract ternary quotient sequence. The interpretation by
 homogeneous ideals and the arithmetic predictions remain external.

@@ -16,6 +16,13 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- 🟢 [RR22](chapter19/rr22/README.md) proves the offset-30 grid
+  extension preserves the compatibility quotient on the RR5 family.
+- 🟣 [Independent audit](chapter19/rr22/review/README.md) verifies all
+  lifts, multiplicities and degree predictions through six.
+- ✅ [Lean](chapter19/rr22/formal/README.md) verifies inverse quotient
+  maps preserving subtraction under grid restriction and lift hypotheses.
+
 - 🟢 [RR21](chapter19/rr21/README.md) derives both compatibility
   polynomials on the 56 silent histories by symbolic carry charts.
   A general formula for other carry strata is open.
