@@ -1,5 +1,10 @@
 # Verification status
 
+[RR37](../research/chapter19/rr37/formal/README.md) proves a
+pointwise grid criterion, transport from relation generators and
+invariance of image counts on grid evaluation fibers. The matrices
+and classification remain external.
+
 [RR36](../research/chapter19/rr36/formal/README.md) combines grid
 vanishing in both directions and graded module transport under
 compatible changes. The concrete lifts and orbit counts are external.

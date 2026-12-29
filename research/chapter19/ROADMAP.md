@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR37 · Closed
+
+[Pointwise grid symmetry](rr37/README.md) from `5f527267` ·
+[Plan](rr37/plan.md) `6b75fe4` ·
+[Site classification](rr37/bounds/README.md) `ed571d6` ·
+[Slope audit](rr37/review/README.md) `62be055` ·
+[Presentation transport](rr37/check.py) `354dfc6` ·
+[Lean](rr37/formal/README.md) `a10ef42` · [Replay](../../CHECKS.md#chapter-19-rr37)
+
+Under changes fixing every grid site and Z the 972 actual minima
+give three module orbits and 108 selected-support orbits. All
+module certificates fix the subspace where both offset −27 jets vanish.
+
+## RR38 · Proposed next test
+
+Require pointwise grid fixation and preservation of each paired jet
+cutoff simultaneously. Determine which RR37 module equivalences
+can be realized with no later coordinate entering an earlier pair.
+Check marked multiplication maps for obstructions and seek explicit
+intertwiners even when no selected-site map exists.
+
 ## RR36 · Closed
 
 [Grid-preserving orbits](rr36/README.md) from `a8d81707` ·
@@ -12,14 +33,6 @@
 Only 81 of the original maps preserve the grid as written. All 972
 admit extensions fixing Z, preserving the homogeneous grid ideal and
 respecting the paired jet cutoffs. There are still three orbits.
-
-## RR37 · Proposed next test
-
-Classify the same modules under invertible changes fixing Z and
-each grid site individually. Such changes must act identically
-modulo the grid linear equations. Test which normalizations can
-meet this condition and check for alternative module equivalences
-before concluding that any orbit splits.
 
 ## RR35 · Closed
 

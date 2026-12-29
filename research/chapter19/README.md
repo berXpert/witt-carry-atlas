@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR37](rr37/README.md) fixes each grid site individually. The
+selected supports split into 108 orbits while their modules retain
+the same three types.
+
 [RR36](rr36/README.md) constructs grid symmetries preserving the
 three orbits and respecting every paired jet cutoff through 45.
 

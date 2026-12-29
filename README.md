@@ -95,6 +95,8 @@ two slopes on the optional opposite sites.
 classes to three orbits under invertible linear changes fixing Z.
 [RR36](research/chapter19/rr36/README.md) shows that all three orbits
 remain intact under changes preserving the homogeneous grid ideal.
+[RR37](research/chapter19/rr37/README.md) finds three module orbits
+and 108 support orbits when every grid observation is fixed.
 
 
 
