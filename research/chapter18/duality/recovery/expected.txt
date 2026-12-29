@@ -1,0 +1,34 @@
+raw and projected witnesses on all four suffixes
+D11 slots, terms 113 113
+  d 1 [0, 1353, 9032, 35543, 89852, 142478, 142827, 81961, 20730]
+  d 2 [0, 0, 5898, 13347, 60384, 100920, 146869, 120515, 62175, 13668]
+  d 3 [0, 0, 0, 4837, 17278, 40218, 87150, 128842, 122267, 82576, 34700, 5908]
+  size 1024 all nonzero differences present
+global slots, terms 70 147
+  d 1 [0, 3391, 19996, 67190, 134096, 161151, 107250, 30702]
+  d 2 [0, 0, 13374, 26876, 100522, 134105, 147896, 80364, 20639]
+  d 3 [0, 0, 0, 10581, 32558, 66166, 119604, 139143, 101914, 44231, 9579]
+  size 1024 all nonzero differences present
+marker misroutes 488 (0, 660)
+trigger2 slots, terms 69 124
+  size 512 all nonzero differences present
+trigger1 slots, terms 66 118
+  size 512 all nonzero differences present
+suffix slots, terms 58 92
+  size 256 all nonzero differences present
+  size 256 all nonzero differences present
+  size 256 all nonzero differences present
+  size 256 all nonzero differences present
+../review12/forms7.txt slots, terms 70 161 [1, 2, 3]
+../review13/seven.txt slots, terms 65 176 [1, 2, 3]
+pure 9 1024 0 6512 [620, 650, 662, 674]
+pure 8 345 679 2207 []
+pure 8 345 679 2194 []
+pure 8 343 681 2203 []
+pure 8 344 680 2182 [674]
+pure 7 115 457 729 [596]
+pure 6 38 235 244 []
+invariant both signs [(6, 662), (7, 1386)] slots 16
+feedback9 verified 65536 slots 40 max terms 17
+pure10 verified 21504 slots 123 max terms 10
+signed10 verified 43008 slots 24 max terms 14

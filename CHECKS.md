@@ -10,6 +10,20 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 18
 
+### Fixed and adaptive orbit recovery
+
+[Recovery](research/chapter18/duality/recovery/README.md#replay)
+uses Python with NumPy, C++17, GMP and pkg-config. From the root run
+
+~~~sh
+bash research/chapter18/duality/recovery/replay.sh
+~~~
+
+The replay rebuilds the 1,024 labeled D11 states, checks fixed distances
+and input witnesses, exhausts the single-coordinate obstruction and
+tests the adaptive schedules. Pass an absolute path to completed D6 rows
+to reuse the arithmetic generation.
+
 ### Synthesis S2
 
 [Independent checks](research/chapter18/synthesis/s2/README.md#reproduction)
