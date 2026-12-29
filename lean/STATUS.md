@@ -1,5 +1,9 @@
 # Verification status
 
+[RR38](../research/chapter19/rr38/formal/README.md) proves a filtered
+pointwise criterion and invariance of simultaneous multiplication
+rank counts. Concrete counts and the five orbits remain external.
+
 [RR37](../research/chapter19/rr37/formal/README.md) proves a
 pointwise grid criterion, transport from relation generators and
 invariance of image counts on grid evaluation fibers. The matrices

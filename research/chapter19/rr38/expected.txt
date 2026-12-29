@@ -1,0 +1,5 @@
+64 sign 0 X T Y hits 1 1 6 2 count 324
+66 sign 1 X T Y hits 1 1 6 0 count 162
+66 sign 2 X T Y hits 1 1 6 1 count 162
+70 sign 1 X T Y hits 1 1 6 0 count 162
+70 sign 2 X T Y hits 1 1 6 1 count 162

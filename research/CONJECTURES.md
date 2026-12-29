@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+[RR38](chapter19/rr38/README.md) gives five module types on the actual
+45 list under simultaneous pointwise and prefix constraints. Lean
+proves the conditional rank invariant. The [assessment](chapter19/ASSESSMENT.md)
+documents the verified range of the defect formula and the open family law.
+
 [RR37](chapter19/rr37/README.md) gives three graded module orbits
 and 108 selected-support orbits under pointwise grid symmetry
 at actual 45. The calculation uses RR29 selection and the RR33

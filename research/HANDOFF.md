@@ -408,8 +408,10 @@ coordinate orbits at actual 45, distinguished in degree two.
 normalization to a grid symmetry respecting paired jet cutoffs.
 [RR37](chapter19/rr37/README.md) from `5f527267` finds three module
 orbits and 108 support orbits under pointwise grid symmetry.
-[RR38](chapter19/ROADMAP.md#rr38--proposed-next-test) asks whether
-the module classification survives simultaneous cutoff preservation.
+[RR38](chapter19/rr38/README.md) from `95d4c592` finds five module
+orbits with both constraints. The [assessment](chapter19/ASSESSMENT.md)
+reviews eleven joint cutoffs. [RR39](chapter19/ROADMAP.md#rr39--proposed-next-test)
+returns to the arithmetic defect and proposes a joint test at 57.
 
 ## Chapter 18
 

@@ -1,0 +1,5 @@
+64 sign 0 rep 22 minima 324 tables 54 relations 82620
+66 sign 1 rep 19 minima 162 tables 54 relations 41148
+66 sign 2 rep 25 minima 162 tables 54 relations 41148
+70 sign 1 rep 1 minima 162 tables 162 relations 41148
+70 sign 2 rep 4 minima 162 tables 162 relations 41148

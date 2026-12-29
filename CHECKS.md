@@ -10,6 +10,23 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR38
+
+```sh
+bash research/chapter19/rr38/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and pinned Lean. Regenerates
+cuts and RR33 presentations. Checks five representatives, two
+obstructions, Lean and the forecast comparison. To repeat the
+underlying forecasts and audits for the chapter assessment, run
+
+```sh
+for cycle in 21 22 23 24 25; do
+  bash "research/chapter19/rr$cycle/replay.sh" || break
+done
+```
+
 ### Chapter 19 RR37
 
 ```sh

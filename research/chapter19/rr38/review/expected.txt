@@ -1,0 +1,4 @@
+66 signed slope 1 marked rank 2 minima 162
+66 signed slope 2 marked rank 3 minima 162
+70 signed slope 1 marked rank 2 minima 162
+70 signed slope 2 marked rank 3 minima 162
