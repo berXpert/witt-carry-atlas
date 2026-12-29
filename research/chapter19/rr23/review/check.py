@@ -73,9 +73,23 @@ def project(states, m):
         bit = 1 << (3*p[m-1]+p[2*m-1])
         assert not masks.get(q,0) & bit
         masks[q] = masks.get(q,0) | bit
+    for p,n in states.items():
+        q = p[:m-1]+p[m:2*m-1]+p[-2:]
+        assert n*bin(masks[q]).count("1")==parents[q]
+    print('uniform sibling multiplicities',len(parents))
     for grid in (True, False):
         shapes = Counter(mask for q, mask in masks.items() if (q[-2]==3)==grid)
         decode = lambda mask: tuple(divmod(i,3) for i in range(9) if mask >> i & 1)
+        if not grid:
+            grouped = Counter()
+            for q,mask in masks.items():
+                h = q[-2]+32805
+                if h==32808:
+                    continue
+                branch = 'equal' if q[0]==q[m-1] else 'opposite'
+                grouped[h,branch,decode(mask)] += 1
+            for (h,branch,shape),n in sorted(grouped.items()):
+                print('residual group',h,branch,shape,n)
         if m==18:
             normalized = Counter()
             for q,mask in masks.items():
@@ -117,6 +131,9 @@ def evaluate(states, m):
     print('joint conflicts 0')
     R = sorted(p[:-2] for p in states if p[-2]!=3)
     print('grid',len(states)-len(R),'residual',len(R))
+    if len(sys.argv)==3:
+        path = Path(sys.argv[2])/f'{3*(m-6)}.txt'
+        path.write_text(''.join(''.join(map(str,p))+'\n' for p in R))
 
     # Recover the grid as an affine embedding of a product. At fixed m,
     # two binary parameters, followed by m-7 ternary parameters.
