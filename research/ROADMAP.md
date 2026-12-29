@@ -31,8 +31,10 @@ near-linear sparse coverage and the signed tangent cutoff.
 [Cycle 45](chapter18/ROADMAP.md#cycle-45--results) gives one-probe recovery and
 a polylogarithmic realization overhead. [Cycle 46](chapter18/ROADMAP.md#cycle-46--results)
 bounds worst-case probe width, classifies next ties and resolves
-depth one. [Cycle 47](chapter18/ROADMAP.md#resume-here--cycle-47)
-targets intermediate lengths, intrinsic sign recovery and later restarts.
+depth one. [Cycle 47](chapter18/ROADMAP.md#cycle-47--results)
+proves the split-loop width law, recovers the next sign with one
+paired head and advances the row-21 test. [Cycle 48](chapter18/ROADMAP.md#resume-here--cycle-48)
+targets two-probe sufficiency, fixed-prefix contact and the next cross term.
 
 [Cycle 35](chapter18/ROADMAP.md#cycle-35--results) separates
 realizability and concentration and finds an interior-zero order

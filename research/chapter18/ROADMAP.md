@@ -11,8 +11,8 @@ S1 integrates Cycle 45, K11 and D11. The comparison derives the
 strict contact future, and gives the exact sizes of their fibers
 in the 1,024-state prediction problem. Use the [comparison record](synthesis/series.md#standard-record-for-a-comparison)
 for new results. The three research tracks continue at
-[47](#resume-here--cycle-47), [K12](contact-class/ROADMAP.md#next-independent-cycle-k12)
-and [D13](duality/ROADMAP.md#d13-candidates).
+[48](#resume-here--cycle-48), [K14](contact-class/ROADMAP.md#next-independent-cycle-k14)
+and [D14](duality/ROADMAP.md#d14-candidates).
 
 [Definitions and examples](README.md) · [Cycle 1 assignments](assignments.md) · [Claim register](../CONJECTURES.md)
 
@@ -87,7 +87,51 @@ Proceed to a global bound only with an argument covering all entrances
 and returns. Otherwise publish the restricted result and identify the
 missing class. A bounded list of scales cannot settle a fixed ray.
 
-## Resume here · Cycle 47
+## Resume here · Cycle 48
+
+Start from fetched and integrated main. Freeze predictions before
+scans. Preserve the [S1 conventions](synthesis/README.md) in the
+[manuscript series](papers/README.md). Keep arithmetic availability
+separate from the freedom to choose a formal input.
+
+1. **Paper II.** Can two probes always attain the action width?
+   Test the zero and slot-one X probes first. Classify collisions
+   outside the moving-bridge family to bound the full liminf.
+   At length twenty, test whether a terminal-dependent probe
+   still needs nine slots.
+2. **Astra Researcher.** Seek a construction of dense split levels
+   with bounded translation cost, or a general obstruction using
+   correlations of actual prefixes. Compare effective path counts
+   with the number of realized controls.
+3. **Vela.** Bound the precision needed at fixed initial zero count
+   for the 28 classes, and test whether a single fixed pair can
+   agree to all orders. Compare the paired head with the data
+   needed after a second continuation.
+4. **Visibility.** Continue the [row-21 list](cost47/remaining.txt)
+   from its individual cuts. At positive states include the cross
+   terms at j=3645, check subsequent errors on the same lattice
+   and audit the second joint cancellation independently.
+5. **Astra Lean.** In Loop47 verify the first difference at slot
+   2n for powers of three, then the split-loop valuation law
+   for a general positive difference of positions.
+
+## Cycle 47 · Results
+
+Base `02c0e2987b8cc39ab805d637f542d2e7919d08d1`, the integrated S1 [manuscripts](papers/README.md).
+[Paper II §§50–51](synthetic2/README.md#50-exact-width-for-a-moving-bridge)
+computes the exact moving-bridge quotient and exhibits a one-slot
+penalty for one probe at length twenty. [Loop47](formal47/README.md)
+proves the signed low-action collision in §48. [Realization](mid47/README.md)
+bounds the necessary number of pairs and the cost of translated
+levels. [Contact](contact47/README.md) separates higher precision
+from an additional intrinsic coefficient. [Visibility](cost47/README.md)
+resolves 624 of 896 unprefixed histories and extends the positive
+test to j=3644. The full liminf, linear construction and 59-unit
+upper bound remain open.
+See [C18.267–274](../CONJECTURES.md#chapter-18) and
+[replay](../../CHECKS.md#cycle-47).
+
+### Cycle 47 assignments
 
 Fetch the integrated base and freeze predictions before scans.
 Use the [S1 comparison record](synthesis/series.md#standard-record-for-a-comparison)

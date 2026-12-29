@@ -1,0 +1,31 @@
+prefix pairs 120 latest split 4
+anchor 3 separated 120
+anchor 6 separated 120
+anchor 9 separated 120
+anchor 12 separated 120
+toy sets 1023 max shifts 60 full set 6
+anchor 3 digits 3 degrees 6 7 8
+anchor 6 digits 6 degrees 9 10 11
+anchor 9 digits 9 degrees 12 13 14
+anchor 12 digits 9 3 degrees 15 16 17
+anchor 15 digits 9 6 degrees 18 19 20
+anchor 18 digits 18 degrees 21 22 23
+anchor 21 digits 18 3 degrees 24 25 26
+anchor 24 digits 18 6 degrees 27 28 29
+anchor 27 digits 27 degrees 30 31 32
+anchor 30 digits 27 3 degrees 33 34 35
+anchor 33 digits 27 6 degrees 36 37 38
+anchor 36 digits 27 9 degrees 39 40 41
+anchor 39 digits 27 9 3 degrees 42 43 44
+anchor 42 digits 27 9 6 degrees 45 46 47
+anchor 45 digits 27 18 degrees 48 49 50
+anchor 48 digits 27 18 3 degrees 51 52 53
+anchor 51 digits 27 18 6 degrees 54 55 56
+anchor 54 digits 54 degrees 57 58 59
+anchor 57 digits 54 3 degrees 60 61 62
+anchor 60 digits 54 6 degrees 63 64 65
+anchor 63 digits 54 9 degrees 66 67 68
+anchor 66 digits 54 9 3 degrees 69 70 71
+anchor 69 digits 54 9 6 degrees 72 73 74
+anchor 72 digits 54 18 degrees 75 76 77
+checked 972

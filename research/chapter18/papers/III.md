@@ -627,3 +627,35 @@ A current contact trit can therefore survive loss of sign even
 when the next recognition decision does not. These finite results
 use the response windows of the cited calculations. They do not
 give unrestricted transport for words with several interior zeros.
+
+### 8. A sign that added precision cannot recover uniformly
+
+Return to §7. The first unit of an appended pair must equal b
+for a tie. Of the 40 unlabeled classes, eight determine b at
+the original cut. Four more determine it at the sharp exclusive
+cut 25622 by the [finite comparison](../contact47/README.md).
+For the other 28 **no common finite precision suffices**.
+
+Here is the obstruction. Let $f=-t/(1+t)$ and put
+$S=[1]+[t]-[1+t]$ using Teichmüller lifts. Multiplying by
+$[1+t]$ gives $S(f)=-[1/(1+t)]S(t)$. For any fixed precision N
+and z initial zeros with $3^{z+1}\ge N$, that multiplier fixes
+the digit contribution after coordinate zero. At every occupied
+coordinate i the factor is $(1+t^{3^i})^{-1}$. Substituting f
+therefore identifies the two responses with the negatives of
+those for the sign-complementary word, modulo $t^N$. Since s
+also negates, g,E and H agree. The [fixed-state check](../contact47/cover.txt)
+places such pairs in each of the 28 original classes for arbitrarily
+large z. The pair may vary with N.
+
+At visible relative head k, retain one more coefficient of
+projected A in the same parameter. Then
+$$
+ b=-[t^{52488+k}]E\,/\,[t^{26244+k}]A .
+$$
+By the [head formula](../contact47/README.md#a-minimal-extra-intrinsic-reading)
+the denominator is nonzero. Both visible heads acquire the same
+sign under reversal, so this ratio descends. It separates two
+possible signs in each ambiguous class with one additional bit.
+The common parameter matters even when only one coefficient is
+requested.

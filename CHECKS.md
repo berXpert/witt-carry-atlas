@@ -17,6 +17,15 @@ run `python3 -B check.py | diff -u expected.txt -` with pipe failure
 enabled. This checks the comparison using D7 representatives and the
 K11 decoder. The underlying arithmetic enumerations have separate replays.
 
+### Cycle 47
+
+Run the local replays for [mid47](research/chapter18/mid47/README.md),
+[contact47](research/chapter18/contact47/README.md#replay),
+[cost47](research/chapter18/cost47/README.md#replay) and
+[Paper II](research/chapter18/synthetic2/README.md#51-a-second-probe-saves-one-slot-at-length-twenty).
+Start [Loop47](research/chapter18/formal47/README.md) at the repository root.
+The direct restart reads 46 distinct 21-unit prefixes.
+
 ### Cycle 46
 
 Run [mid46](research/chapter18/mid46/README.md#replay),

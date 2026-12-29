@@ -173,3 +173,27 @@ A longer list of contact questions can therefore increase storage
 without requiring any change in the measurements. The
 [four-parent theorem](../contact-class/k11/transport.md) concerns
 strict continuation at arbitrary length on a different domain.
+
+The [S1 replay](../synthesis/README.md#replay-and-evidence)
+checks the four representative maps and finite continuations.
+
+## 5. Two ways a measurement can fall short
+
+In [III §8](III.md#8-a-sign-that-added-precision-cannot-recover-uniformly)
+the target is the next tie. Even when both H and E are available
+at any preassigned precision, 28 classes admit opposite answers.
+A coefficient of A taken in the same parameter suffices in every
+case. In the language of §1 the largest conditional fiber for the
+binary target still has size two.
+
+For [II §§50–51](../synthetic2/README.md#50-exact-width-for-a-moving-bridge)
+fix the signed terminal and ask for the entire stable ratio. At
+length twenty the action at width eight separates the answers.
+Every choice of one common input at that width fails to distinguish
+two answers within some terminal group. The group can depend
+on the chosen input. Two inputs chosen before knowing the terminal
+suffice. Alternatively a single input at width nine suffices.
+Here the additional reading and the increase in precision both
+work. This distinction disappears on the moving-bridge subfamily
+where every probe induces precisely the same congruence on positions
+at each width.
