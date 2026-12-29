@@ -97,6 +97,9 @@ classes to three orbits under invertible linear changes fixing Z.
 remain intact under changes preserving the homogeneous grid ideal.
 [RR37](research/chapter19/rr37/README.md) finds three module orbits
 and 108 support orbits when every grid observation is fixed.
+[RR38](research/chapter19/rr38/README.md) finds five module orbits
+when each paired cutoff is preserved too. The [assessment](research/chapter19/ASSESSMENT.md)
+evaluates the independent dimension predictions through offset 54.
 
 
 

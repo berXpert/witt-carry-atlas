@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+[RR38](rr38/README.md) finds five orbits when both the grid points
+and the jet filtration are fixed. The [chapter assessment](ASSESSMENT.md)
+separates this classification from the dimension forecasts of RR21–25.
+
 [RR37](rr37/README.md) fixes each grid site individually. The
 selected supports split into 108 orbits while their modules retain
 the same three types.

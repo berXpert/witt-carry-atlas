@@ -1,5 +1,28 @@
 # Chapter 19 roadmap
 
+## RR38 · Closed
+
+[Five filtered orbits](rr38/README.md) from `95d4c592` ·
+[Plan](rr38/plan.md) `0d36747` ·
+[Normalizations](rr38/bounds/README.md) `e67651f` ·
+[Marked maps](rr38/review/README.md) `c797465` ·
+[Triple counts](rr38/check.py) `1b9ea65` ·
+[Lean](rr38/formal/README.md) `72608b5` · [Replay](../../CHECKS.md#chapter-19-rr38)
+
+Pointwise grid fixation and preservation of each paired cutoff leave
+64 intact and split both 66 and 70 by the signed slope. The first
+prefix already forces this split. See the [assessment](ASSESSMENT.md)
+for the independent dimension formula and its limits.
+
+## RR39 · Proposed next test
+
+Return to the Chapter 19 defect. Derive the next transition from raw
+carry data and state sufficient hypotheses independent of the cutoff.
+Freeze the two local Hilbert functions and defect polynomial for the
+joint offset 57 before computing its transformed census. Compare all
+degrees through saturation. Distinguish this from the earlier B-only
+recovery test. Record any failures of the rule before revising it.
+
 ## RR37 · Closed
 
 [Pointwise grid symmetry](rr37/README.md) from `5f527267` ·
@@ -12,14 +35,6 @@
 Under changes fixing every grid site and Z the 972 actual minima
 give three module orbits and 108 selected-support orbits. All
 module certificates fix the subspace where both offset −27 jets vanish.
-
-## RR38 · Proposed next test
-
-Require pointwise grid fixation and preservation of each paired jet
-cutoff simultaneously. Determine which RR37 module equivalences
-can be realized with no later coordinate entering an earlier pair.
-Check marked multiplication maps for obstructions and seek explicit
-intertwiners even when no selected-site map exists.
 
 ## RR36 · Closed
 

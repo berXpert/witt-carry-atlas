@@ -1,4 +1,138 @@
-# Chapter 19 after RR20 · What information does a measurement contain?
+# Chapter 19 after RR38 · How much arithmetic information does a measurement contain?
+
+**Verdict. The fifteen-unit laboratory has an independently predictive
+dimension formula for a finite family. A general Riemann–Roch law
+for Witt measurements remains open.** The decisive advance came in
+RR21–25, when the right side was computed from local carry data before
+the joint census. RR26–38 explain what this number leaves out.
+
+[Chapter](README.md) · [Roadmap](ROADMAP.md) · [RR38 classification](rr38/README.md) · [Forecast comparison](rr38/assessment.txt)
+
+## Which information is counted?
+
+Fix the 56 fifteen-unit silent histories, the common ternary change
+of parameter and an offset c. Let $X_c=G_c\sqcup R_c$ be the distinct
+joint observations through $6561+c,10935+c$. For a set A write
+$C_d(A)$ for polynomial readings of degree at most d and $H_A(d)$
+for their dimension. The answer counts independent ternary readings.
+There are $3^{H_A(d)}$ possible such functions. It says neither how
+many original histories merged nor whether a specific target is one
+of these functions.
+
+Use the [compatibility complex](rr21/README.md) in degrees zero
+and one, with S the homogenized polynomial ring and I the homogeneous
+vanishing ideal. The arrow takes the difference of local lifts.
+$$
+\mathcal M_{c,d}=\left[C_d(G_c)\oplus C_d(R_c)
+\longrightarrow [S/(I_{G_c}+I_{R_c})]_d\right].
+$$
+The [exact sequence](rr21/formal/README.md) makes this arrow onto
+with kernel $C_d(X_c)$. Its Euler characteristic is sensitive to the
+measurement. The earlier word complex has Euler characteristic
+$N_d-|W|$ for a fixed ambient polynomial budget and word set, so it
+cannot serve this purpose by itself.
+
+## The formula and its independent inputs
+
+Write $B=1+t+t^2$ and $D_c(t)=\sum_d\delta_{c,d}t^d$. At the eleven
+tested offsets $24,27,\ldots,54$ the result is
+$$
+\boxed{\displaystyle
+\chi(\mathcal M_{c,d})=H_{X_c}(d)=
+\underbrace{[t^d]\frac{(1+t)^2B^{c/3-1}}{1-t}+H_{R_c}(d)}
+_{\text{local geometry}}
+-\underbrace{[t^d]D_c(t)}_{\text{arithmetic compatibility cost}} .}
+$$
+
+Exactness alone would merely name a missing dimension. The independent
+content is the following calculation.
+
+1. Grid pivot equations give two signs and $c/3-1$ free trits.
+   Their reduced monomials give the first term, including the
+   cumulative factor $1/(1-t)$.
+2. Pull the jets back to the residual carry charts. Reduce powers by
+   the sign, trit and Boolean equations. The dimension of the resulting
+   degree-bounded span gives $H_{R_c}(d)$. The [RR25 predictor](rr25/predict.py)
+   shows the calculation at the largest cuts.
+3. Compute the cost by restricting grid equations to the same charts
+   and reducing modulo their multiples. This uses local linear algebra
+   and the arithmetic of the common substitution. It needs no measured
+   joint rank. The following compressed description collects the
+   verified transitions. The first two polynomials come from the
+   [RR21 monomial bases](rr21/forecast.txt).
+
+$$
+\begin{aligned}
+D_{24}&=1+4t+4t^2+t^3,\\
+D_{27}=D_{30}=D_{33}&=1+5t+9t^2+8t^3+4t^4+t^5,\\
+D_{36}=D_{39}=D_{42}&=D_{33}+(t+t^2)(1+t)B^2,\\
+D_{45}=D_{48}&=D_{42}+(t+t^2)(1+t)B^3,\\
+D_{51}&=D_{48}+t+t^2,\qquad D_{54}=B D_{51}.
+\end{aligned}
+$$
+
+At [30](rr22/README.md) the residual adds a zero section. At
+[36](rr23/README.md) two equally large charts grow, but only the
+one sharing the grid direction adds compatibility cost. At
+[45](rr24/README.md) twelve displacements increase both local
+spaces by equal amounts. At [51 and 54](rr25/README.md) a new
+linear class and its homogenizing multiple precede a full ternary
+product. The correction $BD_{c-3}-D_c$ agrees at 36 and 45 and
+vanishes at 54. Repeating the previous correction would have given
+26 instead of 28 in degree two. This failure matters for extrapolation.
+
+| Cut | Cubic grid | Cubic residual | Cost | Joint readings |
+|---|---:|---:|---:|---:|
+| 24 | 193 | 30 | 1 | 222 |
+| 27 | 256 | 79 | 8 | 327 |
+| 36 | 521 | 115 | 16 | 620 |
+| 45 | 921 | 169 | 29 | 1,061 |
+| 51 | 1,276 | 182 | 29 | 1,429 |
+| 54 | 1,483 | 323 | 56 | 1,750 |
+
+The [retrospective check](rr38/assessment.py) recomputes the grid
+term and the transition polynomials and checks all 276 published
+degree rows using the archived local residual dimensions. That
+comparison is a consistency check. The predictive evidence comes
+from the earlier frozen forecasts and separate audits. RR21 used
+27 for calibration and 24 as a neighboring test. The checks share
+the history selection and integer ghost implementation. Some
+structural explanations, including the sufficient subset at 54,
+were found after prediction.
+
+## What the later series contributes
+
+| Cycles | Contribution to Chapter 19 |
+|---|---|
+| RR1–8 | Separate descent, target recovery and dimension. [RR8](rr8/README.md) needs degree four for the leading trit across signs even though many cubics are available. |
+| RR9–20 | [RR9](rr9/README.md) gives the full dimension sequence on 26,376 sites. The later dual tests describe equations and their supports. The 415 missing cubic constraints and the eight gluing conditions count different spaces. |
+| RR21–25 | Supply the independent arithmetic forecasts and conditional transition rules above. |
+| RR26–28 | Determine how few observations preserve the defect. [RR28](rr28/README.md) gives 184 sites at actual 45 versus 182 in the control despite identical costs. |
+| RR29–34 | Analyze restriction and joint realization. [RR34](rr34/README.md) derives a minimal cubic from slope cancellation even when the module dimensions agree. |
+| RR35–38 | Separate intrinsic module data from coordinates. Three types become five when both the grid and the first cutoff are marked. This refines the realization cokernel, a different object from $D_c$. |
+
+## What would close the gap?
+
+The local computation still depends on chart descriptions specific
+to this family. A family theorem needs explicit hypotheses on raw
+carry data, a derivation of the charts and transition terms under
+those hypotheses, and a proof valid beyond the listed cutoffs.
+A proposed defect defined by subtracting the observed global rank
+would fail the independence test. A target-recovery theorem would
+additionally have to decide membership after descent.
+
+**Recommended RR39.** Return to the defect. Derive a rule for the
+next extension from the carry equations, identifying which fibers
+contain the grid direction and how fixed displacements change the
+two local spaces. Freeze the local dimensions and defect series
+for the joint defect at offset 57 before the transformed census.
+Compare every coefficient through saturation, retaining a failed
+prediction if necessary. A successful new test would strengthen
+the evidence. The proof obligation remains a uniform criterion.
+
+---
+
+## Historical assessment after RR20 and subsequent updates
 
 **Update after [RR37](rr37/README.md).** Even with every grid
 observation fixed, the same three module types remain. The 108
