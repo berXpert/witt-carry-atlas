@@ -1,0 +1,12 @@
+32 words, 24 ties, 8 selected
+0 0 12211 126 4/189
+0 1 - - -
+0 2 12112 126 4/189
+1 0 - - -
+1 1 11122,11222 126 4/189
+1 2 12111 132 13/567
+2 0 12212 132 13/567
+2 1 11121,11221 126 4/189
+2 2 - - -
+all 9 linear forms fail alone
+16 transferred words verified through excess 78
