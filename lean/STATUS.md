@@ -1,5 +1,9 @@
 # Verification status
 
+**[RR20](../research/chapter19/rr20/formal/README.md)** proves incidence
+double counting, conditional grid frequency, weighted sign balance and
+the numerical totals. The per-site classification remains external.
+
 **[RR19](../research/chapter19/rr19/formal/README.md)** proves the transverse
 moment equivalence for two halves. Grid membership, extension and
 the enumeration of optimal supports remain external.

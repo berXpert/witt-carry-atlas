@@ -1,5 +1,29 @@
 # Chapter 19 roadmap
 
+## RR20 · Closed
+
+[Incidence of every observation](rr20/README.md) from `f8bfc1a5` ·
+[Forecast](rr20/forecast.md) `fe9ce21` · [Count](rr20/count.py) `3ebb10a` ·
+[Law](rr20/law/README.md) `060c958` · [Audit](rr20/review/README.md)
+`f856606` · [Lean](rr20/formal/README.md) `0f47447` ·
+[Replay](../../CHECKS.md#chapter-19-rr20)
+
+The [26,376 counts](rr20/incidence.tsv) fall into five classes.
+No site is mandatory. Besides the predicted 36 unused sites at
+32814, twelve more at 32832 never appear.
+
+## RR21 · Proposed next test
+
+Can the [RR9 compatibility cost](ASSESSMENT.md) be predicted from
+the carry equations at another jet cutoff?
+
+1. Derive the local ideals and a degree count for their homogeneous
+   sum on the known grid and residual model.
+2. Freeze a neighboring cutoff, budget and predictions for fiber
+   loss, local dimensions and compatibility costs before a new census.
+3. Check independently by direct evaluation. Record where the strata
+   or rule fail. Keep the general arithmetic identity open pending proof.
+
 ## RR19 · Closed
 
 [All grid extensions](rr19/README.md) from `f69072a0` ·
@@ -12,7 +36,7 @@ Each of the 40,824 residual supports admits 13,122 six-line grid sets.
 There are three or six ways to occupy each set. The classification
 gives exactly 2,008,846,980 optimal 37-site supports.
 
-## RR20 · Proposed next test
+## RR20 · Original assignment
 
 How often does each of the 26,376 observations occur among optimal
 supports? Start from fetched main and freeze a forecast and budget.

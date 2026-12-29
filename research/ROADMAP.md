@@ -36,8 +36,11 @@ from `584f7419` classifies all 27 compatible line selections per pattern.
 [RR18](chapter19/rr18/README.md) from `d7d4c69c` gives 40,824 residual
 supports, each extending to every allocation. [RR19](chapter19/rr19/README.md)
 from `f69072a0` classifies all six-line extensions and counts 2,008,846,980
-optimal supports. [RR20](chapter19/ROADMAP.md#rr20--proposed-next-test)
-asks how often each observation occurs among these supports.
+optimal supports. [RR20](chapter19/rr20/README.md) from `f8bfc1a5`
+counts all 26,376 site frequencies. There are five classes, 48 unused
+sites and no mandatory ones. The [assessment](chapter19/ASSESSMENT.md)
+proposes [RR21](chapter19/ROADMAP.md#rr21--proposed-next-test) to predict
+the compatibility cost from carry equations at another jet cutoff.
 
 ## Chapter 18
 
