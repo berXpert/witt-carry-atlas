@@ -1,0 +1,14 @@
+36 sign 1 zero slice 32 minima 126 H 1 2 2 1 one-step subspace 0 1 1 1
+36 sign 1 zero slice 38 minima 63 H 0 0 0 0 one-step subspace 0 0 0 0
+36 sign 2 zero slice 32 minima 126 H 1 2 2 1 one-step subspace 0 1 1 1
+36 sign 2 zero slice 38 minima 63 H 0 0 0 0 one-step subspace 0 0 0 0
+45-control sign 1 zero slice 68 minima 378 H 1 2 2 1 one-step subspace 0 1 1 1
+45-control sign 1 zero slice 74 minima 189 H 0 0 0 0 one-step subspace 0 0 0 0
+45-control sign 2 zero slice 68 minima 378 H 1 2 2 1 one-step subspace 0 1 1 1
+45-control sign 2 zero slice 74 minima 189 H 0 0 0 0 one-step subspace 0 0 0 0
+45 sign 1 zero slice 64 minima 162 H 0 3 3 1 one-step subspace 0 1 2 1
+45 sign 1 zero slice 66 minima 162 H 0 2 3 1 one-step subspace 0 0 2 1
+45 sign 1 zero slice 70 minima 162 H 0 1 1 0 one-step subspace 0 0 1 0
+45 sign 2 zero slice 64 minima 162 H 0 3 3 1 one-step subspace 0 1 2 1
+45 sign 2 zero slice 66 minima 162 H 0 2 3 1 one-step subspace 0 0 2 1
+45 sign 2 zero slice 70 minima 162 H 0 1 1 0 one-step subspace 0 0 1 0

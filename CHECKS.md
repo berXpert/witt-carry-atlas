@@ -10,6 +10,14 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR31
+
+Run `bash research/chapter19/rr31/replay.sh` from the root with Python
+3.10+, C++17, pkg-config, GMP and the pinned Lean toolchain. This
+rebuilds the RR28 census, RR29 profiles and RR30 generators, checks
+the parent and child kernels and interpolation on all 2,484 supports,
+and compiles the Lean gluing proof.
+
 ### Chapter 19 RR30
 
 Run `bash research/chapter19/rr30/replay.sh` from the root with Python

@@ -83,6 +83,8 @@ shortfalls from tripling.
 profiles across 2,484 minimum sets, including the zero-shift control.
 [RR30](research/chapter19/rr30/README.md) determines minimal
 generators for every slice kernel. Degrees one and two suffice.
+[RR31](research/chapter19/rr31/README.md) finds parent classes that
+vanish separately but survive jointly on 1,980 of 2,484 minima.
 
 
 

@@ -1,0 +1,12 @@
+36 actual
+parent image 1 5 9 8 4 1 0 0 0 0 0
+child 1 6 13 16 14 9 4 1 0 0 0
+parent image after Z 1 4 5 3 1 0 0 0 0 0
+45 control
+parent image 1 6 13 16 14 9 4 1 0 0 0
+child 1 7 18 29 36 35 26 14 5 1 0
+parent image after Z 1 5 8 8 6 3 1 0 0 0
+45 actual
+parent image 1 6 13 16 14 9 4 1 0 0 0
+child 1 7 18 29 36 35 26 14 5 1 0
+parent image after Z 1 5 8 8 6 3 1 0 0 0

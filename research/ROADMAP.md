@@ -61,8 +61,10 @@ at 54 is 576 and classifies 26,244 minima.
 seven profiles and finds different lost classes at equal dimensions.
 [RR30](chapter19/rr30/README.md) from `813ca3a2` finds the minimal
 linear and quadratic generators for all RR29 restriction kernels.
-[RR31](chapter19/ROADMAP.md#rr31--proposed-next-test) asks which
-classes vanish separately on all slices but survive jointly.
+[RR31](chapter19/rr31/README.md) from `05d4b384` computes all seven
+intersections and the exact one- or two-degree cost of gluing.
+[RR32](chapter19/ROADMAP.md#rr32--proposed-next-test) asks which
+obstructions come from a single polynomial reading.
 
 ## Chapter 18
 
