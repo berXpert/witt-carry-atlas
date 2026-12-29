@@ -1,5 +1,11 @@
 # Verification status
 
+**[RR3](../research/chapter19/rr3/formal/README.md)** proves the
+eleven-unit sparse decoder, sharp prefix length in every sign sector
+and deepest prefix. Witt identification, transfer and interpolation
+degrees remain external.
+
+
 **[RR2](../research/chapter19/rr2/formal/README.md)** checks the
 nine-unit sparse decoder, two opposite-sign collisions and a one-plane
 cubic obstruction. Ghost comparison, full ranks and transfer are external.

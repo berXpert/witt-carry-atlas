@@ -1,5 +1,41 @@
 # Chapter 19 roadmap
 
+## RR3 · Closed
+
+[Eleven-unit synthesis](rr3/README.md) from `7c77d646` · [Forecast](rr3/forecast.md)
+`c4504ec` · [Ghost census](rr3/ghost/README.md) `8de3aa28` ·
+[Planes](rr3/planes/README.md) `2c4fa96d` · [Lean](rr3/formal/README.md)
+`e749ed23` · [Moments and degrees](rr3/moments.py) `240d7ab` ·
+[Replay](../../CHECKS.md#chapter-19-rr3)
+
+All 2,048 words checked. Three pairs are sharp in all four sectors.
+On the full equal-sign image eight contained planes miss three of the
+eleven cubic constraints. Shared-line differences recover those three.
+Three contained planes suffice for functions of depth alone. With
+opposite signs every function on the full image is cubic.
+
+## RR4 · Proposed next test
+
+At thirteen units the [sparse comparison](../chapter18/support/README.md)
+can be silent. Can one recover depth from all six pairs in that case?
+Start from fetched integrated main and freeze predictions before testing
+the 8,192 unit words without zeros. Separate the four sign sectors.
+
+1. Compare the sparse slots and the raw graph for M = 729, with parents
+   through 4373 and H below 11664. If the comparison is silent below
+   10935, determine the next raw term or record censoring. Never turn a
+   censored observation into an exact contact.
+2. At each prefix test conflicts before fitting. Compute the dimension
+   of the depth functions modulo cubics and compare it with restrictions
+   of contained planes and shared-line differences to depth functions.
+   Preserve arbitrary-function and depth-only tests separately.
+3. Test the moment recurrence up to a verified plateau. For large
+   images, predict the cost before full enumeration of affine planes.
+   Record a separating function for any claimed failure of spanning.
+4. Choose a silent certificate or a minimal conflicting pair for Lean.
+   Keep the sparse assumptions and transfer boundary explicit.
+
+
 ## RR2 · Closed
 
 [Nine-unit synthesis](rr2/README.md) from `dbd66211` · [Forecast](rr2/forecast.md)
@@ -14,7 +50,7 @@ span the cubic obstruction at opposite signs after three or four pairs.
 A recurrence using affine pullbacks matches the supported dual spaces
 at every cut. The original assignments are preserved below.
 
-## RR3 · Proposed next test
+## RR3 · Original assignment
 
 At eleven units, do affine plane sums still span the cubic obstruction
 on the full image? Start from freshly fetched integrated main. Freeze

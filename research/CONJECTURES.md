@@ -16,6 +16,12 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR3.1 · 🔵 [Ghost replay](chapter19/rr3/ghost/README.md) checks 2,048 eleven-unit words, 1,344 ties and no censored depth. Normalized ratios assume Paper III transfer.
+- C19.RR3.2 · 🔴 [Plane certificates](chapter19/rr3/planes/README.md) disprove spanning on the full equal-sign image. Eight plane sums and three shared-line differences suffice there.
+- C19.RR3.3 · 🟢 [Depth criterion](chapter19/rr3/README.md) separates the cubic costs for depth readings and general functions. The moment and ghost calculations agree on all 20 cuts.
+- C19.RR3.4 · ✅ [Lean](chapter19/rr3/formal/README.md) verifies the sparse three-pair decoder, exact deepest prefix and four two-pair conflicts.
+
+
 - C19.RR2.1 · 🔵 [Ghost replay](chapter19/rr2/ghost/README.md) checks all 512 parents, 352 ties and no censored depth. Normalized ratios use the Paper III transfer.
 - C19.RR2.2 · 🔴 [Degree certificates](chapter19/rr2/degree/README.md) refute quadratic recovery at two pairs. Two opposite-sign indicators require quartics even after four pairs.
 - C19.RR2.3 · 🟢 [Moment recurrence and plane criterion](chapter19/rr2/README.md) recover the finite images and supported dual spaces. At opposite signs and three or four pairs two plane sums characterize cubic readability.
