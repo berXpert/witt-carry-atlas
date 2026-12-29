@@ -1,0 +1,29 @@
+import WittCarryAtlas.Binomial.Loop47
+
+#print axioms WittCarryAtlas.Binomial.Loop47.Col
+#print axioms WittCarryAtlas.Binomial.Loop47.slots
+#print axioms WittCarryAtlas.Binomial.Loop47.pair
+#print axioms WittCarryAtlas.Binomial.Loop47.slots_pair
+#print axioms WittCarryAtlas.Binomial.Loop47.loop
+#print axioms WittCarryAtlas.Binomial.Loop47.bridge
+#print axioms WittCarryAtlas.Binomial.Loop47.pulse
+#print axioms WittCarryAtlas.Binomial.Loop47.loop_eq
+#print axioms WittCarryAtlas.Binomial.Loop47.pulse_comp
+#print axioms WittCarryAtlas.Binomial.Loop47.pulse_cube
+#print axioms WittCarryAtlas.Binomial.Loop47.power
+#print axioms WittCarryAtlas.Binomial.Loop47.fixed
+#print axioms WittCarryAtlas.Binomial.Loop47.collision
+#print axioms WittCarryAtlas.Binomial.Loop47.Runs
+#print axioms WittCarryAtlas.Binomial.Loop47.atSign
+#print axioms WittCarryAtlas.Binomial.Loop47.left
+#print axioms WittCarryAtlas.Binomial.Loop47.right
+#print axioms WittCarryAtlas.Binomial.Loop47.run_left
+#print axioms WittCarryAtlas.Binomial.Loop47.run_right
+#print axioms WittCarryAtlas.Binomial.Loop47.run_bridge
+#print axioms WittCarryAtlas.Binomial.Loop47.repeatLabels
+#print axioms WittCarryAtlas.Binomial.Loop47.run_many
+#print axioms WittCarryAtlas.Binomial.Loop47.signed
+#print axioms WittCarryAtlas.Binomial.Loop47.label_lengths
+#print axioms WittCarryAtlas.Binomial.Loop47.distinct
+#print axioms WittCarryAtlas.Binomial.Loop47.slots_surjective
+#print axioms WittCarryAtlas.Binomial.Loop47.access
