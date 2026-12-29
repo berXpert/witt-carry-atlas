@@ -1,0 +1,3 @@
+64 representative 22 tables 54 minima 324 relations tested 82620 new [247, 1, 7] dimensions [11, 16, 20]
+66 representative 19 tables 108 minima 324 relations tested 82296 new [247, 0, 7] dimensions [11, 16, 20]
+70 representative 1 tables 324 minima 324 relations tested 82296 new [248, 0, 6] dimensions [10, 15, 20]
