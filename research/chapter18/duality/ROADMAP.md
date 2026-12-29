@@ -704,3 +704,56 @@ states through 23 units and our full orbit prediction from 13 to
   windows and identify the kernel introduced by truncation.
 
 Coordinate any change of stop domain with the contact track.
+
+## D12 results
+
+Base `f8682965edac8ab642cac62745936e7a855e812f`. Coordinated with
+K12 on its 25-unit contact question. The duality prediction domain
+remains the four D6 thirteen-unit suffixes with arbitrary initial
+zeros and the full fifteen-unit child orbit or nontie.
+
+1. **Nested separation.** [Vela](orbit12/README.md) `214fb23`,
+   forecast `f07d364`, on `codex/vela-18-dual12`. Five common
+   E readings at relative cut 1305 with labeled parents separate
+   z ≥ 37 and satisfy all four completed Gram conditions. These
+   particular final outputs cannot extend to 36. All four fail
+   cubic tests. Over the full domain 82 of 946 keys need one
+   additional bit, supplied by testing a sixth linear form for
+   zero. Five alone on the full domain remains open.
+2. **Optimal output count.** [Vela review](review12/README.md)
+   `394015a`, forecast `3bf1dcf`, on `codex/vela-18-dual12-review`.
+   Seven fixed linear outputs on oriented normalized B separate
+   the 1,024 projected classes, attaining the counting bound.
+   Seven use 70 positions and eight use 26, each plus slot 135
+   for orientation. Neither support bound is known sharp.
+3. **Feasibility transitions.** [Astra Researcher](matrix12/README.md)
+   `4c02aaa`, forecast `3a5f28e`, theorem `486ce09`, on
+   `codex/astra-18-dual12`. Of 12,816 one-slot reductions from
+   D11 maxima, 2,280 lose feasibility. Each has exactly one
+   one-slot repair, shortening the opposite row at the same
+   history. Interior requests can admit another repair. The
+   independent-cut test agrees with 13,884 matched checks and
+   161 direct row systems.
+4. **Absolute windows.** [Astra Lean](formal12/README.md)
+   `b1a6472` on `codex/lean-18-dual12`. The truncated group acts
+   on each admissible absolute window. Its kernel is tested on
+   at most two noncube columns among the first three. Fixing
+   the whole width w forces the parameter unit to agree with
+   one below max(w−2,0), with sharp loss. All twelve new audits
+   passed. The arithmetic searches remain finite checks.
+
+## D13 candidates
+
+* Change the last outputs in the five-trit construction. Track
+  extension choices and cubic moments together. Seek a longer
+  separated interval or fewer ambiguous full-domain keys.
+* Bound the support needed for seven normalized outputs. Test
+  direct sign-independent decoding without a separate orientation
+  slot and compare it to the oriented support.
+* Classify repair choices away from maximal requests. Determine
+  when independent cuts admit fewer tests than the general minors.
+* In Lean compute the exact kernel size by window residue and
+  stabilizer cut, or describe the action on a sparse subspace
+  with explicit stability hypotheses.
+
+Coordinate any change of stop domain with the contact track.
