@@ -1,0 +1,6 @@
+kappa 0 (physical, compatible) and cases [((27, 27), 648)]
+kappa 1 (physical, compatible) and cases [((243, 81), 648)]
+kappa 2 (physical, compatible) and cases [((243, 81), 648)]
+residual supports 40824
+compatible case and omission keys 122472
+sorted key SHA256 1acb288764b39ddbe468689ea2bbe114f81ca072745dacf97606ed746f776635
