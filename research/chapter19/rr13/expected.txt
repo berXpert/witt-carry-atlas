@@ -1,0 +1,19 @@
+independent triples 234 minimum 37 minimizers 27
+first minimizing rows 1 3 5
+distinct minimizing unions 1
+union R G total 23 14 37
+site multiplicities [(1, 21), (2, 10), (3, 6)]
+ABC support RR12 excess
+001 24 24 0
+010 20 20 0
+011 24 24 0
+012 28 24 4
+100 15 15 0
+101 30 30 0
+102 30 30 0
+110 20 20 0
+111 30 30 0
+112 31 30 1
+120 20 20 0
+121 31 30 1
+122 30 30 0

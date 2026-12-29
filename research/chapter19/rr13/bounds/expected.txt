@@ -1,0 +1,4 @@
+required incidences on R and G 207 120
+grid excess (2, 1, 1, 1, 1) passes incidence filter 7
+grid excess (3, 1, 1, 1) passes incidence filter 19
+grid excess (4, 1, 1) passes incidence filter 5
