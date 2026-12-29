@@ -6,6 +6,8 @@ Vela arithmetic · cycle 28 task 2 · `codex/vela-14-sieve28` · fetched base `5
 
 For the high bands of [C14.183](../comparison27/README.md), our verified bound is 22 remaining factors on a positive-mass subfamily retaining the $X^{0.28}$ cutoff, or 15 on a different subfamily with a weaker cutoff. Applying the low-band parameters there would exceed the proved level. None of the results counts simultaneous prime pairs.
 
+**Cycle 29 update.** [C14.192](../family29/README.md) constructs an admissible solution within the switch brackets below and replays both grids. The rounded numerical input used in this original audit can therefore be removed.
+
 ## Inputs and arithmetic audit
 
 Use steps 1–3 of [C14.167](../comparison23/README.md#which-fractions-to-count), with box scale $X$, small-prime window $(10^5,y]$, $y=X^{1/1000000}$, selected product $P\le X^{.0005}$, $H=MP^2$ and $Y=(X/H)^2\gg_M X^{1.998}$. Keep the fixed marks and the simple selected roots. As in C14.183 require the following additional distinct primes $q_i$ in prescribed sides with $Q=\prod q_i$. Each interval $(a,b]$ denotes $X^a<q_i\le X^b$.

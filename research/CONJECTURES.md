@@ -1049,6 +1049,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.187 | Under the stated inputs including the external sieve bracket, low or absent bands give a positive proportion with at most eleven remaining factors, seven per side. | 🟢 [Argument](chapter14/comparison28/README.md) · 🔵 [Two grids](chapter14/comparison28/report.txt) |
 | C14.188 | Four remaining primes gave 28 of 39 passes after adaptive acceptance in the planned boxes and 10 of 14 separately. | 🔵 [Comparison](chapter14/family28/README.md) · 🟢 [Filter](chapter14/family28/README.md#a-shorter-occurrence-filter) |
 | C14.189 | Lean verifies the adaptive pairing, acceptance counts, local sign rules and corrected plane test. | ✅ [Reading](chapter14/formal28/Reading.lean) |
+| C14.190 | One pass through unrestricted alternating rows costs 4, 11 and 22 coherent linear trits at orders 4, 6 and 8. | 🟢 [Proof](chapter14/rank29/README.md) · 🔵 [Checks](chapter14/rank29/report.txt) |
+| C14.191 | Nonzero corrected pairs have positive mass before the cap under prior inputs. A positive signed moment suffices for four remaining primes. | 🟢 [Argument](chapter14/comparison29/README.md) · 🔵 [Replay](chapter14/comparison29/report.txt) |
+| C14.192 | An admissible dimension-two switch pair meets the C14.187 enclosure without the rounded table. | 🟢 [Proof](chapter14/family29/README.md) · 🔵 [Bounds](chapter14/family29/report.txt) |
+| C14.193 | Lean checks order filters, the plane witness and the signed first-moment implication. | ✅ [Filter](chapter14/formal29/Filter.lean) |
 
 ## Operator and matrix study
 

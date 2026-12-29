@@ -1,0 +1,5 @@
+pullbacks 27 cells by double count 3 4 1
+panel.txt orders 0..9 57 58 39 17 8 0 0 0 0 0
+two four passes edge_passes signed cubic indicator 57 39 28 99 396 9504 112
+extra.txt orders 0..9 28 33 14 6 3 1 0 0 0 0
+two four passes edge_passes signed cubic indicator 28 14 10 33 132 3168 40

@@ -1,0 +1,5 @@
+alpha grid index 535740 residual in millionths -609 -127
+alpha grid index 535820 residual in millionths 309 790
+tail integral at beta 4.26 above 1.03 and at 4.27 below 0.94
+80 alpha cells verified, target integral between 0.95 and 0.99
+alpha in (5.3574,5.3582), beta in (4.26,4.27)
