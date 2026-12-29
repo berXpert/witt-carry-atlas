@@ -1,0 +1,20 @@
+anchor 40 through 58 pairs 4212
+anchor 54 through 85 pairs 12474
+anchor 81 through 91 pairs 10206
+joint 26892
+separate direct 249480
+sign 1 k 40 choices 81 image 81
+sign 1 k 54 choices 33 image 1988
+sign 1 k 81 choices 36 image 3159
+sign 1 params 0 0 7 7 8 4 result 2 2 1 0 1 1 0 1 length 27022
+sign 2 k 40 choices 81 image 81
+sign 2 k 54 choices 33 image 2021
+sign 2 k 81 choices 30 image 3159
+sign 2 params 6 0 7 4 8 5 result 2 0 1 2 0 1 2 0 length 27008
+extra pairs 3402
+sign 1 first two originally 39
+sign 1 tries 8 image 6561
+sign 1 params 0 6 5 4 8 7 5 3 result 1 2 0 1 2 0 1 2 length 30424
+sign 2 first two originally 39
+sign 2 tries 5 image 6561
+sign 2 params 0 1 2 1 8 6 6 4 result 2 0 1 2 0 1 2 0 length 30410
