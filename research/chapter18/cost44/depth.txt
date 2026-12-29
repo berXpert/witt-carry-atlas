@@ -1,0 +1,20 @@
+prior units 57 tie 1129718145924 upper exception 1129718145925
+prior units 55 tie 376572715308 upper exception 376572715309
+prior units 53 tie 125524238436 upper exception 125524238437
+depth 0 cap 10460353203 K upper 1162261467 last row 45
+depth 1 cap 3486784401 K upper 387420489 last row 43
+depth 2 cap 1162261467 K upper 129140163 last row 41
+depth 3 cap 387420489 K upper 43046721 last row 39
+depth 4 cap 129140163 K upper 14348907 last row 37
+depth 5 cap 43046721 K upper 4782969 last row 35
+depth 6 cap 14348907 K upper 1594323 last row 33
+depth 7 cap 4782969 K upper 531441 last row 31
+depth 8 cap 1594323 K upper 177147 last row 29
+depth 9 cap 531441 K upper 59049 last row 27
+depth 10 cap 177147 K upper 19683 last row 25
+depth 11 cap 59049 K upper 6561 last row 23
+depth 12 cap 19683 K upper 2187 last row 21
+depth 13 cap 6561 K upper 729 last row 19
+depth 14 cap 2187 K upper 729 last row 17
+depth 15 cap 729 K upper 729 last row 15
+two profiles [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 18, 19, 20]
