@@ -1837,6 +1837,22 @@ calculation checks the six-lag transition through level 381, the original
 It checks every deletion on all 496 binary words of lengths 4–8.
 See the [cycle-two replay](#chapter-15-cycle-two) for the earlier searches.
 
+## Chapter 14 · Cycle 26
+
+Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-26-results--2026-12-29-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.
+
+~~~sh
+set -eu
+gp=$(command -v gp)
+python3 -B research/chapter14/rank26/check.py
+sh research/chapter14/comparison26/check.sh "$gp"
+python3 -B research/chapter14/family25/check.py | diff -u research/chapter14/family25/report.csv -
+sh research/chapter14/family26/check.sh "$gp"
+sh research/chapter14/formal26/check.sh
+~~~
+
+These check the sharp radii, 10,935 abstract forms, 5,127 fresh fractions, four-panel comparisons and [Lean trust boundary](research/chapter14/formal26/README.md).
+
 ## Chapter 14 · Cycle 25
 
 Replay the [four assignments](research/chapter14/ROADMAP.md#cycle-25-results--2026-12-29-utc) from the root with Python 3.9+, PARI/GP 2.19.1 and Lean 4.30.0.

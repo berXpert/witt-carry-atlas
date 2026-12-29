@@ -1005,6 +1005,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.175 | The sieve restricts each side to eight factors on positive mass under earlier inputs. Three cosine sums detect order four. | 🟢 [Reduction](chapter14/comparison25/README.md) · 🔵 [Checks](chapter14/comparison25/check.py) |
 | C14.176 | Both frozen margins miss on 187 new cases. The symmetric majorant is sharp at $88/27$ for independent uniform-trit zero marginals. | 🟢 [Bound](chapter14/family25/README.md) · 🔵 [Panel](chapter14/family25/report.csv) |
 | C14.177 | Lean verifies the C14.172 inequalities and choice after summation. The final implication uses C14.173 compiled evaluation. | ✅ [Bounds](chapter14/formal25/Bounds.lean) |
+| C14.178 | Maximum four-position total variation has sharp radii $5/297$ for D and $25/1377$ for the line mean below four. | 🟢 [Proof](chapter14/rank26/README.md) · 🔵 [Boundary laws](chapter14/rank26/check.py) |
+| C14.179 | A unique matching or five-clique is optimal for support alone under the two disjoint radical constraints. | 🟢 [Argument](chapter14/comparison26/README.md) · 🔵 [Replay](chapter14/comparison26/report.txt) |
+| C14.180 | The frozen test passes on 216 rows. The sharp four-position radius for existence alone is $32/297$. | 🟢 [Certificate](chapter14/family26/README.md) · 🔵 [Comparison](chapter14/family26/report.csv) |
+| C14.181 | Lean verifies the symmetric bound, projections, extremizer and joint witness. Enumerated counts inherit compiled evaluation. | ✅ [Symmetric](chapter14/formal26/Symmetric.lean) |
 
 ## Operator and matrix study
 
