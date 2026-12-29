@@ -1,4 +1,5 @@
 """RR23. Evaluate grid equations directly on regenerated residual keys."""
+from itertools import product as tuples
 from pathlib import Path
 from runpy import run_path
 import sys
@@ -26,6 +27,34 @@ def grid_equations(p):
     return [(t-s)%3 for t,s in zip(p,target)]+[((u[5]-v[7])**2-1)%3]
 
 
+def quotient_basis(points):
+    # Old representatives extend independently of the new variables.
+    m = len(points[0])//2
+    offsets = [-2187,-729,-243,-81,-27,*range(0,37,3)]
+    cols = {'Z':[1]*len(points)}
+    for i,col in enumerate(zip(*points)):
+        cols['UV'[i//m]+str(offsets[i%m])] = col
+    if m==18:
+        cols['a'] = [(-v)%3 for v in cols['U36']]
+    rows = (root.parent/'rr21/forecast.txt').read_text().split('cut 24')[0]
+    for line in rows.splitlines():
+        if line and line[0].isdigit():
+            for name in line.split('|')[1].split():
+                if name!='-':
+                    yield int(line.split()[0]),monomial(cols,[] if name=='1' else name.split('*'))
+    if m==18:
+        for power,i,j,z in tuples((1,2),range(3),range(3),range(2)):
+            factors = ['a']*power+['U18']*i+['U27']*j+['Z']*z
+            yield len(factors),monomial(cols,factors)
+
+
+def monomial(cols,names):
+    v = pack(cols['Z'])
+    for name in names:
+        v = product(v,pack(cols[name]))
+    return v
+
+
 def readings(points):
     # K is the image of the grid ideal on the residual sites.
     # Coordinate field equations and x²-1 vanish identically.
@@ -37,6 +66,7 @@ def readings(points):
     one = ((1<<len(points))-1,0)
     frontier = [insert(C,one)]
     growth = []
+    candidates = list(quotient_basis(points))
     for d in range(10):
         if d==1:
             growth = [v for f in forms if (v:=insert(K,f))]
@@ -49,6 +79,11 @@ def readings(points):
             frontier = [v for u in frontier for w in linear.values()
                         if (v:=insert(C,product(u,w)))]
         assert all(not insert(C,v) for v in K.values())
+        augmented = K.copy()
+        for degree,v in candidates:
+            if degree==d:
+                assert not insert(C,v) and insert(augmented,v)
+        assert len(augmented)==len(C)
         yield len(C),len(C)-len(K)
         if len(K)==len(points):
             return
