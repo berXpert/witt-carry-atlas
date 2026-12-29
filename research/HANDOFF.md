@@ -346,8 +346,10 @@ signs separate. [RR3](chapter19/rr3/README.md) closes the eleven-unit census fro
 `755a76d0`. The two silent fibers at depth 10962 lose the leading trit.
 [RR5](chapter19/rr5/README.md) recovers their trit and closes the
 fifteen-unit census from `79abfffb`. Read the full integer verification
-alongside the sparse study. Start [RR6](chapter19/ROADMAP.md#rr6--proposed-next-test)
-with the 56 silent histories. The two new A readings use word coordinates.
+alongside the sparse study. [RR6](chapter19/rr6/README.md)
+closes intrinsic recovery on all 56 from `7c548494`. Keep the odd head
+in its graded line. For [RR7](chapter19/ROADMAP.md#rr7--proposed-next-test)
+start from integrated main and preserve the two asymmetric collisions.
 
 ## Chapter 18
 

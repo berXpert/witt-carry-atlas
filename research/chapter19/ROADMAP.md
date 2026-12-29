@@ -1,5 +1,37 @@
 # Chapter 19 roadmap
 
+## RR6 · Closed
+
+[Intrinsic recovery](rr6/README.md) from `7c548494` · [Forecast](rr6/forecast.md)
+`3ed08ab` · [Decoder](rr6/decoder/README.md) `5fe80edf` ·
+[Independent review](rr6/review/README.md) `330e51d5` ·
+[Plane trees](rr6/planes.md) `03c0598` · [Lean](rr6/formal/README.md)
+`0ea58d50` · [Replay](../../CHECKS.md#chapter-19-rr6)
+
+All 56 silent heads are recoverable under a common substitution through
+offsets (27, 27) or B alone through 57. The odd head at 32805 changes
+sign under reversal. With signs supplied, adaptation saves one linear
+measurement at the joint cut. The plane trees explain the return of
+the cubic criterion on readable depth functions at all seven prefixes.
+
+## RR7 · Proposed next test
+
+Can a longer A jet replace B? Start from freshly fetched integrated
+main. Freeze the forecast and a computation budget before extending
+the (162, 26) collision.
+
+1. For each mixed fiber first supply both signs. Lift the conflicting
+   substitutions beyond A offset 162 with B capped at 26. Distinguish
+   equality of jets up to reparametrization from equality in word
+   coordinates. Record the first separating coefficient or a persistent
+   collision, including the cutoff if the search stops.
+2. Compare A alone with B alone on all 56 histories. Determine which
+   sign information is necessary. At the joint cut ask how many fixed
+   or adaptive linear readings suffice without signs.
+3. Seek a proof explaining the asymmetric precision from the support
+   and substitution laws. Select a short identity for Lean and retain
+   the word census as an external input.
+
 ## RR5 · Closed
 
 [RR5 synthesis](rr5/README.md) from `79abfffb` · [Forecast](rr5/forecast.md)
@@ -16,7 +48,7 @@ were checked directly. Even seven sparse pairs lose depth and trit.
 Four pairs plus A at 6561 and 6723 recover both on all 21,760 ties.
 Plane sums suffice on readable functions of depth at every prefix.
 
-## RR6 · Proposed next test
+## RR6 · Original assignment
 
 Does the fifteen-unit two-coefficient decoder admit an intrinsic
 version? Start from freshly fetched integrated main and freeze the

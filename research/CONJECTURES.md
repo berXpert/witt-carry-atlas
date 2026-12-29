@@ -16,6 +16,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 
 ## Chapter 19
 
+- C19.RR6.1 · 🟢 [Joint decoder](chapter19/rr6/decoder/README.md) recovers all 56 silent heads through offsets (27, 27) under every common invertible substitution. Reversal changes just the 12 odd coefficients.
+- C19.RR6.2 · 🟣 [Independent review](chapter19/rr6/review/README.md) checks those heads, gives B-only recovery through offset 57 and exhibits collisions through (162, 26) and (26, 56) in each mixed fiber.
+- C19.RR6.3 · 🟢 [Query costs](chapter19/rr6/README.md#what-a-measurement-costs) with signs supplied at the common cut are three fixed or two adaptive linear measurements on the silent set.
+- C19.RR6.4 · ✅ [Lean](chapter19/rr6/formal/README.md) proves the kernels for the supplied plane rows and their coarsenings. [Plane membership](chapter19/rr6/planes.md) is a separate finite check.
+
 - C19.RR5.1 · 🟢 [RR4 recovery](chapter19/rr5/trit/README.md) needs one raw coefficient in word coordinates or exactly three in the stated jets with an unknown common parameter.
 - C19.RR5.2 · 🔴 [Full-slot collisions](chapter19/rr5/ghost/README.md) refute depth recovery at fifteen units. The [integer tree](chapter19/rr5/all_words.txt) confirms all 32,768 parents and 21,760 tied heads.
 - C19.RR5.3 · ✅ [Lean](chapter19/rr5/formal/README.md) proves the sharp four-pair sparse rule and a fifth-digit flip preserving silence. Later raw terms are external.
