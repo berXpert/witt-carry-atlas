@@ -1,0 +1,1 @@
+[('cross-checked', 6784), ('longer silence', 96), ('new hit', 160), ('old hit', 4800)] remaining 896
