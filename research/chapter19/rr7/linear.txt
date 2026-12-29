@@ -1,0 +1,6 @@
+56 histories, 54 substitutions each, deep points 36
+adaptive two-query trees excluded for all 81 first forms
+deep conflicting differences 80
+possible odd shifts 1 2 cover all four nonzero axis sites
+possible odd shifts 2 1 cover all four nonzero axis sites
+special directions (1, 2) (0, 1)
