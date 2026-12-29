@@ -8,8 +8,9 @@
 
 [RR1](chapter19/README.md) establishes the finite complementary-degree
 test and sharp quadratic contact readings on two pairs at seven units.
-[RR2](chapter19/ROADMAP.md#rr2--proposed-next-test) asks whether these
-bounds persist at nine units and how the carry recurrence controls ranks.
+[RR2](chapter19/rr2/README.md) refutes the quadratic extension to nine
+units and identifies both cubic obstructions. [RR3](chapter19/ROADMAP.md#rr3--proposed-next-test)
+asks whether plane sums suffice at eleven units.
 
 ## Chapter 18
 

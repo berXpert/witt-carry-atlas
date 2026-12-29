@@ -1,5 +1,9 @@
 # Chapter 19 · Toward a Riemann–Roch theory of Witt carries
 
+**[RR2 · Nine units](rr2/README.md)** finds a sharp three-pair
+threshold at opposite signs. Two plane sums characterize cubic
+interpolation and two indicators still require quartics.
+
 ## I. Measurement complexes and Euler characteristics
 
 [Roadmap](ROADMAP.md) · [Forecast](forecast.md) · [Replay](check.py) ·

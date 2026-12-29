@@ -338,8 +338,10 @@ leave C14.70 open.
 
 [RR1](chapter19/README.md) starts from SM1 merge `86d1791f`. The
 [review](chapter19/review/README.md) supplies explicit indicators and
-lower bounds. Follow the [RR2 proposal](chapter19/ROADMAP.md) for
-nine units. Retain both the reachable image and word multiplicities.
+lower bounds. [RR2](chapter19/rr2/README.md) closes the nine-unit
+test from `dbd66211`. Keep the reachable image, word multiplicities and
+signs separate. [RR3](chapter19/ROADMAP.md#rr3--proposed-next-test)
+compares the plane span with the cubic defect at eleven units.
 
 ## Chapter 18
 
