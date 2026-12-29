@@ -80,3 +80,42 @@ The [check](check.py) examines all 324 pairs of halves and, on each
 survivor for each S, all 60 placements with signed second moments.
 It compares the counts with the [recorded output](expected.txt).
 Replay from this directory with `python3 -B check.py | diff -u expected.txt -`.
+
+## Exactly three site choices per placement
+
+Fix a residual support, six grid lines and the locations of both
+grid triples. Assume one completion exists. The residual weights
+are fixed by [RR18](../../rr18/bounds/README.md), since its seven
+omissions determine all first and second moments there. On the grid
+the A weights are fixed by the placement equations above.
+
+For both pairs and triples the B,C components of n lie in the span
+of m. For a pair this follows from its omitted site. For a triple
+use the site of type 100, where the B,C components vanish. In both
+cases $W(u)=-(n+um)$ gives the assertion.
+
+Compare any two completions. The second moment change in cell i
+is $c_i m_i$ since its A component is zero. The grid sums of these
+changes against $1,x,D$ vanish by global cubic cancellation with
+the same residual data. The first two equations imply the change
+sums to zero in each half. In a half the three m vectors have rank
+two and sum to zero, hence the coefficients there are constant,
+say $c_+,c_-$. In each half $\sum Dm=-2e_C$. Thus the D equation
+gives $c_++c_-=0$, leaving $c_i=c x_i$ for one trit c.
+
+All three choices occur. Translate the weights on each line by
+$-c x_i$ in u, which changes n by $c x_i m_i$. The lines are
+complete on the grid by RR15. For antipodal intercepts the changes
+in n are equal at the two lines, so their moments against linear
+coordinates of the intercept cancel. Their sum over all cells is
+zero by the zero sum of m in each half. By the
+[RR17 expansion](../../rr17/formal/README.md) every cubic moment is
+therefore preserved. The translation permutes the columns within
+each line and moves the omitted site of every pair, giving distinct
+supports. This uses the antipodality of the full intercepts proved
+in the [main argument](../README.md).
+
+The replay checks all $3^6$ coefficient vectors on each of the
+18 layouts against the three necessary equations. Thus there are
+three site completions per placement and either six or three per
+sextet according as S vanishes or not.

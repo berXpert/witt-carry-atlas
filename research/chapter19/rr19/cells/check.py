@@ -41,6 +41,14 @@ def columns(cells,places):
     return tuple(counts[v] for v in directions)
 
 
+def shifts(cells):
+    # Change n_BC by c times m in each cell. Hold moments of 1,x,D fixed.
+    for c in product(F,repeat=6):
+        if all(sum(t*p[k]*(1,p[0],p[1])[a] for t,p in zip(c,cells))%3==0
+               for k in (3,4) for a in range(3)):
+            yield c
+
+
 layouts = Counter()
 placements = Counter()
 for (j,s,t),neg in product(product(signs,F,F),repeat=2):
@@ -53,6 +61,7 @@ for (j,s,t),neg in product(product(signs,F,F),repeat=2):
     cells = [(x,*p) for x,block in zip(signs,(pos,other)) for p in block]
     label = {0:'01',1:'26',2:'18'}[j*t%3]
     layouts[label] += 1
+    assert set(shifts(cells))=={tuple(t*p[0]%3 for p in cells) for t in F}
     for S in F:
         accepted = 0
         for idx in combinations(range(6),2):
@@ -74,3 +83,5 @@ print('324 pairs of halves, 18 compatible antipodal layouts')
 for name in sorted(layouts):
     print(name,'layouts',layouts[name],'placements by residual sum',
           *(placements[name,S] for S in F))
+
+print("all 18 layouts have exactly three second-moment shifts per placement")
