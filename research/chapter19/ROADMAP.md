@@ -1,5 +1,26 @@
 # Chapter 19 roadmap
 
+## RR33 · Closed
+
+[Minimal relations](rr33/README.md) from `40e9188a` ·
+[Plan](rr33/plan.md) `811a0bf` ·
+[Unshifted proof](rr33/bounds/README.md) `25e6c1d` ·
+[Rank audit](rr33/review/README.md) `5647fb8` ·
+[Presentations](rr33/check.py) `c8738a2` ·
+[Lean](rr33/formal/README.md) `a34f32e` · [Replay](../../CHECKS.md#chapter-19-rr33)
+
+Across all 2,484 minima, the 64-parent profile alone needs a cubic.
+At actual 45 the 64, 66 and 70 profiles have 54, 108 and 324
+fixed-coordinate classes respectively.
+
+## RR34 · Proposed next test
+
+Derive from the Witt carry equations why the extra pair at C=0
+makes the cubic follow from quadratic relations at 66, while the
+pair at C=-A leaves one independent cubic at 64. Seek a direct
+certificate on the optional sites. Test it against the 70-parent
+profile and the zero-shift control before extending the cutoff.
+
 ## RR32 · Closed
 
 [Realization cokernels](rr32/README.md) from `737af688` ·
@@ -12,15 +33,6 @@
 All 2,484 supports give six distinct cokernel series across seven
 profiles. One extra degree leaves the same residual ranks within
 each experiment. Two extra degrees always suffice.
-
-## RR33 · Proposed next test
-
-Determine the minimal homogeneous relations among the degree-one
-generators of the RR32 cokernels over the child polynomial ring.
-At actual 45 compare the 64- and 66-parent profiles. Decide whether
-their identical graded dimensions and homogenizer ranks conceal
-different coordinate actions. Test dependence on the compulsory
-sign and the equal and mixed choices before proposing a general law.
 
 ## RR31 · Closed
 

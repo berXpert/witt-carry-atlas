@@ -87,6 +87,8 @@ generators for every slice kernel. Degrees one and two suffice.
 vanish separately but survive jointly on 1,980 of 2,484 minima.
 [RR32](research/chapter19/rr32/README.md) computes six distinct
 cokernel series and gives explicit local readings outside the image.
+[RR33](research/chapter19/rr33/README.md) finds one additional minimal
+cubic relation at 64 parents that distinguishes the two equal series.
 
 
 

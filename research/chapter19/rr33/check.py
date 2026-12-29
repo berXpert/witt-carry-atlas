@@ -201,6 +201,16 @@ def run(case,catalog,out):
             sig = ''.join(str(rank(t,test)) for test in tests) if case=='45' else str(size)
             assert sig not in signatures
             signatures.add(sig)
+            if size in (64,66):
+                # Apply x to vg in degree two, even when no new cubic is needed.
+                vg = t[1][0][15*6+2]
+                value = zero
+                for q,bits in enumerate(vg):
+                    for j in range(11):
+                        if bits>>j&1:
+                            v = t[1][1][11+j]
+                            value = plus(value,v[::-1] if q else v)
+                assert value==zero
             degrees = Counter()
             print(case,number,file=out)
             for d,relation in presentation(case,t):

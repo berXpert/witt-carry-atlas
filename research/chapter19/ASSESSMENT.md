@@ -1,5 +1,11 @@
 # Chapter 19 after RR20 · What information does a measurement contain?
 
+**Update after [RR33](rr33/README.md).** Multiplication detects a
+difference that the Hilbert series misses. The 64-parent modules need
+one additional cubic relation. The 66-parent modules need none. This
+distinction survives linear coordinate changes. Deriving the difference
+directly from carry equations remains open, as does the general identity.
+
 **Update after [RR32](rr32/README.md).** Every tested minimum has
 local obstruction classes that no child polynomial realizes in the
 same degree. The compulsory half gives a common quotient by direct

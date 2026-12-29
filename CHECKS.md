@@ -10,6 +10,16 @@ This checks the counts of 903 pairs and 328 ratios, runs ten small examples usin
 
 ## Chapter 19
 
+### Chapter 19 RR33
+
+```sh
+bash research/chapter19/rr33/replay.sh
+```
+
+Uses Python 3.9+, C++17, pkg-config, GMP and the pinned Lean toolchain.
+Rebuilds the cuts, checks RR31–32, compares the presentations and
+rank tests for every minimum, and compiles the quotient theorem.
+
 ### Chapter 19 RR32
 
 Run `bash research/chapter19/rr32/replay.sh` from the root with Python

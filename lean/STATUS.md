@@ -1,5 +1,9 @@
 # Verification status
 
+[RR33](../research/chapter19/rr33/formal/README.md) proves a quotient
+bijection for a commuting square, including independence of lifts.
+Minimal presentation counts and isomorphism tests remain external.
+
 [RR32](../research/chapter19/rr32/formal/README.md) proves exactness
 of child realization and projection, identifies the cokernel inside
 the ambient quotient and characterizes surjectivity. The concrete
