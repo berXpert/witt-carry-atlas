@@ -1062,6 +1062,10 @@ Use $D=\prod_{i\in I}\Phi_{3^i}(1+T)$, $m=\#I$ and $F=R+DU$ with 3-adically inte
 | C14.191 | Nonzero corrected pairs have positive mass before the cap under prior inputs. A positive signed moment suffices for four remaining primes. | 🟢 [Argument](chapter14/comparison29/README.md) · 🔵 [Replay](chapter14/comparison29/report.txt) |
 | C14.192 | An admissible dimension-two switch pair meets the C14.187 enclosure without the rounded table. | 🟢 [Proof](chapter14/family29/README.md) · 🔵 [Bounds](chapter14/family29/report.txt) |
 | C14.193 | Lean checks order filters, the plane witness and the signed first-moment implication. | ✅ [Filter](chapter14/formal29/Filter.lean) |
+| C14.194 | Sharp real and integer witness bounds follow from the first two moments on the even capped rows. | 🟢 [Proof](chapter14/rank30/README.md) · 🔵 [Checks](chapter14/rank30/report.txt) |
+| C14.195 | Under earlier inputs a positive proportion has a nonzero corrected pair with at most thirteen further factors and eight per side. | 🟢 [Argument](chapter14/comparison30/README.md) · 🔵 [Cells](chapter14/comparison30/report.txt) |
+| C14.196 | Independent backward integration confirms the switch enclosure. The marked cofactor threshold is below 12.803. | 🟢 [Audit](chapter14/family30/README.md) · 🔵 [Margins](chapter14/family30/pair.txt) |
+| C14.197 | Lean checks weighted parity selectors, edge multiplicities and the corrected plane criterion. | ✅ [Parity](chapter14/formal30/Parity.lean) |
 
 ## Operator and matrix study
 
