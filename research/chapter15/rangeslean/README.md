@@ -55,7 +55,8 @@ assumption of distinct orders. The proof also assumes that both local
 coefficient readings first survive at the specified common index.
 The geometric interpretation, identification of $u$ with Witt carries,
 derivation of the derivative recurrence from ghosts, and summation of
-its increments to obtain `ExactOrder` remain external. The proof does
+its increments to obtain `ExactOrder` are external to this module.
+[Cycle three](../incrementslean/README.md) now formalizes that summation. The proof does
 not rely on the second-exponent gap or its sign rule.
 
 ## Replay

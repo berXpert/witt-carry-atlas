@@ -983,7 +983,7 @@ ternary elimination.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
-checks. Lean verifies C15.1–2, C15.15 and the conditional statement C15.22. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
+checks. Lean verifies C15.1–2, C15.15, C15.22 and C15.27 within the stated hypotheses. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -1010,7 +1010,11 @@ checks. Lean verifies C15.1–2, C15.15 and the conditional statement C15.22. Se
 | C15.21 | For the same runs, changing the last digit from 2 to 1 preserves residue one and shifts the Cartier order by $D/3$ with $D$ given by the terminal-sign formula. | 🟢 [Sign law](chapter15/recheck/README.md#changing-the-last-sign) · 🟣 [Restart precision repaired](chapter15/recheck/README.md#repair-at-weight-27) · 🔵 [33 pairs](chapter15/recheck/branches.txt) |
 | C15.22 | At fixed $k$ the normalized score is injective. Given `ExactOrder` for each input, equality of the first supersingular indices forces equality of placements. | ✅ [Lean proofs and external inputs](chapter15/rangeslean/README.md) · [Audit](chapter15/rangeslean/audit.txt) |
 | C15.23 | At thirteen all twelve orders, gaps and ratios match the frozen forecasts. The ratio $H=L/R$ distinguishes all placements through $z^{28370}$, with a tie one degree earlier. | 🔵 [One ghost driver, two quotient calculations](chapter15/census13/README.md) · [Replay](chapter15/census13/replay.sh) |
-| C15.24 | At fixed $k$ the adjacent differences of $H$ for $4\le h\le k-2$ have the proposed orders and leading trits, including the separate $h=4$ case. | 🟡 [Contact conjecture](chapter15/census13/contact-forecast.md) · 🔵 [Levels 6 through 13](chapter15/census13/README.md#discarding-the-absolute-order) |
+| C15.24 | At fixed $k$ the adjacent differences of $H$ for $4\le h\le k-2$ have the proposed orders and leading trits, including the separate $h=4$ case. | 🟢 [Prefix proof](chapter15/contacts3/README.md) and [transfer](chapter15/projective3/transport.md) · [Exception at four](chapter15/projective3/README.md#signed-contact-at-every-width) · 🔵 [Levels 6 through 13](chapter15/census13/README.md#discarding-the-absolute-order) |
+| C15.25 | For $4\le h<g$ the head of $H_h-H_g$ is $(-1)^h z^{c_h}$ with arbitrary positive widths and either terminal digit on each side. Two labeled readings determine $h$ without the common order, unit or level. | 🟢 [Signed law and small cases](chapter15/projective3/README.md) · 🔵 [72 decoder tests](chapter15/projective3/decode.txt) |
+| C15.26 | At fixed $k\ge6$ with either digit allowed, the sharp inclusive placement depth is $c_{k-2}$ in $z$ and $2c_{k-2}$ relative to the aligned readings in $s$. | 🟢 [Precision and smaller levels](chapter15/projective3/README.md#small-placements-and-exact-precision) · 🟣 [Unit normalization](chapter15/ratio3/README.md#from-readings-to-a-minimum-prefix) |
+| C15.27 | The C15.16 integer recurrence implies residue one, normalization and numerical injectivity. Given the predicted first Euler orders, a common first supersingular index exists exactly for equal placements at fixed level. | ✅ [Lean](chapter15/incrementslean/README.md) · [34 dependency reports](chapter15/incrementslean/audit.txt) |
+| C15.28 | At fixed level the two terminal digits always have distinct ratios at each placement, and the maximum joint depth is attained by changing the digit at $h=k-1$. | 🟡 [Next question](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four) · 🔵 [36 sign pairs through nine](chapter15/ratio3/README.md#sharp-finite-depths-at-fixed-level) |
 
 ## Current claims
 

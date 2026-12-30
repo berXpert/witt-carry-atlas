@@ -2351,6 +2351,44 @@ python3 "$D/readings/check.py"
 The last replay prints the deficit changes tabulated in
 [16.5](research/chapter16/readings/README.md).
 
+## Chapter 15 elliptic cycle three
+
+[Contact and recovery](research/chapter15/projective3/README.md) ·
+[Prefix proof](research/chapter15/contacts3/README.md) ·
+[Independent quotient review](research/chapter15/ratio3/README.md) ·
+[Lean increments](research/chapter15/incrementslean/README.md)
+
+From the root use Python 3 with assertions enabled, C++17, GMP,
+pkg-config and the repository's pinned Lean 4.30.0.
+
+```sh
+set -eu
+d=research/chapter15
+out=$(mktemp -d)
+python3 -B "$d/contacts3/check.py"
+python3 -B "$d/ratio3/check.py" > "$out/signs.txt"
+diff -u "$d/ratio3/seeds.txt" "$out/signs.txt"
+python3 -B "$d/projective3/restart.py" > "$out/restart.txt"
+diff -u "$d/projective3/restart.txt" "$out/restart.txt"
+c++ -O3 -std=c++17 research/geometry/astra/two-run-excess/direct.cpp \
+  $(pkg-config --cflags --libs gmp) -o "$out/direct"
+for check in seeds decode
+do
+  python3 -B "$d/projective3/$check.py" "$out/direct" > "$out/$check.txt"
+  diff -u "$d/projective3/$check.txt" "$out/$check.txt"
+done
+sh "$d/incrementslean/check.sh"
+```
+
+This covers the new integer seed, six sign witnesses, weighted restart,
+25 short windows, 72 decoder tests, 34 Lean dependency reports and
+4,950 integer comparisons. See the [second ghost calculation](research/chapter15/projective3/README.md#replay),
+[direct prefix comparisons through eleven](research/chapter15/contacts3/README.md#reproduction-and-scope)
+and [complete sign replay](research/chapter15/ratio3/README.md#replay)
+for the longer checks. The positive digit was tested through level
+nine, the negative through thirteen.
+
+
 ## Chapter 15 elliptic cycle two
 
 [Roadmap](research/chapter15/elliptic/ROADMAP.md#cycle-two) ·

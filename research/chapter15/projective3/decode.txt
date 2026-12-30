@@ -1,0 +1,14 @@
+2 2 inputs, placement recovered without level
+3 4 inputs, placement recovered without level
+4 6 inputs, placement recovered without level
+5 8 inputs, placement recovered without level
+6 10 inputs, placement recovered without level
+7 12 inputs, placement recovered without level
+8 14 inputs, placement recovered without level
+9 16 inputs, placement recovered without level
+j c_j reference
+4 29 1
+5 38 2
+6 74 2
+7 656 1
+8 1046 0

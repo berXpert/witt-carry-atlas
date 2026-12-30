@@ -56,8 +56,8 @@ argument is a separate deduction using the exact recurrence. The
 [Lean audit](../cartierlean/README.md) verifies the local implication
 and the two-model converse on coefficient sequences. The [cycle two audit](../rangeslean/README.md)
 also verifies the interval separation and injectivity of the normalized
-formula. The ghost derivation, estimates and summation to the formula
-remain research arguments. See the [independent restart check](../recheck/README.md)
+formula. The [increment proof](../incrementslean/README.md) formalizes the summation.
+The ghost derivation and estimates remain research arguments. See the [independent restart check](../recheck/README.md)
 for the precision repair and the classification of the last sign.
 
 ## Independent numerical comparison

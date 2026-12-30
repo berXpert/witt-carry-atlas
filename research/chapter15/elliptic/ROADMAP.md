@@ -12,6 +12,11 @@ The differential has order $2c_a$ on the curve.
 
 ## Result
 
+**Two labeled readings suffice even if the order and level are lost.**
+[Cycle three](#cycle-three) gives the signed contact law and an exact
+precision bound. It permits either terminal digit. The original single
+reading result below assumes the level and uses the absolute order.
+
 **One point suffices at fixed $k$.** The [derivative recurrence](../derivative/README.md)
 gives $p=3c_1+1$ for every $1\le h<k$. The [six disjoint ranges](recovery.md)
 then determine $v=k-h$ uniquely. These research proofs answer C15.6 and
@@ -26,7 +31,7 @@ This is why the order matters even when the coefficients at that order agree.
 
 | Evidence | Coverage |
 |---|---|
-| [Lean](../cartierlean/README.md) | Coefficient extraction, ordinary obstruction and the exact two-model residue criterion. [Cycle two](../rangeslean/README.md) adds injectivity of the normalized formula. The word recurrence is external. |
+| [Lean](../cartierlean/README.md) | Coefficient extraction, ordinary obstruction and the exact two-model residue criterion. [Cycle two](../rangeslean/README.md) adds injectivity of the normalized formula. [Cycle three](../incrementslean/README.md) proves normalization from discrete increments. The ghost input remains external. |
 | [Direct census](../census12/README.md) | Two implementations agree on 52,414,604 trits in 44 windows at one. At twelve all eleven orders differ. The closest gap is 800 at $h=1,4$. |
 | [Formula checks](recovery.py) | 4,950 placements at $2\le k\le100$ including the excluded residue class. These are evaluations of the formula alone. |
 
@@ -95,23 +100,48 @@ the ratio agree on all [eleven adjacent differences](../census13/contacts.txt).
 The pair $h=11,12$ first differs at $z^{28370}$ in $z=s^2$.
 This is a finite result.
 
-## Resume here · Cycle three
+## Cycle three
 
-Can two supersingular readings recover placement when the common
-order and unit are unknown? Use the same local coordinate throughout.
-The [two-model inversion](../cartierlean/README.md#the-converse-from-two-models)
-gives sections $L,R$ up to a common factor. Their ratio $H=L/R$
-retains the relative coefficients. The gap table explains its first
-term. The [adjacent comparisons](../gap/README.md#an-observed-separation-beyond-eight-trits)
-suggest where later coefficients first separate two placements.
+Base `047be55ce10169cf1ab13f80f8565568ffd3112d` · [Handoff](../../HANDOFF.md#chapter-15) · [Replay](../../../CHECKS.md#chapter-15-elliptic-cycle-three)
 
-1. **Astra Researcher.** Prove or refute the proposed order and leading
-   trit of $H_h-H_{h+1}$ for fixed $k$ and $4\le h\le k-2$.
-   Treat $h=4$ separately. Establish a bound on the terms lost when
-   transporting the difference through the remaining positive pairs.
-2. **Vela.** Review the two quotient calculations and compare the two
-   terminal digits, record the first counterexample to any transfer
-   across signs and state the minimum precision for recovery.
-3. **Astra Lean.** Derive the normalized formula from a discrete
-   increment recurrence. Isolate the remaining ghost hypotheses and
-   reuse `one_point`. Keep the contact conjecture separate.
+**Can the placement survive removal of the common order and unit?**
+Yes, for $1^{2h}2\,1^{2v}b$ with $h,v\ge1$ and $b=1,2$.
+Use both labeled models $Q_\pm=L\pm R$ in the same coordinate $s=x-1$.
+The [recovery theorem](../projective3/README.md) extracts $H=L/R$
+in $z=s^2$. The level, second width and terminal digit can be unknown.
+The result determines $h$ alone.
+
+For any $4\le h<g$ the first term of $H_h-H_g$ is
+$(-1)^h z^{c_h}$, independent of the widths and terminal digits.
+The [signed law](../projective3/README.md#signed-contact-at-every-width)
+starts at $c_h=29,38,74,656,1046,2126,17558,28370$ for $h=4,\ldots,11$.
+The first three placements are recognized by their heads. At fixed
+$k\ge6$ the least sufficient prefix ends at $z^{c_{k-2}}$. At five
+the extremal pair is $1,4$, so adjacent comparisons alone would miss it.
+
+| Work | Result |
+|---|---|
+| Astra Researcher | [Logarithmic derivatives](../contacts3/README.md) prove the adjacent prefix law for $h\ge5$ with a new seed at four. |
+| Coordination | [One more restart weight](../projective3/transport.md) preserves the required trits for either sign. [25 seeds](../projective3/seeds.txt) cover short starts, including the exception at four. The [decoder](../projective3/decode.py) passed 72 inputs without the level. |
+| Vela | [Independent division](../ratio3/README.md) checked 538 unequal-placement comparisons within levels and 5,185 across levels. Changing the terminal digit already changes $H$ at level two. |
+| Astra Lean | [34 audited theorems](../incrementslean/README.md) include residue, normalization and injectivity from the integer increments. Conditional one-point recovery needs the first Euler order from the ghosts. |
+
+The contact and transfer arguments are research proofs. The Lean
+extension concerns the earlier absolute-order route and does not
+assume the contact law.
+
+## Resume here · Cycle four
+
+**Can the same ratio also identify the terminal digit at fixed level?**
+The [measured joint depths](../ratio3/README.md#sharp-finite-depths-at-fixed-level)
+through nine all come from changing $b$ at $h=k-1$. At nine the
+joint depth is 10901, compared with 656 for placement alone.
+
+1. **Astra Researcher.** Determine the first nonzero difference between
+   terminal digits for $v=1$. Identify where the shared derivative
+   factor stops cancelling, then compare with $v=2,3$ and the long tail.
+2. **Vela.** Test the proposed maximum at ten with caps chosen for the
+   sign comparison. Record an unresolved prefix as a lower bound.
+3. **Astra Lean.** Formalize the finite-prefix quotient criterion for
+   two labeled readings under a common shift and unit. Separate the
+   coefficient algebra from the word-specific contact law.

@@ -69,7 +69,7 @@ $z^3$. From $h=4$ onward the adjacent orders increase strictly, so
 in a telescoping sum the first difference cannot cancel. Hence a
 prefix through $z^{28370}$ separates all twelve placements, while
 $h=11,12$ agree through $z^{28369}$. This cutoff concerns the ratio
-after division. The adjacent rule at arbitrary levels remains open.
+after division. The [cycle three proof](../projective3/README.md) now establishes the adjacent rule at arbitrary levels.
 
 [Cross multiplication](contacts.py) uses up to 32,768 coefficients.
 Each slot holds at most $4\cdot32768<2^{24}$, so ordinary integer
