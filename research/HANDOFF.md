@@ -11,6 +11,8 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 [Resume KJ3](chapter18/ROADMAP.md#kj2--sharp-joint-cutoff)
 with unequal windows. Keep the supplied signs and both orientations.
 
+[Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
+
 ## Chapter 14 · Cycle 30
 
 From `02c0e2987b8cc39ab805d637f542d2e7919d08d1`, Astra Researcher
