@@ -42,3 +42,14 @@ A common seed would propagate both families of odd tests on both
 parities in the measured range. Individual successes are separate
 claims. This search is an extra diagnostic and no seed is used to
 adjust the primary projection.
+
+## One mixed row
+
+After the failure of all four common seeds at twelve and before the
+thirteen-digit ranks, try a secondary search. Keep eight of the
+thirteen coordinates and add one row $e_a\pm e_b$ on two unused
+coordinates $a<b$. Extend each of these nine tests by all tails,
+using **the same tail** on both summands. Test all
+$\binom{13}8\binom52\cdot2=25740$ choices against both slots at
+every length from seven through thirteen. This is a repair experiment
+on the same projected matrices. It leaves all previous tests in place.
