@@ -2351,6 +2351,43 @@ python3 "$D/readings/check.py"
 The last replay prints the deficit changes tabulated in
 [16.5](research/chapter16/readings/README.md).
 
+## Chapter 15 elliptic cycle two
+
+[Roadmap](research/chapter15/elliptic/ROADMAP.md#cycle-two) ·
+[Independent review](research/chapter15/recheck/README.md) ·
+[Range proofs](research/chapter15/rangeslean/README.md)
+
+Run from the root with Python 3 assertions enabled and pinned Lean 4.30.0.
+
+```sh
+set -eu
+d=research/chapter15
+out=$(mktemp -d)
+python3 -B "$d/derivative/check.py" > "$out/derivative.txt"
+diff -u "$d/derivative/results.txt" "$out/derivative.txt"
+for check in windows branches
+do
+  python3 -B "$d/recheck/$check.py" > "$out/$check.txt"
+  diff -u "$d/recheck/$check.txt" "$out/$check.txt"
+done
+python3 -B "$d/gap/check.py" > "$out/seeds.txt"
+diff -u "$d/gap/seeds.txt" "$out/seeds.txt"
+python3 -B "$d/census13/forecast.py" > "$out/predictions.txt"
+diff -u "$d/census13/predictions.txt" "$out/predictions.txt"
+python3 -B "$d/census13/check.py"
+sh "$d/rangeslean/check.sh"
+```
+
+The quick checks cover the restart, sign formulas, integer seeds,
+frozen predictions and summaries, a 19-theorem dependency audit and 4,950 formula
+comparisons. With C++17, GMP and pkg-config, regenerate the
+[33 sign comparisons](research/chapter15/recheck/README.md#reproduction)
+and [66 windows through twelve](research/chapter15/gap/README.md#replay)
+separately. The [degree audit](research/chapter15/census13/audit.md)
+covers the larger [level-thirteen run](research/chapter15/census13/README.md#replay).
+Run `sh research/chapter15/census13/replay.sh` to regenerate the twelve
+windows and compare cross multiplication with direct series division.
+
 ## Chapter 15 elliptic geometry
 
 [15.5 roadmap](research/chapter15/elliptic/ROADMAP.md) · [Review](research/chapter15/elliptic/review.md)

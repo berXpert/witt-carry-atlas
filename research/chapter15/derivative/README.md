@@ -4,7 +4,9 @@ Astra Researcher · codex/astra-15-derivative · fetched base
 00cc959a1a4ec78aa3c07050770d78cf041bdea3.
 [Integer seeds and predictions](check.py) · [Output](results.txt)
 
-**Research proof with finite seeds, pending independent review.**
+**Research proof with finite seeds.** The [independent review](../recheck/README.md)
+extends the precision in (7) and compares the two terminal signs.
+
 Let $1\le h<k$, $v=k-h$, $w=1^{2h}2\,1^{2v}2$ and $s=x-1$.
 Set $p=o(s\,dA_w(1+s)/ds)$ with $o=\operatorname{ord}_s$.
 Then
@@ -200,7 +202,7 @@ Now put $R=y+x^2$. The next four updates from (1) give
 $$
 \begin{aligned}
  x&=X^3+X^4+[9],& R&=Y^3+[20],\\
- z&=x^3+Z^{27}+x^5-x^2R+[33],&
+ z&=x^3+Z^{27}+x^5-x^2R+[36],&
  t&=y^3+y^4-z^2+[54].                                         \tag{7}
 \end{aligned}
 $$
@@ -209,24 +211,32 @@ start at $9B$. At $m=d+3$ the $Z$ difference starts at $21B$,
 and $\Delta_0(1,X)=-X^9/3$ below $20B$
 (the next scalar degree is ten). Combine with $-x^3/3$ since
 $x=X^3+[8]$. At $m=d+4$ the difference $\Delta_2(1,Z)$
-is $-Z^{27}$ below $33B$. **This term matters.**
+is $-Z^{27}$ below $36B$. Its contribution is needed for the stated expansion of $z$.
 To check the gap, $D_2(1,Z^3)$ has a term at 30 and $D_4(1,Z)$
 has the same one by the scalar difference formula below. The other
 old terms cost at least $42B$. Expand $x^4-y^2=-x^2R-R^2$.
+Here $R^2$ starts at or above $36B$, as do $x^6$ and $y^3$.
+In particular, retain the actual $R$ in $x^2R$, since $R=Y^3+[20]$
+alone only gives that product below $32B$.
 At $m=d+5$ the $X$ and $x$ differences start at $54B$.
 In all four updates, pre-zero terms obey the indicated cutoffs
 by the same $2B/3,B/3$ bounds and the three-row tripling rule.
 
-For the small gap just used, at $27\le i<33$ subtract
+For the small gap just used, at $27\le i<36$ subtract
 $D_2$ at $i/3$ (zero for nonintegral index) from $D_4$ at $i$ using
 $[z^i]D_j(1,z)=\binom{3^{j+1}}i/3^{j+1}-\binom{3^j}i/3^j$.
-The differences are integers with residues $2,0,0,0,0,0$.
+The differences are integers with residues $2,0,0,0,0,0,0,0,0$.
 
 Set $S=t-z^2$. By (7),
 $$
- S=-x^3 Z^{27}+x^5R+[51].
+ S=-x^3 Z^{27}+x^5R+[54].
 $$
 Indeed $S=y^3+y^4+z^2+[54]$, so the two $x^8$ terms cancel.
+In $z^2$ the cross term using the error in $z$ starts at
+$(18+36)B=54B$, and the square of $z-x^3$ also starts at $54B$.
+This gives $z^5 S$ below $(90+54)B=144B$. The earlier $[33]$
+remainder for $z$ only justified this product below $141B$, enough
+for its use in finding the first order but short of the displayed precision.
 At $m=d+6,d+7$, (2) is valid at $r=9B$.
 Now (1) costs at least $108B,162B$ in old errors respectively
 ($\Delta_0$ on $y,z$, $\Delta_1$ on $x,y$, $\Delta_2$ on $Y,x$,

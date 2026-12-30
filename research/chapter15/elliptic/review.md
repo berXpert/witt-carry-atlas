@@ -32,7 +32,13 @@ cutoffs. This review accepts the earlier scalar tripling and run bounds.
   residues are $2,0,0,0,0,0$. In particular the term at 30 cancels.
   The replacement $x=-Z^6+O(8B)$ in $x^9$ has error of order at least
   $72B$. Thus $-x^9 Z^{81}-x^{18}Z^{27}$ cancels below $144B$.
-  Dropping the old row would leave the wrong order.
+  **Cycle two correction.** The term changes $z$ and $S$. My earlier
+  claim that dropping it consistently also changes the leading order of
+  $Y_3$ was incorrect. With a multiplier $b$ on $Z^{27}$ the two
+  terms have combined coefficient $b^3-b=0$ over $\mathbf F_3$.
+  The original six-coefficient check gave precision $141B$ here.
+  The revised [equation (7)](../derivative/README.md) checks the
+  three additional degrees needed for $144B$.
 * In (8), $xR U_1$ and $-x^2H_1$ start no earlier than $a+31B$,
   since $o(x)=6B$, $o(R)\ge18B$, $o(H_1)=a+19B$.
   Substituting into $H_2-zU_2$ cancels $-x^7 U_1$ against $x^5H_1$.
@@ -45,12 +51,14 @@ cutoffs. This review accepts the earlier scalar tripling and run bounds.
   This places it inside the induction. The start derivative bound
   follows from $a<2B$, $E\le4B$ and $91B<99B$.
 
-I found no outstanding discrepancy in those transitions. The recovery
+With the precision correction above, the recovery
 argument is a separate deduction using the exact recurrence. The
 [Lean audit](../cartierlean/README.md) verifies the local implication
-and the two-model converse on coefficient sequences. The ghost
-derivation, its input estimates and the interval separation remain
-research arguments.
+and the two-model converse on coefficient sequences. The [cycle two audit](../rangeslean/README.md)
+also verifies the interval separation and injectivity of the normalized
+formula. The ghost derivation, estimates and summation to the formula
+remain research arguments. See the [independent restart check](../recheck/README.md)
+for the precision repair and the classification of the last sign.
 
 ## Independent numerical comparison
 

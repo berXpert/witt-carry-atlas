@@ -1,4 +1,4 @@
-Verified Delta_2 in degrees 27 through 32
+Verified Delta_2 in degrees 27 through 35
 11111 424 36 1 46 1
 11 424 6 2 10 1
 1111 424 18 2 28 1

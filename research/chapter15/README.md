@@ -132,7 +132,7 @@ the separate optimization of exactly n unprotected readings.
 | Direction | Decision before committing a new cycle |
 |---|---|
 | 15.4 Robust reconstruction | Determine the remaining whole-word minima and classify when $m+1$ probes suffice. Keep unknown errors separate. |
-| 15.5 [Missing powers](../missing-powers/README.md) | Seek an obstruction at zero that invariant control polynomials fail to satisfy. |
+| Unassigned · [Missing powers](../missing-powers/README.md) | Seek an obstruction at zero that invariant control polynomials fail to satisfy. |
 | 15.6 [Normalized cancellation](../arithmetic/astra/normalized-excess/README.md) | Compare growth of excess with the scale of the original order on the same words. |
 | 15.7–8 [Frobenius profiles](../frobenius/conjugacy.md) and [arithmetic](../../ratios/common-series/arithmetic.md) | Specify calibration, the generation index versus $9e/d$, and the cost of returning to genuine words. |
 | 15.9 [Representation complexity](../arithmetic/projective-blocks.md) | Separate shortest legal suffix length from the cost of finding one. |
@@ -145,11 +145,14 @@ the separate optimization of exactly n unprotected readings.
 For every fixed $k\ge2$ the order at $T_1$ alone determines $h$ for
 $1\le h<k$. The [derivative proof](derivative/README.md) and
 [separation proof](elliptic/recovery.md) give this research result.
-[Lean](cartierlean/README.md) verifies the coefficient implications.
+[Lean](rangeslean/README.md) verifies the coefficient implications and
+injectivity given the exact normalized order formula.
 [Two engines](elliptic/review.md) agree on all 44 eligible observations
-through $k=12$.
+through $k=12$. A [single-engine extension](census13/README.md) at
+$k=13$ confirms all twelve forecasts.
 
-The [dedicated roadmap](elliptic/ROADMAP.md) follows the stronger
-[one-point conjecture](one-point/README.md) from 15.3. It separates
-the derivative residue test, the coefficient calculation on marked
-cubics and the injectivity question.
+The [gap and sign law](gap/README.md) determines the second noncube
+exponent relative to the first. At $h=1$ the gap jumps from 4 to 16
+at $k=5$. The [independent review](recheck/README.md) repairs the
+precision and treats both terminal digits. The [dedicated roadmap](elliptic/ROADMAP.md)
+continues with recovery after the common order is removed.

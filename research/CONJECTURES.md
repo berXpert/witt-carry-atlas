@@ -983,7 +983,7 @@ ternary elimination.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
-checks. Lean verifies C15.1–2 and the local coefficient statements in C15.15. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
+checks. Lean verifies C15.1–2, C15.15 and the conditional statement C15.22. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -1005,7 +1005,12 @@ checks. Lean verifies C15.1–2 and the local coefficient statements in C15.15. 
 | C15.16 | For $1\le h<k$ and $w=1^{2h}2\,1^{2(k-h)}2$, the exact derivative recurrence at one gives $p=3c_1+1$. | 🟢 [Derivation and finite seeds](chapter15/derivative/README.md) · 🟣 [Internal review](chapter15/elliptic/review.md) |
 | C15.17 | In C15.16 at fixed $k$, $c_1$ determines $h$ on either supersingular marked model. | 🟢 [Six disjoint ranges using C15.16](chapter15/elliptic/recovery.md) · 🔵 [Formula checks to 100](chapter15/elliptic/recovery.py) |
 | C15.18 | On the original eligible domain the only origin ties are $h=1,3$ at four and all $h\ge4$ congruent to one modulo three at each eligible $k\ge9$. | 🟢 [Deduction from the C15.4 recurrence](chapter15/elliptic/origin.md) |
-| C15.19 | The 44 eligible rows through twelve have distinct $c_1$ at each level and $p_2-p_1\in\{4,10,16\}$ with a sign rule. | 🔵 [Two-engine replay](chapter15/elliptic/review.md) · 🟡 [Gap and sign extension](chapter15/census12/README.md#two-residue-classes) |
+| C15.19 | The 44 eligible rows through twelve have distinct $c_1$ at each level and $p_2-p_1\in\{4,10,16\}$ with a sign rule. | 🔵 [Two-engine replay](chapter15/elliptic/review.md) · Extension in C15.20 |
+| C15.20 | For every $h,v\ge1$ in C15.16 the gap and sign obey the [five cases](chapter15/elliptic/ROADMAP.md#cycle-two), with the $h=1$ switch at $k=5$. The two residue sections determine the listed quotient modulo $t^8$. | 🟢 [Transport through offset 46 and ten seeds](chapter15/gap/README.md) · 🔵 [66 windows](chapter15/gap/windows.txt) |
+| C15.21 | For the same runs, changing the last digit from 2 to 1 preserves residue one and shifts the Cartier order by $D/3$ with $D$ given by the terminal-sign formula. | 🟢 [Sign law](chapter15/recheck/README.md#changing-the-last-sign) · 🟣 [Restart precision repaired](chapter15/recheck/README.md#repair-at-weight-27) · 🔵 [33 pairs](chapter15/recheck/branches.txt) |
+| C15.22 | At fixed $k$ the normalized score is injective. Given `ExactOrder` for each input, equality of the first supersingular indices forces equality of placements. | ✅ [Lean proofs and external inputs](chapter15/rangeslean/README.md) · [Audit](chapter15/rangeslean/audit.txt) |
+| C15.23 | At thirteen all twelve orders, gaps and ratios match the frozen forecasts. The ratio $H=L/R$ distinguishes all placements through $z^{28370}$, with a tie one degree earlier. | 🔵 [One ghost driver, two quotient calculations](chapter15/census13/README.md) · [Replay](chapter15/census13/replay.sh) |
+| C15.24 | At fixed $k$ the adjacent differences of $H$ for $4\le h\le k-2$ have the proposed orders and leading trits, including the separate $h=4$ case. | 🟡 [Contact conjecture](chapter15/census13/contact-forecast.md) · 🔵 [Levels 6 through 13](chapter15/census13/README.md#discarding-the-absolute-order) |
 
 ## Current claims
 

@@ -84,10 +84,10 @@ def main():
         return Fraction(comb(3**(j+1), i), 3**(j+1)) - Fraction(comb(3**j, i), 3**j)
 
     delta = [scalar(4, i) - (scalar(2, i//3) if i%3 == 0 else 0)
-             for i in range(27, 33)]
+             for i in range(27, 36)]
     assert all(d.denominator == 1 for d in delta)
-    assert [int(d)%3 for d in delta] == [2, 0, 0, 0, 0, 0]
-    print('Verified Delta_2 in degrees 27 through 32')
+    assert [int(d)%3 for d in delta] == [2] + [0]*8
+    print('Verified Delta_2 in degrees 27 through 35')
     assert seed('1'*5, 424) == (36, 46)
     assert ghost('1'*5, 424)[36] == 1
     for h in range(1, 5):

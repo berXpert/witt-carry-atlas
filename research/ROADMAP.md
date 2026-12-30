@@ -381,9 +381,13 @@ The exact wire argument leaves arithmetic approximation open.
 **[15.5 · Elliptic geometry](chapter15/elliptic/ROADMAP.md)** answers C15.6
 at research level. The [derivative recurrence](chapter15/derivative/README.md)
 and [six ranges](chapter15/elliptic/recovery.md) recover $h$ from $c_1$ alone.
-[Lean](chapter15/cartierlean/README.md) verifies the coefficient implications.
-The [census](chapter15/census12/README.md) separates all eleven placements
-at twelve. Next, explain the second derivative residue class and its sign.
+[Lean](chapter15/rangeslean/README.md) verifies injectivity of the normalized
+formula and recovery given the exact derivative input. [Cycle two](chapter15/elliptic/ROADMAP.md#cycle-two)
+proves the gap and sign law at research level, including the switch at
+$k=5$, and [repairs the restart precision](chapter15/recheck/README.md).
+The [level-thirteen census](chapter15/census13/README.md) confirms
+all twelve forecasts. Next, prove or refute the proposed adjacent
+orders for recovery when the common order is unknown.
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 
