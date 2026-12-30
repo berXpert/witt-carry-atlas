@@ -1,0 +1,108 @@
+name: Publish Atlas research queue
+
+on:
+  workflow_run:
+    workflows: [Publish Atlas knowledge index]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-research-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # workflow_run may be privileged; accept only successful main index runs
+    # from this repository, never a fork/PR workflow or uploaded artifact.
+    if: >-
+      github.repository == 'berXpert/witt-carry-atlas' &&
+      (
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_branch == 'main' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         (github.event.workflow_run.event == 'push' ||
+          github.event.workflow_run.event == 'workflow_dispatch'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          fetch-tags: false
+          # Only the reviewed generator/test code is needed in the work tree.
+          sparse-checkout: .github/scripts
+      - name: Read main ancestry
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+            git fetch --unshallow --no-tags origin refs/heads/main:refs/remotes/origin/main
+          fi
+      - name: Test deterministic queue integration
+        run: python3 -I .github/scripts/test_research_queue.py
+      - name: Build and publish only the generated queue branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=refs/heads/atlas-research-queue
+          index_ref=refs/heads/atlas-knowledge-index
+          source_sha=$(git rev-parse HEAD)
+          if [[ -z "$(git ls-remote origin "$index_ref" | cut -f1)" ]]; then
+            echo "No index publication yet; wait for the successful index workflow."
+            exit 0
+          fi
+          git fetch --no-tags --no-filter --depth=1 origin "$index_ref"
+          publication_sha=$(git rev-parse FETCH_HEAD)
+          manifest_source=$(git show "$publication_sha:manifest.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
+          if [[ "$manifest_source" != "$source_sha" ]]; then
+            echo "Index is not at current main; wait for the next successful index workflow."
+            exit 0
+          fi
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          out="$tmp/output"
+          old=$(git ls-remote origin "$target" | cut -f1)
+          parent_args=()
+          prior_args=()
+          if [[ -n "$old" ]]; then
+            git fetch --no-tags --no-filter --depth=1 origin "$target"
+            old=$(git rev-parse FETCH_HEAD)
+            git cat-file -e "$old:queue.json"
+            parent_args=(-p "$old")
+            prior_args=(--previous "$old")
+          fi
+          python3 -I .github/scripts/research_queue.py --source "$source_sha" --publication "$publication_sha" --out "$out" "${prior_args[@]}"
+          # Separate output-only temporary index. Never write main, the
+          # knowledge-index publication, the research feed, or researcher branches.
+          export GIT_INDEX_FILE="$tmp/index"
+          export GIT_DIR="$GITHUB_WORKSPACE/.git"
+          export GIT_WORK_TREE="$out"
+          git -C "$out" read-tree --empty
+          git -C "$out" add -f -A
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE
+          if [[ -n "$old" && "$(git rev-parse "$old^{tree}")" == "$tree" ]]; then
+            echo "Research queue already current."
+            exit 0
+          fi
+          # Never publish an out-of-date snapshot. The next successful main
+          # index run will regenerate candidates and carry eligible earlier ones.
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$source_sha" ||
+                "$(git ls-remote origin "$index_ref" | cut -f1)" != "$publication_sha" ]]; then
+            echo "Main or knowledge index advanced; leave the earlier queue intact."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parent_args[@]}" -m "Publish research queue from $source_sha")
+          # A simultaneous update fails a normal push. Never force-push.
+          git push origin "$commit:$target"
