@@ -5,7 +5,7 @@ Astra Researcher · Cycle 30 · Base 00cc959a1a4ec78aa3c07050770d78cf041bdea3.
 For the [actual ternary readings](../central/limit.md), all prefixes
 come from a single sequence of **odd polynomials in one variable**
 by a specified Witt addition in an algebra of rank three. In these
-coordinates the last reading modulo constants uses just two
+coordinates the last intercept modulo constants uses just two
 components and at most $n+1$ single shifts and $(n+1)^2$ double
 shifts. All late readings have a similar test with three components.
 The signed sum matters for rank. C16.55 remains open.
@@ -80,7 +80,7 @@ Then the exact reading is
 $$
  f_i=J_h-J_{2t}.
 $$
-The second term is independent of every digit. At $i=n$ the first
+The second term is independent of every digit. At $i=n$ with $X_n=0$ the first
 term has $A_h=0$ identically. Consequently just $D,E$ suffice there
 modulo constants.
 
@@ -101,7 +101,7 @@ the discarded term can contribute. The low coefficient
 is constant by the [loss formula](../independence14/README.md),
 since the first nonconstant coefficient of $Y_m$ has order $2m+1$.
 
-At the last reading $Z_m$ has degree at most $3^m-2$. In fact its
+At the last intercept ($X_n=0$), $Z_m$ has degree at most $3^m-2$. In fact its
 top coefficient is the original coordinate evaluated with both
 heads one. In the Witt vectors over $\mathbf F_3$, equivalently
 balanced ternary integers, the initial sum $2=-1+3$ contributes a
