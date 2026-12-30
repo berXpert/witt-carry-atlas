@@ -22,10 +22,10 @@ operations](cost/README.md) determine what has to be shared.
 | Question | Current evidence | What remains |
 |---|---|---|
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain which [admissible start](window/README.md) wins beyond the small census. |
-| 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Improve the [linear central lower bound](growth26/README.md) toward exponential growth. Extend the [matched base comparison](matched/README.md) to different layouts. |
+| 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Prove the [balanced exponent criterion](suffix27/README.md) for exponential growth. Extend the [matched base comparison](matched/README.md) to different layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md) and [the equality correction](equality/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](erasure26/README.md) protect the five-digit flag. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. Resolve the hexagon at [2,17]. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](erasure27/README.md) protect the five-digit flag. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. Close the [remaining gap](polygon27/README.md) at [2,17]. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,24 +34,56 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-six.** The priority is [C16.55](central/limit.md).
-To reach the one-half limit, one middle cut needs rank $3^{j-o(n)}$
-at $j=\lfloor(n-1)/2\rfloor$. The new argument uses one column from
-each of several readings. Even perfect independence among those
-columns would only give linear growth. Next take **many suffix
-coefficients from the same late reading** and measure what remains
-after projecting out the columns already found.
+**After cycle twenty-seven.** The first priority is [C16.55](central/limit.md).
+The one-half limit now has an equivalent test in [one late reading](suffix27/README.md).
+Fix only $o(n)$ intervening exponents. Among permutations of equal numbers
+of zeros, ones and twos on the rest, seek rank $3^{j-o(n)}$ modulo the
+earlier readings, constant and all-square columns. Here $j=\lfloor(n-1)/2\rfloor$.
+It suffices to bound the loss of rank by a subexponential factor.
+The six-digit exception warns against requiring independence for every type.
 
 | Experiment | Next test |
 |---|---|
-| 1 · Carry tensor | Vary suffix exponents in a growing block. Seek a rank bound for the resulting family using the [weighted recurrence](growth26/README.md). |
-| 2 · Boundaries | Determine when raw and normalized [gap ranks](census13/README.md) diverge across generations. Separate inherited discrepancies from new roots. |
-| 3 · Cancellation | Bound the first mismatch with the [27th power](highroot/README.md) before degree $5m$ and treat the [zero boundaries](roots/README.md) separately. Prove the [two cutoffs](windowslean/README.md) for all reachable ties. |
-| 4 · Chapter 15 | Test seven readings for [flag protection](erasure26/README.md) and [identity](../chapter15/minima/five.md) on the same 243 words. |
-| 5 · ATG bridge | At [2,17] on the regular hexagon a rank-24 cut escapes the [integer-dimension argument](polygon26/README.md). Seek a lower bound or a cheaper network. |
+| 1 · Carry tensor | At lengths eleven and twelve, measure the most balanced types separately and together. Explain dependencies using lower terms of the [determinant](suffix27/scalar.md). The leading term alone runs out of suffix positions. |
+| 2 · Boundaries | Explain the change of shared space after cut nine in the [length-fifteen flags](fifteen/README.md). Predict where it moves after another generation. |
+| 3 · Cancellation | Prove the [prefix mismatches](fifteen/short.md) occur before the cutoff at all lengths. In Lean, address the [boundary coefficient](cutoffslean/README.md) at $5m$. Keep ordinary and zero-ending cases separate. |
+| 4 · Chapter 15 | For seven [protected readings](erasure27/README.md), test exactly two high degrees and at most two balanced columns. Use the 86 pairs with common four-digit prefix to filter five lows. |
+| 5 · ATG bridge | At [2,17] compare neighboring cuts in one network. [Fixed per-prime weights](polygon27/README.md) cannot certify six, even with more directions. |
 
-[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-six)
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-seven)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-seven · What one late reading can carry
+
+**Growing prefix cuts.** The [new determinant](suffix27/scalar.md) proves
+full rank for a single late reading at a prefix of length
+$\lfloor\frac12\log_3\log_3 n\rfloor$ for sufficiently large $n$.
+The whole vector has full rank at $j$ once $n\ge6\cdot3^j-3j-5$.
+The central cut is farther away. In the [finite test](suffix27/README.md),
+70 of 71 exponent types reached their maximum possible rank modulo the
+baseline. At ten digits the three balanced types add 30 dimensions each
+in isolation and 70 together.
+
+**A necessary match for high stems.** [Lean](cutoffslean/README.md)
+discharges the two numerical assumptions of Cycle 26 for every safe tie.
+For a safe high tie ending in two units, the ordinary case requires delayed
+order at least $3m$. The short case requires order exactly $5m/2$ and
+agreement with a 27th power below $5m$. A [written reduction and finite
+checks](fifteen/short.md) exclude all 661,036 short-window ties at fifteen.
+The universal converse remains open.
+
+**Equal ranks can hide different spaces.** Among generated length-fifteen
+stems the [direct check](fifteen/README.md) confirms 410 raw and 326
+normalized gap pairs and 94 controls. Eight gaps came from four parents
+that passed child reversal. The two indicators have identical ranks at
+all fourteen internal cuts, but only one side of the flattening has the
+same span at each cut. The other side changes after cut nine.
+
+**Two open minima.** A [seven-reading solution](erasure27/README.md) for
+either the flag or the whole word needs at least five low degrees and
+at least five unbalanced columns. The [regular hexagon](polygon27/README.md)
+at [2,17] costs more than 5.99881 and at most six in units of $\log_2 3$.
+The lower bound uses nine tilted and axial projections.
 
 ## Cycle twenty-six · What crosses the middle cut?
 

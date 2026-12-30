@@ -7,10 +7,11 @@ In the model of distinct predetermined degrees and one known erasure,
 any seven-set would have to satisfy **both** restrictions below.
 
 * At least five degrees are in $1,\ldots,484$.
-* At least three columns are unbalanced on the 243 words. A balanced
-  column has 81 occurrences of each symbol.
+* At least three columns are unbalanced on the 243 words by the search
+  here, strengthened to [at least five](../../chapter16/erasure27/README.md)
+  in Cycle 27. A balanced column has 81 occurrences of each symbol.
 
-Consequently a successful seven-set would have to discard at least two
+Consequently a successful seven-set would have to discard at least three
 of the original pivots $716,712,696,644,484$. It cannot even contain
 a five-reading bijection in other degrees, since each column of such
 a bijection would be balanced.
@@ -83,8 +84,12 @@ for sets retaining the original pivots.
 
 ## Remaining search
 
-The two exclusions overlap. They say nothing decisive about a candidate
-with zero, one or two high degrees and at most four balanced columns.
+[Chapter 16 cycle 27](../../chapter16/erasure27/README.md) strengthens
+the balance condition to **at most two balanced columns**, even for the
+weaker flag problem. The two searches above retain their original scope.
+
+The exclusions overlap. Candidates with zero, one or two high degrees
+and at most two balanced columns remain open.
 A next search can split by these three high counts. For each prefix triple,
 the low columns must still separate each pair twice. Across different
 prefixes the deficit is two minus the number of high distinctions, truncated

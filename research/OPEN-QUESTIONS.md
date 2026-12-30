@@ -26,14 +26,15 @@ the same depth.
 
 ## Chapter 16
 
-Can a block of varying suffix exponents give exponentially many
-[central directions](chapter16/growth26/README.md) in a single late reading?
-Can their rank reach the rate required by the [one-half criterion](chapter16/central/limit.md)?
+Can one [balanced suffix family](chapter16/suffix27/README.md)
+attain rank $3^{j-o(n)}$ modulo the all-square and earlier columns?
+What controls the dependencies left by the [leading-term obstruction](chapter16/suffix27/scalar.md)?
 
-Can the [short window](chapter16/highroot/README.md) match a 27th power
-all the way to the threshold? Do all unit-ending ties satisfy the
-[two Lean cutoffs](chapter16/windowslean/README.md)? Can a raw or normalized
-[gap](chapter16/census13/README.md) arise outside 122 versus 211?
+Can the [short-window prefix tests](chapter16/fifteen/short.md)
+force a mismatch at all lengths? Can the [local Lean exclusion](chapter16/cutoffslean/README.md)
+be discharged for all unit-ending ties? Can a raw or normalized
+[gap](chapter16/fifteen/README.md) arise outside 122 versus 211?
+What determines the change of shared space after cut nine?
 
 Does every high stem have the form u0b with u a unit-ending tie?
 The [generated trees](chapter16/balance/README.md) preserve the
@@ -49,15 +50,15 @@ reach eight times its stem depth?
 
 Can the [descent rule](chapter16/guard/descent.md) be reversed for
 every word? Do seven readings suffice after one loss for the [five-digit
-flag](chapter16/erasure26/README.md), for identity, or for neither?
-Can the [hexagon bound](chapter16/polygon26/README.md) reach [2,17]? See the
+flag](chapter16/erasure27/README.md), for identity, or for neither?
+Can [neighboring cuts](chapter16/polygon27/README.md) force cost six at [2,17]? See the
 [cross-chapter review](../RETROSPECTIVE.md) for limits and evidence.
 
 ## Chapter 15
 
 1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [two intervals](chapter15/erasure/README.md#cost-in-the-measured-range) at $(p,m)=(3,5),(2,7)$. Can [shared parity](chapter15/sixbit/README.md) save another reading beyond $2m-3$?
    * Can $2m-3$ readings retaining the pivots suffice for every sufficiently large binary length? At $m=7$ the whole-word construction already beats the [reviewed window bound](chapter15/binaryreview/README.md#from-the-window-to-all-lengths).
-   * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with at most two degrees above 484 and at most four balanced columns?
+   * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with at most two degrees above 484 and [at most two balanced columns](chapter16/erasure27/README.md)?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
 3. Does $(c_0,c_1)$ recover $h$ at every eligible $k$? [The strict inequality](chapter15/review/cartier.md) is proved at research level. The next eligible placement comparison is $k=12$. The first component alone already fails at $k=4$.

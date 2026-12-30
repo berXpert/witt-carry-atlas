@@ -1455,6 +1455,31 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle twenty-seven
+
+Use Bash with assertions enabled and the same prerequisites as cycle
+twenty-six. The [suffix replay](research/chapter16/suffix27/README.md#checks)
+generates table5 through table10 and checks the determinant and the
+71 types. The [two erasure searches](research/chapter16/erasure27/README.md#replay)
+use a separate five-digit input and four shards each. Both run
+independently of the length-fifteen calculation.
+
+For the following checks set T to the directory with atlas1 through
+atlas13 from [cycle twenty-six](#cycle-twenty-six). The [endpoint
+replay](research/chapter16/fifteen/README.md#replay) compares the
+full ledger as well as the short-window counts. The [nine-normal
+certificate](research/chapter16/polygon27/README.md) uses only the
+Python standard library. The [Lean audit](research/chapter16/cutoffslean/README.md#replay)
+prints 27 axiom reports.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+python3 -B "$D/polygon27/check.py" | diff -u "$D/polygon27/results.txt" -
+JOBS=4 bash "$D/fifteen/replay.sh" "$T"
+(cd lean && lake build WittCarryAtlas.High16.ShortDefect && lake env lean Audit16Cutoffs.lean)
+```
+
 ### Cycle twenty-six
 
 From the repository root use Bash, Python 3.10+, C++17, GMP and the
