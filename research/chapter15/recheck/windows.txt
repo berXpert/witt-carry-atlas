@@ -1,0 +1,25 @@
+i, minimum pre-zero bound, minimum direct bound, required bound
+0 6 27/2 6
+1 9 63/2 7
+2 18 81/2 9
+3 54 243/2 20
+4 81 567/2 36
+5 162 729/2 54
+6 486 729/2 108
+7 729 2187/2 162
+8 1458 5103/2 324
+9 4374 6561/2 486
+10 6561 19683/2 972
+11 13122 45927/2 1458
+Rational restart: X below 6, Y below 7
+Rational restart: x below 9, R below 20
+Rational restart: z below 36, including coefficient +1 on Z^27
+z cutoff 33 old term multiplier 1 first weights S,Y3: 45 138 error: 141
+z cutoff 36 old term multiplier 1 first weights S,Y3: 45 138 error: >=144
+z cutoff 33 old term multiplier 0 first weights S,Y3: 48 138 error: 141
+z cutoff 36 old term multiplier 0 first weights S,Y3: 48 138 error: >=144
+z cutoff 33 old term multiplier -1 first weights S,Y3: 45 138 error: 141
+z cutoff 36 old term multiplier -1 first weights S,Y3: 45 138 error: >=144
+First derivative weights after a: U1, U2 internal, U2 terminal: 7 31 25
+U3 sign 1 first formal weight after a: 85 R-dependent: True
+U3 sign -1 first formal weight after a: 85 R-dependent: False
