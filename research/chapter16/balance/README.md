@@ -40,6 +40,10 @@ the remainder is itself a unit-ending tie. Read those stripped blocks
 in their original order. Flip the signs of blocks 1, 3, 5 and so on.
 For example 1010101 pairs with 1020102. All zero positions are preserved.
 
+[Cycle 26 in Lean](../windowslean/README.md) realizes the transfer and
+mirror pairing on actual words with the two stated numeric cutoffs
+and both initial orders below eight times depth.
+
 ## The depth law
 
 For a parent meeting the [window conditions](../exchange7/README.md)

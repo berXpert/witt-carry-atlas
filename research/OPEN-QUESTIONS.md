@@ -26,10 +26,14 @@ the same depth.
 
 ## Chapter 16
 
-Can the [short window](chapter16/highroot/README.md) match a 27th power
-all the way to the threshold? Can a [hidden high-order gap](chapter16/roots/reversal.md)
-arise outside 122 versus 211? Compare its rank with the ordinary reversal flag.
+Can a block of varying suffix exponents give exponentially many
+[central directions](chapter16/growth26/README.md) in a single late reading?
+Can their rank reach the rate required by the [one-half criterion](chapter16/central/limit.md)?
 
+Can the [short window](chapter16/highroot/README.md) match a 27th power
+all the way to the threshold? Do all unit-ending ties satisfy the
+[two Lean cutoffs](chapter16/windowslean/README.md)? Can a raw or normalized
+[gap](chapter16/census13/README.md) arise outside 122 versus 211?
 
 Does every high stem have the form u0b with u a unit-ending tie?
 The [generated trees](chapter16/balance/README.md) preserve the
@@ -44,8 +48,9 @@ reach eight times its stem depth?
 
 
 Can the [descent rule](chapter16/guard/descent.md) be reversed for
-every word? Does the minimum one-erasure flag set become smaller than
-the minimum identity set at five ternary digits? See the
+every word? Do seven readings suffice after one loss for the [five-digit
+flag](chapter16/erasure26/README.md), for identity, or for neither?
+Can the [hexagon bound](chapter16/polygon26/README.md) reach [2,17]? See the
 [cross-chapter review](../RETROSPECTIVE.md) for limits and evidence.
 
 ## Chapter 15

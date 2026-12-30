@@ -1,5 +1,9 @@
 # Which branch passes degree 14r?
 
+[Cycle 26](../windowslean/README.md) derives the word-level exchange and
+depth recursion from explicit numeric conditions. The earlier abstract
+series argument follows.
+
 Base `5caaa32333417d2be7aa7201d071ede90aa3507f`. This formalizes
 the arithmetic of [the high-branch exchange](../exchange7/README.md)
 in the [ternary series model](../descentlean/README.md) using Lean

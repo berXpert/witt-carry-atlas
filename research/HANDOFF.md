@@ -1002,6 +1002,26 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle twenty-six base `5c395c7fa5eb2e6d4000f3a057d95163600ea982`,
+after integrating the [Chapters 15–17 review](audits/chapters15-17/README.md)
+from `371eefbd`. [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-six).
+
+- `codex/astra-16-growth` · `3cb7d1def5079ae609d1dc109790a4754d34bee3`
+- `codex/lean-16-windows` · `7d329a1cd69cb487e6f52207db40175214538fcb`
+- `codex/vela-16-census` · `4030e4ec43f26dd2e9e090b24f30a19a799b3b94`, with the length-fourteen control frozen at `be0d08fa`
+- `codex/vela-16-cycle26` · mask correction `ba2dec1b`, six-reading exclusion `701524de`, regular polygons `00252de6` with arithmetic correction `bbc612a4`
+
+At length thirteen all three forecasts held, with 55,194 high stems
+per side and 12,532 unequal last-sign pairs. The [census](chapter16/census13/README.md) also reports 84 raw gaps under
+whole-word negation, a separate comparison.
+Next isolate multiple columns per late reading and test them modulo
+the [finite-difference columns](chapter16/growth26/README.md).
+For the converse, separate exceptional zero edges, the two zero
+boundaries and the 27th-power obstruction. The length-fourteen control
+does not count new roots. For generated branches at fifteen, test
+410 raw and 326 normalized pairs. Include the four root pairs with
+unequal orders despite successful reversal at thirteen.
+
 Cycle twenty-five base `5caaa32333417d2be7aa7201d071ede90aa3507f`.
 [Converse](chapter16/roots/README.md) · [Signed gaps](chapter16/roots/reversal.md) · [Replay](../CHECKS.md#cycle-twenty-five).
 

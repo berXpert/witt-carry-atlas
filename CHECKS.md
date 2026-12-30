@@ -1455,6 +1455,43 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle twenty-six
+
+From the repository root use Bash, Python 3.10+, C++17, GMP and the
+pinned Lean environment. Keep assertions enabled and set the GMP
+include and library paths if necessary. The [rank](research/chapter16/growth26/README.md),
+[polygon](research/chapter16/polygon26/README.md) and
+[erasure](research/chapter16/erasure26/README.md) checks can run
+without the full census.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+for x in growth26 polygon26; do
+  python3 -B "$D/$x/check.py" | diff -u "$D/$x/results.txt" -
+done
+R=research/audits/chapters15-17
+bash "$R/flag.sh"
+python3 -B "$R/hexagon.py" --rows > "$T/rows"
+c++ -std=c++17 -O3 "$D/erasure26/six.cpp" -o "$T/six"
+for i in 0 1 2 3; do "$T/six" "$i" 4 < "$T/rows"; done | diff -u "$D/erasure26/results.txt" -
+(cd lean && lake build WittCarryAtlas.High16.WordTree && lake env lean Audit16Windows.lean)
+```
+
+Generate all tables once, or reuse complete atlas1 through atlas13
+in T. The largest table has 1,594,323 rows. Add `-fopenmp` to the
+first compile when supported to speed up the traversal.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+c++ -O3 -std=c++17 "$D/ancestry/scan.cpp" -lgmpxx -lgmp -o "$T/scan"
+for n in {1..13}; do "$T/scan" "$n" > "$T/atlas$n"; done
+bash "$D/census13/replay.sh" "$T" | diff -u "$D/census13/results.txt" -
+```
+
 ### Cycle twenty-five
 
 Use Bash and the same prerequisites and atlas tables T as cycle twenty-four below.
