@@ -1403,6 +1403,21 @@ See
 
 ## Chapter 15
 
+**15.5 · Cycle three.** From fetched `047be55ce10169cf1ab13f80f8565568ffd3112d`,
+coordination on `codex/vela-15-e3` integrated the following heads.
+
+| Assignment | Head | Merge into coordination |
+|---|---|---|
+| Astra Researcher · `codex/astra-15-contact` · [prefix theorem](chapter15/contacts3/README.md) | `7a5e7ff2` | `4bc769fb` |
+| Vela · `codex/vela-15-ratio` · [independent quotient review](chapter15/ratio3/README.md) | `b852d08d` | `1cc78667` |
+| Astra Lean · `codex/lean-15-increments` · [increment proof](chapter15/incrementslean/README.md) | `98275675` | `3d76cbe6` |
+| Coordination · [transfer, recovery and decoder](chapter15/projective3/README.md) | `a8b39053` | Direct commit |
+
+C15.24–26 give the signed law and placement recovery at research level.
+C15.27 formalizes the integer recurrence route with an explicit first
+Euler order hypothesis for the coefficient statement. [Replay](../CHECKS.md#chapter-15-elliptic-cycle-three)
+before extending to [joint recovery in cycle four](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four).
+
 **15.5 · Cycle two.** All work started from fetched
 `d8274db691c6d17c6173d467377c583c0135b37d`. Coordination on
 `codex/vela-15-e2` froze the level-thirteen [forecasts](chapter15/census13/audit.md)
@@ -1416,10 +1431,10 @@ at `d349cca4`. The precision repair at `b880dff0` leaves C15.16 unchanged.
 | Astra Lean · `codex/lean-15-ranges` · [C15.22](chapter15/rangeslean/README.md) | `a8f6677f` | `f6d0c5ac` |
 
 Coordination verified all twelve [level-thirteen windows](chapter15/census13/README.md)
-and the new $h=11,12$ contact. C15.23 is finite and C15.24 remains open.
+and the new $h=11,12$ contact. C15.23 is finite. Cycle three resolves C15.24.
 
 [Combined checks](../CHECKS.md#chapter-15-elliptic-cycle-two) ·
-[Resume cycle three](chapter15/elliptic/ROADMAP.md#resume-here--cycle-three).
+[Cycle three](chapter15/elliptic/ROADMAP.md#cycle-three).
 
 **15.5 · Cycle one · [Elliptic geometry](chapter15/elliptic/ROADMAP.md).** From
 `00cc959a1a4ec78aa3c07050770d78cf041bdea3`, the [pilot](chapter15/one-point/README.md)

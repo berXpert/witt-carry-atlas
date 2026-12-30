@@ -226,7 +226,7 @@ Thus the normalized quotient alone distinguishes placements through
 twelve once formed. Forming it requires alignment by $p_1$.
 The [level-thirteen extension](../census13/README.md#discarding-the-absolute-order)
 checks the next level, using $H=zF_{k,h}(z)$ and hence indices larger
-by one. Persistence at arbitrary levels remains open.
+by one. The [signed contact theorem](../projective3/README.md) proves persistence at every level.
 
 ## Replay
 

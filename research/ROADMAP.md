@@ -381,13 +381,15 @@ The exact wire argument leaves arithmetic approximation open.
 **[15.5 · Elliptic geometry](chapter15/elliptic/ROADMAP.md)** answers C15.6
 at research level. The [derivative recurrence](chapter15/derivative/README.md)
 and [six ranges](chapter15/elliptic/recovery.md) recover $h$ from $c_1$ alone.
-[Lean](chapter15/rangeslean/README.md) verifies injectivity of the normalized
-formula and recovery given the exact derivative input. [Cycle two](chapter15/elliptic/ROADMAP.md#cycle-two)
+[Lean](chapter15/incrementslean/README.md) derives residue, normalization
+and numerical injectivity from the discrete increments. [Cycle two](chapter15/elliptic/ROADMAP.md#cycle-two)
 proves the gap and sign law at research level, including the switch at
 $k=5$, and [repairs the restart precision](chapter15/recheck/README.md).
 The [level-thirteen census](chapter15/census13/README.md) confirms
-all twelve forecasts. Next, prove or refute the proposed adjacent
-orders for recovery when the common order is unknown.
+all twelve forecasts. [Cycle three](chapter15/projective3/README.md)
+proves the signed contact law and recovers placement without the common
+order or level from two labeled readings. Next, determine the
+[precision for recovering the terminal digit too](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four).
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 

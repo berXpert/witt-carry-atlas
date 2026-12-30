@@ -9,6 +9,7 @@ does not assume monotonicity in $h$ or use the origin calculation.
 [Cycle two in Lean](../rangeslean/README.md) proves injectivity of the
 normalized formula below, with its ratio bounds. The connection between
 the actual derivative and this formula is the `ExactOrder` hypothesis.
+[Cycle three](../incrementslean/README.md) derives it from the predicted first Euler order.
 
 ## Summing the increments
 

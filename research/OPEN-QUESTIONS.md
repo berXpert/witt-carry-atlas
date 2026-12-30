@@ -52,7 +52,7 @@ after one loss for the five-digit flag or the word? Does the
    * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with [none of the five pivots](chapter16/pivots29/README.md), [at most one high degree](chapter16/erasure28/README.md) and [at most two balanced columns](chapter16/erasure27/README.md)?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
-3. The [gap and sign law](chapter15/gap/README.md) leaves all $h\ge4$ tied. Does the quotient of the two residue sections determine $h$ at fixed $k$ without knowing the absolute order? Prove or refute the [predicted adjacent contacts](chapter15/census13/contact-forecast.md). See [15.5 cycle three](chapter15/elliptic/ROADMAP.md#resume-here--cycle-three).
+3. [Two readings recover placement](chapter15/projective3/README.md) with the common order and level removed. At fixed level, do they also recover the terminal digit? Is $h=k-1$ always the deepest sign comparison, as [observed through nine](chapter15/ratio3/README.md#sharp-finite-depths-at-fixed-level)? See [15.5 cycle four](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four).
 
 See the [cycle decision](chapter15/review/README.md#cycle-two-decision). The following Chapter 13–14 questions remain on record for later review.
 

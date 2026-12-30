@@ -145,8 +145,8 @@ the separate optimization of exactly n unprotected readings.
 For every fixed $k\ge2$ the order at $T_1$ alone determines $h$ for
 $1\le h<k$. The [derivative proof](derivative/README.md) and
 [separation proof](elliptic/recovery.md) give this research result.
-[Lean](rangeslean/README.md) verifies the coefficient implications and
-injectivity given the exact normalized order formula.
+[Lean](incrementslean/README.md) proves numerical injectivity from the
+increments and recovery given the predicted first Euler order.
 [Two engines](elliptic/review.md) agree on all 44 eligible observations
 through $k=12$. A [single-engine extension](census13/README.md) at
 $k=13$ confirms all twelve forecasts.
@@ -154,5 +154,7 @@ $k=13$ confirms all twelve forecasts.
 The [gap and sign law](gap/README.md) determines the second noncube
 exponent relative to the first. At $h=1$ the gap jumps from 4 to 16
 at $k=5$. The [independent review](recheck/README.md) repairs the
-precision and treats both terminal digits. The [dedicated roadmap](elliptic/ROADMAP.md)
-continues with recovery after the common order is removed.
+precision and treats both terminal digits. The [signed contact proof](projective3/README.md)
+recovers $h$ from two labeled readings even with unknown common order,
+unit, level and terminal digit. The [dedicated roadmap](elliptic/ROADMAP.md)
+continues with joint recovery of placement and terminal digit.
