@@ -1,0 +1,99 @@
+n 3 pairs 1 suffixes 3
+U rank 1 det 1 rows 0 cols 2
+V rank 1 det 1 rows 0 cols 2
+stack rank 2 det 1 rows 0-1 cols 0,2
+intersection 0
+rank U+V 1 kernel gains 1 1
+linear U V stack intersection 1 1 1 1
+quadratic U V stack intersection 0 1 1 0
+nonconstant U V stack intersection 1 1 2 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 1
+n 4 pairs 1 suffixes 9
+U rank 1 det 1 rows 0 cols 8
+V rank 1 det 2 rows 0 cols 8
+stack rank 2 det 2 rows 0-1 cols 7-8
+intersection 0
+rank U+V 1 kernel gains 1 1
+linear U V stack intersection 0 1 1 0
+quadratic U V stack intersection 1 1 2 0
+nonconstant U V stack intersection 1 1 2 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 1
+n 5 pairs 4 suffixes 9
+U rank 4 det 1 rows 0-3 cols 5-8
+V rank 4 det 1 rows 0-3 cols 5-8
+stack rank 8 det 2 rows 0-7 cols 0,2-8
+intersection 0
+rank U+V 4 kernel gains 4 4
+linear U V stack intersection 3 3 3 3
+quadratic U V stack intersection 3 3 3 3
+nonconstant U V stack intersection 4 4 6 2
+constant kernels U V common 0 0 0 obstruction rank 2
+stack excess over block height 2
+n 6 pairs 4 suffixes 27
+U rank 4 det 1 rows 0-3 cols 22,24-26
+V rank 4 det 2 rows 0-3 cols 23-26
+stack rank 8 det 2 rows 0-7 cols 19-26
+intersection 0
+rank U+V 4 kernel gains 4 4
+linear U V stack intersection 4 4 8 0
+quadratic U V stack intersection 4 4 8 0
+nonconstant U V stack intersection 4 4 8 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 4
+n 7 pairs 13 suffixes 27
+U rank 13 det 2 rows 0-12 cols 14-26
+V rank 13 det 2 rows 0-12 cols 14-26
+stack rank 26 det 1 rows 0-25 cols 0,2-26
+intersection 0
+rank U+V 13 kernel gains 13 13
+linear U V stack intersection 9 9 9 9
+quadratic U V stack intersection 9 9 9 9
+nonconstant U V stack intersection 13 13 18 8
+constant kernels U V common 0 0 0 obstruction rank 8
+stack excess over block height 5
+n 8 pairs 13 suffixes 81
+U rank 13 det 2 rows 0-12 cols 68-80
+V rank 13 det 1 rows 0-12 cols 67,69-80
+stack rank 26 det 2 rows 0-25 cols 54,56-80
+intersection 0
+rank U+V 13 kernel gains 13 13
+linear U V stack intersection 13 13 26 0
+quadratic U V stack intersection 13 13 26 0
+nonconstant U V stack intersection 13 13 26 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 13
+n 9 pairs 40 suffixes 81
+U rank 40 det 2 rows 0-39 cols 41-80
+V rank 40 det 2 rows 0-39 cols 39,41,43-80
+stack rank 80 det 1 rows 0-79 cols 1-80
+intersection 0
+rank U+V 40 kernel gains 40 40
+linear U V stack intersection 27 27 27 27
+quadratic U V stack intersection 27 27 27 27
+nonconstant U V stack intersection 40 40 54 26
+constant kernels U V common 0 0 0 obstruction rank 26
+stack excess over block height 14
+n 10 pairs 40 suffixes 243
+U rank 40 det 1 rows 0-39 cols 201,204-242
+V rank 40 det 1 rows 0-39 cols 201,203,205-242
+stack rank 80 det 1 rows 0-79 cols 163-242
+intersection 0
+rank U+V 40 kernel gains 40 40
+linear U V stack intersection 40 40 80 0
+quadratic U V stack intersection 40 40 79 1
+nonconstant U V stack intersection 40 40 80 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 40
+n 11 pairs 121 suffixes 243
+U rank 121 det 1 rows 0-120 cols 121-122,124-242
+V rank 121 det 1 rows 0-120 cols 121,123-242
+stack rank 242 det 1 rows 0-241 cols 0,2-242
+intersection 0
+rank U+V 121 kernel gains 121 121
+linear U V stack intersection 81 81 81 81
+quadratic U V stack intersection 81 81 81 81
+nonconstant U V stack intersection 121 121 162 80
+constant kernels U V common 0 0 0 obstruction rank 80
+stack excess over block height 41
