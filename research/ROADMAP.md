@@ -92,7 +92,9 @@ finds just two optimal H,E,A triples under either orientation,
 (300,0,300) and (297,320,320). [KJ4](chapter18/knowledge-jet/kj4/README.md)
 finds four tangent minima. [KJ5](chapter18/knowledge-jet/kj5/README.md)
 needs six E positions with 120 quotient terms or four with 123.
-KJ6 asks for fixed linear readings after normalization.
+[KJ6](chapter18/knowledge-jet/kj6/README.md) compresses either
+normalized quotient optimally to four fixed linear readings, even
+with a shared decoder. KJ7 asks what key-dependent matrices save.
 
 [SM1](chapter18/small-model/README.md) closes the small-model test.
 One pair suffices at equal signs. Opposite signs need two at seven units.

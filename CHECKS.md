@@ -400,6 +400,23 @@ python3 -B research/chapter19/review/check.py
 
 ## Chapter 18
 
+### KJ6 linear readings
+
+From the root use Bash, Python 3.9+ with assertions, C++17, GMP
+and pkg-config. See [formal KJ6](research/chapter18/formal-kj6/README.md#replay)
+for the separate Lean build and axiom audit.
+
+~~~sh
+set -eo pipefail
+d=research/chapter18/knowledge-jet/kj6
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd research/chapter18/contact37 && python3 -B rows.py "$tmp/rows")
+bash "$d/population/replay.sh" "$tmp/rows"
+bash "$d/decoder/replay.sh" "$tmp/rows"
+bash "$d/review/replay.sh"
+~~~
+
 ### KJ5 projected E prefix
 
 From the root use Bash, Python 3.9+ with assertions, C++17, GMP

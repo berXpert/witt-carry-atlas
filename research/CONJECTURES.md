@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ6.1 · 🟢 [Four fixed linear readings](chapter18/knowledge-jet/kj6/README.md) are optimal on both normalized KJ5 populations, including for depth alone. Uses the finite conflict census.
+- C18.KJ6.2 · 🔵 [One combined table](chapter18/knowledge-jet/kj6/decoder/README.md) achieves both minima with 11 and 13 nonzero coefficients respectively, sharp by disjoint supports.
+- C18.KJ6.3 · 🟣 [Direct ghosts](chapter18/knowledge-jet/kj6/review/README.md) realize 64 directions for a 28-point obstruction from 42 parents at k=191.
+- C18.KJ6.4 · ✅ [LinearReadings and ReadingClique](chapter18/formal-kj6/README.md) prove the kernel criterion, clique calculation and conditional optimum. Conflict realization and matrix avoidance remain external.
+
 - C18.KJ5.1 · 🟢 [Minimum E prefix](chapter18/knowledge-jet/kj5/README.md) has uniform Pareto pairs (6,120) and (4,123) with the separately acquired quotient. Uses finite checks on the KJ4 domain.
 - C18.KJ5.2 · 🔵 [Fixed offsets](chapter18/knowledge-jet/kj5/decoder/README.md) need 11 and 13 coordinates respectively after the specified tangent normalization.
 - C18.KJ5.3 · 🟣 [Nine direct matches](chapter18/knowledge-jet/kj5/review/README.md) give different child depths, including three full-quotient controls.
