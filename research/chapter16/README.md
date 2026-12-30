@@ -34,20 +34,51 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-nine.** The [one-half limit](central/limit.md)
-remains open. A proof needs almost the entire exponential growth rate
-at a central cut. Even full rank at a slowly growing early cut leaves
-that question open. The next cycles will share time between this
-problem and the three priorities below.
+**After cycle thirty.** The universal high-stem converse C16.115
+and the one-half limit C16.55 both remain open. The new
+[ordinary](resonance30/README.md) and [four-thirds](fourths30/README.md)
+tests exclude whole families of continuations. A proof must still
+handle new starting words. For numeric rank the [cubic coordinate](prefix30/README.md)
+reduces the last intercept to two signed sums. We need a lower
+bound that survives their cancellation.
 
 | Cycle | Main question | Parallel work |
 |---|---|---|
-| 30 | **Universal high-stem converse, C16.115.** At the [ordinary resonances](converse29/ordinary.md) $3j=7m$ and $2j=5m$, can the delayed order reach $9m$? The stronger bound $8m$ already fails. | In Lean tackle the $4/3$ entry boundary. For the limit, identify a constraint that actual prefixes impose on the [common perturbation](signed29/recurrence.md). |
-| 31 | **Predictions.** The [original length-thirteen census](census13/README.md) passed. Finish the two unresolved numeric cuts at thirteen, then test the full balanced families at fourteen. | Check all remaining root classes at sixteen. C16.115 and transfer predict 1,429,838 high stems per side and 314,060 unequal last-sign flips. The short windows are already excluded. |
-| 32 | **Smaller open problems.** Decide the [regular hexagon](private29/README.md) at [2,13]. A third axis now allows a crossing product of 24 and one cut allows 21. | Test [seven readings](pivots29/README.md) with exactly one high degree outside the original pivots, then all-low sets. Return to the signed pair growth test with the prefix constraint from Cycle 30 if available. |
+| 31 | **Predictions.** Test cuts five and six at thirteen against 243 and 729, then expand the [fourteen-digit sample](signed29/README.md) toward all 630 columns. | Check all root classes at sixteen. The converse and transfer predict 1,429,838 high stems on each side and 314,060 unequal last-sign flips. For C16.115, trace the rank-one $7/3$ cases back to their first admissible prefixes. |
+| 32 | **Smaller open problems.** Decide the [hexagon](private29/README.md) at [2,13] and test [seven readings](pivots29/README.md) with one high degree outside the pivots. | Use translations $u\mapsto u\pm1$ to separate the two component sums and measure their cancellation. In Lean connect the unique $4/3$ triple to the earlier prefix tests. |
+| 33 | **Return to the universal questions.** Seek a restriction on actual words that excludes the remaining rank-one and corrected $5/2$ cases. | Use the rank measurements to choose a late reading for the one-half criterion. Check whether translation identities give a bound uniform in length. |
 
-[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-nine)
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-thirty)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle thirty · What persists through every later pair?
+
+**High stems.** The [exhaustive result](converse29/README.md)
+still reaches length fifteen. The new proofs go beyond that cutoff
+on specified families, before a first exceptional zero.
+
+- At the ordinary $7/3$ resonance a [two-coordinate comparison](resonance30/README.md)
+  rules out high stems after every positive number of unit pairs
+  from 272 tested prefixes at length twelve and 2,272 at thirteen.
+  At $5/2$ the [square test](resonance30/local.md) excludes all 22,328
+  sign choices passing the first filter without the auxiliary correction
+  in those two levels. Arbitrary formal series can meet either threshold.
+- At $4/3$, [Lean](thirdslean/README.md) proves that a fixed safe
+  unit-ending prefix admits at most one high tied triple. The
+  [four-thirds calculation](fourths30/entries.md) excludes both
+  high continuations under study at every tied state in the listed
+  trees, including arbitrarily many pairs. Unrestricted entries
+  and the separate rising-zero case remain open.
+
+**Numeric wire cost.** The [prefix calculation](prefix30/README.md)
+expresses actual readings in a rank-three polynomial algebra.
+At the last intercept only two signed sums remain modulo constants.
+The exact formula passed 1,395 tests at lengths three through six.
+Individual high rank need not survive addition. Even with symmetry
+and a sublinear number of differentiated ghost constraints, an
+[auxiliary change](prefix30/controls.md) can prescribe every entry
+on an exponentially large balanced rectangle. Actual Witt prefixes
+must obey the full recurrence.
 
 ## Cycle twenty-nine · Which predictions hold at larger lengths?
 

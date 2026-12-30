@@ -1455,6 +1455,36 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle thirty
+
+Use Python 3.10+, C++17, GMP, Bash, assertions and the pinned Lean
+environment. The [ordinary tests](research/chapter16/resonance30/README.md)
+reuse the two prefix files from the Cycle 29 replay. The
+[four-thirds entry tests](research/chapter16/fourths30/entries.md#finite-replay)
+use the same atlas, the equal-pair survey and 5,792 direct ghost
+calculations through exclusive cutoffs at most 11,664.
+
+Run the [cubic-coordinate checks](research/chapter16/prefix30/README.md)
+and [Lean audits](research/chapter16/thirdslean/README.md#verification)
+from the root.
+
+```bash
+set -eo pipefail
+D=research/chapter16/prefix30
+for name in cubic controls; do
+  python3 -B "$D/$name.py" | diff -u "$D/$name.txt" -
+done
+cd lean
+lake build WittCarryAtlas.High16.ThirdsUnique WittCarryAtlas.High16.EntryRun
+lake env lean Audit16Thirds.lean
+lake env lean Audit16Entry.lean
+```
+
+The new and regression audits contain 35 and 49 reports respectively.
+They cover the formal prefix comparisons and uniqueness theorem.
+The Laurent series and auxiliary rank arguments are written research
+results with separate finite computations.
+
 ### Cycle twenty-nine
 
 Use Bash, Python 3.10+, C++17, GMP, pinned Lean dependencies and

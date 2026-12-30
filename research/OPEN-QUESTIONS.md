@@ -26,17 +26,19 @@ the same depth.
 
 ## Chapter 16
 
-Can the [signed recurrence](chapter16/signed29/recurrence.md) give
-the required [local ranks](chapter16/pencil29/local.md) at a central
-cut for actual prefixes? At thirteen do [cuts five and six](chapter16/recover29/README.md)
+Can the two signed sums in the [last intercept](chapter16/prefix30/README.md)
+cancel enough to defeat the [one-half criterion](chapter16/central/limit.md)?
+At thirteen do [cuts five and six](chapter16/recover29/README.md)
 reach 243 and 729? At fourteen do all three balanced types remain
 independent modulo the baseline?
 
 Does every high stem have the form $u0b$ with $u$ a unit-ending tie?
 [The converse](chapter16/converse29/README.md) holds through fifteen.
-Can an [ordinary resonance](chapter16/converse29/ordinary.md) reach
-$9m$? Can the [entry tests](chapter16/entrylean/README.md) resolve
-the boundary $3e=4d$ and exclude long matches at the other two ratios?
+Can an actual word reach delay $9m$ at [rank one or the corrected
+$5/2$ resonance](chapter16/resonance30/README.md)?
+At $3e=4d$, can the [unique candidate](chapter16/thirdslean/README.md)
+occur outside the [tested trees](chapter16/fourths30/entries.md),
+including after a rising zero?
 Can a canonical descent reach eight times its stem depth?
 
 Do seven [pivot-free readings](chapter16/pivots29/README.md) suffice

@@ -650,6 +650,15 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.155 · 🟢 [Ordinary principal parts](chapter16/resonance30/README.md). Before an exceptional zero, at $3j\ge7m$ the rank over the rational function field of Frobenius is invariant under unit pairs. Rank two excludes every later high tie on those paths.
+- C16.156 · 🔵 [Resonance checks](chapter16/resonance30/results.txt). At prefix lengths twelve and thirteen, 2,544 prefixes at $7/3$ have rank two. At $5/2$ the uncorrected square test excludes all 22,328 sign choices remaining in its scope after the first sign test.
+- C16.157 · 🟢 [Local comparisons](chapter16/resonance30/local.md). There are explicit tests for reaching delay $9m$ at both ordinary resonances. Above a tie they require cube support below $2m$ or $3m/2$ respectively. Formal inputs can reach the bound.
+- C16.158 · ✅ [Four-thirds uniqueness](chapter16/thirdslean/README.md). Every safe unit-ending $v$ with $3e(v)=4d(v)$ admits at most one unit triple $(p,a,b)$ with $v0pab$ tied and high. The equal case forces $(-\ell,\ell,\ell)$ with $\ell$ the second leading sign.
+- C16.159 · 🟢 [Four-thirds propagation](chapter16/fourths30/README.md). At the specified $9/4$ states a principal-part match excludes later matches on all paths containing a fast step. Two sequences of pole orders give a necessary test for reaching a first match.
+- C16.160 · 🔵 [Entry tests](chapter16/fourths30/entries.md). The four-thirds obstruction excludes the stated continuations on the 2,199,916 one-unit and 88 two-unit trees with no bound on appended unit pairs.
+- C16.161 · 🟢 [Cubic coordinate](chapter16/prefix30/README.md). Late ternary intercepts reduce modulo constants to a signed projection with quadratically many coefficient positions. At the last intercept the constant component in the cubic basis drops out. 🔵 All 1,395 eligible checks through six passed.
+- C16.162 · 🟢 [Partial controls](chapter16/prefix30/controls.md). Symmetry and $K=o(n)$ differentiated ghost levels still allow arbitrary entries on a balanced rectangle with both dimensions $3^{j-o(n)}$ in the auxiliary model. This does not determine actual Witt rank.
+
 - C16.143 · 🟢 [Signed recurrence](chapter16/signed29/recurrence.md). Adjacent coefficient extraction acts by integral two-digit insertion before reduction. A single common series can prescribe the indicated matrix while preserving the baseline in the auxiliary model. Realizability by actual Witt prefixes is open.
 - C16.144 · 🔵 [Balanced tests](chapter16/signed29/README.md). At thirteen all 90 balanced columns are independent modulo the 14-dimensional baseline. At fourteen, 50 of 630 columns tested on 13 prefixes add 12 dimensions modulo constants. The full test remains open.
 - C16.145 · 🔵 [Numeric cuts at thirteen](chapter16/recover29/README.md). Cuts one through four and seven through twelve meet the bound. The central ranks satisfy $130\le r_6\le729$, $r_7=372$. Here and in C16.144, elimination is exact and fast table generation uses randomized product checks.
