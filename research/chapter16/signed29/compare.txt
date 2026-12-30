@@ -1,0 +1,4 @@
+6 81 triples OK
+7 243 triples OK
+8 729 triples OK
+cut one, h = 2 and 4 [[1, 0], [2, 1], [2, 2]] gain modulo constants 2
