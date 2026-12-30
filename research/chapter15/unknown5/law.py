@@ -61,8 +61,11 @@ def contact(h, v, b, w, c):
     return (m+2)//6, eta%3
 
 
-def depth(h, v, b):
-    """Largest contact degree against any other stop at h, no level cap."""
+def depth(h, v, b, cap=None):
+    """Largest contact degree against any other stop at h."""
+    if cap is not None and h+v > cap:
+        raise ValueError('level exceeds cap')
+    last = v+3 if cap is None else min(cap-h, v+3)
     # For w >= v+3 both signs give the same result as at v+3.
     return max(contact(h, v, b, w, c)[0]
-               for w in range(1, v+4) for c in (1, 2) if (w, c) != (v, b))
+               for w in range(1, last+1) for c in (1, 2) if (w, c) != (v, b))

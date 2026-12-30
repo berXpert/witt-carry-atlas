@@ -3,7 +3,7 @@ import argparse
 from functools import lru_cache
 from pathlib import Path
 
-from law import depth
+from law import contact, depth
 from derivative.check import predict
 from projective3.decode import decode, degree, divide, read, references
 from recheck.branches import displacement
@@ -23,8 +23,8 @@ def decoder(driver):
         left, right = sections(driver, h, v, b, n)
         return divide(left[::2], right[:-1:2])
 
-    def recover(minus, plus):
-        """On-family. No upper bound on level supplied or inferred from length."""
+    def recover(minus, plus, cap=None):
+        """On-family. A level cap is optional and never inferred from length."""
         h = decode(minus, plus, ref)
         shift = len(minus)-len(minus.lstrip(b'0'))
         pairs = list(zip(minus[shift:], plus[shift:]))
@@ -33,9 +33,9 @@ def decoder(driver):
         H = divide(left, right)[::2]
         N = len(H)-1
         v = 1
-        while True:
+        while cap is None or h+v <= cap:
             for b in (1, 2):
-                need = depth(h, v, b)
+                need = depth(h, v, b, cap)
                 n = min(need, N)
                 if H[:n+1] == template(h, v, b, n):
                     if n < need:
@@ -43,9 +43,10 @@ def decoder(driver):
                     return h+v, h, b
             # Every later stop agrees with the positive triple start
             # before its first positive transition.
-            if v%3 == 0 and depth(h, v, 1) > N:
+            if v%3 == 0 and contact(h, v, 1, v+1, 1)[0] > N:
                 raise ValueError('no matching stop')
             v += 1
+        raise ValueError('no match within cap')
     return recover
 
 
@@ -69,6 +70,12 @@ def test(driver):
 
         pair = model(-1), model(1)
         assert recover(*pair) == (k, h, b)
+        # Give only an upper bound, always at its uniform sharp length.
+        for cap in range(k, 9):
+            D = contact(cap-1, 1, 1, 1, 2)[0]
+            assert depth(h, v, b, cap) <= D
+            short = tuple(q[:shift+2*D+1] for q in pair)
+            assert recover(*short, cap=cap) == (k, h, b)
         cut = shift+2*n+1
         assert recover(*(q[:cut] for q in pair)) == (k, h, b)
         try:
@@ -86,9 +93,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('driver', type=Path)
     parser.add_argument('--pair', nargs=2, type=Path, metavar=('MINUS_FILE', 'PLUS_FILE'))
+    parser.add_argument('--cap', type=int, help='optional known upper bound K')
     args = parser.parse_args()
+    if args.cap is not None and (not args.pair or args.cap < 2):
+        parser.error('--cap requires --pair and an upper bound of at least 2')
     driver = args.driver.resolve()
     if args.pair:
-        print(*decoder(driver)(*(f.read_bytes().strip() for f in args.pair)))
+        print(*decoder(driver)(*(f.read_bytes().strip() for f in args.pair), cap=args.cap))
     else:
         test(driver)
