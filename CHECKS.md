@@ -400,6 +400,25 @@ python3 -B research/chapter19/review/check.py
 
 ## Chapter 18
 
+### KJ3 unequal cutoffs
+
+Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.
+From the root replay the KJ2 inputs, both KJ3 upper checks and
+the direct witnesses. See [UnequalCut](research/chapter18/formal-kj3/README.md)
+for the separate Lean build and axiom audit.
+
+~~~sh
+set -eo pipefail
+d=research/chapter18/knowledge-jet
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd research/chapter18/contact37 && python3 -B rows.py "$tmp/rows")
+for check in kj2/population kj2/windows kj3/population kj3/normal; do
+    bash "$d/$check/replay.sh" "$tmp/rows"
+done
+bash "$d/kj3/review/replay.sh"
+~~~
+
 ### KJ2 sharp joint cutoff
 
 Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.

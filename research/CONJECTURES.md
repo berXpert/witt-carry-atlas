@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ3.1 · 🟢 [Unequal cutoff frontier](chapter18/knowledge-jet/kj3/README.md) consists of (300,0,300) and (297,320,320) with either common orientation and cuts at most 324. Uses finite calculations on the Cycle 39 domain.
+- C18.KJ3.2 · 🔵 [Canonical lookup](chapter18/knowledge-jet/kj3/normal/README.md) needs exactly six fixed quotient coordinates in each exceptional stratum after the stated normalization and J filter.
+- C18.KJ3.3 · 🟣 [Direct replay](chapter18/knowledge-jet/kj3/review/README.md) matches (299,324,319) and (299,319,324) with different child depths. Both witnesses use negative orientation.
+- C18.KJ3.4 · ✅ [UnequalCut](chapter18/formal-kj3/README.md) proves ratio precision and H redundancy under vanishing J hypotheses. The classification of the finite population is external.
+
 - C18.KJ2.1 · 🔵 [H,A census](chapter18/knowledge-jet/kj2/population/README.md) recovers both signed children at common cut 300 on all 245760 tied parents, allowing either orientation.
 - C18.KJ2.2 · 🟣 [Direct ghost witnesses](chapter18/knowledge-jet/kj2/review/README.md) exclude 299 even with H,E,A, a tangent parameter and depths only.
 - C18.KJ2.3 · 🟢 [Unequal windows](chapter18/knowledge-jet/kj2/windows/README.md) require H at 297 or A at 300 when the other two inputs are full, separately, under either orientation. Uses finite substitution searches.
