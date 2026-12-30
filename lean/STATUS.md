@@ -1,5 +1,13 @@
 # Verification status
 
+[Chapter 16 · Two slots](../research/chapter16/slotslean/README.md)
+proves exact formulas for the C16.55 kernel gains from row intersections.
+Odd triangular families characterize the projected reading rank and,
+with extra evenness, both kernel gains. Moving $\ell$ sites into
+the prefix of the same tables multiplies any stack defect by at least
+$(3^\ell+1)/2$. The [40 axiom reports](Audit16Slots.lean) cover these results.
+The Witt slot identification and the growth of the witness families remain external.
+
 [Chapter 16 · Opposite prefixes](../research/chapter16/oppositelean/README.md)
 formalizes the lexicographic pairs and the rank certificates for C16.55.
 A stack defect of at most $d$ implies rank at least $(3^j-1)/2-d$

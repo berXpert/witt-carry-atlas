@@ -1,0 +1,24 @@
+sha256 ee148573b23be30283c85ef07d093d26d97d6b388af97954e06e1b3ae7f80d1f
+n 12 pairs 121 suffixes 729
+U rank 121 det 1 rows 0-120 cols 608-728
+V rank 121 det 1 rows 0-120 cols 608-728
+stack rank 242 det 1 rows 0-241 cols 486,488-728
+intersection 0
+rank U+V 121 kernel gains 121 121
+linear U V stack intersection 121 121 242 0
+quadratic U V stack intersection 121 121 242 0
+nonconstant U V stack intersection 121 121 242 0
+constant kernels U V common 0 0 0 obstruction rank 0
+stack excess over block height 121
+sha256 8e51a770725a729817281c6126abe96ad93d633aae06b66835a627a306c5dc71
+n 13 pairs 364 suffixes 729
+U rank 364 det 2 rows 0-363 cols 365-728
+V rank 364 det 2 rows 0-363 cols 364,366-728
+stack rank 728 det 2 rows 0-727 cols 1-728
+intersection 0
+rank U+V 364 kernel gains 364 364
+linear U V stack intersection 243 243 243 243
+quadratic U V stack intersection 243 243 243 243
+nonconstant U V stack intersection 364 364 486 242
+constant kernels U V common 0 0 0 obstruction rank 242
+stack excess over block height 122

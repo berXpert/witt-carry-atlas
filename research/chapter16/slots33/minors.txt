@@ -1,0 +1,16 @@
+7 parents 0 1 2 3 5 6 7 8 10 size 18 det 2
+7 parents 0 1 3 4 5 6 10 11 12 size 18 det 2
+8 parents 0 1 2 3 5 6 7 8 10 size 18 det 2
+8 parents 0 1 3 4 5 6 10 11 12 size 18 det 2
+9 parents 0 1 2 3 5 6 7 8 10 size 54 det 2
+9 parents 0 1 3 4 5 6 10 11 12 size 54 det 2
+10 parents 0 1 2 3 5 6 7 8 10 size 54 det 2
+10 parents 0 1 3 4 5 6 10 11 12 size 54 det 2
+11 parents 0 1 2 3 5 6 7 8 10 size 162 det 2
+11 parents 0 1 3 4 5 6 10 11 12 size 162 det 2
+intercept 12 rank 243 det 2 rows 0-242 cols 484,487-728
+12 parents 0 1 2 3 5 6 7 8 10 size 162 det 2
+12 parents 0 1 3 4 5 6 10 11 12 size 162 det 2
+intercept 13 rank 729 det 1 rows 0-728 cols 0-728
+13 parents 0 1 2 3 5 6 7 8 10 size 486 det 2
+13 parents 0 1 3 4 5 6 10 11 12 size 486 det 2

@@ -1,0 +1,9 @@
+peak observer terms 14272 terminal terms 63
+weights 2220000222000021120000220002021210210120021220200102120000111120
+n 69 columns 22 12 02 21 11
+12 0 1 2 1 1
+21 0 0 2 1 2
+01 2 1 1 0 1
+10 0 1 1 2 2
+fourth column 21 determinant 0
+fourth column 11 determinant 2
