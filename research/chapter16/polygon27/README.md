@@ -20,12 +20,11 @@ offset-independent class below, even with arbitrarily many directions.
 Start with $u_1,u_2,u_3$ pointing toward digits 1, 2 and 3 at angles
 0, 60 and 120 degrees. For each choose the three weighted normals
 $$
- v=r(u_i+tJu_i), \quad
+ v=r(u_i+\sqrt{3}\,tJu_i), \quad
  (t,r)=(-299/1000,3/40),(0,17/20),(299/1000,3/40)
 $$
 in this order, with $J$ a positive quarter turn. Use offsets in the
-coordinate $v\cdot x$. The weights are already included. Tilting by
-less than 30 degrees leaves the same extreme triples on each axis.
+coordinate $v\cdot x$. The weights are already included. Since $|t|<1/3$, each tilt is below 30 degrees and leaves the same extreme triples on each axis.
 The three negative and three positive vertex projections stay nonzero.
 Summing their absolute values over the normals gives exactly two per
 vertex, since the two tilts cancel without any change of sign.
