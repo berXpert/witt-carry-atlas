@@ -400,6 +400,26 @@ python3 -B research/chapter19/review/check.py
 
 ## Chapter 18
 
+### KJ1 joint differential contact
+
+Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.
+From the root, share the Cycle 37 rows and compare the 768 direct
+parents with the population export. For the separate Lean build and
+axiom audit see [formal KJ1](research/chapter18/formal-kj1/README.md#replay).
+
+~~~sh
+set -eo pipefail
+d=research/chapter18/knowledge-jet
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+bash "$d/replay.sh"
+(cd "$d" && python3 -B ../contact37/rows.py "$tmp/rows")
+bash "$d/population/replay.sh" "$tmp/rows" "$tmp/slice"
+bash "$d/signed/replay.sh" "$tmp/rows"
+bash "$d/review/replay.sh" "$tmp/slice"
+diff -u <(sed -n '/^x s band/,$p' "$d/signed/expected.txt") <(grep -A21 '^x s band' "$d/review/audit.txt")
+~~~
+
 ### Small model SM1
 
 From the root, use Python 3.10+, C++17, GMP, pkg-config and the pinned

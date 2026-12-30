@@ -1,5 +1,19 @@
 # External knowledge KJ1 · a joint differential cancellation
 
+## Completed investigation
+
+The [full census](population/README.md) refutes the original order
+decoder with three identical Q,N heads and three different depth pairs.
+The [sign-adjusted test](signed/README.md) recovers both signed
+children on all 245760 parents, allowing either orientation. It uses
+the supplied signs, a band of the projected H order and the first
+term through degree 108 of $F=1+s h a^5/e^6$ on the measured bands.
+[Independent integer ghosts](review/README.md) reproduce all 21 lookup
+rows. [Lean](../formal-kj1/README.md) verifies the underlying transport
+results separately. See the [roadmap](../ROADMAP.md#kj1--joint-differential-contact).
+
+## Original five-word study
+
 **Result:** an exact, division-free common-parameter covariant and a
 five-word replay of its distinguishing orders. Research argument plus
 finite certificates; no Lean proof claimed. This supplements Cycle 39,
@@ -144,7 +158,7 @@ temporary executable, reads the actual words, and compares the
   gives sharp two-input cuts. Adding A changes the observation;
   do not count one composite scalar as one raw input.
 
-## Research handoff
+## Original research handoff (completed above)
 
 1. **Astra Lean:** formalize the homogeneous differential
    transport lemma for a common substitution on formal power

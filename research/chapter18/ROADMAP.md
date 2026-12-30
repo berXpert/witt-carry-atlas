@@ -1,5 +1,30 @@
 # Chapter 18 roadmap
 
+## KJ1 · Joint differential contact
+
+From fetched main `2d7f5306e5537ff0df6f4f7c549898a6b2a73c2e`,
+[the census](knowledge-jet/population/README.md) (`77bdce3c`, forecast
+`7ea9bbf9`) finds 20480 false negatives for the broad relative-72
+test. The narrower frozen test passes on 7680 parents. Three words
+share projected heads and Q,N heads but require three depth pairs.
+
+[The signed decoder](knowledge-jet/signed/README.md) (`803440d`)
+uses projected H,E,A with either common orientation and supplied x,s.
+Degree 108 is sharp for its F prefix on the Cycle 39 domain. At
+k=196 one key needs the leading trit as well as the order.
+[Independent review](knowledge-jet/review/README.md) (`fb637593`)
+reconstructs every lookup row. [Astra Lean](formal-kj1/README.md)
+(`336af262`) verifies transport and a finite truncation bound.
+See C18.KJ1.1–4 in the [register](../CONJECTURES.md) and
+[reproduction steps](../../CHECKS.md#kj1-joint-differential-contact).
+
+**Next KJ2 question.** What is the least common exclusive cut from
+2268,648,324 for projected H,E,A with either common orientation?
+The signed test gives an upper bound of 305. Seek a pair matching
+all three at 304 with different answers, or reduce the upper bound.
+Cycle 41 concerns two tangent inputs and cannot supply that lower
+bound. K14, D14 and Cycle 48 remain independent.
+
 ## SM1 · Small model complete
 
 [Paper III at five and seven units](small-model/README.md) distinguishes

@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ1.1 · 🔴 [Original Q,N heads](chapter18/knowledge-jet/population/README.md) fail even with all three projected heads. The broad relative-72 prediction misses 20480 positives.
+- C18.KJ1.2 · 🔵 [Sign-adjusted lookup](chapter18/knowledge-jet/signed/README.md) gives both signed children for all 245760 parents with x,s supplied. Degree 108 is necessary for this F-prefix rule.
+- C18.KJ1.3 · 🟣 [Integer ghosts](chapter18/knowledge-jet/review/README.md) recover all 21 compressed rows on the 768 parents without initial zeros and replay the earlier lower pairs.
+- C18.KJ1.4 · ✅ [JointContact](chapter18/formal-kj1/README.md) verifies homogeneous transport, order, leading coefficients, finite truncation and Q transport for exact series ratios. Population coverage remains computational.
+
 - C18.SM1.1 · 🔵 [Ghost census](chapter18/small-model/sm1/README.md) tests all 128 seven-unit words. The first pair decides contact exactly in the equal-sign sectors. Two pairs suffice in all four sectors.
 - C18.SM1.2 · 🟣 [Sparse review](chapter18/small-model/review/README.md) checks the projected images, label descent and linear minima separately from final-word ghosts.
 - C18.SM1.3 · ✅ [Finite five-unit model](chapter18/small-model/formal/README.md) verifies the sparse tests and the two-reading minimum. Transfer to final Witt words remains external.
