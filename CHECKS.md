@@ -1455,6 +1455,31 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle thirty-one
+
+From the root run the saved rank checks with Python 3.10+ and
+assertions enabled. See the [cut replay](research/chapter16/cuts31/README.md#reproduction)
+and [panel replay](research/chapter16/panel31/README.md#replay)
+for the longer scans with randomized checks on FFT products.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+python3 -B "$D/cuts31/verify.py" | diff -u <(tail -10 "$D/cuts31/results.txt") -
+python3 -B "$D/panel31/panel.py" | diff -u "$D/panel31/results.txt" -
+cd lean
+lake build WittCarryAtlas.High16.OrdinaryUnique
+lake env lean Audit16Descent31.lean
+```
+
+The [37 axiom reports](research/chapter16/descent31/README.md#verification)
+cover the ordinary split, support, predecessor and uniqueness theorems.
+Replay the [sixteen-digit census](research/chapter16/sixteen31/README.md#replay)
+with atlas levels one through thirteen, C++17 and GMP. Keep its scratch
+directory to run the [return checks](research/chapter16/returns31/README.md#cross-checks-and-replay),
+including the 488 shorter controls. The census and insertion law use
+written arguments with separate finite checks.
+
 ### Cycle thirty
 
 Use Python 3.10+, C++17, GMP, Bash, assertions and the pinned Lean

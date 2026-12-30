@@ -1002,6 +1002,28 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle thirty-one base `40f45eb8cfcc79b9f66d57639d8fd7f9ff666b37`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-thirty-one) · [Claims C16.163–170](CONJECTURES.md#chapter-16).
+
+- `codex/astra-16-cuts` · `e7bb67b8ff626113275e0011308e2c0b3b16efad`
+- `codex/lean-16-descent` · `8796c311c1a392c9304e2a085a1ac9f026ba043e`
+- `codex/vela-16-sixteen` · `4dfdb4e6498281245211804a5712b6637a099d22`
+- `codex/vela-16-cycle31` · returns `b3eca9b4c6bce229b238454d6115c8e4f10be19f` and fourteen-digit panel `f2ad42ab73644f000777a506fc5dca83fd266b3c`
+
+At thirteen the [saved rectangle](chapter16/cuts31/README.md)
+settles both cuts, with randomized product checks. It omits
+$X_7=2$ and leaves the full scalar rank open. At fourteen the
+[panel](chapter16/panel31/README.md) covers all three types on
+thirteen prefixes. Expand the rows to test full independence.
+For the [converse](chapter16/sixteen31/README.md) keep the ordinary
+delay threshold separate from high status at equality. The
+[return law](chapter16/returns31/return.md) needs a strict delay
+bound. It leaves long starts with exactly two terminal units and
+nonalternating returns open. The latter first appear at six pairs.
+
+Cycle 32 prioritizes the hexagon and erasure questions, alongside
+translation tests for the one-half limit and the Lean entry work.
+
 Cycle thirty base `00cc959a1a4ec78aa3c07050770d78cf041bdea3`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-thirty) · [Claims C16.155–162](CONJECTURES.md#chapter-16).
 
