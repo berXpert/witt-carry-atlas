@@ -170,3 +170,41 @@ set -eo pipefail
 D=research/chapter16/oppositereview
 python3 -B "$D/examples.py" | diff -u "$D/examples.txt" -
 ~~~
+
+## Independent replay of the frozen tables
+
+The [rank audit](holdout.txt) includes digests of both inputs. Here
+$V,H$ are the vertical and horizontal ranks, $K,Q$ the two direct
+certificate ranks, and $m$ is **computed from the proved formula**.
+The constant quotient subtracts the zero prefix from every other row.
+The opposite projection takes the frozen sign differences.
+
+| Length | Projection | A | B | J | V | H | K | Q | m |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | Constant quotient | 80 | 80 | 80 | 160 | 80 | 80 | 0 | 80 |
+| 10 | Opposite | 40 | 40 | 40 | 80 | 40 | 40 | 0 | 40 |
+| 11 | Constant quotient | 242 | 242 | 241 | 243 | 242 | 1 | 0 | 121 |
+| 11 | Opposite | 121 | 121 | 121 | 242 | 121 | 121 | 0 | 121 |
+
+At ten, columns 163 through 242 give determinant one on the opposite
+stack. The full constant quotient has 160 independent stacked rows.
+Consequently every choice of forty independent row functionals on
+that quotient succeeds, by applying the same full-row-rank map to
+each block.
+
+At eleven, omitting column 1 gives determinant one on the opposite
+stack. With 243 columns this attains the maximum possible number of
+fully independent pairs. In the constant quotient, both $A+B$ and
+$A-B$ lose one dimension relative to the individual components.
+The kernel bound before the opposite projection recovers only one
+of the 241 dimensions of $A+B$. These are finite results on the
+supplied tables, with no independent regeneration of their entries.
+
+Replay from the repository root with the same Python settings.
+
+~~~bash
+set -eo pipefail
+D=research/chapter16/oppositereview
+T=research/chapter16/opposite32
+python3 -B "$D/check.py" "$T/10.txt" "$T/11.txt" | diff -u "$D/holdout.txt" -
+~~~
