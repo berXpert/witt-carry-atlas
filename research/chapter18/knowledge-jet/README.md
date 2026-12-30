@@ -1,5 +1,9 @@
 # External knowledge KJ1 · a joint differential cancellation
 
+**Follow-up [KJ2](kj2/README.md).** The sharp common cut is 300.
+H and A suffice with either orientation. A simultaneous triple
+collision at 299 proves necessity.
+
 ## Completed investigation
 
 The [full census](population/README.md) refutes the original order

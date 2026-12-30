@@ -1,5 +1,24 @@
 # Chapter 18 roadmap
 
+## KJ2 · Sharp joint cutoff
+
+From fetched main `dd308b00691a8598475dfc6796bbae44b529d5c5`,
+[the common exclusive cut is 300](knowledge-jet/kj2/README.md) for
+H,E,A and H,A under tangent or either orientation. The 245760-parent
+[census](knowledge-jet/kj2/population/README.md) (`465cfb65`, prediction
+`173cc246`) needs only an offset test and a head trit at k=196.
+The [ghost witnesses](knowledge-jet/kj2/review/README.md) (`e6be885c`)
+rule out 299 even for depths. With both companions at 324 and either
+orientation, [H needs 297 and A needs 300](knowledge-jet/kj2/windows/README.md)
+(`ddcf5166`). [Astra Lean](formal-kj2/README.md) (`3af5179c`)
+verifies the precision and first-correction argument. See C18.KJ2.1–4
+in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj2-sharp-joint-cutoff).
+
+**Next KJ3 question.** For H fixed at 297, 298 or 299, which pairs
+of E,A cuts are minimal under either orientation? Start with A=300
+and E=324. The individual lower bounds need not be achievable together.
+Compare the k=190,191 branches separately.
+
 ## KJ1 · Joint differential contact
 
 From fetched main `2d7f5306e5537ff0df6f4f7c549898a6b2a73c2e`,
@@ -18,12 +37,7 @@ reconstructs every lookup row. [Astra Lean](formal-kj1/README.md)
 See C18.KJ1.1–4 in the [register](../CONJECTURES.md) and
 [reproduction steps](../../CHECKS.md#kj1-joint-differential-contact).
 
-**Next KJ2 question.** What is the least common exclusive cut from
-2268,648,324 for projected H,E,A with either common orientation?
-The signed test gives an upper bound of 305. Seek a pair matching
-all three at 304 with different answers, or reduce the upper bound.
-Cycle 41 concerns two tangent inputs and cannot supply that lower
-bound. K14, D14 and Cycle 48 remain independent.
+The sharp cutoff question is [resolved in KJ2](#kj2--sharp-joint-cutoff).
 
 ## SM1 · Small model complete
 

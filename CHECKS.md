@@ -400,6 +400,23 @@ python3 -B research/chapter19/review/check.py
 
 ## Chapter 18
 
+### KJ2 sharp joint cutoff
+
+Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.
+Run from the root. See [JointCut](research/chapter18/formal-kj2/README.md)
+for the targeted Lean build and axiom audit.
+
+~~~sh
+set -eo pipefail
+d=research/chapter18/knowledge-jet/kj2
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd research/chapter18/contact37 && python3 -B rows.py "$tmp/rows")
+bash "$d/population/replay.sh" "$tmp/rows"
+bash "$d/review/replay.sh"
+bash "$d/windows/replay.sh" "$tmp/rows"
+~~~
+
 ### KJ1 joint differential contact
 
 Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.
