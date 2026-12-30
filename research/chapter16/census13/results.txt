@@ -1,0 +1,137 @@
+zero edges checked at equal depth 13442 max 253/192
+2 roots 2 ('initial', 2)
+2 leading matches 0 max shift 0
+2 ties 2 both seven 0 high F G 0 0 unequal flips 0 max 13/2
+4 roots 14 ('between', 4) ('resonant', 2) ('short', 2) ('zero', 6)
+4 leading matches 0 max shift 0
+4 shifts (0, 2)
+4 max shift/depth 0 0122
+4 ties 18 both seven 0 high F G 2 2 unequal flips 0 max 29/4
+6 roots 158 ('above', 8) ('between', 44) ('ordinary', 24) ('resonant', 6) ('short', 22) ('zero', 54)
+6 leading matches 0 max shift 0
+6 shifts (0, 6)
+6 max shift/depth 0 000122
+6 ties 194 both seven 8 high F G 18 18 unequal flips 4 max 61/8
+8 roots 1442 ('above', 72) ('between', 340) ('boundary', 4) ('ordinary', 256) ('resonant', 54) ('short', 230) ('zero', 486)
+8 leading matches 0 max shift 0
+8 shifts (0, 54)
+8 max shift/depth 0 00000122
+8 ties 1830 both seven 72 high F G 194 194 unequal flips 36 max 125/16
+10 roots 13466 ('above', 800) ('between', 2868) ('boundary', 60) ('ordinary', 2768) ('resonant', 494) ('short', 2102) ('zero', 4374)
+10 leading matches 8 max shift 6
+10 shifts (0, 486) (2, 4) (6, 4)
+10 max shift/depth 1/18 0110220122
+10 ties 17126 both seven 800 high F G 1830 1830 unequal flips 388 max 253/32
+12 roots 122778 ('above', 7584) ('between', 24652) ('boundary', 692) ('ordinary', 26720) ('resonant', 4430) ('short', 19334) ('zero', 39366)
+12 leading matches 80 max shift 18
+12 shifts (0, 4350) (2, 4) (4, 8) (6, 32) (12, 16) (15, 16) (18, 4)
+12 max shift/depth 5/72 011101100122
+12 ties 157030 both seven 7584 high F G 17126 17126 unequal flips 3660 max 509/64
+depth side reversal gap excess ratio count example (m beta r f g) and negative
+unequal root 1 0 0 0 12 122211120001 (282, 1, 705, 1833, 1833) (290, 2, 725, 1885, 1885)
+flag pairs ranks
+reversal 12 2 2 2 2 2 2 2 1 1 1 1
+reversal unequal 12 2 2 2 2 2 2 2 1 1 1 1
+from 12 unequal parent pairs 12
+normalized class sizes (('F', 1), 8) (('F', 2), 8) (('G', 1), 8) (('G', 2), 8)
+matched class sizes
+unequal normalized examples ('F', ('122211120101', 564, 3714, 580, 3778)) ('G', ('122211120101', 564, 3714, 580, 3778))
+blocks 1 raw 24 2 2 2 2 2 2 2 1 1 1 1 1 1
+blocks 1 normalized 16 2 2 2 2 2 2 2 1 1 1 1 1 1
+blocks 2 raw 48 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1
+blocks 2 normalized 16 2 2 2 2 2 2 2 1 1 1 1 2 2 2 2
+blocks 3 raw 96 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1
+blocks 3 normalized 16 2 2 2 2 2 2 2 1 1 1 1 2 2 4 4 2 2
+blocks 4 raw 192 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1
+blocks 4 normalized 16 2 2 2 2 2 2 2 1 1 1 1 2 2 4 4 4 4 2 2
+blocks 5 raw 384 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+blocks 5 normalized 16 2 2 2 2 2 2 2 1 1 1 1 2 2 4 4 4 4 4 4 2 2
+direct endpoints 144 flagged 24 roots 50
+direct fourteen 48 pairs 24 normalized 16
+1 roots 2 ('initial', 2)
+1 leading matches 0 max shift 0
+1 ties 2 both seven 0 high F G 0 0 unequal flips 0 max 13/2
+3 roots 6 ('resonant', 2) ('short', 2) ('zero', 2)
+3 leading matches 0 max shift 0
+3 shifts (0, 2)
+3 max shift/depth 0 122
+3 ties 10 both seven 0 high F G 2 2 unequal flips 0 max 29/4
+5 roots 66 ('above', 8) ('between', 4) ('ordinary', 24) ('resonant', 2) ('short', 10) ('zero', 18)
+5 leading matches 0 max shift 0
+5 shifts (0, 2)
+5 max shift/depth 0 00122
+5 ties 86 both seven 8 high F G 10 10 unequal flips 4 max 61/8
+7 roots 542 ('above', 40) ('between', 76) ('boundary', 4) ('ordinary', 160) ('resonant', 18) ('short', 82) ('zero', 162)
+7 leading matches 0 max shift 0
+7 shifts (0, 18)
+7 max shift/depth 0 0000122
+7 ties 714 both seven 40 high F G 86 86 unequal flips 20 max 125/16
+9 roots 4838 ('above', 368) ('between', 732) ('boundary', 44) ('ordinary', 1312) ('resonant', 170) ('short', 754) ('zero', 1458)
+9 leading matches 8 max shift 6
+9 shifts (0, 162) (2, 4) (6, 4)
+9 max shift/depth 1/18 110220122
+9 ties 6266 both seven 368 high F G 714 714 unequal flips 172 max 253/32
+11 roots 42662 ('above', 3024) ('between', 7052) ('boundary', 380) ('ordinary', 10848) ('resonant', 1514) ('short', 6722) ('zero', 13122)
+11 leading matches 64 max shift 24
+11 shifts (0, 1450) (2, 4) (6, 32) (12, 8) (15, 16) (18, 2) (24, 2)
+11 max shift/depth 2/27 21110110122
+11 ties 55194 both seven 3024 high F G 6266 6266 unequal flips 1428 max 509/64
+from 11 unequal parent pairs 4
+normalized class sizes (('F', 1), 38) (('F', 2), 38) (('G', 1), 38) (('G', 2), 38)
+matched class sizes (('F', 1), 38) (('F', 2), 38) (('G', 1), 38) (('G', 2), 38)
+unequal normalized examples
+blocks 1 raw 84 2 2 2 4 6 10 11 10 8 4 2 2
+blocks 1 normalized 76 2 2 2 4 6 10 11 9 8 4 2 2
+blocks 2 raw 92 2 2 2 4 6 10 11 10 11 6 4 4 2 2
+blocks 2 normalized 76 2 2 2 4 6 10 11 9 10 6 4 4 2 2
+blocks 3 raw 108 2 2 2 4 6 10 11 10 11 7 5 5 4 4 2 2
+blocks 3 normalized 76 2 2 2 4 6 10 11 9 10 6 4 4 4 4 2 2
+blocks 4 raw 140 2 2 2 4 6 10 11 10 11 7 5 5 5 5 4 4 2 2
+blocks 4 normalized 76 2 2 2 4 6 10 11 9 10 6 4 4 4 4 4 4 2 2
+blocks 5 raw 204 2 2 2 4 6 10 11 10 11 7 5 5 5 5 5 5 4 4 2 2
+blocks 5 normalized 76 2 2 2 4 6 10 11 9 10 6 4 4 4 4 4 4 4 4 2 2
+13 roots 381174 ('above', 26512) ('between', 65476) ('boundary', 3348) ('ordinary', 94000) ('resonant', 13434) ('short', 60306) ('zero', 118098)
+13 leading matches 408 max shift 63
+13 shifts (0, 13026) (2, 4) (4, 32) (6, 32) (8, 8) (10, 8) (12, 24) (15, 16) (18, 184) (20, 10) (24, 8) (27, 24) (36, 48) (42, 8) (63, 2)
+13 max shift/depth 5/72 0011101100122
+13 ties 491562 both seven 26512 high F G 55194 55194 unequal flips 12532 max 1021/128
+silent root 1221110210122 2112220120211 (972, 2, 2430, 6336, 6336) (972, 1, 2430, 6338, 6338)
+silent root 1221110210211 2112220120122 (972, 1, 2430, 6336, 6336) (972, 2, 2430, 6338, 6338)
+silent root 1221110220122 2112220110211 (972, 2, 2430, 6381, 6381) (972, 1, 2430, 6336, 6336)
+silent root 1221110220211 2112220110122 (972, 1, 2430, 6381, 6381) (972, 2, 2430, 6336, 6336)
+depth side reversal gap excess ratio count example (m beta r f g) and negative
+matched F 1 1 1 1 38 1221111110102 (648, 2, 2370, 4962, 4536) (648, 1, 2355, 4947, 4536)
+matched G 0 1 1 1 38 1221111110202 (648, 2, 1944, 4536, 4962) (648, 1, 1944, 4536, 4947)
+matched root 1 0 0 0 126 1221111110211 (972, 1, 2694, 6318, 6318) (972, 2, 2679, 6318, 6318)
+unequal F 1 1 1 0 4 1222111200102 (564, 2, 1833, 4089, 3948) (580, 1, 1885, 4205, 4060)
+unequal G 1 1 1 0 4 1222111200101 (564, 1, 1692, 3948, 4089) (580, 2, 1740, 4060, 4205)
+unequal root 1 0 0 0 38 1221111112001 (852, 1, 2130, 5538, 5538) (822, 2, 2055, 5343, 5343)
+flag pairs ranks
+excess 84 2 2 2 4 6 10 11 10 8 4 2 2
+excess matched 76 2 2 2 4 6 10 11 9 8 4 2 2
+excess unequal 8 2 2 2 2 2 2 2 1 1 1 1 1
+gap 84 2 2 2 4 6 10 11 10 8 4 2 2
+gap matched 76 2 2 2 4 6 10 11 9 8 4 2 2
+gap unequal 8 2 2 2 2 2 2 2 1 1 1 1 1
+hidden 38 2 2 2 4 6 10 11 8 8 4 2 2
+hidden matched 38 2 2 2 4 6 10 11 8 8 4 2 2
+ratio 76 2 2 2 4 6 10 11 9 8 4 2 2
+ratio matched 76 2 2 2 4 6 10 11 9 8 4 2 2
+reversal 210 2 2 2 4 6 10 11 14 19 11 6 2
+reversal matched 164 2 2 2 4 6 10 11 14 19 10 6 2
+reversal unequal 46 2 2 2 4 4 6 8 5 3 2 3 1
+from 13 unequal parent pairs 46
+normalized class sizes (('F', 1), 163) (('F', 2), 163) (('G', 1), 163) (('G', 2), 163)
+matched class sizes (('F', 1), 159) (('F', 2), 159) (('G', 1), 159) (('G', 2), 159)
+unequal normalized examples ('F', ('1222111022001', 714, 4542, 722, 4582)) ('G', ('1222111022001', 714, 4542, 722, 4582))
+blocks 1 raw 410 2 2 2 4 6 10 13 15 20 13 8 4 2 2
+blocks 1 normalized 326 2 2 2 4 6 10 13 15 20 13 8 4 2 2
+blocks 2 raw 502 2 2 2 4 6 10 13 15 20 16 13 6 4 4 2 2
+blocks 2 normalized 326 2 2 2 4 6 10 13 15 20 15 11 6 4 4 2 2
+blocks 3 raw 686 2 2 2 4 6 10 13 15 20 16 14 7 5 5 4 4 2 2
+blocks 3 normalized 326 2 2 2 4 6 10 13 15 20 15 11 6 4 4 4 4 2 2
+blocks 4 raw 1054 2 2 2 4 6 10 13 15 20 16 14 7 5 5 5 5 4 4 2 2
+blocks 4 normalized 326 2 2 2 4 6 10 13 15 20 15 11 6 4 4 4 4 4 4 2 2
+blocks 5 raw 1790 2 2 2 4 6 10 13 15 20 16 14 7 5 5 5 5 5 5 4 4 2 2
+blocks 5 normalized 326 2 2 2 4 6 10 13 15 20 15 11 6 4 4 4 4 4 4 4 4 2 2
+direct endpoints 692 flagged 504 roots 376
