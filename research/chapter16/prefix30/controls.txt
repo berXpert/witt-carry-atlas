@@ -1,0 +1,10 @@
+B 1 degree 1 terms 1
+B 2 degree 1 terms 1
+B 3 degree 1 terms 1
+B 4 degree 21 terms 3
+B 5 degree 63 terms 15
+B 6 degree 225 terms 57
+n k 19 3 prefix free digits 6 drop weight 8 rows 90 columns 560
+n k 25 4 prefix free digits 8 drop weight 9 rows 1016 columns 11550
+n k 61 8 prefix free digits 22 drop weight 27 rows 1411306358 columns 1850332263780
+n k 121 11 prefix free digits 49 drop weight 57 rows 6311043413292364961718 columns 192610404826158607943955300
