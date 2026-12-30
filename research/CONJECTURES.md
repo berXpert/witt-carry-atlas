@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ2.1 · 🔵 [H,A census](chapter18/knowledge-jet/kj2/population/README.md) recovers both signed children at common cut 300 on all 245760 tied parents, allowing either orientation.
+- C18.KJ2.2 · 🟣 [Direct ghost witnesses](chapter18/knowledge-jet/kj2/review/README.md) exclude 299 even with H,E,A, a tangent parameter and depths only.
+- C18.KJ2.3 · 🟢 [Unequal windows](chapter18/knowledge-jet/kj2/windows/README.md) require H at 297 or A at 300 when the other two inputs are full, separately, under either orientation. Uses finite substitution searches.
+- C18.KJ2.4 · ✅ [JointCut](chapter18/formal-kj2/README.md) verifies projected derivative precision, quotient transport and the visible even correction for gap 1944. Sharpness remains external.
+
 - C18.KJ1.1 · 🔴 [Original Q,N heads](chapter18/knowledge-jet/population/README.md) fail even with all three projected heads. The broad relative-72 prediction misses 20480 positives.
 - C18.KJ1.2 · 🔵 [Sign-adjusted lookup](chapter18/knowledge-jet/signed/README.md) gives both signed children for all 245760 parents with x,s supplied. Degree 108 is necessary for this F-prefix rule.
 - C18.KJ1.3 · 🟣 [Integer ghosts](chapter18/knowledge-jet/review/README.md) recover all 21 compressed rows on the 768 parents without initial zeros and replay the earlier lower pairs.

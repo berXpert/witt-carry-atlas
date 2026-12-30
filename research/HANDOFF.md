@@ -4,17 +4,12 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
-## Chapter 18 · KJ1 complete
+## Chapter 18 · KJ2 complete
 
-[Astra Researcher](chapter18/knowledge-jet/population/README.md),
-[Astra Lean](chapter18/formal-kj1/README.md), [Vela](chapter18/knowledge-jet/signed/README.md)
-and [independent review](chapter18/knowledge-jet/review/README.md)
-completed the census, transport proofs, decoder and ghost replay.
-[Resume KJ2](chapter18/ROADMAP.md#kj1--joint-differential-contact)
-with the three-input common cut at most 305. Keep the supplied signs
-and both orientations.
-
-[Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
+[KJ2](chapter18/knowledge-jet/kj2/README.md) sharpens the
+[KJ1](chapter18/knowledge-jet/README.md) bound from 305 to 300.
+[Resume KJ3](chapter18/ROADMAP.md#kj2--sharp-joint-cutoff)
+with unequal windows. Keep the supplied signs and both orientations.
 
 ## Chapter 14 · Cycle 30
 

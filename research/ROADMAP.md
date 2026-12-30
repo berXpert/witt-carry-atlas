@@ -86,7 +86,9 @@ reviews twelve joint cutoffs. [RR39](chapter19/rr39/README.md) from
 [KJ1](chapter18/ROADMAP.md#kj1--joint-differential-contact) resolves
 the joint differential test on all 245760 Cycle 39 parents. The original
 orders collide. A sign-adjusted reading recovers both signed children
-through degree 108. KJ2 asks for the sharp three-input cut.
+through degree 108. [KJ2](chapter18/knowledge-jet/kj2/README.md)
+proves the sharp common cut 300, even with E omitted. KJ3 asks how
+the three unequal cuts trade off.
 
 [SM1](chapter18/small-model/README.md) closes the small-model test.
 One pair suffices at equal signs. Opposite signs need two at seven units.
