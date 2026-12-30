@@ -4,12 +4,11 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
-## Chapter 18 · KJ2 complete
+## Chapter 18 · KJ3 complete
 
-[KJ2](chapter18/knowledge-jet/kj2/README.md) sharpens the
-[KJ1](chapter18/knowledge-jet/README.md) bound from 305 to 300.
-[Resume KJ3](chapter18/ROADMAP.md#kj2--sharp-joint-cutoff)
-with unequal windows. Keep the supplied signs and both orientations.
+[KJ3](chapter18/knowledge-jet/kj3/README.md) settles the unequal
+cutoffs with supplied signs and either orientation. [Resume KJ4](chapter18/ROADMAP.md#kj3--unequal-cutoffs)
+with the tangent action on the same domain.
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
