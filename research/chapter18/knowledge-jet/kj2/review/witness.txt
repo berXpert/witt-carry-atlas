@@ -1,0 +1,99 @@
+11111012211 x,s 2 1 k 191 heads 1 1 2 H[2268] 2 children (7128, 1) (6804, 1)
+J offset clipped
+11111012212 x,s 2 1 k 191 heads 1 1 2 H[2268] 0 children (6804, 2) (7128, 2)
+J offset 108
+U 1002020002010012012022002000001001001000002010000011011020001011012001010020012012011011012000001000010022010 target sign 1
+origin 2268 equal length 110 boundary 2 2
+origin 648 equal length 110 boundary 1 1
+origin 324 equal length 108 boundary 1 2
+ratio 1620 original, change, transported 111 120 111
+ratio 1944 original, change, transported 108 120 108
+common exclusive cut 299
+11111021121 x,s 1 2 k 191 heads 1 1 1 H[2268] 0 children (7128, 2) (6804, 2)
+J offset 108
+11111021122 x,s 1 2 k 191 heads 1 1 1 H[2268] 2 children (6804, 1) (7128, 1)
+J offset clipped
+U 1002021011000022000022021022012020020012001011000001020001002002020000012010011002010011022000002011002011022 target sign 1
+origin 2268 equal length 110 boundary 1 1
+origin 648 equal length 110 boundary 0 0
+origin 324 equal length 108 boundary 0 1
+ratio 1620 original, change, transported 111 120 111
+ratio 1944 original, change, transported 108 120 108
+common exclusive cut 299
+12112012211 x,s 2 1 k 190 heads 1 1 2 H[2268] 2 children (7128, 1) (6804, 1)
+J offset clipped
+12112012212 x,s 2 1 k 190 heads 1 1 2 H[2268] 0 children (6804, 2) (7128, 2)
+J offset 108
+U 1000100102002201201102000201202200000001201201201002202001102000100201000200202100201201101002202000002001101 target sign 1
+origin 2268 equal length 114 boundary 2 2
+origin 648 equal length 112 boundary 2 2
+origin 324 equal length 108 boundary 1 2
+ratio 1620 original, change, transported 112 116 112
+ratio 1944 original, change, transported 108 116 108
+common exclusive cut 298
+12112021121 x,s 1 2 k 190 heads 1 1 1 H[2268] 0 children (7128, 2) (6804, 2)
+J offset 108
+12112021122 x,s 1 2 k 190 heads 1 1 1 H[2268] 2 children (6804, 1) (7128, 1)
+J offset clipped
+U 1000100102001201202101200001101101202202200102202200202102100101102101000200102102101001200200200202200000200 target sign 1
+origin 2268 equal length 109 boundary 2 2
+origin 648 equal length 109 boundary 1 1
+origin 324 equal length 108 boundary 1 2
+ratio 1620 original, change, transported 112 116 112
+ratio 1944 original, change, transported 108 116 108
+common exclusive cut 298
+11112012211 x,s 2 1 k 188 heads 1 1 2 H[2268] 2 children (7128, 1) (6804, 1)
+J offset clipped
+11112012212 x,s 2 1 k 188 heads 1 1 2 H[2268] 0 children (6804, 2) (7128, 2)
+J offset 108
+U 1000002001000010012002021012012010012012020011000001011011021020001001000011011001020002002002002002021010010 target sign 1
+origin 2268 equal length 110 boundary 0 0
+origin 648 equal length 110 boundary 1 1
+origin 324 equal length 108 boundary 0 1
+ratio 1620 original, change, transported 114 122 114
+ratio 1944 original, change, transported 108 122 108
+common exclusive cut 296
+11112021121 x,s 1 2 k 188 heads 1 1 1 H[2268] 0 children (7128, 2) (6804, 2)
+J offset 108
+11112021122 x,s 1 2 k 188 heads 1 1 1 H[2268] 2 children (6804, 1) (7128, 1)
+J offset clipped
+U 1000002001001001021012022000011011001002022021002010020001010011022011010001022001001002000010020000020012020 target sign 1
+origin 2268 equal length 113 boundary 1 1
+origin 648 equal length 113 boundary 0 0
+origin 324 equal length 108 boundary 0 1
+ratio 1620 original, change, transported 114 122 114
+ratio 1944 original, change, transported 108 122 108
+common exclusive cut 296
+12211012112 x,s 2 1 k 196 heads 2 2 1 H[2268] 1 children (6804, 1) (6804, 2)
+J offset 72
+12211012212 x,s 2 1 k 196 heads 2 2 1 H[2268] 0 children (6804, 2) (7128, 2)
+J offset clipped
+U 1000000000000000000000000000000000001101202200202001002200202102102002100 target sign 1
+origin 2268 equal length 78 boundary 2 2
+origin 648 equal length 72 boundary 0 2
+origin 324 equal length 72 boundary 2 1
+ratio 1620 original, change, transported 72 124 72
+ratio 1944 original, change, transported 72 124 72
+common exclusive cut 268
+12211021121 x,s 1 2 k 196 heads 2 2 2 H[2268] 0 children (7128, 2) (6804, 2)
+J offset clipped
+12211021221 x,s 1 2 k 196 heads 2 2 2 H[2268] 1 children (6804, 2) (6804, 1)
+J offset 72
+U 1000000000000000000000000000000000001101202200202001001200002001102100002 target sign 1
+origin 2268 equal length 73 boundary 0 0
+origin 648 equal length 72 boundary 0 1
+origin 324 equal length 72 boundary 0 2
+ratio 1620 original, change, transported 72 128 72
+ratio 1944 original, change, transported 72 128 72
+common exclusive cut 268
+00022221012212 x,s 2 1 k 188 heads 1 1 2 H[2268] 0 children (6804, 2) (7128, 2)
+J offset 108
+011212012211 x,s 2 1 k 188 heads 1 1 2 H[2268] 2 children (7128, 1) (6804, 1)
+J offset clipped
+U 1012201120201220111011020110210001111001011021001110211101221212212121222200122121212002110200021211102010002001002222221201220101001200 target sign -1
+origin 2268 equal length 136 boundary 1 1
+origin 648 equal length 136 boundary 1 1
+origin 324 equal length 108 boundary 0 2
+ratio 1620 original, change, transported 90 90 136
+ratio 1944 original, change, transported 108 118 108
+common exclusive cut 296
