@@ -1,0 +1,11 @@
+0000000000000000000012221012112 Q (9792, 2) N (5094, 1)
+  common substitutions verified: 54
+000000000000000000012221012212 Q (9828, 1) N (5130, 2)
+  common substitutions verified: 54
+11111012112 Q (9792, 2) N (5100, 1)
+  common substitutions verified: 54
+11111012211 Q (9831, 1) N (5139, 2)
+  common substitutions verified: 54
+11111012212 Q (9828, 1) N (5136, 2)
+  common substitutions verified: 54
+PASS: five integer-ghost witnesses; 270 common substitutions
