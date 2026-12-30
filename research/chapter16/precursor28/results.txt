@@ -1,0 +1,10 @@
+zero edges checked at equal depth 13442 max 253/192
+external witness, depth, gap and ratio 10202111021001222022 11664 5265 65/144
+5/3 entries 12768 max gap/depth 4/9 2111011
+  states 1 long at entry False count 3735
+  states 1 long at entry True count 2209
+  states 3 long at entry False count 440
+14/9 entries 6456 max gap/depth 10/27 1212011
+  states 1 long at entry False count 3220
+  states 1 long at entry True count 2980
+  states 3 long at entry False count 256
