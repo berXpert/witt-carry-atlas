@@ -1,0 +1,6 @@
+5 2 6 5 balanced [(2, 2), (2, 2), (2, 2)] union 6 3 exceptions []
+6 2 7 9 balanced [(6, 2)] union 6 2 exceptions [((1, 0, 2), 3, 1)]
+7 3 8 9 balanced [(6, 6)] union 6 6 exceptions []
+8 3 9 14 balanced [(12, 12), (12, 12), (12, 12)] union 36 18 exceptions []
+9 4 10 14 balanced [(12, 12), (12, 12), (12, 12)] union 36 36 exceptions []
+10 4 11 20 balanced [(30, 30), (30, 30), (30, 30)] union 90 70 exceptions []
