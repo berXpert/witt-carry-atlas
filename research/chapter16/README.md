@@ -34,6 +34,13 @@ allowed maps and positions.
 
 ## Roadmap
 
+**C16.55 · Opposite prefixes.** At ten and eleven the [frozen test](opposite32/README.md)
+gives 40 and 121 dimensions with [independent determinant checks](oppositereview/README.md)
+on tables generated with randomized arithmetic checks.
+The [two-slot formula](oppositerecurrence/README.md) gives one surviving
+odd monomial from ten onward. [Lean](oppositelean/README.md) bounds the
+loss from a given stack defect. Uniform growth remains open.
+
 **After cycle thirty-one.** All twelve numeric cuts at thirteen
 reach the predicted bounds. Every high stem through sixteen has
 the predicted form. The one-half limit C16.55, the exact rank
@@ -41,8 +48,8 @@ conjecture C16.47 and the universal converse C16.115 remain open.
 
 | Cycle | Main question | Parallel work |
 |---|---|---|
-| 32 | **Smaller open problems.** Decide whether the [regular hexagon](private29/README.md) costs six at [2,13]. Test [seven readings](pivots29/README.md) with one high degree and no original pivot. | Use translations $u\mapsto u\pm1$ to measure cancellation between the two [cubic components](prefix30/README.md). In Lean connect the unique $4/3$ triple to the entry tests. |
-| 33 | **Universal questions.** Explain the five terminal units at the shorter starts in the [return law](returns31/return.md). Test the remaining six- and seven-pair patterns and the corrected $5/2$ case. | Seek a rank bound for the last intercept that survives addition of its signed components. Compare the [486 independent intercepts](cuts31/README.md) with the full family. |
+| 32 | **Smaller open problems.** Decide whether the [regular hexagon](private29/README.md) costs six at [2,13]. Test [seven readings](pivots29/README.md) with one high degree and no original pivot. | Keep the [projection](opposite32/FREEZE.md) fixed at twelve and thirteen. In Lean connect the unique $4/3$ triple to the entry tests. |
+| 33 | **Universal questions.** Explain the five terminal units at the shorter starts in the [return law](returns31/return.md). Test the remaining six- and seven-pair patterns and the corrected $5/2$ case. | Compare the two projected coefficient row spaces and seek odd witnesses on distinct suffix columns. Compare the [486 independent intercepts](cuts31/README.md) with the full family. |
 | 34 | **Predictions.** Expand the fourteen-digit test in the prefix direction. Seek a minor over the full baseline and a separate lower bound from a single late reading. | Use the known [short-window exclusion](converse29/README.md#short-window-through-seventeen) to focus a length-seventeen census on the ordinary and zero-boundary cases. |
 
 [Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-thirty-one)

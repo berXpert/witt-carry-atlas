@@ -310,6 +310,12 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
+**C16.55.** The [frozen opposite-prefix projection](chapter16/opposite32/README.md)
+certifies 40 and 121 dimensions at ten and eleven under randomized
+product checks. The [two-slot recurrence](chapter16/oppositerecurrence/README.md)
+gives one odd witness uniformly from ten. The [Lean bound](chapter16/oppositelean/README.md)
+is conditional on stack rank. Exponential growth remains open.
+
 [Cycle 31](chapter16/README.md#roadmap) completes the
 [numeric ranks at thirteen](chapter16/cuts31/README.md) with cuts
 five and six at 243 and 729 under randomized product checks.
@@ -321,8 +327,8 @@ The [converse](chapter16/sixteen31/README.md) holds through sixteen.
 ordinary $7/3$ case. The one-half limit and the universal converse
 remain open.
 
-- **Cycle 32.** Decide the [hexagon](chapter16/private29/README.md) at [2,13] and investigate [seven pivot-free readings](chapter16/pivots29/README.md) with one high degree. Measure cancellation in the last numeric intercept.
-- **Cycle 33.** Study the remaining rank-one returns, the five-unit starts and the corrected $5/2$ case. Seek a uniform rank bound for the two signed sums together.
+- **Cycle 32.** Decide the [hexagon](chapter16/private29/README.md) at [2,13] and investigate [seven pivot-free readings](chapter16/pivots29/README.md) with one high degree. Test the frozen opposite stack at twelve and thirteen.
+- **Cycle 33.** Study the remaining rank-one returns, the five-unit starts and the corrected $5/2$ case. Bound the projected row-space intersection at the two coefficient slots.
 - **Cycle 34.** Expand the fourteen-digit prefix sample against the full baseline and test the remaining root classes at seventeen.
 
 ### Previous cycle plans

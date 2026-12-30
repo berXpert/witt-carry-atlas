@@ -1008,6 +1008,21 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+**C16.55 · Opposite prefixes** from `7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#opposite-prefixes) · [Claims C16.171–176](CONJECTURES.md#chapter-16).
+
+- `codex/vela-opposite` · [freeze](chapter16/opposite32/FREEZE.md) `fdcfca6a394160becea645308dcd9ee8379168ae`, [tables and vector bound](chapter16/opposite32/README.md) `676a3ed6ebc608d0b3a411d766292bb041ef0bad`
+- `codex/astra-opposite` · [two slots and one odd witness](chapter16/oppositerecurrence/README.md) `e2f15a7f6f30bc2ae1359e0ca5651666d64e6273`
+- `codex/astra-opposite-review` · [adaptive bounds and independent rank audit](chapter16/oppositereview/README.md) `a11ae55cafbc8b368a2fe6e8ee068472b023e7aa`
+- `codex/lean-opposite` · [conditional stack bounds](chapter16/oppositelean/README.md) `4ac3435314ba3e08b3d9049fd8da920082be12a4`
+
+Keep the map fixed at twelve and thirteen. Track the intersection
+of the two projected coefficient row spaces and try to propagate
+odd witnesses on different suffix columns. The stack passes through
+eleven under randomized product checks. One column survives uniformly
+from ten, but the necessary exponential rate for C16.55 is open.
+The hexagon, erasure and Lean entry tasks retain their own schedules.
+
 Cycle thirty-one base `40f45eb8cfcc79b9f66d57639d8fd7f9ff666b37`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-thirty-one) · [Claims C16.163–170](CONJECTURES.md#chapter-16).
 
@@ -1028,7 +1043,7 @@ bound. It leaves long starts with exactly two terminal units and
 nonalternating returns open. The latter first appear at six pairs.
 
 Cycle 32 prioritizes the hexagon and erasure questions, alongside
-translation tests for the one-half limit and the Lean entry work.
+the two-slot rank problem and the Lean entry work.
 
 Cycle thirty base `00cc959a1a4ec78aa3c07050770d78cf041bdea3`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-thirty) · [Claims C16.155–162](CONJECTURES.md#chapter-16).
