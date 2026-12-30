@@ -1,0 +1,22 @@
+boundary 70564 max gap/depth 432/1944 at index 2371792
+equal nonrising 7584 max gap/depth 63/432 at index 201154
+maximum zero-rise ratio 253/192 at index 199291
+ordinary prefixes 305854 children regular 174882 third 239176 half 197650
+resonant branches 581074 delayed at least 8m 4080
+third retained ordinary 488 with auxiliary 0
+half retained ordinary 3592 with auxiliary 0
+largest delay/depth below eight 2295/288 at index 598013
+direct delayed words 4080
+half at 8m 2164 above 8m 1428 peak 1309/162 12212220012221112 7854 972
+third at 8m 292 above 8m 196 peak 3901/486 12111002111121212 7802 972
+zero edges checked at equal depth 13442 max 253/192
+length 14 ties 1429838 high per side 157030 unequal flips 34252
+length 15 ties 4395450 high per side 491562 unequal flips 110388
+length 16 ties 12951998 high per side 1429838 unequal flips 314060
+roots below seven 9435090
+source ('R0b', 2560124) ('Rab', 2220440) ('Z0b', 3188646) ('Zab', 98840) ('boundary R', 70564) ('boundary Z', 8) ('generated', 2859676) ('short', 1953700)
+checks ('both seven', 657232) ('descent', 17126) ('early', 46730) ('equal', 24710) ('equal next companion', 55194) ('equal next no rise', 26512) ('large at opening', 41836) ('ordinary', 305854)
+through sixteen ties 19507320 high 4319744
+parent signs (('boundary', 1), 3618) (('boundary', 2), 3618) (('generated', 1), 157030) (('generated', 2), 157030) (('other zero', 1), 320541) (('other zero', 2), 320541) (('two units', 1), 233730) (('two units', 2), 233730)
+opposite sign and same high status on negated pairs 714919
+direct parent controls 16 child stems 32 unequal flips 4
