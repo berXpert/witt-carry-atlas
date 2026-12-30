@@ -159,13 +159,9 @@ $$
  s_{eab}=s_e+(2-a)(3^i-1)+(2-b)(3^{i+1}-1).
 $$
 The nine descendants from each parent stay distinct across all
-parents. Even after projecting to a signed family, the freedom in
-the corresponding ordinary slots is sufficient. If $H$ may vary
-from prefix to prefix, one can therefore realize **any** matrix
-on the chosen strings with the same baseline, including both
-zero rank and maximal quotient rank. The term $F_{p,e}$ in (3)
-depends on the actual prefix, so taking one common $H$ across all
-prefixes would not give this conclusion.
+parents. This already controls each prefix separately. To remove
+the dependence of $H$ on the prefix, use a different set of slots,
+as below.
 
 At five digits the [small replay](slots.txt) exhausts all $3^7$
 assignments at each of the nine prefixes. At six it solves one
@@ -176,3 +172,73 @@ C16.55 the missing step is to control how the earlier ghost
 equations constrain these particular high coefficients together
 on actual prefixes. Universal independence of the signed
 transitions before substitution cannot by itself do so.
+
+## One common perturbation for an entire matrix
+
+**Stronger proposition.** Fix $i$ and let $E$ consist of nonzero
+suffix strings, each containing at least one zero. **A single
+series $H$ common to all inputs** in (2) realizes any prescribed
+matrix of their columns on the $3^j$ prefixes and leaves $V$
+unchanged. This includes all balanced strings once $i-j-1\ge3$.
+The conclusion passes to signed products when the family is closed
+under the relevant pair swaps. If every string also ends in zero
+or one, all earlier readings stay fixed. Families with this last
+property can be controlled simultaneously at multiple readings.
+
+For the proof, interpolate in the prefix as well. For each prefix
+monomial $\beta$ and suffix $e$ take $a=(\beta,e)$ through digit
+$i-1$, let $r$ be its first positive position, and use the loss
+$L(a)$ and coefficient $\lambda(a)$ with the sum now starting
+at digit one. The slot for this **entry** is
+$$
+ t_a=h_i-1-L(a)
+     =3+\sum_{b=1}^{i-1}(2-a_b)(3^b-1)+2(r-1).
+$$
+Strict loss order distinguishes every such slot at this reading.
+The same calculation as (3) gives the diagonal $-\lambda(a)$
+on the entry when solving for $H_{t_a}$. It only involves
+strictly lower slots otherwise. This argument now takes one set
+of coefficients of $H$ as scalars for the whole matrix. The
+prefix interpolation matrix is invertible, so all values on
+prefixes can be prescribed.
+
+A zero in the suffix gives $t_a\ge 2B+1$ where $B=3^{j+1}$.
+Thus $V$ is preserved as in (3). Put $d=\max\{b:a_b\ne2\}$,
+which here depends only on the suffix. Then
+$$
+ 3^d < t_a \le 3^{d+1}.
+$$
+The lower bound follows from the summand at $d$. For the upper
+bound, replace the drops through $d$ by two and use $r\le d+1$.
+If $d=i-1$, the zero in the suffix in fact gives
+$t_a>h_{i-1}$, since either the final drop is two, or it is one
+and a different drop is two. Hence these controls do not affect
+any earlier reading. Their bands are disjoint as $i$ varies.
+Solve in increasing order across the bands, proving the simultaneous
+claim.
+
+This still leaves an exponentially large signed family if one
+wants disjoint bands. For even suffix length require the terminal
+pair to be $01$ or $10$ and allow both signs. For odd length fix
+the terminal singleton to zero. These restrictions preserve a
+positive fraction of the balanced words as the length grows,
+since each count is a third of the length up to a bounded error.
+
+In particular, for one balanced family with $M$ columns the
+controlled entries occupy exactly $M3^j$ trits. Uniform independent
+values of just those trits give a uniform matrix by bijectivity.
+If $D=3^j-\dim V\ge M$, the chance of full quotient rank in
+this auxiliary model is
+$\prod_{k=0}^{M-1}(1-3^{k-D})$, by exposing the columns in order.
+Setting every output to zero is possible as well. Neither
+observation estimates the actual Witt ranks, where no trits
+may be chosen freely.
+
+The [common-series check](common.py) prescribes 54 entries at once
+for the last reading at length six, then another 54 spread across
+two readings. It solves using the coefficient formula and checks
+by substituting the same $H$ on all words. It also verifies
+the slot intervals and distinctness for the complete balanced
+lists at thirteen and fourteen, with 65,610 and 459,270 distinct
+slots respectively. The [counts](common.txt) are checks of the
+index formula only at those larger lengths.

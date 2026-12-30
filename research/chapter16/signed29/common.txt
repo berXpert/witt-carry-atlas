@@ -1,0 +1,4 @@
+n=6 readings 6 slots 54 135 591 nonzero controls 41
+n=6 readings 5 6 slots 54 135 591 nonzero controls 33
+n 13 all balanced slots 65610 96225 1498089
+n 14 all balanced slots 459270 96225 4686733
