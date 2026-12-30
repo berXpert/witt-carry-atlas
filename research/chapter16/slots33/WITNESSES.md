@@ -53,3 +53,16 @@ using **the same tail** on both summands. Test all
 $\binom{13}8\binom52\cdot2=25740$ choices against both slots at
 every length from seven through thirteen. This is a repair experiment
 on the same projected matrices. It leaves all previous tests in place.
+
+## Joint minors
+
+An additional diagnostic after seeing twelve and before seeing
+thirteen. Test **the stack** on the same 715 coordinate seeds with
+the same descendants, keeping all the prescribed suffix columns and
+also their copies with the **final** square replaced by a linear
+exponent. This doubles the number of columns and gives a square
+minor on both blocks together. Require its determinant to be nonzero
+throughout 7–13. Report whether a seed of this kind can even be the
+nine projective points outside a single projective line over the
+ternary field. This test needs neither of the two individual
+determinants on the smaller column set.
