@@ -1,5 +1,26 @@
 # Chapter 18 roadmap
 
+## KJ5 · Projected E prefix
+
+From `2a3fb9d85b97a0305ad905b4466570ab861bfaf9`,
+[the minimal E and quotient lengths](knowledge-jet/kj5/README.md)
+are (6,120) and (4,123) including the supplied head. Degree 842
+is the sharp absolute E endpoint with that head supplied.
+[Astra Researcher](knowledge-jet/kj5/population/README.md)
+(`1f5c8e03`, prediction `b9d3d92c`) classifies the head-specific
+drops. [Direct ghosts](knowledge-jet/kj5/review/README.md)
+(`097eebb1`) verify nine matches. [Vela](knowledge-jet/kj5/decoder/README.md)
+(`6874b8f6`) gives normalized lookups with 11 and 13 shared coordinates.
+[Astra Lean](formal-kj5/README.md) (`20d6d185`) verifies parameter
+forcing, extension and the conditional classification. See C18.KJ5.1–4
+in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj5-projected-e-prefix).
+
+**Next KJ6 question.** How many fixed linear readings over F3 of
+the normalized quotient suffice in place of the 11 or 13 individual
+coordinates? Keep the same supplied keys, zero-pad clipped prefixes,
+and use one matrix across keys for each KJ5 pair. Separate this
+compression problem from the cost of acquiring the input jets.
+
 ## KJ4 · Tangent frontier
 
 From `d37490ec2070022e292a1b300975f07e2d68fa5a`,
@@ -14,11 +35,7 @@ and (312,312,0). [Direct ghosts](knowledge-jet/kj4/review/README.md)
 prefixes and the conditional frontier classification. See C18.KJ4.1–4
 in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj4-tangent-frontier).
 
-**Next KJ5 question.** In the tangent E,A test with supplied signs
-and projected E head, how short can the auxiliary E prefix be when
-the ordinary derivative quotient is read separately? Start with
-lengths 6 and 120, clipping at cut 311. Distinguish the cost of
-acquiring the quotient from the cost of retaining it.
+See [KJ5](#kj5--projected-e-prefix) for separate quotient retention.
 
 ## KJ3 · Unequal cutoffs
 
