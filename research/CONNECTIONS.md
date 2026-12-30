@@ -153,6 +153,18 @@ unit pairs. The [two-seed argument](chapter18/blocks/README.md) forces powers of
 block for simultaneous aligned matches in its setup. Whether a block tailored to one seed
 can improve the ratio is open, as is a global upper bound.
 
+## External knowledge → joint filtration
+
+Inspired by the [GLN jet filtration](https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Results/Clauses/Shtukas/Defs.lean#L12-L75),
+[KJ1](chapter18/knowledge-jet/README.md) compares two derivative
+quotients on the Cycle 39 Witt arcs. Their composite cancellation
+separates the earlier pair at orders 9792 and 9828; the equivalent
+homogeneous differential polynomial has a division-free transport
+law. The original GLN construction is characteristic zero; no
+GLN theorem is imported. Global recognition and reading costs remain
+open; see the later Cycle 40 and 41 results for the existing tangent
+and sharp-window statements.
+
 ## From a digit to a parent orbit
 
 [Paper I](chapter18/synthetic/README.md) separates detecting a digit from lifting partial

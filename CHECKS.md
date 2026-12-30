@@ -8,6 +8,17 @@ python3 check.py
 
 This checks the counts of 903 pairs and 328 ratios, runs ten small examples using the integer ghost equations, checks the exceptional paths against the saved pair graph and verifies the arithmetic of the rational construction's finite certificate. These checks do not rebuild the graph or verify every proof.
 
+## Chapter 18 external knowledge KJ1
+
+```sh
+bash research/chapter18/knowledge-jet/replay.sh
+```
+
+Requires Python 3.9+, C++17, pkg-config and GMP. Rechecks five
+integer-ghost words and 270 finite common substitutions. See the
+[measurement and limits](research/chapter18/knowledge-jet/README.md).
+This does not build Lean.
+
 ## Chapter 19
 
 ### Chapter 19 RR39

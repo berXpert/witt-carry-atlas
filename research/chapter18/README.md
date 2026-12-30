@@ -17,6 +17,17 @@ to its own order at the origin?** A long delay can come from changing
 the parameter. We want to distinguish that effect from better agreement
 with the curve.
 
+## External knowledge experiment KJ1
+
+The [joint differential cancellation](knowledge-jet/README.md) was
+suggested by the knowledge index's retrieval of GLN jet filtrations.
+On two Cycle 39 words the composite quotient has exact orders 9792
+and 9828; an equivalent division-free homogeneous differential
+polynomial transports under one common substitution. Five integer-ghost
+witnesses and 270 finite substitution checks replay. This is a local
+certificate and general transport argument, not a global decoder or
+a Lean result.
+
 ## The smallest contact experiment
 
 [Start with three observations](small-model/README.md). At five units
