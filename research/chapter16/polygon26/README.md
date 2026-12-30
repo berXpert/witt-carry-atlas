@@ -92,7 +92,7 @@ of $H$ for $\|e\|=1$. Unaffected primes are immediate.
   $1+t,1-t,1-t$ in order $u_1,u_2,u_3$.
 * Hexagon, $p=13$. This time both outside weights are $1+t$ and
   the middle weight is $1-4t$. With matching outside signs the signed
-  sum has norm $2-2t$ or $6t$. With opposite signs use
+  sum has norm $2-3t$ or $5t$. With opposite signs use
   $u_1-u_3\perp u_2$ to get squared norm
   $3(1+t)^2+(1-4t)^2=4-2t+19t^2\le4$ since $t<1/25$.
 
