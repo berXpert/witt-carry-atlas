@@ -1,5 +1,13 @@
 # Verification status
 
+[Chapter 16 cycle 29](../research/chapter16/entrylean/README.md)
+reduces high short stems with safe unit-ending prefixes to three
+ratios. Above the $4/3$ boundary, the $5/3$ and $14/9$ cases must
+pass explicit polynomial tests at the prefix. A failed support
+condition excludes all later unit pairs for that first sign.
+The [49 axiom reports](Audit16Entry.lean) cover the reduction and
+the propagation argument. Universal exclusion remains open.
+
 [Chapter 16 cycle 28](../research/chapter16/boundarylean/README.md)
 proves the exact high-side test at degree $5m$ and the common depth
 at a mismatch below it. A derivative obstruction for safe ties ending

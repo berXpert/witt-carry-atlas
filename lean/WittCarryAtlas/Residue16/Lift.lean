@@ -13,8 +13,8 @@ theorem rep_van {d : ℕ} {u : P} (h : Van d u) :
   intro i hi
   simp [rep, rational, coeff_zeroLift, le_order_iff.mp h i hi]
 
-theorem ninth_change {d N : ℕ} {a b : P} (ha : Van d a) (hb : Van (2*d) b)
-    (hn : N < 12*d) :
+theorem ninth_change_at {d h N : ℕ} {a b : P} (ha : Van d a) (hb : Van h b) (hh : d ≤ h)
+    (hn : N < 6*d+3*h) :
     AgreeThrough 3 N (ninth.comp (rep (a+b))) (ninth.comp (rep a)) := by
   have he : reducePoly 3 ((zeroLift (a+b))^3) =
       reducePoly 3 ((zeroLift a)^3+(zeroLift b)^3) := by
@@ -28,9 +28,9 @@ theorem ninth_change {d N : ℕ} {a b : P} (ha : Van d a) (hb : Van (2*d) b)
   let x := (rep a)^3
   let y := (rep b)^3
   have vx : ((3*d : ℕ) : ℕ∞) ≤ x.trailingDegree := order_pow_ge (rep_van ha) 3
-  have vy : ((3*(2*d) : ℕ) : ℕ∞) ≤ y.trailingDegree := order_pow_ge (rep_van hb) 3
+  have vy : ((3*h : ℕ) : ℕ∞) ≤ y.trailingDegree := order_pow_ge (rep_van hb) 3
   have vs : ((3*d : ℕ) : ℕ∞) ≤ (x+y).trailingDegree :=
-    order_add_ge vx ((ENat.coe_le_coe.mpr (by omega : 3*d ≤ 3*(2*d))).trans vy)
+    order_add_ge vx ((ENat.coe_le_coe.mpr (by omega : 3*d ≤ 3*h)).trans vy)
   have vv : ((6*d : ℕ) : ℕ∞) ≤ ((x+y)^2 + (x+y)*x + x^2).trailingDegree := by
     rw [show 6*d = 2*(3*d) by omega]
     exact order_add_ge (order_add_ge (order_pow_ge vs 2)
@@ -42,5 +42,10 @@ theorem ninth_change {d N : ℕ} {a b : P} (ha : Van d a) (hb : Van (2*d) b)
     show (x+y)^3-x^3 = y*((x+y)^2+(x+y)*x+x^2) by ring,
     le_order_iff.mp (order_mul_ge vy vv) i (by omega), mul_zero]
   exact (negligible 3).zero_mem
+
+theorem ninth_change {d N : ℕ} {a b : P} (ha : Van d a) (hb : Van (2*d) b)
+    (hn : N < 12*d) :
+    AgreeThrough 3 N (ninth.comp (rep (a+b))) (ninth.comp (rep a)) :=
+  ninth_change_at ha hb (by omega) (by omega)
 
 end WittCarryAtlas.Transport

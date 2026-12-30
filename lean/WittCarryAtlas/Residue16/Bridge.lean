@@ -6,23 +6,23 @@ open Polynomial
 namespace WittCarryAtlas.Transport
 open Witt Ternary
 
-theorem block_defect (w : List (ZMod 3)) (b : ZMod 3) {d N : ℕ}
-    (hb : IsSign b) (hw : Windows w d) (ha : HasOrder (A w) d)
-    (ht : HasOrder (B w) (2*d)) (hn : N < 12*d) :
+theorem block_defect_at (w : List (ZMod 3)) (b : ZMod 3) {d h N : ℕ}
+    (hb : IsSign b) (hw : N < win w 2) (ha : HasOrder (A w) d)
+    (ht : Van h (B w)) (hord : d ≤ h) (hp : N < 6*d+3*h) (hn : N < 12*d) :
     let x := A (w ++ [0])
     Through N (defect (w++[0,b]) 0) (C b*x^10+x^11) := by
   let x := A (w ++ [0])
   have hx : x = A w + B w := U_append_zero w
   have va : Van d (A w) := ha.ge
-  have vb : Van (2*d) (B w) := ht.ge
+  have vb : Van h (B w) := ht
   have vx : Van d x := by rw [hx]; exact va.add (vb.lower (by omega))
   have h0 : AgreeThrough 3 N (defect w 2) 0 := by
     intro i hi
     rw [defect, coeff_sub, coeff_zero, sub_zero]
-    exact window_agreement w 2 N (hn.trans_le hw.2) i hi
+    exact window_agreement w 2 N hw i hi
   have hv := (zero_delta.comp_zeroLift (u := A w) (m := d) ha.ge (M := N) hn)
   have hh := (defect_append w 0 1 N).trans (h0.sub hv)
-  have hq := ninth_change va vb hn
+  have hq := ninth_change_at va vb hord hp
   rw [← hx] at hq
   have he := (defect_append (w++[0]) b 0 N).trans
     ((hh.trans ((AgreeThrough.refl 3 N 0).sub hq.symm)).sub (AgreeThrough.refl 3 N _))
@@ -44,6 +44,13 @@ theorem block_defect (w : List (ZMod 3)) (b : ZMod 3) {d N : ℕ}
   apply he.trans
   simpa [z, rep, rational, add_comp, mul_comp, C_comp, pow_comp, X_comp,
     sub_eq_add_neg] using hu
+
+theorem block_defect (w : List (ZMod 3)) (b : ZMod 3) {d N : ℕ}
+    (hb : IsSign b) (hw : Windows w d) (ha : HasOrder (A w) d)
+    (ht : HasOrder (B w) (2*d)) (hn : N < 12*d) :
+    let x := A (w ++ [0])
+    Through N (defect (w++[0,b]) 0) (C b*x^10+x^11) :=
+  block_defect_at w b hb (hn.trans_le hw.2) ha (h := 2*d) ht.ge (by omega) (by omega) hn
 
 private theorem cube_repr (w : List (ZMod 3)) (N : ℕ) :
     Through N (Polynomial.expand ℚ 3 (wordGhost w 0)) (A w^3) := by
