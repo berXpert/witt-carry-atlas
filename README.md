@@ -115,7 +115,7 @@ In the two mixed classes the cubic [detects an initial zero](research/chapter18/
 
 **[Chapter 17 · Three objects, one shadow](research/chapter17/README.md)** separates recovering a word, computing its cancellation and protecting it against loss. Start with [nine words](research/chapter17/geometry/README.md) or resume at the [chapter roadmap](research/chapter17/ROADMAP.md).
 
-**[Chapter 16 · Tensor Geometry of Witt Carries](research/chapter16/README.md)** asks how much information must cross a digit boundary. Compare [reconstruction and full-response costs](research/chapter16/cost/README.md), the [cubic rank test](research/chapter16/prefix30/README.md), [ordinary high-stem exclusions](research/chapter16/resonance30/README.md) and the [five-experiment roadmap](research/chapter16/README.md#roadmap).
+**[Chapter 16 · Tensor Geometry of Witt Carries](research/chapter16/README.md)** asks how much information must cross a digit boundary. Compare [reconstruction and full-response costs](research/chapter16/cost/README.md), the [numeric ranks through thirteen](research/chapter16/cuts31/README.md), [high stems through sixteen](research/chapter16/sixteen31/README.md) and the [five-experiment roadmap](research/chapter16/README.md#roadmap).
 
 **[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. See the [cycle one results and proofs](research/chapter15/review/README.md) and the [reviewed bounds for one known erasure](research/chapter15/README.md#154-one-known-erasure).
 

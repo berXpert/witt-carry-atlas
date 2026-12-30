@@ -302,20 +302,20 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle 30](chapter16/README.md#roadmap) gives two all-length tests
-for C16.115. The [ordinary comparison](chapter16/resonance30/README.md)
-rules out high stems on all unit-pair extensions of 2,544 tested
-prefixes. At $4/3$, [Lean](chapter16/thirdslean/README.md) gives
-uniqueness and the [entry calculation](chapter16/fourths30/entries.md)
-excludes both target continuations on the specified trees.
-The exhaustive converse remains at length fifteen. The
-[cubic coordinate](chapter16/prefix30/README.md) reduces the last
-numeric intercept to two signed sums modulo constants. The one-half
-limit remains open.
+[Cycle 31](chapter16/README.md#roadmap) completes the
+[numeric ranks at thirteen](chapter16/cuts31/README.md) with cuts
+five and six at 243 and 729 under randomized product checks.
+The [fourteen-digit test](chapter16/panel31/README.md) now covers
+all 630 balanced columns on a restricted sample of prefixes.
+The [converse](chapter16/sixteen31/README.md) holds through sixteen.
+[Lean uniqueness](chapter16/descent31/README.md) and a
+[delay formula](chapter16/returns31/return.md) constrain the
+ordinary $7/3$ case. The one-half limit and the universal converse
+remain open.
 
-- **Cycle 31.** Complete the [numeric cuts at thirteen](chapter16/recover29/README.md), expand the balanced test at fourteen and check the sixteen-digit high-stem prediction. Trace ordinary rank-one survivors to their earliest prefixes.
-- **Cycle 32.** Tackle the [hexagon](chapter16/private29/README.md) at [2,13] and the [pivot-free erasure search](chapter16/pivots29/README.md) with one high degree. Measure cancellation between the two cubic-coordinate sums.
-- **Cycle 33.** Pursue the remaining ordinary resonances and rank growth on actual prefixes, using the preceding tests to choose the next proof targets.
+- **Cycle 32.** Decide the [hexagon](chapter16/private29/README.md) at [2,13] and investigate [seven pivot-free readings](chapter16/pivots29/README.md) with one high degree. Measure cancellation in the last numeric intercept.
+- **Cycle 33.** Study the remaining rank-one returns, the five-unit starts and the corrected $5/2$ case. Seek a uniform rank bound for the two signed sums together.
+- **Cycle 34.** Expand the fourteen-digit prefix sample against the full baseline and test the remaining root classes at seventeen.
 
 ### Previous cycle plans
 

@@ -24,7 +24,7 @@ operations](cost/README.md) determine what has to be shared.
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain which [admissible start](window/README.md) wins beyond the small census. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Prove the [balanced exponent criterion](suffix27/README.md) for exponential growth. Extend the [matched base comparison](matched/README.md) to different layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md) and [the equality correction](equality/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md), [all 21 more at eleven and twelve](balanced28/README.md) and [ten of twelve at thirteen](recover29/README.md), subject to the stated randomized arithmetic checks. [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](pivots29/README.md) protect the five-digit flag. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md), [all 21 more at eleven and twelve](balanced28/README.md) and [all twelve at thirteen](cuts31/README.md), subject to the stated randomized arithmetic checks. [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](pivots29/README.md) protect the five-digit flag. |
 | 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. [The hexagon](private29/README.md) costs six from [2,14]. Test [2,13]. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
@@ -34,22 +34,49 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle thirty.** The universal high-stem converse C16.115
-and the one-half limit C16.55 both remain open. The new
-[ordinary](resonance30/README.md) and [four-thirds](fourths30/README.md)
-tests exclude whole families of continuations. A proof must still
-handle new starting words. For numeric rank the [cubic coordinate](prefix30/README.md)
-reduces the last intercept to two signed sums. We need a lower
-bound that survives their cancellation.
+**After cycle thirty-one.** All twelve numeric cuts at thirteen
+reach the predicted bounds. Every high stem through sixteen has
+the predicted form. The one-half limit C16.55, the exact rank
+conjecture C16.47 and the universal converse C16.115 remain open.
 
 | Cycle | Main question | Parallel work |
 |---|---|---|
-| 31 | **Predictions.** Test cuts five and six at thirteen against 243 and 729, then expand the [fourteen-digit sample](signed29/README.md) toward all 630 columns. | Check all root classes at sixteen. The converse and transfer predict 1,429,838 high stems on each side and 314,060 unequal last-sign flips. For C16.115, trace the rank-one $7/3$ cases back to their first admissible prefixes. |
-| 32 | **Smaller open problems.** Decide the [hexagon](private29/README.md) at [2,13] and test [seven readings](pivots29/README.md) with one high degree outside the pivots. | Use translations $u\mapsto u\pm1$ to separate the two component sums and measure their cancellation. In Lean connect the unique $4/3$ triple to the earlier prefix tests. |
-| 33 | **Return to the universal questions.** Seek a restriction on actual words that excludes the remaining rank-one and corrected $5/2$ cases. | Use the rank measurements to choose a late reading for the one-half criterion. Check whether translation identities give a bound uniform in length. |
+| 32 | **Smaller open problems.** Decide whether the [regular hexagon](private29/README.md) costs six at [2,13]. Test [seven readings](pivots29/README.md) with one high degree and no original pivot. | Use translations $u\mapsto u\pm1$ to measure cancellation between the two [cubic components](prefix30/README.md). In Lean connect the unique $4/3$ triple to the entry tests. |
+| 33 | **Universal questions.** Explain the five terminal units at the shorter starts in the [return law](returns31/return.md). Test the remaining six- and seven-pair patterns and the corrected $5/2$ case. | Seek a rank bound for the last intercept that survives addition of its signed components. Compare the [486 independent intercepts](cuts31/README.md) with the full family. |
+| 34 | **Predictions.** Expand the fourteen-digit test in the prefix direction. Seek a minor over the full baseline and a separate lower bound from a single late reading. | Use the known [short-window exclusion](converse29/README.md#short-window-through-seventeen) to focus a length-seventeen census on the ordinary and zero-boundary cases. |
 
-[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-thirty)
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-thirty-one)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle thirty-one · Predictions at thirteen, fourteen and sixteen
+
+**Numeric rank.** The [two missing cuts](cuts31/README.md) have ranks
+243 and 729. Each saved minor has determinant one modulo three.
+On the unit-spaced line the cost is 70.582352 bits, or 48.94% of
+full cost. At cut six the last reading alone supplies at least
+487 dimensions, including the constant. The large products use
+randomized arithmetic checks. Elimination on the saved tables is exact.
+
+**Fourteen digits.** All 198,135 pairs of [balanced columns](panel31/README.md)
+are independent modulo constants on thirteen prefixes. Among the
+three signed groups with three differences, the gains are 12, 11
+and 11 out of twelve. Test the last two on more prefixes. Joint
+independence of all 630 columns modulo the full baseline remains open.
+
+**High stems.** The [length-sixteen census](sixteen31/README.md)
+finds 12,951,998 ties. Each side has 1,429,838 high stems and
+314,060 parents have unequal high orders on a last-sign flip.
+All 4,080 retained delayed words fell below the ordinary threshold.
+[Lean](descent31/README.md) proves the ordinary sign split and
+at most one high tied triple per unit-ending predecessor above
+a tie at $7/3$. Existence remains open.
+
+**A shorter test.** Of 24,520 returning sign choices in the
+[rank-one trace](returns31/README.md), 24,392 reduce to shorter
+equal-sign tests. The [insertion law](returns31/return.md) excludes
+an arbitrary number of alternating insertions under its hypotheses.
+All 488 long $7/3$ cases at sixteen preserve the exact excess
+over eight on stripping one, two or three insertions.
 
 ## Cycle thirty · What persists through every later pair?
 

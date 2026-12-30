@@ -99,7 +99,7 @@ the compatibility cost from 56 to 55.
 
 [Chapter 17](research/chapter17/README.md) compares reconstruction, cancellation and erasure protection. The [roadmap](research/chapter17/ROADMAP.md) connects the two-digit counterexample, the twelve-digit projective obstruction and the fourteen-digit family test.
 
-[Chapter 16](research/chapter16/README.md) measures the cost of sharing arithmetic information. Cycle 30 connects the [cubic rank test](research/chapter16/prefix30/README.md), [ordinary resonances](research/chapter16/resonance30/README.md), [Lean uniqueness theorem](research/chapter16/thirdslean/README.md) and [four-thirds exclusions](research/chapter16/fourths30/README.md) to the [five experiments](research/chapter16/README.md#roadmap).
+[Chapter 16](research/chapter16/README.md) measures the cost of sharing arithmetic information. Cycle 31 connects the [completed ranks at thirteen](research/chapter16/cuts31/README.md), [balanced test at fourteen](research/chapter16/panel31/README.md), [high stems through sixteen](research/chapter16/sixteen31/README.md), [ordinary Lean theorems](research/chapter16/descent31/README.md) and [rank-one returns](research/chapter16/returns31/README.md) to the [five experiments](research/chapter16/README.md#roadmap).
 
 [Chapter 15](research/chapter15/README.md) returns to the original Witt experiment. The [initial review](research/chapter15/review/README.md) covers reconstruction, contact and Cartier separation. The [one-erasure study](research/chapter15/erasure/README.md) and [binary review](research/chapter15/binaryreview/README.md) compare the cost of protecting coefficient readings. The [Chapter 13–14 manuscript](research/manuscript/README.md) remains available for external review.
 

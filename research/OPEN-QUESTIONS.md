@@ -26,16 +26,19 @@ the same depth.
 
 ## Chapter 16
 
-Can the two signed sums in the [last intercept](chapter16/prefix30/README.md)
-cancel enough to defeat the [one-half criterion](chapter16/central/limit.md)?
-At thirteen do [cuts five and six](chapter16/recover29/README.md)
-reach 243 and 729? At fourteen do all three balanced types remain
-independent modulo the baseline?
+Can we control cancellation between the [two cubic components](chapter16/prefix30/README.md)
+well enough for the [one-half criterion](chapter16/central/limit.md)?
+What is the full scalar rank at thirteen beyond the [487-dimensional
+witness](chapter16/cuts31/README.md)? Do all [630 balanced columns](chapter16/panel31/README.md)
+at fourteen stay independent modulo the full baseline?
 
 Does every high stem have the form $u0b$ with $u$ a unit-ending tie?
-[The converse](chapter16/converse29/README.md) holds through fifteen.
-Can an actual word reach delay $9m$ at [rank one or the corrected
-$5/2$ resonance](chapter16/resonance30/README.md)?
+[The converse](chapter16/sixteen31/README.md) holds through sixteen.
+Can we exclude the [nonalternating returns](chapter16/returns31/README.md)
+and the [corrected square case](chapter16/resonance30/local.md)?
+Why do all 488 long $7/3$ delays at sixteen reduce to starts with
+exactly five terminal units? Can the [unique sibling](chapter16/descent31/README.md)
+ever work?
 At $3e=4d$, can the [unique candidate](chapter16/thirdslean/README.md)
 occur outside the [tested trees](chapter16/fourths30/entries.md),
 including after a rising zero?

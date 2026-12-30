@@ -650,6 +650,15 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.163 · 🔵 [Numeric cuts at thirteen](chapter16/cuts31/README.md). Ranks 243 and 729 at cuts five and six complete the twelve predicted internal ranks. Both saved minors have determinant one. Table generation uses randomized product checks.
+- C16.164 · 🔵 [Scalar witness](chapter16/cuts31/results.txt). At cut six the 486 sampled last intercepts are independent modulo constants. They add 479 dimensions to the restricted earlier span of dimension 250.
+- C16.165 · 🔵 [Balanced columns at fourteen](chapter16/panel31/README.md). All 198,135 pairs among 630 columns are independent modulo constants on thirteen sampled prefixes under the product checks. Joint independence remains open.
+- C16.166 · 🔵 [High-stem census](chapter16/sixteen31/README.md). The converse holds through sixteen by written reductions and finite checks. At sixteen the 12,951,998 ties include 1,429,838 high stems per side. There are 314,060 unequal last-sign flips.
+- C16.167 · ✅ [Ordinary split](chapter16/descent31/README.md). At a safe ordinary prefix the opposite pair forces $3j=7m$ and a specified leading coefficient. The equal pair requires $2j\ge5m$. Above a tie the support and predecessor restrictions apply as stated.
+- C16.168 · ✅ [Sibling uniqueness](chapter16/descent31/README.md#recovering-the-sibling). For each unit-ending $f$, at most one triple $(q,a,b)$ gives a safe $z=fq$ at $3e(z)=7d(z)$ with $zab$ high and tied.
+- C16.169 · 🟢 [Alternating insertions](chapter16/returns31/return.md). Under the stated starting conditions the excess above six times the old depth triples below the eightfold cutoff. Between eight and nine, with at least three terminal units, the excess above eight is preserved.
+- C16.170 · 🔵 [Rank-one trace](chapter16/returns31/README.md). All 116,928 rank-one prefixes tested at twelve and thirteen strip to a zero second principal part. Of 24,520 returning choices, 24,392 reduce by the insertion law. It predicts all 488 long $7/3$ delays at sixteen.
+
 - C16.155 · 🟢 [Ordinary principal parts](chapter16/resonance30/README.md). Before an exceptional zero, at $3j\ge7m$ the rank over the rational function field of Frobenius is invariant under unit pairs. Rank two excludes every later high tie on those paths.
 - C16.156 · 🔵 [Resonance checks](chapter16/resonance30/results.txt). At prefix lengths twelve and thirteen, 2,544 prefixes at $7/3$ have rank two. At $5/2$ the uncorrected square test excludes all 22,328 sign choices remaining in its scope after the first sign test.
 - C16.157 · 🟢 [Local comparisons](chapter16/resonance30/local.md). There are explicit tests for reaching delay $9m$ at both ordinary resonances. Above a tie they require cube support below $2m$ or $3m/2$ respectively. Formal inputs can reach the bound.
@@ -702,7 +711,7 @@ ternary elimination.
 - C16.124 · 🟢 [Regular polygons](chapter16/polygon26/README.md). Joint minimum widths are 6, 8 and 10 for four, five and six ternary digits. The regular hexagon costs six units of $\log_2 3$ at $[2,18]$ even with auxiliary sites and cycles. Written proof with finite rank and collision checks for one copy.
 
 - C16.114 · [Exchange in Lean](chapter16/highlean/README.md). The signed coefficients and side selection follow from the stated series inputs.
-- C16.115 · [Converse](chapter16/roots/README.md). Extended through thirteen by C16.120 and through fifteen by [C16.150](chapter16/converse29/README.md). Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
+- C16.115 · [Converse](chapter16/roots/README.md). Extended through thirteen by C16.120, fifteen by [C16.150](chapter16/converse29/README.md) and sixteen by [C16.166](chapter16/sixteen31/README.md). Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
 - C16.116 · [Length twelve](chapter16/roots12/README.md). Exhaustive with transfer identities. Both forecasts confirmed.
 - C16.117 · [Reversal](chapter16/roots/reversal.md). At matched depths and opposite delayed signs under the depth law, a gap persists on the corresponding constant branch and disappears on switching. All 22 high-order gap pairs through twelve share the old prefixes.
 
@@ -848,7 +857,7 @@ ternary elimination.
   Failure ranks are finite measurements through 13.
 - C16.47 · [Conjecture](chapter16/cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs).
   The numeric reconstruction tensor saturates the triangular rank
-  bound at every internal cut. See C16.48–57 above for current evidence.
+  bound at every internal cut. See C16.48–57 and [C16.163](chapter16/cuts31/README.md) for evidence through thirteen.
 
 - C16.38 · [Research proof](chapter16/states/README.md). At odd lengths
   without zeros, subtracting even-position signs from the first sign
