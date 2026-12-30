@@ -18,7 +18,7 @@ for module in Convolution Division Models Alignment Even Contact
 do
   compile "$d/../unitslean" "$module"
 done
-for module in Stops Triple Degrees Maximum Joint
+for module in Stops Triple Degrees Maximum Joint Window
 do
   compile "$d" "$module"
 done

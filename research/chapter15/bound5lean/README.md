@@ -1,4 +1,4 @@
-# The unique longest agreement at a fixed level
+# The unique longest agreement at a fixed or bounded level
 
 Chapter 15.5 · Cycle 5 · Astra Lean · `codex/lean-15-bound5` ·
 fetched base `9c1c58f8406e6cbf00008b0c7879154bb6352c1d`.
@@ -20,7 +20,8 @@ satisfying the contact hypotheses below.
   reading from its aligned head, including the constant trit.
 
 For example, the formula gives $D=294131$ and length $588263$ at
-level twelve. Neither theorem assumes that the maximum is known.
+level twelve. The same length suffices when twelve is only an upper bound,
+under the [cross-level hypotheses](#unknown-level-with-known-upper-bound).
 
 ## Arithmetic verified in Lean
 
@@ -72,8 +73,34 @@ of their unscaled quotients at some $z^j$. The condition
 
 The proof needs no specified sign for the first difference. Deriving
 the observation hypotheses, the contact laws and the sign trits
-from word coefficients remains external. This result concerns a
-known level throughout.
+from word coefficients remains external.
+
+## Unknown level with known upper bound
+
+[Window.lean](Window.lean) extends the fixed-level result to all
+$2\le k\le K$ simultaneously. Put $D_K=\operatorname{depth}(K)$.
+The hypotheses are a fixed-level family at each level and one
+additional contact condition for pairs at **unequal** levels $k,l$.
+For each such pair, `Window.between` assumes a first difference at
+$z^j$ satisfying the following bound in `Between`.
+
+* Different placements $h,g$ require $6j\le\operatorname{cross}(\min(h,g))+2$.
+* At the same placement $h$ and unequal widths $v,w$, require
+  $6j<11B(\max(k,l)-2)+2$, where $\max(k,l)=h+\max(v,w)$.
+
+Lean proves that these comparisons separate strictly before $D_K$.
+For equal placement, `width_margin` compares $11B(K-2)$ with the
+winning offset at $K$. At caps three and four the comparisons are
+$66<100$ and $198<214$. For $K\ge5$, use $11B(K-2)<4B(K-1)$.
+Cap two has no unequal levels. The theorem `depth_strict` also shows
+that all smaller levels have strictly smaller maxima.
+
+With these inputs, `window_unique` proves the only distinct pair
+still tied at length $2D_K$ consists of the two digits at level $K$,
+placement $K-1$. The theorem `window_length` proves that the level,
+placement and terminal digit are jointly identified exactly when
+$N\ge2D_K+1$. The cross-level contact bounds themselves are research
+inputs. The formal calculation uses no measured cutoff.
 
 ## Replay
 
@@ -85,7 +112,7 @@ sh research/chapter15/bound5lean/check.sh
 
 The script uses [Lean 4.30.0](../../../lean/lean-toolchain) with
 warnings as errors, compiling all dependencies in a temporary
-directory. [Audit.lean](Audit.lean) compares all 42 new theorems
+directory. [Audit.lean](Audit.lean) compares all 50 new theorems
 with the [saved axiom list](audit.txt). Dependencies are subsets of
 `propext`, `Classical.choice` and `Quot.sound`.
 [Compare.lean](Compare.lean) checks the 78 same-placement degrees

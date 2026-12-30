@@ -1,4 +1,4 @@
-import Joint
+import Window
 
 #print axioms Chapter15.Joint.scale
 #print axioms Chapter15.Joint.scale_mono
@@ -42,3 +42,11 @@ import Joint
 #print axioms Chapter15.Joint.last_iff
 #print axioms Chapter15.Joint.unique_pair
 #print axioms Chapter15.Joint.exact_length
+#print axioms Chapter15.Joint.first_upper
+#print axioms Chapter15.Joint.depth_strict
+#print axioms Chapter15.Joint.width_margin
+#print axioms Chapter15.Joint.between_bound
+#print axioms Chapter15.Joint.between_separate
+#print axioms Chapter15.Joint.collision
+#print axioms Chapter15.Joint.window_unique
+#print axioms Chapter15.Joint.window_length
