@@ -1455,6 +1455,44 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle twenty-nine
+
+Use Bash, Python 3.10+, C++17, GMP, pinned Lean dependencies and
+assertions. Set compiler paths for GMP if needed. `A` contains
+[atlas1 through atlas13](#cycle-twenty-six) and `B` contains
+the [Cycle 28 tables](research/chapter16/balanced28/README.md).
+Follow the [signed scan](research/chapter16/signed29/README.md)
+for the coefficient tests, the [thirteen-digit minors](research/chapter16/recover29/README.md)
+for the additional inputs and the [five-pivot search](research/chapter16/pivots29/README.md)
+for the erasure result. Run the other checks from the repository root.
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+python3 -B "$D/pencil29/check.py" "$B" | diff -u "$D/pencil29/results.txt" -
+python3 -B "$D/private29/check.py" | diff -u "$D/private29/results.txt" -
+python3 -B "$D/expanded29/check.py" "$A/atlas13" | diff -u "$D/expanded29/results.txt" -
+c++ -O3 -std=c++17 "$D/fifteen/measure.cpp" -lgmpxx -lgmp -o "$T/measure"
+python3 -B "$D/expanded29/check.py" "$A/atlas13" "$T/measure" | diff -u "$D/expanded29/endpoints.txt" -
+bash "$D/converse29/replay.sh" "$A" "$T" | diff -u "$D/converse29/results.txt" -
+(cd lean && lake build WittCarryAtlas.High16.EntryRun && lake env lean Audit16Entry.lean)
+```
+
+The [49 Lean reports](research/chapter16/entrylean/README.md#verification)
+cover the entry comparisons. The [converse census](research/chapter16/converse29/README.md)
+uses written arguments and exact computations. The numeric scans
+use randomized product checks unless compiled with `-DEXACT`.
+Integration compared three triples with GMP as follows.
+
+```bash
+# F is the exact signed scanner and S the directory containing table13 and table14.
+"$F" 13 3 0 3 12393 12396 > "$T/exact13"
+sed -n '1p;4132p' "$S/table13" | cmp "$T/exact13" -
+"$F" 14 2 0 3 > "$T/exact14"
+head -1 "$S/table14" | cmp "$T/exact14" -
+```
+
 ### Cycle twenty-eight
 
 Use Bash with assertions enabled, Python 3.10+, C++17, GMP and the

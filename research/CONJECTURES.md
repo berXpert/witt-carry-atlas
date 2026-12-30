@@ -650,6 +650,19 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.143 · 🟢 [Signed recurrence](chapter16/signed29/recurrence.md). Adjacent coefficient extraction acts by integral two-digit insertion before reduction. A single common series can prescribe the indicated matrix while preserving the baseline in the auxiliary model. Realizability by actual Witt prefixes is open.
+- C16.144 · 🔵 [Balanced tests](chapter16/signed29/README.md). At thirteen all 90 balanced columns are independent modulo the 14-dimensional baseline. At fourteen, 50 of 630 columns tested on 13 prefixes add 12 dimensions modulo constants. The full test remains open.
+- C16.145 · 🔵 [Numeric cuts at thirteen](chapter16/recover29/README.md). Cuts one through four and seven through twelve meet the bound. The central ranks satisfy $130\le r_6\le729$, $r_7=372$. Here and in C16.144, elimination is exact and fast table generation uses randomized product checks.
+- C16.146 · 🟢 [Rank deficits](chapter16/pencil29/local.md). The sum of squared positive fractional deficits on disjoint restrictions is at most $\tfrac12\ln(3^q/r)$ for domain dimension $3^q$ and rank $r$. C16.55 is equivalent to the stated uniform growth on antisymmetric pairs outside a vanishing fraction of positions.
+- C16.147 · 🟢 [Matrix pencil](chapter16/pencil29/README.md). Under the two rank hypotheses the loss of each mixture is an eigenspace dimension in a common invariant subspace. 🔵 At lengths seven and eleven adding the penultimate reading repairs the last reading. At nine the same mixture loses a dimension.
+- C16.148 · ✅ [Short entries](chapter16/entrylean/README.md). For safe high short stems with unit-ending predecessor the ratio must be $4/3$, $5/3$ or $14/9$. Lean proves necessary polynomial comparisons for the latter two and a support obstruction for all continuations by unit pairs.
+- C16.149 · 🟢 [Ordinary windows](chapter16/converse29/ordinary.md). Before a first exceptional zero the remaining tests include $3j=7m$, $2j=5m$ and the specified $j\ge3m$ case. A delayed order of 2618 at $m=324$ refutes the proposed $8m$ bound.
+- C16.150 · 🔵 [Converse](chapter16/converse29/README.md). Written reductions and exact checks establish C16.115 through length fifteen, with 1,460,068 high stems among 6,555,322 ties. Only the short-window exclusion reaches seventeen.
+- C16.151 · 🟠 [Expanded panel](chapter16/expanded29/README.md). With the added strict roots and under transfer, $k\ge1$ blocks give $558+132\cdot2^k$ raw gap pairs and 566 normalized pairs. At cut ten the three ranks are 17, 16 and 17.
+- C16.152 · 🔵 [Erasure search](chapter16/pivots29/README.md). A protective seven-set for either five-digit problem must discard all five original pivots.
+- C16.153 · 🟢 [Hexagon](chapter16/private29/README.md). For one ternary copy on the unit circle with centered output, every $[2,K]$ with $K\ge14$ costs six units of $\log_2 3$ and forces the star up to subdivisions, coincident sites and trivial wires.
+- C16.154 · 🟢 [Signed layers](chapter16/signed29/layer.md). For sufficiently large $n$, at $j=\lfloor\tfrac12\log_3\log_3 n\rfloor$ a single late reading has $3^j-1$ independent columns modulo constants using one antisymmetric pair per column. Three equal total drops force cancellation of the leading determinant coefficient.
+
 - C16.134 · 🔵 [Balanced suffixes](chapter16/balanced28/README.md). At length eleven each of three balanced types adds 30 dimensions modulo the baseline, and together they add 90. At twelve a single balanced type adds 90. At ten all 119 nonidentity [permutations](chapter16/balanced28/pairs.md) give trivial intersection with the original 20-dimensional kernel.
 - C16.134a · 🟢 [Signed pairs](chapter16/balanced28/pairs.md). C16.55 is equivalent to rank $3^{j-o(n)}$ modulo the baseline on all orderings of equal multiplicities of the nine pair vectors, for a late reading and $o(n)$ prescribed digits as specified there.
 - C16.135 · 🔵 [Central ranks](chapter16/balanced28/README.md). The two central ranks are 243 and 128 at eleven, 243 and 371 at twelve. All 66 internal cuts through twelve meet the predicted bound. Elimination is exact on the saved trits. Their generation uses randomized product checks.
@@ -680,7 +693,7 @@ ternary elimination.
 - C16.124 · 🟢 [Regular polygons](chapter16/polygon26/README.md). Joint minimum widths are 6, 8 and 10 for four, five and six ternary digits. The regular hexagon costs six units of $\log_2 3$ at $[2,18]$ even with auxiliary sites and cycles. Written proof with finite rank and collision checks for one copy.
 
 - C16.114 · [Exchange in Lean](chapter16/highlean/README.md). The signed coefficients and side selection follow from the stated series inputs.
-- C16.115 · [Converse](chapter16/roots/README.md). Extended through thirteen by C16.120. Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
+- C16.115 · [Converse](chapter16/roots/README.md). Extended through thirteen by C16.120 and through fifteen by [C16.150](chapter16/converse29/README.md). Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
 - C16.116 · [Length twelve](chapter16/roots12/README.md). Exhaustive with transfer identities. Both forecasts confirmed.
 - C16.117 · [Reversal](chapter16/roots/reversal.md). At matched depths and opposite delayed signs under the depth law, a gap persists on the corresponding constant branch and disappears on switching. All 22 high-order gap pairs through twelve share the old prefixes.
 

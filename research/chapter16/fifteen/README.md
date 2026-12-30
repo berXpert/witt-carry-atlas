@@ -8,9 +8,9 @@ Cycle 27 base `456295d1c7ca135166308ba400f5cccdb7696c4f`.
 gave 410 raw gap pairs and 326 normalized pairs among generated
 stems. Both scalar flags attain the same fourteen internal ranks.
 A separate [root calculation](short.md) excludes all 661,036
-short-window ties at length fifteen from being high. Completeness
-among all words still requires the ordinary window and the
-[zero-boundary tests](../roots/README.md#zero-before-the-last-unit).
+short-window ties at length fifteen from being high. [Cycle 29](../converse29/README.md) subsequently
+settled the ordinary and zero-boundary cases. These pair counts
+are now complete among high stems at length fifteen.
 
 ## Predictions and observations
 

@@ -302,23 +302,17 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle 28](chapter16/README.md#roadmap) finds [90 independent balanced
-columns](chapter16/balanced28/README.md) at both eleven and twelve
-digits. All 66 internal cuts through twelve meet the predicted bound
-on tables generated with randomized product checks. For the one-half
-limit, seek a recurrence for [signed pairs](chapter16/balanced28/pairs.md)
-and test the three balanced types of 210 strings each at fourteen.
+[Cycle 29](chapter16/README.md#roadmap) establishes the
+[high-stem converse through fifteen](chapter16/converse29/README.md)
+and the short-window exclusion through seventeen. The original
+[length-thirteen forecasts](chapter16/census13/README.md) passed.
+The [numeric right central rank](chapter16/recover29/README.md)
+at thirteen reaches 372 with randomized product checks. The
+[one-half limit](chapter16/central/limit.md) is still open.
 
-[Lean](chapter16/boundarylean/README.md) derives the boundary test
-and contracts the short comparison by a factor of three. The
-[entry calculation](chapter16/precursor28/short.md) covers two
-ratios through length thirteen with arbitrarily many unit pairs.
-The [gap indicators](chapter16/descendants28/README.md) split in
-rank at seventeen. For [seven readings](chapter16/erasure28/README.md),
-test exactly one degree above 484. Six lower degrees must distinguish
-every opposite pair and protect the 86 equal-prefix pairs twice.
-[Neighboring cuts](chapter16/neighbors28/README.md) settle the
-regular hexagon at [2,16] and [2,17]. Try [2,15] next.
+- **Cycle 30.** Prioritize universal C16.115 at the two ordinary resonances and the $4/3$ [Lean boundary](chapter16/entrylean/README.md). In parallel seek restrictions on the actual [signed recurrence](chapter16/signed29/recurrence.md).
+- **Cycle 31.** Test the missing numeric cuts at thirteen and the unsampled [balanced columns](chapter16/signed29/README.md) at fourteen. Check the full high-stem prediction at sixteen.
+- **Cycle 32.** Tackle the [hexagon](chapter16/private29/README.md) at [2,13] and the [pivot-free erasure search](chapter16/pivots29/README.md) with one high degree. Use the [local rank condition](chapter16/pencil29/local.md) to evaluate progress on the limit.
 
 ### Previous cycle plans
 

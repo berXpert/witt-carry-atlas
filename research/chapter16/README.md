@@ -24,8 +24,8 @@ operations](cost/README.md) determine what has to be shared.
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain which [admissible start](window/README.md) wins beyond the small census. |
 | 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Prove the [balanced exponent criterion](suffix27/README.md) for exponential growth. Extend the [matched base comparison](matched/README.md) to different layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md) and [the equality correction](equality/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md) and [all 21 more at eleven and twelve](balanced28/README.md), subject to the stated randomized arithmetic checks. [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](erasure28/README.md) protect the five-digit flag. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. [The hexagon](neighbors28/README.md) costs six from [2,16]. Test [2,15]. |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md), [all 21 more at eleven and twelve](balanced28/README.md) and [ten of twelve at thirteen](recover29/README.md), subject to the stated randomized arithmetic checks. [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](pivots29/README.md) protect the five-digit flag. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. [The hexagon](private29/README.md) costs six from [2,14]. Test [2,13]. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,25 +34,80 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-eight.** The first priority is [C16.55](central/limit.md).
-Can we prove the one-half limit for numeric wire cost? At the left
-central cut $j=\lfloor(n-1)/2\rfloor$, it suffices for two orders of
-one balanced family to have combined rank $3^{j-o(n)}$ modulo the
-baseline. The [two-order test](balanced28/pairs.md) explains why.
-At ten digits none of the 20 dimensions of dependence survives
-any nonidentity permutation. At eleven and twelve the [balanced
-columns](balanced28/README.md) are already independent in one order.
+**After cycle twenty-nine.** The [one-half limit](central/limit.md)
+remains open. A proof needs almost the entire exponential growth rate
+at a central cut. Even full rank at a slowly growing early cut leaves
+that question open. The next cycles will share time between this
+problem and the three priorities below.
 
-| Experiment | Next test |
-|---|---|
-| 1 · Carry tensor | Find a recurrence for the signed pair coefficients. Test it on 90 balanced strings at thirteen, then on three types of 210 each at fourteen. Explain the one-dimensional losses in the last reading at seven and eleven. |
-| 2 · Boundaries | Extend the [rank split at cut ten](descendants28/README.md) to a new parent population. Test whether a signed combination can again have larger rank than either flag. |
-| 3 · Cancellation | In the [two ratio families](precursor28/short.md), bound the exceptional entry itself. Investigate the equal-order zero ending and the $3e(v)=4d(v)$ boundary separately. In Lean, connect the entry comparisons to the [contracted test](boundarylean/README.md). |
-| 4 · Chapter 15 | For [seven readings](erasure28/README.md), test exactly one high degree. The six lows must separate every opposite pair and protect the 86 equal-prefix pairs twice. |
-| 5 · ATG bridge | At [2,15] the adjacent triples have ranks 22 and 23. Determine which pairs of crossing products can coexist using the [local kernel test](neighbors28/README.md). |
+| Cycle | Main question | Parallel work |
+|---|---|---|
+| 30 | **Universal high-stem converse, C16.115.** At the [ordinary resonances](converse29/ordinary.md) $3j=7m$ and $2j=5m$, can the delayed order reach $9m$? The stronger bound $8m$ already fails. | In Lean tackle the $4/3$ entry boundary. For the limit, identify a constraint that actual prefixes impose on the [common perturbation](signed29/recurrence.md). |
+| 31 | **Predictions.** The [original length-thirteen census](census13/README.md) passed. Finish the two unresolved numeric cuts at thirteen, then test the full balanced families at fourteen. | Check all remaining root classes at sixteen. C16.115 and transfer predict 1,429,838 high stems per side and 314,060 unequal last-sign flips. The short windows are already excluded. |
+| 32 | **Smaller open problems.** Decide the [regular hexagon](private29/README.md) at [2,13]. A third axis now allows a crossing product of 24 and one cut allows 21. | Test [seven readings](pivots29/README.md) with exactly one high degree outside the original pivots, then all-low sets. Return to the signed pair growth test with the prefix constraint from Cycle 30 if available. |
 
-[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-eight)
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-nine)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-nine · Which predictions hold at larger lengths?
+
+**The converse holds through fifteen.** Every high stem in the
+[extended census](converse29/README.md) is a tie followed by zero
+and a unit. The argument combines written reductions and exact
+finite checks. It covers 1,460,068 high stems in 6,555,322 ties.
+
+| Length | Ties | High on each side | Unequal last-sign flips |
+|---:|---:|---:|---:|
+| 13 | 491,562 | 55,194 | 12,532 |
+| 14 | 1,429,838 | 157,030 | 34,252 |
+| 15 | 4,395,450 | 491,562 | 110,388 |
+
+This makes the [410 raw and 326 normalized pairs](fifteen/README.md)
+at fifteen complete among high stems. At sixteen and seventeen only
+the short-window cases have been excluded in the new calculation.
+[Lean](entrylean/README.md) restricts safe high short stems with a
+unit-ending predecessor to ratios $4/3,5/3,14/9$. It gives stronger
+polynomial comparisons for the latter two and an obstruction that
+can persist through any number of unit pairs.
+
+**The numeric rank test.** At thirteen all [90 balanced columns](signed29/README.md)
+are independent modulo the 14-dimensional baseline. At fourteen,
+50 of 630 columns tested on 13 prefixes add 12 dimensions modulo
+constants. The full test remains open.
+The [right central cut](recover29/README.md) at thirteen reaches
+372. This settles the later cuts by propagation. Cut four also reaches
+81, settling earlier cuts. Cuts five and six still need full witnesses.
+Elimination is exact on the sampled trits. Their fast generation uses
+randomized product checks with separate integer spot checks.
+
+**What would a proof of the limit have to show?** The
+[signed recurrence](signed29/recurrence.md) locates the coefficients
+that matter. In an auxiliary model a single perturbation can prescribe
+an entire matrix while fixing the baseline. The actual Witt prefixes
+do not supply free parameters. A [new determinant](signed29/layer.md)
+gives full rank with a single antisymmetric pair at slowly growing
+early cuts. With three columns of equal total drop its leading term
+cancels.
+An [entropy inequality](pencil29/local.md) shows that near the
+required growth rate, after excluding a vanishing fraction of
+positions, every remaining pair must retain at least about one
+third of the rank on its antisymmetric part. A [matrix pencil](pencil29/README.md)
+explains why adding the penultimate reading repairs the losses at
+seven and eleven yet creates a new loss at nine.
+
+**Changing the population changes the ranks.** Adding the strict
+$u0b$ roots specified in the [expanded panel](expanded29/README.md)
+gives 822 raw and 566 normalized pairs at seventeen under transfer.
+The raw, normalized and signed ranks at cut ten change from
+$(16,15,17)$ to $(17,16,17)$. The signed advantage disappears.
+Other roots remain outside this comparison.
+
+**Two smaller problems.** All five original pivots are
+[excluded](pivots29/README.md) from any seven readings protecting
+the five-digit flag or word against one erasure. Both minima remain
+seven or eight. For the regular hexagon the [exact cost](private29/README.md)
+is six in units of $\log_2 3$ for every interval $[2,K]$ with
+$K\ge14$. Every optimum has the geometry of the six spokes.
 
 ## Cycle twenty-eight · What changes at the next cut?
 
