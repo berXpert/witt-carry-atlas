@@ -10,6 +10,9 @@ These are AI-assisted mathematical reviews, not human specialist peer review. Se
 
 ## Chapter reviews
 
+* [Chapters 15–17 at 31c7e7a](chapters15-17/README.md) covers the contact
+  bound, regular hexagon, erasure searches and the next suffix comparison.
+  It includes replay scripts and the [original Chapter 18 proposal](chapters15-17/chapter18.md).
 * [Chapter 18 at f6cada44 · K13, D13 and Papers III–V](chapter18/README.md)
   gives new checks of state separation, common readings and shortest
   continuations, plus a proposal for S2.
