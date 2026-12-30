@@ -1,0 +1,8 @@
+P^(9-i) h^i coefficients -1 -4 -9 -13 -13 -9 -4 -1
+n 3 earlier words 3 coefficients 12 polynomial rank 6 control tests 81
+n 4 earlier words 9 coefficients 36 polynomial rank 18 control tests 9
+n 5 earlier words 27 coefficients 108 polynomial rank 54 control tests 36
+n 6 earlier words 81 coefficients 324 polynomial rank 162 control tests 0
+n 10 quadratic relation 12121120012020012210121101120220102202101101120112122022002110102122111220010021
+common row 212022020001000221210000010001112212020101102101201011221011220001112001211022212
+linear residual 101212220012000110021100100121221020221022111110211102121022102102101211100120210

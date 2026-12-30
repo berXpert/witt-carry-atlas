@@ -4,12 +4,11 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
-## Chapter 18 · KJ4 complete
+## Chapter 18 · KJ5 complete
 
-[KJ4](chapter18/knowledge-jet/kj4/README.md) classifies the tangent
-frontier for the same parents as [KJ3](chapter18/knowledge-jet/kj3/README.md).
-[Resume KJ5](chapter18/ROADMAP.md#kj4--tangent-frontier) with the
-E prefix and ordinary derivative quotient retained separately.
+[KJ5](chapter18/knowledge-jet/kj5/README.md) settles the E prefix
+with the ordinary quotient kept separately. [Resume KJ6](chapter18/ROADMAP.md#kj5--projected-e-prefix)
+with fixed linear readings of the two normalized quotient tables.
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
