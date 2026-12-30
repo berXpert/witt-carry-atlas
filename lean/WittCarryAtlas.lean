@@ -296,6 +296,8 @@ import WittCarryAtlas.Binomial.UnequalCut
 import WittCarryAtlas.Binomial.TangentPrefix
 import WittCarryAtlas.Binomial.TangentFrontier
 import WittCarryAtlas.Binomial.TangentStep
+import WittCarryAtlas.Binomial.LinearReadings
+import WittCarryAtlas.Binomial.ReadingClique
 import WittCarryAtlas.SmallModel18
 import WittCarryAtlas.RR2
 import WittCarryAtlas.RR3
