@@ -1,5 +1,23 @@
 # Chapter 18 roadmap
 
+## KJ3 · Unequal cutoffs
+
+From `7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd`,
+[the Pareto frontier](knowledge-jet/kj3/README.md) is (300,0,300)
+and (297,320,320) in H,E,A order for either common orientation
+within the 324-term windows. [Astra Researcher](knowledge-jet/kj3/population/README.md)
+(`a6490379`, prediction `818d5131`) excludes 15162 comparisons.
+[Vela](knowledge-jet/kj3/normal/README.md) (`2a35090`) gives a
+six-coordinate decoder after normalization. [Direct ghosts](knowledge-jet/kj3/review/README.md)
+(`c7c7eb69`) certify both new obstructions. [Astra Lean](formal-kj3/README.md)
+(`14093e91`) proves ratio precision and conditional H redundancy.
+See C18.KJ3.1–4 in the [register](../CONJECTURES.md) and
+[checks](../../CHECKS.md#kj3-unequal-cutoffs).
+
+**Next KJ4 question.** Determine the tangent-only Pareto frontier.
+The new negative orientation witnesses no longer apply. Use the KJ2
+tangent lower pair and Cycle 41's two-input result as controls.
+
 ## KJ2 · Sharp joint cutoff
 
 From fetched main `dd308b00691a8598475dfc6796bbae44b529d5c5`,
@@ -14,10 +32,7 @@ orientation, [H needs 297 and A needs 300](knowledge-jet/kj2/windows/README.md)
 verifies the precision and first-correction argument. See C18.KJ2.1–4
 in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj2-sharp-joint-cutoff).
 
-**Next KJ3 question.** For H fixed at 297, 298 or 299, which pairs
-of E,A cuts are minimal under either orientation? Start with A=300
-and E=324. The individual lower bounds need not be achievable together.
-Compare the k=190,191 branches separately.
+See [KJ3](#kj3--unequal-cutoffs) for the unequal windows.
 
 ## KJ1 · Joint differential contact
 

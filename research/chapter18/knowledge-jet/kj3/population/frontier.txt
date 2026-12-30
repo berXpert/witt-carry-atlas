@@ -1,0 +1,5 @@
+parents by k and H[2268] [((190, 0), 5120), ((190, 1), 5120), ((190, 2), 5120), ((191, 0), 6398), ((191, 1), 6398), ((191, 2), 6398)]
+cuts [(190, 317), (191, 320)]
+groups 42
+excluded comparisons by k and target sign [((190, -1), 3372), ((190, 1), 2686), ((191, -1), 4816), ((191, 1), 4288)]
+last E offset used to force an elementary change [(190, 4), (191, 12)]

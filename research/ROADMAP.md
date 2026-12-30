@@ -87,8 +87,9 @@ reviews twelve joint cutoffs. [RR39](chapter19/rr39/README.md) from
 the joint differential test on all 245760 Cycle 39 parents. The original
 orders collide. A sign-adjusted reading recovers both signed children
 through degree 108. [KJ2](chapter18/knowledge-jet/kj2/README.md)
-proves the sharp common cut 300, even with E omitted. KJ3 asks how
-the three unequal cuts trade off.
+proves the sharp common cut 300, even with E omitted. [KJ3](chapter18/knowledge-jet/kj3/README.md)
+finds just two optimal H,E,A triples under either orientation,
+(300,0,300) and (297,320,320). KJ4 asks for tangent changes alone.
 
 [SM1](chapter18/small-model/README.md) closes the small-model test.
 One pair suffices at equal signs. Opposite signs need two at seven units.
