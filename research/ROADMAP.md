@@ -302,17 +302,20 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle 29](chapter16/README.md#roadmap) establishes the
-[high-stem converse through fifteen](chapter16/converse29/README.md)
-and the short-window exclusion through seventeen. The original
-[length-thirteen forecasts](chapter16/census13/README.md) passed.
-The [numeric right central rank](chapter16/recover29/README.md)
-at thirteen reaches 372 with randomized product checks. The
-[one-half limit](chapter16/central/limit.md) is still open.
+[Cycle 30](chapter16/README.md#roadmap) gives two all-length tests
+for C16.115. The [ordinary comparison](chapter16/resonance30/README.md)
+rules out high stems on all unit-pair extensions of 2,544 tested
+prefixes. At $4/3$, [Lean](chapter16/thirdslean/README.md) gives
+uniqueness and the [entry calculation](chapter16/fourths30/entries.md)
+excludes both target continuations on the specified trees.
+The exhaustive converse remains at length fifteen. The
+[cubic coordinate](chapter16/prefix30/README.md) reduces the last
+numeric intercept to two signed sums modulo constants. The one-half
+limit remains open.
 
-- **Cycle 30.** Prioritize universal C16.115 at the two ordinary resonances and the $4/3$ [Lean boundary](chapter16/entrylean/README.md). In parallel seek restrictions on the actual [signed recurrence](chapter16/signed29/recurrence.md).
-- **Cycle 31.** Test the missing numeric cuts at thirteen and the unsampled [balanced columns](chapter16/signed29/README.md) at fourteen. Check the full high-stem prediction at sixteen.
-- **Cycle 32.** Tackle the [hexagon](chapter16/private29/README.md) at [2,13] and the [pivot-free erasure search](chapter16/pivots29/README.md) with one high degree. Use the [local rank condition](chapter16/pencil29/local.md) to evaluate progress on the limit.
+- **Cycle 31.** Complete the [numeric cuts at thirteen](chapter16/recover29/README.md), expand the balanced test at fourteen and check the sixteen-digit high-stem prediction. Trace ordinary rank-one survivors to their earliest prefixes.
+- **Cycle 32.** Tackle the [hexagon](chapter16/private29/README.md) at [2,13] and the [pivot-free erasure search](chapter16/pivots29/README.md) with one high degree. Measure cancellation between the two cubic-coordinate sums.
+- **Cycle 33.** Pursue the remaining ordinary resonances and rank growth on actual prefixes, using the preceding tests to choose the next proof targets.
 
 ### Previous cycle plans
 
