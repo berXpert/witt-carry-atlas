@@ -4,11 +4,12 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
-## Chapter 18 · KJ3 complete
+## Chapter 18 · KJ4 complete
 
-[KJ3](chapter18/knowledge-jet/kj3/README.md) settles the unequal
-cutoffs with supplied signs and either orientation. [Resume KJ4](chapter18/ROADMAP.md#kj3--unequal-cutoffs)
-with the tangent action on the same domain.
+[KJ4](chapter18/knowledge-jet/kj4/README.md) classifies the tangent
+frontier for the same parents as [KJ3](chapter18/knowledge-jet/kj3/README.md).
+[Resume KJ5](chapter18/ROADMAP.md#kj4--tangent-frontier) with the
+E prefix and ordinary derivative quotient retained separately.
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 

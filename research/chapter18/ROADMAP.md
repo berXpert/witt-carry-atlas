@@ -1,5 +1,25 @@
 # Chapter 18 roadmap
 
+## KJ4 · Tangent frontier
+
+From `d37490ec2070022e292a1b300975f07e2d68fa5a`,
+[the tangent-only frontier](knowledge-jet/kj4/README.md) has four
+minimal H,E,A cutoffs. [Astra Researcher](knowledge-jet/kj4/population/README.md)
+(`0cf18cba`, prediction `5c449572`) proves (0,311,311) by finite
+search. [Vela](knowledge-jet/kj4/hybrid/README.md) (`56b191ce`)
+recovers (311,311,299). KJ2 and Cycle 41 supply (300,0,300)
+and (312,312,0). [Direct ghosts](knowledge-jet/kj4/review/README.md)
+(`06a1090c`) certify all six maximal failures.
+[Astra Lean](formal-kj4/README.md) (`340b00c0`) verifies stable
+prefixes and the conditional frontier classification. See C18.KJ4.1–4
+in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj4-tangent-frontier).
+
+**Next KJ5 question.** In the tangent E,A test with supplied signs
+and projected E head, how short can the auxiliary E prefix be when
+the ordinary derivative quotient is read separately? Start with
+lengths 6 and 120, clipping at cut 311. Distinguish the cost of
+acquiring the quotient from the cost of retaining it.
+
 ## KJ3 · Unequal cutoffs
 
 From `7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd`,
@@ -14,9 +34,7 @@ six-coordinate decoder after normalization. [Direct ghosts](knowledge-jet/kj3/re
 See C18.KJ3.1–4 in the [register](../CONJECTURES.md) and
 [checks](../../CHECKS.md#kj3-unequal-cutoffs).
 
-**Next KJ4 question.** Determine the tangent-only Pareto frontier.
-The new negative orientation witnesses no longer apply. Use the KJ2
-tangent lower pair and Cycle 41's two-input result as controls.
+See [KJ4](#kj4--tangent-frontier) for the tangent-only frontier.
 
 ## KJ2 · Sharp joint cutoff
 

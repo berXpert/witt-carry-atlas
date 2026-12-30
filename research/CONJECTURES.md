@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ4.1 · 🟢 [Tangent frontier](chapter18/knowledge-jet/kj4/README.md) has exactly four minima within the 324-term windows, including (311,311,299). Uses finite checks on the Cycle 39 population.
+- C18.KJ4.2 · 🔵 [E,A alone](chapter18/knowledge-jet/kj4/population/README.md) suffice at 311 on all 245760 parents. A [normalized H,E lookup](chapter18/knowledge-jet/kj4/hybrid/README.md) handles the missing k=191 test when A stops at 299.
+- C18.KJ4.3 · 🟣 [Direct integer ghosts](chapter18/knowledge-jet/kj4/review/README.md) certify all six maximal failures by tangent substitutions and unequal child depths.
+- C18.KJ4.4 · ✅ [Stable prefixes and coverage](chapter18/formal-kj4/README.md) prove the substitution bound and the four minima under monotonicity and ten certificate hypotheses. The finite population checks remain external.
+
 - C18.KJ3.1 · 🟢 [Unequal cutoff frontier](chapter18/knowledge-jet/kj3/README.md) consists of (300,0,300) and (297,320,320) with either common orientation and cuts at most 324. Uses finite calculations on the Cycle 39 domain.
 - C18.KJ3.2 · 🔵 [Canonical lookup](chapter18/knowledge-jet/kj3/normal/README.md) needs exactly six fixed quotient coordinates in each exceptional stratum after the stated normalization and J filter.
 - C18.KJ3.3 · 🟣 [Direct replay](chapter18/knowledge-jet/kj3/review/README.md) matches (299,324,319) and (299,319,324) with different child depths. Both witnesses use negative orientation.
