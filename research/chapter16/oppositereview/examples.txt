@@ -1,0 +1,8 @@
+checked 6561 ordered pairs
+checked 100 four-by-four pairs, seed 1655
+A 1 0 B 0 1 k delta J 0 0 1
+A 10 01 B 10 01 k delta J 0 2 2
+A 10 01 B 20 02 k delta J 0 0 0
+A 10 B 01 k delta J 1 0 1
+A 110 120 000 B 100 100 001 k delta J 1 0 3
+A 1100 1200 0000 0000 B 1000 1000 0010 0001 k delta J 1 1 4

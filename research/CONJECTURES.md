@@ -665,6 +665,13 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.171 · 🔵 [Frozen opposite prefixes](chapter16/opposite32/README.md). At ten and eleven the projected stacks have ranks 80 and 242, giving kernel gains 40 and 121. [Independent minors](chapter16/oppositereview/holdout.txt) have determinant one. Generation uses randomized product checks.
+- C16.172 · 🟢 [Two coefficients](chapter16/oppositerecurrence/README.md#from-two-sums-to-two-slots). With $q=3^n$, $U=Z_{q+2}$ and $V=Z_{2q+1}$ the signed sums are $1-V$ and $U+V-1$ at the last intercept.
+- C16.173 · 🟢 [Odd witness](chapter16/oppositerecurrence/README.md#a-uniform-witness-in-the-sum). The coefficient of $X_2 X_3^2\cdots X_{n-1}^2$ in the last reading is $(-1)^n$ from ten onward. This gives projected rank at least one by a written recurrence with finite seeds.
+- C16.174 · 🟢 [Projected vector](chapter16/opposite32/vector.md). The central rank after opposite differences is at least $10j/9-O(1)$ across all readings.
+- C16.175 · 🟢 [Adaptive pairs](chapter16/oppositereview/README.md). The maximum number of independent common row pairs over the ternary field is the minimum of the four pencil ranks and half the vertical rank rounded down.
+- C16.176 · ✅ [Opposite stack](chapter16/oppositelean/README.md). With the stated constant correction, stack defect at most $d$ implies reading rank at least $(3^j-1)/2-d$. Uniform Witt growth remains open.
+
 - C16.163 · 🔵 [Numeric cuts at thirteen](chapter16/cuts31/README.md). Ranks 243 and 729 at cuts five and six complete the twelve predicted internal ranks. Both saved minors have determinant one. Table generation uses randomized product checks.
 - C16.164 · 🔵 [Scalar witness](chapter16/cuts31/results.txt). At cut six the 486 sampled last intercepts are independent modulo constants. They add 479 dimensions to the restricted earlier span of dimension 250.
 - C16.165 · 🔵 [Balanced columns at fourteen](chapter16/panel31/README.md). All 198,135 pairs among 630 columns are independent modulo constants on thirteen sampled prefixes under the product checks. Joint independence remains open.

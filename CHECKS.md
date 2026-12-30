@@ -1522,6 +1522,35 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Opposite prefixes
+
+[Rank that survives cancellation](research/chapter16/opposite32/README.md)
+covers the [frozen](research/chapter16/opposite32/FREEZE.md) C16.55
+experiment. From the root with Python 3.9 or later and assertions enabled,
+replay the saved ranks, independent audit, recurrence seeds and odd rows.
+
+~~~bash
+set -eo pipefail
+D=research/chapter16
+T=$D/opposite32
+R=$D/oppositereview
+python3 -B "$T/verify.py" | diff -u "$T/results.txt" -
+python3 -B "$R/check.py" "$T/10.txt" "$T/11.txt" | diff -u "$R/holdout.txt" -
+python3 -B "$R/examples.py" | diff -u "$R/examples.txt" -
+for name in slots pivot; do
+  python3 -B "$D/oppositerecurrence/$name.py" | diff -u "$D/oppositerecurrence/$name.txt" -
+done
+python3 -B "$D/growth26/check.py" | diff -u "$D/growth26/results.txt" -
+~~~
+
+Regenerate all triples and exact spot checks on macOS with Accelerate,
+Clang and Homebrew GMP using
+`bash research/chapter16/opposite32/replay.sh`.
+The full tables use randomized arithmetic checks. For the separate
+[Lean audit](research/chapter16/oppositelean/README.md#verification)
+use `lake build WittCarryAtlas.Survival16` followed by
+`lake env lean Audit16Survival.lean` from lean/.
+
 ### Cycle thirty-one
 
 From the root run the saved rank checks with Python 3.10+ and

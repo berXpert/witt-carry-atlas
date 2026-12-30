@@ -1,0 +1,4 @@
+n 3 odd basis monomials checked 40
+n 4 odd basis monomials checked 121
+n 5 odd basis monomials checked 364
+n 6 odd basis monomials checked 1093

@@ -1,0 +1,49 @@
+projection A B J V H K Q K-reversed Q-reversed
+M1 M2 0 2
+n 3 pairs 1 width 3 e3cd6f026d6da0eb72cc586d1554bb0d1232883c42158fde3e9e7eade7aaaa8c
+constant 2 1 2 3 2 2 1 1 0
+opposite 1 1 1 2 1 1 0 1 0
+first-half 1 0 1 1 1 1 1 0 0
+M1 M2 0 0
+n 4 pairs 1 width 9 7c89422336eb10f5cd75db675a0de4ae9981f9f6e976860c875ee9b5e0e9259c
+constant 2 2 2 4 2 2 0 2 0
+opposite 1 1 1 2 1 1 0 1 0
+first-half 1 1 1 2 1 1 0 1 0
+M1 M2 0 2
+n 5 pairs 4 width 9 384f75273460e162b5602b5b4bed3937f51f376a1bc887839eae7eba6581efd8
+constant 8 8 8 9 8 1 0 1 0
+opposite 4 4 4 8 4 4 0 4 0
+first-half 4 4 4 8 4 4 0 4 0
+M1 M2 0 2
+n 6 pairs 4 width 27 e898c1f248748b7b36905d1226c8a533a015724272bd4f5d37e8204ec4ae2097
+constant 8 8 8 16 8 8 0 8 0
+opposite 4 4 4 8 4 4 0 4 0
+first-half 4 4 4 8 4 4 0 4 0
+M1 M2 0 0
+n 7 pairs 13 width 27 14a786c1b753ebaa5666785e2178949183009ba996699ba97258ae58d1917f80
+constant 26 26 25 27 26 1 0 1 0
+opposite 13 13 13 26 13 13 0 13 0
+first-half 13 13 13 26 13 13 0 13 0
+M1 M2 0 0
+n 8 pairs 13 width 81 fe2dff6f53d44cf689ab7d7154f8587619d88996c8b97fe60273bc1c874b895b
+constant 26 26 26 52 26 26 0 26 0
+opposite 13 13 13 26 13 13 0 13 0
+first-half 13 13 13 26 13 13 0 13 0
+M1 M2 0 0
+n 9 pairs 40 width 81 cb3b42d6ffca87ed82c812e3f70b4d4ec4b16289b5d82dd4bcfb7a8f44493bea
+constant 80 79 80 81 80 2 1 1 0
+opposite 40 40 40 80 40 40 0 40 0
+first-half 40 40 40 79 40 39 0 39 0
+M1 M2 0 1
+n 10 pairs 40 width 243 7acd97204287421a3484f2f6bd85227f4f1c5bc742cef12ad8caac0c4ffd8bd5
+constant 80 80 80 160 80 80 0 80 0
+opposite 40 40 40 80 40 40 0 40 0
+first-half 40 40 40 80 40 40 0 40 0
+M1 M2 0 2
+n 11 pairs 121 width 243 c152a6d477bfd99e44faeab4f72dbc06d889d53be14874c4641f99edadd6d629
+constant 242 242 241 243 242 1 0 1 0
+opposite 121 121 121 242 121 121 0 121 0
+first-half 121 121 121 241 121 120 0 120 0
+GMP samples 9 6
+GMP samples 10 6
+GMP samples 11 6
