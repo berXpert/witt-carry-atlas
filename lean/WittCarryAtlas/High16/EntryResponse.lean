@@ -42,12 +42,12 @@ theorem delayed_model (hp : p^2 = 1) (hn : n = j-p*m^2)
   unfold l
   linear_combination -p*m^3*(p*m^4+b*n^2)*h3
 
-theorem next_response {v : List (ZMod 3)} {a : ZMod 3}
-    (ha : a ≠ 0) (hd : depth v = 2*x) (he : secondDepth v = 4*x)
+theorem next_response_of_le {v : List (ZMod 3)} {a : ZMod 3}
+    (ha : a ≠ 0) (hd : depth v = 2*x) (he : 4*x ≤ secondDepth v)
     (hc : Van (10*x) (auxC v-A v^3)) :
     Van (10*x) (B (v++[a]) - (A v^3+C a*A v^4)) := by
   have va : Van (2*x) (A v) := hd ▸ (depth_first v).1
-  have vb : Van (4*x) (B v) := he ▸ (second_first v).1
+  have vb : Van (4*x) (B v) := (ENat.coe_le_coe.mpr he).trans (second_first v).1
   have h := hc.add ((va.pow 5).lower (by omega))
   have h := h.sub ((va.pow 7).lower (by omega))
   have h := h.sub (((va.pow 8).scale (C a)).lower (by omega))
@@ -56,5 +56,11 @@ theorem next_response {v : List (ZMod 3)} {a : ZMod 3}
   rw [B_append_sign v (sq_eq_one_iff.mp (unit_sq ha))]
   convert h using 1
   ring
+
+theorem next_response {v : List (ZMod 3)} {a : ZMod 3}
+    (ha : a ≠ 0) (hd : depth v = 2*x) (he : secondDepth v = 4*x)
+    (hc : Van (10*x) (auxC v-A v^3)) :
+    Van (10*x) (B (v++[a]) - (A v^3+C a*A v^4)) :=
+  next_response_of_le ha hd he.ge hc
 
 end WittCarryAtlas.High16.Entry

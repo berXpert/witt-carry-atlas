@@ -1,0 +1,4 @@
+zero edges checked at equal depth 13442 max 253/192
+sources Counter({'one from R': 2146148, 'one in atlas': 78064, 'one from Z': 53768, 'one for jets': 5224, ('parent', Fraction(55, 27)): 1800, ('zero parent', Fraction(2, 3)): 116, 'two': 88, ('parent', Fraction(56, 27)): 40, ('zero parent', Fraction(7, 9)): 4})
+tested 5792 largest exclusive cutoff 11664
+Counter({('excess', Fraction(1, 3)): 5144, ('level', 1): 5144, ('level', 2): 560, ('excess', Fraction(2, 3)): 544, ('excess', Fraction(1, 12)): 32, ('excess', Fraction(5, 36)): 32, ('excess', Fraction(7, 9)): 16, ('excess', Fraction(5, 24)): 8, ('excess', Fraction(1, 6)): 8, ('excess', Fraction(1, 18)): 8})

@@ -1002,6 +1002,24 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle thirty base `00cc959a1a4ec78aa3c07050770d78cf041bdea3`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-thirty) · [Claims C16.155–162](CONJECTURES.md#chapter-16).
+
+- `codex/astra-16-prefix` · `3c09c176e3049dc6b6db020d9ec4ebc8a677867f` and scope clarification `8aa1e0cb302422a1bcc98c3e7a3fa168dc4d30ee`
+- `codex/lean-16-four-thirds` · `43e6f001bddf9894b7ab623c8c259751193d7d75`
+- `codex/vela-16-resonance` · `7788b92ec2b6b7e04869eefa83b7b667183de30f`
+- `codex/vela-16-cycle30` · four-thirds trees `626fcb72886e9bdcb7832c7bdb30a7e5a6a7aa76`
+
+The [ordinary](chapter16/resonance30/README.md) and [four-thirds](chapter16/fourths30/README.md)
+arguments share the same matrix after adjusting the sign of the second
+coordinate. Neither classifies arbitrary entries. The $j\ge3m$
+minimality argument needs the stronger delay hypothesis on earlier
+ties, including short windows. For actual numeric prefixes, keep the
+last digit zero for the two-component intercept. The next rank test
+should measure cancellation in the [signed projection](chapter16/prefix30/README.md)
+alongside the missing cuts at thirteen. The full census prediction
+at sixteen remains conditional.
+
 Cycle twenty-nine base `3ab0fc8c66effa88267fb48eab5a14f7fac682cc`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-nine) · [Claims C16.143–154](CONJECTURES.md#chapter-16).
 
