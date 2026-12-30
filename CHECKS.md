@@ -1455,6 +1455,53 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Cycle twenty-eight
+
+Use Bash with assertions enabled, Python 3.10+, C++17, GMP and the
+pinned Lean environment. Use the [balanced suffix replay](research/chapter16/balanced28/README.md)
+to check the central witnesses and see the arithmetic assumptions
+for generating them. The [two-high search](research/chapter16/erasure28/README.md)
+has separate shards. For the [precursor test](research/chapter16/precursor28/short.md#replay)
+reuse the same atlas1 through atlas13 as [cycle twenty-six](#cycle-twenty-six).
+
+From the root, with local GMP include and library paths set as needed,
+check the [coupled cuts](research/chapter16/neighbors28/README.md),
+[generated ranks and 36 endpoints](research/chapter16/descendants28/README.md)
+and [38 axiom reports](research/chapter16/boundarylean/README.md#verification).
+
+```bash
+set -eo pipefail
+D=research/chapter16
+T=$(mktemp -d)
+for x in neighbors28 descendants28; do
+  python3 -B "$D/$x/check.py" | diff -u "$D/$x/results.txt" -
+done
+c++ -std=c++17 -O3 "$D/fifteen/measure.cpp" -lgmpxx -lgmp -o "$T/measure"
+python3 -B "$D/descendants28/check.py" "$T/measure" | diff -u "$D/descendants28/endpoints.txt" -
+(cd lean && lake build WittCarryAtlas.High16.Contract && lake env lean Audit16Boundary.lean)
+```
+
+The integration check also compares 12 rows at each new length
+against GMP. Point `A` at the directory containing the generated
+tables. The last six length-twelve rows straddle the start and end
+of the additional prefix table. These checks sample the arithmetic
+and leave the full deterministic replay optional.
+
+```bash
+set -eo pipefail
+D=research/chapter16/balanced28
+T=$(mktemp -d)
+c++ -O3 -std=c++17 -DEXACT "$D/scan.cpp" -lgmpxx -lgmp -o "$T/exact"
+"$T/exact" 11 25515 25518 39366 39369 39852 39855 59046 59049 > "$T/x11"
+sed -n '25516,25518p;39367,39369p;39853,39855p;59047,59049p' "$A/table11" | cmp "$T/x11" -
+"$T/exact" 12 12915 12918 78729 78732 78732 78735 176658 176661 > "$T/x12"
+{
+  sed -n '12916,12918p;78730,78732p' "$A/table12"
+  head -3 "$A/extra12"
+  tail -3 "$A/extra12"
+} | cmp "$T/x12" -
+```
+
 ### Cycle twenty-seven
 
 Use Bash with assertions enabled and the same prerequisites as cycle

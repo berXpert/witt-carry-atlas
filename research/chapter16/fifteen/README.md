@@ -111,8 +111,9 @@ moduli through $3^{21}$, so the scanner uses 64-bit unsigned
 residues and differences. Every input coefficient to a cube is
 below $3^{20}<2^{32}$ and the stored length is at most 32,768.
 Thus the sum of products in each coefficient is strictly below
-$2^{126}$ and the 128-bit slot bound is safe. A runtime assertion
-checks both bounds before each nonzero cube. The recurrence
+$2^{126}$ and the 128-bit slot bound is safe. Cycle 28 also checks
+the [wider input bounds](../descendants28/README.md#direct-checks-and-replay)
+needed for length seventeen before each nonzero cube. The recurrence
 follows [the original scanner](../ancestry/scan.cpp) and shares
 its arithmetic method.
 

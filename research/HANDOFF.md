@@ -1002,6 +1002,26 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle twenty-eight base `a1c86cb4ac6fd8a155f387da746fe0c1adb42bba`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-eight) · [Claims C16.134–142](CONJECTURES.md#chapter-16).
+
+- `codex/astra-16-balanced` · `3b7a3273bc3d6f072f7f4343e1f27ddd8a175cf1`
+- `codex/lean-16-boundary` · `54d6d67f53edf78cd31427067787e8bb566b7402`
+- `codex/vela-16-precursor` · `ace29faf5b9c8180fd1ec5bf1c06d8596f48ce2e`
+- `codex/vela-16-cycle28` · geometry `c8c73dfe9726edea22af76f20394599216b234f5` and `51bbec47f1037280332abd3e69af782c30d8b99f`, descendants `5edc637496e8afc9b5ee172b727e617f99b4ff59`, erasures `08d411bbba593ea61eeaa61b8e96ee78946e484f`
+
+The [balanced suffix criterion](chapter16/suffix27/README.md) remains
+the main all-length target. Keep numerical certificate generation
+separate from exact elimination. A second elimination on the same
+trits checked all 21 new internal ranks. The [GMP sample](../CHECKS.md#cycle-twenty-eight)
+agrees on 12 rows at each new length. For the converse, use the
+[formal endpoint](chapter16/boundarylean/README.md) and the
+[entry reduction](chapter16/precursor28/short.md) with their respective
+assumptions. The [gap ranks](chapter16/descendants28/README.md)
+concern descendants of a fixed panel. Vela independently checked the
+[neighboring-cut proof](chapter16/neighbors28/README.md) including
+the two kernel stabilizers. The next hexagon case is [2,15].
+
 Cycle twenty-seven base `456295d1c7ca135166308ba400f5cccdb7696c4f`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-seven) · [Claims C16.125–133](CONJECTURES.md#chapter-16).
 

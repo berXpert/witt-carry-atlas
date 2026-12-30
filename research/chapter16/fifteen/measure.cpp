@@ -1,5 +1,5 @@
-// Integer ghost recurrence as in ancestry/scan.cpp. Widened, with an
-// explicit cubic digit bound for the 19-digit companion at length 15.
+// Integer ghost recurrence as in ancestry/scan.cpp. Up through length 17
+// the companion has at most 21 digits and the initial moduli reach 3^23.
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
@@ -13,22 +13,26 @@ using U = uint64_t;
 using P = std::vector<U>;
 using State = std::vector<P>;
 int cap, n, mode;
-U pow3[22] = {1};
+U pow3[24] = {1};
 
 P cube(const P& row, U modulus) {
     size_t len = row.size();
     while (len && !row[len-1]) --len;
     if (!len) return P(cap);
     const U high = *std::max_element(row.begin(), row.begin()+len);
-    assert(high < (U(1)<<32) && len <= 32768);
-    // len^2 triples per coefficient, each < 2^96. Thus bound < 2^126.
-    __uint128_t bound = __uint128_t(len)*len*high*high*high;
-    size_t width = 1;
-    while (bound>>8) { ++width; bound >>= 8; }
-    assert(width <= 16);
+    assert(high < (U(1)<<35) && len <= 65536);
+    // At most len^2 triples per coefficient. For large inputs use
+    // 18 bytes since 2^32 * (2^35)^3 = 2^137 < 2^144.
+    size_t width = 18;
+    if(high < (U(1)<<32)) {
+        __uint128_t bound = __uint128_t(len)*len*high*high*high;
+        width = 1;
+        while (bound>>8) { ++width; bound >>= 8; }
+        assert(width <= 16);
+    }
     std::vector<unsigned char> bytes(cap*width);
     for (size_t i=0; i<len; ++i)
-        for (size_t j=0; j<std::min<size_t>(4,width); ++j)
+        for (size_t j=0; j<std::min<size_t>(5,width); ++j)
             bytes[i*width+j] = (row[i]>>(8*j)) & 255;
     mpz_class x;
     mpz_import(x.get_mpz_t(), len,-1,width,-1,0,bytes.data());
@@ -39,8 +43,10 @@ P cube(const P& row, U modulus) {
     P result(cap);
     for (size_t i=0; i<used; ++i) {
         __uint128_t value=0;
-        for (size_t j=width;j>0;--j)
+        for (size_t j=width;j>0;--j) {
+            if (width>16 && j==10) value%=modulus;
             value=value*256+bytes[i*width+j-1];
+        }
         result[i] = value%modulus;
     }
     return result;
@@ -168,8 +174,8 @@ void visit(const State& s, int k, size_t first, size_t last, const P* X) {
 int main(int argc,char** argv) {
     assert(argc==4);
     n=std::stoi(argv[1]); cap=std::stoi(argv[2]); mode=std::stoi(argv[3]);
-    assert(n>=3 && n<=15 && cap>=2 && cap<=32768 && (mode>=0 && mode<=3));
-    for (int i=1;i<=21;++i) pow3[i]=3*pow3[i-1];
+    assert(n>=3 && n<=17 && cap>=2 && cap<=65536 && (mode>=0 && mode<=3));
+    for (int i=1;i<=23;++i) pow3[i]=3*pow3[i-1];
     int i,m,b;
     while (std::cin>>i>>m>>b) {
         assert(i>=0 && U(i)<pow3[n] && (jobs.empty() || jobs.back().index<i));
