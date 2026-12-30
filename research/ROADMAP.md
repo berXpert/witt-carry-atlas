@@ -302,20 +302,23 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle 27](chapter16/README.md#roadmap) reduces the one-half limit
-to the rank of [balanced suffix permutations](chapter16/suffix27/README.md)
-in one late reading. Next measure their dependencies at eleven and
-twelve digits. The new full-rank theorem applies to growing early cuts.
+[Cycle 28](chapter16/README.md#roadmap) finds [90 independent balanced
+columns](chapter16/balanced28/README.md) at both eleven and twelve
+digits. All 66 internal cuts through twelve meet the predicted bound
+on tables generated with randomized product checks. For the one-half
+limit, seek a recurrence for [signed pairs](chapter16/balanced28/pairs.md)
+and test the three balanced types of 210 strings each at fourteen.
 
-[Lean](chapter16/cutoffslean/README.md) verifies the cutoffs for safe
-ties and necessary orders in both two-unit windows. At fifteen the
-[generated forecast](chapter16/fifteen/README.md) passed with 410 raw
-and 326 normalized gap pairs. Seek an all-length bound for the
-[short-window mismatch](chapter16/fifteen/short.md). Separate the
-ordinary and zero-boundary cases. For [seven readings](chapter16/erasure27/README.md)
-restrict both high and balanced counts to at most two. For the
-[hexagon](chapter16/polygon27/README.md) use compatibility of
-neighboring cuts to close the remaining gap below 0.00119.
+[Lean](chapter16/boundarylean/README.md) derives the boundary test
+and contracts the short comparison by a factor of three. The
+[entry calculation](chapter16/precursor28/short.md) covers two
+ratios through length thirteen with arbitrarily many unit pairs.
+The [gap indicators](chapter16/descendants28/README.md) split in
+rank at seventeen. For [seven readings](chapter16/erasure28/README.md),
+test exactly one degree above 484. Six lower degrees must distinguish
+every opposite pair and protect the 86 equal-prefix pairs twice.
+[Neighboring cuts](chapter16/neighbors28/README.md) settle the
+regular hexagon at [2,16] and [2,17]. Try [2,15] next.
 
 ### Previous cycle plans
 
