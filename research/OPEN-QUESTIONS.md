@@ -26,33 +26,28 @@ the same depth.
 
 ## Chapter 16
 
-Can [two different orders](chapter16/balanced28/pairs.md) of one
-balanced family rule out persistent linear dependencies? Can a
-growing family of signed pair coefficients attain the rank required
-by the [one-half criterion](chapter16/central/limit.md)?
+Can the [signed recurrence](chapter16/signed29/recurrence.md) give
+the required [local ranks](chapter16/pencil29/local.md) at a central
+cut for actual prefixes? At thirteen do [cuts five and six](chapter16/recover29/README.md)
+reach 243 and 729? At fourteen do all three balanced types remain
+independent modulo the baseline?
 
-Can the [entry test](chapter16/precursor28/README.md) bound the
-one possible long match at every length? Can the [formal contraction](chapter16/boundarylean/README.md)
-be used to exclude high short windows from zero-ending prefixes?
-When additional roots are included, does [cut ten](chapter16/descendants28/README.md)
-still separate the raw and normalized gaps?
+Does every high stem have the form $u0b$ with $u$ a unit-ending tie?
+[The converse](chapter16/converse29/README.md) holds through fifteen.
+Can an [ordinary resonance](chapter16/converse29/ordinary.md) reach
+$9m$? Can the [entry tests](chapter16/entrylean/README.md) resolve
+the boundary $3e=4d$ and exclude long matches at the other two ratios?
+Can a canonical descent reach eight times its stem depth?
 
-Does every high stem have the form u0b with u a unit-ending tie?
-The [generated trees](chapter16/balance/README.md) preserve the
-strict bounds from an admissible seed. Can the [companion identity](chapter16/origin/README.md)
-exclude a zero rise at the remaining boundary? Can a canonical descent
-reach eight times its stem depth?
-
-Do seven readings suffice after one loss for the [five-digit
-flag](chapter16/erasure28/README.md), for identity, or for neither?
-Can the [kernel argument](chapter16/neighbors28/README.md) force
-cost six at [2,15] when the two ranks fall to 22 and 23?
+Do seven [pivot-free readings](chapter16/pivots29/README.md) suffice
+after one loss for the five-digit flag or the word? Does the
+[regular hexagon](chapter16/private29/README.md) cost six at [2,13]?
 
 ## Chapter 15
 
 1. For $m\ge2$, does a single addition to the 15.1 probes ever suffice? Can an arbitrary set attain $m+1$ beyond the [ternary two-digit example](chapter15/erasure/README.md#ternary-counterexample-and-replacement)? Close the [two intervals](chapter15/erasure/README.md#cost-in-the-measured-range) at $(p,m)=(3,5),(2,7)$. Can [shared parity](chapter15/sixbit/README.md) save another reading beyond $2m-3$?
    * Can $2m-3$ readings retaining the pivots suffice for every sufficiently large binary length? At $m=7$ the whole-word construction already beats the [reviewed window bound](chapter15/binaryreview/README.md#from-the-window-to-all-lengths).
-   * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with [at most one high degree](chapter16/erasure28/README.md) and [at most two balanced columns](chapter16/erasure27/README.md)?
+   * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with [none of the five pivots](chapter16/pivots29/README.md), [at most one high degree](chapter16/erasure28/README.md) and [at most two balanced columns](chapter16/erasure27/README.md)?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
 3. Does $(c_0,c_1)$ recover $h$ at every eligible $k$? [The strict inequality](chapter15/review/cartier.md) is proved at research level. The next eligible placement comparison is $k=12$. The first component alone already fails at $k=4$.

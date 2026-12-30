@@ -1002,6 +1002,31 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle twenty-nine base `3ab0fc8c66effa88267fb48eab5a14f7fac682cc`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-nine) · [Claims C16.143–154](CONJECTURES.md#chapter-16).
+
+- `codex/astra-16-signed` · `30a9d767e615d1d924057b2b31c24b522799e4fd`
+- `codex/lean-16-entry` · `a1c9a019326eca11176524a17802deefa085ebcd`
+- `codex/vela-16-converse` · `b193e6020a83a1cf9c751003dd59ad432a08cd84`
+- `codex/vela-16-cycle29` · rank tests `057e879a977d6431a66ce7c8d9de5ecfc3cc2a73`, hexagon `718fd8fd69ff2f9d71cec7088ee98f389b3c0a64`, expanded panel `251e52a8c10d5b1709c0152044528fb561b1a1ca`, pivots `e2e2f052fadb8260e1a0fe7b8d3ff09c4fcfdc2b`, numeric minors `608c8a08085dc30798d55e8dd454dd803d22ccc1`
+
+Prioritize [C16.115](chapter16/converse29/README.md) alongside the
+[one-half criterion](chapter16/central/limit.md). The ordinary
+response must reach $9m$ to be high. Do not assume an $8m$ bound.
+For the [formal comparisons](chapter16/entrylean/README.md), retain
+the safety and unit-ending hypotheses. The sixteen-digit prediction
+is conditional on the converse and transfer. The [expanded gap
+panel](chapter16/expanded29/README.md) is a restricted set of descendants.
+
+The [signed construction](chapter16/signed29/layer.md) attains full
+rank at early cuts. The leading determinant term cancels for three
+equal drops. Look for a lower surviving term or use the constraints
+on realizable high coefficients. [Numeric cuts](chapter16/recover29/README.md)
+five and six at length thirteen are the remaining targets there.
+Retain the arithmetic caveat for these tables. Vela independently
+reviewed the [hexagon argument](chapter16/private29/README.md).
+At [2,13] extend the incidence count to a third cheap cut.
+
 Cycle twenty-eight base `a1c86cb4ac6fd8a155f387da746fe0c1adb42bba`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-eight) · [Claims C16.134–142](CONJECTURES.md#chapter-16).
 
