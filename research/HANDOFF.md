@@ -1415,6 +1415,9 @@ at `d349cca4`. The precision repair at `b880dff0` leaves C15.16 unchanged.
 | Vela · `codex/vela-15-recheck` · [C15.21](chapter15/recheck/README.md) | `81abd2bd` | `552e8510` |
 | Astra Lean · `codex/lean-15-ranges` · [C15.22](chapter15/rangeslean/README.md) | `a8f6677f` | `f6d0c5ac` |
 
+Coordination verified all twelve [level-thirteen windows](chapter15/census13/README.md)
+and the new $h=11,12$ contact. C15.23 is finite and C15.24 remains open.
+
 [Combined checks](../CHECKS.md#chapter-15-elliptic-cycle-two) ·
 [Resume cycle three](chapter15/elliptic/ROADMAP.md#resume-here--cycle-three).
 

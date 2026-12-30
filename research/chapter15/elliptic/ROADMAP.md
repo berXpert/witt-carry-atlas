@@ -85,9 +85,15 @@ range and injectivity at every level. The theorem `one_point` needs
 `ExactOrder` for each input. Deriving the order and its normalized
 formula from Witt ghosts and proving the gap law remain outside Lean.
 
-**Next level.** Coordination froze the [twelve forecasts and limits](../census13/audit.md)
+**Level thirteen.** Coordination froze the [twelve forecasts and limits](../census13/audit.md)
 at `c13d2bcb` before starting level thirteen. A separate [contact prediction](../census13/contact-forecast.md)
 at `d349cca4` preceded the first comparison of those quotients.
+[All twelve placements](../census13/README.md) match. The closest
+orders at the marked point differ by 800 for $h=1,4$. A single
+ghost driver supplied these 153,055,020 trits. Two ways of evaluating
+the ratio agree on all [eleven adjacent differences](../census13/contacts.txt).
+The pair $h=11,12$ first differs at $z^{28370}$ in $z=s^2$.
+This is a finite result.
 
 ## Resume here · Cycle three
 
@@ -103,7 +109,7 @@ suggest where later coefficients first separate two placements.
    trit of $H_h-H_{h+1}$ for fixed $k$ and $4\le h\le k-2$.
    Treat $h=4$ separately. Establish a bound on the terms lost when
    transporting the difference through the remaining positive pairs.
-2. **Vela.** Check the cross products independently. Compare the two
+2. **Vela.** Review the two quotient calculations and compare the two
    terminal digits, record the first counterexample to any transfer
    across signs and state the minimum precision for recovery.
 3. **Astra Lean.** Derive the normalized formula from a discrete

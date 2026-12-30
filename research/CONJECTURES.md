@@ -1009,6 +1009,8 @@ checks. Lean verifies C15.1–2, C15.15 and the conditional statement C15.22. Se
 | C15.20 | For every $h,v\ge1$ in C15.16 the gap and sign obey the [five cases](chapter15/elliptic/ROADMAP.md#cycle-two), with the $h=1$ switch at $k=5$. The two residue sections determine the listed quotient modulo $t^8$. | 🟢 [Transport through offset 46 and ten seeds](chapter15/gap/README.md) · 🔵 [66 windows](chapter15/gap/windows.txt) |
 | C15.21 | For the same runs, changing the last digit from 2 to 1 preserves residue one and shifts the Cartier order by $D/3$ with $D$ given by the terminal-sign formula. | 🟢 [Sign law](chapter15/recheck/README.md#changing-the-last-sign) · 🟣 [Restart precision repaired](chapter15/recheck/README.md#repair-at-weight-27) · 🔵 [33 pairs](chapter15/recheck/branches.txt) |
 | C15.22 | At fixed $k$ the normalized score is injective. Given `ExactOrder` for each input, equality of the first supersingular indices forces equality of placements. | ✅ [Lean proofs and external inputs](chapter15/rangeslean/README.md) · [Audit](chapter15/rangeslean/audit.txt) |
+| C15.23 | At thirteen all twelve orders, gaps and ratios match the frozen forecasts. The ratio $H=L/R$ distinguishes all placements through $z^{28370}$, with a tie one degree earlier. | 🔵 [One ghost driver, two quotient calculations](chapter15/census13/README.md) · [Replay](chapter15/census13/replay.sh) |
+| C15.24 | At fixed $k$ the adjacent differences of $H$ for $4\le h\le k-2$ have the proposed orders and leading trits, including the separate $h=4$ case. | 🟡 [Contact conjecture](chapter15/census13/contact-forecast.md) · 🔵 [Levels 6 through 13](chapter15/census13/README.md#discarding-the-absolute-order) |
 
 ## Current claims
 

@@ -224,7 +224,9 @@ for the smaller placement, within this census. The first eight trits
 already distinguish $h=1,2,3$ from each other and from $h\ge4$.
 Thus the normalized quotient alone distinguishes placements through
 twelve once formed. Forming it requires alignment by $p_1$.
-Persistence of the separation indices beyond twelve remains open.
+The [level-thirteen extension](../census13/README.md#discarding-the-absolute-order)
+checks the next level, using $H=zF_{k,h}(z)$ and hence indices larger
+by one. Persistence at arbitrary levels remains open.
 
 ## Replay
 

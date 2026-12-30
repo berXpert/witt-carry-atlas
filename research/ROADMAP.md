@@ -385,8 +385,9 @@ and [six ranges](chapter15/elliptic/recovery.md) recover $h$ from $c_1$ alone.
 formula and recovery given the exact derivative input. [Cycle two](chapter15/elliptic/ROADMAP.md#cycle-two)
 proves the gap and sign law at research level, including the switch at
 $k=5$, and [repairs the restart precision](chapter15/recheck/README.md).
-Next, test whether the quotient of the sections recovers placement
-when the common order is unknown.
+The [level-thirteen census](chapter15/census13/README.md) confirms
+all twelve forecasts. Next, prove or refute the proposed adjacent
+orders for recovery when the common order is unknown.
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 

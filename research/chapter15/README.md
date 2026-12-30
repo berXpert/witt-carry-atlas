@@ -148,7 +148,8 @@ $1\le h<k$. The [derivative proof](derivative/README.md) and
 [Lean](rangeslean/README.md) verifies the coefficient implications and
 injectivity given the exact normalized order formula.
 [Two engines](elliptic/review.md) agree on all 44 eligible observations
-through $k=12$.
+through $k=12$. A [single-engine extension](census13/README.md) at
+$k=13$ confirms all twelve forecasts.
 
 The [gap and sign law](gap/README.md) determines the second noncube
 exponent relative to the first. At $h=1$ the gap jumps from 4 to 16

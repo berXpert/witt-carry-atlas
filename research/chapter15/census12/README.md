@@ -111,3 +111,5 @@ each invocation's standard output including its newline as `k{k}h{h}`
 The next eligible level $k=13$ fits 29 coordinates but needs a new
 degree analysis. Even the [bound](../cartier/proof.md) $p\ge6\cdot3^{13}-3^h-1$
 is at least 9034496, beyond the current engine limit.
+Cycle two completed [level thirteen](../census13/README.md) with an
+audited temporary build of the other driver.
