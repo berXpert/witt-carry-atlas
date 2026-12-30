@@ -1,0 +1,25 @@
+zero edges checked at equal depth 13442 max 253/192
+boundary 40596 max excess/depth 2/9 12011
+eleven 72 max excess/depth 4/27 1220211101022
+equal 4320 max excess/depth 7/48 101012221011
+rise 4 max excess/depth 1/108 101022001011
+14 ties 1429838 ('R0b', 286788) ('Rab', 241080) ('Z0b', 354294) ('Zab', 10520) ('boundary', 7236) ('generated', 314060) ('short', 215860)
+14 high per side 157030 unequal flips 34252
+15 ties 4395450 ('R0b', 833964) ('Rab', 788456) ('Z0b', 1062882) ('Zab', 37160) ('boundary', 28828) ('generated', 983124) ('short', 661036)
+15 high per side 491562 unequal flips 110388
+16 short only 1953700
+17 short only 5932908
+equal signs at 5/3 6384 entries, maximum gap/depth 4/9 2111022
+  states 1 long at entry False count 3735
+  states 1 long at entry True count 2209
+  states 3 long at entry False count 440
+length 14 ordinary prefixes 47322 weighted branches 126108
+largest delayed order / depth at z 2618/324 prefix index 323878
+zero edges checked at equal depth 4152 max 125/96
+census [('early', 38190), ('measure', 47322)]
+direct delayed-order checks 7 last 121110021111221 2618
+length 15 ordinary prefixes 163558 weighted branches 434444
+largest delayed order / depth at z 2618/324 prefix index 323878
+zero edges checked at equal depth 13442 max 253/192
+census [('early', 117426), ('measure', 163558)]
+direct delayed-order checks 7 last 0121110021111221 2618
