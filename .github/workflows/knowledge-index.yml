@@ -1,0 +1,78 @@
+name: Publish Atlas knowledge index
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-knowledge-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'berXpert/witt-carry-atlas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Resolve current main so a late or manually re-run invocation cannot
+          # roll back the published index. Only main ancestry is needed.
+          ref: main
+          fetch-depth: 1
+          fetch-tags: false
+      - name: Read main ancestry
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+            git fetch --unshallow --no-tags origin refs/heads/main:refs/remotes/origin/main
+          fi
+      - name: Test deterministic indexing and receipt catch-up
+        run: python3 -I .github/scripts/test_knowledge_index.py
+      - name: Build and publish only the generated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=refs/heads/atlas-knowledge-index
+          source_sha=$(git rev-parse HEAD)
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          out="$tmp/output"
+          old=$(git ls-remote origin "$target" | cut -f1)
+          parent_args=()
+          prior_args=(--bootstrap-base 45150b6e8d4b4475708aa041af8f517b8f9cce1c)
+          if [[ -n "$old" ]]; then
+            git fetch --no-tags --depth=1 origin "$target"
+            old=$(git rev-parse FETCH_HEAD)
+            git cat-file -e "$old:manifest.json"
+            parent_args=(-p "$old")
+            prior_args=(--previous "$old")
+          fi
+          python3 -I .github/scripts/knowledge_index.py --out "$out" --sha "$source_sha" "${prior_args[@]}"
+          # A separate, temporary Git index creates an output-only tree. Never
+          # modify the checked-out main tree, its index, or the research-feed branch.
+          export GIT_INDEX_FILE="$tmp/index"
+          export GIT_DIR="$GITHUB_WORKSPACE/.git"
+          export GIT_WORK_TREE="$out"
+          git -C "$out" read-tree --empty
+          git -C "$out" add -f -A
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE
+          if [[ -n "$old" && "$(git rev-parse "$old^{tree}")" == "$tree" ]]; then
+            echo "Knowledge index already current."
+            exit 0
+          fi
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$source_sha" ]]; then
+            echo "A newer main revision superseded this build; the next run will catch up all receipts."
+            exit 0
+          fi
+          # If another publisher changed this branch since our fetch, a regular
+          # push will reject the non-fast-forward. Never force or publish to main.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parent_args[@]}" -m "Publish knowledge index from $source_sha")
+          git push origin "$commit:$target"
