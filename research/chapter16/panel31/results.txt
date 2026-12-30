@@ -1,0 +1,8 @@
+rows 13 columns 630 gain over constant 12
+(3, 2, 2) 210 gain 12 signed layers (minus, count, gain) [(0, 51, 12), (1, 90, 12), (2, 57, 12), (3, 12, 12)]
+(2, 3, 2) 210 gain 12 signed layers (minus, count, gain) [(0, 51, 12), (1, 90, 12), (2, 57, 12), (3, 12, 11)]
+(2, 2, 3) 210 gain 12 signed layers (minus, count, gain) [(0, 51, 12), (1, 90, 12), (2, 57, 12), (3, 12, 11)]
+gains for two fixed zero positions [(12, 21)]
+two-column gains [(2, 198135)]
+first dependent pairs on sample []
+constant columns 0
