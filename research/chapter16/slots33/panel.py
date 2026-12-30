@@ -50,7 +50,10 @@ def report(n,rows):
         def quotient(m):
             return plus(m[1:],[m[0]]*(len(m)-1),-1)
         print(n,'constant quotient',*summary(quotient(x),quotient(y)))
-        print(n,'last with varying digit',rank(quotient(x))+1)
+        f = [[(v-1)%3 for v in r] for r in x]
+        print(n,'intercept',rank(f),'with varying digit',rank(quotient(x))+1)
+        if n==13:
+            print(n,'intercept first 486',rank([r[:486] for r in f]))
     for label,m in [('U',u),('V',v)]:
         print(n,label,'columns rank first-defect omitted extra det',*witness(n,m))
 

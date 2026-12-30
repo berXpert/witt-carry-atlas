@@ -1,0 +1,11 @@
+12 reverse then forward 121 each, suffix width 729 sha256 c411777ba225fa44f27810c74daff97a1363323ddcd0d6c2c02b26b324ad5241
+12 earlier cut 4 each 40
+12 earlier cut 3 each 13
+12 earlier cut 2 each 4
+12 earlier cut 1 each 1
+13 reverse then forward 364 each, suffix width 729 sha256 c6117e9651deb6a5098d930ced89df06c30db7562a20b06b57092d3a71b0b02e
+13 earlier cut 5 each 121
+13 earlier cut 4 each 40
+13 earlier cut 3 each 13
+13 earlier cut 2 each 4
+13 earlier cut 1 each 1
