@@ -1403,7 +1403,22 @@ See
 
 ## Chapter 15
 
-**15.5 · [Elliptic geometry](chapter15/elliptic/ROADMAP.md).** From
+**15.5 · Cycle two.** All work started from fetched
+`d8274db691c6d17c6173d467377c583c0135b37d`. Coordination on
+`codex/vela-15-e2` froze the level-thirteen [forecasts](chapter15/census13/audit.md)
+at `c13d2bcb` and the [quotient prediction](chapter15/census13/contact-forecast.md)
+at `d349cca4`. The precision repair at `b880dff0` leaves C15.16 unchanged.
+
+| Owner and branch | Head | Merge into coordination |
+|---|---|---|
+| Astra Researcher · `codex/astra-15-gap` · [C15.20](chapter15/gap/README.md) | `ba5f115f` | `91faf0cf` |
+| Vela · `codex/vela-15-recheck` · [C15.21](chapter15/recheck/README.md) | `81abd2bd` | `552e8510` |
+| Astra Lean · `codex/lean-15-ranges` · [C15.22](chapter15/rangeslean/README.md) | `a8f6677f` | `f6d0c5ac` |
+
+[Combined checks](../CHECKS.md#chapter-15-elliptic-cycle-two) ·
+[Resume cycle three](chapter15/elliptic/ROADMAP.md#resume-here--cycle-three).
+
+**15.5 · Cycle one · [Elliptic geometry](chapter15/elliptic/ROADMAP.md).** From
 `00cc959a1a4ec78aa3c07050770d78cf041bdea3`, the [pilot](chapter15/one-point/README.md)
 at `635c59d1` led to these results. The coordinator reconciled the published
 Chapter 16 work at `40f45eb8` before final integration.
@@ -1416,9 +1431,8 @@ Chapter 16 work at `40f45eb8` before final integration.
 | Coordination · [origin ties](chapter15/elliptic/origin.md) and [recovery](chapter15/elliptic/recovery.md) | `7d0aa5c2`, `cd3c6a84` | Direct commits |
 
 C15.16–17 give one-point recovery at research level, including $k\equiv2\pmod3$.
-[Replay](../CHECKS.md#chapter-15-elliptic-geometry) before extending the
-second exponent and sign pattern. The exact ghost recurrence and interval
-argument remain outside Lean. [Resume cycle two](chapter15/elliptic/ROADMAP.md#resume-here--cycle-two).
+[Cycle one replay](../CHECKS.md#chapter-15-elliptic-geometry). Cycle two
+formalized interval separation. The ghost derivation remains external.
 
 **Cycle three integrated on main · 15.4.** Both branches started at fetched
 `2a4b921f223a69072a1f84f612357358cb5a1844`. The review read the proposed

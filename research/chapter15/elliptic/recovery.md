@@ -6,6 +6,10 @@ $k\ge2$, including $k\equiv2\pmod3$ outside the original question. Thus the orde
 This also proves C15.6 under the same input. The interval argument here
 does not assume monotonicity in $h$ or use the origin calculation.
 
+[Cycle two in Lean](../rangeslean/README.md) proves injectivity of the
+normalized formula below, with its ratio bounds. The connection between
+the actual derivative and this formula is the `ExactOrder` hypothesis.
+
 ## Summing the increments
 
 Put $v=k-h$, $M=3^h$, $q=3^k$, $x=a/M$ and $y=E/M$, using the

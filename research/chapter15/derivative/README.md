@@ -4,7 +4,9 @@ Astra Researcher · codex/astra-15-derivative · fetched base
 00cc959a1a4ec78aa3c07050770d78cf041bdea3.
 [Integer seeds and predictions](check.py) · [Output](results.txt)
 
-**Research proof with finite seeds. Cycle two extends the precision in (7).**
+**Research proof with finite seeds.** The [independent review](../recheck/README.md)
+extends the precision in (7) and compares the two terminal signs.
+
 Let $1\le h<k$, $v=k-h$, $w=1^{2h}2\,1^{2v}2$ and $s=x-1$.
 Set $p=o(s\,dA_w(1+s)/ds)$ with $o=\operatorname{ord}_s$.
 Then
