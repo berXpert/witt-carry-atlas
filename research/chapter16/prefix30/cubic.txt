@@ -1,0 +1,4 @@
+n 3 identities 18 offsets [1, 1] last gains A D E sum [0, 2, 1, 2]
+n 4 identities 81 offsets [0, 1, 1] last gains A D E sum [0, 2, 2, 2]
+n 5 identities 324 offsets [1, 0, 1, 1] last gains A D E sum [0, 8, 8, 8]
+n 6 identities 972 offsets [1, 0, 1, 1] last gains A D E sum [0, 8, 8, 8]
