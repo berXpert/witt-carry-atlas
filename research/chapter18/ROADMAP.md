@@ -1,5 +1,24 @@
 # Chapter 18 roadmap
 
+## KJ6 · Linear readings
+
+From `f554ca67e66f7ef735916b2d9d37800f0129ecef`,
+[the optimum](knowledge-jet/kj6/README.md) is four fixed ternary
+linear readings at either KJ5 pair. [Astra Researcher](knowledge-jet/kj6/population/README.md)
+(`b182733e`, prediction `f03e1688`) rules out three at k=191.
+[Independent ghosts](knowledge-jet/kj6/review/README.md) (`fc6c59ac`)
+witness the 64 directions for a 28-point obstruction.
+[Vela](knowledge-jet/kj6/decoder/README.md) (`30299e3c`) gives one
+matrix and lookup for both settings. [Astra Lean](formal-kj6/README.md)
+(`d053e502`) verifies the explicit clique calculation and conditional
+optimum. See C18.KJ6.1–4 in the [register](../CONJECTURES.md)
+and [checks](../../CHECKS.md#kj6-linear-readings).
+
+**Next KJ7 question.** How many linear readings are needed if the
+matrix can depend on the supplied key x,s,k,c? Determine the minima
+by key and the worst case for each KJ5 pair. Keep the same normalized
+words and select the matrix before seeing any quotient trits.
+
 ## KJ5 · Projected E prefix
 
 From `2a3fb9d85b97a0305ad905b4466570ab861bfaf9`,
@@ -15,11 +34,7 @@ drops. [Direct ghosts](knowledge-jet/kj5/review/README.md)
 forcing, extension and the conditional classification. See C18.KJ5.1–4
 in the [register](../CONJECTURES.md) and [checks](../../CHECKS.md#kj5-projected-e-prefix).
 
-**Next KJ6 question.** How many fixed linear readings over F3 of
-the normalized quotient suffice in place of the 11 or 13 individual
-coordinates? Keep the same supplied keys, zero-pad clipped prefixes,
-and use one matrix across keys for each KJ5 pair. Separate this
-compression problem from the cost of acquiring the input jets.
+See [KJ6](#kj6--linear-readings) for compression after normalization.
 
 ## KJ4 · Tangent frontier
 
