@@ -378,3 +378,328 @@ theorem kernel_families_iff (h : Corrected U V A B) :
 
 end Converse
 end WittCarryAtlas.Slots16
+
+/-!
+# Opposite-prefix defects propagate across cuts (C16.55)
+
+An old prefix pair gives one new pair for every appended tail. On the later
+stack, summing the coordinates for t and -t recovers the earlier stack on
+the two corresponding suffix blocks. The zero tail occurs just once.
+-/
+namespace WittCarryAtlas.Tails16
+open LinearMap Module Survival16 Slots16
+open scoped Classical
+
+section Relations
+
+variable {K X Y Z W ι : Type*} [Field K] [Fintype ι]
+  [AddCommGroup X] [Module K X] [AddCommGroup Y] [Module K Y]
+  [AddCommGroup Z] [Module K Z] [AddCommGroup W] [Module K W]
+  (F : X →ₗ[K] Y) (G : Z →ₗ[K] W) (C : W →ₗ[K] (ι → Y))
+  (blocks : ∀ z i, C (G z) i ∈ F.range)
+
+/-- Pull back one old relation per block and add them into one new relation. -/
+def liftRelations (blocks : ∀ z i, C (G z) i ∈ F.range) :
+    (ι → F.range.dualAnnihilator) →ₗ[K] G.range.dualAnnihilator where
+  toFun r :=
+    ⟨{ toFun := fun w => ∑ i, (r i).val (C w i)
+       map_add' u v := by simp [Finset.sum_add_distrib]
+       map_smul' a u := by simp [Finset.mul_sum] }, by
+      rw [Submodule.mem_dualAnnihilator]
+      rintro _ ⟨z, rfl⟩
+      exact Finset.sum_eq_zero (fun i _ =>
+        (Submodule.mem_dualAnnihilator _).mp (r i).property _ (blocks z i))⟩
+  map_add' r s := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro w
+    simp [Finset.sum_add_distrib]
+  map_smul' a r := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro w
+    simp [Finset.mul_sum]
+
+theorem liftRelations_injective (onto : Function.Surjective C) :
+    Function.Injective (liftRelations F G C blocks) := by
+  intro r s h
+  funext i
+  apply Subtype.ext
+  apply LinearMap.ext
+  intro y
+  obtain ⟨w, hw⟩ := onto (fun j => if j = i then y else 0)
+  have he := DFunLike.congr_fun (congrArg Subtype.val h) w
+  change ∑ j, (r j).val (C w j) = ∑ j, (s j).val (C w j) at he
+  simpa [hw, apply_ite] using he
+
+private theorem copies_dim [FiniteDimensional K Y] :
+    finrank K (ι → Y) = Fintype.card ι * finrank K Y := by
+  rw [finrank_pi_fintype, Finset.sum_const, Finset.card_univ, smul_eq_mul]
+
+/-- Every old row defect survives independently on every block. -/
+theorem block_defect [FiniteDimensional K Y] [FiniteDimensional K W]
+    (onto : Function.Surjective C) (images : ∀ z i, C (G z) i ∈ F.range) :
+    Fintype.card ι * (finrank K Y - finrank K F.range) ≤
+      finrank K W - finrank K G.range := by
+  have hd := finrank_le_finrank_of_injective (liftRelations_injective F G C images onto)
+  rw [copies_dim (K := K) (Y := ↥F.range.dualAnnihilator) (ι := ι)] at hd
+  have hf : finrank K Y - finrank K F.range = finrank K F.range.dualAnnihilator :=
+    Nat.sub_eq_of_eq_add ((Subspace.finrank_add_finrank_dualAnnihilator_eq F.range).symm.trans
+      (Nat.add_comm _ _))
+  have hg : finrank K W - finrank K G.range = finrank K G.range.dualAnnihilator :=
+    Nat.sub_eq_of_eq_add ((Subspace.finrank_add_finrank_dualAnnihilator_eq G.range).symm.trans
+      (Nat.add_comm _ _))
+  rw [hf, hg]
+  exact hd
+
+end Relations
+
+variable {k l : ℕ}
+
+/-- The old nonzero prefix decides the lexicographic comparison for every tail. -/
+def extendPair (x : Representative k) (t : Word l) : Representative (k + l) := by
+  have hn : Fin.append x.val.val t ≠ 0 := by
+    intro h
+    apply x.val.property
+    funext i
+    simpa using congrFun h (Fin.castAdd l i)
+  refine ⟨⟨Fin.append x.val.val t, hn⟩, ?_⟩
+  obtain ⟨i, hi, hlt⟩ := x.property
+  refine ⟨Fin.castAdd l i, ?_, ?_⟩
+  · intro a ha
+    let b : Fin k := ⟨a.val, lt_trans (show a.val < i.val from ha) i.isLt⟩
+    have he : a = b.castAdd l := rfl
+    rw [he]
+    simpa [key, opposite] using hi b (show b.val < i.val from ha)
+  · simpa [key, opposite] using hlt
+
+theorem extendPair_injective :
+    Function.Injective (fun p : Representative k × Word l => extendPair p.1 p.2) := by
+  rintro ⟨x,t⟩ ⟨y,u⟩ h
+  have he : (x.val.val, t) = (y.val.val, u) :=
+    (Fin.appendEquiv k l).injective (congrArg (fun a => a.val.val) h)
+  have hs := congrArg Prod.snd he
+  exact Prod.ext (Subtype.ext (Subtype.ext (congrArg Prod.fst he))) hs
+
+/-- The zero orbit and one representative for every opposite pair of tails. -/
+abbrev Orbit (l : ℕ) := Option (Representative l)
+
+def tail : Orbit l → Word l
+  | none => 0
+  | some t => t.val.val
+
+theorem tail_injective : Function.Injective (tail (l := l)) := by
+  rintro (_|a) (_|b) h
+  · rfl
+  · exact (b.val.property h.symm).elim
+  · exact (a.val.property h).elim
+  · exact congrArg some (Subtype.ext (Subtype.ext h))
+
+theorem tail_not_opposite (t : Representative l) (a : Orbit l) :
+    tail a ≠ -t.val.val := by
+  intro h
+  cases a with
+  | none => exact (neg_ne_zero.mpr t.val.property) h.symm
+  | some u =>
+    have he : u.val = opposite t.val := Subtype.ext h
+    have hu := u.property
+    rw [he, opposite_twice] at hu
+    exact (not_lt_of_gt t.property) hu
+
+theorem orbit_count (l : ℕ) : Fintype.card (Orbit l) = (3 ^ l + 1) / 2 := by
+  unfold Orbit
+  rw [Fintype.card_option]
+  have h := representative_count l
+  have hp : 0 < 3 ^ l := Nat.pow_pos (by decide)
+  omega
+
+section Fold
+variable {K : Type*} [Field K]
+
+/-- The zero tail is read once. Other tails are read by opposite-pair sums. -/
+def foldRows (k l : ℕ) :
+    (Representative (k + l) → K) →ₗ[K] (Orbit l → Representative k → K) where
+  toFun f a x := match a with
+    | none => f (extendPair x (0 : Word l))
+    | some t => f (extendPair x t.val.val) + f (extendPair x (-t.val.val))
+  map_add' f g := by
+    funext a x
+    cases a <;> simp [add_add_add_comm]
+  map_smul' c f := by
+    funext a x
+    cases a <;> simp [mul_add]
+
+theorem foldRows_surjective : Function.Surjective (foldRows (K := K) k l) := by
+  let e := fun p : Representative k × Orbit l => extendPair p.1 (tail p.2)
+  have he : Function.Injective e := by
+    intro a b h
+    have hp : (a.1, tail a.2) = (b.1, tail b.2) := extendPair_injective h
+    have hf := congrArg Prod.fst hp
+    exact Prod.ext hf (tail_injective (congrArg Prod.snd hp))
+  intro g
+  let y := fun p : Representative k × Orbit l => g p.2 p.1
+  let f := Function.extend e y (fun _ => 0)
+  refine ⟨f, ?_⟩
+  funext a x
+  have hv : f (e (x, a)) = g a x := he.extend_apply y _ (x,a)
+  cases a with
+  | none => exact hv
+  | some t =>
+    have hn : ¬ ∃ p, e p = extendPair x (-t.val.val) := by
+      rintro ⟨p,hp⟩
+      have eq : (p.1, tail p.2) = (x, -t.val.val) := extendPair_injective hp
+      exact tail_not_opposite t p.2 (congrArg Prod.snd eq)
+    have hz : f (extendPair x (-t.val.val)) = 0 :=
+      Function.extend_apply' y _ _ hn
+    change f (e (x, some t)) + f (extendPair x (-t.val.val)) = g (some t) x
+    rw [hv, hz, add_zero]
+
+/-- The output of a stack consists of two blocks with one row per pair. -/
+abbrev Blocks (K : Type*) (j : ℕ) := (Representative j → K) × (Representative j → K)
+
+def foldBlocks (k l : ℕ) : Blocks K (k + l) →ₗ[K] (Orbit l → Blocks K k) where
+  toFun f a := (foldRows k l f.1 a, foldRows k l f.2 a)
+  map_add' f g := by
+    funext a
+    simp
+  map_smul' c f := by
+    funext a
+    simp
+
+theorem foldBlocks_surjective : Function.Surjective (foldBlocks (K := K) k l) := by
+  intro y
+  obtain ⟨u, hu⟩ := foldRows_surjective (fun i => (y i).1)
+  obtain ⟨v, hv⟩ := foldRows_surjective (fun i => (y i).2)
+  exact ⟨(u, v), funext fun i => Prod.ext (congrFun hu i) (congrFun hv i)⟩
+
+theorem blocks_rank (K : Type*) [Field K] (j : ℕ) :
+    finrank K (Blocks K j) = 3 ^ j - 1 := by
+  unfold Blocks
+  rw [finrank_prod, finrank_pi, ← two_mul, representative_count]
+
+end Fold
+
+theorem neg_append (x : Word k) (t : Word l) :
+    -Fin.append x t = Fin.append (-x) (-t) := by
+  refine funext (Fin.addCases (fun i => ?_) (fun i => ?_)) <;> simp
+
+section Cut
+variable {K X Z : Type*} [Field K] [AddCommGroup X] [Module K X]
+  [AddCommGroup Z] [Module K Z]
+  {U V : X →ₗ[K] (Word k → K)} {U' V' : Z →ₗ[K] (Word (k + l) → K)}
+
+/-- The same old suffix input must represent each new slice in both slots.
+The two shifts are allowed to depend on the chosen input and tail. -/
+def CommonSlices (U V : X →ₗ[K] (Word k → K))
+    (U' V' : Z →ₗ[K] (Word (k + l) → K)) : Prop :=
+  ∀ z t, ∃ w c d, ∀ x,
+    U' z (Fin.append x t) = U w x + c ∧ V' z (Fin.append x t) = V w x + d
+
+/-- One even tail orbit combines one or two earlier suffix inputs. -/
+def orbitSum (w : Word l → X) : Orbit l → X
+  | none => w 0
+  | some t => w t.val.val + w (-t.val.val)
+
+theorem fold_slice (F : X →ₗ[K] (Word k → K)) (G : Z →ₗ[K] (Word (k + l) → K))
+    (z : Z) (w : Word l → X) (c : Word l → K)
+    (h : ∀ t x, G z (Fin.append x t) = F (w t) x + c t) (a : Orbit l) :
+    foldRows k l (projected G z) a = projected F (orbitSum w a) := by
+  funext x
+  cases a with
+  | none =>
+    change G z (Fin.append x.val.val (0 : Word l)) - G z (-Fin.append x.val.val (0 : Word l)) =
+      F (w 0) x.val.val - F (w 0) (-x.val.val)
+    rw [neg_append, neg_zero, h, h, add_sub_add_right_eq_sub]
+  | some t =>
+    let u := t.val.val
+    let y := x.val.val
+    change (G z (Fin.append y u) - G z (-Fin.append y u)) +
+      (G z (Fin.append y (-u)) - G z (-Fin.append y (-u))) =
+      F (w u + w (-u)) y - F (w u + w (-u)) (-y)
+    simp only [neg_append, neg_neg, h, map_add, Pi.add_apply]
+    abel
+
+theorem folded_in_range (h : CommonSlices U V U' V') (z : Z) (a : Orbit l) :
+    foldBlocks k l (((projected U').prod (projected V')) z) a ∈
+      ((projected U).prod (projected V)).range := by
+  choose w c d hw using h z
+  refine ⟨orbitSum w a, Prod.ext ?_ ?_⟩
+  · exact (fold_slice U U' z w c (fun t x => (hw t x).1) a).symm
+  · exact (fold_slice V V' z w d (fun t x => (hw t x).2) a).symm
+
+/-- The defect counts independent relations among the two projected row blocks. -/
+def defect (U V : X →ₗ[K] (Word k → K)) : ℕ :=
+  3 ^ k - 1 - finrank K ((projected U).prod (projected V)).range
+
+theorem tail_defect (h : CommonSlices U V U' V') :
+    ((3 ^ l + 1) / 2) * defect U V ≤ defect U' V' := by
+  have hb := block_defect ((projected U).prod (projected V))
+    ((projected U').prod (projected V')) (foldBlocks k l)
+    foldBlocks_surjective (folded_in_range h)
+  rw [orbit_count, blocks_rank, blocks_rank] at hb
+  exact hb
+
+/-- A small enough defect at the later cut forces full rank at the earlier cut. -/
+theorem earlier_full (h : CommonSlices U V U' V')
+    (small : defect U' V' < (3 ^ l + 1) / 2) :
+    finrank K ((projected U).prod (projected V)).range = 3 ^ k - 1 := by
+  have hz : defect U V = 0 := by
+    by_contra hn
+    have hh := Nat.mul_le_mul_left ((3 ^ l + 1) / 2) (Nat.one_le_iff_ne_zero.mpr hn)
+    rw [Nat.mul_one] at hh
+    exact small.not_ge (hh.trans (tail_defect h))
+  have hle : finrank K ((projected U).prod (projected V)).range ≤ finrank K (Blocks K k) :=
+    ((projected U).prod (projected V)).range.finrank_le
+  rw [blocks_rank] at hle
+  exact le_antisymm hle (Nat.sub_eq_zero_iff_le.mp hz)
+
+/-- Even different prefix-constant corrections at the two cuts do not
+change the transfer when both signed pairs come from common slots. -/
+theorem corrected_defect {A B : X →ₗ[K] (Word k → K)}
+    {A' B' : Z →ₗ[K] (Word (k + l) → K)}
+    (h : CommonSlices U V U' V') (small : Corrected U V A B)
+    (large : Corrected U' V' A' B') :
+    ((3 ^ l + 1) / 2) * defect A B ≤ defect A' B' := by
+  unfold defect
+  rw [slot_rank small, slot_rank large]
+  exact tail_defect h
+
+end Cut
+
+section Tables
+variable {K R : Type*} [Field K] [Fintype R]
+
+/-- A table at the later cut, acting on coefficients indexed by the remaining suffix. -/
+def later (F : Word (k + l) → R → K) : (R → K) →ₗ[K] (Word (k + l) → K) where
+  toFun z y := ∑ r, z r * F y r
+  map_add' z w := by
+    funext y
+    simp [add_mul, Finset.sum_add_distrib]
+  map_smul' a z := by
+    funext y
+    simp [Finset.mul_sum, mul_assoc]
+
+/-- Move the last l digits of the prefix to the suffix on the same table. -/
+def earlier (F : Word (k + l) → R → K) : (Word l → R → K) →ₗ[K] (Word k → K) where
+  toFun w x := ∑ t, later F (w t) (Fin.append x t)
+  map_add' z w := by
+    funext x
+    simp [Finset.sum_add_distrib]
+  map_smul' a z := by
+    funext x
+    simp [Finset.mul_sum]
+
+theorem table_slices (F G : Word (k + l) → R → K) :
+    CommonSlices (earlier F) (earlier G) (later F) (later G) := by
+  intro z t
+  refine ⟨fun a => if a = t then z else 0, 0, 0, ?_⟩
+  intro x
+  simp [earlier, apply_ite, ite_apply]
+
+/-- No rank hypothesis is needed for two tables recut on all tail words. -/
+theorem table_defect (F G : Word (k + l) → R → K) :
+    ((3 ^ l + 1) / 2) * defect (earlier F) (earlier G) ≤ defect (later F) (later G) :=
+  tail_defect (table_slices F G)
+
+end Tables
+end WittCarryAtlas.Tails16

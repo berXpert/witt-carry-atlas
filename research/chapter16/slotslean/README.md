@@ -103,6 +103,60 @@ one. Both $PV$ and $P(U+V)$ have trivial kernel, so both kernel gains
 are zero. The sums and tests in this example are elementary calculations
 outside the Lean module.
 
+## Propagation across cuts on one table
+
+The [Tails16 namespace](../../../lean/WittCarryAtlas/Slots16.lean#L389)
+proves Vela's defect bound. Fix any field and *the same two tables* on ternary words
+at both cuts. Write $j=k+\ell$. Move the $\ell$ sites just after $k$
+from the suffix to the prefix and keep the remaining suffix labels
+in a common finite set $R$. Use all $3^\ell$ possible tails at the
+earlier cut. For the two projected blocks at cut $a$, define
+$$
+ d_a = 3^a-1-r([P_a U_a;P_a V_a]).
+$$
+This counts all row relations, including dependencies within each
+slot as well as the intersection between slots. The theorem
+`table_defect` gives
+$$
+ d_j\ \ge\ \frac{3^\ell+1}{2}\,d_k.
+$$
+In particular, `earlier_full` forces the earlier stack to have full
+row rank whenever $d_j<(3^\ell+1)/2$. For a one-site move, even one
+missing dimension at the later cut still forces full earlier rank.
+
+**How the relations extend.** For an old representative $x$, all
+$(x,t)$ are later representatives because the old prefix already
+decides the comparison with its negative. The map `foldRows` reads the
+coordinate $(x,0)$ once. For each nonzero tail pair it sums the
+coordinates $(x,t)$ and $(x,-t)$. On a table column $f$ this gives
+$$
+ \big(f(x,t)-f(-x,-t)\big)+\big(f(x,-t)-f(-x,t)\big)
+ =\big(f(x,t)-f(-x,t)\big)+\big(f(x,-t)-f(-x,-t)\big).
+$$
+Thus each orbit gives a column in the earlier image, using the same
+suffix inputs in the two slots. There are $(3^\ell+1)/2$ orbits.
+The map on ambient row coordinates is surjective. For each orbit
+put the requested value on its chosen tail and set the other entries
+to zero. This uses the fact that all selected later coordinates are
+distinct, proved by `extendPair_injective` and `tail_not_opposite`.
+
+The map `liftRelations` takes a tuple of earlier relations, one per
+orbit, and adds their pullbacks. Every pullback annihilates the later
+image. Surjectivity on ambient coordinates makes the map on relations
+injective by testing one orbit at a time. The dimension inequality
+`block_defect` follows from this injection.
+
+**Exact scope.** The more general theorem `tail_defect` assumes
+`CommonSlices`. For each later suffix combination $z$ and tail $t$,
+there must be a single earlier input $w$ giving the two later
+slices at $(x,t)$ for every $x$, up to one prefix-independent constant
+in each slot. In `table_slices` the input $w$ is $z$ on tail $t$ and
+zero elsewhere. The theorem `corrected_defect` also transfers the
+inequality to the two signed components under `Corrected` at both
+cuts. These are statements within a fixed pair of tables. Comparing
+different word lengths or inferring a lower bound on a later rank from
+an earlier rank would require more information.
+
 ## Scope and replay
 
 No concrete table, determinant, recurrence, or growth rate is certified
@@ -112,8 +166,8 @@ the [one-cut criterion](../central/limit.md) remains open.
 
 The module was compiled directly with Lean 4.30.0 and Mathlib
 `c5ea00351c28e24afc9f0f84379aa41082b1188f` using temporary object
-files. The [23 axiom reports](../../../lean/Audit16Slots.lean) cover
-every theorem in the new module and list only `propext`,
+files. The [40 axiom reports](../../../lean/Audit16Slots.lean) cover
+every public theorem in both namespaces and list only `propext`,
 `Classical.choice` and `Quot.sound`. Equivalent commands from the
 repository root follow.
 

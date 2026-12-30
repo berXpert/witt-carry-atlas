@@ -23,3 +23,21 @@ import WittCarryAtlas.Slots16
 #print axioms WittCarryAtlas.Slots16.odd_family_iff
 #print axioms WittCarryAtlas.Slots16.independent_slots_iff
 #print axioms WittCarryAtlas.Slots16.kernel_families_iff
+
+#print axioms WittCarryAtlas.Tails16.liftRelations_injective
+#print axioms WittCarryAtlas.Tails16.block_defect
+#print axioms WittCarryAtlas.Tails16.extendPair_injective
+#print axioms WittCarryAtlas.Tails16.tail_injective
+#print axioms WittCarryAtlas.Tails16.tail_not_opposite
+#print axioms WittCarryAtlas.Tails16.orbit_count
+#print axioms WittCarryAtlas.Tails16.foldRows_surjective
+#print axioms WittCarryAtlas.Tails16.foldBlocks_surjective
+#print axioms WittCarryAtlas.Tails16.blocks_rank
+#print axioms WittCarryAtlas.Tails16.neg_append
+#print axioms WittCarryAtlas.Tails16.fold_slice
+#print axioms WittCarryAtlas.Tails16.folded_in_range
+#print axioms WittCarryAtlas.Tails16.tail_defect
+#print axioms WittCarryAtlas.Tails16.earlier_full
+#print axioms WittCarryAtlas.Tails16.corrected_defect
+#print axioms WittCarryAtlas.Tails16.table_slices
+#print axioms WittCarryAtlas.Tails16.table_defect
