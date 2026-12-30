@@ -983,7 +983,7 @@ ternary elimination.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
-checks. Only C15.1–2 are formalized in Lean.
+checks. Lean verifies C15.1–2 and the local coefficient statements in C15.15. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -992,7 +992,7 @@ checks. Only C15.1–2 are formalized in Lean.
 | C15.3 | For nonzero ternary differences $2r_0+r_1+r_\infty=N-\deg_t R$. Exactly five unordered pairs have constant residual. | 🟢 [`83ff569`](chapter15/contact/README.md) · 🟣 [Independent classification and stronger bound](chapter15/review/residual.md) · 🔵 [Full census through $n=6$](chapter15/review/full.txt) |
 | C15.4 | For $1^{2h}2\,1^{2(k-h)}2$ with $1\le h<k$ and $k\equiv0,1\bmod3$, $c_0<c_1$. | 🟢 [`0dd322b`](chapter15/cartier/proof.md) · 🟣 [Derivative argument reviewed](chapter15/review/cartier.md) · [Replay](../CHECKS.md#chapter-15-cycle-one) |
 | C15.5 | For distinct ternary words and $n\ge5$, $\deg_t R\ge28$. | 🟢 [26-coefficient proof with finite calculation](chapter15/review/residual.md) · 🟣 Separate state closure confirmed the computation · Sharpness open |
-| C15.6 | At fixed eligible $k$ the pair $(c_0,c_1)$ determines $h$. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [33 eligible placements through $k=10$](chapter15/review/cartier.md#independent-finite-test) · 🔴 $c_0$ alone fails at $k=4$ |
+| C15.6 | At fixed eligible $k$ the pair $(c_0,c_1)$ determines $h$. | 🟢 [Follows from C15.17](chapter15/elliptic/recovery.md) · 🔵 [44 eligible placements through $k=12$](chapter15/census12/README.md) · 🔴 $c_0$ alone fails at $k=4$ |
 | C15.7 | One extra coefficient always protects the 15.1 degrees against one known erasure. | 🔴 [Two ternary digits](chapter15/erasure/README.md#ternary-counterexample-and-replacement) require two additions, although replacing the set attains three probes. |
 | C15.8 | With distinct degrees, the binary lengths 1 and 2 are impossible. Otherwise $2m-1$ readings suffice for $p=2$, $2m$ for $p=3$ and $2m+1$ for $p\ge5$. | 🟢 [Construction](chapter15/erasure/bounds.md) · [Cycle-three review](chapter15/boundsreview/review.md) · 🔵 [19 cases](chapter15/erasure/finite.txt) |
 | C15.9 | For every $m\ge2$, a single added degree fails to protect the 15.1 set. | 🟡 [Open](OPEN-QUESTIONS.md#chapter-15) · 🔵 [All 14 tested multi-digit cases](chapter15/erasure/README.md#cost-in-the-measured-range) |
@@ -1001,6 +1001,11 @@ checks. Only C15.1–2 are formalized in Lean.
 | C15.12 | A ternary five-digit seven-set surviving one known erasure would have at most two degrees above 484 and at most four balanced columns. | 🔵 [Two exhaustive restricted searches](chapter15/minima/five.md) · $7\le q_*(3,5)\le8$ |
 | C15.14 | $q_*(2,6)=9<10=q_D(2,6)$. Exactly 21 sets. For $m\ge6$ the unrestricted bound is $2m-3$. | 🔵 [Exhaustion, independent exclusions and periodic schedules](chapter15/sixbit/README.md) using the C15.13 return and tail lemmas |
 | C15.13 | For $m\ge4$, $q_D(2,m)\le 2m-2$. For $n=m+1\ge7$ on the specified levels, $q_D(2,m)\le 2m-3$. | 🟢 [Six-bit window proof](chapter15/boundsreview/README.md) · 🟣 [Independent implementation and review](chapter15/binaryreview/README.md) · 🔵 [247 witnesses](chapter15/boundsreview/windows.txt) and [alternate 64-step schedule](chapter15/binaryreview/audit.txt) |
+| C15.15 | In the local coefficient model the first Euler exponent is $3j+1$ iff both supersingular readings first survive at $j$ with opposite trits. Ordinary readings start at $m/3$ for even input of first order $3\mid m$, $m>0$. | ✅ [Lean, hypotheses and audit](chapter15/cartierlean/README.md) |
+| C15.16 | For $1\le h<k$ and $w=1^{2h}2\,1^{2(k-h)}2$, the exact derivative recurrence at one gives $p=3c_1+1$. | 🟢 [Derivation and finite seeds](chapter15/derivative/README.md) · 🟣 [Internal review](chapter15/elliptic/review.md) |
+| C15.17 | In C15.16 at fixed $k$, $c_1$ determines $h$ on either supersingular marked model. | 🟢 [Six disjoint ranges using C15.16](chapter15/elliptic/recovery.md) · 🔵 [Formula checks to 100](chapter15/elliptic/recovery.py) |
+| C15.18 | On the original eligible domain the only origin ties are $h=1,3$ at four and all $h\ge4$ congruent to one modulo three at each eligible $k\ge9$. | 🟢 [Deduction from the C15.4 recurrence](chapter15/elliptic/origin.md) |
+| C15.19 | The 44 eligible rows through twelve have distinct $c_1$ at each level and $p_2-p_1\in\{4,10,16\}$ with a sign rule. | 🔵 [Two-engine replay](chapter15/elliptic/review.md) · 🟡 [Gap and sign extension](chapter15/census12/README.md#two-residue-classes) |
 
 ## Current claims
 

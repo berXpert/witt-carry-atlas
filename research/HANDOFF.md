@@ -1403,6 +1403,23 @@ See
 
 ## Chapter 15
 
+**15.5 · [Elliptic geometry](chapter15/elliptic/ROADMAP.md).** From
+`00cc959a1a4ec78aa3c07050770d78cf041bdea3`, the [pilot](chapter15/one-point/README.md)
+at `635c59d1` led to these results. The coordinator reconciled the published
+Chapter 16 work at `40f45eb8` before final integration.
+
+| Work | Head | Integration on the coordination branch |
+|---|---|---|
+| Astra Researcher · [derivative recurrence](chapter15/derivative/README.md) | `90a87046` | `bd55d1b1` |
+| Astra Lean · [coefficient theorems](chapter15/cartierlean/README.md) | `b9cd4637` | `32d95794` |
+| Vela · [44 windows at one](chapter15/census12/README.md) | `470d3b20` | `845f443e` |
+| Coordination · [origin ties](chapter15/elliptic/origin.md) and [recovery](chapter15/elliptic/recovery.md) | `7d0aa5c2`, `cd3c6a84` | Direct commits |
+
+C15.16–17 give one-point recovery at research level, including $k\equiv2\pmod3$.
+[Replay](../CHECKS.md#chapter-15-elliptic-geometry) before extending the
+second exponent and sign pattern. The exact ghost recurrence and interval
+argument remain outside Lean. [Resume cycle two](chapter15/elliptic/ROADMAP.md#resume-here--cycle-two).
+
 **Cycle three integrated on main · 15.4.** Both branches started at fetched
 `2a4b921f223a69072a1f84f612357358cb5a1844`. The review read the proposed
 table at the bounds head. The [combined replay](../CHECKS.md#chapter-15-cycle-three)

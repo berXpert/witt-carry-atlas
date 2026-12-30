@@ -378,9 +378,12 @@ The exact wire argument leaves arithmetic approximation open.
 
 ## Chapter 15
 
-**[15.5 · Elliptic geometry](chapter15/elliptic/ROADMAP.md)** continues
-15.3 with one-point recovery, the derivative law and the complete
-$k=12$ test. The erasure questions in 15.4 remain a separate direction.
+**[15.5 · Elliptic geometry](chapter15/elliptic/ROADMAP.md)** answers C15.6
+at research level. The [derivative recurrence](chapter15/derivative/README.md)
+and [six ranges](chapter15/elliptic/recovery.md) recover $h$ from $c_1$ alone.
+[Lean](chapter15/cartierlean/README.md) verifies the coefficient implications.
+The [census](chapter15/census12/README.md) separates all eleven placements
+at twelve. Next, explain the second derivative residue class and its sign.
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 
@@ -388,7 +391,7 @@ $k=12$ test. The erasure questions in 15.4 remain a separate direction.
 |---|---|---|
 | 15.1 · Astra Lean | Formal reconstruction and optimal fixed-size transcript at every prime | What survives loss of a known reading? |
 | 15.2 · Vela Researcher | Five equality pairs. The [review](chapter15/review/residual.md) gives residual degree at least 28 for $n\ge5$. | Determine sharp minima beyond $n=6$. |
-| 15.3 · Astra Researcher | [Strict Cartier separation](chapter15/review/cartier.md) on the eligible two-run domain | Recover the placement or find a joint collision beyond $k=10$. |
+| 15.3 · Astra Researcher | [Strict Cartier separation](chapter15/review/cartier.md) on the eligible two-run domain | [One-point recovery](chapter15/elliptic/recovery.md) obtained in 15.5. |
 
 **Cycle three · [15.4, bounds review](chapter15/boundsreview/review.md).**
 The [unrestricted construction](chapter15/sixbit/README.md) gives

@@ -2351,6 +2351,47 @@ python3 "$D/readings/check.py"
 The last replay prints the deficit changes tabulated in
 [16.5](research/chapter16/readings/README.md).
 
+## Chapter 15 elliptic geometry
+
+[15.5 roadmap](research/chapter15/elliptic/ROADMAP.md) · [Review](research/chapter15/elliptic/review.md)
+
+From the root, use Python 3 with assertions enabled and pinned Lean 4.30.0.
+The quick checks cover the integer seeds, archived measurements, both
+recurrence comparisons and the 14-entry Lean audit.
+
+```sh
+set -eu
+d=research/chapter15
+out=$(mktemp -d)
+python3 -B "$d/cartier/check.py" --archive
+python3 -B "$d/one-point/check.py"
+python3 -B "$d/derivative/check.py" > "$out/derivative.txt"
+diff -u "$d/derivative/results.txt" "$out/derivative.txt"
+python3 -B "$d/census12/census.py"
+python3 -B "$d/elliptic/origin.py"
+python3 -B "$d/elliptic/recovery.py"
+sh "$d/cartierlean/check.sh"
+```
+
+For the complete two-engine replay use C++17, GMP and pkg-config.
+Both drivers emit all coefficients through $8\cdot3^k$ inclusive at one.
+The comparison checks the four readings and the digest of each of the
+44 windows, including all eleven at twelve. The origin column uses the
+C15.4 recurrence. The [pilot replay](research/chapter15/one-point/README.md#reproduce)
+can also be run separately.
+
+```sh
+set -eu
+d=research/chapter15/census12
+out=$(mktemp -d)
+for src in research/geometry/vela/two-run/ghosts.cpp research/geometry/astra/two-run-excess/direct.cpp
+do
+  c++ -O3 -std=c++17 "$src" $(pkg-config --cflags --libs gmp) -o "$out/engine"
+  python3 -B "$d/census.py" --driver "$out/engine" > "$out/rows.txt"
+  diff -u "$d/rows.txt" "$out/rows.txt"
+done
+```
+
 ## Chapter 15 baselines
 
 The [opening example and targets](research/chapter15/README.md) use two pilot calculations. Run the preserved pre-cycle reconstruction check from the root with assertions enabled.
