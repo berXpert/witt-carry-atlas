@@ -1,5 +1,12 @@
 # Verification status
 
+[Chapter 16 cycle 30](../research/chapter16/thirdslean/README.md)
+proves that each safe unit-ending prefix at the $4/3$ boundary admits
+at most one unit triple forming a high tied short stem. A prefix
+coefficient separates equal and opposite last digits. The
+[35 axiom reports](Audit16Thirds.lean) cover both cases and the
+common support test. Existence remains open in this formalization.
+
 [Chapter 16 cycle 29](../research/chapter16/entrylean/README.md)
 reduces high short stems with safe unit-ending prefixes to three
 ratios. Above the $4/3$ boundary, the $5/3$ and $14/9$ cases must
