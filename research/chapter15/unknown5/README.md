@@ -85,9 +85,9 @@ contacts themselves grow without bound.
 
 Write $B_h=2\cdot3^h$. Let $P_h$ be the offset comparing $1+$ and
 $2-$ at placement $h$. The [short-width formula](../width5/README.md#short-width-theorem)
-gives $52,154,538$ at $h=1,2,3$, and for $h\ge4$
+gives $52$, $154$, $538$ at $h=1,2,3$, and for $h\ge4$
 $$
- P_h=a_h+7B_h+[3\mid h](3B_h/2+9\cdot3^{h/3}).
+ P_h=a_h+7B_h+\mathbf{1}_{3\mid h}\,(3B_h/2+9\cdot3^{h/3}).
 $$
 In particular $7B_h<P_h<11B_h$, since $a_h<2B_h$ and the extra
 when present is below $2B_h$. Thus $P_h$ strictly increases.
@@ -146,8 +146,7 @@ before the [level-twelve comparisons](holdout.txt). These use seven
 windows ending at $p+6n-2$, inclusive, with cross multiplication
 through the first differing degree $n$. SHA-256 covers the raw
 ascending ASCII trits without the final newline. The two $h=3$
-tests share their later row. These are selected comparisons, not
-a full census at twelve.
+tests share their later row. Coverage at twelve is limited to selected comparisons.
 
 The [decoder test](recover.txt) uses all 56 words through eight with
 a common shift $(h+b+k)\bmod7$ and unit $2+s+s^2$. It checks a

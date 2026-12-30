@@ -391,8 +391,10 @@ proves the signed contact law and recovers placement without the common
 order or level from two labeled readings. [Cycle four](chapter15/terminal4/README.md)
 proves joint recovery at fixed level and determines the sharp cutoff.
 [Lean](chapter15/unitslean/README.md) verifies the quotient criterion.
-Next, [compare different second widths](chapter15/elliptic/ROADMAP.md#resume-here--cycle-five)
-at the same placement.
+[Cycle five](chapter15/unknown5/README.md) identifies the entire word
+without a level bound. With a known cap $K$, [Lean](chapter15/bound5lean/README.md)
+proves the sharp uniform length under the contact hypotheses. Next,
+[remove the model labels](chapter15/elliptic/ROADMAP.md#resume-here--cycle-six).
 
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 

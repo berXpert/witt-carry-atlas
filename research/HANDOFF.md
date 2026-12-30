@@ -1403,6 +1403,21 @@ See
 
 ## Chapter 15
 
+**15.5 · Cycle five.** From fetched `9c1c58f8406e6cbf00008b0c7879154bb6352c1d`,
+coordination on `codex/vela-15-e5` recorded [four predictions](chapter15/unknown5/predictions.txt)
+at `2e6421e9` before the level-twelve comparisons.
+
+| Assignment | Head | Merge into coordination |
+|---|---|---|
+| Astra Researcher · `codex/astra-15-width5` · [short widths](chapter15/width5/README.md) | `befd5aa8` | `9a22a85a` |
+| Vela · `codex/vela-15-scan5` · [all pairs through eleven](chapter15/scan5/README.md) | `346d58cb` | `df0866d1` |
+| Astra Lean · `codex/lean-15-bound5` · [fixed and bounded levels](chapter15/bound5lean/README.md) | `cff2ad18` | `a61b4719` |
+| Coordination · [signed table, decoder and bounds](chapter15/unknown5/README.md) | `602fecbf` | Direct commit |
+
+C15.31–32 use finite seeds and research proofs. C15.33 assumes
+contact bounds. [Replay](../CHECKS.md#chapter-15-elliptic-cycle-five) ·
+[Resume with unordered readings](chapter15/elliptic/ROADMAP.md#resume-here--cycle-six).
+
 **15.5 · Cycle four.** From fetched `dddff140bba64685f691a06e3f4489a0c937a0a3`,
 coordination on `codex/vela-15-e4` recorded [sign predictions](chapter15/terminal4/predictions.txt)
 at `6e2e7a20` before the two level-twelve tests.
@@ -1417,7 +1432,7 @@ at `6e2e7a20` before the two level-twelve tests.
 C15.28–29 are research proofs with finite seeds. C15.30 proves the
 coefficient criterion in Lean given the stated inputs.
 [Replay](../CHECKS.md#chapter-15-elliptic-cycle-four) ·
-[Resume with unequal widths](chapter15/elliptic/ROADMAP.md#resume-here--cycle-five).
+[Unequal widths in cycle five](chapter15/elliptic/ROADMAP.md#cycle-five).
 
 **15.5 · Cycle three.** From fetched `047be55ce10169cf1ab13f80f8565568ffd3112d`,
 coordination on `codex/vela-15-e3` integrated the following heads.

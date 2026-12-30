@@ -12,6 +12,12 @@ The differential has order $2c_a$ on the curve.
 
 ## Result
 
+**Two labeled readings determine the level, placement and terminal
+digit together.** [Cycle five](#cycle-five) gives a finite stopping
+rule for each word even when the observer has no upper bound on the
+level. With a known upper bound $K$ the sharp uniform precision is
+the same as at fixed level $K$.
+
 **At known level, two labeled readings recover both placement and
 terminal digit.** [Cycle four](#cycle-four) proves the sharp prefix
 bound after removing a common order and unit. At every level the
@@ -36,7 +42,7 @@ This is why the order matters even when the coefficients at that order agree.
 
 | Evidence | Coverage |
 |---|---|
-| [Lean](../cartierlean/README.md) | Coefficient extraction, ordinary obstruction and the exact two-model residue criterion. [Cycle two](../rangeslean/README.md) adds injectivity of the normalized formula. [Cycle three](../incrementslean/README.md) proves normalization from discrete increments. The ghost input remains external. |
+| [Lean](../cartierlean/README.md) | Coefficient extraction, ordinary obstruction and the exact two-model residue criterion. [Cycle two](../rangeslean/README.md) adds injectivity of the normalized formula. [Cycle three](../incrementslean/README.md) proves normalization from discrete increments. [Cycle five](../bound5lean/README.md) proves sharp uniform lengths under the contact bounds. The ghost input remains external. |
 | [Direct census](../census12/README.md) | Two implementations agree on 52,414,604 trits in 44 windows at one. At twelve all eleven orders differ. The closest gap is 800 at $h=1,4$. |
 | [Formula checks](recovery.py) | 4,950 placements at $2\le k\le100$ including the excluded residue class. These are evaluations of the formula alone. |
 
@@ -172,20 +178,48 @@ the constant trit.
 | Vela | [Independent division and cross products](../joint4/README.md) agree for all 343 pairs at ten and eleven. The second deepest comparison at each is width four. |
 | Astra Lean | [Common-unit criterion](../unitslean/README.md) and sharp length $2n+1$ given a first quotient difference at $z^n$. The 52 audited theorems do not supply the word-specific contact values. |
 
-## Resume here · Cycle five
+## Cycle five
 
-**What survives if the level is unknown as well?** Cycle three
-already determines $h$. The remaining comparison holds $h$ fixed
-while allowing both $v$ and $b$ to vary. Cycle four treats equal
-widths. Equal leading terms of two sign differences at consecutive
-widths do not imply equal readings.
+Base `9c1c58f8406e6cbf00008b0c7879154bb6352c1d` · [Handoff](../../HANDOFF.md#chapter-15) · [Replay](../../../CHECKS.md#chapter-15-elliptic-cycle-five)
 
-1. **Astra Researcher.** Compare a positive stop with the two possible
-   stops one pair later. Find the first term after removal of the
-   common unit and test which contacts persist to every later width.
-2. **Vela.** Scan the existing two-digit windows for same-placement,
-   unequal-width pairs. Treat ties at the cap as lower bounds. Include
-   the repeating offsets at widths five and six.
-3. **Astra Lean.** Prove the arithmetic bounds separating the last
-   placement from the other contacts, conditional on the contact
-   recurrence. Reuse `sharp` for the resulting prefix length.
+**C15.31–32 resolved at research level.** The [signed comparisons](../unknown5/README.md)
+recover $k,h,b$ for $1^{2h}2\,1^{2v}b$ in the common parameter $s=x-1$,
+even with a common unknown shift and unit. To decide when a candidate
+is unique, compare it with the other digit, all earlier widths and
+the next three widths at that placement. No later width can increase
+the required precision. The [decoder](../unknown5/recover.py) accepts
+an optional upper bound on level.
+
+| True levels | Known upper bound, trits per reading | No bound supplied, worst trits per reading |
+|---|---:|---:|
+| 2 through 8 | 6659 | 12491 |
+| 2 through 10 | 56741 | 133613 |
+| 2 through 11 | 179459 | 336923 |
+
+A known cap $K$ leaves the last placement at level $K$ as the unique
+hardest pair of digits. Without the cap a positive width-one stop
+at $h=K-1$ has a closer competitor, the negative width-two stop at
+level $K+1$. No finite prefix length works uniformly across all levels.
+
+| Owner | Evidence |
+|---|---|
+| Astra Researcher | [First two widths](../width5/README.md), including the longer cancellation for $3\mid h$ and the exception at three. Integer seeds through $h=4$, compiled checks through seven. |
+| Vela | [All 5,995 pairs](../scan5/README.md) through eleven separate. Thirteen extended windows settle twelve ties. Division and cross multiplication agree for all 660 changes of width at fixed placement. |
+| Coordination | [Remaining widths](../unknown5/tail.md), [exact bounds](../unknown5/README.md#two-different-uniform-bounds) and [four tests ending at twelve](../unknown5/holdout.txt) from predictions at `2e6421e9`. |
+| Astra Lean | [C15.33](../bound5lean/README.md) proves uniqueness and sharp length for fixed or bounded level given the contact hypotheses. The [50-theorem audit](../bound5lean/audit.txt) leaves the word-specific contacts external. |
+
+## Resume here · Cycle six
+
+**Can the same two readings identify the word if the model labels are
+lost?** Interchanging the two readings changes $H$ to $-H$. Retain
+the common parameter, shift and unit. Compare $H_x+H_y$ as well as
+$H_x-H_y$ before applying the labeled bound.
+
+1. **Astra Researcher.** Use the [small heads](../projective3/README.md#small-placements-and-exact-precision)
+   to isolate opposite leading trits and bound possible cancellations
+   uniformly in both widths.
+2. **Vela.** Scan the saved windows through eleven for the longest
+   opposite-sign agreements. Compare the sharp cutoffs with and
+   without labels, including unknown level.
+3. **Astra Lean.** Formalize exchange of model labels in the quotient
+   criterion and derive the unordered length from both first differences.

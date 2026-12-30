@@ -159,5 +159,8 @@ recovers $h$ from two labeled readings even with unknown common order,
 unit, level and terminal digit. At fixed level [joint recovery](terminal4/README.md)
 also determines the terminal digit. The last placement uniquely sets
 the required precision. [Lean](unitslean/README.md) verifies the
-aligned prefix criterion. The [roadmap](elliptic/ROADMAP.md) continues
-with unequal second widths.
+aligned prefix criterion. [Cycle five](unknown5/README.md) recovers level, placement
+and digit together without any bound on the level. [Lean](bound5lean/README.md)
+proves sharp uniform lengths for a known upper bound under explicit
+contact hypotheses. The [roadmap](elliptic/ROADMAP.md#resume-here--cycle-six)
+continues with unordered readings.
