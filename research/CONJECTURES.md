@@ -983,7 +983,7 @@ ternary elimination.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
-checks. Lean verifies C15.1–2, C15.15, C15.22 and C15.27 within the stated hypotheses. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
+checks. Lean verifies C15.1–2, C15.15, C15.22, C15.27 and C15.30 within the stated hypotheses. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -1014,7 +1014,9 @@ checks. Lean verifies C15.1–2, C15.15, C15.22 and C15.27 within the stated hyp
 | C15.25 | For $4\le h<g$ the head of $H_h-H_g$ is $(-1)^h z^{c_h}$ with arbitrary positive widths and either terminal digit on each side. Two labeled readings determine $h$ without the common order, unit or level. | 🟢 [Signed law and small cases](chapter15/projective3/README.md) · 🔵 [72 decoder tests](chapter15/projective3/decode.txt) |
 | C15.26 | At fixed $k\ge6$ with either digit allowed, the sharp inclusive placement depth is $c_{k-2}$ in $z$ and $2c_{k-2}$ relative to the aligned readings in $s$. | 🟢 [Precision and smaller levels](chapter15/projective3/README.md#small-placements-and-exact-precision) · 🟣 [Unit normalization](chapter15/ratio3/README.md#from-readings-to-a-minimum-prefix) |
 | C15.27 | The C15.16 integer recurrence implies residue one, normalization and numerical injectivity. Given the predicted first Euler orders, a common first supersingular index exists exactly for equal placements at fixed level. | ✅ [Lean](chapter15/incrementslean/README.md) · [34 dependency reports](chapter15/incrementslean/audit.txt) |
-| C15.28 | At fixed level the two terminal digits always have distinct ratios at each placement, and the maximum joint depth is attained by changing the digit at $h=k-1$. | 🟡 [Next question](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four) · 🔵 [36 sign pairs through nine](chapter15/ratio3/README.md#sharp-finite-depths-at-fixed-level) |
+| C15.28 | At fixed level the two digits always have distinct ratios at every placement. The unique deepest pair changes the digit at $h=k-1$. | 🟢 [Joint proof and exact cutoff](chapter15/terminal4/README.md) · 🔵 [Levels 2–9](chapter15/ratio3/README.md#sharp-finite-depths-at-fixed-level) and [10–11](chapter15/joint4/README.md) |
+| C15.29 | At the same placement $H_+-H_-$ starts with $\eta z^{(m+2)/6}$ from the signed recurrence. The offset and trit coincide for $v=j+2,j+3$ at $j=3,6,\ldots$. | 🟢 [First two pairs](chapter15/sign4/README.md), [third](chapter15/terminal4/third.md) and [tail](chapter15/terminal4/tail.md) · 🔵 [Two new level-twelve tests](chapter15/terminal4/holdout.txt) |
+| C15.30 | For aligned labeled pairs with unit right sections, common-unit equivalence through $N$ trits is equivalent to equal quotient prefixes. Under the even-series and Euler hypotheses a first difference at $z^n$ requires exactly $2n+1$ aligned trits in $s$. | ✅ [Lean hypotheses and criterion](chapter15/unitslean/README.md) · [52 audited theorems](chapter15/unitslean/audit.txt) |
 
 ## Current claims
 

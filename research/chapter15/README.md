@@ -156,5 +156,8 @@ exponent relative to the first. At $h=1$ the gap jumps from 4 to 16
 at $k=5$. The [independent review](recheck/README.md) repairs the
 precision and treats both terminal digits. The [signed contact proof](projective3/README.md)
 recovers $h$ from two labeled readings even with unknown common order,
-unit, level and terminal digit. The [dedicated roadmap](elliptic/ROADMAP.md)
-continues with joint recovery of placement and terminal digit.
+unit, level and terminal digit. At fixed level [joint recovery](terminal4/README.md)
+also determines the terminal digit. The last placement uniquely sets
+the required precision. [Lean](unitslean/README.md) verifies the
+aligned prefix criterion. The [roadmap](elliptic/ROADMAP.md) continues
+with unequal second widths.

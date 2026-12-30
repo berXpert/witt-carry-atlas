@@ -2351,6 +2351,42 @@ python3 "$D/readings/check.py"
 The last replay prints the deficit changes tabulated in
 [16.5](research/chapter16/readings/README.md).
 
+## Chapter 15 elliptic cycle four
+
+[Joint theorem](research/chapter15/terminal4/README.md) ·
+[Two short contacts](research/chapter15/sign4/README.md) ·
+[Census](research/chapter15/joint4/README.md) ·
+[Lean criterion](research/chapter15/unitslean/README.md)
+
+Use Python 3 with assertions enabled, C++17, GMP, pkg-config and the
+pinned Lean 4.30.0. Run from the repository root.
+
+```sh
+set -eu
+d=research/chapter15
+out=$(mktemp -d)
+c++ -O3 -std=c++17 research/geometry/astra/two-run-excess/direct.cpp \
+  $(pkg-config --cflags --libs gmp) -o "$out/direct"
+python3 -B "$d/sign4/check.py" > "$out/short.txt"
+diff -u "$d/sign4/seeds.txt" "$out/short.txt"
+python3 -B "$d/terminal4/check.py"
+python3 -B "$d/terminal4/law.py" > "$out/predictions.txt"
+diff -u "$d/terminal4/predictions.txt" "$out/predictions.txt"
+python3 -B "$d/terminal4/check.py" --driver "$out/direct" > "$out/seeds.txt"
+diff -u "$d/terminal4/seeds.txt" "$out/seeds.txt"
+python3 -B "$d/terminal4/recover.py" "$out/direct" > "$out/recover.txt"
+diff -u "$d/terminal4/recover.txt" "$out/recover.txt"
+sh "$d/unitslean/check.sh"
+```
+
+This covers the short starts, 55 archived sign comparisons, 4,950
+formula checks, 56 decoder cases and the 52-theorem audit.
+For longer checks see the [direct comparison](research/chapter15/sign4/README.md#checks-and-scope),
+[343 pairs at ten and eleven](research/chapter15/joint4/README.md#replay)
+and [integer ghost comparison and two tests at twelve](research/chapter15/terminal4/README.md#replay).
+The predictions for level thirteen are formula values.
+
+
 ## Chapter 15 elliptic cycle three
 
 [Contact and recovery](research/chapter15/projective3/README.md) ·

@@ -12,6 +12,11 @@ The differential has order $2c_a$ on the curve.
 
 ## Result
 
+**At known level, two labeled readings recover both placement and
+terminal digit.** [Cycle four](#cycle-four) proves the sharp prefix
+bound after removing a common order and unit. At every level the
+hardest pair changes only the last digit at $h=k-1$.
+
 **Two labeled readings suffice even if the order and level are lost.**
 [Cycle three](#cycle-three) gives the signed contact law and an exact
 precision bound. It permits either terminal digit. The original single
@@ -130,18 +135,57 @@ The contact and transfer arguments are research proofs. The Lean
 extension concerns the earlier absolute-order route and does not
 assume the contact law.
 
-## Resume here · Cycle four
+## Cycle four
 
-**Can the same ratio also identify the terminal digit at fixed level?**
-The [measured joint depths](../ratio3/README.md#sharp-finite-depths-at-fixed-level)
-through nine all come from changing $b$ at $h=k-1$. At nine the
-joint depth is 10901, compared with 656 for placement alone.
+Base `dddff140bba64685f691a06e3f4489a0c937a0a3` · [Handoff](../../HANDOFF.md#chapter-15) · [Replay](../../../CHECKS.md#chapter-15-elliptic-cycle-four)
 
-1. **Astra Researcher.** Determine the first nonzero difference between
-   terminal digits for $v=1$. Identify where the shared derivative
-   factor stops cancelling, then compare with $v=2,3$ and the long tail.
-2. **Vela.** Test the proposed maximum at ten with caps chosen for the
-   sign comparison. Record an unresolved prefix as a lower bound.
-3. **Astra Lean.** Formalize the finite-prefix quotient criterion for
-   two labeled readings under a common shift and unit. Separate the
-   coefficient algebra from the word-specific contact law.
+**C15.28 resolved at research level.** At fixed $k=h+v$ compare
+$1^{2h}2\,1^{2v}b$ for $h,v\ge1$, $b=1,2$. For each candidate
+use the same two labeled models and common parameter as in cycle
+three. The [joint theorem](../terminal4/README.md) shows the two
+choices at a fixed placement always differ. The [decoder](../terminal4/recover.py)
+first determines $h$, then reads a single trit of the quotient at
+the predicted sign contact to choose $b$.
+
+**Why the last placement wins.** Measure the first differing degree
+$n$ in $H$ by $m=6n-2$. For $k\ge5$, set $r=2\cdot3^{k-1}$.
+The width-one offset exceeds $4r$. Every other candidate pair differs
+by offset $5r/3$ or earlier. The short levels give the same unique
+maximizer. At widths $j+2,j+3$ with $j=3,6,\ldots$ the leading
+difference at a fixed $h$ repeats, including its sign.
+
+| Level | Placement depth | Joint depth | Aligned trits per reading | Comparison |
+|---|---:|---:|---:|---|
+| 9 | 656 | 10901 | 21803 | [Cycle three](../ratio3/README.md) |
+| 10 | 1046 | 28370 | 56741 | [153 pairs](../joint4/README.md) |
+| 11 | 2126 | 89729 | 179459 | [190 pairs](../joint4/README.md) |
+| 12 | 17558 | 294131 | 588263 | [Two sign tests](../terminal4/holdout.txt), $h=1,11$ |
+| 13 | 28370 | 766442 | 1532885 | [Formula](../terminal4/predictions.txt), joint depth untested |
+
+Depth is inclusive in $z=s^2$. Each aligned prefix in $s$ includes
+the constant trit.
+
+| Owner | Result |
+|---|---|
+| Astra Researcher | [First and second stops](../sign4/README.md) with eight finite seeds and direct checks through $h=9$. |
+| Coordination | [Third stop](../terminal4/third.md), [triple recurrence](../terminal4/tail.md) and the [unique maximum](../terminal4/README.md#proof-of-the-unique-maximum). Predictions at `6e2e7a20` preceded both new level-twelve measurements. |
+| Vela | [Independent division and cross products](../joint4/README.md) agree for all 343 pairs at ten and eleven. The second deepest comparison at each is width four. |
+| Astra Lean | [Common-unit criterion](../unitslean/README.md) and sharp length $2n+1$ given a first quotient difference at $z^n$. The 52 audited theorems do not supply the word-specific contact values. |
+
+## Resume here · Cycle five
+
+**What survives if the level is unknown as well?** Cycle three
+already determines $h$. The remaining comparison holds $h$ fixed
+while allowing both $v$ and $b$ to vary. Cycle four treats equal
+widths. Equal leading terms of two sign differences at consecutive
+widths do not imply equal readings.
+
+1. **Astra Researcher.** Compare a positive stop with the two possible
+   stops one pair later. Find the first term after removal of the
+   common unit and test which contacts persist to every later width.
+2. **Vela.** Scan the existing two-digit windows for same-placement,
+   unequal-width pairs. Treat ties at the cap as lower bounds. Include
+   the repeating offsets at widths five and six.
+3. **Astra Lean.** Prove the arithmetic bounds separating the last
+   placement from the other contacts, conditional on the contact
+   recurrence. Reuse `sharp` for the resulting prefix length.

@@ -1403,6 +1403,22 @@ See
 
 ## Chapter 15
 
+**15.5 · Cycle four.** From fetched `dddff140bba64685f691a06e3f4489a0c937a0a3`,
+coordination on `codex/vela-15-e4` recorded [sign predictions](chapter15/terminal4/predictions.txt)
+at `6e2e7a20` before the two level-twelve tests.
+
+| Assignment | Head | Merge into coordination |
+|---|---|---|
+| Astra Researcher · `codex/astra-15-sign4` · [first two widths](chapter15/sign4/README.md) | `fbd4651a` | `8670356d` |
+| Vela · `codex/vela-15-joint` · [levels ten and eleven](chapter15/joint4/README.md) | `2a7ee6ff` | `b99c7e85` |
+| Astra Lean · `codex/lean-15-units` · [quotient criterion](chapter15/unitslean/README.md) | `38e2442c` | `5be4aaa8` |
+| Coordination · [remaining widths, joint cutoff and decoder](chapter15/terminal4/README.md) | `5d427bf` | Direct commit |
+
+C15.28–29 are research proofs with finite seeds. C15.30 proves the
+coefficient criterion in Lean given the stated inputs.
+[Replay](../CHECKS.md#chapter-15-elliptic-cycle-four) ·
+[Resume with unequal widths](chapter15/elliptic/ROADMAP.md#resume-here--cycle-five).
+
 **15.5 · Cycle three.** From fetched `047be55ce10169cf1ab13f80f8565568ffd3112d`,
 coordination on `codex/vela-15-e3` integrated the following heads.
 
@@ -1416,7 +1432,7 @@ coordination on `codex/vela-15-e3` integrated the following heads.
 C15.24–26 give the signed law and placement recovery at research level.
 C15.27 formalizes the integer recurrence route with an explicit first
 Euler order hypothesis for the coefficient statement. [Replay](../CHECKS.md#chapter-15-elliptic-cycle-three)
-before extending to [joint recovery in cycle four](chapter15/elliptic/ROADMAP.md#resume-here--cycle-four).
+before extending to [joint recovery in cycle four](chapter15/elliptic/ROADMAP.md#cycle-four).
 
 **15.5 · Cycle two.** All work started from fetched
 `d8274db691c6d17c6173d467377c583c0135b37d`. Coordination on
