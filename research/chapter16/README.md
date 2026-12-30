@@ -22,10 +22,10 @@ operations](cost/README.md) determine what has to be shared.
 | Question | Current evidence | What remains |
 |---|---|---|
 | 1 · Construct the carry tensor | [Pilot](#pilot) with one input factor per digit and coefficients as output. [Research proof](independence/README.md) of independence at every prime and length. [Every high-degree cutoff](independence14/README.md) now has a rank formula. | Complete the nonlinear part of the Lean proof. Explain which [admissible start](window/README.md) wins beyond the small census. |
-| 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Determine growth of the intermediate ranks. Extend the [matched base comparison](matched/README.md) to different layouts. |
+| 2 · Measure information across digit boundaries | [Cut ranks](cost/README.md) give exact collinear costs. At length 13 without zeros, the tie and failure flags both have output rank two, but after digit seven their ranks are 3 and 11. | Improve the [linear central lower bound](growth26/README.md) toward exponential growth. Extend the [matched base comparison](matched/README.md) to different layouts. |
 | 3 · Find the geometry of cancellation | [Marginal cycles](ties/README.md), [sign theorem](sign/README.md), [zero resets](zero/README.md), [deep delays](deep/README.md), a [six-digit forecast](panel/README.md) and [four-step formulas](multipliers/README.md) and [the equality correction](equality/README.md). | Quantify the information needed when a cutoff hides both delays. Keep first failures separate from repeats. |
-| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Compare alternative optimal reading sets and erasure protection. |
-| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. Resolve the first deficient [regular polygon cuts](compress/README.md). |
+| 4 · Connect to Chapter 15 | [Numeric reconstruction cuts](cost/README.md#the-chapter-15-bridge-on-all-ternary-inputs) meet a triangular upper bound at [all 45 internal cuts through length ten](central/README.md). [Binary exchange](nested/README.md) and [individual counterexamples](order/README.md) separate wire budgets from reading counts. [Sparse recovery](six/README.md) studies the separate joint-histogram problem. | Prove the [central equalities](central/README.md) or the weaker [growth condition](central/limit.md). Decide whether [seven readings](erasure26/README.md) protect the five-digit flag. |
+| 5 · Establish a genuine ATG bridge | [Exact full-response geometry](geometry.md) gives a single-output cost in the plane under independence. [Line model](cost/README.md) compares five requested outputs. | [Three-site layouts](three/README.md) attain the minimum at seven and ten digits. [Joint widths](polygon26/README.md) are settled on the regular square, pentagon and hexagon. Resolve the hexagon at [2,17]. |
 
 Throughout, a cut rank measures linear dimension over the specified field.
 A number of probes, a state count, an entropy and a geometric wire cost
@@ -34,20 +34,72 @@ allowed maps and positions.
 
 ## Roadmap
 
-**After cycle twenty-five.** Test whether the hidden companion gap has
-a measurable cost across a digit boundary. Keep the universal converse
-and prefix questions open alongside the tensor work.
+**After cycle twenty-six.** The priority is [C16.55](central/limit.md).
+To reach the one-half limit, one middle cut needs rank $3^{j-o(n)}$
+at $j=\lfloor(n-1)/2\rfloor$. The new argument uses one column from
+each of several readings. Even perfect independence among those
+columns would only give linear growth. Next take **many suffix
+coefficients from the same late reading** and measure what remains
+after projecting out the columns already found.
 
 | Experiment | Next test |
 |---|---|
-| 1 · Carry tensor | Derive the [series assumptions](highlean/README.md) from the Witt rows. |
-| 2 · Boundaries | Compare cut ranks of the reversal and high-order gap flags with a common output convention. |
-| 3 · Cancellation | Exclude the [short-window match](highroot/README.md). Separate unequal depths at thirteen before testing the [prefix rule](roots/reversal.md). |
-| 4 · Chapter 15 | Narrow the five-digit one-erasure flag interval from 6–8. |
-| 5 · ATG bridge | Compare flag and numerical readings at a common planar output. Keep the [hexagon question](loss/polygon.md) separate. |
+| 1 · Carry tensor | Vary suffix exponents in a growing block. Seek a rank bound for the resulting family using the [weighted recurrence](growth26/README.md). |
+| 2 · Boundaries | Determine when raw and normalized [gap ranks](census13/README.md) diverge across generations. Separate inherited discrepancies from new roots. |
+| 3 · Cancellation | Bound the first mismatch with the [27th power](highroot/README.md) before degree $5m$ and treat the [zero boundaries](roots/README.md) separately. Prove the [two cutoffs](windowslean/README.md) for all reachable ties. |
+| 4 · Chapter 15 | Test seven readings for [flag protection](erasure26/README.md) and [identity](../chapter15/minima/five.md) on the same 243 words. |
+| 5 · ATG bridge | At [2,17] on the regular hexagon a rank-24 cut escapes the [integer-dimension argument](polygon26/README.md). Seek a lower bound or a cheaper network. |
 
-[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#chapter-16)
+[Claim register](../CONJECTURES.md#chapter-16) · [Replay](../../CHECKS.md#cycle-twenty-six)
 · [Research handoff](../HANDOFF.md#chapter-16)
+
+## Cycle twenty-six · What crosses the middle cut?
+
+**A growing family of independent columns.** The [research proof](growth26/README.md)
+raises the ternary central lower bound from $j+2$ to $11j/9-O(1)$.
+At length 35 a direct calculation finds five new directions beyond
+the first 17 readings and the constant, certifying rank at least 23.
+The exact ranks and the limiting cost ratio are still open.
+
+**Where depth matters.** The [thirteen-digit census](census13/README.md)
+covers all 1,594,323 words using written root tests, transfer and
+direct calculations. It confirms 55,194 high stems per side and
+12,532 unequal pairs under the final-sign flip. Of 13,434 short
+windows requiring a coefficient test, 408 match at the leading
+term. All 408 differ before degree $5m$.
+
+Of 84 pairs with different high orders under digitwise negation,
+eight agree after dividing by depth. Of the remaining 76 pairs,
+38 have matching immediate child orders after reversal. With scalar
+flags on all words, the peak cut ranks are 19 for reversal failure
+and 11 for a high-order discrepancy. These comparisons use different
+pairs from the final-sign test.
+
+Four root pairs pass reversal at thirteen yet already differ below
+the high threshold. These supply eight predicted pairs at length
+fifteen. On generated branches the full prediction is 410 raw gaps
+and 326 after normalization. New roots require a separate check.
+
+**Actual word recurrence.** For orders $(m,2m)$ with $m>0$,
+[Lean](windowslean/README.md) now derives the descent sign and the
+high-side exchange from $W_0>4m$ and $W_1\ge8m$. Both conditions
+propagate on either generated branch. If both starting response orders
+are below $8m$, exact transfer follows along every finite branch path.
+When the starting orders agree, complementing all branch choices exchanges the two final orders.
+
+**Normalization can cost more.** On [descendants of length-twelve
+ties](census13/ranks.md) after $k\ge1$ two-digit blocks, the raw
+discrepancy flag costs seven bits on the unit line. Dividing by
+depth selects just 16 negated pairs. Its cost is $4k+3$ bits,
+so it becomes more expensive from the second block onward.
+The calculation assumes the depth law and excludes newly born roots.
+
+**Two cost questions.** [Six readings cannot protect the flag](erasure26/README.md)
+at five digits. Its one-loss minimum is now seven or eight.
+For the [regular square, pentagon and hexagon](polygon26/README.md)
+the shortest intervals identifying all words already retain full
+cost, at widths 6, 8 and 10. The hexagon also retains full cost at
+$[2,18]$ even with two deficient triple directions.
 
 ## Cycle twenty-five · Where high stems come from
 

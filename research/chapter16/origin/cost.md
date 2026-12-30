@@ -32,7 +32,8 @@ all pairs still unresolved. No four-degree set works. Padding excludes
 smaller sets as well. The five [Chapter 15 pivots](../../chapter15/erasure/README.md)
 identify all words and attain the lower bound.
 
-The one-erasure minimum is therefore **between six and eight**.
+This first gave one-erasure bounds of six to eight. The [Cycle 26
+exclusion](../erasure26/README.md) raises the lower bound to seven.
 Deleting one degree must still leave five. The known eight-degree
 word schedule works for the flag. The [control](controls.txt)
 also tests a seven-degree candidate from a local search. It identifies

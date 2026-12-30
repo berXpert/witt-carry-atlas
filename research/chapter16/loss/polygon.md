@@ -7,7 +7,8 @@ Measure cost in units of log base two of three. The full cost is 6.
 For [2,20], **the exact cost stays 6 on the seven prescribed sites,
 even allowing cycles. It also stays 6 for trees with arbitrary extra
 junctions.** A cheaper realization would require both extra sites and
-a cycle. The general case with both freedoms remains open.
+a cycle. [Cycle 26](../polygon26/README.md) proves cost six even with both
+freedoms for [2,18] through [2,20]. The original lower bounds follow.
 
 [Exhaustive ranks](polygon.txt) show that 126 is the only triple of
 rank below 27, with rank 26. Every singleton has rank 3 and all
@@ -52,4 +53,4 @@ absolute projections of a unit vector is at most two (maximize over
 the eight choices of signs). Direct spokes give equality. For [2,20]
 the only deficit occurs along direction 1 over offsets from 0 to 1/2,
 where 612 is isolated. Thus the general cost lies in
-$[6-\\tfrac14\\log_3(27/26),6]$. No strict discount is inferred.
+$[6-\\tfrac14\\log_3(27/26),6]$. The [later proof](../polygon26/README.md) attains the upper endpoint.

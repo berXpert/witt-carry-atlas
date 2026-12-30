@@ -102,8 +102,8 @@ block. One additional slot in a suitably placed interval suffices.
 | 5 | 8 | 3 | 345 | 25 | 9 | [24,32] |
 | 6 | 10 | 9 | 456 | 25 | 11 | [40,50] |
 
-The examples also attain full cost on regular polygons. Minimality
-there remains open for the joint task. For five clustered digits,
+The examples also attain full cost on regular polygons. There the
+[Cycle 26 proof](../polygon26/README.md) gives joint widths 6, 8 and 10. For five clustered digits,
 cost alone needs exactly three slots. Two columns give block rank at
 most $2\\cdot 3^2=18$, while [19,21] passes every block.
 

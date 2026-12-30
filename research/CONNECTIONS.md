@@ -70,14 +70,20 @@ different list of coefficients and known length.
 **Append rules → ancestry.** At a tie with orders $(m,2m)$, one sign delays the next
 child. The [descent census](chapter16/origin/README.md) through length 13 traces every
 descent to a unit-ending tie followed by zero and two copies of the faster sign. In the
-[high-stem census](chapter16/roots/README.md) through length 12, removing the
+[high-stem census](chapter16/census13/README.md) through length 13, removing the
 last two digits (zero followed by a unit) recovers the earlier tie. In both cases
 the cancellation was available at the earlier tie and the word took zero instead. Both all-length converses remain open.
 
 The prefixes `122` and `211` concern a different question. All 275
-[reversal failures](chapter16/roots/reversal.md) through length 13 occur under those
+[reversal failures](chapter16/census13/README.md) through length 13 occur under those
 prefixes, although the prefixes themselves pass. High stems already occur at `101` and
 `102`.
+
+The [word-level Lean theorem](chapter16/windowslean/README.md) now
+gives the exact forward recursion under two numeric cutoffs and strict
+initial order bounds. [Depth normalization](chapter16/census13/ranks.md)
+can reduce the number of positive pairs while raising the wire cost
+on the same descendant family.
 
 ## Recovering a word, protecting a label and paying for the readings
 

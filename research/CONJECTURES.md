@@ -650,8 +650,16 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.118 · 🟢 [Central rank growth](chapter16/growth26/README.md). The ternary numeric rank at $j=\lfloor(n-1)/2\rfloor$ is at least $11j/9-O(1)$. Five independent extra columns checked at $(35,17)$. The exponential rate of C16.55 remains open.
+- C16.119 · ✅ [Actual word exchange](chapter16/windowslean/README.md). A tie at positive depth $m$ with $W_0>4m$ and $W_1\ge8m$ satisfies the descent sign rule and signed exchange. Both cutoffs propagate. With both starting orders below $8m$, the exact depth law holds along every finite path and a balanced start gives mirror pairing.
+- C16.120 · 🔵 [Length thirteen](chapter16/census13/README.md). At length thirteen all three forecasts held, with 55,194 high stems per side and 12,532 unequal last-sign pairs. This uses written root reductions, transfer identities and exact ghost calculations. The unrestricted converse stays open.
+- C16.121 · 🔵 [High-order gaps](chapter16/census13/README.md). At thirteen the raw and depth-normalized counts are 84 and 76 negated pairs. Peak reversal and raw gap ranks are 19 and 11. The length-fourteen control checks 48 selected words. Four length-thirteen root pairs pass reversal with unequal orders below the high threshold.
+- C16.122 · 🟠 [Descendants](chapter16/census13/ranks.md). Under the depth law on the fixed length-twelve parent set, the raw and normalized scalar costs are $7$ and $4k+3$ bits after $k\ge1$ extension blocks. This excludes new roots.
+- C16.123 · 🔵 [One erasure](chapter16/erasure26/README.md). At five ternary digits, exhaustive exclusion of six raises the flag minimum to 7–8. The corrected ordinary search still gives minimum five.
+- C16.124 · 🟢 [Regular polygons](chapter16/polygon26/README.md). Joint minimum widths are 6, 8 and 10 for four, five and six ternary digits. The regular hexagon costs six units of $\log_2 3$ at $[2,18]$ even with auxiliary sites and cycles. Written proof with finite rank and collision checks for one copy.
+
 - C16.114 · [Exchange in Lean](chapter16/highlean/README.md). The signed coefficients and side selection follow from the stated series inputs.
-- C16.115 · [Converse](chapter16/roots/README.md). Verified through twelve. Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
+- C16.115 · [Converse](chapter16/roots/README.md). Extended through thirteen by C16.120. Before a first exceptional zero, two zero-boundary cases and the [two-unit coefficient test](chapter16/highroot/README.md) exhaust possible extra stems. Universal exclusion is open.
 - C16.116 · [Length twelve](chapter16/roots12/README.md). Exhaustive with transfer identities. Both forecasts confirmed.
 - C16.117 · [Reversal](chapter16/roots/reversal.md). At matched depths and opposite delayed signs under the depth law, a gap persists on the corresponding constant branch and disappears on switching. All 22 high-order gap pairs through twelve share the old prefixes.
 
@@ -667,7 +675,7 @@ ternary elimination.
 - C16.105 · [Converse](chapter16/converse/README.md). Necessary conditions before a first exceptional zero, with [stronger tests](chapter16/origin/filter.md) on a restricted domain. Exhaustive [set equality](chapter16/backward/README.md) through length thirteen only.
 - C16.106 · [Extremal family](chapter16/backward/README.md). Unbounded stems attain d = 8m−3 by fast transfer. The strict upper bound d < 8m is conjectural.
 - C16.107 · [Companion](chapter16/origin/README.md). Under the six windows the equal sibling followed by zero and the descent first differ at 7m with signed coefficient specified.
-- C16.108 · [Flag cost](chapter16/origin/cost.md). Exact ordinary minimum five at five ternary digits. One-erasure bounds 6–8. Direct flag ranks measured through twelve.
+- C16.108 · [Flag cost](chapter16/origin/cost.md). Exact ordinary minimum five at five ternary digits. Initial one-erasure bounds 6–8, tightened to 7–8 by C16.123. Direct flag ranks measured through twelve.
 
 
 - C16.99 · [Lean distance criterion](chapter16/protect/README.md). Recovery of a label under r known erasures and t unknown errors is equivalent to separation greater than r+2t across labels.
@@ -682,7 +690,7 @@ ternary elimination.
 - C16.95 · [Delay](chapter16/loss/README.md). The unsigned gap requires 837 at eleven digits. Equality of gap and event thresholds at even lengths 2–10 now extends to twelve by C16.102. The general case remains open.
 - C16.96 · [Sparse additions](chapter16/loss/README.md#paying-only-for-the-missing-information). Given [2,757], exact minima in 758–1023 are three for ordered child recovery and four for identity at length eleven.
 - C16.97 · [Collision descendants](chapter16/survival/README.md). Written conditional formulas and 360 finite checks. Two seeds account for every extremal pair at lengths nine and ten.
-- C16.98 · [Hexagon](chapter16/loss/polygon.md). Star cost at [2,20] for prescribed sites or arbitrary trees. General auxiliary cyclic networks bounded separately.
+- C16.98 · [Hexagon](chapter16/loss/polygon.md). Star cost at [2,20] for prescribed sites or arbitrary trees. C16.124 now covers general auxiliary cyclic networks as well.
 
 
 - C16.87 · [Window starts](chapter16/window/README.md). The sibling sum bounds the start by p−1 and the scheduled basis attains it. Four base-five digits refute optimality of that start.

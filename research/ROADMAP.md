@@ -302,10 +302,20 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle twenty-five](chapter16/roots/README.md) confirms the high-stem
-criterion through twelve. Next compare the [two symmetry flags](chapter16/roots/reversal.md)
-across cuts. Keep the short-window coefficient obstruction in view
-alongside the [five experiments](chapter16/README.md#roadmap).
+[Cycle 26](chapter16/README.md#roadmap) improves the ternary central
+rank bound to $11j/9-O(1)$ at the middle cut. To approach C16.55,
+seek many independent suffix columns within one late reading and
+bound their rank after removing the [known directions](chapter16/growth26/README.md).
+
+The [Lean depth law](chapter16/windowslean/README.md) gives the forward
+step under two numeric cutoffs and strict order bounds. The
+[thirteen-digit census](chapter16/census13/README.md) separates depth
+changes from normalized discrepancies. The next proof target is to
+exclude a [short-window match](chapter16/highroot/README.md) through
+the threshold. On descendants of length-thirteen ties, test the prediction
+of 410 raw and 326 normalized gap pairs at fifteen, including eight
+from four roots that passed child reversal. Separately test seven [flag readings](chapter16/erasure26/README.md)
+and the regular hexagon at [2,17] after the [joint width result](chapter16/polygon26/README.md).
 
 ### Previous cycle plans
 

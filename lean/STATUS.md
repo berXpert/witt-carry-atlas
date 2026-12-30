@@ -1,5 +1,12 @@
 # Verification status
 
+[Chapter 16 cycle 26](../research/chapter16/windowslean/README.md)
+derives descent and signed exchange on actual Witt words from two
+numeric cutoffs. With both initial orders below eight times the
+depth, the exact transfer holds along any finite branch path.
+The [21 axiom reports](Audit16Windows.lean) are separate from the
+external high-stem census and the open universal converse.
+
 [RR39](../research/chapter19/rr39/formal/README.md) proves exactness
 for loss and gain under inclusion of lifted parent equations. Chart
 identities and the dimension calculations remain external.

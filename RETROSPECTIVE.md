@@ -10,6 +10,8 @@ evidence. This is a review of open questions, not a re-audit of every proof.
 
 ## The first question to reopen
 
+[Cycle 26](research/chapter16/census13/README.md) extends the high-stem check to length thirteen. [Lean](research/chapter16/windowslean/README.md) proves the forward descent and exchange on actual words under two cutoffs. An all-length converse remains open.
+
 [Cycle 25](research/chapter16/roots/README.md) traces all 52,496 high stems through twelve to earlier ties. The [first reversal gap](research/chapter16/roots/reversal.md) survives on a branch where the immediate children regain symmetry.
 
 If the two signed children of s have different orders, call the
