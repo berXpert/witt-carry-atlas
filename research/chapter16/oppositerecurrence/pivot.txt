@@ -1,0 +1,2 @@
+r 1 n 3 through 6 coefficients 0 0 0 0
+r 2 n 3 through 12 coefficients 2 0 2 2 0 0 0 1 2 1

@@ -1,5 +1,12 @@
 # Verification status
 
+[Chapter 16 · Opposite prefixes](../research/chapter16/oppositelean/README.md)
+formalizes the lexicographic pairs and the rank certificates for C16.55.
+A stack defect of at most $d$ implies rank at least $(3^j-1)/2-d$
+for the signed reading with a prefix-constant correction.
+The [14 axiom reports](Audit16Survival.lean) cover these conditional
+results. Finite witnesses and uniform growth remain separate.
+
 [Chapter 16 cycle 30](../research/chapter16/thirdslean/README.md)
 proves that each safe unit-ending prefix at the $4/3$ boundary admits
 at most one unit triple forming a high tied short stem. A prefix
