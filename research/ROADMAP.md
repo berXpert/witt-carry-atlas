@@ -89,7 +89,9 @@ orders collide. A sign-adjusted reading recovers both signed children
 through degree 108. [KJ2](chapter18/knowledge-jet/kj2/README.md)
 proves the sharp common cut 300, even with E omitted. [KJ3](chapter18/knowledge-jet/kj3/README.md)
 finds just two optimal H,E,A triples under either orientation,
-(300,0,300) and (297,320,320). KJ4 asks for tangent changes alone.
+(300,0,300) and (297,320,320). [KJ4](chapter18/knowledge-jet/kj4/README.md)
+finds four tangent minima. KJ5 asks how much projected E to retain
+alongside the derivative quotient.
 
 [SM1](chapter18/small-model/README.md) closes the small-model test.
 One pair suffices at equal signs. Opposite signs need two at seven units.

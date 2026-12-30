@@ -400,6 +400,25 @@ python3 -B research/chapter19/review/check.py
 
 ## Chapter 18
 
+### KJ4 tangent frontier
+
+From the root use Bash, Python 3.9+ with assertions, C++17, GMP
+and pkg-config. The hybrid replay also runs the Cycle 41 cuts test.
+See [formal KJ4](research/chapter18/formal-kj4/README.md#replay)
+for both Lean modules and the axiom audit.
+
+~~~sh
+set -eo pipefail
+d=research/chapter18/knowledge-jet
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd research/chapter18/contact37 && python3 -B rows.py "$tmp/rows")
+for check in kj2/population kj4/population kj4/hybrid; do
+    bash "$d/$check/replay.sh" "$tmp/rows"
+done
+bash "$d/kj4/review/replay.sh"
+~~~
+
 ### KJ3 unequal cutoffs
 
 Use Bash, Python 3.9+ with assertions, C++17, GMP and pkg-config.
