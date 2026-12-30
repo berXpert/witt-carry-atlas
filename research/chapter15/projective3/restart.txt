@@ -1,0 +1,2 @@
+R = Y^3 below 21
+V1, U2, V2, both U3 checked below a + (22, 34, 52, 88)B
