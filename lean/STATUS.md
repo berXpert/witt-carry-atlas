@@ -1,5 +1,13 @@
 # Verification status
 
+[Chapter 16 cycle 28](../research/chapter16/boundarylean/README.md)
+proves the exact high-side test at degree $5m$ and the common depth
+at a mismatch below it. A derivative obstruction for safe ties ending
+in two units yields an equivalent short-window test at one third of
+the original degree after the order and support checks.
+The [38 axiom reports](Audit16Boundary.lean) cover the reduction.
+Exclusion of every extra high stem remains open.
+
 [Chapter 16 cycle 27](../research/chapter16/cutoffslean/README.md)
 proves both numeric cutoffs for every safe tie and every unit-ending
 tie satisfying a weaker local condition. A high stem ending in two
