@@ -117,7 +117,7 @@ In the two mixed classes the cubic [detects an initial zero](research/chapter18/
 
 **[Chapter 16 · Tensor Geometry of Witt Carries](research/chapter16/README.md)** asks how much information must cross a digit boundary. Compare [reconstruction and full-response costs](research/chapter16/cost/README.md), the [cubic rank test](research/chapter16/prefix30/README.md), [ordinary high-stem exclusions](research/chapter16/resonance30/README.md) and the [five-experiment roadmap](research/chapter16/README.md#roadmap).
 
-**[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. See the [cycle one results and proofs](research/chapter15/review/README.md) and the [reviewed bounds for one known erasure](research/chapter15/README.md#154-one-known-erasure).
+**[Chapter 15 · Reconstruction and contact](research/chapter15/README.md)** asks which coefficients recover the input word, how two responses differ across the projective line and when Cartier separates words with equal multiplicities. The [elliptic geometry continuation](research/chapter15/elliptic/ROADMAP.md) gives a research proof of recovery at a single marked point. See the [cycle one results and proofs](research/chapter15/review/README.md) and the [reviewed bounds for one known erasure](research/chapter15/README.md#154-one-known-erasure).
 
 ## Universal rational realization
 

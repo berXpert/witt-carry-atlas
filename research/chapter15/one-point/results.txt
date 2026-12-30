@@ -1,0 +1,19 @@
+k=3 placements=2 distinct c0=2 c1=2 pairs=2
+k=4 placements=3 distinct c0=2 c1=3 pairs=3
+k=6 placements=5 distinct c0=5 c1=5 pairs=5
+k=7 placements=6 distinct c0=6 c1=6 pairs=6
+k=9 placements=8 distinct c0=7 c1=8 pairs=8
+k=10 placements=9 distinct c0=8 c1=9 pairs=9
+k=12 predicted c0 ties: {906201: [4, 7, 10]}
+k=10 h=1 cap=472392 p=381208 c1=127069 pair=(0,2)
+k=10 h=2 cap=472392 p=356014 c1=118671 pair=(0,1)
+k=10 h=3 cap=472392 p=359476 c1=119825 pair=(0,1)
+k=10 h=4 cap=472392 p=381718 c1=127239 pair=(0,2)
+k=10 h=5 cap=472392 p=356986 c1=118995 pair=(0,1)
+k=10 h=6 cap=472392 p=362602 c1=120867 pair=(0,2)
+k=10 h=7 cap=472392 p=378640 c1=126213 pair=(0,2)
+k=10 h=8 cap=472392 p=348022 c1=116007 pair=(0,1)
+k=10 h=9 cap=472392 p=341542 c1=113847 pair=(0,1)
+k=12 h=4 cap=4251528 p=3205216 c1=1068405 pair=(0,2)
+k=12 h=7 cap=4251528 p=3219634 c1=1073211 pair=(0,2)
+k=12 h=10 cap=4251528 p=3136528 c1=1045509 pair=(0,2)

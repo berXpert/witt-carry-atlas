@@ -52,7 +52,7 @@ after one loss for the five-digit flag or the word? Does the
    * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with [none of the five pivots](chapter16/pivots29/README.md), [at most one high degree](chapter16/erasure28/README.md) and [at most two balanced columns](chapter16/erasure27/README.md)?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
-3. Does $(c_0,c_1)$ recover $h$ at every eligible $k$? [The strict inequality](chapter15/review/cartier.md) is proved at research level. The next eligible placement comparison is $k=12$. The first component alone already fails at $k=4$.
+3. After [one-point recovery](chapter15/elliptic/recovery.md), do the [second exponent gaps](chapter15/census12/README.md#two-residue-classes) stay in $\{4,10,16\}$ with the observed signs? See [15.5 cycle two](chapter15/elliptic/ROADMAP.md#resume-here--cycle-two).
 
 See the [cycle decision](chapter15/review/README.md#cycle-two-decision). The following Chapter 13–14 questions remain on record for later review.
 

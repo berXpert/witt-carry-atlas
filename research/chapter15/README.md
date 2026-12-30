@@ -76,7 +76,7 @@ w=1^{2h}2\,1^{2(k-h)}2,\qquad 1\le h<k,\quad k\equiv0,1\pmod3,
 $$
 the [reviewed two-run criterion](../geometry/two-run-excess-review.md#equality-criterion) gives $d_0=d_{-1}=d_1=4\cdot3^k$.
 
-**C15.4 · Research proof.** The [reviewed derivative argument](review/cartier.md) gives $c_0<c_1$ on this domain. Outside it, `1122` reverses the inequality and `112112` ties. At fixed eligible $k$, the pair $(c_0,c_1)$ separates placements through $k=10$. General joint recovery remains open (C15.6).
+**C15.4 · Research proof.** The [reviewed derivative argument](review/cartier.md) gives $c_0<c_1$ on this domain. Outside it, `1122` reverses the inequality and `112112` ties. At fixed eligible $k$, the pair $(c_0,c_1)$ separates placements through $k=10$. The [15.5 recovery argument](elliptic/recovery.md) now answers C15.6 at research level.
 
 ## 15.4 One known erasure
 
@@ -139,3 +139,17 @@ the separate optimization of exactly n unprotected readings.
 | 15.10 Generalization and certification | Extend only statements with explicit prime hypotheses. Record formal results as each lands. |
 
 [Eto §9](https://arxiv.org/html/2612.39031v1#S9) motivates comparing several measurements of a common object. No tensor inequality is assumed here. The [two-label Witt jet problem](https://hexagonmath.org/2612.03181v1) concerns a different decoding model. Check allowed inputs, observations and cost before making priority claims.
+
+## 15.5 Elliptic geometry
+
+For every fixed $k\ge2$ the order at $T_1$ alone determines $h$ for
+$1\le h<k$. The [derivative proof](derivative/README.md) and
+[separation proof](elliptic/recovery.md) give this research result.
+[Lean](cartierlean/README.md) verifies the coefficient implications.
+[Two engines](elliptic/review.md) agree on all 44 eligible observations
+through $k=12$.
+
+The [dedicated roadmap](elliptic/ROADMAP.md) follows the stronger
+[one-point conjecture](one-point/README.md) from 15.3. It separates
+the derivative residue test, the coefficient calculation on marked
+cubics and the injectivity question.
