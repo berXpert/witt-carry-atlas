@@ -278,6 +278,11 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.KJ5.1 · 🟢 [Minimum E prefix](chapter18/knowledge-jet/kj5/README.md) has uniform Pareto pairs (6,120) and (4,123) with the separately acquired quotient. Uses finite checks on the KJ4 domain.
+- C18.KJ5.2 · 🔵 [Fixed offsets](chapter18/knowledge-jet/kj5/decoder/README.md) need 11 and 13 coordinates respectively after the specified tangent normalization.
+- C18.KJ5.3 · 🟣 [Nine direct matches](chapter18/knowledge-jet/kj5/review/README.md) give different child depths, including three full-quotient controls.
+- C18.KJ5.4 · ✅ [TangentStep](chapter18/formal-kj5/README.md) proves the next-coefficient rule, E-only extension and conditional classification. The five upper and lower facts are external.
+
 - C18.KJ4.1 · 🟢 [Tangent frontier](chapter18/knowledge-jet/kj4/README.md) has exactly four minima within the 324-term windows, including (311,311,299). Uses finite checks on the Cycle 39 population.
 - C18.KJ4.2 · 🔵 [E,A alone](chapter18/knowledge-jet/kj4/population/README.md) suffice at 311 on all 245760 parents. A [normalized H,E lookup](chapter18/knowledge-jet/kj4/hybrid/README.md) handles the missing k=191 test when A stops at 299.
 - C18.KJ4.3 · 🟣 [Direct integer ghosts](chapter18/knowledge-jet/kj4/review/README.md) certify all six maximal failures by tangent substitutions and unequal child depths.
