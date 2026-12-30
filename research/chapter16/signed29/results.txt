@@ -1,0 +1,12 @@
+13 baseline 14 union 90 of 90
+type (2, 2, 2) size 90 gain 90
+signed layers, minus count size gain [(0, 21, 21), (1, 36, 36), (2, 27, 27), (3, 6, 6)]
+ordinary det 1 omit 536 537 538 539
+signed det 1 omit 536 537 538 539
+14 baseline 1 union 12 of 50
+type (3, 2, 2) size 30 gain 12
+signed layers, minus count size gain [(0, 11, 11), (1, 14, 12), (2, 5, 5)]
+type (2, 3, 2) size 10 gain 10
+signed layers, minus count size gain [(0, 5, 5), (1, 4, 4), (2, 1, 1)]
+type (2, 2, 3) size 10 gain 10
+signed layers, minus count size gain [(0, 5, 5), (1, 4, 4), (2, 1, 1)]

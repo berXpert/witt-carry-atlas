@@ -1,0 +1,10 @@
+cut 1 pairs [(0, 2)] rows 2 last position 7
+permutations, surviving, signed multiplier 2 1 1
+D 3456 sufficient length 6920
+cut 2 pairs [(0, 2)] rows 8 last position 60
+permutations, surviving, signed multiplier 40320 1 1
+cut 2 pairs [(0, 2), (0, 2), (0, 2)] rows 6 last position 66
+permutations, surviving, signed multiplier 720 1 1
+cut 3 pairs [(0, 1), (0, 2), (1, 2), (0, 1), (0, 2), (1, 2)] rows 22 last position 619
+fixed drop 4 heights [2, 4] permutations, surviving, signed 2 1 1
+fixed drop 8 heights [2, 8, 10] permutations, surviving, signed 6 2 0
