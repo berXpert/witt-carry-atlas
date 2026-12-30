@@ -17,7 +17,7 @@ def missing():
 
 def check(data, log, xs):
     fields = log.read_text().split()
-    spans = [str(729*x+offset) for x in xs for offset in (0,486)]
+    spans = [str(729*x+offset) for x in sorted(xs) for offset in (0,486)]
     assert fields[:-18] == ['13']+spans and fields[-2] == 'checks'
     total = sum(map(int,fields[-18:-2:2]))
     assert total == int(fields[-1])
@@ -33,11 +33,19 @@ def run(xs):
     log = data.with_suffix('.log')
     if not data.exists():
         args = [str(scanner),'13','3']
-        args += [str(729*x+offset) for x in xs for offset in (0,486)]
+        args += [str(729*x+offset) for x in sorted(xs) for offset in (0,486)]
         start = time.time()
         tmp = data.with_suffix('.tmp')
         with tmp.open('wb') as out, log.open('wb') as err:
             subprocess.run(args,stdout=out,stderr=err,check=True)
+        # The last prefix ending in zero can share a block with the
+        # first one ending in one. Scan intervals in increasing order,
+        # then put the results back in the requested prefix order.
+        if xs!=sorted(xs):
+            rows=tmp.read_bytes().splitlines(keepends=True)
+            assert len(rows)==162*len(xs)
+            pieces=dict(zip(sorted(xs), [rows[i:i+162] for i in range(0,len(rows),162)]))
+            tmp.write_bytes(b''.join(b''.join(pieces[x]) for x in xs))
         total,error = check(tmp,log,xs)
         tmp.replace(data)
         print(time.ctime(),xs,'seconds',round(time.time()-start),
