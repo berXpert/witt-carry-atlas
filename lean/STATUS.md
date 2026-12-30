@@ -1,5 +1,13 @@
 # Verification status
 
+[Chapter 16 cycle 27](../research/chapter16/cutoffslean/README.md)
+proves both numeric cutoffs for every safe tie and every unit-ending
+tie satisfying a weaker local condition. A high stem ending in two
+units must pass the ordinary or short delay test under safety.
+The short case also requires coefficient agreement below five times
+the depth. The [27 axiom reports](Audit16Cutoffs.lean) cover these
+results. The universal converse remains open.
+
 [Chapter 16 cycle 26](../research/chapter16/windowslean/README.md)
 derives descent and signed exchange on actual Witt words from two
 numeric cutoffs. With both initial orders below eight times the

@@ -1,0 +1,29 @@
+import WittCarryAtlas.High16.ShortDefect
+open WittCarryAtlas.High16
+#print axioms clear_prefix
+#print axioms clear_of_safe
+#print axioms Mode.bounds
+#print axioms Mode.unit_step
+#print axioms Mode.zero_step
+#print axioms scales
+#print axioms clear_cutoffs
+#print axioms safe_cutoffs
+#print axioms tie_of_clear
+#print axioms tie_of_safe
+#print axioms short_pair
+#print axioms high_window
+#print axioms high_delay
+#print axioms before_tie
+#print axioms two_before
+#print axioms ordinary_bound
+#print axioms ordinary_window
+#print axioms ordinary_safe_window
+#print axioms short_window
+#print axioms ordinary_high
+#print axioms high_match
+#print axioms row_two
+#print axioms ordinary_defect
+#print axioms short_defect
+#print axioms short_match
+#print axioms short_high
+#print axioms mirror_of_delay
