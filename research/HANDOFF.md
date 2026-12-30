@@ -1008,6 +1008,27 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+**C16.55 · Two coefficient spaces** from `2a3fb9d85b97a0305ad905b4466570ab861bfaf9`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#two-coefficient-spaces) · [Claims C16.177–183](CONJECTURES.md#chapter-16).
+
+- `codex/vela-slots` · [freeze](chapter16/slots33/FREEZE.md) `8769ee9e7b863b800a2ee55d8ba230bf066656dd`, [transfer](chapter16/slots33/propagate.md) `52b98548c1ac6fd7d43d4f755d713416d34c6985`, [twelve](chapter16/slots33/scan.md) `ac2bc24a44de60914b3b17621c3a3b186a4ec970`, [thirteen and joint minors](chapter16/slots33/README.md) `51bc0489252bbd7bfbe1f6dbf76a4098db7886f2`
+- `codex/astra-slots` · [four fixed-cut odd witnesses](chapter16/odd33/README.md) `f846f88dc32c73b6cb2cf58b247534ddbafa464f`
+- `codex/astra-slots-review` · [last-trit overlap, countermodel and independent audit](chapter16/slotsreview/README.md) `8115071ed8441d9384bd108e2867753d77dfa38e`
+- `codex/lean-slots` · [conditional slot identities and defect transfer](chapter16/slotslean/README.md) `cc2647cd1fac42519bb1dd15ed2575c5a3c53a72`
+
+The frozen stacks have ranks 242 and 728 at twelve and thirteen.
+At thirteen, 242 common nonconstant dimensions are removed by the
+constant comparison. The last intercept alone has determinant one.
+These are finite results on tables with randomized product checks.
+The uniform four-witness proof is at cut two. Lean handles the
+abstract transfer between cuts of the same table.
+
+At fourteen retain the [two specified parent sets](chapter16/slots33/README.md#joint-minors)
+with endings 21 and 22. Try to prove a lower bound on stack rank
+minus the height of one selected block using the earlier ghost equations.
+Independent minors for each block alone will not suffice. Keep the
+fixed-cut arithmetic and moving-cut claims separate.
+
 **C16.55 · Opposite prefixes** from `7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd`.
 [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#opposite-prefixes) · [Claims C16.171–176](CONJECTURES.md#chapter-16).
 
@@ -1016,8 +1037,9 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 - `codex/astra-opposite-review` · [adaptive bounds and independent rank audit](chapter16/oppositereview/README.md) `a11ae55cafbc8b368a2fe6e8ee068472b023e7aa`
 - `codex/lean-opposite` · [conditional stack bounds](chapter16/oppositelean/README.md) `4ac3435314ba3e08b3d9049fd8da920082be12a4`
 
-Keep the map fixed at twelve and thirteen. Track the intersection
-of the two projected coefficient row spaces and try to propagate
+The completed follow-up kept the map fixed at twelve and thirteen.
+Its two questions were to track the intersection
+of the two projected coefficient row spaces and to propagate
 odd witnesses on different suffix columns. The stack passes through
 eleven under randomized product checks. One column survives uniformly
 from ten, but the necessary exponential rate for C16.55 is open.

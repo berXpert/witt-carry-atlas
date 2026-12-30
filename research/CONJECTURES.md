@@ -680,6 +680,14 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.177 · 🔵 [Two coefficient spaces](chapter16/slots33/README.md). At twelve and thirteen the frozen stacks have ranks 242 and 728 with trivial intersections. Both gains are 121 and 364 respectively. The last intercept alone has rank 243 and 729. Exact elimination on tables with randomized product checks.
+- C16.178 · 🔵 [Joint minors](chapter16/slots33/README.md#joint-minors). Six coordinate seeds give invertible stacks at every length 7–13. Two give determinant two throughout. No coordinate seed works for both individual square-ending minors through twelve. Fourteen single mixed-row repairs work through thirteen.
+- C16.179 · 🟢 [Last-trit comparison](chapter16/slotsreview/README.md). The constant-part obstruction measures the loss of common nonconstant rows. Keeping leading pivots and the last insertion while dropping earlier ghost equations permits [arbitrary projected slots](chapter16/slotsreview/recurrence.md).
+- C16.180 · 🟢 [Independent odd witnesses](chapter16/odd33/README.md). The last reading at fixed cut two has projected rank at least two from 20, three from 36 and four from 69. Fixed cut three gives two from 48. Written Witt argument with exact seed arithmetic.
+- C16.181 · 🟢 [Earlier cuts](chapter16/slots33/propagate.md). Each earlier missing odd dimension in a kernel gain costs at least $(3^l+1)/2$ missing dimensions l cuts later on the same ternary tables.
+- C16.182 · 🟢 [Nearby odd criterion](chapter16/slots33/propagate.md#how-much-can-parity-hide). The ternary one-half limit is equivalent to one late reading of opposite-prefix rank $3^{j-o(n)}$ at some cut $j-o(n)$ at every sufficiently large n.
+- C16.183 · ✅ [Slots16](chapter16/slotslean/README.md). Lean proves conditional kernel gain identities, equivalences with odd test families and the stack defect multiplier on recutting one pair of tables. Uniform Witt growth remains open.
+
 - C16.171 · 🔵 [Frozen opposite prefixes](chapter16/opposite32/README.md). At ten and eleven the projected stacks have ranks 80 and 242, giving kernel gains 40 and 121. [Independent minors](chapter16/oppositereview/holdout.txt) have determinant one. Generation uses randomized product checks.
 - C16.172 · 🟢 [Two coefficients](chapter16/oppositerecurrence/README.md#from-two-sums-to-two-slots). With $q=3^n$, $U=Z_{q+2}$ and $V=Z_{2q+1}$ the signed sums are $1-V$ and $U+V-1$ at the last intercept.
 - C16.173 · 🟢 [Odd witness](chapter16/oppositerecurrence/README.md#a-uniform-witness-in-the-sum). The coefficient of $X_2 X_3^2\cdots X_{n-1}^2$ in the last reading is $(-1)^n$ from ten onward. This gives projected rank at least one by a written recurrence with finite seeds.

@@ -1575,6 +1575,40 @@ bash research/chapter17/run.sh "$T"
 
 ## Chapter 16
 
+### Two coefficient spaces
+
+[The C16.55 continuation](research/chapter16/slots33/README.md)
+uses Python 3.9 or later with assertions enabled. From the root
+check the saved tables, witnesses, last insertion and length-69 seed.
+
+~~~bash
+set -eo pipefail
+D=research/chapter16
+S=$D/slots33
+T=$(mktemp -d)
+python3 -B "$S/extract.py" "$T" | diff -u "$S/extract.txt" -
+python3 -B "$D/slotsreview/audit.py" "$T/12.txt" "$T/13.txt" | diff -u "$S/audit.txt" -
+for name in panel lift nested mixed joint minors; do
+  python3 -B "$S/$name.py" | diff -u "$S/$name.txt" -
+done
+D=research/chapter16/slotsreview
+python3 -B "$D/test_audit.py"
+python3 -B "$D/last.py" | diff -u "$D/last.txt" -
+python3 -B "$D/audit.py" --prior | diff -u "$D/prior.txt" -
+D=research/chapter16/odd33
+for name in odd samples; do
+  python3 -B "$D/$name.py" | diff -u "$D/$name.txt" -
+done
+~~~
+
+Full regeneration with randomized product checks and independent
+GMP samples takes about an hour on the original machine. Run
+`bash research/chapter16/slots33/replay.sh` with macOS Accelerate,
+Clang and Homebrew GMP. See the [arithmetic assumptions](research/chapter16/slots33/scan.md).
+For the [formal results](research/chapter16/slotslean/README.md)
+use `lake build WittCarryAtlas.Slots16` and
+`lake env lean Audit16Slots.lean` from lean/.
+
 ### Opposite prefixes
 
 [Rank that survives cancellation](research/chapter16/opposite32/README.md)
