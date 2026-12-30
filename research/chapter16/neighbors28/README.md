@@ -171,6 +171,52 @@ Thus each wire pays at most twice its cost. Each vertex contributes
 two, proving the result. Marking uses the whole network and so lies
 outside the [fixed-charge obstruction](../polygon27/README.md).
 
+## Equality determines the wires
+
+There is a further consequence for every $K\ge16$. Up to contracting
+coincident sites, ignoring dimension-one wires and subdividing
+straight segments, **every minimum network is the six-spoke star**.
+This statement concerns the geometry and dimensions. Local maps need
+not be unique.
+
+It suffices to consider $K=16$ by projection. For cost six every
+axial cut inequality used in the proof must be tight almost everywhere,
+since the integrated slacks are nonnegative. In both price tables
+a tight crossing product has rational $\log_3 P$. For an integer
+product, unique factorization then gives a power of three. Each
+positive-length wire crosses a positive measure of offsets on at
+least one axis, so its own dimension is a power of three. Count a
+wire of dimension $3^s$ with multiplicity $s$.
+
+Now take **all** line directions. A side away from the center contains
+at most three consecutive digits. Its nonempty rank is strictly greater
+than $3^{k-1}$. Hence at least $k$ wires cross, which is exactly the
+star count. Integrating over offsets and then over a half-circle
+multiplies the total length by two in both networks. Equality of costs
+forces equality of crossing counts almost everywhere.
+
+For completeness, choose a generic normal $n$ with distinct
+projections of all distinct sites, and with equality at almost every
+offset. The two crossing counts are step functions. At each site the
+jump on sweeping the offset upward is
+$\sum_d \operatorname{sgn}(n\cdot d)$ over all outgoing displacement
+vectors $d$, with multiplicity. Compare it to the star, including
+all sites of either drawing. Take normals immediately to either side
+of the perpendicular to a fixed incident line. Only the two directions
+on that line change sign. Thus at the site the two opposite ray counts
+have the same difference as in the star.
+
+On any one line, that difference is the jump in segment multiplicity
+along the line. Both drawings have multiplicity zero sufficiently far
+out. Their segment multiplicities therefore agree everywhere between
+endpoints. This gives exactly one ternary wire along each radius,
+with no other nontrivial segments. If a diameter bypassed the output
+site with a single uninterrupted connection, its two antipodal
+digits would form an isolated component, forcing rank one on that
+pair. The checker gives rank nine for each antipodal pair. Every
+radius must therefore terminate at the center.
+
+
 ## Replay
 
 Use Python 3 with assertions enabled from the root.

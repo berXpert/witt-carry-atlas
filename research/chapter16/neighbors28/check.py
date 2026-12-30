@@ -72,6 +72,13 @@ if __name__ == "__main__":
         got = [rank(data,2,16,j,k) for j in range(6)]
         assert got==expected
         print("cyclic",k,*got)
+    antipodal = []
+    for i in range(3):
+        order = [i,i+3]+[j for j in range(6) if j%3!=i]
+        permuted = {"".join(w[j] for j in order):row for w,row in data.items()}
+        antipodal.append(rank(permuted,2,16,0,2))
+    assert antipodal == [9]*3
+    print("antipodal",*antipodal)
     previous = [rank(data,2,15,j,3) for j in range(6)]
     assert previous == [27,27,27,27,22,23]
     print("previous",*previous)
