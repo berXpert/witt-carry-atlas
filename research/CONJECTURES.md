@@ -650,6 +650,16 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.125 · 🟢 [Early cuts](chapter16/suffix27/scalar.md). One late probe has full prefix rank at $j=\lfloor\frac12\log_3\log_3 n\rfloor$ for sufficiently large $n$. With all probes $n\ge6\cdot3^j-3j-5$ suffices. The unit-line lower bound gains $0.58118\ldots n-O(\log^2 n)$ bits over $\log_2(n(n+1)!/2)$.
+- C16.126 · 🟢 [Balanced exponents](chapter16/suffix27/README.md). C16.55 is equivalent to rank $3^{j-o(n)}$ modulo the specified baseline for balanced permutations after fixing $o(n)$ positions of a single late suffix.
+- C16.127 · 🔵 [Central tests](chapter16/suffix27/central.txt). At lengths 5–10, 70 of 71 last-probe types reach maximal quotient rank. The exception is type (1,0,2) at six.
+- C16.128 · ✅ [Cutoffs](../lean/WittCarryAtlas/High16/Cutoffs.lean). Every safe tie satisfies $2W_0\ge9m$, $W_1\ge9m$, $2W_2\ge27m$. A unit-ending tie needs only the [local exclusion](chapter16/cutoffslean/README.md).
+- C16.129 · ✅ [High stems](../lean/WittCarryAtlas/High16/ShortDefect.lean). Safe two-unit high ties require $2k=5m$ and a 27th-power match below $5m$ in the short case, or [$k\ge3m$](../lean/WittCarryAtlas/High16/TwoUnits.lean) otherwise. Necessity only.
+- C16.130 · 🔵 [Generated stems](chapter16/fifteen/README.md). At length fifteen, direct orders on 504 selected pairs confirm 410 raw gaps, 326 normalized and 94 controls. The two flags have equal ranks at all fourteen cuts but share different sides of the flattening before and after cut nine. Coverage uses transfer.
+- C16.131 · 🟢 [Short-window exclusion](chapter16/fifteen/short.md). Written reduction and finite tests exclude high stems among all 661,036 short-window ties at length fifteen. Ordinary and zero-boundary cases stay separate.
+- C16.132 · 🔵 [Seven readings](chapter16/erasure27/README.md). At five ternary digits, protecting the flag or identity requires at least five low and at least five unbalanced readings in any seven-set. Both minima remain 7–8.
+- C16.133 · 🟢 [Nine projections](chapter16/polygon27/README.md). The regular hexagon at [2,17] costs more than 5.99881 and at most six. No finite family of offset-independent additive prime charges using only cut rank constraints certifies six.
+
 - C16.118 · 🟢 [Central rank growth](chapter16/growth26/README.md). The ternary numeric rank at $j=\lfloor(n-1)/2\rfloor$ is at least $11j/9-O(1)$. Five independent extra columns checked at $(35,17)$. The exponential rate of C16.55 remains open.
 - C16.119 · ✅ [Actual word exchange](chapter16/windowslean/README.md). A tie at positive depth $m$ with $W_0>4m$ and $W_1\ge8m$ satisfies the descent sign rule and signed exchange. Both cutoffs propagate. With both starting orders below $8m$, the exact depth law holds along every finite path and a balanced start gives mirror pairing.
 - C16.120 · 🔵 [Length thirteen](chapter16/census13/README.md). At length thirteen all three forecasts held, with 55,194 high stems per side and 12,532 unequal last-sign pairs. This uses written root reductions, transfer identities and exact ghost calculations. The unrestricted converse stays open.

@@ -302,20 +302,20 @@ with the persistence of the 210 branch.
 
 ## Chapter 16
 
-[Cycle 26](chapter16/README.md#roadmap) improves the ternary central
-rank bound to $11j/9-O(1)$ at the middle cut. To approach C16.55,
-seek many independent suffix columns within one late reading and
-bound their rank after removing the [known directions](chapter16/growth26/README.md).
+[Cycle 27](chapter16/README.md#roadmap) reduces the one-half limit
+to the rank of [balanced suffix permutations](chapter16/suffix27/README.md)
+in one late reading. Next measure their dependencies at eleven and
+twelve digits. The new full-rank theorem applies to growing early cuts.
 
-The [Lean depth law](chapter16/windowslean/README.md) gives the forward
-step under two numeric cutoffs and strict order bounds. The
-[thirteen-digit census](chapter16/census13/README.md) separates depth
-changes from normalized discrepancies. The next proof target is to
-exclude a [short-window match](chapter16/highroot/README.md) through
-the threshold. On descendants of length-thirteen ties, test the prediction
-of 410 raw and 326 normalized gap pairs at fifteen, including eight
-from four roots that passed child reversal. Separately test seven [flag readings](chapter16/erasure26/README.md)
-and the regular hexagon at [2,17] after the [joint width result](chapter16/polygon26/README.md).
+[Lean](chapter16/cutoffslean/README.md) verifies the cutoffs for safe
+ties and necessary orders in both two-unit windows. At fifteen the
+[generated forecast](chapter16/fifteen/README.md) passed with 410 raw
+and 326 normalized gap pairs. Seek an all-length bound for the
+[short-window mismatch](chapter16/fifteen/short.md). Separate the
+ordinary and zero-boundary cases. For [seven readings](chapter16/erasure27/README.md)
+restrict both high and balanced counts to at most two. For the
+[hexagon](chapter16/polygon27/README.md) use compatibility of
+neighboring cuts to close the remaining gap below 0.00119.
 
 ### Previous cycle plans
 

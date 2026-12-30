@@ -1002,6 +1002,24 @@ open. The fourteen-digit result applies only to 4,096 words. No Lean edits.
 
 ## Chapter 16
 
+Cycle twenty-seven base `456295d1c7ca135166308ba400f5cccdb7696c4f`.
+[Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-seven) · [Claims C16.125–133](CONJECTURES.md#chapter-16).
+
+- `codex/astra-16-suffix` · `d6586155aa7561697f5281ccb68f9cedc297bf3e`
+- `codex/lean-16-cutoffs` · `9d2d5d5ba210788d979d789ea0f840e582b46a95`
+- `codex/vela-16-fifteen` · `6d7f81f6fcbbadce13fa112f8c531e956967a2b4`
+- `codex/vela-16-cycle27` · geometry `b85436f9`, Euclidean notation `4c6da65`, erasures `e42645897467444b53b7d52facaa94faef03678d`
+
+Start with the [balanced exponent criterion](chapter16/suffix27/README.md)
+for C16.55. The determinant proof reaches early cuts, with an explicit
+obstruction at the center. Astra Researcher also reviewed the two
+erasure searches and projection argument, identifying the constant
+high degrees and the tilt conversion. For the converse, keep the
+[Lean necessities](chapter16/cutoffslean/README.md) separate from the
+[finite exclusion](chapter16/fifteen/short.md). The selected length-fifteen
+endpoints confirm the generated prediction. They do not constitute a
+full census of new roots.
+
 Cycle twenty-six base `5c395c7fa5eb2e6d4000f3a057d95163600ea982`,
 after integrating the [Chapters 15–17 review](audits/chapters15-17/README.md)
 from `371eefbd`. [Roadmap](chapter16/README.md#roadmap) · [Replay](../CHECKS.md#cycle-twenty-six).
