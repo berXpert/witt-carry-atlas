@@ -375,6 +375,10 @@ The exact wire argument leaves arithmetic approximation open.
 
 ## Chapter 15
 
+**[15.5 · Elliptic geometry](chapter15/elliptic/ROADMAP.md)** continues
+15.3 with one-point recovery, the derivative law and the complete
+$k=12$ test. The erasure questions in 15.4 remain a separate direction.
+
 [Chapter overview](chapter15/README.md) · [Claim register](CONJECTURES.md#chapter-15) · [Cycle three checks](../CHECKS.md#chapter-15-cycle-three)
 
 | Cycle one | Result | Next question |

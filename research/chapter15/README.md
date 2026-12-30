@@ -139,3 +139,10 @@ the separate optimization of exactly n unprotected readings.
 | 15.10 Generalization and certification | Extend only statements with explicit prime hypotheses. Record formal results as each lands. |
 
 [Eto §9](https://arxiv.org/html/2612.39031v1#S9) motivates comparing several measurements of a common object. No tensor inequality is assumed here. The [two-label Witt jet problem](https://hexagonmath.org/2612.03181v1) concerns a different decoding model. Check allowed inputs, observations and cost before making priority claims.
+
+## 15.5 Elliptic geometry
+
+The [dedicated roadmap](elliptic/ROADMAP.md) follows the stronger
+[one-point conjecture](one-point/README.md) from 15.3. It separates
+the derivative residue test, the coefficient calculation on marked
+cubics and the injectivity question.
