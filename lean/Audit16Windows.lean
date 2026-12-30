@@ -1,4 +1,4 @@
-import WittCarryAtlas.High16.WordExchange
+import WittCarryAtlas.High16.WordTree
 open WittCarryAtlas.High16
 #print axioms series_mul
 #print axioms short_repeat
@@ -15,3 +15,9 @@ open WittCarryAtlas.High16
 #print axioms Tie.second_repeat
 #print axioms Tie.descent
 #print axioms Tie.descending_depth
+#print axioms Tie.seventh
+#print axioms Tie.companion_bound
+#print axioms Tie.companion_depth
+#print axioms Tie.branch
+#print axioms Tie.follow
+#print axioms Tie.mirror

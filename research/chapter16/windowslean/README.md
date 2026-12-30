@@ -35,8 +35,8 @@ $\beta=[t^{2m}]B(w)$ for the delayed sign.
   beginning at degree $16m$.
 
 These are forward implications. The hypotheses do not classify every
-reachable tie, rule out additional high stems or establish the full
-[companion depth recursion](../balance/proof.md).
+reachable tie or rule out additional high stems. The exact depth
+recursion below requires strict starting bounds.
 
 ## Proof route
 
@@ -70,10 +70,43 @@ This lower bound on the error covers both choices of $b$. Requiring
 the order of $A(w0bb)$ to be exactly $6m$ would lose the descending
 case. The signed comparison at $v$ then gives the head of $G$.
 
+## Exact depth transfer and pairing
+
+The [companion proof](../../../lean/WittCarryAtlas/High16/CompanionDepth.lean)
+continues the argument from `e0493e24`. Write $N=A(v)$, $H=B(v)$,
+$Z=N+H$ and $J=B(v0)$. Since $H-bN^2$ starts at degree at least
+$6m$ and $C(v)-N^3$ at least $10m$, the zero formula gives
+$J=N^3-bN^4$ modulo $t^{10m}$. Also $Z^3=N^3$ modulo $t^{12m}$.
+The square difference and the two branch errors then give
+
+$$
+G-D\equiv b(J^2-Z^6)\equiv N^7\pmod{t^{16m}}.
+$$
+
+The unit update gives $B(vb)=N^3$ modulo $t^{8m}$. Multiplying by
+$N^4$ accounts for the seventh power, so `Tie.companion_bound` yields
+$G=N^4 A(w0bb0)$ modulo $t^{16m}$. The exact shift in
+`Tie.companion_depth` is $8m$ when $d(w0bb0)<8m$.
+
+Let $f=d(w0(-\beta)(-\beta))$ and $g=d(w0\beta\beta0)$.
+With $f,g<8m$, [the word tree](../../../lean/WittCarryAtlas/High16/WordTree.lean)
+realizes the [abstract recursion](../balance/proof.md) on Witt words.
+
+| Choice at the current tie | Next depth | Next pair |
+|---|---:|---|
+| Fast, $b=-\beta$ | $2m$ | $(8m+f,14m)$ |
+| Delayed, $b=\beta$ | $2m$ | $(14m,8m+g)$ |
+
+`Tie.follow` proves this for an arbitrary finite list of choices.
+The bounds propagate, so only the starting pair requires testing.
+When $f=g$, `Tie.mirror` proves that complementing every choice
+exchanges the two final orders. This does not assert equality of the
+high orders under a change of the last sign alone.
+
 ## Verification
 
-With Lean 4.30.0 and the pinned Mathlib, all five new modules compiled.
-All 15 declarations in [the audit](../../../lean/Audit16Windows.lean)
+With Lean 4.30.0 and the pinned Mathlib, all seven new modules compiled.
+All 21 declarations in [the audit](../../../lean/Audit16Windows.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`.
 This check used direct Lean compilation in dependency order with a
 temporary object directory and the pinned compiled dependencies.
@@ -81,6 +114,6 @@ The equivalent Lake replay from the repository root is
 
 ```sh
 cd lean
-lake build WittCarryAtlas.High16.WordExchange
+lake build WittCarryAtlas.High16.WordTree
 lake env lean Audit16Windows.lean
 ```
