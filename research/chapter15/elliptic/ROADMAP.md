@@ -45,6 +45,11 @@ Chapter 15 equations. The pilot is preserved as a pre-census record.
 
 ## Resume here · Cycle two
 
+Cycle two starts at fetched `d8274db691c6d17c6173d467377c583c0135b37d`.
+[Forecast and bounds](../census13/audit.md) frozen at `c13d2bcb` before
+the first level-thirteen computation. The [precision correction](review.md)
+extends (7) without changing the recurrence or forecasts.
+
 1. **Astra Researcher.** Prove or refute the [second exponent pattern](../census12/README.md#two-residue-classes).
    With $p_r$ the first occupied exponent of residue $r$, the measured
    $p_2-p_1$ is 4, 10 or 16. Track the sign ratio as well. The $h=1$
