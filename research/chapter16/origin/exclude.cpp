@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <cassert>
 using U=uint64_t;
-constexpr int K=716,N=212;
+constexpr int K=716,N=(13502+63)/64;
 U hit[717][N],col[13502][12];
 int y[243],A[243][729];
 int main(){
@@ -27,13 +27,14 @@ int main(){
  for(int a=1;a<=K-3;a++)for(int b=a+1;b<=K-2;b++){
    U rem[N];
    for(int j=0;j<N;j++)rem[j]=~(hit[a][j]|hit[b][j]);
-   rem[N-1]&=(1ULL<<(n%64))-1;
+   if(n%64) rem[N-1]&=(1ULL<<(n%64))-1;
    for(int c=b+1;c<K;c++){
      int start=(c+1)/64;
      U ok[12];
      for(int t=start;t<12;t++)ok[t]=~0ULL;
      ok[start]<<=(c+1)%64;ok[11]&=(1ULL<<(K%64+1))-1;
      for(int j=0;j<N;j++)for(U v=rem[j]&~hit[c][j];v;v&=v-1){
+       assert(j*64+__builtin_ctzll(v)<n);
        U *row=col[j*64+__builtin_ctzll(v)],any=0;
        for(int t=start;t<12;t++)any|=ok[t]&=row[t];
        if(!any)goto done;
