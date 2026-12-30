@@ -983,7 +983,7 @@ ternary elimination.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)
-checks. Lean verifies C15.1–2, C15.15, C15.22, C15.27 and C15.30 within the stated hypotheses. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
+checks. Lean verifies C15.1–2, C15.15, C15.22, C15.27, C15.30 and C15.33 within the stated hypotheses. See the [elliptic geometry roadmap](chapter15/elliptic/ROADMAP.md) for the research proofs and census.
 
 | ID | Statement | Status and evidence |
 |---|---|---|
@@ -1017,6 +1017,9 @@ checks. Lean verifies C15.1–2, C15.15, C15.22, C15.27 and C15.30 within the st
 | C15.28 | At fixed level the two digits always have distinct ratios at every placement. The unique deepest pair changes the digit at $h=k-1$. | 🟢 [Joint proof and exact cutoff](chapter15/terminal4/README.md) · 🔵 [Levels 2–9](chapter15/ratio3/README.md#sharp-finite-depths-at-fixed-level) and [10–11](chapter15/joint4/README.md) |
 | C15.29 | At the same placement $H_+-H_-$ starts with $\eta z^{(m+2)/6}$ from the signed recurrence. The offset and trit coincide for $v=j+2,j+3$ at $j=3,6,\ldots$. | 🟢 [First two pairs](chapter15/sign4/README.md), [third](chapter15/terminal4/third.md) and [tail](chapter15/terminal4/tail.md) · 🔵 [Two new level-twelve tests](chapter15/terminal4/holdout.txt) |
 | C15.30 | For aligned labeled pairs with unit right sections, common-unit equivalence through $N$ trits is equivalent to equal quotient prefixes. Under the even-series and Euler hypotheses a first difference at $z^n$ requires exactly $2n+1$ aligned trits in $s$. | ✅ [Lean hypotheses and criterion](chapter15/unitslean/README.md) · [52 audited theorems](chapter15/unitslean/audit.txt) |
+| C15.31 | At fixed placement, every two unequal widths separate for all terminal digits. With the earlier width fixed at $v$ the signed contact is constant for all later stops of width at least $v+3$. | 🟢 [Short widths](chapter15/width5/README.md) and [tail](chapter15/unknown5/tail.md) · 🔵 [660 comparisons](chapter15/scan5/README.md) and [four at twelve](chapter15/unknown5/holdout.txt) |
+| C15.32 | Two labeled readings recover $k,h,b$ without a level cap. Each word has an exact finite stopping length. A known cap $K$ gives the fixed-$K$ uniform length. Without it the worst case through $K$ must exclude a competitor at $K+1$. | 🟢 [Proof and bounds](chapter15/unknown5/README.md) · 🔵 [56 decoder inputs](chapter15/unknown5/recover.txt) |
+| C15.33 | Given the Euler and contact hypotheses, at fixed $K$ or over $2\le k\le K$ the only deepest pair changes digit at $k=K,h=K-1$. The sharp uniform length is $2D_K+1$. | ✅ [Lean scope](chapter15/bound5lean/README.md) · [50 audited theorems](chapter15/bound5lean/audit.txt) |
 
 ## Current claims
 

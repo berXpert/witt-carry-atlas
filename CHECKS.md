@@ -2351,6 +2351,49 @@ python3 "$D/readings/check.py"
 The last replay prints the deficit changes tabulated in
 [16.5](research/chapter16/readings/README.md).
 
+## Chapter 15 elliptic cycle five
+
+[Unknown-level theorem](research/chapter15/unknown5/README.md) ·
+[Short widths](research/chapter15/width5/README.md) ·
+[Census](research/chapter15/scan5/README.md) ·
+[Lean bounds](research/chapter15/bound5lean/README.md)
+
+From the repository root with Python 3 assertions enabled, C++17,
+GMP, pkg-config and the pinned Lean 4.30.0, run
+
+```sh
+set -eu
+d=research/chapter15
+out=$(mktemp -d)
+c++ -O3 -std=c++17 research/geometry/astra/two-run-excess/direct.cpp \
+  $(pkg-config --cflags --libs gmp) -o "$out/direct"
+python3 -B "$d/width5/check.py" > "$out/seeds.txt"
+diff -u "$d/width5/seeds.txt" "$out/seeds.txt"
+python3 -B "$d/width5/check.py" --driver "$out/direct" > "$out/full.txt"
+diff -u "$d/width5/full.txt" "$out/full.txt"
+python3 -B "$d/unknown5/check.py" > "$out/predictions.txt"
+diff -u "$d/unknown5/predictions.txt" "$out/predictions.txt"
+python3 -B "$d/unknown5/recover.py" "$out/direct" > "$out/recover.txt"
+diff -u "$d/unknown5/recover.txt" "$out/recover.txt"
+sh "$d/bound5lean/check.sh"
+```
+
+This checks 48 integer and 84 compiled short comparisons, the 660
+archived unequal-width contacts, 78,400 formula values, 56 decoder
+inputs and 50 formal results. For the longer direct runs, keep the
+variables above. Use a fresh directory for each set of raw rows.
+
+```sh
+python3 -B "$d/scan5/check.py" --driver "$out/direct" --save "$out/scan" > "$out/results.txt"
+diff -u "$d/scan5/results.txt" "$out/results.txt"
+python3 -B "$d/unknown5/check.py" --driver "$out/direct" --save "$out/trials" > "$out/holdout.txt"
+diff -u "$d/unknown5/holdout.txt" "$out/holdout.txt"
+```
+
+Replace `--driver "$out/direct" --save` by `--raw` to replay saved
+rows. The census compares all 5,995 pairs through eleven. The four
+additional comparisons each have one endpoint at twelve.
+
 ## Chapter 15 elliptic cycle four
 
 [Joint theorem](research/chapter15/terminal4/README.md) ·

@@ -52,7 +52,7 @@ after one loss for the five-digit flag or the word? Does the
    * For [five ternary digits](chapter15/minima/five.md#remaining-search), can seven readings work with [none of the five pivots](chapter16/pivots29/README.md), [at most one high degree](chapter16/erasure28/README.md) and [at most two balanced columns](chapter16/erasure27/README.md)?
    * Does a strict ternary replacement advantage persist for infinitely many whole-word lengths? The [periodic prefix classification](chapter15/minima/ternary.md) leaves this open.
 2. What is the minimum $\deg_t R$ for each $(n,i)$? [Five pairs](chapter15/review/residual.md) exhaust the original degree bound. The first unenumerated minimum is $(7,1)$. Is 28 ever attained for $n\ge5$?
-3. [Joint recovery](chapter15/terminal4/README.md) holds at fixed level. If $k$ is unknown, can two different second widths at the same $h$ have the same ratio, possibly with different terminal digits? Begin with the [consecutive-width comparison](chapter15/elliptic/ROADMAP.md#resume-here--cycle-five).
+3. [Joint recovery without level](chapter15/unknown5/README.md) uses two labeled readings. If the model labels are lost, can two words give opposite ratios? Determine the [sharp precision for the unordered pair](chapter15/elliptic/ROADMAP.md#resume-here--cycle-six).
 
 See the [cycle decision](chapter15/review/README.md#cycle-two-decision). The following Chapter 13–14 questions remain on record for later review.
 
