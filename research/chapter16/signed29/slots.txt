@@ -1,0 +1,6 @@
+terminal pair 3 1 states 8 entries
+terminal pair 4 3 states 24 entries
+terminal pair 5 9 states 72 entries
+terminal pair 6 27 states 216 entries
+trits 5 prefixes 9 slots 7 targets per prefix 2187
+trits 6 prefixes 9 slots 25 targets per prefix 1
