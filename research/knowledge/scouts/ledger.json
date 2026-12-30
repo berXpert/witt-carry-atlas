@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "scout-2026-12-30-tensor-active",
+      "status": "finding",
+      "sourceSha": "7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd",
+      "problemPath": "research/chapter16/pivots29/README.md",
+      "evidencePath": "research/chapter15/sixbit/README.md",
+      "reportPath": "research/knowledge/scouts/2026-12-30-tensor-active.md",
+      "summary": "Finite exclusion: seven readings need at least four final-digit-active coefficients, conditional on prior exclusions; seven-versus-eight remains open."
+    },
+    {
+      "id": "scout-2026-12-30-protection-context",
+      "status": "finding",
+      "sourceSha": "7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd",
+      "problemPath": "research/chapter17/scaling/README.md",
+      "evidencePath": "research/chapter18/duality/recovery/README.md",
+      "reportPath": "research/knowledge/scouts/2026-12-30-protection-context.md",
+      "summary": "No single linear summary of at most two context axes yields a one-product three-check circuit on the published 78 witnesses; dense sketches remain open.",
+      "relatedProblemPaths": [
+        "research/chapter17/protection/README.md"
+      ]
+    },
+    {
+      "id": "scout-2026-12-30-hahn-trace",
+      "status": "finding",
+      "sourceSha": "7ab35cdec7fa00dfa7c9b7f641f627d04f5f1ffd",
+      "problemPath": "research/frobenius/hahn-real-branch.md",
+      "evidencePath": "research/chapter18/duality/README.md",
+      "reportPath": "research/knowledge/scouts/2026-12-30-hahn-trace.md",
+      "summary": "Nine real Hahn continuations reduce to three Frobenius orbit tests from a shared cubic solve; a pooled trace alone is insufficient. Actual degree-123 values are pending.",
+      "relatedProblemPaths": [
+        "research/frobenius/hahn.md"
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "pathPrefix": "research/chapter18/knowledge-jet/",
+      "reason": "Recent KJ1/KJ2 handoffs to ongoing investigators; defer overlapping scout work.",
+      "until": "2027-01-03"
+    },
+    {
+      "pathPrefix": "research/chapter18/formal-kj1",
+      "reason": "Recent KJ1/KJ2 formalization handoffs; defer overlapping scout work.",
+      "until": "2027-01-03"
+    },
+    {
+      "pathPrefix": "research/chapter18/formal-kj2",
+      "reason": "Recent KJ1/KJ2 formalization handoffs; defer overlapping scout work.",
+      "until": "2027-01-03"
+    },
+    {
+      "pathPrefix": "research/chapter18/formal-kj3",
+      "reason": "Recent KJ1/KJ2 formalization handoffs; defer overlapping scout work.",
+      "until": "2027-01-03"
+    },
+    {
+      "pathPrefix": "research/chapter18/formal-kj4",
+      "reason": "Recent KJ1/KJ2 formalization handoffs; defer overlapping scout work.",
+      "until": "2027-01-03"
+    }
+  ]
+}

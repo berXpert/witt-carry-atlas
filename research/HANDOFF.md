@@ -4,11 +4,11 @@
 
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
-## Chapter 18 · KJ5 complete
+## Chapter 18 · KJ6 complete
 
-[KJ5](chapter18/knowledge-jet/kj5/README.md) settles the E prefix
-with the ordinary quotient kept separately. [Resume KJ6](chapter18/ROADMAP.md#kj5--projected-e-prefix)
-with fixed linear readings of the two normalized quotient tables.
+[KJ6](chapter18/knowledge-jet/kj6/README.md) settles the four fixed
+readings for both normalized quotients. [Resume KJ7](chapter18/ROADMAP.md#kj6--linear-readings)
+with matrices selected by the supplied key.
 
 [Handoffs for milestones 01–12 and chapters 13–14](continuations.md) · [Resume Chapter 14](chapter14/ROADMAP.md#research-handoff)
 
