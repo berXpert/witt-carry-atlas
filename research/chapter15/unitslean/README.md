@@ -36,7 +36,7 @@ odd terms.
   for the aligned original sections. The common factor cancels.
 * `reading_criterion` reduces `Rel N` to equality of the first
   $\lceil N/2\rceil$ trits of $H_a,H_b$ in $z=s^2$.
-* Given first difference $[z^j](H_a-H_b)\ne0$ and equality in
+* Given first difference $[z^j]\,(H_a-H_b)\ne0$ and equality in
   lower degrees, `sharp` gives `Rel N` exactly for $N\le 2j$.
   The first distinguishing prefix has **length $2j+1$** after
   alignment. `signed_contact` also proves that the difference

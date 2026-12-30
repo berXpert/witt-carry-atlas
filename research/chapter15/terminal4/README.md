@@ -135,8 +135,8 @@ The archived comparison checks the [36 earlier sign changes](../ratio3/full.txt)
 and the [19 new ones](../joint4/full.txt), then evaluates the formula
 on 4,950 placements through level 100. Only the first 55 are census
 comparisons. The [predictions](predictions.txt) at `6e2e7a20` were
-frozen before testing $h=1,11$ at twelve. Neither of those two
-windows covers the other ten placements. The [holdout scan](holdout.py)
+frozen before testing $h=1,11$ at twelve. The other ten placements at twelve
+were not measured for both digits. The [holdout scan](holdout.py)
 uses the cap $p_\pm+6n-2$ on each side, checks the leading positions
 and compares both cross products through quotient index $n-1$.
 Each 32-bit slot is bounded by $4n$. SHA-256 covers the ASCII trits
