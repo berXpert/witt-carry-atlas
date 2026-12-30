@@ -1,0 +1,12 @@
+prefix length 12 total 47322
+7/3 above prefixes 4572 cube 0 rank-one 4428 signs 9144 live 16
+7/3 tie prefixes 20980 rank-one 20852 signs 20980 live 5352
+5/2 above prefixes 11160 cube 2308 signs 22320 live 11160 short correction 8860 square passes 0
+5/2 tie prefixes 10610 signs 10610 live 2670 short correction 0 square passes 0
+prefix length 13 total 163558
+7/3 above prefixes 18680 cube 0 rank-one 17520 signs 37360 live 64
+7/3 tie prefixes 75240 rank-one 74128 signs 75240 live 19088
+5/2 above prefixes 34984 cube 8124 signs 69968 live 34984 short correction 26868 square passes 0
+5/2 tie prefixes 34654 signs 34654 live 9242 short correction 0 square passes 0
+formal m 3 j 7 E vanishes below 27
+formal m 2 j 5 E vanishes below 18
