@@ -4,6 +4,8 @@ Each study keeps its notes, scripts and data together so its original commands s
 
 ## Active investigations
 
+[Chapter 20](research/chapter20/README.md) compares polynomial distance, scaling futures and interaction with a partner. Its [audit](research/chapter20/audit.md) checks all 81 factors. The [gold review](research/chapter20/review.md) separates precision from memory of the preceding transition.
+
 [Chapter 19](research/chapter19/README.md) studies interpolation on arithmetic images. [RR1](research/chapter19/ROADMAP.md) separates conflicting histories from degree constraints. [RR2](research/chapter19/rr2/README.md) computes the supported dual by affine pullbacks and identifies the two cubic obstructions at nine units.
 [RR3](research/chapter19/rr3/README.md) checks all 2,048 eleven-unit words and separates cubic tests on depth functions from tests on arbitrary readings.
 [RR4](research/chapter19/rr4/README.md) checks all 8,192 thirteen-unit words and shows how degree limits change the cost of recognizing silence.

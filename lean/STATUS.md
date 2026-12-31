@@ -1,5 +1,7 @@
 # Verification status
 
+[Chapter 20 · Product memory](../research/chapter20/lean/README.md) uses an isolated Std module with Lean 4.30.0. All six public declarations were audited. The 81-state lower bounds refer to two explicit byte tables. Their identification with the Witt pass bits is external.
+
 [Chapter 16 · Two slots](../research/chapter16/slotslean/README.md)
 proves exact formulas for the C16.55 kernel gains from row intersections.
 Odd triangular families characterize the projected reading rank and,

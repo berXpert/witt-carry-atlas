@@ -1,5 +1,7 @@
 # Reproducing the calculations
 
+[Chapter 20 checks](research/chapter20/CHECKS.md) start with `bash research/chapter20/run.sh quick`. The [Lean audit](research/chapter20/lean/README.md) is separate.
+
 With Python 3.10 or later, leave assertions enabled and run from the repository root.
 
 ```sh

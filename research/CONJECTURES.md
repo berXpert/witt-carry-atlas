@@ -14,6 +14,18 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 20
+
+| Claim | Evidence and scope |
+|---|---|
+| C20.1 · Future order | 🟣 [Independent replay](chapter20/audit.md) checks all 6,561 comparisons through ten digits. 54 classes. |
+| C20.2 · Product inheritance | 🔴 [59 and 61](chapter20/notes/Witt-inheritance.md) both double on 1, yet 3599 fails. |
+| C20.3 · Factor memory | ✅ [Lean](chapter20/lean/README.md) proves the 81-state lower bound for the two signature tables. 🟣 [External checks](chapter20/audit.md) connect them to the profiles and verify optimal fixed and adaptive binary tests. |
+| C20.4 · Intermediate seed | 🟡 [F1](chapter20/ROADMAP.md) asks whether both inclusions through 22 persist. The direct 4 to 16 comparison survives twelve digits. 🟢 [Review](chapter20/review.md) proves a restricted common family. |
+| C20.5 · Product rank | 🔵 [Scalar pass ranks](chapter20/notes/Witt-product-memory.md) at width four for digit 1 are 80 ordinary and 57 modular. Other widths remain open. |
+| C20.6 · Fractal memory | 🟢 [Graph argument](chapter20/review.md) with exact finite inequalities improves both lower bounds. Its upper comparisons apply only to the earlier transition family. |
+| C20.7 · Repetition and cuts | 🟢 [Sign-block argument](chapter20/notes/Witt-tensor.md) derives the coefficient and cancellation ranks. The [message counts](chapter20/notes/Witt-inheritance.md) allow nonlinear decoding. |
+
 ## Chapter 19
 
 [RR39](chapter19/rr39/README.md) derives a conditional graph rule.
