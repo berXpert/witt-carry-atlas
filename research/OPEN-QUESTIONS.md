@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 20
+
+[Four investigations](chapter20/ROADMAP.md) ask about inclusion through 22 and its connection to 5 and 7, positive-factor rank in other widths and fields, supplementary memory given a class, and discovery of new historical distinctions for dimension bounds.
+
 ## Chapter 18
 
 * [K14](chapter18/contact-class/ROADMAP.md#next-independent-cycle-k14) · Which of the remaining 120 zero-count and 108 positive-count prefixes can realize cancellation on an actual silent continuation?

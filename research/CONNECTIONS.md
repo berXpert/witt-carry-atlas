@@ -7,6 +7,10 @@ revisit the original order questions with different targets. A reading can ident
 cancellation even when it cannot identify the word. A reading that agrees within every
 difficult pair can still reduce the cost of a repair.
 
+## Futures and products
+
+[Chapter 20](chapter20/README.md) takes the Chapter 15 response to local orders, compares the resulting futures, and tests what multiplication reveals. The pass tensor cuts between factors. The sign-block tensor cuts between a prefix and suffix. Comparing their linear ranks with message sizes extends the distinctions in Chapters 16 and 17. The [protection argument](chapter20/notes/Witt-inheritance.md) applies to encoded messages after the cut.
+
 ## Orders, geometry and transport
 
 | From | To | What passes between them | Limit of the connection |

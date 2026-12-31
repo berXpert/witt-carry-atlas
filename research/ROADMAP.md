@@ -4,6 +4,10 @@
 
 [Early research roadmaps](continuations.md) · [Chapter 14 continuation](chapter14/ROADMAP.md)
 
+## Chapter 20 · Arithmetic futures
+
+[Chapter 20](chapter20/README.md) measures how much of a factor must survive before its partner is known. The [roadmap](chapter20/ROADMAP.md) tracks F1 on 22 between 4 and 16, F2 on interaction ranks across widths and fields, F3 on supplementary class information, and F4 on historical distinctions in the fractal bounds.
+
 ## Chapter 19
 
 [RR1](chapter19/README.md) establishes the finite complementary-degree
