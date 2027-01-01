@@ -57,6 +57,8 @@ For cuts between complete sign blocks, the coefficient observable and the cancel
 
 ![Linear ranks of coefficient and cancellation observables](figures/Witt-rank.png)
 
+[Discovering a change of basis](basis/FINDINGS.md) asks which directions can interact in the modular partner matrix. A learned permutation splits the 6,561-row example into Fourier blocks of width at most nine. The [Python extension](basis/README.md) also supports learned rotations and hierarchical contrasts. The rank calculation here uses characteristic zero, whereas the earlier ranks of the 81-row pass matrices use the ternary field.
+
 ## A memory distinction that changes dimension
 
 Strict paths require all four seeds 31, 35, 58 and 62 to have one common scale at every prefix. Checkpoint paths permit one skipped check. The figures below record earlier stages. Color indicates the rules available at that stage. A graph rejection can mean that a proof is missing.

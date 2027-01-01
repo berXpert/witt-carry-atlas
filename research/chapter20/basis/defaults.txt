@@ -1,0 +1,147 @@
+Python 3.12.13 arm64 NumPy 2.5.4 SciPy 1.18.0
+VECLIB_MAXIMUM_THREADS unset
+OPENBLAS_NUM_THREADS unset
+MKL_NUM_THREADS unset
+OMP_NUM_THREADS unset
+Median milliseconds per call, seven batches after warmup
+
+Chapter 20, n=81
+  discover dense & compile                       0.45063
+  compile from known 1-D rule                    0.24078
+  fit + check from callable                      2.75754
+  NumPy A @ x                                    0.00121
+  SciPy dgemv                                    0.00128
+  learned A @ x, both conversions                0.05261
+  learned A @ x, already in basis                0.01212
+  NumPy A @ X, 32 columns                        0.00328
+  learned A @ X, 32 columns                      0.09861
+  NumPy A @ (A @ x)                              0.00241
+  SciPy two dgemv                                0.00249
+  learned (A @ A) @ x incl. product              0.06374
+  learned square @ x, product cached             0.04873
+  NumPy 16 matvecs                               0.01917
+  learned (A ** 16) @ x incl. power              0.09306
+  learned A @ A, compact result                  0.01310
+  max absolute error, full square 7.11e-15
+  NumPy A @ A dense                              0.00854
+  SciPy dgemm dense                              0.00848
+  learned square + full output                   0.53119
+  discover + square + full output                1.02421
+
+Chapter 20, n=243
+  discover dense & compile                       0.73326
+  compile from known 1-D rule                    0.41117
+  fit + check from callable                      3.69371
+  NumPy A @ x                                    0.00593
+  SciPy dgemv                                    0.00597
+  learned A @ x, both conversions                0.06624
+  learned A @ x, already in basis                0.01563
+  NumPy A @ X, 32 columns                        0.01965
+  learned A @ X, 32 columns                      0.17901
+  NumPy A @ (A @ x)                              0.01185
+  SciPy two dgemv                                0.01188
+  learned (A @ A) @ x incl. product              0.08157
+  learned square @ x, product cached             0.06164
+  NumPy 16 matvecs                               0.09510
+  learned (A ** 16) @ x incl. power              0.12014
+  learned A @ A, compact result                  0.01744
+  max absolute error, full square 3.55e-15
+  NumPy A @ A dense                              0.13519
+  SciPy dgemm dense                              0.13021
+  learned square + full output                   1.00042
+  discover + square + full output                1.77842
+
+Chapter 20, n=729
+  discover dense & compile                       1.93342
+  compile from known 1-D rule                    0.83288
+  fit + check from callable                      6.28904
+  NumPy A @ x                                    0.04057
+  SciPy dgemv                                    0.04058
+  learned A @ x, both conversions                0.09055
+  learned A @ x, already in basis                0.02208
+  NumPy A @ X, 32 columns                        0.15933
+  learned A @ X, 32 columns                      0.40577
+  NumPy A @ (A @ x)                              0.08120
+  SciPy two dgemv                                0.08156
+  learned (A @ A) @ x incl. product              0.11150
+  learned square @ x, product cached             0.08374
+  NumPy 16 matvecs                               0.64916
+  learned (A ** 16) @ x incl. power              0.16784
+  learned A @ A, compact result                  0.02580
+  max absolute error, full square 5.68e-14
+  NumPy A @ A dense                              1.64650
+  SciPy dgemm dense                              1.61662
+  learned square + full output                   3.11687
+  discover + square + full output                5.11979
+
+Chapter 20, n=2187
+  discover dense & compile                      10.26342
+  compile from known 1-D rule                    2.08554
+  fit + check from callable                     13.06083
+  NumPy A @ x                                    0.68794
+  SciPy dgemv                                    0.68943
+  learned A @ x, both conversions                0.14161
+  learned A @ x, already in basis                0.03788
+  NumPy A @ X, 32 columns                        1.23071
+  learned A @ X, 32 columns                      1.12931
+  NumPy A @ (A @ x)                              1.38702
+  SciPy two dgemv                                1.38556
+  learned (A @ A) @ x incl. product              0.17931
+  learned square @ x, product cached             0.12999
+  NumPy 16 matvecs                              10.99163
+  learned (A ** 16) @ x incl. power              0.27990
+  learned A @ A, compact result                  0.04551
+  max absolute error, full square 4.55e-13
+  NumPy A @ A dense                             42.70046
+  SciPy dgemm dense                             44.68629
+  learned square + full output                  20.00017
+  discover + square + full output               30.59917
+
+Chapter 20, n=6561
+  discover dense & compile                      44.79087
+  compile from known 1-D rule                    5.57717
+  fit + check from callable                     32.95162
+  NumPy A @ x                                    5.90850
+  SciPy dgemv                                    5.93550
+  learned A @ x, both conversions                0.27667
+  learned A @ x, already in basis                0.07814
+  NumPy A @ X, 32 columns                       16.62754
+  learned A @ X, 32 columns                      3.82004
+  NumPy A @ (A @ x)                             11.79396
+  SciPy two dgemv                               14.97492
+  learned (A @ A) @ x incl. product              0.35701
+  learned square @ x, product cached             0.25443
+  NumPy 16 matvecs                             257.72125
+  learned (A ** 16) @ x incl. power              0.58135
+  learned A @ A, compact result                  0.09939
+
+Hidden binary eigenvectors, n=256
+  relative residual 9.02e-16
+  discover dense & compile                       3.49192
+  SciPy eigh                                     7.28033
+  NumPy A @ x                                    0.00450
+  SciPy dgemv                                    0.00454
+  learned A @ x                                  0.02836
+  NumPy A @ A dense                              0.10158
+  SciPy dgemm dense                              0.10395
+  learned A @ A, compact result                  0.00235
+  learned square + full output                   2.06004
+
+Hidden binary eigenvectors, n=1024
+  relative residual 1.63e-15
+  discover dense & compile                      69.29538
+  SciPy eigh                                   231.72471
+  NumPy A @ x                                    0.07362
+  SciPy dgemv                                    0.07033
+  learned A @ x                                  0.07620
+  NumPy A @ A dense                              4.12771
+  SciPy dgemm dense                              3.52979
+  learned A @ A, compact result                  0.00271
+  learned square + full output                  44.93221
+
+Unknown circular order, n=2048
+  discover dense & compile                      30.87567
+  NumPy A @ x                                    0.86644
+  SciPy dgemv                                    0.86978
+  SciPy rfft with true order                     0.02268
+  learned A @ x                                  0.05542
