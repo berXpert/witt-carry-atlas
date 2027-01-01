@@ -1,0 +1,72 @@
+{
+  "seed": 35,
+  "channels": 24,
+  "rows": [
+    {
+      "case": "independent",
+      "length": 32,
+      "block": 8,
+      "refine": 1,
+      "relative_error": {
+        "static": 0.5726168751716614,
+        "dynamic": 0.5931716561317444,
+        "salient": 0.578204870223999
+      }
+    },
+    {
+      "case": "independent",
+      "length": 256,
+      "block": 16,
+      "refine": 1,
+      "relative_error": {
+        "static": 0.7910826206207275,
+        "dynamic": 0.7664817571640015,
+        "salient": 0.7538254261016846
+      }
+    },
+    {
+      "case": "independent",
+      "length": 1024,
+      "block": 32,
+      "refine": 1,
+      "relative_error": {
+        "static": 0.8123907446861267,
+        "dynamic": 0.8041662573814392,
+        "salient": 0.8000094890594482
+      }
+    },
+    {
+      "case": "independent",
+      "length": 4096,
+      "block": 64,
+      "refine": 1,
+      "relative_error": {
+        "static": 0.824009358882904,
+        "dynamic": 0.8225786685943604,
+        "salient": 0.8201336860656738
+      }
+    },
+    {
+      "case": "whole_block",
+      "length": 4096,
+      "block": 64,
+      "refine": 1,
+      "relative_error": {
+        "static": 0.7576891779899597,
+        "dynamic": 0.00020148640032857656,
+        "salient": 0.00020148640032857656
+      }
+    },
+    {
+      "case": "one_key",
+      "length": 4096,
+      "block": 64,
+      "refine": 1,
+      "relative_error": {
+        "static": 1.000643253326416,
+        "dynamic": 0.8307921290397644,
+        "salient": 0.0015691241715103388
+      }
+    }
+  ]
+}

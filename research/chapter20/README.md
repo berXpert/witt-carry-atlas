@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Discovering hidden matrix structure
+
+[Automatic hierarchy discovery](learn-tree/README.md) asks which groups of coordinates can exchange short summaries. In a [million-wide experiment](learn-tree/SKETCH.md), the solver recovered the groups from selected entries after independent row and column shuffles. The [Transformer comparison](learn-tree/FINDINGS.md) studies approximate weights and the cost of routing attention. These are separate numerical experiments inspired by the grouping question.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
