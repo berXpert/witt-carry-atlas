@@ -1,0 +1,19 @@
+{
+  "id": "scout-4c3e16e8b2c681e5d6f1949254564249f3d4de66fcdfddeee95b81ca8fbee5ac",
+  "candidateId": "4c3e16e8b2c681e5d6f1949254564249f3d4de66fcdfddeee95b81ca8fbee5ac",
+  "status": "finding",
+  "sourceSha": "cd34559d9de6011a0494f944cfd1572b60c14367",
+  "queuePublicationSha": "ccbad75aab2afe80908c5a170068d686e9994ce9",
+  "indexPublicationSha": "5c7028612fc2f403e85c331347651f6603f1675e",
+  "problemPath": "research/chapter15/unknown5/README.md",
+  "relatedProblemPaths": [
+    "research/chapter15/elliptic/ROADMAP.md"
+  ],
+  "evidencePath": "research/chapter18/README.md",
+  "reportPath": "research/knowledge/scouts/2027-01-01-unordered-4c3e16e8b2c6.md",
+  "replayPath": "research/knowledge/scouts/2027-01-01-unordered-4c3e16e8b2c6.py",
+  "evidenceScope": "Conditional all-width research deduction from existing Cycle 3–5 contact and transfer lemmas; independent integer ghost and quotient controls on 24 short rows; 56 actual words and 1,540 distinct pairs through level 8; 112 unit/shift/orientation controls.",
+  "summary": "Unordered model labels do not raise the exact word-specific or uniform prefix cost under the prior contact hypotheses. Opposite quotients always separate by degree four, with a sharp nine-aligned-trit orientation-only bound for K≥5.",
+  "limitations": "Common single shift, unit, and parameter, and the stated two-run family; no independent-unit or parameter change theorem, no new Lean proof. Finite census ends at K=8.",
+  "nextStep": "Review the conditional proof and implement the unordered decoder and Lean criterion."
+}
