@@ -1,5 +1,7 @@
 # Chapter 16 · Tensor Geometry of Witt Carries
 
+[The product example at 34](../chapter20/tree/Beyond-35.md) separates the rank of a supplementary first-digit flag from the cut ranks of the entire failure tensor. [Moving tests](../chapter20/tree/Conservation.md) keep a difference of (6,8) despite equal factor histories.
+
 **What is the minimum amount of shared information required for this arithmetic to happen?**
 
 The Atlas began by asking what changes inside a number under addition.

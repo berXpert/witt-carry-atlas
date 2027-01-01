@@ -1,5 +1,7 @@
 # Chapter 15 · The geometry of arithmetic information in Witt carries
 
+[A limit of digit observations](../chapter20/tree/35-inside-35.md) arises at seed 737. Two responses yield a polynomial with orders (73,64) that no single ordinary continuation realizes. This is a different question from coefficient-based recovery of the input.
+
 [Original assignments](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Cycle one](../../CHECKS.md#chapter-15-cycle-one) · [Cycle two](../../CHECKS.md#chapter-15-cycle-two) · [Cycle three](../../CHECKS.md#chapter-15-cycle-three) · [Handoff](../HANDOFF.md#chapter-15)
 
 **Which measurements of a single Witt response recover its input digits?** Start with two equal-length ternary words. The three finite multiplicities agree. A Cartier operation distinguishes the words, and a high coefficient of their difference records their first unequal digit.

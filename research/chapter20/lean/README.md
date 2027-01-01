@@ -1,5 +1,7 @@
 # Product memory in Lean
 
+[Address kernels](../tree/lean/README.md) cover the later nesting and substitution results in a second isolated module.
+
 **Status.** The Python bridge matched the two arrays of 81 signatures and both inverse tables against the pass matrices. Lean 4.30.0 compiled the proofs and the six axiom reports were checked. This isolated file is outside the default library build.
 
 The two certificates encode the pass bits on appending digit 1 after multiplication by eight specified partners. In each byte the first answer is the most significant bit. For any summary computed before the partner is known, the answers to the eight questions can be collected into a byte. The theorems `ordinary_states` and `modular_states` require at least 81 possible summary states if that byte can be recovered exactly. A factor index itself attains this bound.

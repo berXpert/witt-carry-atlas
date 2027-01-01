@@ -1,5 +1,17 @@
 # Chapter 20 roadmap · What can arithmetic memory predict?
 
+## Next investigations · F5–F9
+
+Resume from [the tree inside 35](tree/README.md) and [checks](tree/CHECKS.md), integrated from base `2131bbe633af15925602d6932e2a8b29bc2cec40`. Keep F1–F4 as the original questions. Record failed tests as well as improvements.
+
+1. **F5 · Fixed points.** Classify $-a/(3^m-1)$ by reduced denominator. Compare seeds with the same denominator against the order through 4, 22 and 16. Test whether the 16 in $-7/16$ predicts any inclusion after controlling for cancellation. No such connection has been proved.
+2. **F6 · Multiplication on digits.** Give an explicit input convention for two encoded addresses and produce the product modulo $3^m$. Measure states across the cut between operands. Separate fixed suffixes, a transducer and direct series substitution. Formalize the Cayley-series hypotheses.
+3. **F7 · Zero.** Test every nonzero address at widths three and five for bounded repetition precision. The parity law concerns one special stop. Prove or refute uniqueness of zero at every width before generalizing the base.
+4. **F8 · Memory at 27, 54 and 81.** Normalize the difference of the two observables after its first disagreement. Can a digit block realize the resulting leading unit? Predict the next coefficient at both places before computing it.
+5. **F9 · Conditional sign entropy.** For each zero mask count extendible sign assignments, including partially successful masks. Seek a repeatable family with sublinear loss or a strict upper bound. For 737 test lengths 14 then 15 and retain a shortest counterexample if one appears. Exclusion of (73,64) is already settled.
+
+## Original program
+
 [Chapter](README.md) · [Claim register](../CONJECTURES.md) · [Checks](CHECKS.md) · [Formal scope](lean/README.md)
 
 Integration base `4e1ad1cb44682442687e8a3867bd7394975f5495`. Work in the order below is open. The first two tracks can proceed independently. Record the width convention, whether failure is one symbol, the allowed partners, the cut and the search horizon with every new result.
@@ -8,9 +20,9 @@ Integration base `4e1ad1cb44682442687e8a3867bd7394975f5495`. Work in the order b
 
 **Question.** Does $4\preceq22\preceq16$ hold for arbitrary extensions? How does 22 connect to 5 and 7?
 
-Astra Researcher can start with the [comparison table](data/pairs.csv). Both arrows through 22 and the arrows from 22 to 5 and 7 hold through ten digits. Only the direct comparison from 4 to 16 has been checked through twelve. The reverse witnesses 1212 and 110111 establish strictness if the forward comparisons persist.
+Astra Researcher can start with the [comparison table](data/pairs.csv). The [depth-eleven replay](tree/CHECKS.md) checks both arrows through 22 and the arrows from 22 to 5 and 7. The direct comparison from 4 to 16 holds through twelve. The reverse witnesses 1212 and 110111 establish strictness if the forward comparisons persist.
 
-* Generate aligned profiles for 4, 22, 16, 5 and 7, extend the two missing horizons and save a shortest failed label in each direction that breaks.
+* Generate aligned profiles for 4, 22, 16, 5 and 7, extend the two missing horizons to twelve and save a shortest failed label in each direction that breaks.
 * Derive the residual bounds for 22 at 0 and 1. Test the one-zero reset of the [review](review.md). Separate agreement on the reset language from all-word inclusion.
 * Lean target F1a is an abstract invariant for the reset blocks. F1b needs the local Witt hypotheses and a simulation relation that includes stops following failures.
 

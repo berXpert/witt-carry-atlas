@@ -1,5 +1,7 @@
 # Chapter 20 · Arithmetic futures and product memory
 
+**[What arithmetic lives inside 35?](tree/README.md)** Follow the three meanings of nesting from the [agreement experiment](tree/Agreement.md) to the [slope ring](tree/35-inside-35.md). Try the [interactive lab](tree/35-inside-35.html). The strict dimension lower bound now exceeds 0.9807502030924. [New checks](tree/CHECKS.md) distinguish the Lean statements from the local arguments and finite censuses.
+
 [Roadmap](ROADMAP.md) · [Experiments and proofs](notes/Witt-product-memory.md) · [Independent replay](audit.md) · [Gold review](review.md) · [Lean](lean/README.md) · [Checks](CHECKS.md)
 
 **What can a number forget about itself before it meets another number?** At four ternary digits, 35 and 58 give exactly the same scaling answers through ten more digits. Multiplying each by 17 and appending just one digit, 1, distinguishes them. The same experiment with eight fixed partners distinguishes every one of the 81 inputs.

@@ -6,7 +6,9 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
-**[Chapter 20 · Arithmetic futures and product memory](research/chapter20/README.md)** starts with 35. At depth ten, 35 and 58 share a scaling future. Multiply by 17 and append 1 to tell them apart. [Explore 81 factors](research/chapter20/Witt-factor-lab.html) or follow the [four investigations](research/chapter20/ROADMAP.md).
+**[Chapter 20 · Arithmetic futures and product memory](research/chapter20/README.md)** starts with 35. At depth ten, 35 and 58 share a scaling future. Multiply by 17 and append 1 to tell them apart. [Explore 81 factors](research/chapter20/Witt-factor-lab.html) or follow the [Chapter 20 roadmap](research/chapter20/ROADMAP.md).
+
+[Inside 35](research/chapter20/tree/README.md) follows the arithmetic of a single seed to a ring of slopes, three nesting operations and four interactive experiments.
 
 **[Chapter 19 · Toward a Riemann–Roch theory of Witt carries](research/chapter19/README.md)** asks when a polynomial in observed coefficients can recover contact. In the [Chapter 18 small model](research/chapter18/small-model/README.md) two coefficient pairs give [sharp quadratic formulas](research/chapter19/review/README.md) at seven units. At [nine units](research/chapter19/rr2/README.md) two affine planes explain why two indicators require quartics even with every slot.
 At [eleven units](research/chapter19/rr3/README.md) exactly three

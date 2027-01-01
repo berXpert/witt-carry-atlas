@@ -6,6 +6,8 @@ Bernardino sets the direction. Vela coordinates review and the shared research i
 
 ## Chapter 20 · Arithmetic futures
 
+[F5–F9](chapter20/ROADMAP.md) continue [the tree inside 35](chapter20/tree/README.md) with fixed points, digit multiplication, the exceptional zero, higher contact and conditional entropy. [Evidence and replay](chapter20/tree/CHECKS.md) include the 737 cutoff and depth-13 census. Dimension one is open.
+
 [Starting point](chapter20/README.md) · [F1–F4](chapter20/ROADMAP.md) · [Checks](chapter20/CHECKS.md). Research review confirmed the finite order and improved the common reset family. The [Lean audit](chapter20/lean/README.md) covers two finite signature tables. Preserve the distinction between identifying those tables with Witt orders and proving a bound given the tables.
 
 ## Chapter 18 · KJ6 complete

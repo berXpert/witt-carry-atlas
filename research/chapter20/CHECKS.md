@@ -1,5 +1,7 @@
 # Chapter 20 checks
 
+[Arithmetic tree replay](tree/CHECKS.md) covers the later research series. Its Lean file and graph certificate are independent of the signature checks below.
+
 From the repository root, enter `research/chapter20`. The [audit](audit.md) gives isolated commands and a description of the independent algorithm. Leave assertions enabled.
 
 | Command | Purpose |

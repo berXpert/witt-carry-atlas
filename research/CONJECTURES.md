@@ -21,10 +21,16 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | C20.1 · Future order | 🟣 [Independent replay](chapter20/audit.md) checks all 6,561 comparisons through ten digits. 54 classes. |
 | C20.2 · Product inheritance | 🔴 [59 and 61](chapter20/notes/Witt-inheritance.md) both double on 1, yet 3599 fails. |
 | C20.3 · Factor memory | ✅ [Lean](chapter20/lean/README.md) proves the 81-state lower bound for the two signature tables. 🟣 [External checks](chapter20/audit.md) connect them to the profiles and verify optimal fixed and adaptive binary tests. |
-| C20.4 · Intermediate seed | 🟡 [F1](chapter20/ROADMAP.md) asks whether both inclusions through 22 persist. The direct 4 to 16 comparison survives twelve digits. 🟢 [Review](chapter20/review.md) proves a restricted common family. |
+| C20.4 · Intermediate seed | 🟡 [F1](chapter20/ROADMAP.md) asks whether both inclusions through 22 persist. [Through eleven](chapter20/tree/CHECKS.md), 22 is the common labeled part of 16 and 5, also of 16 and 7. The direct 4 to 16 comparison survives twelve digits. 🟢 [Review](chapter20/review.md) proves a restricted common family. |
 | C20.5 · Product rank | 🔵 [Scalar pass ranks](chapter20/notes/Witt-product-memory.md) at width four for digit 1 are 80 ordinary and 57 modular. Other widths remain open. |
 | C20.6 · Fractal memory | 🟢 [Graph argument](chapter20/review.md) with exact finite inequalities improves both lower bounds. Its upper comparisons apply only to the earlier transition family. |
 | C20.7 · Repetition and cuts | 🟢 [Sign-block argument](chapter20/notes/Witt-tensor.md) derives the coefficient and cancellation ranks. The [message counts](chapter20/notes/Witt-inheritance.md) allow nonlinear decoding. |
+| C20.8 · Address ring | 🟢 [Slope construction](chapter20/tree/35-inside-35.md) recovers addition and multiplication. ✅ [Lean](chapter20/tree/lean/README.md) checks natural-number nesting, the companion cycle and conditional substitution. |
+| C20.9 · Literal repetitions | 🟢 [Recurrence and matrix proof](chapter20/tree/35-inside-35.md) with [finite cycles](chapter20/tree/replay/certified.csv) covers all 81 addresses and arbitrary switches in the 8 modulo 27 family. 🟡 Uniqueness of the unbounded case at other widths is open. |
+| C20.10 · Memory | 🟢 [34](chapter20/tree/Conservation.md) conserves the difference (6,8) on the stated moving tests. For 35 the [normalized memory comparison](chapter20/tree/35-inside-35.md) gives orders $2·3^i$ and disagreement $3^{i+1}$ for $i\ge1$. |
+| C20.11 · Strict dimension | 🟢 [Graph bound](chapter20/tree/Invisible-histories.md) with [checked inequalities](chapter20/tree/CHECKS.md) gives a lower bound above 0.9807502030924. 🟡 Dimension one remains conjectural. |
+| C20.12 · Detector | 🟢 [Reduction](chapter20/tree/35-inside-35.md) excludes (73,64) at any ordinary stop for 737. 🔵 [Census review](chapter20/tree/gold-review.md) finds no disagreement through 13. Higher orders remain open. |
+| C20.13 · Agreement | 🔵 [Endpoint replay](chapter20/tree/CHECKS.md) finds exactly 153,270 common successful labels for 730 and 947 through eleven digits, precisely those of 35. All-depth equality is open. |
 
 ## Chapter 19
 
