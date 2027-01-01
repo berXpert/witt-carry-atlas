@@ -1,6 +1,6 @@
 # A sharp constant for every prescribed mask
 
-This is a statement about the [sufficient graph](README.md), conditional on the local argument for its application to strict survival at 35. Write $N_G(w)$ for the number of accepted words filling a finite mask $w$. Put
+This is a statement about the [base graph](README.md), conditional on the local argument for its application to strict survival at 35. Write $N_G(w)$ for the number of accepted words filling a finite mask $w$. Put
 $$
  \alpha=(51/64)^{1/14},\qquad \lambda=2\alpha=13056^{1/14}.
 $$
@@ -63,3 +63,17 @@ $$
 where $c_w^{14}(51/64)^{e_w}\le1$ and $c_w>0$. We take $c_w=1$ for $e_w=0$, $64/51$ for $e_w=14$, and an explicit dyadic lower bound on $(2/b)^{e_w}$ otherwise. The root check uses $x_w(0)\ge 2^{24}$. All comparisons use only integers or rational powers with integer exponents.
 
 The search uses caps, rounds small values down to zero and skips unchanged columns. The final verifier tests all 75,682,698 row inequalities directly, in input order, with no reliance on that iteration converging to an optimum. The matrix steps include explicit signed 64-bit bounds. The sharp upper example is counted separately on the folded digit graph.
+
+## The stronger uniform bound
+
+Use the [deep graph](deeper.md) with $\lambda=b=247/125$. For every finite mask with $s$ signs this gives
+$$
+          \boxed{N_{\rm surviving}\ge(247/125)^s}.
+$$
+In particular each sign contributes at least $0.98258294$ bits on average within **every** mask. For any prescribed infinite mask the same argument yields fiber dimension at least $(\liminf_n s_n/n)\log_3(247/125)$, even at an exceptional mask. We make no optimality claim for this multiplier.
+
+Keep $Q$, $Z$, $S$ and the definitions of the kernels and contexts above, using [45 seeds](deep_contexts.txt) and the new graph. There are 2,717 folded states, 293 possible live destinations after zero, 355 internal nodes and 9,586 leaves. All exponents $e_w$ are zero. Thus [uniform.py](uniform.py) can use the same integer proof, now with $x_w=a_w$ and $v_w=a_w/2^{24}$. It checks the bounds on entry and terminal weights, both inequalities for the tail, and
+$$
+                H_j a_w|_R\ge Q a_{u(j,w)}\qquad (0\le j\le41)
+$$
+for all contexts and rows. There are $42\cdot9586\cdot293=117965316$ comparisons in the last step. The candidate table was found after 63 decreasing passes. A trial at 1.977 with longer contexts lost the entry lower bound in the search. That failure supplies no upper bound on the graph or the arithmetic.

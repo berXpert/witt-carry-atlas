@@ -9,7 +9,7 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 
 | Question | Result from this construction |
 |---|---|
-| How many assignments work for **every finite mask**? | At least $13056^{s_n/14}$ with no prefactor, [sharp for the base graph](sharp.md) |
+| How many assignments work for **every finite mask**? | At least $(247/125)^{s_n}$ with no prefactor, [using run contexts](sharp.md#the-stronger-uniform-bound) |
 | How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99990874$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
 | What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99996161$ |
 | What if we may choose the distribution too? | $\boxed{0.99996266902<\dim_H S_{35}\le1}$ |
@@ -17,7 +17,7 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 
 For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the graph. The census does not enter the infinite bounds.
 
-The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $13056^{s_n/14}$ here. The latter gives over 0.97660181 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
+The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $(247/125)^{s_n}$ here. The latter gives over 0.98258294 bits per sign even in the worst case. The corresponding infinite fiber has dimension at least $(\liminf_n s_n/n)\log_3(247/125)$. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
 
 ## What the zeros cost in the deep graph
 

@@ -45,16 +45,16 @@ def sharp_example(D):
     print(mask, "and four zeros,", last, "assignments, exact return verified")
 
 
-def contexts():
+def contexts(name="contexts.txt", extremal=True):
     """A finite prefix code on runs. All factors of the list are internal."""
     internal = {()}
-    for line in Path(__file__).with_name("contexts.txt").read_text().splitlines():
+    for line in Path(__file__).with_name(name).read_text().splitlines():
         seq = tuple(map(int, line.split()))
         assert all(j in LETTERS for j in seq)
         internal.update(seq[i:j] for j in range(1, len(seq) + 1) for i in range(j))
     leaves = sorted({s + (j,) for s in internal for j in LETTERS} - internal)
     index = {w: i for i, w in enumerate(leaves)}
-    assert len(internal) == 688 and len(leaves) == 18577
+    assert len(leaves) == 1 + (len(LETTERS) - 1) * len(internal)
 
     def prepend(j, w):
         s = (j,) + w
@@ -68,6 +68,9 @@ def contexts():
     route = np.array([ix[max(p for p in LETTERS if p <= j)] for j in range(END + 2)])
     assert np.array_equal(route[END], route[END + 1])
     power = np.zeros(len(leaves), dtype=np.int64)
+    if not extremal:
+        return leaves, route, power
+    assert len(internal) == 688 and len(leaves) == 18577
     for i in range(len(WORD)):
         w = WORD[i:] + (0,)
         power[index[w]] = sum(w)
@@ -79,7 +82,7 @@ def contexts():
     return leaves, route, power
 
 
-def kernels(D, R):
+def kernels(D, R, discount=CEILING):
     """Discounted lower matrices and exact small powers before discounting."""
     n, r = len(D), len(R)
     Z = np.zeros((n + 1, r), dtype=np.int64)
@@ -87,7 +90,7 @@ def kernels(D, R):
         if z >= 0:
             Z[i, np.searchsorted(R, z)] = 1
     assert not Z[-1].any()
-    num, den = CEILING.numerator, CEILING.denominator
+    num, den = discount.numerator, discount.denominator
 
     def signs(A):
         B = np.zeros_like(A)
@@ -153,14 +156,14 @@ def sparse_rows(A):
     return b, u[a, b, None], first, lookup[inv.flatten()]
 
 
-def search(leaves, route, power, tables, exact):
+def search(leaves, route, power, tables, exact, discount=CEILING):
     """Integer iteration. Caps, small-value pruning and the iteration limit
     have no role in the proof. Skip unchanged input columns after each pass.
     """
     caps = [SCALE]
     for _ in range(max(map(sum, leaves))):
         caps.append(
-            min(3 * SCALE, caps[-1] * 2 * CEILING.denominator // CEILING.numerator)
+            min(3 * SCALE, caps[-1] * 2 * discount.denominator // discount.numerator)
         )
     initial = [SCALE if e else caps[sum(w)] for w, e in zip(leaves, power)]
     v = np.tile(np.array(initial, dtype=np.int64), (tables.shape[1], 1))
@@ -221,7 +224,6 @@ def verify(leaves, route, power, tables, exact, v):
             assert np.all(total[~special] >= Q * v[i, dst[~special]])
         checks += v.size
     print(len(leaves), "contexts,", checks, "inequalities verified")
-    print("all masks, sharp number of choices per sign = 13056^(1/14)")
 
 
 def main():
@@ -232,6 +234,7 @@ def main():
     sharp_example(D)
     args = (*contexts(), *kernels(D, R))
     verify(*args, search(*args))
+    print("all masks, sharp number of choices per sign = 13056^(1/14)")
 
 
 if __name__ == "__main__":
