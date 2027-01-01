@@ -9,7 +9,7 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 
 | Question | Result from this construction |
 |---|---|
-| How many assignments work for **every finite mask**? | At least $(193/100)^{s_n}=1.93^{s_n}$, with no prefactor |
+| How many assignments work for **every finite mask**? | At least $13056^{s_n/14}$ with no prefactor, [sharp for this graph](sharp.md) |
 | How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99943727$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
 | What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99976330$ |
 | What if we may choose the distribution too? | $\boxed{0.99978430171<\dim_H S_{35}\le1}$ |
@@ -17,7 +17,7 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 
 For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the graph. The census does not enter the infinite bounds.
 
-The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $1.93^{s_n}$ here. The latter gives over 0.9485 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
+The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $13056^{s_n/14}$ here. The latter gives over 0.97660181 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
 
 ## Why retaining a discrepancy helps
 
@@ -68,6 +68,8 @@ Let $M$ be the adjacency counting labels, including multiplicity. Use $v=M^{200}
 With probability proportional to the destination weight for each available digit, an $n$-cylinder has mass at most $(\max v/\min v)\lambda^{-n}$ for the lower ratio $\lambda$, by telescoping. This proves the dimension bounds in base three and the mask entropy bound in base two. In the ultrametric any set of positive diameter is contained in a cylinder of that diameter. The upper ratios refer only to these graphs. All logarithm comparisons use rational tails of $2\operatorname{atanh}((x-1)/(x+1))$.
 
 ## A bound for every mask
+
+The [sharp run calculation](sharp.md) proves the multiplier $13056^{1/14}=1.9678248412\ldots$ per sign. The graph reaches equality on ss0s0ss0s0ssssssss and on any number of repetitions separated by four zeros. Thus even its worst case retains more than 0.9766 bits per sign. We first give a shorter, independent check with multiplier 1.93 that also illustrates the method used for random masks.
 
 [fibers.py](fibers.py) retains the zero target and the unordered pair of sign targets with multiplicity. The partition is stable under these operations. For counting or for sampling, each actual sign can always be read in the original graph. A repeated sign target counts twice.
 
