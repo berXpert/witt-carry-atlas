@@ -1,5 +1,7 @@
 # Reproducing the calculations
 
+[Family 389 replays](research/knowledge/family-389/README.md#atlas-integration-review) cover Chapters 15, 16 and 18. Run `sh research/knowledge/family-389/replay.sh` for the saved outputs and line witnesses. Regenerating the D13 rows is a separate check.
+
 [Chapter 20 checks](research/chapter20/CHECKS.md) start with `bash research/chapter20/run.sh quick`. The [Lean audit](research/chapter20/lean/README.md) is separate.
 
 With Python 3.10 or later, leave assertions enabled and run from the repository root.

@@ -2,6 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
+## Family 389 · Review complete
+
+[Replay and provenance](knowledge/family-389/README.md#atlas-integration-review).
+Astra Researcher checked the graded vectors, geometry review regenerated the
+D13 rows and Astra Lean checked the matrix controls. The [next experiments](ROADMAP.md#family-389--chapters-15-16-and-18)
+are open. Preserve the degree cap, cut and fixed-bit assumptions when comparing results.
+
 Bernardino sets the direction. Vela coordinates review and the shared research indexes.
 
 ## Chapter 20 · Arithmetic futures

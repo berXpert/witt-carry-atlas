@@ -1,5 +1,9 @@
 # Chapter 18 · Witt arcs and normalized contact
 
+**[Frobenius on jets](../knowledge/family-389/lean/README.md)** reduces residual kernels to constants.
+The [D13 certificate](../knowledge/family-389/geometry/D13-result.md) rules out compressing the seven even readings to six by affine recombination with the square bit fixed.
+Whether six new even forms suffice remains open.
+
 [Contact in the futures of 35](../chapter20/tree/35-inside-35.md) compares normalized series at each of two places. Two readings begin at 54 and separate at 81. These orders concern a residual ratio and a programmed response, distinct from contact of two normalized arcs here.
 
 [Manuscripts I–V](papers/README.md) · **[Synthesis S2](synthesis/s2/README.md)** · [K14, D14 and Cycle 48](synthesis/s2/assignments.md)

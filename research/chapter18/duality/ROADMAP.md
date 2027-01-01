@@ -760,6 +760,14 @@ Coordinate any change of stop domain with the contact track.
 
 ## D13 results
 
+**[Family 389 follow-up](../../knowledge/family-389/geometry/D13-result.md).**
+For z = 0–79 and four suffixes, the two bit bins contain 118 and 202 rows.
+Their same-bit differences cover 1,061 and 1,093 projective lines respectively.
+The second bin alone hits every possible nonzero kernel in seven dimensions.
+Affine shifts cancel in differences. Search on raw X for six even forms,
+testing injectivity within each bit bin on all 1,024 classes. Nonlinear
+recoding also remains outside this exclusion.
+
 Base `02c0e2987b8cc39ab805d637f542d2e7919d08d1`. Coordinated
 with K13 on [Paper III](../papers/III.md). The D13 target remains
 the full fifteen-unit orbit or nontie from the four D6 thirteen-unit

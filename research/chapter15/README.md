@@ -1,5 +1,11 @@
 # Chapter 15 · The geometry of arithmetic information in Witt carries
 
+**[Graded root counts](../knowledge/family-389/curve/README.md)** distinguish all 81 four-trit inputs.
+For extension degrees 1–19, counting distinct roots separates 67 classes and weighting by multiplicity separates 80.
+Keeping one count per multiplicity threshold separates 81. The last pair, 10 and 21, separates at degree 19.
+Every shortest schedule uses 10, 13, 16, 18 and 19 plus one of 5, 11 or 15.
+Each degree returns a vector, so this minimum does not measure trit cost.
+
 [A limit of digit observations](../chapter20/tree/35-inside-35.md) arises at seed 737. Two responses yield a polynomial with orders (73,64) that no single ordinary continuation realizes. This is a different question from coefficient-based recovery of the input.
 
 [Original assignments](assignments.md) · [Claim register](../CONJECTURES.md#chapter-15) · [Cycle one](../../CHECKS.md#chapter-15-cycle-one) · [Cycle two](../../CHECKS.md#chapter-15-cycle-two) · [Cycle three](../../CHECKS.md#chapter-15-cycle-three) · [Handoff](../HANDOFF.md#chapter-15)
