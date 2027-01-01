@@ -48,6 +48,7 @@ def scalar(n=7):
             if j >= 4:
                 wanted[3 * q] = 1
             assert {i: t for i, t in D[j].items() if i < 4 * q} == wanted
+    assert not D[3].get(21)
     assert D[1] == {4: 1, 5: 1, 7: 2, 8: 2}
     print("scalar slots 0 through 6 verified")
 

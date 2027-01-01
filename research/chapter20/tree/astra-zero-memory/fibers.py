@@ -7,6 +7,7 @@ The cube comparison uses Python integers. The smaller products use int64.
 from fractions import Fraction as F
 
 import numpy as np
+
 from certificate import graph, log_bounds, unit
 
 
@@ -26,7 +27,7 @@ def fold(rows):
         code = new + [-1]
 
 
-def uniform(D, k=10, num=48, den=25):
+def uniform(D, k=11, num=193, den=100):
     """Deterministic integer search for a sign multiplier num/den.
 
     The most significant bit is today's mask. Appending bit b shifts u to
@@ -70,7 +71,7 @@ def uniform(D, k=10, num=48, den=25):
     return v
 
 
-def typical(D, k=10):
+def typical(D, k=11):
     """Search for a logarithmic subsolution and certify integer witnesses.
 
     z is a lower witness for the geometric mean over the next unseen bit.
@@ -82,12 +83,12 @@ def typical(D, k=10):
         z = np.cbrt(v[::2] * v[1::2] ** 2)
         w = np.vstack([z[:, D[:, 0]], (z[:, D[:, 1]] + z[:, D[:, 2]]) / 2])
         v[:, :-1] = w / w[0, 0]
-    scale = 10**11
+    scale = 10**10
     x = np.rint(v * scale).astype(np.int64)
     z = np.maximum(
         0, np.rint(np.cbrt(v[::2] * v[1::2] ** 2) * scale).astype(np.int64) - 1
     )
-    r = F(99897044, 10**8)
+    r = F(99974000, 10**8)
     assert x.min() >= 0 and z.min() >= 0 and x[:, 0].min() > 0
     assert not x[:, -1].any() and not z[:, -1].any()
     assert 2 * max(int(x.max()), int(z.max())) * r.denominator < 2**63
@@ -102,9 +103,9 @@ def typical(D, k=10):
     penalty = log_bounds(1 / r)[1]
     lower2, _upper2 = log_bounds(2)
     lower3, upper3 = log_bounds(3)
-    assert 1 - penalty / lower3 > F("0.99906237")
-    assert (2 * lower2 / 3 - penalty) / upper3 > F("0.41968220")
-    assert 1 - 3 * penalty / (2 * lower2) > F("0.99777084")
+    assert 1 - penalty / lower3 > F("0.99976330")
+    assert (2 * lower2 / 3 - penalty) / upper3 > F("0.42038314")
+    assert 1 - 3 * penalty / (2 * lower2) > F("0.99943727")
     print(
         "typical masks, retention",
         r,
@@ -113,13 +114,13 @@ def typical(D, k=10):
         "positive entries",
         np.count_nonzero(x),
     )
-    print("joint > 0.99906237, fiber > 0.41968220, bits per sign > 0.99777084")
+    print("joint > 0.99976330, fiber > 0.42038314, bits per sign > 0.99943727")
     return x, z
 
 
 def main():
     D = fold(unit(graph()[1]))
-    assert D.shape == (1006, 3)
+    assert D.shape == (1164, 3)
     uniform(D)
     typical(D)
 

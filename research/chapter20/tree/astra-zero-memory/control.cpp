@@ -10,9 +10,11 @@ int main(int argc, char **argv) {
     for(int i=1;i<30;++i) Q[i]=3*Q[i-1];
     string seed=argv[1], word=argv[2], digits=seed+word;
     N=int(digits.size())+1;
-    assert(N<=21);
+    // Even at twice this K, M^2 * 2K fits the 128-bit packing.
+    // Q is indexed only through 28. Both M and 3*M fit unsigned long.
+    assert(N<=27);
     M=Q[N+1];
-    K=32768;
+    K=65536;
     for(int place=0;place<2;++place) {
         auto h=start(place);
         for(int i=1;i<=N;++i) {

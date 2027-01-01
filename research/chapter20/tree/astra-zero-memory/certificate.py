@@ -172,16 +172,18 @@ def main():
     masks = minimize(powerset)
     sizes = tuple(map(len, (rows, raw, digits, powerset, masks)))
     print("states (blocks, tries, digits, subsets, masks)", sizes)
-    assert sizes == (10696, 42553, 1908, 995, 350)
-    assert gap == "s" * 10
-    for spacing, limit in enumerate([1, 7, 9, 9], 1):
+    assert sizes == (11718, 46571, 2162, 2284, 734)
+    assert gap == "ss0ss0ssssss"
+    assert walk(digits, "1101010110101") >= 0
+    assert walk(digits, "1010220010110101") < 0
+    for spacing, limit in enumerate([1, 9, 11, 11], 1):
         assert run_closure(masks, spacing, limit)
         assert not run_closure(masks, spacing, limit + 1)
     print("first omitted mask", gap, ". Run limits by spacing 1 to 4 verified.")
-    growth(digits, (1, 1, 1), "0.99914672022")
-    growth(masks, (1, 1), "0.99546342399")
-    growth(masks, (1, 2), "0.98098848805")
-    assert partial(digits, 15) == (32390, 13010795, 14293049, F(109, 128))
+    growth(digits, (1, 1, 1), "0.99978430171")
+    growth(masks, (1, 1), "0.99795049050")
+    growth(masks, (1, 2), "0.98970476151")
+    assert partial(digits, 15) == (32665, 13859435, 14339591, F(15, 16))
     if args.export:
         args.export.write_text(
             json.dumps(

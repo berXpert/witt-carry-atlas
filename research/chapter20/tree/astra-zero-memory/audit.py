@@ -41,6 +41,23 @@ def read(path, formal=None):
 
 
 def within(k, y, x):
+
+    if k == "near":
+        return 2 * x < y and 9 * y < 20 * x
+    if k == "far":
+        return 9 * y > 20 * x and 4 * y < 9 * x
+    if k == "early":
+        return 5 * x < 2 * y and 10 * y < 27 * x
+    if k == "fit":
+        return 5 * x < 2 * y and 10 * y <= 27 * x
+    if k == "fast":
+        return 13 * x < 4 * y and 20 * y <= 67 * x
+    if k == "Pi":
+        return 27 * x < 10 * y and 28 * y < 81 * x
+    if k == "Pm":
+        return 28 * y > 81 * x and y < 3 * x
+    if k == "P":
+        return 5 * x < 2 * y < 6 * x
     if k is None:
         return True
     if k == "seven":
@@ -111,10 +128,10 @@ def run(D):
                 for a, y in enumerate([p, q], 1):
                     if a == b:
                         assert within(t, y, x), (t, y, x)
-                        if s[2] in ("X", "fresh") or (
-                            s[2] == "C" and len(s) == 7 and len(s[-1][1]) == 6
-                        ):
+                        if s[2] in ("X", "Xfast", "Xi", "Xm", "fresh"):
                             assert 5 * x < 2 * y < 6 * x
+                        if s[2] == "residue" and not s[3]:
+                            assert 9 * y < 22 * x
                     else:
                         assert y == 2 * x
                     ii = (3 * i + a + 1) * 3 + 1
@@ -130,7 +147,7 @@ def run(D):
                     assert 3 * p > 5 * x
             else:
                 assert p == q == 2 * x, (p, q, x)
-                if s[0] == "G" and s[1] not in ("s", "L"):
+                if s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN"):
                     for a in (1, 2):
                         ii = (3 * i + a + 1) * 3 + 1
                         if ii + 2 < n:

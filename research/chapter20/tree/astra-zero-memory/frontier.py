@@ -13,6 +13,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+
 from certificate import graph, minimize, unit, walk
 
 BLOB = "4e7e2eb5ccf4d382018fd1a48ff948411ac02075"
@@ -54,7 +55,13 @@ def controls(old, new):
 
 
 def check_table(words, shortest, path, archive):
-    requested = words | {"1011111111"}
+    extra = {
+        "1011111111": 276,
+        "110210122011": 704,
+        "110220122011": 708,
+        "101022222222": 567,
+    }
+    requested = words | set(extra)
     prefixes = {w[:i] for w in requested for i in range(1, len(w) + 1)}
     data = {}
     with path.open() as f:
@@ -63,12 +70,13 @@ def check_table(words, shortest, path, archive):
             if w in prefixes:
                 data[w] = int(d), int(e)
                 assert 4 * int(d) == 5 * int(e) > 0
-            if len(w) > 10:
+            if len(w) > 12:
                 break
     assert set(data) == prefixes
     for w, d in REPRESENTATIVES.items():
         assert data[w][0] == d
-    assert data["1011111111"] == (2760, 2208)
+    for w, f in extra.items():
+        assert data[w] == (10 * f, 8 * f)
     assert Counter(data[w][0] for w in shortest) == {
         1000: 8,
         1120: 4,
@@ -109,8 +117,8 @@ def comparison(old, new):
     remaining = [w for (_, t, v), w in tests.items() if t >= 0 and v < 0]
     print("reachable product", len(queue), "first old-only", first)
     print("470/472 on common paths, remaining pairs", remaining)
-    assert len(queue) == 382996 and first == "1210012221112"
-    assert set(remaining) == {"110210122011", "110210211022"}
+    assert len(queue) == 383488 and first == "1211221201101211221121"
+    assert set(remaining) == {"12220210122011", "12220210211022"}
 
 
 def main():

@@ -1,6 +1,6 @@
 # Carrying information past one zero
 
-Research argument for [the generator](returns.py). The counting proofs are in [the overview](README.md). All labels are sufficient conditions. An omitted word may succeed in the arithmetic. The proofs use the Atlas residual and scalar lemmas and a short contact polynomial, cited where used. They do not use any edge or inferred state semantics of the previous graph.
+Research argument for [the generator](returns.py). The counting proofs are in [the overview](README.md). Two parts of the arithmetic proof are separated out for readability, [the coupled series](coupled.md) and [the short sign tests](jet-tests.md). All labels are sufficient conditions. An omitted word may succeed in the arithmetic. The proofs use the Atlas residual and scalar lemmas and a short contact polynomial, cited where used. They do not use any edge or inferred state semantics of the previous graph.
 
 ## 1. Convention and entry
 
@@ -13,12 +13,12 @@ Divide orders by the current $d=\operatorname{ord} X$. Use $O(a)$ for order at l
 
 Every recorded order, even when specified by an interval, is **one common number** at both places, relative to the current scale. Lower bounds on errors need only hold separately. The proof gives the same multipliers for any two inputs at the entry. We can include the formal residual $[x]$ among them. At 35 the opening 000 is strict and gives orders $(10,8)$ and the entry bounds by [Beyond 35 §2](../Beyond-35.md). Thus all subsequent stops on our paths satisfy $4D=5E_{\rm raw}$.
 
-Our entry is Z with the high flag. The basic Z conditions are
+Our entry is Z with the strict flag, which strengthens high by $J=o(5)$. The basic Z conditions are
 $$
  V_h=j X^3+o(3),\qquad U_{h+1}=o(5/3)
  \qquad(h\ge0),\qquad j=0,-1 .
 $$
-The weaker of the flags is called weak. Plus requires $V_h=O(4)$ and $U_{h+1}=O(2)$. High requires $V_h=O(9/2)$, $U_{h+1}=O(3)$, $J=O(5)$ and $\operatorname{ord}(J+X^5)=5$. The two-zero contact flag also implies plus. Its additional test is given in §6.
+The weaker of the flags is called weak. Plus requires $V_h=O(4)$ and $U_{h+1}=O(2)$. High requires $V_h=O(9/2)$, $U_{h+1}=O(3)$, $J=O(5)$ and $\operatorname{ord}(J+X^5)=5$. The two-zero contact flag also implies plus. The guard for each sign is given in §6 and [the short tests](jet-tests.md).
 
 By the [residual identity and scalar bound](../../notes/Witt-neighborhoods.md), reading $a$ gives the Witt sum $Sr+D_a(X)$. Before addition the shift contributes $(V_h,U_{h+1}^3)$ to rooted pairs. The zero scalar is $[X]$. A sign contributes
 $$
@@ -66,10 +66,11 @@ $$
 $$
 In particular, $2<t<7/3$ persists **with the same value**. For $7/3<t<5/2$ the value persists when $b\ell=0$, and otherwise $E'^3\sim b\ell (X')^7$. At $t=7/3$ track $E^3\sim\delta X^7$ when available. The coefficient becomes $\delta+b\ell$. A cancellation or unknown coefficient with $b\ell\ne0$ discards the test. When $b\ell=0$ the order persists even without a known coefficient.
 
-The following flags in the generator use these intervals. All endpoints of open intervals are excluded.
+The following flags in the generator use these intervals.
 
 | Flag | $t$ | Extra information |
 |---|---|---|
+| near, far | $(2,20/9)$, $(20/9,9/4)$ | subdivisions of s |
 | s | $(2,9/4)$ | preserved by pairs |
 | mid | $(9/4,7/3)$ | preserved by pairs |
 | wide (test wideN) | $(2,7/3)$ | preserved by pairs |
@@ -79,9 +80,20 @@ The following flags in the generator use these intervals. All endpoints of open 
 | f | $(2,5/2)$ | no pair test needed |
 | n | $(9/4,3)$ | $k>2+t$ |
 | fresh | $(5/2,3)$ | $k\ge5$ and the $j=1$ column below |
-| X | $(5/2,3)$ | $k=9/2$ and a continuing column |
+| X, Xfast, Xi, Xm | $(5/2,3)$ | $k=9/2$ and a continuing column |
+| P | $(5/2,3)$ | spreads at least $5/3,3$ |
+| early | $(5/2,27/10)$ | subdivision of P |
+| Pi, Pm | $(27/10,81/28)$, $(81/28,3)$ | subdivisions of P |
+| fit | $(5/2,27/10]$ | subdivision of fresh |
+| residue | $7/3$ or $(7/3,22/9)$ | [coupled series §2](coupled.md) |
 
 Here and below “discard” only weakens the label. For example a pair out of n or f is allowed and gives T with label $b$ and no exact test.
+
+### The stronger spreads
+
+In P use $U_i-X=O(5/3)$, $V_i-J=O(3)$. Equation (2) preserves both bounds under pairs. If $b=0$ then $E'=E^3+O(9)$, so $t$ persists. If $b\ne0$ and $\ell=0$ then $E'\sim cb^2X^5E$ of order $5+t<8$, since $3t>5+t$ and the first-coordinate error from the even spread costs at least 8 in the square comparison. This gives early. Otherwise restart the column below at $Y=X$ with both endpoint arrays zero, before applying the pair. No choice of square root affects zero arrays. At initial $\beta=0$ the words 1212 and 2121 have the additional early test in [pair_jets.py](pair_jets.py).
+
+All C starts used here have odd spread at least 3. At Z the positive even roots in fact have order at least 2 for the starts in this graph, by the explicit exit estimates in [the short tests](jet-tests.md). The odd sign scalar is common through orders below 6 and the odd carries have order at least 6 in the old units. At R and fresh use (5) or the I and G estimates below. The special half initialization out of I has odd spread at least 3 as well. The stronger odd spread persists by (2), since the one nonconstant displayed scalar coefficient costs 9.
 
 ### Column C
 
@@ -90,7 +102,7 @@ $$
  U_h/Y=1+C+c_h y+o(1/2),\qquad
  (V_h-\beta U_h^2)/Y^2=D+d_h y+o(1/2).
 $$
-Start at $(1,0)$ and $(c_h,d_h)=(-s(j+\epsilon_h),1-j-\epsilon_h)$. The three slots in the code represent $0,1,\ge2$. For $a,c$ use
+Start at $(1,0)$ and $(c_h,d_h)=(-s(j+\epsilon_h),1-j-\epsilon_h)$. For P the artificial choice of a square root can be made in an extension. Cubing the root and cubing the reference is compatible with the formulas. The three slots in the code represent $0,1,\ge2$. For $a,c$ use
 $$
  p'=\left(I+z\binom{1}{b}(\ell,cb)\right)p,\quad
  f=\zeta(\ell c_0+cb d_0),\quad
@@ -105,7 +117,7 @@ $$
  Y=X+J,\quad I=K-XJY=Y^3-\beta Y^4+o(4),\quad
  K_0=L+O(9),\quad L_0=U_2^9+O(18).
 $$
-Indeed the shift has rooted pairs $(V_h,U_{h+1}^3)$. Positive even carries cost at least 3 in rooted units and odd carries for $h\ge1$ cost at least 6. Thus the positive even roots are $O(2)$ and all odd roots equal $Y^3+O(4)$. This gives the $j=1$ start. Another zero has even roots $O(3)$ and odd roots $O(9/2)$, with slot one $O(5)$. See §6 for the stronger contact test.
+Indeed the shift has rooted pairs $(V_h,U_{h+1}^3)$. Positive even carries cost at least 3 in rooted units and odd carries for $h\ge1$ cost at least 6. Thus the positive even roots are $O(2)$ and all odd roots equal $Y^3+O(4)$. This gives the $j=1$ start. Another zero has positive even roots $O(3)$ and odd roots $O(9/2)$, with slot one $O(5)$. See §6 for the stronger contact test.
 
 Instead choose the sign $a$ after the single zero. The new first coordinate $A=I-aY^2$ has order 2. The new T discrepancy $T_*=B-aA^2$ is exactly
 $$
@@ -129,9 +141,10 @@ When the exact $\kappa$ is used it is common and less than 4. Otherwise we retai
 
 Here is the precision used in (4).
 
-* For $2<t<3$, $k>2+t$ gives $\operatorname{ord}F=4+t$. Indeed $L-\beta X^6=O(\min(3t,15/2))$, strictly later. This covers all $t<5/2$ in (1), and n and fresh by their additional hypotheses. In particular $t=9/4$ gives **$25/4$ before rescaling**.
+* For $2<t<3$, $k>2+t$ gives $\operatorname{ord}F=4+t$. Indeed $L-\beta X^6=O(\min(3t,15/2))$, strictly later. This covers all $t<5/2$ in (1), and n, fresh and P by their additional hypotheses. In particular $t=9/4$ gives **$25/4$ before rescaling**.
 * If $k=9/2$ and $t>5/2$, the middle term of $F$ wins at $13/2$, even if $t$ itself is unknown.
 * At a complete column with $D=0$, the coefficient at $13/2$, in units of $Y_{\rm col}^6 y$, is $d_0-\zeta(c_1-c_0)$. Here $Y_{\rm col}=\zeta y^2$ is the column reference of §2. A nonzero coefficient suffices. The code tests this even if $d_0=0$.
+* The tau test after an opposite repeated sign pair is proved in [coupled series §3](coupled.md). It gives raised.
 * One exceptional calculation with $\beta=0$ gives $\operatorname{ord} F=41/6$, hence $\kappa=41/12$. It is the fixed test in §6.
 
 When the first term wins, $\kappa=(4+t)/2$. The tag h combines the interior and boundary readings with $\kappa\in(3,10/3)$. For $\beta=0$ we sometimes keep only regular, meaning $3<\kappa<7/2$. Other tags encode the following **open** intervals or singleton values.
@@ -139,6 +152,7 @@ When the first term wins, $\kappa=(4+t)/2$. The tag h combines the interior and 
 | Tag | $\kappa$ | Tag | $\kappa$ |
 |---|---|---|---|
 | low | $(3,16/5)$ | raised | $(16/5,10/3)$ |
+| fast | $(13/4,67/20]$ | regular | $(3,7/2)$ |
 | short | $(3,10/3)$ | wide | $(3,7/2)$ |
 | high | $7/2$ | high2 | $(7/2,11/3)$ |
 | earlier | $(7/2,18/5)$ | later | $(18/5,11/3)$ |
@@ -172,7 +186,7 @@ One more short test is useful. From R take $a=c=-\beta$ in (2), now in current u
 $$
  E'=aX^5(E+X^3)+O(9).
 $$
-Thus $t'=(5+\operatorname{ord}(E+X^3))/3\in[8/3,3)$ if $h\ne-1$ or the required $\kappa$ is known. For fresh the corresponding expression has leading term $aX^5E$ at $5+t<8$. In this case the odd roots differ from $\beta X^2$ by order at least $t$ (§4), so even their cubed errors are later since $3t>5+t$. Both inputs have the $j=1$ column and the nonzero slot-2 minus slot-1 endpoint difference. By (2) this gives $k'=9/2$, the X flag. Outside this test the column still updates normally.
+Thus $t'=(5+\operatorname{ord}(E+X^3))/3\in[8/3,3)$ if $h\ne-1$ or the required $\kappa$ is known. For fresh the corresponding expression has leading term $aX^5E$ at $5+t<8$. In this case the odd roots differ from $\beta X^2$ by order at least $t$ (§4), so even their cubed errors are later since $3t>5+t$. Both inputs have the $j=1$ column and the nonzero slot-2 minus slot-1 endpoint difference. By (2) this gives $k'=9/2$, the X flag. For the three refinements Xfast, Xi and Xm the $t'$ ranges are those of early, Pi and Pm, respectively. For Xi use $31/10<\kappa<103/28$, for Xm use $\kappa\ge15/4$. Only the precision tags lying within the indicated ranges are used. Xfast includes $h\ne-1$ and the fresh case. The entering tail has even spread $5/3$ between slots $h\ge2$, by the common $\epsilon_h$ there, the next scalar gap, and the preceding odd differences of order at least $10/3$ before the sign. Thus one more pair from X gives the full spreads of P. In particular at $b=0$ it gives P with its $t'$ range preserved by the odd formula. Outside this test the column still updates normally.
 
 ## 4. The zero following a tie
 
@@ -197,7 +211,7 @@ The first order stays $e$. The odd roots now have leading term $X^9$ when $e\ge3
 * At $e=3$ we have $H=\gamma X^3+o(3)$, $\gamma=-1$ if the preceding $g=1$ and $\gamma=1$ if $g=0$. The former gives weak Z with $j=-1$. The latter gives $j=1$.
 * For $e\ge3$ a second zero gives plus. In fact the positive even roots then have order at least $\min(9,3e)$, and the odd roots at least $\min(27,2e+9)$, enough for $e<4$.
 
-For $G0s$ in the $g=0$, $e=3$ case, let $Y,I$ denote the first two coordinates immediately before $s$. Then $Y=H+O(9)$, and $I-Y^3$ has order $3\kappa$. Indeed the difference between the first positive even root of G and $H$ starts with $-E$ at $\kappa<4$, while the new slot-one carry costs at least 15. In $B-sA^2$ of §3 the term $Y^2(Y^3-I)$ therefore wins at $6+3\kappa<18$. This gives fresh with $t'=1+\kappa/2$. All odd roots give the same leading discrepancy because the even roots of G agree through orders below $9/2$. For $e>3$, $Y\sim H$ and $I\sim X^9$, so $-Y^2I$ wins at $2e+9$ and $t'=1+9/(2e)$. In both computations $A$ has order $2e$, the $K$ immediately before $s$ has order at least 27, and the odd roots there differ from $I$ by $O(27/2)$. The slot-two calculation as in (5) gives $k'\ge5$ since $3\cdot27/2>10e$. These give the intervals in the $0s$ row for $e>3$ by comparison with $18/5$ and $27/8$.
+For $G0s$ in the $g=0$, $e=3$ case, let $Y,I$ denote the first two coordinates immediately before $s$. Then $Y=H+O(9)$, and $I-Y^3$ has order $3\kappa$. Indeed the difference between the first positive even root of G and $H$ starts with $-E$ at $\kappa<4$, while the new slot-one carry costs at least 15. In $B-sA^2$ of §3 the term $Y^2(Y^3-I)$ therefore wins at $6+3\kappa<18$. This gives fresh with $t'=1+\kappa/2$. All odd roots give the same leading discrepancy because the even roots of G agree through orders below $9/2$. For $e>3$, $Y\sim H$ and $I\sim X^9$, so $-Y^2I$ wins at $2e+9$ and $t'=1+9/(2e)$. In both computations $A$ has order $2e$, the $K$ immediately before $s$ has order at least 27, and the odd roots there differ from $I$ by $O(27/2)$. The slot-two calculation as in (5) gives $k'\ge5$ since $3\cdot27/2>10e$. For $e>3$ compare $1+9/(2e)$ with $20/9$, $9/4$, $7/3$ and $5/2$. In particular a fast tag gives inter. An interval crossing $7/3$ can use n if below $18/5$ since $k'\ge5$. For $e=3$ and $\kappa\le67/20$, fresh can be refined to fit. At $e=3$ the odd spread after the sign is at least 18. The shifted even cube before the sign costs at least 27, the odd carry costs at least 18, and the scalar terms below 18 are common across slots.
 
 ### Reading a sign from G
 
@@ -213,7 +227,7 @@ When $e\ge3$ the order of $A$ is $2e$ and $B\sim X^9$. A further sign $s$ gives
 $$
  X'=X^9+O(12),\qquad J'=-cH^6+O(\min(27,8e)).
 $$
-Indeed the shift dominates the first slot, and cubing the even root at $-cH^2+O(9)$ gives the second. The new even spread is at least $27/2$ and the odd spread at least 27 before renormalization. For $e>3$ this gives T with label 0 and $t'=2e/3$. The code uses s for $e<10/3$, seven with no coefficient at $7/2$, and may discard the other readings. For $e=3$ we have label $-c$. If $\operatorname{ord}(H-\gamma X^3)=\kappa<4$, the leading difference of $H^6$ and $X^{18}$ has order $9+3\kappa<21$, proving $t'=1+\kappa/3$. Compare with $15/4$ to get s, wide or mid. With no known $\kappa$ only the label is used. The alternative zero after $c$ at $e=3$ is the bridge in §5.
+Indeed the shift dominates the first slot, and cubing the even root at $-cH^2+O(9)$ gives the second. The new even spread is at least $27/2$ and the odd spread at least 27 before renormalization. For $e>3$ this gives T with label 0 and $t'=2e/3$. For $e<10/3$ this gives near. For $e<7/2$ we can also use wide. For $7/2<e<15/4$ use inter. At $7/2$ use [the coefficient calculation](coupled.md) and at $15/4$ use n. For $e>15/4$ use early. To check the spreads needed for the latter two cases, the incoming R has even spread at least $5/3$ between indices at least two. At G the positive even roots therefore differ by $O(5)$ and after $c$ the odd spread is at least 15 by cubing. After $s$ the even spread is at least 15, giving $5/3$ in the new units. For $e=3$ we have label $-c$. If $\operatorname{ord}(H-\gamma X^3)=\kappa<4$, the leading difference of $H^6$ and $X^{18}$ has order $9+3\kappa<21$, proving $t'=1+\kappa/3$. Compare with $15/4$ to get s, wide or mid, and with $11/3$ for near. With no known $\kappa$ only the label is used. The alternative zero after $c$ at $e=3$ is the bridge in §5.
 
 ### The interior state and its exit
 
@@ -242,7 +256,9 @@ There are three refinements for an odd number of **further** signs in I after $G
 $$
  (-aX^{18},-cE^{18})
 $$
-up to those same common cubings. In particular $t'=e$. At $e=7/3$ the cubed discrepancy relative to the seventh power has coefficient $ca$, since the original nonzero leading unit is in $\mathbb F_3$ and its 18th power is 1. This also holds for seven with unknown sign. At $7/3<e<5/2$ use inter. At $e=5/2$, $E^2\sim\zeta X^5$, so the shifted term adds $-c\zeta$ to all three $d_h$ of the $j=1$ column. Indeed the pre-sign positive even roots now have order exactly $5/3$, and their cubes contribute at that endpoint, leaving the even update unchanged. This explains the exceptional initialization in the half row.
+up to those same common cubings. In particular $t'=e$. At $e=7/3$ the cubed discrepancy relative to the seventh power has coefficient $ca$, since the original nonzero leading unit is in $\mathbb F_3$ and its 18th power is 1. This also holds for seven with unknown sign. At $7/3<e<5/2$ use inter. At $e=5/2$, $E^2\sim\zeta X^5$, so the shifted term adds $-c\zeta$ to all three $d_h$ of the $j=1$ column. Indeed the pre-sign positive even roots now have order exactly $5/3$, and their cubes contribute at that endpoint, leaving the even update unchanged. This explains the exceptional initialization in the half row. In the seven case after a C input, and for half after an initial strong Z sign, [coupled series §3](coupled.md) proves two stronger tests through arbitrarily many such pairs.
+
+More generally the two possible I ratios, written in terms of the original $e$ at G, are $9/(2e)$ and $2e/3$. The associated T orders on exit are $27/(4e)$ and $e$. For early both ratios exceed $5/3$ and each T order is in fit. For $e=5/2$ the first gives exactly $27/10$. For P or fit the second ratio exceeds $5/3$. For Pi the first T order is inter, and for Pm it is mid. For mid and inter themselves the first ratio is above $5/3$ and the second exit can reuse the same interval. These are the speed choices in interior. In the transient case $e>3$ the $Gc0s$ comparison is $27/(4e)$ against 2. When it is greater and $e>16/5$ the order is in near, and when it is smaller the I ratio exceeds $5/3$. The fast interval remains strictly below $27/8$.
 
 ## 5. The second entry and the resonance at $9/4$
 
@@ -264,23 +280,19 @@ at this T. When $0<\eta<3/4$ is known, the new discrepancy has exact ratio $2+\e
 
 ### When the extra test is justified
 
-In the direct case above, if the **incoming** T had $t\ge9/4$, the relative correction to $A^9$ costs at least $9/4$ in the old units. In $E_*^4$ the relative correction costs exactly 2. Thus the new $\eta=2/4=1/2$. All incoming columns, including the X case, and all other flags marked direct in the generator have the required lower bound.
-
-To follow the extra information under pairs, write $E=H_*+\delta X^{7/3}+o(7/3)$ where $H_*$ has order $9/4$ and $H_*^4-uX^9$ has order strictly above $9+1/12$. Initially take $H_*=E$ and $\delta=0$. After a pair take $H_*'=H_*^3$. Since $X'=X^3+O(4)$, the strict inequality persists. Formula (3) gives $\delta'=\delta+b\ell$. A nonzero coefficient certifies $\eta=1/12$. The numeric flag 0 remembers the coefficient but makes no further claim about $\eta$.
-
-After the **first** pair out of direct, even a zero coefficient provides a test. For $b=0$, $E'=E^3+O(9)$ by the initial stronger odd spread and (2), so $\eta=1/2$ persists. For $b\ne0$ and $\ell=0$ the unique next term is $cb^2X^5E$ at $29/4$, giving $\eta=1/6$ in new units. This is the flag first.
+In the direct case above, if the **incoming** T had $t>20/9$, the relative correction to $A^9$ costs strictly more than 2 in the old units. In $E_*^4$ the relative correction costs exactly 2, hence $\eta=1/2$. This includes columns without an exact order as the column already gives $t\ge7/3$. When $2<t<20/9$ the first relative correction to $A$ comes from $E$ in $Y$ and costs $t-2$, hence $\eta=9(t-2)/4<1/2$. In this case the code uses bridge, which retains the test only until a further pair. The direct flag persists under **all** pairs by [the determinant argument](coupled.md). All flags that authorize the extra test give near on exit.
 
 ### Bridge at $e=3$
 
 For $Gc0$ in §4, put $U=-cH^2+O(9)$, $V=X^9+O(12)$ after the sign. These have orders 6 and 9. Their spreads are at least 9 and $27/2$. Repeating the shift calculation above gives ZL and, after $s$,
 $$
- A=-s H^4+O(15),\qquad E_*=X^{27}+O(33)
+ A=-s H^4+O(15),\qquad E_*=X^{27}+X^{33}+o(33)
 $$
-in the original units. For instance $Y^2UVY$ costs 33 and $V_1^3=X^{27}+O(36)$ where $V_1$ is the rooted odd slot after $c$. The same spread bounds suffice for (1). Thus again $t=9/4$ and $u=-s$. When $\operatorname{ord}(H-\gamma X^3)=\kappa<11/3$, the correction in $A^9$ costs exactly $9(\kappa-3)<6$ above its leading power. It precedes any correction in $E_*^4$. The flag bridge certifies $\eta=9(\kappa-3)/12$ until the next pair.
+in the original units. Indeed $Y^3UV$ has leading term $X^{33}$ because $H\sim\pm X^3$, while the cubed even difference in $Y^2(U^3-M_1^3)$ costs at least $12+27=39$, and $V_1^3=X^{27}+O(36)$ where $V_1$ is the rooted odd slot after $c$. The same spread bounds suffice for (1). Thus again $t=9/4$ and $u=-s$. When $\operatorname{ord}(H-\gamma X^3)=\kappa<11/3$, the correction in $A^9$ costs exactly $9(\kappa-3)<6$ above its leading power. It precedes any correction in $E_*^4$. Thus $\eta=9(\kappa-3)/12$. For $\kappa>11/3$ instead $\eta=1/2$. Use direct when the resulting $\eta\ge1/4$ is ensured, bridge when only the immediate test is used. A range containing $11/3$ can discard both.
 
 ## 6. Short tests when the column does not suffice
 
-All words in this section are in the orientation with initial sign 1. Negating the input and all signs negates the output by the residual identity. The generator records candidate words at entry, retains only matching pair prefixes, and uses the final discrepancy test **after** the six indicated signs. All earlier stops must already pass by the other rules.
+All words in this section are in the orientation with initial sign 1. Negating the input and all signs negates the output by the residual identity. The generator records candidate words at entry, retains only matching pair prefixes, and uses a discrepancy or contact test only **after** the indicated signs. See [the complete table of guards](jet-tests.md). All earlier stops must already pass by the other rules.
 
 ### Three pairs from plus or R
 
@@ -310,7 +322,7 @@ Use (2) three times. The four starting pairs suffice since each update removes o
 | R | 222111, 222211 | $z^{138}-z^{120}u^3+O(144)$ |
 | R | 222122, 222222 | $z^{120}u^3-z^{138}+O(144)$ |
 
-These are polynomial checks in [jets.py](jets.py). Each stored expression is a polynomial plus an unknown of known minimum order. Multiplication propagates both remainders. Cubing triples the precision by Frobenius. The second row is used only if $\operatorname{ord}_X E<10/3$ is known. In the last two rows use $u-z^6=E+X^3$ of known order below 4 in $X$ units. These are precisely the guards in remember. All resulting ratios lie strictly between $5/2$ and 3. The initial even spreads between slots $h\ge2$ are at least $5/3$ in $X$ units, sufficient here also just for slots 2 and 3 and their successors. Thus $k\ge5$ by (2), as required for n.
+These are polynomial checks in [jets.py](jets.py). Each stored expression is a polynomial plus an unknown of known minimum order. Multiplication propagates both remainders. Cubing triples the precision by Frobenius. The second row here applies if $\operatorname{ord}_X E<10/3$ is known. In the last two rows use $u-z^6=E+X^3$ of known order below 4 in $X$ units. The late cases in remember require a further calculation in [the short tests](jet-tests.md). All resulting ratios lie strictly between $5/2$ and 3. The initial even spreads between slots $h\ge2$ are at least $5/3$ in $X$ units, sufficient here also just for slots 2 and 3 and their successors. Thus $k\ge5$ by (2), and the improved odd spread gives P.
 
 For the fixed test of §3, take just the first pair $1c$ after the initial sign 1 out of plus. Now $\beta'=0$ and in $z$ units the new $X=-z^6+z^8+O(10)$, $J=z^{15}+O(18)$, $K-X^3=z^{27}+O(33)$, $L=O(45)$. Substitution in (4) gives $F=z^{41}+O(42)$, also checked by the script.
 
@@ -325,6 +337,15 @@ $$
  C_\sigma=-X^2K+X^5+L+XJK-\sigma X^3K+O(13/2)
           =(2\beta-\sigma)X^6+X^4E+O(\min(13/2,3t)).
 $$
-This last error bound explicitly allows $t<7/3$. If $\sigma\ne-\beta$ the result has order 144. In the matching case $t<7/3$ gives $138+3t$, since $3t>4+t$. For $t>7/3$ the answer is 145. We apply the contact flag only away from $t=7/3$. For columns a zero coefficient of $z$ in the second component already guarantees $t>7/3$, even when the endpoint is unavailable. All these readings divided by 54 lie in $(5/2,3)$. The first seven signs are processed by the ordinary rules, which also supply $k\ge5$ at their end. This proves the remaining n tests.
+This last error bound explicitly allows $t<7/3$. If $\sigma\ne-\beta$ the result has order 144. In the matching case $t<7/3$ gives $138+3t$, since $3t>4+t$. For $t>7/3$ the answer is 145. At equality with known leading term $E^3\sim X^7$ the order is also 145. For residue the second coefficient settles the cancellation as in [coupled series §2](coupled.md).
+
+For a column with $t=7/3$, keeping $K-X^3$ explicitly gives
+$$
+ C_\sigma=X^4 E-X^2(K-X^3)+O(7),\qquad
+ F_W=X^{138}\big(E^3+X^7-X^{-6}(K-X^3)^3\big)+O(146).
+$$
+To see the first error, expand the first equality for $C_\sigma$ above with remainder $O(7)$ before replacing $K$ by $X^3$. In $Y^5$ the correction $2X^4 J$ cancels the $X^4J$ from $I$, and $L-\beta X^6=O(7)$. For the second formula $Y-X=O(2)$, and the $126$th power raises the relative gap by at least a factor nine.
+
+Through orders strictly below $15/2$ in the parentheses the test is $D+z(1+C)$, as in [Zero and 89 §3](../Zero-and-89.md). For a complete column include the endpoint in units of $Y_{\rm col}^6 y^3$. Cubing $E$ contributes $d_0$, the seventh power contributes $\zeta c_0$, and the cubed even difference contributes $-\zeta(c_1-c_0)$. Their sum is $d_0-\zeta(c_0+c_1)$. Nonzero suffices. The ninth-sign test of [the short tests](jet-tests.md) goes one step further when the endpoint also vanishes. All these readings divided by 54 lie in $(5/2,27/10)$. The first seven signs are processed by the ordinary rules, which also supply the stronger spreads by their end.
 
 These cases exhaust the emitted blocks. Inside a block the proof supplies a common first-coordinate order at every intermediate stop. The graph uses only complete blocks and their prefix tries. In particular no terminal observation can cure a preceding undecided stop.
