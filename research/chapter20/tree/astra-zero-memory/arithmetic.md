@@ -24,7 +24,7 @@ By the [residual identity and scalar bound](../../notes/Witt-neighborhoods.md), 
 $$
  -aX^2+\epsilon_h X^3+O(10/3),\qquad aX^4+X^5+O(6)
 $$
-in rooted units, with $\epsilon_0=\epsilon_1=0$, $\epsilon_h=1$ thereafter. These are the [endpoint](../../notes/Witt-tensor.md) and [gap](../Conservation.md) estimates. For $h=1,2,3$ the even scalar has the extra terms $aX^{10/3}+X^{11/3}+O(4)$. At $h=1$ the odd scalar error is $O(7)$. [jets.py](jets.py) verifies the low coefficients by normalized integral ghosts with a common truncation through degree 107, then reflection. Changing an earlier lift by a multiple of 3 changes its $3^m$-th power by a multiple of $3^{m+1}$.
+in rooted units, with $\epsilon_0=\epsilon_1=0$, $\epsilon_h=1$ thereafter. These are the [endpoint](../../notes/Witt-tensor.md) and [gap](../Conservation.md) estimates. For $h=1,2,3$ the even scalar has the extra terms $aX^{10/3}+X^{11/3}+O(4)$. At $h=1$ the odd scalar error is $O(7)$. [jets.py](jets.py) verifies the low coefficients by normalized integral ghosts with a common truncation through degree 297, then reflection. Changing an earlier lift by a multiple of 3 changes its $3^m$-th power by a multiple of $3^{m+1}$.
 
 Exactly, if $F=X$ for zero and $F=-aX^2$ for a sign, the first two new coordinates are
 $$

@@ -19,12 +19,12 @@ def prod(p, q, limit):
     return r
 
 
-def scalar(n=7):
-    """Integral ghost inversion for sign +1 through X^107 at every index."""
+def scalar(n=9):
+    """Integral ghost inversion for sign +1 through X^297 at every index."""
     D = []
     for j in range(n):
         q = 3 ** (j // 2)
-        lim = 108
+        lim = 298
         m = 3**j
         c = {
             i: F(comb(m, i), m) - F(comb(3 * m, i), 3 * m)
@@ -43,14 +43,18 @@ def scalar(n=7):
             assert {i: t for i, t in D[j].items() if i < 7 * q} == wanted
         else:
             wanted = {2 * q: 2}
-            if j >= 2:
+            if j == 8:
+                wanted[270] = 1
+            if 2 <= j <= 6:
                 wanted.update({10 * q // 3: 1, 11 * q // 3: 1})
             if j >= 4:
                 wanted[3 * q] = 1
-            assert {i: t for i, t in D[j].items() if i < 4 * q} == wanted
+            assert {i: t for i, t in D[j].items() if i < min(4 * q, 297)} == wanted
+    assert D[2][12] == 1 and D[8][270] == 1
+    assert {k for k in D[8] if k < 297} == {162, 243, 270}
     assert not D[3].get(21)
     assert D[1] == {4: 1, 5: 1, 7: 2, 8: 2}
-    print("scalar slots 0 through 6 verified")
+    print("scalar slots 0 through 8 verified")
 
 
 class Jet:

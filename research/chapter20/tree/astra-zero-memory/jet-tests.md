@@ -10,7 +10,7 @@ At first weight $d$ (in thirds), (2) is applied to each remaining rooted pair. I
 $$
  c_A=\min(6d,9d/2+66),\qquad c_B=\min(10d,15d/2+66)
 $$
-respectively. In $H=J-aX^2$ the cutoff $\max(c_A,c_B-6d)$ suffices since the other three factors of $H^4$ already cost $6d$. All weights are positive. Each discarded part and the original error bound of (2) are covered together by a new variable at the cutoff. A final subtraction uses the last odd cutoff. The sole late refinement below replaces an entire slot by a separately justified expression.
+respectively. In $H=J-aX^2$ the cutoff $\max(c_A-2d,c_B-6d)$ suffices since the other factor of $H^2$ costs $2d$ and the other three factors of $H^4$ already cost $6d$. All weights are positive. Each discarded part and the original error bound of (2) are covered together by a new variable at the cutoff. A final subtraction uses the last odd cutoff. The sole late refinement below replaces an entire slot by a separately justified expression.
 
 A monomial of stored weight $k$ and distinguished degree $m$ has weight at least $k+m h$ when the variable has extra weight $h$. For a claimed winner the actual weight is exactly this expression, since it uses no other unknowns. The program checks strict minimality throughout each open interval by comparing the affine differences at both endpoints and excluding identical lines. Closed left endpoints are checked separately. At an infinite right endpoint one uses the slope. In that case the winner has degree zero, also allowing a zero input series. Comparing the winning line to $5d/2$ and $27d/10$ proves the stated open bounds. For P the reference is $x=z^2$ instead and the same calculation uses two pairs.
 

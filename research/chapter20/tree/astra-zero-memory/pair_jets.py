@@ -35,8 +35,10 @@ class Poly:
     def __mul__(self, other):
         if isinstance(other, int):
             return Poly({k: other * v for k, v in self.p.items()})
+        if self.v + other.v >= limit:
+            return Poly({})
         p = Counter()
-        items = sorted(other.p.items())
+        items = sorted((k, v) for k, v in other.p.items() if k[0] + self.v < limit)
         for (a, x), c in self.p.items():
             if a + other.v >= limit:
                 continue
@@ -49,7 +51,10 @@ class Poly:
     __rmul__ = __mul__
 
     def __pow__(self, n):
+        global limit
         assert n > 0
+        if n * self.v >= limit:
+            return Poly({})
         if n == 1:
             return self
         if n % 3 == 0:
@@ -60,7 +65,13 @@ class Poly:
                     if 3 * k < limit
                 }
             ) ** (n // 3)
-        return self * self ** (n - 1)
+        # Discard only terms already too expensive after the last factor.
+        limit -= self.v
+        try:
+            tail = self ** (n - 1)
+        finally:
+            limit += self.v
+        return self * tail
 
     def seal(self):
         # Cover all missing summands regardless of their coefficients.
@@ -79,15 +90,15 @@ def z(k):
     return Poly({(k, ()): 1})
 
 
-def step(r, beta, a, c, late=False):
+def step(r, beta, a, c, late=False, *, budget=66, exact_first=False):
     global limit
     X, J = r[0]
     d = X.v
-    # Terms retained below these cutoffs only use H below 9d/2+66.
+    # Terms retained below these cutoffs only use H below max(ca-2d,cb-6d).
     # H^2 costs H+2d and H^4 costs H+6d, even before cancellation.
-    ca = min(6 * d, 9 * d // 2 + 66)
-    cb = min(10 * d, 15 * d // 2 + 66)
-    limit = max(ca, cb - 6 * d)
+    ca = min(6 * d, 9 * d // 2 + budget)
+    cb = min(10 * d, 15 * d // 2 + budget)
+    limit = max(ca - 2 * d, cb - 6 * d)
     H = J - a * X**2
     limit = ca
     M = a * X**4 + X**5 - c * H**2
@@ -97,6 +108,11 @@ def step(r, beta, a, c, late=False):
     for h, (U, V) in enumerate(r[1:]):
         limit = ca
         X1 = (U**3 + M).seal()
+        if exact_first and not h:
+            # For the refined Z inputs only. See transverse.md.
+            assert d == 6 and a == c == 2 and beta == 1
+            limit = 39
+            X1 = (U**3 + a * X**4 + X**5 - c * (J - a * X**2) ** 2 + z(36)).seal()
         limit = cb
         J1 = (V**3 + L + int(h > 0) * X**9).seal()
         if late and not h:

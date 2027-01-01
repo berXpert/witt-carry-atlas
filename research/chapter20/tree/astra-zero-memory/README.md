@@ -5,27 +5,33 @@ Base [ff62d4b](https://github.com/berXpert/witt-carry-atlas/tree/ff62d4bdbfa3d3b
 
 **Dimension one remains open.** This is a computer-assisted research argument using the stated Witt residual, scalar and short contact identities. Its arithmetic proof has not been independently reviewed or formalized in Lean. The graph inequalities are exact, conditional on the arithmetic interpretation for the conclusions about 35. The separate ghost checks have finite horizons.
 
-Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use two sufficient graphs of strictly surviving paths. The [sign continuation graph](continuation.md) contains the [base graph](returns.py) and supplies the strongest dimension bounds here. The base graph has an exactly solved worst case.
+Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use three nested sufficient graphs of strictly surviving paths. The [refined graph](refinement.md) extends the [sign continuation graph](continuation.md), which in turn contains the [base graph](returns.py). The base graph has an exactly solved worst case.
 
 | Question | Result from this construction |
 |---|---|
 | How many assignments work for **every finite mask**? | At least $13056^{s_n/14}$ with no prefactor, [sharp for the base graph](sharp.md) |
-| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99959912$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
-| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99983138$ |
-| What if we may choose the distribution too? | $\boxed{0.99983787532<\dim_H S_{35}\le1}$ |
-| What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99844266199$ bits per digit and ternary dimension $>0.99115486316$ |
+| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99979603$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
+| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99991420$ |
+| What if we may choose the distribution too? | $\boxed{0.99991642417<\dim_H S_{35}\le1}$ |
+| What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99888889734$ bits per digit and ternary dimension $>0.99259362543$ |
 
 For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the graph. The census does not enter the infinite bounds.
 
 The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $13056^{s_n/14}$ here. The latter gives over 0.97660181 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
 
+## What the zeros cost in the refined graph
+
+The [renewal estimate](renewal.md) puts the dimension cost of retaining the ordinary independent zero law between 0.00000091 and 0.00000223 **within the refined graph**. The larger remaining loss comes from the incomplete arithmetic rules. The graph has only 14 missing digit transitions after minimization. Its upper growth bound still lies strictly below 3. A convergence argument or another construction is needed for dimension one.
+
+The refinement carries the leading coefficient through arbitrarily many returns of order $27/10$ or $81/28$. It also detects when a polynomial combination of the first two slots rules out all future sign cancellations. See [the row test](transverse.md) and [the additional return rules](refinement.md). With at least two separating zeros all sign runs through 11 are allowed, with at least three zeros all through 15. At length 15 the refined graph accepts every assignment on 32,753 masks covering 14,254,699 words. Including partial masks gives 14,348,475 of the 14,348,907 words. Its worst accepted fraction at this length is $127/128$.
+
 ## A free sign tail after finitely many choices
 
 The [new sign argument](continuation.md) follows a polynomial row backwards from a prospective tied stop. If all earlier terms cancel, a distinguished later term has to survive. In particular, from the strict entry, each of 11111, 11122, 11211 and 11222, and their reflections, allows **every** further sign. Including the two disjoint seven-sign cases and their reflections gives fair-sign survival probability at least $9/32$.
 
-After allowing zeros the larger graph certifies the repeatable masks $ss0(ss)^n0s^j000$ for all $n,j\ge1$. It also certifies $ss0s0ss0s0s^j0000$ for every $1\le j\le11$. Every sign assignment works and the families may be concatenated. This includes all assignments of the earlier graph's worst case.
+After allowing zeros the sign continuation graph certifies the repeatable masks $ss0(ss)^n0s^j000$ for all $n,j\ge1$. It also certifies $ss0s0ss0s0s^j0000$ for every $1\le j\le11$. Every sign assignment works and the families may be concatenated. This includes all assignments of the earlier graph's worst case.
 
-At length 15 the larger graph accepts every assignment on 32,717 masks, 14,010,987 words altogether. Including partial masks gives 14,344,207 accepted words of 14,348,907. The smallest accepted fraction is $31/32$. The [renewal estimate](renewal.md) for the enlarged graph puts the dimension cost of keeping the exact iid zero law between 0.00000232 and 0.0000065. These are costs within the graph.
+At length 15 the sign continuation graph accepts every assignment on 32,717 masks, 14,010,987 words altogether. Including partial masks gives 14,344,207 accepted words of 14,348,907. The smallest accepted fraction is $31/32$. The [renewal estimate](renewal.md) for the enlarged graph puts the dimension cost of keeping the exact iid zero law between 0.00000232 and 0.0000065. These are costs within the graph.
 
 The following sections detail the **base graph**, including the uniform estimate for every mask. The [additional proofs and counts](continuation.md) are separate so its worst-case equality can be checked independently.
 
@@ -138,4 +144,4 @@ The fiber dimension is $>0.42038314$, close to the ambient typical-mask value $\
 
 ## What still costs entropy?
 
-The simpler integer table (1) leaves a strictly positive allowance $-\log r$ per position. The digit graph itself has upper growth strictly below 3. Larger windows on that **same** graph cannot close the dimension question. A sufficient next result would be a family of justified graphs with positive entry potentials and $r$ tending to 1. The same cylinder argument would suffice even with different fixed windows for each graph, with no requirement of positive Haar measure. Alternatively, in a family with the reset property of [the renewal calculation](renewal.md), it suffices that the expected log loss per cycle divided by the expected number of runs per cycle tends to zero. The two constructions do not yet supply a convergence theorem.
+The simpler integer table (1) leaves a strictly positive allowance $-\log r$ per position. The digit graph itself has upper growth strictly below 3. Larger windows on that **same** graph cannot close the dimension question. A sufficient next result would be a family of justified graphs with positive entry potentials and $r$ tending to 1. The same cylinder argument would suffice even with different fixed windows for each graph, with no requirement of positive Haar measure. Alternatively, in a family with the reset property of [the renewal calculation](renewal.md), it suffices that the expected log loss per cycle divided by the expected number of runs per cycle tends to zero. These constructions do not yet supply a convergence theorem.

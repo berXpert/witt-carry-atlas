@@ -103,3 +103,20 @@ Using the unrounded rational expectation bounds gives the following results.
 | Unrestricted dimension | 0.99983787532 | 0.99983787533 |
 
 Thus the cost of keeping the exact ordinary mask law is strictly between 0.00000232 and 0.0000065 in this graph. Both sufficiency arguments still leave a gap to one.
+
+## 5. The refined graph
+
+For [the refinement](refinement.md) the verifier uses **five** consecutive zeros as a reset. Every surviving assignment is back at folded state 0 after five zeros. In §1 group the runs by fives, with success probability $1/243$ per group. This changes the cycle distribution, preserving independence, finite second moments and the identities per run. No other change in the argument is needed. The 2,402 live folded states have 198 live destinations of a zero. With the same 38,762 contexts the two-sided inequalities give
+$$
+                 -0.000282762 < \gamma < -0.000278493 .
+$$
+Using the full rational expectations yields these strict bounds.
+
+| Quantity for the refined graph | Lower | Upper |
+|---|---:|---:|
+| Bits per sign for almost every prescribed mask | 0.99979603 | 0.99979911 |
+| Fiber dimension for those masks | 0.42053404 | 0.42053534 |
+| $d_{\rm iid}$ | 0.99991420 | 0.99991551 |
+| Unrestricted dimension | 0.99991642417 | 0.99991642418 |
+
+In this graph keeping the ordinary iid projection costs more than 0.00000091 and less than 0.00000223 in dimension. Most of the remaining gap already exists before imposing the projection. No positive cost for the actual strict set follows from an upper bound on the graph.

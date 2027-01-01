@@ -105,8 +105,12 @@ def within(k, y, x):
     raise ValueError(k)
 
 
-def run(D, extended=False):
-    if extended:
+def run(D, extended=False, refined=False):
+    if refined:
+        from refinement import blocks
+
+        S, R = blocks()
+    elif extended:
         from continuation import blocks
 
         S, R = blocks()
@@ -160,20 +164,32 @@ def run(D, extended=False):
                             assert power == 1
                         if s[2] == 0:
                             assert 2 * y == 5 * x
-                        else:
+                        elif not refined:
                             assert 27 * y < 70 * x
                     else:
                         assert y == 2 * x
                     ii = (3 * i + a + 1) * 3 + 1
                     if ii + 2 < n:
                         assert D[ii] == y and D[ii + 1] == D[ii + 2] == 3 * x
-            elif s[0] == "I":
+            elif s[0] in ("I", "OI"):
                 assert 2 * p > 3 * x and p == q < 2 * x
-                if s[1] == 1:
+                if s[1] == 1 or (s[0] == "OI" and s[4]):
                     assert 3 * p > 5 * x
+                if s[0] == "OI" and not s[4]:
+                    assert 3 * p <= 5 * x
             else:
                 assert p == q == 2 * x, (p, q, x)
-                if s[0] == "GD" or (
+                if s[0] == "OG":
+                    prior = (i - 4) // 9
+                    assert {
+                        "27": 10 * x == 27 * D[prior],
+                        "81": 28 * x == 81 * D[prior],
+                        "pi": 27 * D[prior] < 10 * x and 28 * x < 81 * D[prior],
+                        "pm": 81 * D[prior] < 28 * x and x < 3 * D[prior],
+                    }[s[1]]
+                if s[0] == "Mild":
+                    assert 56 * x == 193 * D[(i - 4) // 9]
+                if s[0] in ("GD", "OG", "Mild") or (
                     s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN")
                 ):
                     for a in (1, 2):
@@ -191,7 +207,7 @@ def run(D, extended=False):
             for c in v:
                 h = 3 * h + 1 + int(c)
             if h < n:
-                for target in k if extended else [k]:
+                for target in k if extended or refined else [k]:
                     go(h, target, w + v)
 
     go(0, 0, "")
@@ -211,15 +227,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("formal", type=Path)
     parser.add_argument("actual", type=Path, nargs="?")
-    parser.add_argument(
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--refined", action="store_true", help="audit refinement.py")
+    choice.add_argument(
         "--extended",
         action="store_true",
         help="audit the union of proof rules in continuation.py",
     )
     args = parser.parse_args()
     formal = read(args.formal)
-    run(formal, args.extended)
+    run(formal, args.extended, args.refined)
     if args.actual:
         actual = read(args.actual, formal)
         print("all", len(actual), "raw pairs agree with (10f, 8f)")
-        run(actual, args.extended)
+        run(actual, args.extended, args.refined)

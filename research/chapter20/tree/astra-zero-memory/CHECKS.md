@@ -74,3 +74,17 @@ python3 audit.py --extended "$out/formal13" "$out/real13"
 [continuation.py](continuation.py) retains all base edges and adds overlapping proof options justified in [the continuation argument](continuation.md). The optional export flag takes a JSON path as above. Here the block targets are lists of alternatives. The small polynomial script checks the additional finite expansions. The 162 tests of pair_jets also check that their leading order differs from $8/3$ throughout the guarded intervals.
 
 The enlarged certificate includes every assignment of both families in [§6](continuation.md) and the listed free-sign cylinders. The extended renewal check recomputes the zero reset and both potential tables with 157 rows. The extended census checks all proof choices, reaching 537,907 block boundaries with children in 1,783 states. The product comparison with the pinned old graph visits 432,265 pairs. The earlier witnesses 12220210122011 and 12220210211022 are covered. Other paths still reach the two unresolved pairs, for example 1221110210122011 and 1221110210211022. The first old-only word is unchanged. These comparisons are diagnostics and have no role in proving the union's growth.
+
+## Refined graph
+
+```sh
+python3 transverse.py
+python3 refinement.py
+python3 renewal.py --refined
+python3 frontier.py --refined
+python3 audit.py --refined "$out/formal13" "$out/real13"
+```
+
+Use the current jets and pair_jets scripts above as well. The scalar check now includes slots 0 through 8. [transverse.py](transverse.py) verifies the 80 projected rows, the T00 contact identity for group E, 109 direct short guards and 66 stronger-entry tests. See [the proof and precision schedule](transverse.md). The graph script accepts the same export flag as continuation. Its [proof](refinement.md) describes the additional return labels. The renewed potentials check 198 live zero destinations and use the five-zero return.
+
+The arithmetic audit checks 826,637 boundary occurrences with children in 1,813 distinct states for each table. As in the earlier graphs, this checks only predictions visible in the first-order census. The refined product with the pinned graph reaches 432,759 pairs. All 70 controls pass, and the first old-only word and two remaining 470/472 witnesses agree with the extended comparison.
