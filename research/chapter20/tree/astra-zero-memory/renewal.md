@@ -81,7 +81,7 @@ $$
 
 All weights $x,z$ are integers divided by $2^{49}$. At $1^{58}$ use an indicator for $x^-$ and the all-ones column for $x^+$. The lower indicator requires at least one path after $j$ signs and a zero to a positive component of $z^-(\emptyset)$, for **every** $j\ge58$. The Boolean preimage computation in tail_support checks the support for successive lengths until it becomes fixed, including the first length 58. Thus (4) holds with $r^-=2^{-j-49}$ and $r^+=4$ for each such $j$. The event probability is $(2/3)^{58}$ and its conditional mean $j$ is 60.
 
-The floating-point iteration proposes leaf integers only. The geometric comparisons use unbounded integer cubes. The linear products use exact counts, signed 64-bit products only when their row-sum bound suffices and Python integers otherwise. The non-tail rates are rounded outwards to multiples of $10^{-11}$ by integer division. Each prefix probability is $2^{s(u)}3^{-|u|}$. For each logarithm in this part, sum the first 15 odd powers of $(r-1)/(r+1)$ in the expansion of $2\operatorname{atanh}$ using signed floors at scale $10^{15}$. The absolute argument is at most $1/3$, so the remaining series costs less than one unit at that scale. Allow all 15 floor errors in the upper direction. This proves
+Floating point proposes both leaf integers and internal geometric-mean entries. Exact inequalities certify every accepted proposal. The geometric comparisons use unbounded integer cubes. The linear products use exact counts, signed 64-bit products only when their row-sum bound suffices and Python integers otherwise. The non-tail rates are rounded outwards to multiples of $10^{-11}$ by integer division. Each prefix probability is $2^{s(u)}3^{-|u|}$. For each logarithm in this part, sum the first 15 odd powers of $(r-1)/(r+1)$ in the expansion of $2\operatorname{atanh}$ using signed floors at scale $10^{15}$. The absolute argument is at most $1/3$, so the remaining series costs less than one unit at that scale. Allow all 15 floor errors in the upper direction. This proves
 $$
               -0.00073754<\gamma<-0.000723014.
 $$
@@ -120,3 +120,7 @@ Using the full rational expectations yields these strict bounds.
 | Unrestricted dimension | 0.99991642417 | 0.99991642418 |
 
 In this graph keeping the ordinary iid projection costs more than 0.00000091 and less than 0.00000223 in dimension. Most of the remaining gap already exists before imposing the projection. No positive cost for the actual strict set follows from an upper bound on the graph.
+
+## 6. The deep graph
+
+[Deep graph counts](deeper.md#counts) give the five-zero version of this calculation and its exact cutoffs. Use the updated reset length throughout the conditioning step, as in the code. The additional edges of [the length-16 graph](bands.md) can only increase the set of available histories. We retain the uniform and iid lower bounds proved on the deep graph. Its upper bounds on growth and on typical retention apply specifically to that graph.

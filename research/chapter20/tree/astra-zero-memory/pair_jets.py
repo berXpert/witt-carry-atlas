@@ -8,12 +8,28 @@ Each precision below is exclusive, in thirds of a z-unit.
 """
 
 from collections import Counter
+from contextlib import contextmanager
 from itertools import count
 
 from returns import group_A, group_B, group_C, group_D, group_E, group_R, nine
 
 names = count(1)
 limit = 10**6
+
+
+compress = False
+
+
+@contextmanager
+def collect_products():
+    """Bound products of two arbitrary remainders by one fresh remainder."""
+    global compress
+    old = compress
+    compress = True
+    try:
+        yield
+    finally:
+        compress = old
 
 
 class Poly:
@@ -37,6 +53,23 @@ class Poly:
             return Poly({k: other * v for k, v in self.p.items()})
         if self.v + other.v >= limit:
             return Poly({})
+        if compress:
+
+            def split(x):
+                a, r = {}, {}
+                for key, v in x.p.items():
+                    (r if any(key[1]) else a)[key] = v
+                return Poly(a), Poly(r)
+
+            u, r = split(self)
+            v, t = split(other)
+            value = u.product(other) + r.product(v)
+            if r.v + t.v < limit:
+                value += error(r.v + t.v)
+            return value
+        return self.product(other)
+
+    def product(self, other):
         p = Counter()
         items = sorted((k, v) for k, v in other.p.items() if k[0] + self.v < limit)
         for (a, x), c in self.p.items():
@@ -219,7 +252,12 @@ def winners(E, lo, hi):
                 return False
         return True
 
-    return [(k, len(n)) for k, n in E.p if not any(n) and wins(k, n)]
+    if not E.p:
+        return []
+    # Any winner must be minimal immediately to the right of lo.
+    # The full comparison still checks ties and both endpoints.
+    k, n = min(E.p, key=lambda z: (z[0] + z[1].count(0) * lo, z[1].count(0)))
+    return [(k, len(n))] if not any(n) and wins(k, n) else []
 
 
 def prove(kind, words, lo=0, hi=None, baseline=0):

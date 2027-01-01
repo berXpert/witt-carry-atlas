@@ -105,11 +105,17 @@ def within(k, y, x):
     raise ValueError(k)
 
 
-def run(D, extended=False, refined=False, deeper=False):
+def run(D, extended=False, refined=False, deeper=False, bands=False):
+    deeper = deeper or bands
     if deeper:
         from fractions import Fraction as F
 
-        from deeper import blocks, exceptional
+        from deeper import exceptional
+
+        if bands:
+            from bands import blocks
+        else:
+            from deeper import blocks
 
         S, R = blocks()
         avoid = set(exceptional())
@@ -191,6 +197,22 @@ def run(D, extended=False, refined=False, deeper=False):
                     ii = (3 * i + a + 1) * 3 + 1
                     if ii + 2 < n:
                         assert D[ii] == y and D[ii + 1] == D[ii + 2] == 3 * x
+            elif s[0] == "Band":
+                for a, y in enumerate([p, q], 1):
+                    if a != s[1]:
+                        assert y == 2 * x
+                    elif s[2]:
+                        assert 3 * y == 7 * x
+                    else:
+                        assert 9 * y == 22 * x or (
+                            27 * x <= 11 * y and 98 * y <= 243 * x
+                        )
+            elif s[0] == "BandI":
+                assert p == q
+                if s[1]:
+                    assert 27 * p >= 49 * x and 6 * p <= 11 * x
+                else:
+                    assert 11 * p >= 18 * x and 49 * p <= 81 * x
             elif s[0] in ("ST", "DirectNear", "DY"):
                 for a, y in enumerate([p, q], 1):
                     if a != s[1]:
@@ -236,10 +258,13 @@ def run(D, extended=False, refined=False, deeper=False):
                         assert 27 * prior < 8 * x and 2 * x < 7 * prior
                     else:
                         assert 56 * x == 193 * prior
+                if s[0] == "BandG":
+                    prior = D[(i - 4) // 9]
+                    assert 18 * x >= 49 * prior and 4 * x <= 11 * prior
                 if s[0] == "SpecialG":
                     prior = D[(i - 4) // 9]
                     assert 8 * x > 29 * prior and 40 * x <= 147 * prior
-                if s[0] in ("GD", "OG", "Mild", "SpecialG") or (
+                if s[0] in ("GD", "OG", "Mild", "SpecialG", "BandG") or (
                     s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN")
                 ):
                     for a in (1, 2):
@@ -278,6 +303,7 @@ if __name__ == "__main__":
     parser.add_argument("formal", type=Path)
     parser.add_argument("actual", type=Path, nargs="?")
     choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--bands", action="store_true", help="audit bands.py")
     choice.add_argument("--deeper", action="store_true", help="audit deeper.py")
     choice.add_argument("--refined", action="store_true", help="audit refinement.py")
     choice.add_argument(
@@ -287,9 +313,9 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     formal = read(args.formal)
-    run(formal, args.extended, args.refined, args.deeper)
+    run(formal, args.extended, args.refined, args.deeper, args.bands)
     if args.actual:
         actual = read(args.actual, formal)
         assert len(actual) == len(formal)
         print("all", len(actual), "raw pairs agree with (10f, 8f)")
-        run(actual, args.extended, args.refined, args.deeper)
+        run(actual, args.extended, args.refined, args.deeper, args.bands)

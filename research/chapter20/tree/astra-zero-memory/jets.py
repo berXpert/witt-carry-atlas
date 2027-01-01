@@ -6,37 +6,52 @@ guaranteed precision are never used to certify a leading coefficient.
 """
 
 import collections
-from fractions import Fraction as F
-from math import comb
 
 
-def prod(p, q, limit):
-    r = {}
-    for i, a in p.items():
-        for j, b in q.items():
-            if i + j < limit:
-                r[i + j] = r.get(i + j, 0) + a * b
-    return r
+def prod(p, q, limit, modulus):
+    """Polynomial convolution packed into a pair of nonnegative integers."""
+    width = (2 * modulus.bit_length() + limit.bit_length() + 7) // 8
+    assert limit * (modulus - 1) ** 2 < 1 << (8 * width)
+
+    def encode(x):
+        v = bytearray(width * limit)
+        for i, c in x.items():
+            assert 0 <= i < limit and 0 <= c < modulus
+            v[i * width : (i + 1) * width] = c.to_bytes(width, "little")
+        return int.from_bytes(v, "little")
+
+    v = (encode(p) * encode(q)).to_bytes(2 * width * limit, "little")
+    out = {}
+    for i in range(limit):
+        c = int.from_bytes(v[i * width : (i + 1) * width], "little") % modulus
+        if c:
+            out[i] = c
+    return out
 
 
 def scalar():
-    """Integral ghost inversion for sign +1 through X^914 at every index."""
+    """Integral ghost inversion for sign +1 through X^2673 at every index."""
     D = []
-    for j in range(11):
+    lim = 2674
+    for j in range(13):
         q = 3 ** (j // 2)
-        lim = 915
         m = 3**j
-        c = {
-            i: F(comb(m, i), m) - F(comb(3 * m, i), 3 * m)
-            for i in range(1, min(lim, 3 * m))
-        }
+        # Multiply the normalized ghost equation by 3m. The needed
+        # quotient modulo 3 is then fixed by its numerator modulo 9m.
+        a = b = 1
+        c = {}
+        for i in range(1, min(lim, 3 * m)):
+            a = a * (m - i + 1) // i
+            b = b * (3 * m - i + 1) // i
+            c[i] = (3 * a - b) % (9 * m)
         for i, x in enumerate(D):
+            modulus = 3 ** (j - i + 1)
             for _ in range(j - i):
-                x = prod(prod(x, x, lim), x, lim)
+                x = prod(prod(x, x, lim, modulus), x, lim, modulus)
             for k, v in x.items():
-                c[k] = c.get(k, 0) - F(v, 3 ** (j - i))
-        assert all(v.denominator == 1 for v in c.values())
-        D.append({k: int(v) % 3 for k, v in c.items() if v % 3})
+                c[k] = c.get(k, 0) - v * 3 ** (i + 1)
+        assert all(v % (3 * m) == 0 for v in c.values())
+        D.append({k: (v // (3 * m)) % 3 for k, v in c.items() if v % (9 * m)})
 
         if j % 2:
             wanted = {4 * q: 1, 5 * q: 1}
@@ -56,7 +71,7 @@ def scalar():
     assert not D[3].get(21) and D[3][22] == D[3][23] == 2
     assert {k for k in D[10] if k < 891} == {486, 729, 810}
     assert D[1] == {4: 1, 5: 1, 7: 2, 8: 2}
-    print("scalar slots 0 through 10 verified")
+    print("scalar slots 0 through 12 verified")
 
 
 class Jet:

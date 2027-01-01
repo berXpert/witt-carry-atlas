@@ -123,10 +123,27 @@ python3 frontier.py --deeper
 python3 audit.py --deeper "$out/formal13" "$out/real13"
 ```
 
-Retain the earlier jet tests as well. The [scalar check](jets.py) includes slots 0 through 10, with common cutoff below degree 915. [deeper_jets.py](deeper_jets.py) checks the two half-order identities, four- and twelve-sign tests, 36 two-zero comparisons and 280 interval tests. [deeper.py](deeper.py) verifies the exceptional set, graph sizes, growth, mask counts and infinite families of [the deep graph](deeper.md). Its optional export uses the same format as continuation. The iid calculation uses 293 live zero destinations and a five-zero return.
+Retain the earlier jet tests as well. The [scalar check](jets.py) includes slots 0 through 12, with common cutoff below degree 2674. [deeper_jets.py](deeper_jets.py) checks the two half-order identities, four- and twelve-sign tests, 36 two-zero comparisons and 280 interval tests. [deeper.py](deeper.py) verifies the exceptional set, graph sizes, growth, mask counts and infinite families of [the deep graph](deeper.md). Its optional export uses the same format as continuation. The iid calculation uses 293 live zero destinations and a five-zero return.
 
 The depth-13 order comparison reaches 1,010,829 boundary occurrences with children in 1,842 states per table. The comparison with the pinned graph visits 433,303 pairs. All 70 controls pass. The shortest old-only word remains 1211221201101211221121. The still unresolved pairs on the exits from 470 and 472 have witnesses 110011111211212022 and 110011112121111011. All finite comparisons concern the specific prefixes tested.
 
 ## Uniform bound from the deep graph
 
 Run `python3 uniform.py` with the earlier deep graph checks. It constructs the folded graph from scratch, then uses [the run calculation](sharp.md#the-stronger-uniform-bound) with discount $247/125$. It checks all 117,965,316 context inequalities, including both parities of the infinite tail. The 45 context seeds are the only additional data. Run `python3 sharp.py` to verify the separate sharp result for the base graph.
+
+## All masks at length 16
+
+```sh
+python3 jets.py
+python3 pair_jets.py
+python3 bands_jets.py
+python3 bands.py
+python3 frontier.py --bands
+python3 audit.py --bands "$out/formal13" "$out/real13"
+```
+
+Keep the earlier graph and jet checks. [bands_jets.py](bands_jets.py) verifies 84 additional suffixes in 102 interval or point comparisons. [bands.py](bands.py) checks the graph sizes, all three growth estimates, the five spacings and the full level counts in [the argument](bands.md). It also reconstructs every incomplete mask at length 17 from the simultaneous graph and recounts those assignments by state. Use the same optional export as above.
+
+The scalar verifier now recovers slots 0 through 12 below degree 2674. For $m=3^j$ it multiplies the normalized ghost equation by $3m$ and computes the numerator modulo $9m$. The program checks exact divisibility by $3m$. The earlier slot $i$ is multiplied by $3^{i+1}$, so its power needs only modulus $3^{j-i+1}$. Positive packed coefficients have base strictly larger than the convolution bound. All earlier scalar and suffix tests still run.
+
+Through depth 13, each table gives 1,012,183 tested block boundaries in 1,850 states with children. The old graph comparison visits 433,470 product pairs. The first old-only word is still 1211221201101211221121. Witnesses for the two incomplete pairs on the specified exits of 470 and 472 are 110012220210122011 and 110012220210211022. All 70 finite controls pass.

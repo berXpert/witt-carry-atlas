@@ -61,7 +61,7 @@ $$
  C=(2\beta-1)Y^6+o_Y(19/3),\qquad
  u=z^5+(1-2\beta)z^8+o_z(25/3).
 $$
-Both signs have the earlier contact test. Take all three coefficients at degree eight separately. Use the prepared two-zero input with the displayed $u$, the improved bound $V_4=J+O_z(19/3)$ and $U_5=X+z^3+z^{10/3}+O_z(11/3)$. The same argument as for the preceding indices applies. [jets.py](jets.py) checks the odd scalar in slot 9 and the even scalar in slot 10 with the common cutoff below degree 915. Below degree 891 the latter has support $486,729,810$ with coefficients $-1,1,1$. The first pair 22 uses the extra even term of [the prepared calculation](transverse.md).
+Both signs have the earlier contact test. Take all three coefficients at degree eight separately. Use the prepared two-zero input with the displayed $u$, the improved bound $V_4=J+O_z(19/3)$ and $U_5=X+z^3+z^{10/3}+O_z(11/3)$. The same argument as for the preceding indices applies. [jets.py](jets.py) checks the odd scalar in slot 9 and the even scalar in slot 10 with the common cutoff below degree 2674. Below degree 891 the latter has support $486,729,810$ with coefficients $-1,1,1$. The first pair 22 uses the extra even term of [the prepared calculation](transverse.md).
 
 The output scale is 1458 in thirds. SQUARE has square gap 162. TWO has discrepancy gap 27, 30, 81 or 90. All give D phase 2, and TWO gives early. TWOLONG has gap 243 or 246, giving early only. In particular $243/1458=1/6$ is an actual boundary and is excluded from this application of the continuation criterion.
 
