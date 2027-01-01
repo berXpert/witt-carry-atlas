@@ -10,8 +10,8 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 | Question | Result from this construction |
 |---|---|
 | How many assignments work for **every finite mask**? | At least $13056^{s_n/14}$ with no prefactor, [sharp for this graph](sharp.md) |
-| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99943727$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
-| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99976330$ |
+| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99946797$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
+| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99977622$ |
 | What if we may choose the distribution too? | $\boxed{0.99978430171<\dim_H S_{35}\le1}$ |
 | What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99795049050$ bits per digit and ternary dimension $>0.98970476151$ |
 
@@ -88,7 +88,13 @@ $$
 $$
 This holds even for exceptional masks, including nonperiodic masks with no limiting sign frequency.
 
-## Retaining the ordinary law of the zero positions
+## The cost of retaining ordinary zero positions
+
+[The renewal calculation](renewal.md) makes the distinction quantitative. After four consecutive zeros all still-certified assignments are at the same folded state. For independent zeros of probability $1/3$, this splits the logarithm of the accepted fraction into a sum over independent cycles. The expected log fraction per run determines both the typical fiber and the best dimension carried by a graph measure projecting to the ordinary mask law. The latter lies in $(0.99977622,0.99978063)$. This is strictly below the unrestricted graph dimension, by less than $0.0000081$. The gap from the unrestricted graph to one is larger than $0.00021569$.
+
+The typical graph fiber has dimension between 0.42039605 and 0.42040047, with between 0.99946797 and 0.99947846 bits per sign. These upper bounds concern only the graph. In particular a prescribed typical mask may admit many more strictly surviving assignments.
+
+### A simpler proof using just eleven bits of the future
 
 Put $r=49987/50000$. With an eleven-bit window the second calculation in [fibers.py](fibers.py) gives nonnegative integers $x(i,u),z(j,h)$, where $h$ denotes the last ten bits of $u$. The entry has $x(0,u)>0$ for every window. Both tables vanish at the forbidden state. With $A$ the prescribed set of digits at the current bit and $m=|A|$, the checked inequalities are
 $$
@@ -122,4 +128,4 @@ The fiber dimension is $>0.42038314$, close to the ambient typical-mask value $\
 
 ## What still costs entropy?
 
-The integer table (1) leaves a strictly positive allowance $-\log r$ per position. The digit graph itself has upper growth strictly below 3. Larger windows on that **same** graph cannot close the dimension question. A sufficient next result would be a family of justified graphs with positive entry potentials and $r$ tending to 1. The same cylinder argument would suffice even with different fixed windows for each graph, with no requirement of positive Haar measure. The current computations supply one member and no convergence theorem.
+The simpler integer table (1) leaves a strictly positive allowance $-\log r$ per position. The digit graph itself has upper growth strictly below 3. Larger windows on that **same** graph cannot close the dimension question. A sufficient next result would be a family of justified graphs with positive entry potentials and $r$ tending to 1. The same cylinder argument would suffice even with different fixed windows for each graph, with no requirement of positive Haar measure. Alternatively, in a family with the reset property of [the renewal calculation](renewal.md), it suffices that the expected log loss per cycle divided by the expected number of runs per cycle tends to zero. The current computations supply one member and no convergence theorem.
