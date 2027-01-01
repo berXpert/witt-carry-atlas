@@ -86,3 +86,20 @@ $$
               -0.00073754<\gamma<-0.000723014.
 $$
 The comparisons in (2) and (3) use the unrounded rational bounds from (5).
+
+## 4. The enlarged digit graph
+
+Run the same [verifier](renewal.py) with the extended option for the [sign continuation graph](continuation.md). It contains the first graph's paths as proof choices, so the uniform positivity premise still holds. Its folded graph has 2,198 live vertices and 157 live destinations of a zero. The four-zero test is repeated on this graph. With the same 38,762 contexts the integer inequalities give
+$$
+ -0.000555737 < \gamma < -0.000542013.
+$$
+Using the unrounded rational expectation bounds gives the following results.
+
+| Quantity for the enlarged graph | Strict lower bound | Strict upper bound |
+|---|---:|---:|
+| Bits per sign for almost every prescribed mask | 0.99959912 | 0.99960902 |
+| Dimension of the corresponding fiber | 0.42045121 | 0.42045539 |
+| $d_{\rm iid}$ | 0.99983138 | 0.99983555 |
+| Unrestricted dimension | 0.99983787532 | 0.99983787533 |
+
+Thus the cost of keeping the exact ordinary mask law is strictly between 0.00000232 and 0.0000065 in this graph. Both sufficiency arguments still leave a gap to one.

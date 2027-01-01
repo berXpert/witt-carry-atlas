@@ -105,8 +105,13 @@ def within(k, y, x):
     raise ValueError(k)
 
 
-def run(D):
-    S, R, _ = graph()
+def run(D, extended=False):
+    if extended:
+        from continuation import blocks
+
+        S, R = blocks()
+    else:
+        S, R, _ = graph()
     n = len(D)
     seen = set()
     tests = 0
@@ -141,13 +146,36 @@ def run(D):
                             assert within(e, D[ii], x), (e, D[ii], x)
                         else:
                             assert D[ii] == 2 * x
+            elif s[0] == "D":
+                for a, y in enumerate([p, q], 1):
+                    if a == s[1]:
+                        assert 7 * x <= 3 * y and 3 * y < 8 * x
+                        if 2 * y < 5 * x:
+                            # Test y/x = 2 + (1 - 3**(-i))/2 exactly.
+                            m = 5 * x - 2 * y
+                            assert x % m == 0
+                            power = x // m
+                            while power % 3 == 0:
+                                power //= 3
+                            assert power == 1
+                        if s[2] == 0:
+                            assert 2 * y == 5 * x
+                        else:
+                            assert 27 * y < 70 * x
+                    else:
+                        assert y == 2 * x
+                    ii = (3 * i + a + 1) * 3 + 1
+                    if ii + 2 < n:
+                        assert D[ii] == y and D[ii + 1] == D[ii + 2] == 3 * x
             elif s[0] == "I":
                 assert 2 * p > 3 * x and p == q < 2 * x
                 if s[1] == 1:
                     assert 3 * p > 5 * x
             else:
                 assert p == q == 2 * x, (p, q, x)
-                if s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN"):
+                if s[0] == "GD" or (
+                    s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN")
+                ):
                     for a in (1, 2):
                         ii = (3 * i + a + 1) * 3 + 1
                         if ii + 2 < n:
@@ -163,7 +191,8 @@ def run(D):
             for c in v:
                 h = 3 * h + 1 + int(c)
             if h < n:
-                go(h, k, w + v)
+                for target in k if extended else [k]:
+                    go(h, target, w + v)
 
     go(0, 0, "")
     print(
@@ -182,10 +211,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("formal", type=Path)
     parser.add_argument("actual", type=Path, nargs="?")
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="audit the union of proof rules in continuation.py",
+    )
     args = parser.parse_args()
     formal = read(args.formal)
-    run(formal)
+    run(formal, args.extended)
     if args.actual:
         actual = read(args.actual, formal)
         print("all", len(actual), "raw pairs agree with (10f, 8f)")
-        run(actual)
+        run(actual, args.extended)

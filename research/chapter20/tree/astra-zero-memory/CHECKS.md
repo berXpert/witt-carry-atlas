@@ -60,3 +60,17 @@ b9811bf538445021ca87c4302fa4b99f5abe292196beb4ec5115643c1a867a14  real13
 [control.cpp](control.cpp) uses the unshortened integral ghost update for every digit, including the final two. The fixed precision is 65,536 coefficients, with an assertion on every reported nonzero reading. For 251 at native width the first ten extension stops agree, then the raw pair is $(6192,4968)$. All five 35 extensions pass at every stop. The first ends at $(5360,4288)$, both product witnesses at $(21120,16896)$, and the two longer examples at $(12960,10368)$ and $(56520,45216)$. Here the seed and word have at most 26 digits together, so even at twice the working precision the largest packing bound $2^{17}(3^{28})^2$ is below $2^{128}$. The first test is why the high entry inequalities alone cannot justify a universal continuation. See [Eight and zero §1](../Eight-and-zero.md).
 
 These checks do not constitute a verification of every infinite preimage of a graph state. In particular the graph tests cover some transitions beyond the arithmetic census. No Lean theorem or independent review of the new rule set is claimed.
+
+## Additional sign-continuation certificate
+
+```sh
+python3 continuation_jets.py
+python3 continuation.py
+python3 renewal.py --extended
+python3 frontier.py --extended
+python3 audit.py --extended "$out/formal13" "$out/real13"
+```
+
+[continuation.py](continuation.py) retains all base edges and adds overlapping proof options justified in [the continuation argument](continuation.md). The optional export flag takes a JSON path as above. Here the block targets are lists of alternatives. The small polynomial script checks the additional finite expansions. The 162 tests of pair_jets also check that their leading order differs from $8/3$ throughout the guarded intervals.
+
+The enlarged certificate includes every assignment of both families in [§6](continuation.md) and the listed free-sign cylinders. The extended renewal check recomputes the zero reset and both potential tables with 157 rows. The extended census checks all proof choices, reaching 537,907 block boundaries with children in 1,783 states. The product comparison with the pinned old graph visits 432,265 pairs. The earlier witnesses 12220210122011 and 12220210211022 are covered. Other paths still reach the two unresolved pairs, for example 1221110210122011 and 1221110210211022. The first old-only word is unchanged. These comparisons are diagnostics and have no role in proving the union's growth.

@@ -220,6 +220,11 @@ def prove(kind, words, lo=0, hi=None, baseline=0):
             )
             assert not m or right is not None
             assert 10 * (k + m * (right or 0)) < 27 * d, (word, kind, k, m, d)
+            # The transverse coefficient argument needs an order different
+            # from 8/3. Equality only at a missing endpoint is harmless.
+            L = 3 * (k + m * left) - 8 * d
+            U = 3 * (k + m * (right or 0)) - 8 * d
+            assert L > 0 or U < 0 or (L * U == 0 and L != U), (kind, word, L, U)
     return len(words)
 
 

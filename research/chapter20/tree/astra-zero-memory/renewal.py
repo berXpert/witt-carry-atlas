@@ -4,6 +4,7 @@ Floating point proposes two arrays. Only the integer inequalities checked
 afterwards support the bounds. See renewal.md for the regeneration argument.
 """
 
+import argparse
 from fractions import Fraction as F
 
 import numpy as np
@@ -50,11 +51,17 @@ def tree():
     return words, levels, [np.array([pos[u] for u in tail]) for tail in parts]
 
 
-def matrices():
-    D = fold(unit(graph()[1]))
+def matrices(extended=False):
+    if extended:
+        from continuation import blocks, digit_graph
+
+        D = fold(digit_graph(blocks()[1])[1])
+        assert len(D) == 2198
+    else:
+        D = fold(unit(graph()[1]))
     R = np.unique(D[:, 0])
     R = R[R >= 0]
-    assert len(R) == 97 and R[0] == 0 and END < 61
+    assert len(R) == (157 if extended else 97) and R[0] == 0 and END < 61
     Z = np.zeros((len(D) + 1, len(R)), dtype=np.int64)
     for i, (z, _, _) in enumerate(D):
         if z >= 0:
@@ -206,7 +213,14 @@ def expectation(W, rewards, lower):
 
 
 def main():
-    args = tree(), matrices()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="Use continuation.py instead of the base language",
+    )
+    extended = parser.parse_args().extended
+    args = tree(), matrices(extended)
     W = args[0][0]
     print(len(W), "prefixes including the long-run tail")
     lo, hi = propose(True, *args), propose(False, *args)
@@ -214,7 +228,10 @@ def main():
     left = expectation(W, rates(True, lo, *args), True)
     right = expectation(W, rates(False, hi, *args), False)
     assert len(W) == 38762
-    assert F("-0.00073754") < left <= right < F("-0.000723014")
+    if extended:
+        assert F("-0.000555737") < left <= right < F("-0.000542013")
+    else:
+        assert F("-0.00073754") < left <= right < F("-0.000723014")
     print("expected log retention per run", float(left), float(right))
     l2, u2 = log_bounds(2)
     l3, u3 = log_bounds(3)
@@ -223,6 +240,12 @@ def main():
         "fiber": ("0.42039605", "0.42040047"),
         "joint": ("0.99977622", "0.99978063"),
     }
+    if extended:
+        targets = {
+            "bits per sign": ("0.99959912", "0.99960902"),
+            "fiber": ("0.42045121", "0.42045539"),
+            "joint": ("0.99983138", "0.99983555"),
+        }
     for label, a, b in [
         ("bits per sign", 1 + left / (2 * l2), 1 + right / (2 * u2)),
         ("fiber", (2 * l2 + left) / (3 * u3), (2 * u2 + right) / (3 * l3)),
@@ -231,6 +254,10 @@ def main():
         lo, hi = map(F, targets[label])
         assert lo < a <= b < hi
         print(label, float(a), float(b))
+    if extended:
+        assert log_bounds(F("2.99946571110810"))[1] < F("0.99983787533") * l3
+        assert F("0.99983787533") - F(targets["joint"][0]) < F("0.0000065")
+        return
     # Compare with the unrestricted interval in certificate.py.
     assert log_bounds(F("2.99928917786632"))[1] < F("0.99978430172") * l3
     assert F("0.99978430172") - F(targets["joint"][0]) < F("0.0000081")

@@ -96,7 +96,7 @@ def check_table(words, shortest, path, archive):
     print("raw orders and multiplicities verified")
 
 
-def comparison(old, new):
+def comparison(old, new, extended=False):
     """Product search on old prefixes. New sink remains absorbing."""
     start = (0, 0)
     paths = {start: ""}
@@ -117,6 +117,10 @@ def comparison(old, new):
     remaining = [w for (_, t, v), w in tests.items() if t >= 0 and v < 0]
     print("reachable product", len(queue), "first old-only", first)
     print("470/472 on common paths, remaining pairs", remaining)
+    if extended:
+        assert len(queue) == 432265 and first == "1211221201101211221121"
+        assert set(remaining) == {"1221110210122011", "1221110210211022"}
+        return
     assert len(queue) == 383488 and first == "1211221201101211221121"
     assert set(remaining) == {"12220210122011", "12220210211022"}
 
@@ -127,6 +131,9 @@ def main():
     parser.add_argument(
         "--archive", type=Path, help="optional external zip, with --actual"
     )
+    parser.add_argument(
+        "--extended", action="store_true", help="compare with continuation.py"
+    )
     args = parser.parse_args()
     if args.archive and not args.actual:
         parser.error("--archive needs --actual")
@@ -136,11 +143,16 @@ def main():
     with np.load(path) as data:
         old = data["A"].tolist()
         assert int(data["z"]) == 0 and len(old) == 189328
-    new = minimize(unit(graph()[1]))
+    if args.extended:
+        from continuation import blocks, digit_graph
+
+        new = minimize(digit_graph(blocks()[1])[1])
+    else:
+        new = minimize(unit(graph()[1]))
     words, shortest = controls(old, new)
     if args.actual:
         check_table(words, shortest, args.actual, args.archive)
-    comparison(old, new)
+    comparison(old, new, args.extended)
 
 
 if __name__ == "__main__":
