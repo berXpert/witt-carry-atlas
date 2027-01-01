@@ -55,6 +55,8 @@ After a two-zero reset the blocks $1(2111)^t1\,00$ can be repeated and mixed. Se
 
 For cuts between complete sign blocks, the coefficient observable and the cancellation predicate have linear ranks $2m$ and $3^m$ for sufficiently long sides. With an arbitrary decoder their required prefix messages are $2m-1$ and $m$ trits respectively. At $m=9$ one substitution can be corrected with 21 or 12 transmitted trits. See [message protection](notes/Witt-inheritance.md) and compare [Chapter 16](../chapter16/README.md) and [Chapter 17](../chapter17/README.md). These are different observables and cuts from the two-factor pass matrix.
 
+[Multiply implicit matrices](matrix-lib/README.md) turns these keys into a Python library. The [rank experiment](matrix-lib/RESULTS.md#when-a-power-shrinks) follows the cancellation matrix through repeated multiplication. At precision nine modulo three, length 249 reaches rank one and length 250 settles at rank 73.
+
 ![Linear ranks of coefficient and cancellation observables](figures/Witt-rank.png)
 
 ## A memory distinction that changes dimension
