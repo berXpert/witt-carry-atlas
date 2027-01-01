@@ -6,7 +6,9 @@
 
 ## Chapter 20 · Arithmetic futures
 
-[F5–F9](chapter20/ROADMAP.md) continue [the tree inside 35](chapter20/tree/README.md) with fixed points, digit multiplication, the exceptional zero, higher contact and conditional entropy. [Evidence and replay](chapter20/tree/CHECKS.md) include the 737 cutoff and depth-13 census. Dimension one is open.
+[F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.
+
+For 35 after 000, [prescribed zeros](chapter20/tree/astra-zero-memory/README.md) give a conditional dimension lower bound above 0.99996483606. Every sign assignment is allowed on runs through 17 separated by at least four zeros. [C20.11 and C20.14–15](CONJECTURES.md#chapter-20) separate the arithmetic hypotheses, graph estimates and finite evidence. Dimension one remains open.
 
 [Chapter 20](chapter20/README.md) measures how much of a factor must survive before its partner is known. The [roadmap](chapter20/ROADMAP.md) tracks F1 on 22 between 4 and 16, F2 on interaction ranks across widths and fields, F3 on supplementary class information, and F4 on historical distinctions in the fractal bounds.
 

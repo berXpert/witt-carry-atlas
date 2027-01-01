@@ -4,7 +4,9 @@
 
 ## Chapter 20
 
-[F5–F9](chapter20/ROADMAP.md) continue [the tree inside 35](chapter20/tree/README.md) with fixed points, digit multiplication, the exceptional zero, higher contact and conditional entropy. [Evidence and replay](chapter20/tree/CHECKS.md) include the 737 cutoff and depth-13 census. Dimension one is open.
+[F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.
+
+**F9.** Does the strict set for 35 have dimension one? The [conditional estimate](chapter20/tree/astra-zero-memory/README.md) exceeds 0.99996483606. Can a sequence of sound arithmetic graphs reduce expected log loss per run to zero, or can an arithmetic obstruction give a strict upper bound? The ceiling for a single sufficient graph cannot answer the second question.
 
 [Four investigations](chapter20/ROADMAP.md) ask about inclusion through 22 and its connection to 5 and 7, positive-factor rank in other widths and fields, supplementary memory given a class, and discovery of new historical distinctions for dimension bounds.
 
