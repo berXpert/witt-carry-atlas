@@ -9,6 +9,12 @@ bash replay/run.sh
 bash replay/run.sh full
 ```
 
+## Additional F9 replay for 35
+
+Use the [separate zero-pattern checks](astra-zero-memory/CHECKS.md) to regenerate the arithmetic graphs, the uniform and typical-mask estimates, and the finite comparisons at both centers. They start from `ff62d4bd`. The [review record](astra-zero-memory/review.md) specifies what remains conditional. The default replay below still tests the earlier graph.
+
+## Original arithmetic tree replay
+
 The default run leaves generated tables and executables in a temporary directory and removes it on exit. The full run repeats those checks and regenerates the large tables, which can take tens of minutes. Use Lean 4.30.0 separately. See [formal scope](lean/README.md).
 
 | Evidence | What the check establishes |

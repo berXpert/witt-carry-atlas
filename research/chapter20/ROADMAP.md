@@ -8,7 +8,20 @@ Resume from [the tree inside 35](tree/README.md) and [checks](tree/CHECKS.md), i
 2. **F6 · Multiplication on digits.** Give an explicit input convention for two encoded addresses and produce the product modulo $3^m$. Measure states across the cut between operands. Separate fixed suffixes, a transducer and direct series substitution. Formalize the Cayley-series hypotheses.
 3. **F7 · Zero.** Test every nonzero address at widths three and five for bounded repetition precision. The parity law concerns one special stop. Prove or refute uniqueness of zero at every width before generalizing the base.
 4. **F8 · Memory at 27, 54 and 81.** Normalize the difference of the two observables after its first disagreement. Can a digit block realize the resulting leading unit? Predict the next coefficient at both places before computing it.
-5. **F9 · Conditional sign entropy.** For each zero mask count extendible sign assignments, including partially successful masks. Seek a repeatable family with sublinear loss or a strict upper bound. For 737 test lengths 14 then 15 and retain a shortest counterexample if one appears. Exclusion of (73,64) is already settled.
+5. **F9 · Conditional sign entropy.** [Checkpoint for 35](#f9-at-35). For 737 test lengths 14 then 15 and retain a shortest counterexample if one appears. Exclusion of (73,64) is already settled.
+
+## F9 at 35
+
+From `ff62d4bdbfa3d3b6ce6df343b9a3d44d877d2afb`, the [zero-pattern argument](tree/astra-zero-memory/README.md) keeps the order of a discrepancy through a single zero. Its arithmetic application assumes the stated residual, scalar and contact identities. The [evidence](tree/astra-zero-memory/CHECKS.md) and [review](tree/astra-zero-memory/review.md) separate the local proofs, exact finite inequalities and order comparisons.
+
+| Question after 000 | Current conclusion |
+|---|---|
+| Every finite mask with $s$ signs | At least $(247/125)^s$ surviving assignments by [the context estimate](tree/astra-zero-memory/sharp.md#the-stronger-uniform-bound). |
+| Independent zero probability $1/3$ | [Almost every prescribed mask](tree/astra-zero-memory/deeper.md#counts) retains more than 0.99990874 bits per sign in the lower limit. A measure keeping this projection gives dimension above 0.99996161. |
+| Unrestricted choice | [Integer graph inequalities](tree/astra-zero-memory/bands.md) give $0.99996483606<\dim_H S_{35}\le1$. |
+| Every sign assignment | All masks at length 16. Arbitrarily many runs through 17 separated by at least four zeros. |
+
+**Next checks.** Review the local arithmetic simulation at both centers. The first eight incomplete masks of the final graph leave 368 words undecided at length 17. For runs through two with single zeros allowed, a shortest omitted word is `101010110011012011021`. Neither observation gives an arithmetic counterexample. To reach dimension one by the [renewal approach](tree/astra-zero-memory/renewal.md), seek a family of sound graphs with expected log loss per run tending to zero. The remaining loss of any one graph cannot justify a strict upper bound for the arithmetic set.
 
 ## Original program
 

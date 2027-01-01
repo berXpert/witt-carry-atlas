@@ -1,6 +1,6 @@
 # Chapter 20 · Arithmetic futures and product memory
 
-**[What arithmetic lives inside 35?](tree/README.md)** Follow the three meanings of nesting from the [agreement experiment](tree/Agreement.md) to the [slope ring](tree/35-inside-35.md). Try the [interactive lab](tree/35-inside-35.html). The strict dimension lower bound now exceeds 0.9807502030924. [New checks](tree/CHECKS.md) distinguish the Lean statements from the local arguments and finite censuses.
+**[What arithmetic lives inside 35?](tree/README.md)** Follow the three meanings of nesting from the [agreement experiment](tree/Agreement.md) to the [slope ring](tree/35-inside-35.md). Try the [interactive lab](tree/35-inside-35.html). [Prescribing zeros at 35](tree/astra-zero-memory/README.md) gives a conditional lower bound $\dim_H S_{35}>0.99996483606$. Dimension one remains open. [Checks](tree/CHECKS.md) distinguish the Lean statements, arithmetic arguments and finite censuses.
 
 [Roadmap](ROADMAP.md) · [Experiments and proofs](notes/Witt-product-memory.md) · [Independent replay](audit.md) · [Gold review](review.md) · [Lean](lean/README.md) · [Checks](CHECKS.md)
 
