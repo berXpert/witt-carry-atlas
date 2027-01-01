@@ -36,7 +36,7 @@ c++ -std=c++17 -O3 ../replay/long.cpp -lgmpxx -lgmp -o "$out/long"
 c++ -std=c++17 -O3 control.cpp -lgmpxx -lgmp -o "$out/control"
 "$out/formal" 13 0 0 > "$out/formal13"
 "$out/long" 13 7 35 > "$out/real13"
-python3 audit.py "$out/formal13" "$out/real13"
+python3 audit.py --depth 13 "$out/formal13" "$out/real13"
 python3 frontier.py --actual "$out/real13"
 "$out/control" 220001 22212121111
 "$out/control" 2201000 1101010110101
@@ -68,7 +68,7 @@ python3 continuation_jets.py
 python3 continuation.py
 python3 renewal.py --extended
 python3 frontier.py --extended
-python3 audit.py --extended "$out/formal13" "$out/real13"
+python3 audit.py --depth 13 --extended "$out/formal13" "$out/real13"
 ```
 
 [continuation.py](continuation.py) retains all base edges and adds overlapping proof options justified in [the continuation argument](continuation.md). The optional export flag takes a JSON path as above. Here the block targets are lists of alternatives. The small polynomial script checks the additional finite expansions. The 162 tests of pair_jets also check that their leading order differs from $8/3$ throughout the guarded intervals.
@@ -82,7 +82,7 @@ python3 transverse.py
 python3 refinement.py
 python3 renewal.py --refined
 python3 frontier.py --refined
-python3 audit.py --refined "$out/formal13" "$out/real13"
+python3 audit.py --depth 13 --refined "$out/formal13" "$out/real13"
 ```
 
 Use the current jets and pair_jets scripts above as well. The scalar check now includes slots 0 through 8. [transverse.py](transverse.py) verifies the 80 projected rows, the T00 contact identity for group E, 109 direct short guards and 66 stronger-entry tests. See [the proof and precision schedule](transverse.md). The graph script accepts the same export flag as continuation. Its [proof](refinement.md) describes the additional return labels. The renewed potentials check 198 live zero destinations and use the five-zero return.
@@ -120,7 +120,7 @@ python3 deeper_jets.py
 python3 deeper.py
 python3 renewal.py --deeper
 python3 frontier.py --deeper
-python3 audit.py --deeper "$out/formal13" "$out/real13"
+python3 audit.py --depth 13 --deeper "$out/formal13" "$out/real13"
 ```
 
 Retain the earlier jet tests as well. The [scalar check](jets.py) includes slots 0 through 12, with common cutoff below degree 2674. [deeper_jets.py](deeper_jets.py) checks the two half-order identities, four- and twelve-sign tests, 36 two-zero comparisons and 280 interval tests. [deeper.py](deeper.py) verifies the exceptional set, graph sizes, growth, mask counts and infinite families of [the deep graph](deeper.md). Its optional export uses the same format as continuation. The iid calculation uses 293 live zero destinations and a five-zero return.
@@ -139,7 +139,7 @@ python3 pair_jets.py
 python3 bands_jets.py
 python3 bands.py
 python3 frontier.py --bands
-python3 audit.py --bands "$out/formal13" "$out/real13"
+python3 audit.py --depth 13 --bands "$out/formal13" "$out/real13"
 ```
 
 Keep the earlier graph and jet checks. [bands_jets.py](bands_jets.py) verifies 84 guarded suffix tests in 102 interval or point comparisons. The six outer suffixes also occur in the finite list, so there are 78 distinct sign strings. [bands.py](bands.py) checks the graph sizes, all three growth estimates, the five spacings and the full level counts in [the argument](bands.md). It also reconstructs every incomplete mask at length 17 from the simultaneous graph and recounts those assignments by state. Use the same optional export as above.
@@ -147,3 +147,21 @@ Keep the earlier graph and jet checks. [bands_jets.py](bands_jets.py) verifies 8
 The scalar verifier now recovers slots 0 through 12 below degree 2674. For $m=3^j$ it multiplies the normalized ghost equation by $3m$ and computes the numerator modulo $9m$. The program checks exact divisibility by $3m$. The earlier slot $i$ is multiplied by $3^{i+1}$, so its power needs only modulus $3^{j-i+1}$. Positive packed coefficients have base strictly larger than the convolution bound. All earlier scalar and suffix tests still run.
 
 Through depth 13, each table gives 1,012,183 tested block boundaries in 1,850 states with children. The old graph comparison visits 433,470 product pairs. The first old-only word is still 1211221201101211221121. Witnesses for the two incomplete pairs on the specified exits of 470 and 472 are 110012220210122011 and 110012220210211022. All 70 finite controls pass.
+
+## Second implementation of the graph comparison
+
+```sh
+python3 deeper.py --export "$out/deep.json"
+python3 bands.py --export "$out/bands.json"
+python3 -I export_audit.py "$out/deep.json"
+python3 -I export_audit.py "$out/bands.json"
+```
+
+[export_audit.py](export_audit.py) uses only the standard library and the exported block, digit and mask tables. It splits pending words on the next digit, stores identical suffix rules together, and compares reachable subsets to the published digit states. At every possible next digit the two descriptions agree on whether the word can continue. The second traversal forms the set of **all** digit states for each mask prefix and rejects a transition whenever any permitted letter would fail. All minimized states must be reached.
+
+| Export | Digit subsets after sharing suffix rules | Digit states | Simultaneous subsets | Mask states |
+|---|---:|---:|---:|---:|
+| Deep | 67,819 | 4,981 | 30,057 | 3,880 |
+| Length 16 | 68,382 | 5,346 | 32,694 | 4,047 |
+
+As negative controls, changing the entry block table to a single zero loop, deleting digit 1 at entry, or deleting the entry sign transition from the mask table each failed the comparison. These are author checks of the reductions from the supplied block rules. They provide no additional arithmetic assumption or proof.

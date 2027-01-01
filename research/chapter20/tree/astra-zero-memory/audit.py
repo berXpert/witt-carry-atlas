@@ -302,6 +302,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("formal", type=Path)
     parser.add_argument("actual", type=Path, nargs="?")
+    parser.add_argument(
+        "--depth",
+        type=int,
+        choices=range(1, 16),
+        help="require a complete census through exactly this many digits",
+    )
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--bands", action="store_true", help="audit bands.py")
     choice.add_argument("--deeper", action="store_true", help="audit deeper.py")
@@ -313,6 +319,9 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     formal = read(args.formal)
+    if args.depth is not None:
+        expected = (3 ** (args.depth + 1) - 1) // 2
+        assert len(formal) == expected, ("wrong census depth", len(formal), expected)
     run(formal, args.extended, args.refined, args.deeper, args.bands)
     if args.actual:
         actual = read(args.actual, formal)
