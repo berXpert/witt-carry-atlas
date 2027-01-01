@@ -33,6 +33,8 @@ After allowing zeros the sign continuation graph certifies the repeatable masks 
 
 At length 15 the sign continuation graph accepts every assignment on 32,717 masks, 14,010,987 words altogether. Including partial masks gives 14,344,207 accepted words of 14,348,907. The smallest accepted fraction is $31/32$. The [renewal estimate](renewal.md) for the enlarged graph puts the dimension cost of keeping the exact iid zero law between 0.00000232 and 0.0000065. These are costs within the graph.
 
+A [separate ghost census](CHECKS.md#all-assignments-of-the-extremal-base-mask) confirms every one of the 32,875 distinct prefixes in the length-18 example at both places, including all 16,384 leaves. Its finite verification is independent of the graph.
+
 The following sections detail the **base graph**, including the uniform estimate for every mask. The [additional proofs and counts](continuation.md) are separate so its worst-case equality can be checked independently.
 
 ## Why retaining a discrepancy helps

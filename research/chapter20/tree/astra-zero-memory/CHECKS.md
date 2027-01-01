@@ -88,3 +88,26 @@ python3 audit.py --refined "$out/formal13" "$out/real13"
 Use the current jets and pair_jets scripts above as well. The scalar check now includes slots 0 through 8. [transverse.py](transverse.py) verifies the 80 projected rows, the T00 contact identity for group E, 109 direct short guards and 66 stronger-entry tests. See [the proof and precision schedule](transverse.md). The graph script accepts the same export flag as continuation. Its [proof](refinement.md) describes the additional return labels. The renewed potentials check 198 live zero destinations and use the five-zero return.
 
 The arithmetic audit checks 826,637 boundary occurrences with children in 1,813 distinct states for each table. As in the earlier graphs, this checks only predictions visible in the first-order census. The refined product with the pinned graph reaches 432,759 pairs. All 70 controls pass, and the first old-only word and two remaining 470/472 witnesses agree with the extended comparison.
+
+## All assignments of the extremal base mask
+
+[mask.cpp](mask.cpp) prunes the integral ghost census to
+$ss0s0ss0s0s^8$ after the opening. Use the same temporary directory and
+generated formal source as above.
+
+```sh
+c++ -std=c++17 -O3 -DFORMAL_INPUT -I"$out" mask.cpp -lgmpxx -lgmp -o "$out/mformal"
+c++ -std=c++17 -O3 mask.cpp -lgmpxx -lgmp -o "$out/mreal"
+"$out/mformal" > "$out/mformal18"
+"$out/mreal" > "$out/mreal18"
+python3 mask_audit.py "$out/mformal18" "$out/mreal18" --census "$out/formal13"
+```
+
+The two tables contain all 32,875 distinct prefixes including the root, with 16,384 leaves. [The audit](mask_audit.py) reconstructs this set independently and checks the shorter formal entries against the depth-13 census. The 18 distinct terminal formal orders range from 6,912 to 14,616. All raw readings are positive and equal to $(10f,8f)$, including all 3,328 assignments omitted by the base graph. This verifies the finite example in [continuation §6](continuation.md). Its infinite repetition uses the separate arithmetic argument.
+
+The last two digits are signs. The fast terminal step from the chapter replay uses one parent per twelve-bit prefix of sign choices, with indices 4096 through 8191. Earlier steps use the unshortened ghost recursion, doubling the number of coefficients from 128 until every required reading is positive. Final precisions were 16,384 in the formal calculation and 262,144 and 65,536 at the two places for 35. The packing bound, even at twice the largest precision, is $2^{19}(3^{27})^2<2^{128}$. Both builds use one worker. The raw replay can take over an hour.
+
+```text
+b4e6a53ef720322fcee3e3a1c11348617ef33d12927d773509ea1ad9b2a51c9b  mformal18
+a7b390466e20dbe8ce5a2b7c652616b48adc7e3a39ac7f6a56a3a33c033b5673  mreal18
+```
