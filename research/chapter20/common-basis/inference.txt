@@ -1,0 +1,33 @@
+arm64 3.12.13 2.14.1 float32 CPU, threads 1
+Median milliseconds, nine alternating batches, three for setup.
+Generate uses one encode and eight prefix decodes, no KV cache. Cached reuses self and cross K,V.
+
+width 64, recovered groups 4, worst fit 9.12e-08
+  state values 86417 49569
+  attention values 49152 12304
+  compress incl. verification and repacking ms 1.9021665
+  batch  1 logits max abs 2.86e-06
+  forward  dense 0.195646 recovered 0.293691 ratio 0.666
+  generate dense 1.055979 recovered 1.601069 ratio 0.660
+  cached   dense 0.826139 recovered 1.228219 ratio 0.673
+  batch  8 logits max abs 2.86e-06
+  forward  dense 0.294159 recovered 0.503667 ratio 0.584
+  generate dense 1.436653 recovered 2.517917 ratio 0.571
+  cached   dense 1.101969 recovered 1.585139 ratio 0.695
+  batch 32 logits max abs 2.86e-06
+  forward  dense 0.614738 recovered 1.089989 ratio 0.564
+
+width 1024, recovered groups 16, worst fit 5.26e-07
+  state values 21043217 9246993
+  attention values 12582912 786688
+  compress incl. verification and repacking ms 78.461291
+  batch  1 logits max abs 4.77e-06
+  forward  dense 6.214458 recovered 3.177667 ratio 1.956
+  generate dense 31.482333 recovered 13.666917 ratio 2.304
+  cached   dense 15.099584 recovered 6.814583 ratio 2.216
+  batch  8 logits max abs 5.72e-06
+  forward  dense 6.045833 recovered 4.064375 ratio 1.488
+  generate dense 31.577375 recovered 17.867833 ratio 1.767
+  cached   dense 27.600917 recovered 13.040542 ratio 2.117
+  batch 32 logits max abs 6.68e-06
+  forward  dense 13.289041 recovered 12.054667 ratio 1.102

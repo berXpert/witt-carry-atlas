@@ -1,0 +1,55 @@
+width 64, groups 4, identical blocks per seed, CPU 2.14.1
+seed 35 identity
+groups 4 parameters 49553
+ step 50 train seconds 0.185 CE 0.25143 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 0.353 CE 0.00820 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.689 CE 0.00300 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.026 CE 0.00165 greedy token 4096/4096 complete 512/512
+seed 35 frozen
+groups 4 parameters 49553
+ step 50 train seconds 0.169 CE 0.26134 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 0.337 CE 0.00804 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.696 CE 0.00293 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.042 CE 0.00162 greedy token 4096/4096 complete 512/512
+seed 35 learned
+groups 4 parameters 49569
+ step 50 train seconds 0.175 CE 0.26208 greedy token 4095/4096 complete 511/512
+ step 100 train seconds 0.349 CE 0.00815 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.696 CE 0.00297 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.046 CE 0.00163 greedy token 4096/4096 complete 512/512
+seed 58 identity
+groups 4 parameters 49553
+ step 50 train seconds 0.169 CE 0.41075 greedy token 4079/4096 complete 495/512
+ step 100 train seconds 0.337 CE 0.00715 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.673 CE 0.00275 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.011 CE 0.00156 greedy token 4096/4096 complete 512/512
+seed 58 frozen
+groups 4 parameters 49553
+ step 50 train seconds 0.173 CE 0.34400 greedy token 4076/4096 complete 492/512
+ step 100 train seconds 0.341 CE 0.00775 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.677 CE 0.00288 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.012 CE 0.00161 greedy token 4096/4096 complete 512/512
+seed 58 learned
+groups 4 parameters 49569
+ step 50 train seconds 0.175 CE 0.32938 greedy token 4084/4096 complete 500/512
+ step 100 train seconds 0.353 CE 0.00776 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.700 CE 0.00290 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.048 CE 0.00162 greedy token 4096/4096 complete 512/512
+seed 81 identity
+groups 4 parameters 49553
+ step 50 train seconds 0.169 CE 0.15995 greedy token 4095/4096 complete 511/512
+ step 100 train seconds 0.337 CE 0.00715 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.673 CE 0.00277 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.009 CE 0.00155 greedy token 4096/4096 complete 512/512
+seed 81 frozen
+groups 4 parameters 49553
+ step 50 train seconds 0.169 CE 0.23212 greedy token 4091/4096 complete 507/512
+ step 100 train seconds 0.337 CE 0.00800 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.673 CE 0.00296 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.011 CE 0.00163 greedy token 4096/4096 complete 512/512
+seed 81 learned
+groups 4 parameters 49569
+ step 50 train seconds 0.178 CE 0.23129 greedy token 4092/4096 complete 508/512
+ step 100 train seconds 0.352 CE 0.00801 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.701 CE 0.00296 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.049 CE 0.00163 greedy token 4096/4096 complete 512/512

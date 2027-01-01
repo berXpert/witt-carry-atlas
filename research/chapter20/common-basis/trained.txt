@@ -1,0 +1,70 @@
+arm64 3.12.13 2.14.1 2.5.4 float32 CPU, threads 1
+width 64
+
+seed 35, 9600 train examples, 512 distinct held-out
+groups 1 parameters 86417
+ step 50 train seconds 0.130 CE 0.02510 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 0.249 CE 0.00610 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.486 CE 0.00246 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 0.723 CE 0.00138 greedy token 4096/4096 complete 512/512
+  unrestricted fit False general split False
+  lower bound per g (max over members) {32: 0.7134, 16: 0.70153, 8: 0.67684, 4: 0.63334, 2: 0.50793}
+  minimum over all tested g and members 0.48437
+  permuted source complete 0/512
+groups 4 parameters 49569
+ step 50 train seconds 0.175 CE 0.26208 greedy token 4095/4096 complete 511/512
+ step 100 train seconds 0.350 CE 0.00815 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.697 CE 0.00297 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.044 CE 0.00163 greedy token 4096/4096 complete 512/512
+  exported weights 12 recovered g 4 worst relative residual 9.12e-08
+  dense export CE 0.00163 greedy token 4096/4096 complete 512/512
+  recovered CE 0.00163 greedy token 4096/4096 complete 512/512
+  max logit errors trained/export 4.77e-06 recovered/export 3.81e-06 greedy token mismatches 0
+  permuted source complete 0/512
+  example [3, 16, 10, 10, 8, 4, 7, 15] -> [4, 12, 9, 13, 15, 15, 5, 8] target [4, 12, 9, 13, 15, 15, 5, 8]
+width 64
+
+seed 58, 9600 train examples, 512 distinct held-out
+groups 1 parameters 86417
+ step 50 train seconds 0.125 CE 0.02747 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 0.244 CE 0.00617 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.481 CE 0.00245 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 0.719 CE 0.00136 greedy token 4096/4096 complete 512/512
+  unrestricted fit False general split False
+  lower bound per g (max over members) {32: 0.70766, 16: 0.69325, 8: 0.68044, 4: 0.62307, 2: 0.51487}
+  minimum over all tested g and members 0.48593
+  permuted source complete 0/512
+groups 4 parameters 49569
+ step 50 train seconds 0.186 CE 0.32938 greedy token 4084/4096 complete 500/512
+ step 100 train seconds 0.361 CE 0.00776 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.709 CE 0.00290 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.057 CE 0.00162 greedy token 4096/4096 complete 512/512
+  exported weights 12 recovered g 4 worst relative residual 4.82e-07
+  dense export CE 0.00162 greedy token 4096/4096 complete 512/512
+  recovered CE 0.00162 greedy token 4096/4096 complete 512/512
+  max logit errors trained/export 4.77e-06 recovered/export 7.09e-06 greedy token mismatches 0
+  permuted source complete 0/512
+  example [2, 4, 13, 1, 12, 10, 2, 8] -> [13, 7, 15, 1, 6, 2, 9, 7] target [13, 7, 15, 1, 6, 2, 9, 7]
+width 64
+
+seed 81, 9600 train examples, 512 distinct held-out
+groups 1 parameters 86417
+ step 50 train seconds 0.120 CE 0.02131 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 0.238 CE 0.00522 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.475 CE 0.00220 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 0.712 CE 0.00125 greedy token 4096/4096 complete 512/512
+  unrestricted fit False general split False
+  lower bound per g (max over members) {32: 0.7049, 16: 0.6974, 8: 0.67538, 4: 0.62194, 2: 0.51507}
+  minimum over all tested g and members 0.48683
+  permuted source complete 0/512
+groups 4 parameters 49569
+ step 50 train seconds 0.175 CE 0.23129 greedy token 4092/4096 complete 508/512
+ step 100 train seconds 0.349 CE 0.00801 greedy token 4096/4096 complete 512/512
+ step 200 train seconds 0.704 CE 0.00296 greedy token 4096/4096 complete 512/512
+ step 300 train seconds 1.053 CE 0.00163 greedy token 4096/4096 complete 512/512
+  exported weights 12 recovered g 4 worst relative residual 2.33e-07
+  dense export CE 0.00163 greedy token 4096/4096 complete 512/512
+  recovered CE 0.00163 greedy token 4096/4096 complete 512/512
+  max logit errors trained/export 5.72e-06 recovered/export 4.77e-06 greedy token mismatches 0
+  permuted source complete 0/512
+  example [2, 6, 15, 10, 7, 9, 15, 8] -> [13, 4, 14, 12, 15, 4, 11, 7] target [13, 4, 14, 12, 15, 4, 11, 7]

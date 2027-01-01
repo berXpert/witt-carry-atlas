@@ -23,6 +23,8 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+[A common basis for different matrices](common-basis/FINDINGS.md) follows the modular partner experiment into real linear algebra. Coordinates learned from two 81-row tables also reduce 52 further unit multipliers. The [plane decomposition](common-basis/UNIT.md) explains this for every width. The [Python extension](common-basis/README.md) tests shared coordinates in matrix chains and a small encoder–decoder Transformer.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
