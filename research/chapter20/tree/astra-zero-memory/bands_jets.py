@@ -142,6 +142,8 @@ def intervals(kind, word):
 
 def main():
     assert list(map(len, TESTS.values())) == [24, 6, 2, 52]
+    assert set(TESTS["outer"]) <= set(TESTS["finite"])
+    assert len(set().union(*TESTS.values())) == 78
     for kind, words in TESTS.items():
         counts = Counter()
         for word, (budget, method) in words.items():

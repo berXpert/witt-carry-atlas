@@ -94,6 +94,24 @@ def blocks():
     return states, rows
 
 
+def short_runs(d):
+    """Shortest omission when no three adjacent positions can be signs."""
+    queue = [(0, 0, "")]
+    seen = {(0, 0)}
+    for i, run, w in queue:
+        for a, j in enumerate(d[i]):
+            k = run + 1 if a else 0
+            if k > 2:
+                continue
+            v = w + str(a)
+            if j < 0:
+                return v
+            if (j, k) not in seen:
+                seen.add((j, k))
+                queue.append((j, k, v))
+    return None
+
+
 def boundary(d, m):
     """Verify the eight incomplete masks by a second count via digit states."""
     lost = {}
@@ -143,7 +161,8 @@ def main():
     assert sum(r.count(-1) for r in d) == 14
     for gap, limit in enumerate((1, 11, 15, 17, 17), 1):
         assert ce.run_closure(m, gap, limit) and not ce.run_closure(m, gap, limit + 1)
-    print("spacing limits verified")
+    assert short_runs(d) == "101010110011012011021"
+    print("spacing limits and shortest omission for runs through two verified")
     ce.growth(d, (1, 1, 1), "0.99996483606")
     ce.growth(m, (1, 2), "0.99604986777")
     ce.growth(m, (1, 1), "0.99954229081")

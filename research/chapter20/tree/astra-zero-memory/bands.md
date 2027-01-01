@@ -4,7 +4,7 @@
 
 Starting at 35 after 000, the new graph accepts all $3^{16}$ words at depth 16. It also accepts arbitrary concatenations of runs of one to seventeen signs separated by at least four zeros, for **every** assignment of signs. The second statement is a finite closure calculation valid for indefinitely many runs. The first describes one finite level. Both transfer to arithmetic under the local hypotheses of this investigation.
 
-This extends [the deep graph](deeper.md). We add a small interval of orders closed under certain sign and zero exits, and 84 sign suffixes with checked entry conditions. All old proof choices stay in the graph.
+This extends [the deep graph](deeper.md). We add a small interval of orders closed under certain sign and zero exits, and 84 guarded suffix tests on 78 distinct strings. All old proof choices stay in the graph.
 
 ## 1. Remembering an interval through a zero
 
@@ -59,7 +59,7 @@ Here $h$ means excess in thirds over the nominal order of the distinguished vari
 | tall | 52 | Prepared tall input, no distinguished variable | 28 | 24 |
 
 * For finite and below, $5<\operatorname{ord}\delta<20/3$ and $\operatorname{ord}\delta\ne17/3$. The six words with positions 3 through 6 of the suffix equal to 1212 get **only** the first interval. They are used after G at $e=5/2$ followed by zero, giving $h=3(2+9/e-5)=9/5$. Outer uses the closed lower endpoint separately.
-* The contact tests are used only after positive-speed I at half followed by two zeros. Here $q=9/5$ and the contact has order $3q<6$. Therefore $h=3(2+3q-7)=6/5$ by the two-zero calculation.
+* The contact tests are used only after positive-speed I at half followed by two zeros. Here $q=9/5$ and the contact has order $3q<6$. With $C_\sigma=Y^5+(1+\sigma Y)I$ the two-zero calculation gives $u-z^5=-Y^2C_\sigma+O_Y(8)$ in the sign orientation. The leading order is $2+3q=37/5<8$, so $h=3(2+3q-7)=6/5$.
 * Tall uses the prepared entry after 000 or a proven return to that state. For the pair 22 at the first step, use the extra degree-12 even term from [the prepared calculation](transverse.md). For indices $i\ge5$ use $U_i=X+z^3+O_z(10/3)$ and $V_i=J+O_z(6)$ as in [the deep tests](deeper.md).
 
 For the tall tests only, [pair_jets.py](pair_jets.py) may bound a product of two unknown remainders by a fresh remainder. Split each factor as $u+r$ with $u$ containing only known powers and the distinguished variable. Multiply $(u+r)(v+t)$ as $u(v+t)+rv$ plus an independent error of order at least $\operatorname{ord}_{\rm lower}r+\operatorname{ord}_{\rm lower}t$. This loses possible cancellations and keeps a valid lower bound. No other product is discarded by this optimization. The affine comparison first selects a possible winner immediately to the right of the lower endpoint and checks it against every term, including all such errors.
@@ -74,7 +74,7 @@ Use the [same subset and counting argument](continuation.md). The input has 11,8
 | Ternary histories in full masks | 2.98700921678490 | 2.98700921678491 | 0.99604986777 |
 | Full masks, base two | 1.99936558098012 | 1.99936558098013 | 0.99954229081 |
 
-The largest sign runs certified by closure for gaps of at least 1, 2, 3, 4 and 5 zeros are respectively 1, 11, 15, 17 and 17. These are limits of this test. The graph still has 14 missing digit transitions. Its own strict growth ceiling is below 3. A strict upper bound for arithmetic survival does not follow.
+The largest sign runs certified by closure for gaps of at least 1, 2, 3, 4 and 5 zeros are respectively 1, 11, 15, 17 and 17. These are limits of this test. Even with at most two consecutive signs, a single separating zero does not suffice for general closure in this graph. A breadth-first search of digit state and current run length gives 101010110011012011021 as a shortest omitted word in that restricted family. This identifies an unresolved rule at length 21, without inferring a failed order test. The graph still has 14 missing digit transitions. Its own strict growth ceiling is below 3. A strict upper bound for arithmetic survival does not follow.
 
 At length 16 the three omissions in [the deep graph](deeper.md) disappear. At length 17, 131,064 of 131,072 masks are full, covering 129,004,995 words. Including the other masks gives 129,139,795 of $3^{17}=129,140,163$. The smallest fraction is $127/128$. These are all eight incomplete masks. Here s denotes one free sign.
 

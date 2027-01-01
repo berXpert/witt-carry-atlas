@@ -59,7 +59,7 @@ b9811bf538445021ca87c4302fa4b99f5abe292196beb4ec5115643c1a867a14  real13
 
 [control.cpp](control.cpp) uses the unshortened integral ghost update for every digit, including the final two. The fixed precision is 65,536 coefficients, with an assertion on every reported nonzero reading. For 251 at native width the first ten extension stops agree, then the raw pair is $(6192,4968)$. All five 35 extensions pass at every stop. The first ends at $(5360,4288)$, both product witnesses at $(21120,16896)$, and the two longer examples at $(12960,10368)$ and $(56520,45216)$. Here the seed and word have at most 26 digits together, so even at twice the working precision the largest packing bound $2^{17}(3^{28})^2$ is below $2^{128}$. The first test is why the high entry inequalities alone cannot justify a universal continuation. See [Eight and zero §1](../Eight-and-zero.md).
 
-These checks do not constitute a verification of every infinite preimage of a graph state. In particular the graph tests cover some transitions beyond the arithmetic census. No Lean theorem or independent review of the new rule set is claimed.
+These checks do not constitute a verification of every infinite preimage of a graph state. In particular the graph tests cover some transitions beyond the arithmetic census. See [the review record](review.md) for the precise scope of the read-only checks. The arithmetic simulation remains outside Lean.
 
 ## Additional sign-continuation certificate
 
@@ -142,7 +142,7 @@ python3 frontier.py --bands
 python3 audit.py --bands "$out/formal13" "$out/real13"
 ```
 
-Keep the earlier graph and jet checks. [bands_jets.py](bands_jets.py) verifies 84 additional suffixes in 102 interval or point comparisons. [bands.py](bands.py) checks the graph sizes, all three growth estimates, the five spacings and the full level counts in [the argument](bands.md). It also reconstructs every incomplete mask at length 17 from the simultaneous graph and recounts those assignments by state. Use the same optional export as above.
+Keep the earlier graph and jet checks. [bands_jets.py](bands_jets.py) verifies 84 guarded suffix tests in 102 interval or point comparisons. The six outer suffixes also occur in the finite list, so there are 78 distinct sign strings. [bands.py](bands.py) checks the graph sizes, all three growth estimates, the five spacings and the full level counts in [the argument](bands.md). It also reconstructs every incomplete mask at length 17 from the simultaneous graph and recounts those assignments by state. Use the same optional export as above.
 
 The scalar verifier now recovers slots 0 through 12 below degree 2674. For $m=3^j$ it multiplies the normalized ghost equation by $3m$ and computes the numerator modulo $9m$. The program checks exact divisibility by $3m$. The earlier slot $i$ is multiplied by $3^{i+1}$, so its power needs only modulus $3^{j-i+1}$. Positive packed coefficients have base strictly larger than the convolution bound. All earlier scalar and suffix tests still run.
 

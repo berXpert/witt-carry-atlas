@@ -3,9 +3,9 @@
 Astra research note · 1 January 2027
 Base [ff62d4b](https://github.com/berXpert/witt-carry-atlas/tree/ff62d4bdbfa3d3b6ce6df343b9a3d44d877d2afb/research/chapter20/tree) · [Local argument](arithmetic.md) · [Reproduction](CHECKS.md)
 
-**Dimension one remains open.** This is a computer-assisted research argument using the stated Witt residual, scalar and short contact identities. Its arithmetic proof has not been independently reviewed or formalized in Lean. The graph inequalities are exact, conditional on the arithmetic interpretation for the conclusions about 35. The separate ghost checks have finite horizons.
+**Dimension one remains open.** This is a computer-assisted research argument using the stated Witt residual, scalar and short contact identities. The [scope of review](review.md) covers the counting arguments and the final interval step under those hypotheses. The full arithmetic simulation still needs independent review and Lean verification. The graph inequalities are exact, conditional on the arithmetic interpretation for the conclusions about 35. The separate ghost checks have finite horizons.
 
-Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use five nested sufficient graphs of strictly surviving paths. The [length-16 graph](bands.md) adds an interval of return orders and 84 sign suffixes. The [deep graph](deeper.md) extends the [refined graph](refinement.md), which includes the [sign continuation graph](continuation.md), which in turn contains the [base graph](returns.py). The base graph has an exactly solved worst case.
+Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use five nested sufficient graphs of strictly surviving paths. The [length-16 graph](bands.md) adds an interval of return orders and 84 guarded suffix tests. The [deep graph](deeper.md) extends the [refined graph](refinement.md), which includes the [sign continuation graph](continuation.md), which in turn contains the [base graph](returns.py). The base graph has an exactly solved worst case.
 
 | Question | Result from this construction |
 |---|---|
@@ -15,7 +15,7 @@ Start with the low-first word 2201000, meaning the four-digit seed 35 and its sa
 | What if we may choose the distribution too? | $\boxed{0.99996483606<\dim_H S_{35}\le1}$ |
 | What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99954229081$ bits per digit and ternary dimension $>0.99604986777$ |
 
-For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the graph. The census does not enter the infinite bounds.
+For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the original base graph. The census does not enter the infinite bounds.
 
 The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $(247/125)^{s_n}$ here. The latter gives over 0.98258294 bits per sign even in the worst case. The corresponding infinite fiber has dimension at least $(\liminf_n s_n/n)\log_3(247/125)$. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
 
