@@ -9,6 +9,8 @@ difficult pair can still reduce the cost of a repair.
 
 ## Futures and products
 
+[The slope ring](chapter20/tree/README.md) connects the Chapter 15 observable to multiplication by substitution. The [34 counterexample](chapter20/tree/Minimum.md) motivates a Chapter 16 cut between factor observations and supplementary information. The [54 to 81 comparison](chapter20/tree/35-inside-35.md) asks which higher coefficients distinguish two locally normalized series, alongside Chapter 18 contact.
+
 [Chapter 20](chapter20/README.md) takes the Chapter 15 response to local orders, compares the resulting futures, and tests what multiplication reveals. The pass tensor cuts between factors. The sign-block tensor cuts between a prefix and suffix. Comparing their linear ranks with message sizes extends the distinctions in Chapters 16 and 17. The [protection argument](chapter20/notes/Witt-inheritance.md) applies to encoded messages after the cut.
 
 ## Orders, geometry and transport

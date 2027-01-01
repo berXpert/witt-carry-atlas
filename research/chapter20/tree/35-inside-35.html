@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>35 inside 35</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1924;color:#f2f1e8;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:30px 16px 70px}h1,h2{font:clamp(38px,7vw,66px)/1.1 Georgia;margin:12px 0}h2{font-size:28px}p{color:#c2d3d9}b{color:#ffd98a}small,label{color:#89dcca;font-weight:650;letter-spacing:.08em;font-size:12px}button,select,input{background:#193347;border:1px solid #496076;border-radius:8px;color:#f6f2ea;padding:9px;font:inherit;cursor:pointer;max-width:100%}button:hover,button:focus-visible{border-color:#ffd98a}button.active{background:#ffd98a;color:#0c1924}section{margin-top:18px;padding:20px;border:1px solid #334c5d;background:#112333;border-radius:14px;min-width:0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.nums{font:24px/1.6 ui-monospace,monospace;color:#8ce2d0;overflow-wrap:anywhere}#numbers span{display:inline-block;padding:1px 6px;margin-right:3px;background:#193347;border-radius:4px}#numbers span:first-child{color:#ffdb8a}#circles{max-width:500px;width:100%;display:block;margin:auto}#circles text{font:14px system-ui;text-anchor:middle;dominant-baseline:middle}#circles .center{font:34px Georgia}#list{display:flex;flex-wrap:wrap;gap:5px}#list button{padding:6px 9px;font-size:14px}#list .family{border-color:#ecbe64}hr{border:0;border-top:1px solid #344c5b;margin:18px 0}input[type=range]{width:100%;accent-color:#89dcca}input[type=number]{width:80px}sup{font-size:.65em}#sum,#prod{font-family:Georgia;font-size:29px}details{color:#c2d3d9}summary{cursor:pointer;color:#8ce2d0}a{color:#8ce2d0}@media(max-width:730px){.cols{display:block}section{padding:14px}main{padding:22px 11px 50px}}
+#literal{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:600px;margin:auto}#literal button{padding:6px 0;font-size:14px}#literal .selected{outline:2px solid #ffda80;outline-offset:0}#box{max-width:600px;margin:18px auto} @media(max-width:500px){#literal button{font-size:12px}}</style><main>
+<small>WITT CARRY ATLAS / EXPLORATION</small><h1>35 inside 35</h1>
+<p>Two ways to come back to 35. One preserves the digits you have already chosen. The other uses multiplication in the arithmetic tree.</p>
+<section><small>01 / CHOOSE THE SAME ADDRESS AGAIN</small><h2>One more block of four trits</h2>
+<div class="row"><button id="less" aria-label="Decrease depth">−</button><b id="depth"></b><button id="more" aria-label="Increase depth">+</button><button id="reset">Reset</button></div>
+<p>In ordinary ternary notation the newest block appears at the left. Each step sends x to 35 + 81x.</p><div id="numbers" class="nums"></div>
+<div class="nums" id="decimal"></div><p id="precision"></p>
+<details><summary>Why the limit is −7/16</summary><p>Starting from zero, depth n gives 35(1 + 81 + … + 81ⁿ⁻¹). The 3-adic limit solves x = 35 + 81x. Each approximation has exactly 4n correct low trits because 16x + 7 = 7·81ⁿ.</p></details></section>
+<div class="cols"><section><small>02 / MULTIPLY IN THE TREE</small><h2>Orbit modulo 81</h2>
+<div class="row" id="methods"><button data-base="35">×35</button><button data-base="5">×5</button><button data-base="7">×7</button></div>
+<svg id="circles" viewBox="-205 -205 410 410" role="img" aria-label="Multiplicative orbit shown around 81 residues"></svg>
+<div class="row"><button id="prev" aria-label="Previous power">←</button><span id="step"></span><button id="next" aria-label="Next power">→</button></div><input type="range" id="slide" min="0" max="17" value="1" aria-label="Exponent">
+<p>All 81 residues lie around the circle in numerical order. The line follows successive powers. Gold marks the companions 8, 35 and 62.</p></section>
+<section><small>03 / EXPLORE THE POWERS</small><h2 id="orbit"></h2><div id="list"></div><p id="why"></p>
+<hr><small>04 / ADD OR COMPOSE</small><h2>Two operations on slopes</h2>
+<div class="row"><label for="a">A</label><input id="a" type="number" value="5" min="0" max="80"><label for="b">B</label><input id="b" type="number" value="7" min="0" max="80"><button id="square">35²</button></div>
+<p>Addresses modulo 81</p><div id="sum"></div><div id="prod"></div><p id="confirm"></p><details><summary>How the calculation works</summary><p>The page constructs the slope series by adding the series z one step at a time with (R + z)/(1 + zR). It computes products by substituting one series into another modulo z⁸¹, then matches each result to a stored address. Coefficients are reduced modulo 3.</p></details></section></div>
+<section><small>05 / REPEAT THE ACTUAL DIGIT WORD</small><h2>A third experiment</h2><p>After 35 and 000, repeat the word 1 (2211)⁴⁶ (2112)³⁵. This 325-digit word can run forever with both local orders scaling together at every stop. The finite state used in the proof repeats after 162 copies, starting just after the first sign. Its largest needed polynomial index is 10.</p><p>You can also switch freely between the words for 8, 35 and 62. The same proof covers the deeper addresses 2,870 and 232,505 at widths eight and twelve. A return of the reduced state does not imply a return of the full residual.</p><hr><h2>Which addresses need deeper readings?</h2><p>Pick an address. Cells are ordered by the low ternary digits first, so companions sit together. Brighter cells require higher polynomial indices. All 81 repeated histories survive indefinitely.</p><div id="literal"></div><div id="box"></div><details><summary>Why zero is different</summary><p>For the all-C address, the first tied test reaches complete polynomial cancellation. The conserved correction of 2 resolves it. Later, at the corresponding boundary after 6n copies, the first nonzero index is 81 plus the largest power of 3 dividing n. No fixed polynomial cutoff suffices for these observations.</p></details></section>
+</main><script>
+const $=id=>document.getElementById(id),N=81;
+let n=2,base=35,k=1,cycle=[];
+function zoom(d){n=Math.min(12,Math.max(1,n+d));let a=35n*(81n**BigInt(n)-1n)/80n;
+$('depth').textContent='Depth '+n;$('less').disabled=n==1;$('more').disabled=n==12;
+$('numbers').innerHTML='<span>1022</span>'.repeat(n)+'₃';
+$('decimal').textContent='= '+a.toLocaleString('en-US');
+$('precision').textContent='Agreement with −7/16 through '+(4*n)+' low ternary digits.'+(n<=3?' The same address occurs at power '+[0,1,829,56233][n]+' of 35 modulo '+(81**n).toLocaleString('en-US')+'.':'')}
+$('less').onclick=()=>zoom(-1);$('more').onclick=()=>zoom(1);$('reset').onclick=()=>{n=2;zoom(0);choose(35);literal(35);$('a').value=5;$('b').value=7;calc()};zoom(0);
+function pt(u,r){let a=2*Math.PI*u/N;return [r*Math.sin(a),-r*Math.cos(a)]}
+function choose(v){base=v;cycle=[];let u=1;do{cycle.push(u);u=u*v%N}while(u!=1);$('slide').max=cycle.length-1;$('orbit').textContent=cycle.length+' distinct addresses';$('why').textContent=({35:'Every sixth step starting at exponent 1 visits a companion. Multiplication by 28 sends 35 to 8 to 62 and back to 35.',5:'Powers of 5 reach every residue coprime to 3, including all three companions.',7:'Powers of 7 reach all residues congruent to 1 modulo 3. The three companions lie outside this orbit.'})[v];for(let el of $('methods').children)el.className=+el.dataset.base==v?'active':'';power(1)}
+function power(j){k=(j+cycle.length)%cycle.length;let u=cycle[k],fam=[8,35,62];$('slide').value=k;$('step').textContent=base+'^'+k+' ≡ '+u+' (mod 81)';
+let s='<circle r="158" fill="none" stroke="#3c5667"/><polyline points="'+[...cycle,1].map(x=>pt(x,158).join(',')).join(' ')+'" fill="none" stroke="#589aaa" stroke-opacity=".49" stroke-width="1.35"/>';
+for(let i=0;i<81;i++){let [x,y]=pt(i,158),[a,b]=pt(i,182),c=fam.includes(i)?'#ffcf72':cycle.includes(i)?'#94e2d5':'#4c6172';
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i==u?6:3.1)+'" fill="'+c+'" stroke="'+(i==u?'white':'none')+'"/>';if(fam.includes(i)||[0,18,27,45,54,72].includes(i))s+='<text x="'+a+'" y="'+b+'" fill="'+(fam.includes(i)?c:'#abbfc6')+'">'+i+'</text>'}
+s+='<circle r="48" fill="#0c1924" stroke="#507581"/><text y="1" class="center" fill="#ffcf72">'+u+'</text>';$('circles').innerHTML=s;
+$('list').replaceChildren();cycle.forEach((x,i)=>{let t=document.createElement('button');t.textContent=x;t.title='Exponent '+i;t.className=(fam.includes(x)?'family ':'')+(i==k?'active':'');t.onclick=()=>power(i);$('list').append(t)})}
+for(let el of $('methods').children)el.onclick=()=>choose(+el.dataset.base);$('prev').onclick=()=>power(k-1);$('next').onclick=()=>power(k+1);$('slide').oninput=e=>power(+e.target.value);choose(35);
+const zero=()=>Array(N).fill(0);
+function mul(a,b){let c=zero();for(let i=0;i<N;i++)if(a[i])for(let j=0;j<N-i;j++)c[i+j]=(c[i+j]+a[i]*b[j])%3;return c}
+function plus(a,b){let p=mul(a,b),r=zero();for(let i=0;i<N;i++){let t=a[i]+b[i];for(let j=1;j<=i;j++)t-=p[j]*r[i-j];r[i]=(t%3+3)%3}return r}
+function compose(a,b){let r=zero();for(let i=N-1;i>=0;i--){r=mul(r,b);r[0]=a[i]}return r}
+let z=zero();z[1]=1;const R=[zero()];while(R.length<N)R.push(plus(R.at(-1),z));const book=new Map(R.map((r,i)=>[r.join(''),i]));
+function calc(){let [a,b]=['a','b'].map(id=>{let x=Math.min(80,Math.max(0,Math.floor(+$(id).value||0)));$(id).value=x;return x});
+let s=book.get(plus(R[a],R[b]).join('')),p=book.get(compose(R[a],R[b]).join(''));$('sum').textContent=a+' + '+b+' ≡ '+s;$('prod').textContent=a+' × '+b+' ≡ '+p;$('confirm').textContent=(s==(a+b)%81&&p==a*b%81)?'Both series agree with ordinary arithmetic modulo 81.':'Unexpected series result.'}
+$('a').onchange=$('b').onchange=calc;$('square').onclick=()=>{$('a').value=$('b').value=35;calc()};calc();
+
+const largest=[0, 81, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 28, 29, 28, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 28, 29, 28, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 10, 10, 10, 6, 5, 4, 4, 5, 4, 81];
+function literal(a){
+ $('literal').replaceChildren();
+ for(let j=0;j<81;j++){
+ let i=parseInt(j.toString(3).padStart(4,'0').split('').reverse().join(''),3);
+ let t=document.createElement('button');t.textContent=i;t.style.background=({0:'#a04969',4:'#203c57',5:'#27516a',6:'#276179',10:'#217a79',28:'#4a9e86',29:'#56aa91',81:'#eed18a'})[largest[i]];
+ if(largest[i]>=28)t.style.color='#091623'; if(i==a)t.className='selected'; t.onclick=()=>literal(i);$('literal').append(t)
+ }
+ let j=largest[a];
+ $('box').innerHTML='<small>ADDRESS '+a+'</small><div class="nums">1 C<sup>'+(81-a)+'</sup> B<sup>'+a+'</sup></div><p>'+ (j?'Largest first nonzero index at tied readings <b>'+j+'</b>. There are '+largest.filter(x=>x==j).length+' addresses in this class.':'<b>Unbounded.</b> This is the only address that needs arbitrarily high indices.')+'</p><p>B = 2112 &nbsp; C = 2211</p>'
+}
+literal(35);
+</script></html>

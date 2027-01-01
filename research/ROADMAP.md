@@ -6,6 +6,8 @@
 
 ## Chapter 20 · Arithmetic futures
 
+[F5–F9](chapter20/ROADMAP.md) continue [the tree inside 35](chapter20/tree/README.md) with fixed points, digit multiplication, the exceptional zero, higher contact and conditional entropy. [Evidence and replay](chapter20/tree/CHECKS.md) include the 737 cutoff and depth-13 census. Dimension one is open.
+
 [Chapter 20](chapter20/README.md) measures how much of a factor must survive before its partner is known. The [roadmap](chapter20/ROADMAP.md) tracks F1 on 22 between 4 and 16, F2 on interaction ranks across widths and fields, F3 on supplementary class information, and F4 on historical distinctions in the fractal bounds.
 
 ## Chapter 19

@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The tree inside 35</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1924;color:#e5eee8;font:16px/1.5 system-ui}main{max-width:1050px;padding:26px 16px;margin:auto}h1{font:clamp(36px,6vw,60px)/1.1 Georgia;margin:12px 0}h2{font:26px Georgia;margin:6px 0 14px}p{margin:10px 0 18px;color:#beccd1}small,label{font:600 12px/1.6 system-ui;letter-spacing:1px;color:#9cd6ca}section{padding:17px;border:1px solid #344654;border-radius:13px;background:#122332;min-width:0}aside,.cols,header,.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}button,select,input{font:inherit;color:inherit;background:#203848;border:1px solid #54717f;border-radius:6px;padding:6px;cursor:pointer}input{width:76px}.cols{display:grid;grid-template-columns:1.35fr 1fr;align-items:start}#grid{display:grid;gap:4px;margin:15px 0}.cell{padding:0;border:0;min-height:32px;font-size:clamp(11px,2vw,17px);font-variant-numeric:tabular-nums;color:#fff}.cell:hover,.cell:focus-visible{outline:2px solid white}.picked{box-shadow:inset 0 0 0 2px #fff}.legend{font-size:12px;gap:8px}i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}.big{font:34px Georgia;color:#ffcf72}code{color:#abe2d9;overflow-wrap:anywhere}hr{border:none;border-top:1px solid #345063;margin:18px 0}summary{cursor:pointer;color:#acd8d0}#trits{font:20px monospace;letter-spacing:2px;margin:12px 0}.match{color:#ffcf72}#other button{margin:2px 6px 2px 0}#grid.dense{gap:2px}#grid.dense button{font-size:11px;min-height:25px}button:focus-visible{outline:2px solid white}@media(max-width:740px){.cols{grid-template-columns:1fr}section{padding:12px}#grid.dense button{font-size:10px;min-height:28px}}
+</style><main><small>WITT CARRY ATLAS &nbsp; / &nbsp; RESEARCH NOTE</small><h1>The tree inside 35</h1>
+<p>Begin at 35 and append 000. Each possible address is a different continuation of that one starting point. Pick a tile to read how many low ternary digits it shares with the selected address.</p>
+<header><aside><label>WIDTH <select id="width"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label><label>ADDRESS <input id="addr" type="number" min="0" value="35"></label><label>PROBE <input id="probe" type="number" min="0" value="8"></label></aside><button id="reset">Restore 35 and 8</button></header><br>
+<div class="cols"><section><small id="world"></small><h2>Shared digits</h2><div class="legend" id="legend"></div><div id="grid"></div><p>Tiles follow the ternary tree, lowest digit first. The white outline marks the probe.</p><small>CLOSEST COMPANIONS</small><div id="other"></div></section>
+<section><small>THE OBSERVATION</small><h2 id="pair"></h2><div id="trits"></div><div id="answer"></div><hr><small>FROM THE SAME SEED</small><p id="history"></p><p id="suffix"></p><div id="scale"></div><details><summary>How the test works</summary><p>Here B is 2112 and C is 2211. A superscript counts repetitions. C before the B blocks fixes slope zero. C after them preserves the first nonzero index of the second polynomial. The effective number of B blocks is N + a − b, always positive.</p><p>The scale is relative to 35’s initial orders 10 and 8. It follows from the pair recurrence. This page evaluates the proved formula, without expanding the full carry polynomials.</p></details></section></div><br>
+<section><small>ADAPTIVE RECOVERY</small><h2>Read one digit at a time</h2><p>At each level, try digit 0 and then 1. If neither matches, the digit must be 2. A test can sometimes reveal several matching digits at once.</p><div id="path"></div></section></main>
+<script>
+const el=id=>document.getElementById(id),colors=['#314354','#395f85','#397a7e','#4e9479','#bc8038','#f9c867'];
+const digs=(x,m)=>x.toString(3).padStart(m,'0').split('').reverse().join('');
+function read(a,b,n){let t=n+a-b,q=1;while(t%3==0){q*=3;t/=3}return q}
+function render(){
+let m=+el('width').value,n=3**m;
+function num(id){let u=el(id);u.max=n-1;return +u.value>=0&&+u.value<n&&u.value!==''&&Number.isInteger(+u.value)?+u.value:0}
+let a=num('addr'),b=num('probe'),q=read(a,b,n),k=Math.round(Math.log(q)/Math.log(3)),g=el('grid'),palette=colors.slice(0,m).concat(colors[5]);
+el('world').textContent=n+' ADDRESSES · '+m+' TRITS';
+el('legend').innerHTML=palette.map((c,i)=>'<span><i style="background:'+c+'"></i>'+(i==m?'same':i)+'</span>').join('');
+g.replaceChildren();g.className=m==5?'dense':'';g.style.gridTemplateColumns='repeat('+(m==2?3:9)+',1fr)';
+function tile(x,grid){let t=document.createElement('button');t.textContent=x;t.onclick=()=>{el('probe').value=x;render()};if(grid){let i=Math.round(Math.log(read(a,x,n))/Math.log(3));t.title=x+' · '+i+' matching digits';t.className='cell'+(x===b?' picked':'');t.style.background=palette[i];if(x==a)t.style.color='#132333'}return t}
+for(let i=0;i<n;i++)g.append(tile(parseInt(digs(i,m),3),true));
+let o=el('other');o.replaceChildren();for(let j=0;j<3;j++){let x=a%(n/3)+j*n/3;if(x!=a)o.append(tile(x,false))}
+el('pair').textContent=a+' and '+b;
+el('trits').innerHTML=[a,b].map(x=>{let s=digs(x,m);return '<span class=match>'+s.slice(0,k)+'</span>'+s.slice(k)}).join('<br>');
+el('answer').innerHTML='<div class=big>q = '+q+'</div><p>'+(a==b?'Same address':k+' shared low digits · 3-adic distance 1/'+q)+'</p>';
+el('history').innerHTML='Address a = '+a+'<br><code>1 C<sup>'+(n-a)+'</sup> B<sup>'+a+'</sup></code>';
+el('suffix').innerHTML='Probe b = '+b+'<br><code>B<sup>'+(n-b)+'</sup> C<sup>'+b+'</sup> 1</code>';
+el('scale').innerHTML='<p>Final multiplier<br><code>9<sup>'+2*n+'</sup> (5 − 3<sup>−'+q+'</sup>)</code></p>';
+let u=0,list=[],count=0;for(let j=0;j<m;j++){let r=3**j,t=[];for(let e=0;e<=2;e++){let v=u+e*r;if(e==2){u=v;t.push('infer 2');break}let h=read(a,v,n);count++;t.push('probe '+v+' → '+h);if(h>r){u=v;break}}list.push('<p>Digit '+(j+1)+' &nbsp; '+t.join(' &nbsp; · &nbsp; ')+' &nbsp; <code>'+digs(u,j+1)+'</code></p>')}
+el('path').innerHTML=list.join('')+'<b>Recovered '+u+' in '+count+' probes.</b>'
+}
+for(let id of ['width','addr','probe'])el(id).onchange=()=>{let n=3**Number(el('width').value);for(let i of ['addr','probe'])el(i).value=Math.abs(Math.floor(+el(i).value))%n;render()};
+el('reset').onclick=()=>{el('width').value=4;el('addr').value=35;el('probe').value=8;render()};render()
+</script></html>

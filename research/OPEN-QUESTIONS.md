@@ -4,6 +4,8 @@
 
 ## Chapter 20
 
+[F5–F9](chapter20/ROADMAP.md) continue [the tree inside 35](chapter20/tree/README.md) with fixed points, digit multiplication, the exceptional zero, higher contact and conditional entropy. [Evidence and replay](chapter20/tree/CHECKS.md) include the 737 cutoff and depth-13 census. Dimension one is open.
+
 [Four investigations](chapter20/ROADMAP.md) ask about inclusion through 22 and its connection to 5 and 7, positive-factor rank in other widths and fields, supplementary memory given a class, and discovery of new historical distinctions for dimension bounds.
 
 ## Chapter 18
