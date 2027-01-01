@@ -165,3 +165,27 @@ python3 -I export_audit.py "$out/bands.json"
 | Length 16 | 68,382 | 5,346 | 32,694 | 4,047 |
 
 As negative controls, changing the entry block table to a single zero loop, deleting digit 1 at entry, or deleting the entry sign transition from the mask table each failed the comparison. These are author checks of the reductions from the supplied block rules. They provide no additional arithmetic assumption or proof.
+
+## Longer two-place census for 35
+
+**Scope.** The formal table was completed and checked. The full raw run was interrupted before the table was written. The exhaustive two-place comparison therefore remains at depth 13. The raw commands below are for reproducing the pending check.
+
+
+Use the same temporary directory and compiler flags as for the [depth-13 run](#optional-integral-ghost-cross-checks). This replay targets **35 after 000**. The separate detector program for 737 is unchanged. Allow several hours on a laptop and about 1.1 GB of working disk space for the two new tables.
+
+```sh
+python3 formal_source.py > "$out/formal.cpp"
+c++ -std=c++17 -O3 -pthread -DFORMAL_INPUT -I"$out" depth15.cpp -lgmpxx -lgmp -o "$out/f15"
+c++ -std=c++17 -O3 -pthread depth15.cpp -lgmpxx -lgmp -o "$out/r15"
+"$out/f15" > "$out/formal15"
+"$out/r15" "$out/formal15" > "$out/real15"
+head -n 2391484 "$out/formal15" | cmp - "$out/formal13"
+head -n 2391484 "$out/real15" | cmp - "$out/real13"
+python3 audit.py --depth 15 --bands "$out/formal15" "$out/real15"
+```
+
+[depth15.cpp](depth15.cpp) uses three workers and the same integral ghost routines as [the chapter replay](../replay/long.cpp). It divides the tree by the first two digits. The formal run doubles precision from 128 on unresolved subtrees with a limit of 65,536 coefficients. The raw run computes the two responses independently of the graph. It uses the largest formal order $m$ still needed below each node solely to set a truncation budget. Use $10m+1$ coefficients at zero and $4m+1$ at one in the squared variable. Each raw order must be detected **inside** its budget. A larger unexpected order would leave the calculation unresolved and stop the program. The input orders never supply missing output coefficients.
+
+The raw run uses $N=23$ and modulus $3^{24}$. With $m\le4374$ the largest budget is 43,741. Even allowing twice the precision for the centered expansion, $2^{17}(3^{24})^2<2^{128}$, the widest packing limit. The first two levels have unique writers and each subsequent subtree occupies disjoint indices. The final two steps use the chapter's short formulas. Both calculations and the depth-13 replay share arithmetic code. The comparison tests the budgets, indexing and two-place scaling, without supplying an independent derivation of the underlying Witt identities.
+
+The formal run produced 21,523,360 rows including the root, with 14,348,907 leaves. Its SHA-256 is `edc0c09baeae955903410400a722d87b7e5a234cd95d12fd9a8a3aa2316bcd5d`. The first 2,391,484 rows matched formal13 byte for byte. Running `python3 audit.py --depth 15 --bands "$out/formal15"` without the raw argument checks 10,303,887 formal boundary occurrences in 3,391 states with children. A separate full-step control, `"$out/control" 2201000 110111111111011`, agreed with the scaling at every prefix and gave $(43740,34992)$ at the largest formal order 4374. This single path does not establish the scaling throughout the tree.
