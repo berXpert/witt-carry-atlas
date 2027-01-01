@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Application to implicit matrices
+
+[Hierarchical low-rank corrections](rank-tree/README.md) use a binary partition to organize communication between groups of coordinates. The [experiments](rank-tree/FINDINGS.md) measure a million-wide matrix-vector product, adaptive rank allocation and Transformer performance. This is an engineering application of the grouping idea. The arithmetic results above are independent.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
