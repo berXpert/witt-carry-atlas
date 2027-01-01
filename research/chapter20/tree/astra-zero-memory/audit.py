@@ -1,0 +1,174 @@
+"""Cross-check all order triples and the observed graph predictions.
+
+Run with a formal order table, optionally followed by the two-place
+order table for 35. Both use the format and BFS order of long.cpp.
+"""
+
+import argparse
+from array import array
+from itertools import product
+from pathlib import Path
+
+from returns import graph, unpack
+
+
+def read(path, formal=None):
+    orders = array("I")
+    with path.open() as f:
+        for size in range(14):
+            for letters in product("012", repeat=size):
+                line = f.readline()
+                if (
+                    not line
+                    and not letters.count("1")
+                    and not letters.count("2")
+                    and size >= 2
+                ):
+                    return orders
+                word = "".join(letters) or "-"
+                label, d, *more = line.split()
+                assert label == word
+                d = int(d)
+                assert d > 0
+                if formal is not None:
+                    m = formal[len(orders)]
+                    assert d == 10 * m and more == [str(8 * m)], (word, d, more, m)
+                else:
+                    assert not more
+                orders.append(d)
+        assert f.read() == ""
+    return orders
+
+
+def within(k, y, x):
+    if k is None:
+        return True
+    if k == "seven":
+        return 3 * y == 7 * x
+    if k == "half":
+        return 2 * y == 5 * x
+    if k == "inter":
+        return 7 * x < 3 * y and 2 * y < 5 * x
+    if k == "s":
+        return 2 * x < y and 4 * y < 9 * x
+    if k == "L":
+        return 4 * y == 9 * x
+    if k == "n":
+        return 4 * y > 9 * x and y < 3 * x
+    if k == "f":
+        return 2 * x < y and 2 * y < 5 * x
+    if k == "mid":
+        return 4 * y > 9 * x and 3 * y < 7 * x
+    if k == "wideN":
+        return 2 * x < y and 3 * y < 7 * x
+    if k == "3":
+        return y == 3 * x
+    if k == "short":
+        return 3 * x < y and 3 * y < 10 * x
+    if k == "low":
+        return 3 * x < y and 5 * y < 16 * x
+    if k == "raised":
+        return 5 * y > 16 * x and 3 * y < 10 * x
+    if k == "wide":
+        return 3 * x < y and 2 * y < 7 * x
+    if k == "high":
+        return 2 * y == 7 * x
+    if k == "hi":
+        return 2 * y > 7 * x and 4 * y < 15 * x
+    if k == "high2":
+        return 2 * y > 7 * x and 3 * y < 11 * x
+    if k == "later":
+        return 5 * y > 18 * x and 3 * y < 11 * x
+    if k == "earlier":
+        return 2 * y > 7 * x and 5 * y < 18 * x
+    if k == "edge":
+        return 4 * y == 15 * x
+    if k == "top":
+        return 4 * y > 15 * x and y < 4 * x
+    raise ValueError(k)
+
+
+def run(D):
+    S, R, _ = graph()
+    n = len(D)
+    seen = set()
+    tests = 0
+
+    def go(i, j, w):
+        nonlocal tests
+        if 3 * i + 3 >= n:
+            return
+        tests += 1
+        seen.add(j)
+        s = S[j]
+        x = D[i]
+        u, p, q = D[3 * i + 1 : 3 * i + 4]
+        try:
+            assert u == x
+            if s[0] == "T":
+                b = s[1]
+                t, e, _ = unpack(s)
+                for a, y in enumerate([p, q], 1):
+                    if a == b:
+                        assert within(t, y, x), (t, y, x)
+                        if s[2] in ("X", "fresh") or (
+                            s[2] == "C" and len(s) == 7 and len(s[-1][1]) == 6
+                        ):
+                            assert 5 * x < 2 * y < 6 * x
+                    else:
+                        assert y == 2 * x
+                    ii = (3 * i + a + 1) * 3 + 1
+                    if ii + 2 < n:
+                        assert D[ii + 1] == D[ii + 2] == 3 * x
+                        if a == b:
+                            assert within(e, D[ii], x), (e, D[ii], x)
+                        else:
+                            assert D[ii] == 2 * x
+            elif s[0] == "I":
+                assert 2 * p > 3 * x and p == q < 2 * x
+                if s[1] == 1:
+                    assert 3 * p > 5 * x
+            else:
+                assert p == q == 2 * x, (p, q, x)
+                if s[0] == "G" and s[1] not in ("s", "L"):
+                    for a in (1, 2):
+                        ii = (3 * i + a + 1) * 3 + 1
+                        if ii + 2 < n:
+                            # The two-sign exit always reads 9 in the preceding T units.
+                            prior = (i - 1) // 3
+                            prior = (prior - 1) // 3
+                            assert D[ii + 1] == D[ii + 2] == 9 * D[prior]
+        except AssertionError:
+            print(w, s, x, (u, p, q))
+            raise
+        for v, k in R[j].items():
+            h = i
+            for c in v:
+                h = 3 * h + 1 + int(c)
+            if h < n:
+                go(h, k, w + v)
+
+    go(0, 0, "")
+    print(
+        len(D),
+        "orders,",
+        tests,
+        "tested block boundaries,",
+        len(seen),
+        "distinct states with children",
+    )
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions to run this audit")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("formal", type=Path)
+    parser.add_argument("actual", type=Path, nargs="?")
+    args = parser.parse_args()
+    formal = read(args.formal)
+    run(formal)
+    if args.actual:
+        actual = read(args.actual, formal)
+        print("all", len(actual), "raw pairs agree with (10f, 8f)")
+        run(actual)

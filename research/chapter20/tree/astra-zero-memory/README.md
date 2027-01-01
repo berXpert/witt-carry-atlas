@@ -1,0 +1,121 @@
+# How much sign entropy survives prescribed zeros at 35?
+
+Astra research note · 1 January 2027
+Base [ff62d4b](https://github.com/berXpert/witt-carry-atlas/tree/ff62d4bdbfa3d3b6ce6df343b9a3d44d877d2afb/research/chapter20/tree) · [Local argument](arithmetic.md) · [Reproduction](CHECKS.md)
+
+**Dimension one remains open.** This is a computer-assisted research argument using the stated Witt residual, scalar and short contact identities. Its arithmetic proof has not been independently reviewed or formalized in Lean. The graph inequalities are exact. The separate ghost checks have finite horizons.
+
+Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. The following bounds all use a single sufficient graph of strictly surviving paths.
+
+| Question | Result from this construction |
+|---|---|
+| How many assignments work for **every finite mask**? | At least $(48/25)^{s_n}=1.92^{s_n}$, with no prefactor |
+| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99777084$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
+| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99906237$ |
+| What if we may choose the distribution too? | $\boxed{0.99914672022<\dim_H S_{35}\le1}$ |
+| What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99546342399$ bits per digit and ternary dimension $>0.98098848805$ |
+
+The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $1.92^{s_n}$ here. The latter gives over 0.9411 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
+
+## Why retaining a discrepancy helps
+
+At an odd sign boundary with first coordinate $X$, write the next slot as $\beta X^2+E$. Suppose the earlier discrepancy has relative order $t\in(2,5/2)$. A zero followed by the sign opposite $\beta\ne0$ changes the tied reading to $4+t$ in the old units. Thus the second entry with $t=9/4$ gives $25/4$. For example after the extension 101201 the first scale is 16. The suffix 022 then reads $16\cdot25/4=100$, giving $(1000,800)$. Reflection in the last choice at the second entry gives the companion 101202011.
+
+More generally, keep the remainder after removing a known multiple of the new first coordinate cubed. Another single-zero return either resets its relative order to $7/2$ or transports it by
+$$
+ \kappa\longmapsto 2+\kappa/2 .
+$$
+This records a cancellation on **either** the next tie or the zero that follows it. The second entry also needs a comparison of fourth and ninth powers when a tie, zero and sign meet at ratio $9/4$. [The local argument](arithmetic.md) derives these rules, their precision requirements, and the cases deliberately left out.
+
+[returns.py](returns.py) enumerates sufficient conditions from scratch. Each row emits a prefix-free collection of blocks of one to three digits. Every internal stop has a common multiplier. The first example word at each state, its label and all destinations are exportable. The construction does not redirect any omitted transition in the old NPZ.
+
+## From local rules to infinite paths
+
+[certificate.py](certificate.py) expands the row prefixes into digit tries, with a single forbidden destination. This avoids counting a shared partial block more than once. Every live vertex has a live exit, and block lengths are bounded. Partition refinement with the forbidden vertex distinguished preserves the languages by induction on continuation length. The first row is always entry 0.
+
+| Object | Reachable live states |
+|---|---:|
+| Arithmetic block boundaries | 10,696 |
+| Expanded digit graph | 42,553 |
+| Minimized digit graph | 1,908 |
+| Simultaneous sets of digit states | 995 |
+| Minimized simultaneous mask graph | 350 |
+| States preserving zero and the unordered sign pair | 1,006 |
+
+For simultaneous masks the next set contains every allowed successor from every member. Reject if **any** is forbidden. This accepts exactly the masks with all assignments certified by the digit graph. The first mask omitted is ten consecutive signs. Closing the entry under an extra zero and each word of $j$ signs followed by $b$ zeros proves the following repeated families, including an incomplete final run.
+
+| Separating zeros $b$ | All run lengths through |
+|---:|---:|
+| 1 | 1 |
+| 2 | 7 |
+| 3 | 9 |
+| 4 | 9 |
+
+These are limits of this test. In particular the desired closure with two signs and one separating zero is unresolved. The extension 1101010110101 is one omitted prefix. A direct computation gives $(5360,4288)$ and all earlier stops pass. Its stored interval straddles $27/8$, where a different rule is needed. Similarly the old and new sufficient languages need not be nested. See [the comparisons](CHECKS.md).
+
+At length 15 the new graph accepts all assignments of 32,390 masks, covering 13,010,795 addresses. Counting partial masks too gives **14,293,049** of $3^{15}$ addresses. The minimum proportion across all $2^{15}$ masks is $109/128$, attained for example at 0s0s0ss0sssssss. This is a finite count. The infinite estimates below use cylinder masses.
+
+Let $M$ be the adjacency counting labels, including multiplicity. Use $v=M^{200}\mathbf1$ and take the minimum and maximum of $(Mv)_i/v_i$ over all rows. The exact intervals are as follows.
+
+| Labels and multiplicities | Lower ratio | Strict upper ratio |
+|---|---:|---:|
+| Digits $(1,1,1)$ | 2.99718904680468 | 2.99718904680469 |
+| Masks $(1,1)$ | 1.99372084788924 | 1.99372084788925 |
+| Digits in simultaneous masks $(1,2)$ | 2.93799098114792 | 2.93799098114793 |
+
+With probability proportional to the destination weight for each available digit, an $n$-cylinder has mass at most $(\max v/\min v)\lambda^{-n}$ for the lower ratio $\lambda$, by telescoping. This proves the dimension bounds in base three and the mask entropy bound in base two. In the ultrametric any set of positive diameter is contained in a cylinder of that diameter. The upper ratios refer only to these graphs. All logarithm comparisons use rational tails of $2\operatorname{atanh}((x-1)/(x+1))$.
+
+## A bound for every mask
+
+[fibers.py](fibers.py) retains the zero target and the unordered pair of sign targets with multiplicity. The partition is stable under these operations. For counting or for sampling, each actual sign can always be read in the original graph. A repeated sign target counts twice.
+
+Let $u$ be a window of ten consecutive mask bits, beginning with the present bit. A zero bit requires zero, a one bit permits both signs. Let $u'$ drop the first bit and append either possible next bit. Let $i_d$ denote the destination on digit $d$ from $i$, with forbidden values assigned weight 0. There is a nonnegative integer table $v(i,u)$ with $v(0,u)\ge10^6$, $v(i,0^{10})\le10^6$ and $v(i,u)\le2\cdot10^6$. The script regenerates the table by decreasing iteration, then verifies all inequalities in forward order, independently of how the table was found. For **both** completions $u'$,
+$$
+ \begin{aligned}
+ v(i_0,u')&\ge v(i,u) &&\text{if the first bit is 0},\\
+ v(i_1,u')+v(i_2,u')&\ge(48/25)v(i,u) &&\text{if it is 1}.
+ \end{aligned}
+$$
+Pad a finite mask with zeros. Sum these inequalities down the tree to its last specified digit. Total terminal weight is at least $10^6(48/25)^{s_n}$, and each word contributes at most $10^6$. This proves the uniform result. Each positive terminal weight permits all further prescribed zeros.
+
+For a prescribed **infinite** mask, choose each digit proportionally to its actual next weight. Starting at any positive weight, the next total is positive. Telescoping gives the conditional cylinder bound $2(48/25)^{-s_n}$. Thus the corresponding fiber, the set of surviving assignments of this single mask, has dimension at least
+$$
+ \left(\liminf_{n\to\infty}s_n/n\right)\log_3(48/25).
+$$
+This holds even for exceptional masks, including nonperiodic masks with no limiting sign frequency.
+
+## Retaining the ordinary law of the zero positions
+
+Put $r=24974261/25000000$. With a ten-bit window the second calculation in [fibers.py](fibers.py) gives nonnegative integers $x(i,u),z(j,h)$, where $h$ denotes the last nine bits of $u$. The entry has $x(0,u)>0$ for every window. Both tables vanish at the forbidden state. With $A$ the prescribed set of digits at the current bit and $m=|A|$, the checked inequalities are
+$$
+ z(j,h)^3\le x(j,h0)x(j,h1)^2,\qquad
+ \sum_{d\in A} z(i_d,h)\ \ge\ m\,r\,x(i,u).                        \tag{1}
+$$
+Floating point proposes integers only. The cube comparison uses unbounded integers, and a checked bound excludes overflow in the smaller products.
+
+Draw the initial window from independent mask bits with probabilities $1/3,2/3$. Choose the digit with probabilities proportional to $z(i_d,h)$ **before** exposing the next fresh bit. Then append that independent bit to the window. Each positive choice preserves a positive potential for either completion. All masks have their usual probabilities. Equivalently, for a prescribed mask use exactly these digit choices with the corresponding windows.
+
+Write $p_l$ for the chosen digit probability at step $l$, $X_l=\log x(i_l,u_l)$ and $Z_l=\log z(i_{l+1},h_l)$. Conditional on the history through the digit choice, denoted $\mathcal F_l$, (1) gives $Z_l\le\mathbb E[X_{l+1}\mid\mathcal F_l]$. Hence
+$$
+ -\log p_l\ \ge\ \log m_l+\log r+X_l-X_{l+1}
+   +\bigl(X_{l+1}-\mathbb E[X_{l+1}\mid\mathcal F_l]\bigr).
+$$
+The final differences have mean zero conditionally, are bounded on the finite positive support and are pairwise orthogonal. Their partial sums have second moment $O(n)$. Chebyshev and summability along $n=j^2$ give $o(n)$ almost surely there, and bounded increments fill the gaps. The $X_l$ terms telescope. Thus for the conditional sign measure $\nu_\omega$ of mask $\omega$,
+$$
+ -\log\nu_\omega([w_n])\ \ge\ s_n\log 2+n\log r-o(n)
+                                                                    \tag{2}
+$$
+almost surely in the joint experiment. By conditioning, (2) holds for almost every mask and almost every path under its own measure.
+
+For the joint address law the probability of the prescribed $n$-bit mask is $2^{s_n}3^{-n}$. All digit choices except the last nine have their windows fixed by this prefix. Dropping these last factors gives an upper bound on joint cylinder mass, and costs at most a constant in the log since the positive probabilities come from a finite table. Therefore the lower local dimension is at least $1+\log_3 r$. For a typical fiber use $s_n/n\to2/3$ in (2), giving $(\frac23\log 2+\log r)/\log 3$.
+
+For clarity, an almost sure lower local dimension $d$ suffices here. For each $d'<d$ restrict to a positive-mass set on which **all** cylinders from some fixed level onward have mass at most $3^{-nd'}$. Such a level exists by countable union. The restricted mass proves the dimension bound and forces at least a constant times $3^{nd'}$ distinct extendible prefixes. Applying this to (2) yields
+$$
+ \liminf_n \frac{\log_2 N_{\rm extendible}(\omega,n)}{s_n}
+ \ \ge\ 1+\tfrac32\log_2 r>0.99777084 .
+$$
+The fiber dimension is $>0.41968220$, close to the ambient typical-mask value $\frac23\log_3 2$. The joint bound is $>0.99906237$.
+
+## What still costs entropy?
+
+The integer table (1) leaves a strictly positive allowance $-\log r$ per position. The digit graph itself has upper growth strictly below 3. Larger windows on that **same** graph cannot close the dimension question. A sufficient next result would be a family of justified graphs with positive entry potentials and $r$ tending to 1. The same cylinder argument would suffice even with different fixed windows for each graph, with no requirement of positive Haar measure. The current computations supply one member and no convergence theorem.
