@@ -96,7 +96,7 @@ def check_table(words, shortest, path, archive):
     print("raw orders and multiplicities verified")
 
 
-def comparison(old, new, extended=False, refined=False):
+def comparison(old, new, extended=False, refined=False, deeper=False):
     """Product search on old prefixes. New sink remains absorbing."""
     start = (0, 0)
     paths = {start: ""}
@@ -117,6 +117,10 @@ def comparison(old, new, extended=False, refined=False):
     remaining = [w for (_, t, v), w in tests.items() if t >= 0 and v < 0]
     print("reachable product", len(queue), "first old-only", first)
     print("470/472 on common paths, remaining pairs", remaining)
+    if deeper:
+        assert len(queue) == 433303 and first == "1211221201101211221121"
+        assert set(remaining) == {"110011111211212022", "110011112121111011"}
+        return
     if refined:
         assert len(queue) == 432759 and first == "1211221201101211221121"
         assert set(remaining) == {"1221110210122011", "1221110210211022"}
@@ -136,6 +140,7 @@ def main():
         "--archive", type=Path, help="optional external zip, with --actual"
     )
     choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--deeper", action="store_true", help="compare with deeper.py")
     choice.add_argument(
         "--refined", action="store_true", help="compare with refinement.py"
     )
@@ -151,7 +156,12 @@ def main():
     with np.load(path) as data:
         old = data["A"].tolist()
         assert int(data["z"]) == 0 and len(old) == 189328
-    if args.refined:
+    if args.deeper:
+        from continuation import digit_graph
+        from deeper import blocks
+
+        new = minimize(digit_graph(blocks()[1])[1])
+    elif args.refined:
         from continuation import digit_graph
         from refinement import blocks
 
@@ -165,7 +175,7 @@ def main():
     words, shortest = controls(old, new)
     if args.actual:
         check_table(words, shortest, args.actual, args.archive)
-    comparison(old, new, args.extended, args.refined)
+    comparison(old, new, args.extended, args.refined, args.deeper)
 
 
 if __name__ == "__main__":

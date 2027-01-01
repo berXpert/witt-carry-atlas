@@ -111,3 +111,18 @@ The last two digits are signs. The fast terminal step from the chapter replay us
 b4e6a53ef720322fcee3e3a1c11348617ef33d12927d773509ea1ad9b2a51c9b  mformal18
 a7b390466e20dbe8ce5a2b7c652616b48adc7e3a39ac7f6a56a3a33c033b5673  mreal18
 ```
+
+## Deep graph
+
+```sh
+python3 jets.py
+python3 deeper_jets.py
+python3 deeper.py
+python3 renewal.py --deeper
+python3 frontier.py --deeper
+python3 audit.py --deeper "$out/formal13" "$out/real13"
+```
+
+Retain the earlier jet tests as well. The [scalar check](jets.py) includes slots 0 through 10, with common cutoff below degree 915. [deeper_jets.py](deeper_jets.py) checks the two half-order identities, four- and twelve-sign tests, 36 two-zero comparisons and 280 interval tests. [deeper.py](deeper.py) verifies the exceptional set, graph sizes, growth, mask counts and infinite families of [the deep graph](deeper.md). Its optional export uses the same format as continuation. The iid calculation uses 293 live zero destinations and a five-zero return.
+
+The depth-13 order comparison reaches 1,010,829 boundary occurrences with children in 1,842 states per table. The comparison with the pinned graph visits 433,303 pairs. All 70 controls pass. The shortest old-only word remains 1211221201101211221121. The still unresolved pairs on the exits from 470 and 472 have witnesses 110011111211212022 and 110011112121111011. All finite comparisons concern the specific prefixes tested.

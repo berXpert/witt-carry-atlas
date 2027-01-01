@@ -5,21 +5,27 @@ Base [ff62d4b](https://github.com/berXpert/witt-carry-atlas/tree/ff62d4bdbfa3d3b
 
 **Dimension one remains open.** This is a computer-assisted research argument using the stated Witt residual, scalar and short contact identities. Its arithmetic proof has not been independently reviewed or formalized in Lean. The graph inequalities are exact, conditional on the arithmetic interpretation for the conclusions about 35. The separate ghost checks have finite horizons.
 
-Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use three nested sufficient graphs of strictly surviving paths. The [refined graph](refinement.md) extends the [sign continuation graph](continuation.md), which in turn contains the [base graph](returns.py). The base graph has an exactly solved worst case.
+Start with the low-first word 2201000, meaning the four-digit seed 35 and its safe opening 000. Require $4D=5E_{\rm raw}>0$ at **every** stop. A length-$n$ cylinder has diameter $3^{-n}$. A mask prescribes 0 or a free sign, written s, at each position. Denote the number of free positions by $s_n$. We use four nested sufficient graphs of strictly surviving paths. The [deep graph](deeper.md) extends the [refined graph](refinement.md), which includes the [sign continuation graph](continuation.md), which in turn contains the [base graph](returns.py). The base graph has an exactly solved worst case.
 
 | Question | Result from this construction |
 |---|---|
 | How many assignments work for **every finite mask**? | At least $13056^{s_n/14}$ with no prefactor, [sharp for the base graph](sharp.md) |
-| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99979603$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
-| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99991420$ |
-| What if we may choose the distribution too? | $\boxed{0.99991642417<\dim_H S_{35}\le1}$ |
-| What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99888889734$ bits per digit and ternary dimension $>0.99259362543$ |
+| How many bits per sign survive for **almost every prescribed mask** with independent zero probability $1/3$? | More than $0.99990874$ in the lower limit, even counting only prefixes extendible along the prescribed infinite mask |
+| What if the distribution of zero positions must stay exactly the ordinary ternary one? | A probability measure on the strict set with that projection gives dimension $>0.99996161$ |
+| What if we may choose the distribution too? | $\boxed{0.99996266902<\dim_H S_{35}\le1}$ |
+| What if **every sign assignment** must work in each permitted mask? | Mask entropy $>0.99951445198$ bits per digit and ternary dimension $>0.99588932640$ |
 
 For comparison, the previous chapter bound was $>0.9807502030924$. A [separate two-place census](CHECKS.md) confirms **every** one of the $3^{13}=1,594,323$ length-13 continuations after the opening. This includes continuations omitted by the graph. The census does not enter the infinite bounds.
 
 The old [arbitrary-pattern theorem](../Tree-inside-35.md) remains useful for sparse interruptions. For a finite mask with $R$ runs we can take the larger of $2^{s_n}p^R$ from that theorem and $13056^{s_n/14}$ here. The latter gives over 0.97660181 bits per sign even in the worst case. The almost-everywhere result treats frequent interruptions without changing the probability of any zero pattern. Neither estimate asserts positive ternary Haar measure.
 
-## What the zeros cost in the refined graph
+## What the zeros cost in the deep graph
+
+The [deep graph](deeper.md) certifies all $3^{15}=14,348,907$ words at length 15. At length 16 it certifies every assignment of 65,533 masks and all but 240 words on the other three masks combined. A missing assignment indicates an unresolved calculation. The graph also certifies $s0s0ss0s0(ss)^n0s^j0000$ for $1\le n\le7$ and arbitrary $j\ge0$, repeatably and with every choice of signs.
+
+The [renewal estimate](renewal.md) gives typical fiber dimension $>0.42058145$. The cost of retaining the ordinary independent zero law is between 0.00000024 and 0.00000106 in dimension **within this graph**. Fourteen digit transitions are missing after minimization. The strict upper growth bound on the graph is 2.99987696572897. The finite graph alone cannot settle dimension one.
+
+## The preceding refinement
 
 The [renewal estimate](renewal.md) puts the dimension cost of retaining the ordinary independent zero law between 0.00000091 and 0.00000223 **within the refined graph**. The larger remaining loss comes from the incomplete arithmetic rules. The graph has only 14 missing digit transitions after minimization. Its upper growth bound still lies strictly below 3. A convergence argument or another construction is needed for dimension one.
 

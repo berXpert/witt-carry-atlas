@@ -51,8 +51,14 @@ def tree():
     return words, levels, [np.array([pos[u] for u in tail]) for tail in parts]
 
 
-def matrices(extended=False, refined=False):
-    if refined:
+def matrices(extended=False, refined=False, deeper=False):
+    if deeper:
+        from continuation import digit_graph
+        from deeper import blocks
+
+        D = fold(digit_graph(blocks()[1])[1])
+        assert len(D) == 2717
+    elif refined:
         from continuation import digit_graph
         from refinement import blocks
 
@@ -68,7 +74,7 @@ def matrices(extended=False, refined=False):
     R = np.unique(D[:, 0])
     R = R[R >= 0]
     assert (
-        len(R) == (198 if refined else 157 if extended else 97)
+        len(R) == (293 if deeper else 198 if refined else 157 if extended else 97)
         and R[0] == 0
         and END < 61
     )
@@ -79,7 +85,7 @@ def matrices(extended=False, refined=False):
     # Surviving paths return to entry after four or five consecutive zeros.
     z = np.append(D[:, 0], -1)
     reset = z[z[z[z]]]
-    assert set(z[reset] if refined else reset) == {0, -1} and z[0] == 0
+    assert set(z[reset] if (refined or deeper) else reset) == {0, -1} and z[0] == 0
     counts = Z.copy()
     H = []
     for j in range(END):
@@ -226,6 +232,7 @@ def expectation(W, rewards, lower):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--deeper", action="store_true", help="Use deeper.py")
     choice.add_argument("--refined", action="store_true", help="Use refinement.py")
     choice.add_argument(
         "--extended",
@@ -234,7 +241,8 @@ def main():
     )
     options = parser.parse_args()
     extended, refined = options.extended, options.refined
-    args = tree(), matrices(extended, refined)
+    deeper = options.deeper
+    args = tree(), matrices(extended, refined, deeper)
     W = args[0][0]
     print(len(W), "prefixes including the long-run tail")
     lo, hi = propose(True, *args), propose(False, *args)
@@ -242,7 +250,9 @@ def main():
     left = expectation(W, rates(True, lo, *args), True)
     right = expectation(W, rates(False, hi, *args), False)
     assert len(W) == 38762
-    if refined:
+    if deeper:
+        assert F("-0.000126501") < left <= right < F("-0.000123885")
+    elif refined:
         assert F("-0.000282762") < left <= right < F("-0.000278493")
     elif extended:
         assert F("-0.000555737") < left <= right < F("-0.000542013")
@@ -268,6 +278,12 @@ def main():
             "fiber": ("0.42053404", "0.42053534"),
             "joint": ("0.99991420", "0.99991551"),
         }
+    if deeper:
+        targets = {
+            "bits per sign": ("0.99990874", "0.99991064"),
+            "fiber": ("0.42058145", "0.42058225"),
+            "joint": ("0.99996161", "0.99996242"),
+        }
     for label, a, b in [
         ("bits per sign", 1 + left / (2 * l2), 1 + right / (2 * u2)),
         ("fiber", (2 * l2 + left) / (3 * u3), (2 * u2 + right) / (3 * l3)),
@@ -276,6 +292,11 @@ def main():
         lo, hi = map(F, targets[label])
         assert lo < a <= b < hi
         print(label, float(a), float(b))
+    if deeper:
+        assert log_bounds(F("2.99987696572897"))[1] < F("0.99996266903") * l3
+        assert F("0.99996266903") - F(targets["joint"][0]) < F("0.00000106")
+        assert F("0.99996266902") - F(targets["joint"][1]) > F("0.00000024")
+        return
     if refined:
         assert log_bounds(F("2.99972456035434"))[1] < F("0.99991642418") * l3
         assert F("0.99991642418") - F(targets["joint"][0]) < F("0.00000223")

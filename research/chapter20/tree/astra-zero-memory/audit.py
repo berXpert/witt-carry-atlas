@@ -15,7 +15,7 @@ from returns import graph, unpack
 def read(path, formal=None):
     orders = array("I")
     with path.open() as f:
-        for size in range(14):
+        for size in range(16):
             for letters in product("012", repeat=size):
                 line = f.readline()
                 if (
@@ -105,8 +105,15 @@ def within(k, y, x):
     raise ValueError(k)
 
 
-def run(D, extended=False, refined=False):
-    if refined:
+def run(D, extended=False, refined=False, deeper=False):
+    if deeper:
+        from fractions import Fraction as F
+
+        from deeper import blocks, exceptional
+
+        S, R = blocks()
+        avoid = set(exceptional())
+    elif refined:
         from refinement import blocks
 
         S, R = blocks()
@@ -119,6 +126,19 @@ def run(D, extended=False, refined=False):
     n = len(D)
     seen = set()
     tests = 0
+    # A block v sends BFS index i to 3**len(v) * i + offset(v).
+    # Process lengths in increasing order to skip all invisible blocks.
+    jumps = []
+    for row in R:
+        dest = []
+        for v, k in sorted(row.items(), key=lambda item: len(item[0])):
+            offset = 0
+            for c in v:
+                offset = 3 * offset + 1 + int(c)
+            dest.append(
+                (3 ** len(v), offset, v, k if extended or refined or deeper else [k])
+            )
+        jumps.append(dest)
 
     def go(i, j, w):
         nonlocal tests
@@ -164,13 +184,36 @@ def run(D, extended=False, refined=False):
                             assert power == 1
                         if s[2] == 0:
                             assert 2 * y == 5 * x
-                        elif not refined:
+                        elif not (refined or deeper):
                             assert 27 * y < 70 * x
                     else:
                         assert y == 2 * x
                     ii = (3 * i + a + 1) * 3 + 1
                     if ii + 2 < n:
                         assert D[ii] == y and D[ii + 1] == D[ii + 2] == 3 * x
+            elif s[0] in ("ST", "DirectNear", "DY"):
+                for a, y in enumerate([p, q], 1):
+                    if a != s[1]:
+                        assert y == 2 * x
+                    elif s[0] == "DY":
+                        assert 15 * x <= 4 * y < 16 * x
+                        m = F(x, 4 * x - y)
+                        assert m.denominator == 1 and not (
+                            m.numerator & (m.numerator - 1)
+                        )
+                    elif s[0] == "ST":
+                        assert within("s", y, x) and F(y, x) not in avoid
+                    else:
+                        assert within("near", y, x)
+            elif s[0] in ("IX", "Ialt"):
+                assert p == q and 3 * x < 2 * p < 4 * x
+                if s[0] == "Ialt":
+                    assert 5 * x == 3 * p if not s[1] else 9 * x == 5 * p
+                else:
+                    if s[1] in ("sharp", "high"):
+                        assert 14 * p == 27 * x if not s[3] else 9 * p == 14 * x
+                    if not s[3]:
+                        assert 3 * p > 5 * x
             elif s[0] in ("I", "OI"):
                 assert 2 * p > 3 * x and p == q < 2 * x
                 if s[1] == 1 or (s[0] == "OI" and s[4]):
@@ -188,8 +231,15 @@ def run(D, extended=False, refined=False):
                         "pm": 81 * D[prior] < 28 * x and x < 3 * D[prior],
                     }[s[1]]
                 if s[0] == "Mild":
-                    assert 56 * x == 193 * D[(i - 4) // 9]
-                if s[0] in ("GD", "OG", "Mild") or (
+                    prior = D[(i - 4) // 9]
+                    if deeper:
+                        assert 27 * prior < 8 * x and 2 * x < 7 * prior
+                    else:
+                        assert 56 * x == 193 * prior
+                if s[0] == "SpecialG":
+                    prior = D[(i - 4) // 9]
+                    assert 8 * x > 29 * prior and 40 * x <= 147 * prior
+                if s[0] in ("GD", "OG", "Mild", "SpecialG") or (
                     s[0] == "G" and s[1] not in ("s", "L", "near", "far", "f", "wideN")
                 ):
                     for a in (1, 2):
@@ -202,13 +252,13 @@ def run(D, extended=False, refined=False):
         except AssertionError:
             print(w, s, x, (u, p, q))
             raise
-        for v, k in R[j].items():
-            h = i
-            for c in v:
-                h = 3 * h + 1 + int(c)
-            if h < n:
-                for target in k if extended or refined else [k]:
-                    go(h, target, w + v)
+        for mul, offset, v, targets in jumps[j]:
+            h = mul * i + offset
+            if 3 * h + 3 >= n:
+                # All words on this level have the same remaining depth.
+                break
+            for target in targets:
+                go(h, target, w + v)
 
     go(0, 0, "")
     print(
@@ -228,6 +278,7 @@ if __name__ == "__main__":
     parser.add_argument("formal", type=Path)
     parser.add_argument("actual", type=Path, nargs="?")
     choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--deeper", action="store_true", help="audit deeper.py")
     choice.add_argument("--refined", action="store_true", help="audit refinement.py")
     choice.add_argument(
         "--extended",
@@ -236,8 +287,9 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     formal = read(args.formal)
-    run(formal, args.extended, args.refined)
+    run(formal, args.extended, args.refined, args.deeper)
     if args.actual:
         actual = read(args.actual, formal)
+        assert len(actual) == len(formal)
         print("all", len(actual), "raw pairs agree with (10f, 8f)")
-        run(actual, args.extended, args.refined)
+        run(actual, args.extended, args.refined, args.deeper)
