@@ -1,5 +1,11 @@
 # Chapter 16 · Tensor Geometry of Witt Carries
 
+**[Where the rank difference lives](../knowledge/family-389/geometry/README.md)** depends on the population.
+At cut 10 and length 17 the raw and normalized ranks split as (10,6) and (9,6) in even and odd sectors.
+The odd maps agree throughout the original generated family under the descendant transfer.
+Negating just the prefix preserves all 200 checked seed memberships for the difference.
+Adding the first B or C batch separately gives that difference odd rank one. The A control retains odd rank zero.
+
 [The product example at 34](../chapter20/tree/Beyond-35.md) separates the rank of a supplementary first-digit flag from the cut ranks of the entire failure tensor. [Moving tests](../chapter20/tree/Conservation.md) keep a difference of (6,8) despite equal factor histories.
 
 **What is the minimum amount of shared information required for this arithmetic to happen?**

@@ -1,0 +1,19 @@
+F_{3^1} modulus low-first: (0, 1)
+  nullity (I-F)^r:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  nullity (-I-F)^r: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+F_{3^2} modulus low-first: (1, 0, 1)
+  nullity (I-F)^r:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  nullity (-I-F)^r: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+F_{3^3} modulus low-first: (1, 2, 0, 1)
+  nullity (I-F)^r:  [1, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  nullity (-I-F)^r: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+F_{3^4} modulus low-first: (2, 1, 0, 0, 1)
+  nullity (I-F)^r:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  nullity (-I-F)^r: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+F_{3^6} modulus low-first: (2, 1, 0, 0, 0, 0, 1)
+  nullity (I-F)^r:  [1, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  nullity (-I-F)^r: [1, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+F_{3^9} modulus low-first: (1, 0, 1, 2, 0, 0, 0, 0, 0, 1)
+  nullity (I-F)^r:  [1, 2, 3, 4, 5, 6, 7, 8, 9, 9]
+  nullity (-I-F)^r: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS: 576 rank/nullity controls; irreducibility and scalar-extension negative controls pass.

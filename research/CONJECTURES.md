@@ -298,6 +298,9 @@ ternary elimination.
 
 ## Chapter 18
 
+- C18.F389 · 🟢 [Residual powers](knowledge/family-389/lean/README.md) have the stated constant kernel by polynomial root counting. Matrix controls cover six field degrees.
+- C18.F389.D13 · 🔵 [All 1,093 lines](knowledge/family-389/geometry/D13-result.md) exclude six affine combinations of the current seven even readings with the same square bit.
+
 - C18.KJ6.1 · 🟢 [Four fixed linear readings](chapter18/knowledge-jet/kj6/README.md) are optimal on both normalized KJ5 populations, including for depth alone. Uses the finite conflict census.
 - C18.KJ6.2 · 🔵 [One combined table](chapter18/knowledge-jet/kj6/decoder/README.md) achieves both minima with 11 and 13 nonzero coefficients respectively, sharp by disjoint supports.
 - C18.KJ6.3 · 🟣 [Direct ghosts](chapter18/knowledge-jet/kj6/review/README.md) realize 64 directions for a 28-point obstruction from 42 parents at k=191.
@@ -700,6 +703,8 @@ ternary elimination.
 
 ## Chapter 16
 
+- C16.F389 · 🟠 [Odd maps agree](knowledge/family-389/geometry/README.md) at cut 10 under the original descendant transfer and coverage, with 200 seed memberships checked. The B and C sample expansions break equality.
+
 - C16.177 · 🔵 [Two coefficient spaces](chapter16/slots33/README.md). At twelve and thirteen the frozen stacks have ranks 242 and 728 with trivial intersections. Both gains are 121 and 364 respectively. The last intercept alone has rank 243 and 729. Exact elimination on tables with randomized product checks.
 - C16.178 · 🔵 [Joint minors](chapter16/slots33/README.md#joint-minors). Six coordinate seeds give invertible stacks at every length 7–13. Two give determinant two throughout. No coordinate seed works for both individual square-ending minors through twelve. Fourteen single mixed-row repairs work through thirteen.
 - C16.179 · 🟢 [Last-trit comparison](chapter16/slotsreview/README.md). The constant-part obstruction measures the loss of common nonconstant rows. Keeping leading pivots and the last insertion while dropping earlier ghost equations permits [arbitrary projected slots](chapter16/slotsreview/recurrence.md).
@@ -1054,6 +1059,8 @@ ternary elimination.
   No two-error conclusion.
 
 ## Chapter 15
+
+- C15.F389 · 🔵 [Graded spectra](knowledge/family-389/curve/README.md) separate 81 four-trit inputs with exactly three minimal six-degree schedules in 1–19.
 
 See the [cycle one review](chapter15/review/README.md#reviewed-heads) and the
 [cycle two](../CHECKS.md#chapter-15-cycle-two) and [cycle three](../CHECKS.md#chapter-15-cycle-three)

@@ -2,6 +2,13 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Replay guide](../CHECKS.md) · [Early roadmaps](continuations.md)
 
+[Family 389](knowledge/family-389/README.md) connects four measurement questions.
+Keeping root multiplicities separates a last weighted tie in Chapter 15.
+Splitting a map by symmetry locates the rank gap in Chapter 16.
+Chapter 18 separates constants from positive jet chains and tests a proposed
+compression inside each square-bit bin. These arguments use elementary
+finite-field methods independently of the external specialization claims.
+
 **What can we still recover when we keep only part of a response?** Chapters 13–18
 revisit the original order questions with different targets. A reading can identify a
 cancellation even when it cannot identify the word. A reading that agrees within every

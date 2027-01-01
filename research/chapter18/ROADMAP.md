@@ -1,5 +1,22 @@
 # Chapter 18 roadmap
 
+## Family 389 · D1 and D13
+
+On $\mathbf F_{3^m}[t]/(t^N)$ let $F$ be cubing and $u=\pm1$.
+For $r\ge1$, [the residual kernel](../knowledge/family-389/lean/README.md)
+of $(uI-F)^r$ lies in the constants. Its ternary dimension is
+$\min(r,3^{v_3(m)})$ when $u^m=1$ and zero otherwise.
+Cubing is nilpotent on the positive ideal. On constants the proof uses
+a polynomial gcd and a separable linearized polynomial.
+The 576 checks cover $m=1,2,3,4,6,9$ and $N=1,2,4,10$,
+residual powers 1–10 and cube powers 1–4. The trace adjoint takes
+inverse Frobenius of the coefficient at $3i$ with zero padding.
+Formalize this separately and keep the degree-123 Hahn question open.
+
+[D13](duality/ROADMAP.md#d13-results) now requires a direction outside
+the current span for a six-form solution retaining the square bit.
+The KJ7 and D14 targets are unchanged.
+
 ## KJ6 · Linear readings
 
 From `f554ca67e66f7ef735916b2d9d37800f0129ecef`,

@@ -4,6 +4,13 @@
 
 [Early research roadmaps](continuations.md) · [Chapter 14 continuation](chapter14/ROADMAP.md)
 
+## Family 389 · Chapters 15, 16 and 18
+
+[Four reviewed transfers](knowledge/family-389/README.md) from base `e1120519`.
+Test the six-degree schedules on wider words and check odd ranks on the
+eight expanded class unions. In Chapter 18, separate the [D1 kernel proof](chapter18/ROADMAP.md#family-389--d1-and-d13)
+from the [D13 search for new forms](chapter18/duality/ROADMAP.md#d13-results).
+
 ## Chapter 20 · Arithmetic futures
 
 [F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.

@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Symmetry resolves the rank split",
+    "chapter": "Chapter 16",
+    "question": "Which sector carries the raw/normalized gap and signed rank advantage?",
+    "status": "Finite certificate + conditional propagation proof; not Lean",
+    "externalSource": "https://github.com/openai/math/blob/a2bbc6fd79ca/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex#L135-L181",
+    "atlasSource": "https://github.com/berXpert/witt-carry-atlas/blob/e1120519/research/chapter16/descendants28/README.md",
+    "result": "At cut 10, R\u2212N is entirely even on the original generated family. At length 17, even ranks R/N/signed = 10/9/11 and odd ranks = 6/6/6. 200 finite-seed membership checks propagate the equality conditionally. Added B/C sample roots create a nonzero odd discrepancy.",
+    "mismatch": "Family 389 weighted specialization concerns number fields/marked tensor geometry and limiting measures; this is elementary F3 involution rank, using neither the external theorem nor positive real geometry.",
+    "next": "Replay full expanded29 population by class unions; test whether odd gaps cancel jointly; formalize the conditional projection lemma. Chapter 16 C16.55 remains open."
+  },
+  {
+    "title": "Can seven direct orbit readings avoid orientation?",
+    "chapter": "Chapter 18 D13",
+    "question": "Reduce seven invariant linear coordinates to six while retaining the existing odd square bit.",
+    "status": "Scoped computational obstruction; not Lean",
+    "externalSource": "https://github.com/openai/math/blob/a2bbc6fd79ca/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex#L135-L181",
+    "atlasSource": "https://github.com/berXpert/witt-carry-atlas/blob/e1120519/research/chapter18/duality/review13/README.md",
+    "result": "320 regenerated D11 representatives cover all 1093 projective kernel directions with equal odd bit. Bin 1 alone covers all 1093. No six-row linear or affine shortening of the existing seven even forms can retain the same odd square bit.",
+    "mismatch": "A finite exact kernel test over F3, not a specialization or cohomology theorem transfer.",
+    "next": "Search six genuinely new even forms directly on raw X. See D13-result.md and verify_d13_certificate.py; no general lower bound."
+  }
+]
