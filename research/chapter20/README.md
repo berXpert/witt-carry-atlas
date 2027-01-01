@@ -23,6 +23,8 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+[Block matrices with low-rank corrections](rank-lm/FINDINGS.md) tests how to keep channels between groups while learning a shared change of basis. The [library](rank-lm/README.md) supports implicit products and adaptive Transformer layers. The [language benchmark](rank-lm/FINDINGS.md#language-modeling-protocol) measures text prediction, parameter counts and runtime separately.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
