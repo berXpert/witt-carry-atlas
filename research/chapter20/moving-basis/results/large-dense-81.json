@@ -1,0 +1,43 @@
+{
+  "mode": "dense",
+  "seed": 81,
+  "initial_sha256": "75e0e0a6b7ebe2ac9a00b9684bf73b8c0feb930b425d219ee7868224a23ed39e",
+  "train": {
+    "seconds": 42.82483008300187,
+    "median_ms": 155.03170850570314,
+    "mean_ms": 178.4367920125078,
+    "controller_seconds": 0.0,
+    "trace": [
+      5.283044338226318,
+      5.241145610809326,
+      4.799071788787842,
+      4.838873386383057,
+      5.028931140899658,
+      4.74133825302124
+    ],
+    "events": [],
+    "windows": "16dd3034dc820ecca0e8da466a0e2fa1845a82a956a56c1f0982cb52d9cf2dc2",
+    "start": 120,
+    "stop": 360
+  },
+  "final": {
+    "params": 12583166,
+    "valid": {
+      "nats": 112467.36389160156,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 99.51102915356275,
+      "bpb": 2.9158105225487096
+    },
+    "test": {
+      "nats": 115375.55297851562,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 104.19299335315819,
+      "bpb": 2.9937362971569494
+    }
+  },
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1"
+}

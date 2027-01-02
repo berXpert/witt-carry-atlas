@@ -1,0 +1,76 @@
+{
+  "seed": 35,
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "config": {
+    "sequence_len": 128,
+    "vocab_size": 1024,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 384,
+    "window_pattern": "L"
+  },
+  "corpus": {
+    "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+    "vocab": 1024,
+    "span": 64,
+    "splits": {
+      "train": {
+        "chars": 1003854,
+        "tokens": 411158,
+        "bytes": 1003854,
+        "hash": "fd347ff01a7d7b4787ab0c12fa776e72b0db0031328eff336f39be7c77cd01a1"
+      },
+      "valid": {
+        "chars": 55770,
+        "tokens": 24516,
+        "bytes": 55770,
+        "hash": "cdedb19d197f63ec8f4b59612f34005c2b0fa0d007eb6383e5f6997d160f51d8"
+      },
+      "test": {
+        "chars": 55770,
+        "tokens": 24905,
+        "bytes": 55770,
+        "hash": "6c759c664c46cc30841aedb4486c873af4f24ccbbe4de4ddae1ddac6556086ad"
+      }
+    },
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "version": "0.23.3"
+  },
+  "batch": 4,
+  "cut": 120,
+  "total": 360,
+  "lr": 0.0015,
+  "prefix": {
+    "seconds": 11.320000875013648,
+    "median_ms": 93.2950420101406,
+    "mean_ms": 94.33334062511373,
+    "controller_seconds": 0.0,
+    "trace": [
+      5.619444370269775,
+      5.6845808029174805,
+      5.066251277923584
+    ],
+    "events": [],
+    "windows": "9d24c185d01dfe1dc5f55f86ac87c04eadfc2c7b21186c82ff55df1bf082299f",
+    "start": 0,
+    "stop": 120
+  },
+  "initial": {
+    "params": 12583166,
+    "valid": {
+      "nats": 130236.03515625,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 205.83254632936882,
+      "bpb": 3.3764781940619004
+    },
+    "test": {
+      "nats": 133408.748046875,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 215.39053122422177,
+      "bpb": 3.461657180187622
+    }
+  }
+}
