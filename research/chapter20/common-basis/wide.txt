@@ -1,0 +1,13 @@
+arm64 3.12.13 2.14.1 2.5.4 float32 CPU, threads 1
+width 1024
+
+seed 35, 1600 train examples, 512 distinct held-out
+groups 16 parameters 9246993
+ step 50 train seconds 1.996 CE 0.00006 greedy token 4096/4096 complete 512/512
+ step 100 train seconds 3.930 CE 0.00003 greedy token 4096/4096 complete 512/512
+  exported weights 12 recovered g 16 worst relative residual 5.26e-07
+  dense export CE 0.00003 greedy token 4096/4096 complete 512/512
+  recovered CE 0.00003 greedy token 4096/4096 complete 512/512
+  max logit errors trained/export 8.58e-06 recovered/export 1.05e-05 greedy token mismatches 0
+  permuted source complete 0/512
+  example [1, 1, 16, 8, 8, 13, 16, 11] -> [16, 5, 2, 13, 13, 5, 6, 6] target [16, 5, 2, 13, 13, 5, 6, 6]

@@ -1,0 +1,11 @@
+local 128 448 chains, worst relative error 1.874560749564811e-14
+local 512 448 chains, worst relative error 2.5684604458536033e-13
+local 1024 448 chains, worst relative error 3.690409364327797e-14
+orthogonal 128 448 chains, worst relative error 3.3749760019546646e-13
+orthogonal 512 448 chains, worst relative error 1.823207670300026e-12
+orthogonal 1024 448 chains, worst relative error 6.151768301601434e-12
+Cycle fits of 336 singles, 112 mixed pairs, 112 same-sign pairs, 112 triples [  0   0 112 112]
+64 1 cached exact matches 512 512
+64 4 cached exact matches 512 512
+1024 1 cached exact matches 512 512
+1024 16 cached exact matches 512 512
