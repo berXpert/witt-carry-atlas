@@ -1,0 +1,40 @@
+{
+  "seed": 173,
+  "mode": "axes",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "updates": 360,
+  "calibration": "aa807cec89599367d4cd8d753b9ad1fe44aeeef4669671f6d0f3a2f5dccc9979",
+  "report": {
+    "chosen": "axes",
+    "scores": {
+      "axes": []
+    },
+    "sensitivity": {
+      "axes": 0.6626022346235305
+    },
+    "changes": {
+      "axes": 1.9167475672884976e-08
+    },
+    "gradients": 12,
+    "trial_steps": 0,
+    "score_batches": 0,
+    "calibration_s": 0.877318082988495,
+    "search_s": 0.07449112500762567
+  },
+  "train": {
+    "seconds": 26.678188125020824,
+    "trace": [
+      1.7737705707550049,
+      1.5972380638122559,
+      1.6283460855484009
+    ],
+    "windows": "61989058f2efc86b2ee1265764ccc5cc3e2f32de0619be4d439f917fdc39f628"
+  },
+  "final": {
+    "valid": 5.771938584100665,
+    "test": 6.141350097422202,
+    "params": 934018,
+    "batch16_ms": 20.064457989064977
+  }
+}

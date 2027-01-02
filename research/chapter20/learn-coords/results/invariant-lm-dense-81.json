@@ -1,0 +1,32 @@
+{
+  "seed": 81,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "checkpoint": "5b62b8e5dc6188b70bee81ce54f813d9f3c9e3c66b8e9c750471820d6726e526",
+  "mode": "dense",
+  "ranks": {},
+  "setup_s": 6.93329784553498e-05,
+  "activation_errors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "logit_error": 0.0,
+  "initial": {
+    "valid": 6.097196599146837,
+    "test": 6.617733064227191,
+    "params": 1819522,
+    "batch16_ms": 23.039374995278195
+  },
+  "state_elements": 1850242,
+  "qkv_elements": 442368
+}

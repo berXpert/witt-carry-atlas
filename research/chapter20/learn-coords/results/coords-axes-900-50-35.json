@@ -1,0 +1,75 @@
+{
+  "seed": 35,
+  "mode": "axes",
+  "cut": 900,
+  "percent": 50,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "hashes": [
+    "849eb3fb0ba1a878e94f8db20feba28645fe6af47005adb58e0e6336be7acb63",
+    "7035d665d0df62747fc65648fb36f1e8378c578b11a630b488d5a229aa3e03a1",
+    "015c642b71cb617c5bddbc3cf8fc7360fdab2436505346883dd30e6ec79c8af0",
+    "c2d055868aff4b728c7104375b0e7caa6f67035eac646200c7eeed5ccd6a36cc"
+  ],
+  "report": {
+    "chosen": "axes",
+    "scores": {
+      "axes": []
+    },
+    "sensitivity": {
+      "axes": 0.5898653461087996
+    },
+    "changes": {
+      "axes": 1.842799694180085e-08
+    },
+    "gradients": 12,
+    "trial_steps": 0,
+    "score_batches": 0,
+    "calibration_s": 0.7387139170023147,
+    "search_s": 0.062469332973705605
+  },
+  "relative": 3.890503137427004e-07,
+  "rank_map": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 64,
+    "transformer.h.0.attn.c_proj": 64,
+    "transformer.h.0.mlp.c_fc": 88,
+    "transformer.h.0.mlp.c_proj": 104,
+    "transformer.h.1.attn.c_q": 64,
+    "transformer.h.1.attn.c_k": 56,
+    "transformer.h.1.attn.c_v": 56,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 104,
+    "transformer.h.1.mlp.c_proj": 48,
+    "transformer.h.2.attn.c_q": 72,
+    "transformer.h.2.attn.c_k": 72,
+    "transformer.h.2.attn.c_v": 48,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 64,
+    "transformer.h.2.mlp.c_proj": 40,
+    "transformer.h.3.attn.c_q": 48,
+    "transformer.h.3.attn.c_k": 56,
+    "transformer.h.3.attn.c_v": 40,
+    "transformer.h.3.attn.c_proj": 24,
+    "transformer.h.3.mlp.c_fc": 72,
+    "transformer.h.3.mlp.c_proj": 48
+  },
+  "initial_sha256": "71a3f04970770e81d2dc324ecfc037a233663bf79cba2de3bedb564ea37ce87d",
+  "train": {
+    "seconds": 22.304748291004216,
+    "trace": [
+      1.5866612195968628,
+      1.5682507753372192,
+      1.604713797569275
+    ],
+    "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a"
+  },
+  "final": {
+    "valid": 5.771552355331215,
+    "test": 6.319207851456039,
+    "params": 934018,
+    "batch16_ms": 22.636333014816046
+  },
+  "reuse": "auto"
+}

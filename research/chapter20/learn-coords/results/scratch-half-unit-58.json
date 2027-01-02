@@ -1,0 +1,81 @@
+{
+  "seed": 58,
+  "mode": "half-unit",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "config": {
+    "sequence_len": 64,
+    "vocab_size": 65,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 192,
+    "window_pattern": "L"
+  },
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "ranks": {
+    "transformer.h.0.attn.c_q": 56,
+    "transformer.h.0.attn.c_k": 56,
+    "transformer.h.0.attn.c_v": 48,
+    "transformer.h.0.attn.c_proj": 48,
+    "transformer.h.0.mlp.c_fc": 80,
+    "transformer.h.0.mlp.c_proj": 80,
+    "transformer.h.1.attn.c_q": 48,
+    "transformer.h.1.attn.c_k": 48,
+    "transformer.h.1.attn.c_v": 48,
+    "transformer.h.1.attn.c_proj": 48,
+    "transformer.h.1.mlp.c_fc": 80,
+    "transformer.h.1.mlp.c_proj": 72,
+    "transformer.h.2.attn.c_q": 48,
+    "transformer.h.2.attn.c_k": 48,
+    "transformer.h.2.attn.c_v": 48,
+    "transformer.h.2.attn.c_proj": 48,
+    "transformer.h.2.mlp.c_fc": 72,
+    "transformer.h.2.mlp.c_proj": 72,
+    "transformer.h.3.attn.c_q": 48,
+    "transformer.h.3.attn.c_k": 48,
+    "transformer.h.3.attn.c_v": 48,
+    "transformer.h.3.attn.c_proj": 48,
+    "transformer.h.3.mlp.c_fc": 72,
+    "transformer.h.3.mlp.c_proj": 72
+  },
+  "prefix": {
+    "seconds": 80.20949512498919,
+    "trace": [
+      2.2950901985168457,
+      2.19240140914917,
+      2.19169020652771,
+      1.9964585304260254,
+      1.9237713813781738,
+      1.917291283607483,
+      1.7438489198684692,
+      1.7399011850357056,
+      1.8342090845108032
+    ],
+    "windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7"
+  },
+  "train": {
+    "seconds": 26.0254909999785,
+    "trace": [
+      1.7392853498458862,
+      1.6211673021316528,
+      1.622965693473816
+    ],
+    "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b"
+  },
+  "final": {
+    "valid": 6.172425605233981,
+    "test": 6.517766224237605,
+    "params": 934018,
+    "batch16_ms": 28.375958994729444
+  },
+  "init_seconds": 0.22709208299056627,
+  "train_seconds": 106.23649999999907,
+  "peak_mib": 495.6875,
+  "state_bytes": {
+    "model": 3736072,
+    "buffers": 122880,
+    "grad": 3736072,
+    "adam": 7472476
+  },
+  "checkpoint_bytes": 3766191
+}

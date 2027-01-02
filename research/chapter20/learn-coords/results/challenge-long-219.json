@@ -1,0 +1,23 @@
+{
+  "seed": 219,
+  "mode": "long",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "updates": 360,
+  "setup": 0.004903499997453764,
+  "train": {
+    "seconds": 26.529176042007748,
+    "trace": [
+      1.857215404510498,
+      1.7811988592147827,
+      1.643588900566101
+    ],
+    "windows": "a6701b58a911dc84ff59bbd0c6ad51d04f1da0263285152dc83dbb6754c974bb"
+  },
+  "final": {
+    "valid": 5.864043585921633,
+    "test": 6.261629939420741,
+    "params": 934018,
+    "batch16_ms": 18.52974999928847
+  }
+}
