@@ -13,7 +13,9 @@ def read(name):
 
 
 def history():
-    folder = ROOT.parents[3]/"witt-vela-tree-planner/research/chapter20/tree-planner/results"
+    folder = ROOT.parent/"tree-planner/results"
+    if not folder.parent.is_dir():
+        folder = ROOT.parents[3]/"witt-vela-tree-planner/research/chapter20/tree-planner/results"
     records = [json.loads((folder/f"scale-dense-{s}.json").read_text()) for s in SEEDS]
     (ROOT/"results"/"invariant-history.json").write_text(json.dumps(records,indent=2)+"\n")
 

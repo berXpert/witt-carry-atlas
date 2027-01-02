@@ -16,8 +16,12 @@ from witthier.attention import route_model, score_count, hierarchical_attention
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT.parents[3]
-LM = OLD/"witt-vela-rank-lm/research/chapter20/rank-lm/dist"
-TREE = OLD/"witt-vela-rank-tree/research/chapter20/rank-tree/dist"
+LM = ROOT.parent/"rank-lm/dist"
+if not LM.parent.is_dir():
+    LM = OLD/"witt-vela-rank-lm/research/chapter20/rank-lm/dist"
+TREE = ROOT.parent/"rank-tree/dist"
+if not TREE.parent.is_dir():
+    TREE = OLD/"witt-vela-rank-tree/research/chapter20/rank-tree/dist"
 MODELS = ("dense", "joint8", "96-tree", "96-online")
 SEEDS = (35, 58, 81)
 MODES = ("full", "static1", "dynamic1", "static2", "dynamic2")

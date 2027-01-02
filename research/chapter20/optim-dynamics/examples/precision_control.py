@@ -11,7 +11,9 @@ from examples.starts import SEEDS,digest
 from wittstep.native import backend,native_model,NativeProjection
 
 
-PRIOR = Path("../../../../witt-vela-compact-path/research/chapter20/compact-path")
+PRIOR = Path(__file__).resolve().parents[2]/"compact-path"
+if not PRIOR.is_dir():
+    PRIOR = Path("../../../../witt-vela-compact-path/research/chapter20/compact-path")
 COMMIT = "0d2c21e8ae8c2739e0c85adb855113f8c98002bc"
 
 

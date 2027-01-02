@@ -12,7 +12,9 @@ from wittalgebra.observe import IOProjection
 from wittdyn.precision_error import packed_weight_error
 
 
-TRAJECTORY = Path("../../../../witt-vela-trajectory/research/chapter20/trajectory")
+TRAJECTORY = Path(__file__).resolve().parents[2]/"trajectory"
+if not TRAJECTORY.is_dir():
+    TRAJECTORY = Path("../../../../witt-vela-trajectory/research/chapter20/trajectory")
 
 
 def run(prior,trajectory,s):

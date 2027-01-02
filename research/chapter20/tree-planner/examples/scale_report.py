@@ -13,7 +13,9 @@ def records(mode):
 
 
 def history():
-    folder = ROOT.parents[3]/"witt-vela-tree-algebra/research/chapter20/tree-algebra/results"
+    folder = ROOT.parent/"tree-algebra/results"
+    if not folder.parent.is_dir():
+        folder = ROOT.parents[3]/"witt-vela-tree-algebra/research/chapter20/tree-algebra/results"
     rows = []
     for s in SEEDS:
         r = json.loads((folder/f"nano-{s}.json").read_text())

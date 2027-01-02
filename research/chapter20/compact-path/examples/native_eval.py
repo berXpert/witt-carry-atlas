@@ -14,8 +14,12 @@ from wittstep.native import NativeProjection,backend,native_model
 
 
 PREVIOUS = "aa396c731b9ae3a7704b0b1c98fc0150144cd70d"
-PRIOR = Path("../../../../witt-vela-trajectory/research/chapter20/trajectory")
-DENSE = Path("../../../../witt-vela-moving-basis/research/chapter20/moving-basis")
+PRIOR = Path(__file__).resolve().parents[2]/"trajectory"
+if not PRIOR.is_dir():
+    PRIOR = Path("../../../../witt-vela-trajectory/research/chapter20/trajectory")
+DENSE = Path(__file__).resolve().parents[2]/"moving-basis"
+if not DENSE.is_dir():
+    DENSE = Path("../../../../witt-vela-moving-basis/research/chapter20/moving-basis")
 
 
 def read(p):

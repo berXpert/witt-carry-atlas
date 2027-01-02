@@ -16,8 +16,12 @@ from witthier.inference import PackedLM
 from examples.rewire import ROOT,SEEDS,RANK,evaluate
 
 
-LM = ROOT.parents[3]/"witt-vela-rank-lm/research/chapter20/rank-lm"
-PREV = ROOT.parents[3]/"witt-vela-learn-tree/research/chapter20/learn-tree"
+LM = ROOT.parent/"rank-lm"
+if not LM.is_dir():
+    LM = ROOT.parents[3]/"witt-vela-rank-lm/research/chapter20/rank-lm"
+PREV = ROOT.parent/"learn-tree"
+if not PREV.is_dir():
+    PREV = ROOT.parents[3]/"witt-vela-learn-tree/research/chapter20/learn-tree"
 MODELS = {"dense":(LM,LanguageModel),"joint8":(LM,LanguageModel),
           "96-online":(RANK,TreeLM),"equal-select":(PREV,HierarchyLM),
           "rewire-tree-static":(ROOT,HierarchyLM),

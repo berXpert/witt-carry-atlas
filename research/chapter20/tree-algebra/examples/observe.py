@@ -18,9 +18,15 @@ from wittalgebra.observe import capture_io, allocate_ranks, project_layers, sens
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT.parents[3]
-OLD = BASE/"witt-vela-rank-lm/research/chapter20/rank-lm"
-PREV = BASE/"witt-vela-learn-tree/research/chapter20/learn-tree"
-DIRECT = BASE/"witt-vela-probe-tree/research/chapter20/probe-tree"
+OLD = ROOT.parent/"rank-lm"
+if not OLD.is_dir():
+    OLD = BASE/"witt-vela-rank-lm/research/chapter20/rank-lm"
+PREV = ROOT.parent/"learn-tree"
+if not PREV.is_dir():
+    PREV = BASE/"witt-vela-learn-tree/research/chapter20/learn-tree"
+DIRECT = ROOT.parent/"probe-tree"
+if not DIRECT.is_dir():
+    DIRECT = BASE/"witt-vela-probe-tree/research/chapter20/probe-tree"
 LAYERS = [f"layers.{i}.{name}" for i in range(5)
           for name in (("expand","reduce") if i in (1,4) else ("qkv","out"))]
 PARTS = {name:3 for name in LAYERS if name.endswith("qkv")}

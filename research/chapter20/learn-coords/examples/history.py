@@ -6,7 +6,9 @@ PRIOR = "57e4e67a1dea2fdb90ee64e08292a82f6f136c6d"
 
 
 def main():
-    previous = Path(__file__).resolve().parents[5]/"witt-vela-tree-planner/research/chapter20/tree-planner/results"
+    previous = Path(__file__).resolve().parents[2]/"tree-planner/results"
+    if not previous.parent.is_dir():
+        previous = Path(__file__).resolve().parents[5]/"witt-vela-tree-planner/research/chapter20/tree-planner/results"
     saved = {}
     for seed in (35,58,81,104,127,150):
         for mode in ("dense","balanced","fisher","balancedquarter","quarter",

@@ -17,7 +17,9 @@ from wittprobe.rewire import Rewire,compact_lm
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RANK = ROOT.parents[3]/"witt-vela-rank-tree/research/chapter20/rank-tree"
+RANK = ROOT.parent/"rank-tree"
+if not RANK.is_dir():
+    RANK = ROOT.parents[3]/"witt-vela-rank-tree/research/chapter20/rank-tree"
 GROUPS = (8,4,4,8,2)
 RANKS = (0,0,18,0,18)
 SEEDS = (35,58,81)

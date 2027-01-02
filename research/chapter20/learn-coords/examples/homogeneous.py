@@ -16,7 +16,9 @@ ROOT = Path("results")
 
 
 def history():
-    prev = Path("../../../../witt-vela-tree-planner/research/chapter20/tree-planner/results")
+    prev = Path(__file__).resolve().parents[2]/"tree-planner/results"
+    if not prev.parent.is_dir():
+        prev = Path("../../../../witt-vela-tree-planner/research/chapter20/tree-planner/results")
     rows = [json.loads((prev/f"scale-dense-{s}.json").read_text()) for s in SEEDS]
     (ROOT/"homogeneous-history.json").write_text(json.dumps(rows,indent=2)+"\n")
 

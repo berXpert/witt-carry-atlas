@@ -12,7 +12,9 @@ from witttree.model import projections
 from witthier.activation import fit_active
 
 
-PREVIOUS = Path(__file__).resolve().parents[5]/"witt-vela-rank-lm/research/chapter20/rank-lm"
+PREVIOUS = Path(__file__).resolve().parents[2]/"rank-lm"
+if not PREVIOUS.is_dir():
+    PREVIOUS = Path(__file__).resolve().parents[5]/"witt-vela-rank-lm/research/chapter20/rank-lm"
 METHODS = ("plain","diagonal","whiten","active_1","active_16","active_256","reversed")
 
 

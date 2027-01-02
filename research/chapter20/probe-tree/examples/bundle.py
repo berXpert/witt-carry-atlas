@@ -18,7 +18,7 @@ python3 -B -m unittest discover -s tests -v
 
 Add `--width 1048576` to the demo to fit a million-wide operator. Allow several GiB of free RAM. The demo creates a shuffled reference, exposes only products to the solver and checks held-out answers. The mixed-rank option runs a separate width-512 example. The two small character models generate 32 characters each. They are research checkpoints and can repeat text.
 
-README.md describes the API. FINDINGS.md includes comparisons, assumptions and full training instructions. The package source is included under source/. The larger training replay depends on separate worktrees. The included demo and tests do not.
+README.md describes the API. FINDINGS.md includes comparisons, assumptions and full training instructions. The package source is included under source/. The larger training replay needs the earlier packages and checkpoints. The included demo and tests do not.
 """
 
 
@@ -35,7 +35,9 @@ def build():
     with ZipFile("dist/wittprobe-demo.zip","w",compression=ZIP_DEFLATED) as bundle:
         bundle.writestr("START.md",START)
         for package,folder in packages.items():
-            base = siblings/f"witt-vela-{folder}"/"research/chapter20"/folder if folder else Path(".")
+            base = Path(__file__).resolve().parents[2]/folder if folder else Path(".")
+            if folder and not base.is_dir():
+                base = siblings/f"witt-vela-{folder}"/"research/chapter20"/folder
             wheel = base/"dist"/f"{package}-0.1.0-py3-none-any.whl"
             bundle.write(wheel,"wheels/"+wheel.name)
         for variant in ("interleave","interleave_random"):

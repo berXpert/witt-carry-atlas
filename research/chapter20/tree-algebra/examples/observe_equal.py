@@ -13,7 +13,9 @@ from examples.observe import (BASE,ROOT,LIMIT,PREV,OLD,LAYERS,inspect,
                               measure,time_models,nbytes)
 from examples.observe_demo import save,load
 
-TREE = BASE/"witt-vela-rank-tree/research/chapter20/rank-tree"
+TREE = ROOT.parent/"rank-tree"
+if not TREE.is_dir():
+    TREE = BASE/"witt-vela-rank-tree/research/chapter20/rank-tree"
 
 
 def update(m,c,rng,digest,*,first):

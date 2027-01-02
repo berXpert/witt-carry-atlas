@@ -14,8 +14,12 @@ from witthier.model import HierarchyLM,moments
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OLD = ROOT.parents[3]/"witt-vela-rank-lm/research/chapter20/rank-lm"
-TREE = ROOT.parents[3]/"witt-vela-rank-tree/research/chapter20/rank-tree"
+OLD = ROOT.parent/"rank-lm"
+if not OLD.is_dir():
+    OLD = ROOT.parents[3]/"witt-vela-rank-lm/research/chapter20/rank-lm"
+TREE = ROOT.parent/"rank-tree"
+if not TREE.is_dir():
+    TREE = ROOT.parents[3]/"witt-vela-rank-tree/research/chapter20/rank-tree"
 SEEDS = (35,58,81)
 VARIANTS = ("fixed","random","leaves","learned","fixed_active","learned_active","select_active",
             "leaves_active","random_active","fixed_flat_active","learned_flat_active",

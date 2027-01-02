@@ -22,7 +22,9 @@ from wittrank import Corpus, LanguageModel
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREVIOUS = ROOT.parents[3] / "witt-vela-rank-lm/research/chapter20/rank-lm"
+PREVIOUS = ROOT.parent/"rank-lm"
+if not PREVIOUS.is_dir():
+    PREVIOUS = ROOT.parents[3] / "witt-vela-rank-lm/research/chapter20/rank-lm"
 SEEDS = (35, 58, 81)
 VARIANTS = ("dense", "dense64", "r8", "adaptive8", "budget8", "joint8", "jointFixed",
             "wideblocks", "recovered", "wide-dense", "wide-joint8")
