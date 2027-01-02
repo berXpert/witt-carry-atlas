@@ -1,0 +1,2475 @@
+{
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "rows": [
+    {
+      "tag": "large-student",
+      "seed": 35,
+      "sha256": "87432e1639abc000b8835cc196ecac7b589e909e4068347aa924d704080bf7f3",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04989466699771583,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "large-student",
+      "seed": 58,
+      "sha256": "4e77350196959df65dbf666dd00443c2d775c9ceaf6d3c47684d0cfc323958df",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.038250917015830055,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 304,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 304,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 208,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "large-student",
+      "seed": 81,
+      "sha256": "16b2674d121eda30af206cea064897fbcceb71352c7ee5bcce0d354864f6c754",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04003216599812731,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 224,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "large-student",
+      "seed": 104,
+      "sha256": "9f36da3031a529ab4337c2219b5627fcb7dfd3d8edc11353c7d0c3e81f87ed63",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7264766,
+      "scan_s": 0.036635875003412366,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 224,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 304,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 240,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "large-student",
+      "seed": 127,
+      "sha256": "e62494f676d182f9a0c16904841bd8acf3f493de6745796687aeb420b33b424b",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.057242541981395334,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 352,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "large-student",
+      "seed": 150,
+      "sha256": "3d3539a4f71a043a4d2606f3ba1934147b8057472dffce20f61c54844e70ad67",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04663620801875368,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 272,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 35,
+      "sha256": "fe8159a57ec3d7f90ad7436a022cf3a6f425b7851aab9a2a0025ab8ffc215889",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.037400958011858165,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 352,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 58,
+      "sha256": "205420218b928f57d975cb60d17eb9ff2b7636907fc37525436844837577fa20",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.03942283400101587,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 304,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 224,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 352,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 224,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 81,
+      "sha256": "cd6ad56a0273d579c070fcee6d8568d763fa919baffdef788482be647e1ea8de",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04274512498523109,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 272,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 104,
+      "sha256": "383bd37e602676d61c408cba3aa9ba625b8224772a40660792b0da74244a0a5c",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7264766,
+      "scan_s": 0.040637999976752326,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 208,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 352,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 272,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 240,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 127,
+      "sha256": "86050c8466db131c7f182fd724a7f8fead90eb863df0e9a1eb93b4536fe77ff9",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04091075001633726,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 240,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 208,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 272,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 208,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 144,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "budget-50",
+      "seed": 150,
+      "sha256": "78687abdfaf92f1acbc4b16022425da7c8e3502d21de8bf5a0df0875a1457d10",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.04122400001506321,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 224,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 320,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 288,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 240,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 208,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 192,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 64,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    },
+    {
+      "tag": "deploy",
+      "seed": 35,
+      "sha256": "95ea8158962c2849ed41271e9d7fe98c0a74cc1a4527d431955a0a4910e0a21b",
+      "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+      "params": 7270910,
+      "scan_s": 0.0390051249996759,
+      "layers": {
+        "transformer.h.0.attn.c_q": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_k": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_v": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.attn.c_proj": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_fc": {
+          "width": 384,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.0.mlp.c_proj": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_q": {
+          "width": 368,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_k": {
+          "width": 352,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_v": {
+          "width": 256,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.attn.c_proj": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_fc": {
+          "width": 336,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.1.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_q": {
+          "width": 160,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_v": {
+          "width": 32,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.2.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_q": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_k": {
+          "width": 128,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_fc": {
+          "width": 112,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.3.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_q": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_k": {
+          "width": 96,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_v": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_fc": {
+          "width": 80,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.4.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_q": {
+          "width": 48,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_k": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_v": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.attn.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_fc": {
+          "width": 176,
+          "saved": 0,
+          "dead": 0
+        },
+        "transformer.h.5.mlp.c_proj": {
+          "width": 16,
+          "saved": 0,
+          "dead": 0
+        }
+      }
+    }
+  ]
+}

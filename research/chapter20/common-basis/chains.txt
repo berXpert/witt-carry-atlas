@@ -1,0 +1,158 @@
+Python 3.12.13 arm64 NumPy 2.5.4 SciPy 1.18.0
+VECLIB_MAXIMUM_THREADS unset
+OPENBLAS_NUM_THREADS unset
+MKL_NUM_THREADS unset
+OMP_NUM_THREADS unset
+Float64. Median ms per query including basis conversions and outputs.
+One warmup then seven batches for actions, three for fit and product builds.
+Varying chains use 7 x 64 distinct permutations and fresh vectors per method.
+
+orthogonal, n=128, 8 matrices, planted 16 blocks of width 8
+  ||(AB-BA)x||/||ABx|| 1.6
+  recovered 16 blocks, largest 8, slots 24576/131072, worst fit residual 1.14e-13
+  worst checked relative action error 1.54e-13
+  Discover and verify basis                         2.298750
+  NumPy one operator                                0.001844
+  SciPy one operator                                0.001973
+  Shared one operator                               0.010731
+  NumPy varying chain, vector                       0.014805
+  SciPy varying chain, vector                       0.015579
+  Shared varying chain, vector                      0.021015
+  448 queries total ms. NumPy 6.634, SciPy 6.982, shared + median fit 12.000
+  Estimated varying-chain queries to cover fit none
+  NumPy chain, 32 columns                           0.045906
+  SciPy chain, 32 columns                           0.050084
+  Shared chain, 32 columns                          0.067168
+  NumPy build fixed dense product                   0.106648
+  Shared build fixed product after fit              0.018407
+  NumPy cached product, vector                      0.001837
+  SciPy cached product, vector                      0.001980
+  Shared cached product, vector                     0.010318
+  NumPy cached product, 32 columns                  0.006346
+  SciPy cached product, 32 columns                  0.006269
+  Shared cached product, 32 columns                 0.023236
+
+orthogonal, n=512, 8 matrices, planted 32 blocks of width 16
+  ||(AB-BA)x||/||ABx|| 1.39
+  recovered 32 blocks, largest 16, slots 327680/2097152, worst fit residual 8.75e-13
+  worst checked relative action error 1.06e-12
+  Discover and verify basis                        57.143459
+  NumPy one operator                                0.014759
+  SciPy one operator                                0.014747
+  Shared one operator                               0.059847
+  NumPy varying chain, vector                       0.303159
+  SciPy varying chain, vector                       0.303580
+  Shared varying chain, vector                      0.078876
+  448 queries total ms. NumPy 135.493, SciPy 135.495, shared + median fit 92.991
+  Estimated varying-chain queries to cover fit 255
+  NumPy chain, 32 columns                           0.868833
+  SciPy chain, 32 columns                           0.973115
+  Shared chain, 32 columns                          0.251000
+  NumPy build fixed dense product                   4.556834
+  Shared build fixed product after fit              0.084790
+  NumPy cached product, vector                      0.015016
+  SciPy cached product, vector                      0.015129
+  Shared cached product, vector                     0.059970
+  NumPy cached product, 32 columns                  0.077273
+  SciPy cached product, 32 columns                  0.083242
+  Shared cached product, 32 columns                 0.160723
+
+orthogonal, n=1024, 8 matrices, planted 32 blocks of width 32
+  ||(AB-BA)x||/||ABx|| 1.39
+  recovered 32 blocks, largest 32, slots 1310720/8388608, worst fit residual 2.49e-12
+  worst checked relative action error 3.4e-12
+  Discover and verify basis                       321.989250
+  NumPy one operator                                0.067353
+  SciPy one operator                                0.067142
+  Shared one operator                               0.253167
+  NumPy varying chain, vector                       2.035487
+  SciPy varying chain, vector                       2.028571
+  Shared varying chain, vector                      0.301350
+  448 queries total ms. NumPy 910.739, SciPy 908.652, shared + median fit 456.931
+  Estimated varying-chain queries to cover fit 187
+  NumPy chain, 32 columns                           2.828333
+  SciPy chain, 32 columns                           2.982125
+  Shared chain, 32 columns                          0.708031
+  NumPy build fixed dense product                  30.126875
+  Shared build fixed product after fit              0.144853
+  NumPy cached product, vector                      0.086481
+  SciPy cached product, vector                      0.080379
+  Shared cached product, vector                     0.251047
+  NumPy cached product, 32 columns                  0.194991
+  SciPy cached product, 32 columns                  0.207606
+  Shared cached product, 32 columns                 0.530283
+
+local, n=128, 8 matrices, planted 16 blocks of width 8
+  ||(AB-BA)x||/||ABx|| 1.31
+  recovered 16 blocks, largest 8, slots 8448/131072, worst fit residual 7.25e-15
+  worst checked relative action error 1.18e-14
+  Discover and verify basis                         0.724467
+  NumPy one operator                                0.001848
+  SciPy one operator                                0.001978
+  Shared one operator                               0.005378
+  NumPy varying chain, vector                       0.014671
+  SciPy varying chain, vector                       0.015443
+  Shared varying chain, vector                      0.016818
+  448 queries total ms. NumPy 6.586, SciPy 6.915, shared + median fit 8.268
+  Estimated varying-chain queries to cover fit none
+  NumPy chain, 32 columns                           0.046104
+  SciPy chain, 32 columns                           0.050054
+  Shared chain, 32 columns                          0.060449
+  NumPy build fixed dense product                   0.107749
+  Shared build fixed product after fit              0.017354
+  NumPy cached product, vector                      0.001845
+  SciPy cached product, vector                      0.001977
+  Shared cached product, vector                     0.004822
+  NumPy cached product, 32 columns                  0.006394
+  SciPy cached product, 32 columns                  0.006265
+  Shared cached product, 32 columns                 0.014775
+
+local, n=512, 8 matrices, planted 32 blocks of width 16
+  ||(AB-BA)x||/||ABx|| 1.46
+  recovered 32 blocks, largest 16, slots 66560/2097152, worst fit residual 9.31e-14
+  worst checked relative action error 1.49e-13
+  Discover and verify basis                         6.718417
+  NumPy one operator                                0.014378
+  SciPy one operator                                0.014459
+  Shared one operator                               0.007218
+  NumPy varying chain, vector                       0.335233
+  SciPy varying chain, vector                       0.329347
+  Shared varying chain, vector                      0.028281
+  448 queries total ms. NumPy 150.203, SciPy 148.634, shared + median fit 19.591
+  Estimated varying-chain queries to cover fit 23
+  NumPy chain, 32 columns                           0.866028
+  SciPy chain, 32 columns                           0.968083
+  Shared chain, 32 columns                          0.124431
+  NumPy build fixed dense product                   4.551208
+  Shared build fixed product after fit              0.078478
+  NumPy cached product, vector                      0.015507
+  SciPy cached product, vector                      0.015312
+  Shared cached product, vector                     0.006637
+  NumPy cached product, 32 columns                  0.077230
+  SciPy cached product, 32 columns                  0.082839
+  Shared cached product, 32 columns                 0.035523
+
+local, n=1024, 8 matrices, planted 32 blocks of width 32
+  ||(AB-BA)x||/||ABx|| 1.4
+  recovered 32 blocks, largest 32, slots 263168/8388608, worst fit residual 2.54e-14
+  worst checked relative action error 2.69e-14
+  Discover and verify basis                        27.516500
+  NumPy one operator                                0.089353
+  SciPy one operator                                0.069586
+  Shared one operator                               0.011594
+  NumPy varying chain, vector                       2.074240
+  SciPy varying chain, vector                       2.032133
+  Shared varying chain, vector                      0.056902
+  448 queries total ms. NumPy 944.469, SciPy 910.188, shared + median fit 53.033
+  Estimated varying-chain queries to cover fit 14
+  NumPy chain, 32 columns                           2.744541
+  SciPy chain, 32 columns                           2.909125
+  Shared chain, 32 columns                          0.206733
+  NumPy build fixed dense product                  30.316917
+  Shared build fixed product after fit              0.139426
+  NumPy cached product, vector                      0.087049
+  SciPy cached product, vector                      0.084893
+  Shared cached product, vector                     0.010928
+  NumPy cached product, 32 columns                  0.226921
+  SciPy cached product, 32 columns                  0.238792
+  Shared cached product, 32 columns                 0.067877

@@ -1,0 +1,1226 @@
+{
+  "commit": "57e4e67a1dea2fdb90ee64e08292a82f6f136c6d",
+  "rows": {
+    "dense-35": {
+      "seed": 35,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.132694869547289,
+        "test": 6.629811341199375,
+        "params": 1819522,
+        "batch16_ms": 11.293332994682714
+      },
+      "final": {
+        "valid": 5.773966966990101,
+        "test": 6.333837649782852,
+        "params": 1819522,
+        "batch16_ms": 11.080875003244728
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a"
+    },
+    "balanced-35": {
+      "seed": 35,
+      "mode": "balanced",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.152414794399157,
+        "test": 6.6401565769574855,
+        "params": 934018,
+        "batch16_ms": 11.086582991993055
+      },
+      "final": {
+        "valid": 5.7952275917655935,
+        "test": 6.330057934129121,
+        "params": 934018,
+        "batch16_ms": 40.93999997712672
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 104,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 56,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 104,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 72,
+        "transformer.h.2.attn.c_k": 72,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 40,
+        "transformer.h.3.attn.c_q": 48,
+        "transformer.h.3.attn.c_k": 56,
+        "transformer.h.3.attn.c_v": 40,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "fisher-35": {
+      "seed": 35,
+      "mode": "fisher",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.152414848321272,
+        "test": 6.640156591506702,
+        "params": 934018,
+        "batch16_ms": 11.542041989741847
+      },
+      "final": {
+        "valid": 6.016308643421654,
+        "test": 6.450228607181191,
+        "params": 934018,
+        "batch16_ms": 11.076374998083338
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 104,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 56,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 104,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 72,
+        "transformer.h.2.attn.c_k": 72,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 40,
+        "transformer.h.3.attn.c_q": 48,
+        "transformer.h.3.attn.c_k": 56,
+        "transformer.h.3.attn.c_v": 40,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "balancedquarter-35": {
+      "seed": 35,
+      "mode": "balancedquarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.269820988231639,
+        "test": 6.701112388344452,
+        "params": 491650,
+        "batch16_ms": 13.082666002446786
+      },
+      "final": {
+        "valid": 5.901024617537113,
+        "test": 6.407999517387536,
+        "params": 491650,
+        "batch16_ms": 12.382375018205494
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 32,
+        "transformer.h.0.attn.c_k": 40,
+        "transformer.h.0.attn.c_v": 40,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 64,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 32,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 24,
+        "transformer.h.1.attn.c_proj": 24,
+        "transformer.h.1.mlp.c_fc": 32,
+        "transformer.h.1.mlp.c_proj": 24,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 24,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 24,
+        "transformer.h.3.attn.c_q": 24,
+        "transformer.h.3.attn.c_k": 24,
+        "transformer.h.3.attn.c_v": 16,
+        "transformer.h.3.attn.c_proj": 16,
+        "transformer.h.3.mlp.c_fc": 32,
+        "transformer.h.3.mlp.c_proj": 24
+      }
+    },
+    "quarter-35": {
+      "seed": 35,
+      "mode": "quarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.269820940149422,
+        "test": 6.701112593903337,
+        "params": 491650,
+        "batch16_ms": 13.152041006833315
+      },
+      "final": {
+        "valid": 6.088549468703521,
+        "test": 6.488725445708481,
+        "params": 491650,
+        "batch16_ms": 10.834707994945347
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 32,
+        "transformer.h.0.attn.c_k": 40,
+        "transformer.h.0.attn.c_v": 40,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 64,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 32,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 24,
+        "transformer.h.1.attn.c_proj": 24,
+        "transformer.h.1.mlp.c_fc": 32,
+        "transformer.h.1.mlp.c_proj": 24,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 24,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 24,
+        "transformer.h.3.attn.c_q": 24,
+        "transformer.h.3.attn.c_k": 24,
+        "transformer.h.3.attn.c_v": 16,
+        "transformer.h.3.attn.c_proj": 16,
+        "transformer.h.3.mlp.c_fc": 32,
+        "transformer.h.3.mlp.c_proj": 24
+      }
+    },
+    "dense-300-35": {
+      "seed": 35,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.07026808081248,
+        "test": 8.342126846630856,
+        "params": 1819522,
+        "batch16_ms": 10.939541010884568
+      },
+      "final": {
+        "valid": 5.749742359412859,
+        "test": 6.3295874546311595,
+        "params": 1819522,
+        "batch16_ms": 11.343291989760473
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "middle_windows": "aacfdc1b585f9a99fcafb7d4e780ce364f914c612ad0fd6d0bd9b089411ccfdf"
+    },
+    "balanced-300-35": {
+      "seed": 35,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.071220732121269,
+        "test": 8.34155283333534,
+        "params": 934018,
+        "batch16_ms": 11.008417000994086
+      },
+      "final": {
+        "valid": 5.750145895027484,
+        "test": 6.298314885899216,
+        "params": 934018,
+        "batch16_ms": 10.7785839936696
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "middle_windows": "aacfdc1b585f9a99fcafb7d4e780ce364f914c612ad0fd6d0bd9b089411ccfdf",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 112,
+        "transformer.h.1.attn.c_q": 72,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 80,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 88,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 32,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 72,
+        "transformer.h.3.attn.c_v": 48,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 32
+      }
+    },
+    "fisher-300-35": {
+      "seed": 35,
+      "mode": "fisher-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.071220404952191,
+        "test": 8.341552687118233,
+        "params": 934018,
+        "batch16_ms": 12.538666982436553
+      },
+      "final": {
+        "valid": 6.2033119534755885,
+        "test": 6.573500163189621,
+        "params": 934018,
+        "batch16_ms": 11.035625007934868
+      },
+      "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+      "middle_windows": "aacfdc1b585f9a99fcafb7d4e780ce364f914c612ad0fd6d0bd9b089411ccfdf",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 112,
+        "transformer.h.1.attn.c_q": 72,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 80,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 88,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 32,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 72,
+        "transformer.h.3.attn.c_v": 48,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 32
+      }
+    },
+    "dense-58": {
+      "seed": 58,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.071672345888248,
+        "test": 6.571782824340508,
+        "params": 1819522,
+        "batch16_ms": 11.272667004959658
+      },
+      "final": {
+        "valid": 5.863390350471655,
+        "test": 6.294921838783855,
+        "params": 1819522,
+        "batch16_ms": 12.424749991623685
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b"
+    },
+    "balanced-58": {
+      "seed": 58,
+      "mode": "balanced",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.085889148663073,
+        "test": 6.582422421122549,
+        "params": 934018,
+        "batch16_ms": 11.418750014854595
+      },
+      "final": {
+        "valid": 5.88943384568068,
+        "test": 6.2978370441755755,
+        "params": 934018,
+        "batch16_ms": 14.385207992745563
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 56,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 56,
+        "transformer.h.1.attn.c_k": 56,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 72,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 40,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 48,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 88,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "fisher-58": {
+      "seed": 58,
+      "mode": "fisher",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.085889121993544,
+        "test": 6.582422478813413,
+        "params": 934018,
+        "batch16_ms": 11.503334011649713
+      },
+      "final": {
+        "valid": 6.3949357466379695,
+        "test": 6.588588494527118,
+        "params": 934018,
+        "batch16_ms": 13.68174998788163
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 56,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 56,
+        "transformer.h.1.attn.c_k": 56,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 72,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 40,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 48,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 88,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "balancedquarter-58": {
+      "seed": 58,
+      "mode": "balancedquarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.23846488495062,
+        "test": 6.707649498783884,
+        "params": 491650,
+        "batch16_ms": 10.26229202398099
+      },
+      "final": {
+        "valid": 5.96835395010309,
+        "test": 6.365496474308673,
+        "params": 491650,
+        "batch16_ms": 10.313792008673772
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 40,
+        "transformer.h.0.attn.c_k": 32,
+        "transformer.h.0.attn.c_v": 32,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 56,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 24,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 16,
+        "transformer.h.1.attn.c_proj": 16,
+        "transformer.h.1.mlp.c_fc": 40,
+        "transformer.h.1.mlp.c_proj": 16,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 16,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 16,
+        "transformer.h.3.attn.c_q": 40,
+        "transformer.h.3.attn.c_k": 40,
+        "transformer.h.3.attn.c_v": 24,
+        "transformer.h.3.attn.c_proj": 16,
+        "transformer.h.3.mlp.c_fc": 40,
+        "transformer.h.3.mlp.c_proj": 32
+      }
+    },
+    "quarter-58": {
+      "seed": 58,
+      "mode": "quarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.238465021641344,
+        "test": 6.707649660451993,
+        "params": 491650,
+        "batch16_ms": 13.057707983534783
+      },
+      "final": {
+        "valid": 6.3902279706566345,
+        "test": 6.591784562210793,
+        "params": 491650,
+        "batch16_ms": 13.592792005511
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 40,
+        "transformer.h.0.attn.c_k": 32,
+        "transformer.h.0.attn.c_v": 32,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 56,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 24,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 16,
+        "transformer.h.1.attn.c_proj": 16,
+        "transformer.h.1.mlp.c_fc": 40,
+        "transformer.h.1.mlp.c_proj": 16,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 16,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 16,
+        "transformer.h.3.attn.c_q": 40,
+        "transformer.h.3.attn.c_k": 40,
+        "transformer.h.3.attn.c_v": 24,
+        "transformer.h.3.attn.c_proj": 16,
+        "transformer.h.3.mlp.c_fc": 40,
+        "transformer.h.3.mlp.c_proj": 32
+      }
+    },
+    "dense-300-58": {
+      "seed": 58,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.059423492286776,
+        "test": 8.319009894800097,
+        "params": 1819522,
+        "batch16_ms": 11.002125014783815
+      },
+      "final": {
+        "valid": 5.83694880855065,
+        "test": 6.326277493801031,
+        "params": 1819522,
+        "batch16_ms": 12.22062500892207
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "middle_windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7"
+    },
+    "balanced-300-58": {
+      "seed": 58,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.060950307526955,
+        "test": 8.321940210931638,
+        "params": 934018,
+        "batch16_ms": 10.971916024573147
+      },
+      "final": {
+        "valid": 5.85061762208633,
+        "test": 6.293112404063475,
+        "params": 934018,
+        "batch16_ms": 11.348707979777828
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "middle_windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 80,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 56,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 32,
+        "transformer.h.3.attn.c_q": 88,
+        "transformer.h.3.attn.c_k": 96,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 40
+      }
+    },
+    "fisher-300-58": {
+      "seed": 58,
+      "mode": "fisher-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.060950157397304,
+        "test": 8.321940065058316,
+        "params": 934018,
+        "batch16_ms": 10.926874994765967
+      },
+      "final": {
+        "valid": 6.43816329173088,
+        "test": 6.77002306699856,
+        "params": 934018,
+        "batch16_ms": 10.83404102246277
+      },
+      "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+      "middle_windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 80,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 56,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 32,
+        "transformer.h.3.attn.c_q": 88,
+        "transformer.h.3.attn.c_k": 96,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 72,
+        "transformer.h.3.mlp.c_proj": 40
+      }
+    },
+    "dense-81": {
+      "seed": 81,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.097196599146837,
+        "test": 6.617733064227191,
+        "params": 1819522,
+        "batch16_ms": 49.184416013304144
+      },
+      "final": {
+        "valid": 5.857176912969813,
+        "test": 6.393366737789183,
+        "params": 1819522,
+        "batch16_ms": 11.656249989755452
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195"
+    },
+    "balanced-81": {
+      "seed": 81,
+      "mode": "balanced",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.1071373048201,
+        "test": 6.610905265307885,
+        "params": 934018,
+        "batch16_ms": 13.734417007071897
+      },
+      "final": {
+        "valid": 5.886611007315738,
+        "test": 6.408940534250754,
+        "params": 934018,
+        "batch16_ms": 10.775750008178875
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 56,
+        "transformer.h.0.attn.c_k": 56,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 72,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 64,
+        "transformer.h.1.attn.c_v": 48,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 40,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 56,
+        "transformer.h.3.attn.c_q": 72,
+        "transformer.h.3.attn.c_k": 80,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "fisher-81": {
+      "seed": 81,
+      "mode": "fisher",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.107137144244249,
+        "test": 6.6109052508227615,
+        "params": 934018,
+        "batch16_ms": 10.949957999400795
+      },
+      "final": {
+        "valid": 6.177840440184769,
+        "test": 6.638532159170681,
+        "params": 934018,
+        "batch16_ms": 11.192167003173381
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 56,
+        "transformer.h.0.attn.c_k": 56,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 72,
+        "transformer.h.0.mlp.c_proj": 96,
+        "transformer.h.1.attn.c_q": 64,
+        "transformer.h.1.attn.c_k": 64,
+        "transformer.h.1.attn.c_v": 48,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 48,
+        "transformer.h.2.attn.c_q": 88,
+        "transformer.h.2.attn.c_k": 80,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 40,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 56,
+        "transformer.h.3.attn.c_q": 72,
+        "transformer.h.3.attn.c_k": 80,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    },
+    "balancedquarter-81": {
+      "seed": 81,
+      "mode": "balancedquarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.264418436288256,
+        "test": 6.739028897377072,
+        "params": 491650,
+        "batch16_ms": 9.972208994440734
+      },
+      "final": {
+        "valid": 6.023004945300758,
+        "test": 6.571916675361378,
+        "params": 491650,
+        "batch16_ms": 9.944125020410866
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 32,
+        "transformer.h.0.attn.c_k": 32,
+        "transformer.h.0.attn.c_v": 32,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 56,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 24,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 24,
+        "transformer.h.1.attn.c_proj": 24,
+        "transformer.h.1.mlp.c_fc": 32,
+        "transformer.h.1.mlp.c_proj": 24,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 24,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 24,
+        "transformer.h.3.attn.c_q": 24,
+        "transformer.h.3.attn.c_k": 32,
+        "transformer.h.3.attn.c_v": 24,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 40,
+        "transformer.h.3.mlp.c_proj": 24
+      }
+    },
+    "quarter-81": {
+      "seed": 81,
+      "mode": "quarter",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.2644184911920116,
+        "test": 6.739029067184417,
+        "params": 491650,
+        "batch16_ms": 10.96566702472046
+      },
+      "final": {
+        "valid": 6.265816030021179,
+        "test": 6.7139643009358485,
+        "params": 491650,
+        "batch16_ms": 14.37379198614508
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 32,
+        "transformer.h.0.attn.c_k": 32,
+        "transformer.h.0.attn.c_v": 32,
+        "transformer.h.0.attn.c_proj": 32,
+        "transformer.h.0.mlp.c_fc": 56,
+        "transformer.h.0.mlp.c_proj": 48,
+        "transformer.h.1.attn.c_q": 24,
+        "transformer.h.1.attn.c_k": 24,
+        "transformer.h.1.attn.c_v": 24,
+        "transformer.h.1.attn.c_proj": 24,
+        "transformer.h.1.mlp.c_fc": 32,
+        "transformer.h.1.mlp.c_proj": 24,
+        "transformer.h.2.attn.c_q": 32,
+        "transformer.h.2.attn.c_k": 32,
+        "transformer.h.2.attn.c_v": 24,
+        "transformer.h.2.attn.c_proj": 16,
+        "transformer.h.2.mlp.c_fc": 32,
+        "transformer.h.2.mlp.c_proj": 24,
+        "transformer.h.3.attn.c_q": 24,
+        "transformer.h.3.attn.c_k": 32,
+        "transformer.h.3.attn.c_v": 24,
+        "transformer.h.3.attn.c_proj": 24,
+        "transformer.h.3.mlp.c_fc": 40,
+        "transformer.h.3.mlp.c_proj": 24
+      }
+    },
+    "dense-300-81": {
+      "seed": 81,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.974054116098474,
+        "test": 8.201234222555076,
+        "params": 1819522,
+        "batch16_ms": 12.153167015640065
+      },
+      "final": {
+        "valid": 5.878477655270315,
+        "test": 6.4281878006703,
+        "params": 1819522,
+        "batch16_ms": 11.00262498948723
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "middle_windows": "04f50bb16b8a4b8932686fe055afdc9c6238749a90d98022dcf3d8aedf226393"
+    },
+    "balanced-300-81": {
+      "seed": 81,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.976546585814532,
+        "test": 8.203023246127811,
+        "params": 934018,
+        "batch16_ms": 10.885833005886525
+      },
+      "final": {
+        "valid": 5.843769058651908,
+        "test": 6.388839540861169,
+        "params": 934018,
+        "batch16_ms": 10.840833012480289
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "middle_windows": "04f50bb16b8a4b8932686fe055afdc9c6238749a90d98022dcf3d8aedf226393",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 80,
+        "transformer.h.0.mlp.c_proj": 88,
+        "transformer.h.1.attn.c_q": 80,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 64,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 96,
+        "transformer.h.2.attn.c_k": 96,
+        "transformer.h.2.attn.c_v": 56,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 40,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 88,
+        "transformer.h.3.attn.c_v": 64,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 64,
+        "transformer.h.3.mlp.c_proj": 40
+      }
+    },
+    "fisher-300-81": {
+      "seed": 81,
+      "mode": "fisher-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.976546524643717,
+        "test": 8.203023470797909,
+        "params": 934018,
+        "batch16_ms": 38.85066698421724
+      },
+      "final": {
+        "valid": 6.487135145275989,
+        "test": 6.832471317733981,
+        "params": 934018,
+        "batch16_ms": 13.608417008072138
+      },
+      "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195",
+      "middle_windows": "04f50bb16b8a4b8932686fe055afdc9c6238749a90d98022dcf3d8aedf226393",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 80,
+        "transformer.h.0.mlp.c_proj": 88,
+        "transformer.h.1.attn.c_q": 80,
+        "transformer.h.1.attn.c_k": 72,
+        "transformer.h.1.attn.c_v": 64,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 64,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 96,
+        "transformer.h.2.attn.c_k": 96,
+        "transformer.h.2.attn.c_v": 56,
+        "transformer.h.2.attn.c_proj": 32,
+        "transformer.h.2.mlp.c_fc": 72,
+        "transformer.h.2.mlp.c_proj": 40,
+        "transformer.h.3.attn.c_q": 80,
+        "transformer.h.3.attn.c_k": 88,
+        "transformer.h.3.attn.c_v": 64,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 64,
+        "transformer.h.3.mlp.c_proj": 40
+      }
+    },
+    "dense-104": {
+      "seed": 104,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.327078363666578,
+        "test": 6.7089285550661035,
+        "params": 1819522,
+        "batch16_ms": 10.835082997800782
+      },
+      "final": {
+        "valid": 5.98221016893746,
+        "test": 6.473146178997651,
+        "params": 1819522,
+        "batch16_ms": 10.896959021920338
+      },
+      "windows": "f9b6d90961dec4e56c0d0cf2a88af9c334c02cda0dd731c8deb7309e1a646cab"
+    },
+    "dense-300-104": {
+      "seed": 104,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.938944086415273,
+        "test": 8.26456034281016,
+        "params": 1819522,
+        "batch16_ms": 43.21733402321115
+      },
+      "final": {
+        "valid": 5.926389358005228,
+        "test": 6.419243620239475,
+        "params": 1819522,
+        "batch16_ms": 11.001958977431059
+      },
+      "windows": "f9b6d90961dec4e56c0d0cf2a88af9c334c02cda0dd731c8deb7309e1a646cab",
+      "middle_windows": "7cb06dc26b7975d825d70a124cad44f71f326e3ada1fd66135a14e91189cc86c"
+    },
+    "balanced-300-104": {
+      "seed": 104,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.940539427662812,
+        "test": 8.26584325338623,
+        "params": 934018,
+        "batch16_ms": 10.895333020016551
+      },
+      "final": {
+        "valid": 5.921089065077737,
+        "test": 6.45936719834629,
+        "params": 934018,
+        "batch16_ms": 10.766332998173311
+      },
+      "windows": "f9b6d90961dec4e56c0d0cf2a88af9c334c02cda0dd731c8deb7309e1a646cab",
+      "middle_windows": "7cb06dc26b7975d825d70a124cad44f71f326e3ada1fd66135a14e91189cc86c",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 80,
+        "transformer.h.0.mlp.c_proj": 88,
+        "transformer.h.1.attn.c_q": 72,
+        "transformer.h.1.attn.c_k": 64,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 40,
+        "transformer.h.1.mlp.c_fc": 56,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 80,
+        "transformer.h.2.attn.c_k": 72,
+        "transformer.h.2.attn.c_v": 48,
+        "transformer.h.2.attn.c_proj": 40,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 24,
+        "transformer.h.3.attn.c_q": 112,
+        "transformer.h.3.attn.c_k": 112,
+        "transformer.h.3.attn.c_v": 64,
+        "transformer.h.3.attn.c_proj": 40,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 56
+      }
+    },
+    "dense-127": {
+      "seed": 127,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.06738103964256,
+        "test": 6.495101988991406,
+        "params": 1819522,
+        "batch16_ms": 10.979042010148987
+      },
+      "final": {
+        "valid": 5.812204553483104,
+        "test": 6.2868103179638615,
+        "params": 1819522,
+        "batch16_ms": 11.305541003821418
+      },
+      "windows": "515cfc8392a14012eeb72be2ecb343bd6e9d12cbaf23113a58c60c033fbd269b"
+    },
+    "dense-300-127": {
+      "seed": 127,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.147701477445997,
+        "test": 8.441018177471097,
+        "params": 1819522,
+        "batch16_ms": 10.887833021115512
+      },
+      "final": {
+        "valid": 5.853017578773048,
+        "test": 6.278331789378312,
+        "params": 1819522,
+        "batch16_ms": 10.96920800046064
+      },
+      "windows": "515cfc8392a14012eeb72be2ecb343bd6e9d12cbaf23113a58c60c033fbd269b",
+      "middle_windows": "8bb7750ad5dbc99787cd5b171818b23da6439d75ac419deed2966489692b82ed"
+    },
+    "balanced-300-127": {
+      "seed": 127,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 8.15152299949737,
+        "test": 8.443744005798326,
+        "params": 934018,
+        "batch16_ms": 10.93908300390467
+      },
+      "final": {
+        "valid": 5.831408768813329,
+        "test": 6.244571741589526,
+        "params": 934018,
+        "batch16_ms": 10.938499995972961
+      },
+      "windows": "515cfc8392a14012eeb72be2ecb343bd6e9d12cbaf23113a58c60c033fbd269b",
+      "middle_windows": "8bb7750ad5dbc99787cd5b171818b23da6439d75ac419deed2966489692b82ed",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 64,
+        "transformer.h.0.attn.c_proj": 64,
+        "transformer.h.0.mlp.c_fc": 88,
+        "transformer.h.0.mlp.c_proj": 112,
+        "transformer.h.1.attn.c_q": 72,
+        "transformer.h.1.attn.c_k": 56,
+        "transformer.h.1.attn.c_v": 40,
+        "transformer.h.1.attn.c_proj": 32,
+        "transformer.h.1.mlp.c_fc": 96,
+        "transformer.h.1.mlp.c_proj": 40,
+        "transformer.h.2.attn.c_q": 64,
+        "transformer.h.2.attn.c_k": 56,
+        "transformer.h.2.attn.c_v": 40,
+        "transformer.h.2.attn.c_proj": 24,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 32,
+        "transformer.h.3.attn.c_q": 72,
+        "transformer.h.3.attn.c_k": 112,
+        "transformer.h.3.attn.c_v": 48,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 88,
+        "transformer.h.3.mlp.c_proj": 32
+      }
+    },
+    "dense-150": {
+      "seed": 150,
+      "mode": "dense",
+      "cut": 900,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 6.159743484161561,
+        "test": 6.603452310085102,
+        "params": 1819522,
+        "batch16_ms": 10.932500008493662
+      },
+      "final": {
+        "valid": 5.847055580192085,
+        "test": 6.293683128115329,
+        "params": 1819522,
+        "batch16_ms": 11.036750016501173
+      },
+      "windows": "a569d5dce671adf712c10e160e4e3b06f80743ce57a1f51e4c7c6cf74234accc"
+    },
+    "dense-300-150": {
+      "seed": 150,
+      "mode": "dense-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.978344214055744,
+        "test": 8.188557968985604,
+        "params": 1819522,
+        "batch16_ms": 11.014291987521574
+      },
+      "final": {
+        "valid": 5.829438408023309,
+        "test": 6.271817185069377,
+        "params": 1819522,
+        "batch16_ms": 10.963916982291266
+      },
+      "windows": "a569d5dce671adf712c10e160e4e3b06f80743ce57a1f51e4c7c6cf74234accc",
+      "middle_windows": "b1a1a90e56db3f1d2a5af56a9c9d62d4b9ae9fbfa565c356d231f7d727bb0fac"
+    },
+    "balanced-300-150": {
+      "seed": 150,
+      "mode": "balanced-300",
+      "cut": 300,
+      "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "initial": {
+        "valid": 7.980641335879903,
+        "test": 8.191091884600546,
+        "params": 934018,
+        "batch16_ms": 10.877583001274616
+      },
+      "final": {
+        "valid": 5.823102920986534,
+        "test": 6.268773041452448,
+        "params": 934018,
+        "batch16_ms": 10.855458996957168
+      },
+      "windows": "a569d5dce671adf712c10e160e4e3b06f80743ce57a1f51e4c7c6cf74234accc",
+      "middle_windows": "b1a1a90e56db3f1d2a5af56a9c9d62d4b9ae9fbfa565c356d231f7d727bb0fac",
+      "ranks": {
+        "transformer.h.0.attn.c_q": 64,
+        "transformer.h.0.attn.c_k": 64,
+        "transformer.h.0.attn.c_v": 56,
+        "transformer.h.0.attn.c_proj": 72,
+        "transformer.h.0.mlp.c_fc": 96,
+        "transformer.h.0.mlp.c_proj": 80,
+        "transformer.h.1.attn.c_q": 72,
+        "transformer.h.1.attn.c_k": 64,
+        "transformer.h.1.attn.c_v": 56,
+        "transformer.h.1.attn.c_proj": 32,
+        "transformer.h.1.mlp.c_fc": 72,
+        "transformer.h.1.mlp.c_proj": 56,
+        "transformer.h.2.attn.c_q": 64,
+        "transformer.h.2.attn.c_k": 48,
+        "transformer.h.2.attn.c_v": 32,
+        "transformer.h.2.attn.c_proj": 24,
+        "transformer.h.2.mlp.c_fc": 64,
+        "transformer.h.2.mlp.c_proj": 40,
+        "transformer.h.3.attn.c_q": 104,
+        "transformer.h.3.attn.c_k": 104,
+        "transformer.h.3.attn.c_v": 56,
+        "transformer.h.3.attn.c_proj": 32,
+        "transformer.h.3.mlp.c_fc": 80,
+        "transformer.h.3.mlp.c_proj": 48
+      }
+    }
+  }
+}

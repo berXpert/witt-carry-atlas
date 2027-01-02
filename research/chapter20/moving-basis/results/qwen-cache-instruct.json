@@ -1,0 +1,43 @@
+{
+  "tag": "4b-instruct-2507-q4_K_M",
+  "model": {
+    "mediaType": "application/vnd.ollama.image.model",
+    "digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "size": 2497280480
+  },
+  "name": "Qwen3 4B Instruct 2507",
+  "vocab_size": 151936,
+  "package": "0.3.38",
+  "state_s": 13.039099665998947,
+  "logit_s": 14.935940333001781,
+  "train": {
+    "tokens": 2032,
+    "selected": 1414,
+    "nll": 3.9744789656691664,
+    "shape": [
+      2032,
+      2560
+    ],
+    "token_hash": "663232c4b8e3bdbedc97dab6fb848c678100426e50b7ff47583f709ee00d60ca"
+  },
+  "valid": {
+    "tokens": 530,
+    "selected": 287,
+    "nll": 3.9441180382134777,
+    "shape": [
+      530,
+      2560
+    ],
+    "token_hash": "1bcd0b88e9d47294eb4c7578f3d590e9f6afd12a1f9420f203136ed16e6bc95d"
+  },
+  "test": {
+    "tokens": 737,
+    "selected": 414,
+    "nll": 3.8715465854919104,
+    "shape": [
+      737,
+      2560
+    ],
+    "token_hash": "6deac172d3f8b6300d05781b75c5eb514706546ae08234930bf656b8d26d17a5"
+  }
+}

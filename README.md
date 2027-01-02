@@ -6,6 +6,8 @@ Which powers of $t$ can appear first when a carry reaches the last coordinate of
 
 [Active research](research/ROADMAP.md) · [Research map](RESEARCH.md) · [Discoveries](DISCOVERIES.md) · [Lean status](lean/STATUS.md) · [Open questions](OPEN-QUESTIONS.md) · [Reproduction guide](CHECKS.md) · [Audits](research/audits/README.md)
 
+**[Chapter 21 · What can a computation forget?](research/chapter21/README.md)** follows the partners of 35 into implicit matrix products and the next update of a language model. [Try a product with $2^{128}$ rows](research/chapter21/LIBRARY.md), [recover two optimizer moments](research/chapter21/THEOREMS.md) or [replay the evidence](research/chapter21/CHECKS.md).
+
 **[Chapter 20 · Arithmetic futures and product memory](research/chapter20/README.md)** starts with 35. At depth ten, 35 and 58 share a scaling future. Multiply by 17 and append 1 to tell them apart. [Explore 81 factors](research/chapter20/Witt-factor-lab.html) or follow the [Chapter 20 roadmap](research/chapter20/ROADMAP.md).
 
 [Inside 35](research/chapter20/tree/README.md) follows the arithmetic of a single seed to a ring of slopes, three nesting operations and four interactive experiments.

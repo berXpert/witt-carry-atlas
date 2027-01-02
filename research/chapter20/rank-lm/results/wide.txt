@@ -1,0 +1,70 @@
+Width 768, 256 steps, batch 8, 65,536 targets, CPU float32 one thread
+seed 35
+dense Config(vocab=65, context=32, width=768, heads=4, groups=(1, 1, 1, 1, 1), rank=(0, 0, 0, 0, 0), rotation=4) 11960897
+  step 64 train loss 2.6127421855926514
+  step 128 train loss 2.5568697452545166
+  step 192 train loss 2.4353291988372803
+  step 256 train loss 2.4769887924194336
+  training s 12.09450120900874
+  valid {'n': 55712, 'nll': 2.4476404075030964, 'bpc': 3.531198677784159, 'ppl': 11.56103517797891, 'acc': 0.2857732624928202}
+  test {'n': 55712, 'nll': 2.4616946834452462, 'bpc': 3.5514747119891834, 'ppl': 11.724664307654397, 'acc': 0.2837988225157955}
+  export max logit error 0.0
+  forward_1 forward_16 generate_cached_1 step_16
+  3.070375 13.009625 22.89725 62.020042
+joint8 Config(vocab=65, context=32, width=768, heads=4, groups=(8, 8, 4, 4, 2), rank=(0, 0, 160, 0, 160), rotation=4) 4588113
+  step 64 train loss 2.5630691051483154
+  step 128 train loss 2.469703197479248
+  step 192 train loss 2.3729195594787598
+  step 256 train loss 2.4100544452667236
+  training s 9.649101333983708
+  valid {'n': 55712, 'nll': 2.400695530180956, 'bpc': 3.4634715360763657, 'ppl': 11.030845999420817, 'acc': 0.30212521539345205}
+  test {'n': 55712, 'nll': 2.418884224757458, 'bpc': 3.489712275542129, 'ppl': 11.233318461165302, 'acc': 0.29726091326823667}
+  export max logit error 5.7220458984375e-06
+  forward_1 forward_16 generate_cached_1 step_16
+  2.0340625 17.435208 19.291125 63.2265
+seed 58
+dense Config(vocab=65, context=32, width=768, heads=4, groups=(1, 1, 1, 1, 1), rank=(0, 0, 0, 0, 0), rotation=4) 11960897
+  step 64 train loss 2.787414789199829
+  step 128 train loss 2.6704299449920654
+  step 192 train loss 2.516411542892456
+  step 256 train loss 2.4718117713928223
+  training s 12.095185457990738
+  valid {'n': 55712, 'nll': 2.4677798387855034, 'bpc': 3.5602537354216115, 'ppl': 11.796228229239722, 'acc': 0.277588311315336}
+  test {'n': 55712, 'nll': 2.481645331034915, 'bpc': 3.580257412329322, 'ppl': 11.960927922843481, 'acc': 0.2759728604250431}
+  export max logit error 0.0
+  forward_1 forward_16 generate_cached_1 step_16
+  3.029875 12.974041 22.9585 62.410125
+joint8 Config(vocab=65, context=32, width=768, heads=4, groups=(8, 4, 4, 8, 2), rank=(0, 0, 160, 0, 160), rotation=4) 4588113
+  step 64 train loss 2.714855909347534
+  step 128 train loss 2.589432954788208
+  step 192 train loss 2.4591355323791504
+  step 256 train loss 2.442565679550171
+  training s 9.526402999996208
+  valid {'n': 55712, 'nll': 2.4175249479886514, 'bpc': 3.4877512536885766, 'ppl': 11.218059645170879, 'acc': 0.2943172027570362}
+  test {'n': 55712, 'nll': 2.432210011841031, 'bpc': 3.508937322483542, 'ppl': 11.384013103600353, 'acc': 0.29088885697874783}
+  export max logit error 4.291534423828125e-06
+  forward_1 forward_16 generate_cached_1 step_16
+  2.031604 17.531833 19.342167 62.786708
+seed 81
+dense Config(vocab=65, context=32, width=768, heads=4, groups=(1, 1, 1, 1, 1), rank=(0, 0, 0, 0, 0), rotation=4) 11960897
+  step 64 train loss 2.6127052307128906
+  step 128 train loss 2.6110777854919434
+  step 192 train loss 2.3497815132141113
+  step 256 train loss 2.448559284210205
+  training s 12.125162834010553
+  valid {'n': 55712, 'nll': 2.4688574085969615, 'bpc': 3.5618083400448137, 'ppl': 11.808946339763956, 'acc': 0.28162693854106835}
+  test {'n': 55712, 'nll': 2.4753144366654904, 'bpc': 3.5711238624181614, 'ppl': 11.885443744900611, 'acc': 0.277067777139575}
+  export max logit error 0.0
+  forward_1 forward_16 generate_cached_1 step_16
+  3.002458 13.044584 23.070083 62.616208
+joint8 Config(vocab=65, context=32, width=768, heads=4, groups=(8, 4, 4, 8, 2), rank=(0, 0, 160, 0, 160), rotation=4) 4588113
+  step 64 train loss 2.58113169670105
+  step 128 train loss 2.533259391784668
+  step 192 train loss 2.3659589290618896
+  step 256 train loss 2.3915138244628906
+  training s 9.52714829199249
+  valid {'n': 55712, 'nll': 2.4119100072204485, 'bpc': 3.479650606487405, 'ppl': 11.155247413236273, 'acc': 0.2998276852383688}
+  test {'n': 55712, 'nll': 2.429690313366622, 'bpc': 3.505302165989977, 'ppl': 11.355364930686337, 'acc': 0.29621984491671455}
+  export max logit error 4.291534423828125e-06
+  forward_1 forward_16 generate_cached_1 step_16
+  2.0185625 17.524958 19.123541 62.583875

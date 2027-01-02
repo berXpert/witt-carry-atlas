@@ -1,0 +1,78 @@
+{
+  "seed": 35,
+  "mode": "fisher-600",
+  "cut": 600,
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "intervention": {
+    "ranks": {
+      "transformer.h.0.attn.c_q": 64,
+      "transformer.h.0.attn.c_k": 64,
+      "transformer.h.0.attn.c_v": 64,
+      "transformer.h.0.attn.c_proj": 72,
+      "transformer.h.0.mlp.c_fc": 88,
+      "transformer.h.0.mlp.c_proj": 112,
+      "transformer.h.1.attn.c_q": 64,
+      "transformer.h.1.attn.c_k": 72,
+      "transformer.h.1.attn.c_v": 56,
+      "transformer.h.1.attn.c_proj": 40,
+      "transformer.h.1.mlp.c_fc": 96,
+      "transformer.h.1.mlp.c_proj": 48,
+      "transformer.h.2.attn.c_q": 72,
+      "transformer.h.2.attn.c_k": 72,
+      "transformer.h.2.attn.c_v": 48,
+      "transformer.h.2.attn.c_proj": 40,
+      "transformer.h.2.mlp.c_fc": 64,
+      "transformer.h.2.mlp.c_proj": 40,
+      "transformer.h.3.attn.c_q": 56,
+      "transformer.h.3.attn.c_k": 56,
+      "transformer.h.3.attn.c_v": 40,
+      "transformer.h.3.attn.c_proj": 24,
+      "transformer.h.3.mlp.c_fc": 56,
+      "transformer.h.3.mlp.c_proj": 48
+    },
+    "method": "fisher",
+    "calibration_batches": 16,
+    "fit_seconds": 2.0191448330006097,
+    "search_seconds": 0.6119280419952702,
+    "search_forwards": 1,
+    "reverse_products": 4,
+    "selected_parameters": 883968
+  },
+  "initial": {
+    "valid": 6.792103978558976,
+    "test": 7.216440827969967,
+    "params": 934018,
+    "batch16_ms": 11.550791998161003
+  },
+  "middle_train": {
+    "seconds": 15.596631790976971,
+    "trace": [
+      1.8743447065353394,
+      1.855183482170105,
+      1.794649600982666
+    ],
+    "windows": "aacfdc1b585f9a99fcafb7d4e780ce364f914c612ad0fd6d0bd9b089411ccfdf"
+  },
+  "middle": {
+    "valid": 6.468081184313296,
+    "test": 6.842325372051019,
+    "params": 934018,
+    "batch16_ms": 11.279708007350564
+  },
+  "train": {
+    "seconds": 16.789097249973565,
+    "trace": [
+      1.741373062133789,
+      1.6725139617919922,
+      1.609869360923767
+    ],
+    "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a"
+  },
+  "final": {
+    "valid": 5.956891157640506,
+    "test": 6.408808963453432,
+    "params": 934018,
+    "batch16_ms": 11.216166021768004
+  }
+}

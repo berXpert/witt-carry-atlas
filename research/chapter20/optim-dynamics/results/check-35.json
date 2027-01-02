@@ -1,0 +1,17 @@
+{
+  "seed": 35,
+  "steps": 20,
+  "first": {
+    "fused": {
+      "exp_avg_sq": {
+        "at": 2,
+        "parameter": "resid_lambdas",
+        "size": 6,
+        "count": 1,
+        "gap": 5.684341886080802e-14
+      }
+    },
+    "stream": {},
+    "partition": {}
+  }
+}

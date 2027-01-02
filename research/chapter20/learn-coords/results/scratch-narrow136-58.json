@@ -1,0 +1,56 @@
+{
+  "seed": 58,
+  "mode": "narrow136",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "config": {
+    "sequence_len": 64,
+    "vocab_size": 65,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 136,
+    "window_pattern": "L"
+  },
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "ranks": {},
+  "prefix": {
+    "seconds": 42.05995958298445,
+    "trace": [
+      2.291814088821411,
+      2.150709867477417,
+      2.101606607437134,
+      1.886351227760315,
+      1.8535223007202148,
+      1.8916635513305664,
+      1.740604043006897,
+      1.6755291223526,
+      1.8131773471832275
+    ],
+    "windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7"
+  },
+  "train": {
+    "seconds": 12.640818208019482,
+    "trace": [
+      1.6646690368652344,
+      1.6120344400405884,
+      1.570157527923584
+    ],
+    "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b"
+  },
+  "final": {
+    "valid": 6.034024143997653,
+    "test": 6.495013071883192,
+    "params": 923298,
+    "batch16_ms": 10.70829201489687
+  },
+  "init_seconds": 0.009995582979172468,
+  "train_seconds": 54.70172529100091,
+  "peak_mib": 454.9375,
+  "state_bytes": {
+    "model": 3693192,
+    "buffers": 87040,
+    "grad": 3693192,
+    "adam": 7386524
+  },
+  "checkpoint_bytes": 3707279
+}

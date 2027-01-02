@@ -1,0 +1,66 @@
+{
+  "seed": 35,
+  "mode": "fixed",
+  "options": {},
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "initial_sha256": "90833138cfa6bf9a4a595e7b4af5286582c0a2bd05ea54dbdcbcd28db423187a",
+  "ranks": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 64,
+    "transformer.h.0.attn.c_proj": 72,
+    "transformer.h.0.mlp.c_fc": 88,
+    "transformer.h.0.mlp.c_proj": 112,
+    "transformer.h.1.attn.c_q": 72,
+    "transformer.h.1.attn.c_k": 72,
+    "transformer.h.1.attn.c_v": 56,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 80,
+    "transformer.h.1.mlp.c_proj": 40,
+    "transformer.h.2.attn.c_q": 88,
+    "transformer.h.2.attn.c_k": 88,
+    "transformer.h.2.attn.c_v": 48,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 64,
+    "transformer.h.2.mlp.c_proj": 32,
+    "transformer.h.3.attn.c_q": 80,
+    "transformer.h.3.attn.c_k": 72,
+    "transformer.h.3.attn.c_v": 48,
+    "transformer.h.3.attn.c_proj": 24,
+    "transformer.h.3.mlp.c_fc": 72,
+    "transformer.h.3.mlp.c_proj": 32
+  },
+  "fit_s": 1.32437004201347,
+  "middle_train": {
+    "seconds": 57.49657245900016,
+    "trace": [
+      1.9511195421218872,
+      1.7956875562667847,
+      1.9460557699203491,
+      1.6800273656845093,
+      1.7592453956604004,
+      1.7236675024032593
+    ],
+    "windows": "aacfdc1b585f9a99fcafb7d4e780ce364f914c612ad0fd6d0bd9b089411ccfdf",
+    "events": [],
+    "observe_s": 0.0
+  },
+  "train": {
+    "seconds": 28.39367950000451,
+    "trace": [
+      1.5729106664657593,
+      1.5769604444503784,
+      1.573678731918335
+    ],
+    "windows": "6ca6086259736200048575542fdb1383d82565eef2e61c4d66b48f0a2085ec2a",
+    "events": [],
+    "observe_s": 0.0
+  },
+  "final": {
+    "valid": 5.704549513758639,
+    "test": 6.229542865333644,
+    "params": 934018,
+    "batch16_ms": 30.138666974380612
+  }
+}

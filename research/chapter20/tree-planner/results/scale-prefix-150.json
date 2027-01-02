@@ -1,0 +1,29 @@
+{
+  "seed": 150,
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "config": {
+    "sequence_len": 64,
+    "vocab_size": 65,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 192,
+    "window_pattern": "L"
+  },
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "prefix": {
+    "seconds": 41.49494870798662,
+    "trace": [
+      2.2637057304382324,
+      2.1137237548828125,
+      1.9517779350280762,
+      2.0141332149505615,
+      1.8564327955245972,
+      1.8415889739990234,
+      1.7919723987579346,
+      1.5694547891616821,
+      1.6338703632354736
+    ],
+    "windows": "b1a1a90e56db3f1d2a5af56a9c9d62d4b9ae9fbfa565c356d231f7d727bb0fac"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "seed": 58,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "checkpoint": "9c65a9b1f99f38e5ef767b145c100da2f7025b2c7dd8ea51ff211f876630fae5",
+  "mode": "previous",
+  "ranks": {
+    "transformer.h.0.attn.c_q": 32,
+    "transformer.h.0.attn.c_k": 32,
+    "transformer.h.0.attn.c_v": 32,
+    "transformer.h.1.attn.c_q": 32,
+    "transformer.h.1.attn.c_k": 32,
+    "transformer.h.1.attn.c_v": 24,
+    "transformer.h.2.attn.c_q": 32,
+    "transformer.h.2.attn.c_k": 32,
+    "transformer.h.2.attn.c_v": 32,
+    "transformer.h.3.attn.c_q": 32,
+    "transformer.h.3.attn.c_k": 32,
+    "transformer.h.3.attn.c_v": 32
+  },
+  "setup_s": 0.9029239999945275,
+  "activation_errors": [
+    0.0948076918721199,
+    0.08175842463970184,
+    0.15338201820850372,
+    0.0747113972902298,
+    0.07555586099624634,
+    0.16585654020309448,
+    0.0820963904261589,
+    0.07704758644104004,
+    0.10158723592758179,
+    0.08399175852537155,
+    0.0814848393201828,
+    0.09895545989274979
+  ],
+  "logit_error": 0.04645366221666336,
+  "initial": {
+    "valid": 6.138217614173681,
+    "test": 6.615525635004007,
+    "params": 1523842,
+    "batch16_ms": 24.509584007319063
+  },
+  "state_elements": 1554562,
+  "qkv_elements": 146688,
+  "train": {
+    "seconds": 25.735947915993165,
+    "trace": [
+      1.6817480325698853,
+      1.561562180519104,
+      1.5659092664718628
+    ],
+    "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b"
+  },
+  "final": {
+    "valid": 5.862281069838342,
+    "test": 6.289760327297791,
+    "params": 1523842,
+    "batch16_ms": 23.28649998526089
+  }
+}

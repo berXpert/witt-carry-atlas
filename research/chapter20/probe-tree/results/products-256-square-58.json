@@ -1,0 +1,65 @@
+{
+  "n": 256,
+  "seed": 58,
+  "symmetric": false,
+  "seconds": 0.0048546250036451966,
+  "probes": 48,
+  "depth": 5,
+  "levels": [
+    4,
+    12,
+    20,
+    28,
+    36
+  ],
+  "calls": 22,
+  "leaf": 8,
+  "groups": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "plan_bytes": 12288,
+  "fits": {
+    "forward": {
+      "seconds": 0.0031894999847281724,
+      "storage": 20480,
+      "ms": 0.09208300616592169,
+      "method": "forward",
+      "discovery": 48,
+      "fit_forward": 128,
+      "fit_adjoint": 0,
+      "validation": 5,
+      "relative_errors": [
+        9.347250425681382e-08,
+        1.318493981643453e-07,
+        1.2493064510196017e-07,
+        1.3644277319460703e-07,
+        9.852933903434672e-08
+      ],
+      "relative_frobenius": 3.0875529804729247e-08,
+      "dense_ms": 0.002708984538912773
+    },
+    "adjoint": {
+      "seconds": 0.001933666004333645,
+      "storage": 20480,
+      "ms": 0.0935420102905482,
+      "method": "adjoint",
+      "discovery": 48,
+      "fit_forward": 0,
+      "fit_adjoint": 21,
+      "validation": 5,
+      "relative_errors": [
+        1.0359424670895586e-07,
+        9.408383657765688e-08,
+        1.011589900506133e-07,
+        9.478184857119218e-08,
+        1.2623864007136363e-07
+      ],
+      "relative_frobenius": 3.0875529804729247e-08,
+      "dense_ms": 0.002666027285158634
+    }
+  }
+}

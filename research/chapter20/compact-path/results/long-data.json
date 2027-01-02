@@ -1,0 +1,31 @@
+{
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "tokenizers": "0.23.3",
+  "vocab": 1024,
+  "span": 64,
+  "eval_windows": 512,
+  "splits": {
+    "train": {
+      "rows": 36718,
+      "tokens": 4240472,
+      "bytes": 10914845,
+      "source": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+      "digest": "3893e72a76579d08d02354c23179b5c6e861ad35dda19e1240c7fa5dcb695ada"
+    },
+    "valid": {
+      "rows": 3760,
+      "tokens": 444047,
+      "bytes": 1144248,
+      "source": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+      "digest": "3cb8ba24c8efba3034cce3dc1fe48f45aa9c07f1b21631b0cfb494d9ee8800eb"
+    },
+    "test": {
+      "rows": 4358,
+      "tokens": 503085,
+      "bytes": 1287656,
+      "source": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "digest": "7c89fd66551b059f747c381cdf3cab6c5e58322b21445211bc1e27cfc1249a06"
+    }
+  },
+  "tokenizer": "c72179a074f4bd22f8153577e62b60e4e971f7b065d351c01add215dfb9b84a9"
+}
