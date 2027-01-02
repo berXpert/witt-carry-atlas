@@ -1,0 +1,86 @@
+{
+  "seed": 173,
+  "mode": "balanced",
+  "cut": 300,
+  "percent": 50,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "hashes": [
+    "aa807cec89599367d4cd8d753b9ad1fe44aeeef4669671f6d0f3a2f5dccc9979",
+    "f3cd940a3022c6bf221efd228bd424673a99b389a0580e58b73ad605ce40b409",
+    "dfd3d2e8da87c9843a36fbe412e2372ea5498520f96f4a94f49b64449a6610c0",
+    "a4fa3a9747bb18aac91b890eeb86f01d5a46e2e3ff45bfcea5cf889e7cc5c658"
+  ],
+  "report": {
+    "chosen": "balanced",
+    "scores": {
+      "balanced": []
+    },
+    "sensitivity": {
+      "balanced": 1.0
+    },
+    "changes": {
+      "balanced": 3.505394182573076e-08
+    },
+    "gradients": 12,
+    "trial_steps": 0,
+    "score_batches": 0,
+    "calibration_s": 0.6797700410243124,
+    "search_s": 0.0075004590034950525
+  },
+  "relative": 3.084317370394274e-07,
+  "rank_map": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 64,
+    "transformer.h.0.attn.c_proj": 72,
+    "transformer.h.0.mlp.c_fc": 88,
+    "transformer.h.0.mlp.c_proj": 88,
+    "transformer.h.1.attn.c_q": 88,
+    "transformer.h.1.attn.c_k": 88,
+    "transformer.h.1.attn.c_v": 56,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 64,
+    "transformer.h.1.mlp.c_proj": 48,
+    "transformer.h.2.attn.c_q": 80,
+    "transformer.h.2.attn.c_k": 80,
+    "transformer.h.2.attn.c_v": 48,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 64,
+    "transformer.h.2.mlp.c_proj": 40,
+    "transformer.h.3.attn.c_q": 88,
+    "transformer.h.3.attn.c_k": 80,
+    "transformer.h.3.attn.c_v": 48,
+    "transformer.h.3.attn.c_proj": 32,
+    "transformer.h.3.mlp.c_fc": 64,
+    "transformer.h.3.mlp.c_proj": 48
+  },
+  "initial_sha256": "924c81b11b1e5f12a06126d7c55f1898d2d9005c751085e723be5fb758a872fc",
+  "middle_train": {
+    "seconds": 30.389535708993208,
+    "trace": [
+      1.950855016708374,
+      1.8463314771652222,
+      1.8210569620132446,
+      1.81197190284729,
+      1.8604865074157715,
+      1.631020426750183
+    ],
+    "windows": "57a77d874d44a339d9d84d9da76a95484fd66bf1226d3b702d8e91c1b61231dd"
+  },
+  "train": {
+    "seconds": 12.816468917008024,
+    "trace": [
+      1.7774255275726318,
+      1.5927438735961914,
+      1.6347041130065918
+    ],
+    "windows": "2d8aff99b1c455b2303b8fa26b580ed2af9f5625864d82f0430472813fba25f6"
+  },
+  "final": {
+    "valid": 5.787292215595806,
+    "test": 6.196583558399184,
+    "params": 934018,
+    "batch16_ms": 41.88541698385961
+  }
+}

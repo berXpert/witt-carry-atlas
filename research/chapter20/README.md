@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Learning in different coordinates
+
+[The learning library](learn-coords/README.md) tests which parameterizations of the same function make the next update more useful. The [nanochat experiments](learn-coords/FINDINGS.md) compare learned coordinates, shared attention projections and training a smaller model directly from initialization.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
