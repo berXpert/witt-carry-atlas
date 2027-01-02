@@ -69,6 +69,8 @@ The refined graph remembers whether a zero has just been taken from the residual
 
 ## Research record
 
+[Which computations can a model skip while preserving learning?](compact-path/README.md) A Chapter 20 application with a training audit, larger nanochat comparisons and packed CPU inference.
+
 The earlier notes preserve intermediate cutoffs and failed guesses. The latest census supersedes their finite counts. See [checks](CHECKS.md) for which experiments are reproduced here.
 
 1. [Polynomial neighborhoods and the doubling tree](notes/Witt-neighborhoods.md)

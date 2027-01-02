@@ -1,0 +1,142 @@
+{
+  "seed": 58,
+  "kind": "dense",
+  "checkpoint": "7b6c53ca66fafe2c35bc2d2a4ee3402422c378fa917b1cb780d218b538b82ae3",
+  "windows": "3be0fe8db958f2d21d9b629e8c50787433d9b2551ccdd315273bf90dd24b138a",
+  "trace": [
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    },
+    {
+      "full": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      },
+      "naive": {
+        "logits": 0.0,
+        "loss": 0.0,
+        "gradients": 0.0,
+        "parameters": 0.0,
+        "moments": 0.0
+      }
+    }
+  ],
+  "probe": {
+    "full": 0.0,
+    "naive": 0.0
+  },
+  "tail": 2883584,
+  "saved_forward": 726663168
+}

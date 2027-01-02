@@ -1,0 +1,69 @@
+{
+  "seed": 58,
+  "commit": "aa396c731b9ae3a7704b0b1c98fc0150144cd70d",
+  "checkpoint": "5be31a125203a4d29b8920a637121e3212239869db0d7c52b613550b6aed2748",
+  "tokenizer": "2a95ff2989ebc793a74d94b25698d2a10fc1ef7194aab4eec6ccf03056bd94e1",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "source": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "dense": {
+    "params": 12583166,
+    "valid": {
+      "nats": 110682.62145996094,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 92.50538988161398,
+      "bpb": 2.8695395815205855
+    },
+    "test": {
+      "nats": 113041.8603515625,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 94.84705426810538,
+      "bpb": 2.9331822183824094
+    }
+  },
+  "fixed": {
+    "params": 7270910,
+    "valid": {
+      "nats": 111579.58056640625,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 95.96229529142144,
+      "bpb": 2.892793996938287
+    },
+    "test": {
+      "nats": 113751.99157714844,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 97.59859158842029,
+      "bpb": 2.9516085276905613
+    }
+  },
+  "simulated": {
+    "params": 7270910,
+    "valid": {
+      "nats": 111876.72180175781,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 97.13573855911804,
+      "bpb": 2.9004976321151217
+    },
+    "test": {
+      "nats": 114045.59704589844,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 98.75941457513308,
+      "bpb": 2.9592269297363076
+    }
+  },
+  "projection_params": 5304576,
+  "config": {
+    "sequence_len": 128,
+    "vocab_size": 1024,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 384,
+    "window_pattern": "L"
+  }
+}
