@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Algebra after discovery
+
+[The wittalgebra extension](tree-algebra/README.md) multiplies and solves with recovered operators using their stored factors. [Numerical results](tree-algebra/FINDINGS.md) include two million-wide structured matrices, correction of approximate solves, noisy discovery and projection fitting in two language models. These are finite applied experiments inspired by the partner tests.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |

@@ -1,0 +1,54 @@
+{
+  "seed": 81,
+  "source": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "config": {
+    "sequence_len": 64,
+    "vocab_size": 65,
+    "n_layer": 2,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "n_embd": 96,
+    "window_pattern": "L"
+  },
+  "ranks": {
+    "transformer.h.0.attn.c_q": 32,
+    "transformer.h.0.attn.c_k": 32,
+    "transformer.h.0.attn.c_v": 24,
+    "transformer.h.0.attn.c_proj": 28,
+    "transformer.h.0.mlp.c_fc": 44,
+    "transformer.h.0.mlp.c_proj": 36,
+    "transformer.h.1.attn.c_q": 28,
+    "transformer.h.1.attn.c_k": 32,
+    "transformer.h.1.attn.c_v": 20,
+    "transformer.h.1.attn.c_proj": 20,
+    "transformer.h.1.mlp.c_fc": 36,
+    "transformer.h.1.mlp.c_proj": 24
+  },
+  "dense900": {
+    "valid": 6.750928540801112,
+    "test": 7.062575378539067,
+    "params": 239982,
+    "batch16_ms": 3.7078750028740615
+  },
+  "immediate": {
+    "valid": 6.848036599691589,
+    "test": 7.178585011374271,
+    "params": 129198,
+    "batch16_ms": 3.9579590084031224
+  },
+  "fit_seconds": 2.5334861660085153,
+  "train_seconds": 11.262511250009993,
+  "dense": {
+    "valid": 6.494358107093603,
+    "test": 6.831741869417086,
+    "params": 239982,
+    "batch16_ms": 3.8617080135736614
+  },
+  "fitted": {
+    "valid": 6.693898925128497,
+    "test": 6.944192257335704,
+    "params": 129198,
+    "batch16_ms": 4.052292002597824
+  }
+}
