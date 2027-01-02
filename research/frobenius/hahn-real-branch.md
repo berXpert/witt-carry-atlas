@@ -12,7 +12,7 @@ The factor \(V\) does not depend on \(d\). Use \(d^3=d+1\) as the third relation
 \]
 The cube conjugates of \(d\) translate it by all constants in \(\mathbb F_3\), so the trace on \(1,d,d^2\) is \(0,0,-1\) from \(\mathbb F_{27}\). Over \(\mathbb F_{729}\) the absolute trace is \(C_2\), since the extension degree from \(\mathbb F_{27}\) is two. The actual result is stronger: **all three coefficients \(C_0,C_1,C_2\) are zero**.
 
-The normalized constants at this boundary are therefore \(y_0=0,1,-1\) for each of the three \(d\) choices. The negative Hahn part is solved by the same telescoping sum over this perfect field. Thus the real branch contributes **nine distinct continuations through degree 15 already over \(\mathbb F_{27}\)**, or 27 total over \(\mathbb F_{729}\) together with the earlier 18. This does not test any of these nine branches at degree 123.
+The normalized constants at this boundary are therefore \(y_0=0,1,-1\) for each of the three \(d\) choices. The negative Hahn part is solved by the same telescoping sum over this perfect field. Thus the real branch contributes **nine distinct continuations through degree 15 already over \(\mathbb F_{27}\)**, or 27 total over \(\mathbb F_{729}\) together with the earlier 18. The [degree-123 calculation](real123/README.md) subsequently selected the three incoming branches with $j=1$ and found three new constants for each.
 
 ## Reproduce
 

@@ -1,0 +1,72 @@
+== p4000 ==
+0.08 residual 321 0 3 certified 3
+0.15 residual 321 1 5 certified 5
+0.22 residual 321 2 11 certified 11
+0.3 residual 321 3 29 certified 29
+0.55 residual 321 4 74 certified 74
+0.66 residual 321 5 321/2 certified 301/2
+0.76 square residual 321/2
+0.76 degree 15 [0 0 0]
+1.51 residual 1011 0 241/2 certified 241/2
+2.69 residual 1011 1 259/2 certified 259/2
+3.9 residual 1011 2 313/2 certified 313/2
+4.88 residual 1011 3 475/2 certified 475/2
+5.96 residual 1011 4 1011/2 certified 487/2
+8.43 residual 1631 0 487/2 certified 487/2
+10.67 residual 1631 1 997/2 certified 997/2
+12.56 residual 1631 2 1631/2 certified 1107/2
+17.91 residual 2931 0 1107/2 certified 1107/2
+22.84 residual 2931 1 1123 certified 1123
+28.77 residual 2931 2 2931/2 certified 2407/2
+52.42 residual 8001 0 2407/2 certified 2407/2
+72.77 residual 8001 1 2423 certified 2423
+91.43 residual 8001 2 8001/2 certified 7477/2
+91.47 starting g
+109.29 square residual 8001/2
+109.34 W [2 2 0]
+== p4200 ==
+0.12 residual 401 0 3 certified 3
+0.22 residual 401 1 5 certified 5
+0.35 residual 401 2 11 certified 11
+0.57 residual 401 3 29 certified 29
+0.72 residual 401 4 74 certified 74
+0.81 residual 401 5 164 certified 164
+0.92 square residual 401/2
+0.92 degree 15 [0 0 0]
+1.67 residual 1011 0 241/2 certified 241/2
+3.05 residual 1011 1 259/2 certified 259/2
+4.7 residual 1011 2 313/2 certified 313/2
+6.67 residual 1011 3 475/2 certified 475/2
+8.49 residual 1011 4 1011/2 certified 487/2
+10.3 residual 1631 0 487/2 certified 487/2
+11.75 residual 1631 1 997/2 certified 997/2
+13.72 residual 1631 2 1631/2 certified 1107/2
+18.86 residual 2931 0 1107/2 certified 1107/2
+23.83 residual 2931 1 1123 certified 1123
+29.29 residual 2931 2 2931/2 certified 2407/2
+61.61 residual 8401 0 1204 certified 1204
+85.67 residual 8401 1 2424 certified 2424
+113.11 residual 8401 2 8401/2 certified 7877/2
+113.14 starting g
+137.11 square residual 8401/2
+137.23 W [2 2 0]
+== readout ==
+1.48 positive polynomial 38282
+22.31 UVW (2, 0, 1) (0, 1, 2) (2, 2, 0)
+22.31 j 0 (2, 0, 1) (2, 0, 0) (1, 0, 0)
+22.31 j 1 (1, 0, 0) (0, 0, 0) (0, 0, 0)
+22.31 j 2 (1, 1, 2) (1, 0, 0) (2, 0, 0)
+23.92 positive polynomial 44409
+46.56 UVW (2, 0, 1) (0, 1, 2) (2, 2, 0)
+46.56 j 0 (2, 0, 1) (2, 0, 0) (1, 0, 0)
+46.56 j 1 (1, 0, 0) (0, 0, 0) (0, 0, 0)
+46.56 j 2 (1, 1, 2) (1, 0, 0) (2, 0, 0)
+== independent ==
+1.77 positive tail done
+4.7 direct 0 (2, 0, 1) (2, 0, 0) (1, 0, 0) []
+5.46 direct 1 (1, 0, 0) (0, 0, 0) (0, 0, 0) [(0, 1, 0), (1, 1, 0), (2, 1, 0)]
+6.25 direct 2 (1, 1, 2) (1, 0, 0) (2, 0, 0) []
+7.27 positive tail done
+9.16 direct 0 (2, 0, 1) (2, 0, 0) (1, 0, 0) []
+9.85 direct 1 (1, 0, 0) (0, 0, 0) (0, 0, 0) [(0, 1, 0), (1, 1, 0), (2, 1, 0)]
+10.56 direct 2 (1, 1, 2) (1, 0, 0) (2, 0, 0) []
