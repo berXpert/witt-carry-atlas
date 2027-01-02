@@ -33,6 +33,10 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | C20.13 · Agreement | 🔵 [Endpoint replay](chapter20/tree/CHECKS.md) finds exactly 153,270 common successful labels for 730 and 947 through eleven digits, precisely those of 35. All-depth equality is open. |
 | C20.14 · Prescribed zeros at 35 | 🟠 Under the C20.11 local hypotheses, [every finite mask](chapter20/tree/astra-zero-memory/sharp.md#the-stronger-uniform-bound) admits at least $(247/125)^s$ assignments for $s$ signs. [Almost every mask](chapter20/tree/astra-zero-memory/deeper.md#counts) with independent zero probability $1/3$ retains over 0.99990874 bits per sign in the lower limit. Keeping that projection gives dimension $>0.99996161$. 🟣 [Review scope](chapter20/tree/astra-zero-memory/review.md). |
 | C20.15 · Finite checks at 35 | 🔵 [Order replay](chapter20/tree/astra-zero-memory/CHECKS.md) checks the two centers directly through depth 13 after 000 and all 16,384 assignments of one length-18 mask. Separately, the [graph](chapter20/tree/astra-zero-memory/bands.md) covers all $3^{16}$ words and omits 368 words across eight masks at 17. Omitted words are undecided. |
+| C20.16 · Signed family | 🟠 [All even widths](chapter20/tree/signed-entropy/notes/Signed-family.md) under the rooted pair lemma. 🔴 Full signed cubing fails at 161. 🟡 Next offsets 108 and 54 on the specified itinerary. |
+| C20.17 · Signed entropy | 🔵 [Reduced graphs](chapter20/tree/signed-entropy/signed-review.md) reach exponent 0.37150672 rounded at capacity five. Arithmetic completeness is open. |
+| C20.18 · Waiting | 🟠 [Refined strict bound](chapter20/tree/signed-entropy/README.md) above 0.99997312198 under the local hypotheses. 🟣 [Spectral crossing](chapter20/tree/signed-entropy/graph-review.md) at 1.00002953. No bound on genuine first failures yet. |
+| C20.19 · Product classes | 🔵 [Supplementary minima](chapter20/tree/signed-entropy/graph-review.md) at width six are 14 and 18 on separate qualifying samples. 🔴 The proposed 27 at zero fails on this domain. |
 
 ## Chapter 19
 

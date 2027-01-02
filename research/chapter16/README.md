@@ -1,5 +1,7 @@
 # Chapter 16 · Tensor Geometry of Witt Carries
 
+[Chapter 20 application](../chapter20/tree/signed-entropy/notes/Entropy-729.md) cuts 816 missing ternary histories at the last zero. The twelve-sign incidence matrix is a full 12 by 8 rectangle after reflection. Its rank concerns membership in a finite omission set, distinct from carry tensor rank.
+
 **[Where the rank difference lives](../knowledge/family-389/geometry/README.md)** depends on the population.
 At cut 10 and length 17 the raw and normalized ranks split as (10,6) and (9,6) in even and odd sectors.
 The odd maps agree throughout the original generated family under the descendant transfer.

@@ -1,5 +1,7 @@
 # What arithmetic lives inside 35?
 
+**[Follow the coefficient from 4 to 79](signed-entropy/README.md)** and compare two weighted waiting times inside 35. The new graph leaves 624 universal omissions at length 20. The earlier checkpoints below retain their original scope.
+
 [Chapter 20](../README.md) · [Formal scope](lean/README.md) · [Reproduction](CHECKS.md) · [Research queue](../ROADMAP.md)
 
 Write 35 as $1022_3$. What would it mean to put another 35 inside it? The answer depends on what we keep from the first copy.

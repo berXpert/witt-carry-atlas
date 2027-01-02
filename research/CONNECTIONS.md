@@ -2,6 +2,8 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Replay guide](../CHECKS.md) · [Early roadmaps](continuations.md)
 
+**[Chapter 20 · Signed returns](chapter20/tree/signed-entropy/README.md)** uses a Chapter 16 style cut between a prefix and its last sign run, then asks a Chapter 18 style decoding question inside each known class. The first measurement concerns finite incidence ranks. The second measures extra labels needed to recover a product class.
+
 [Family 389](knowledge/family-389/README.md) connects four measurement questions.
 Keeping root multiplicities separates a last weighted tie in Chapter 15.
 Splitting a map by symmetry locates the rank gap in Chapter 16.

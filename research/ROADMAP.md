@@ -13,6 +13,8 @@ from the [D13 search for new forms](chapter18/duality/ROADMAP.md#d13-results).
 
 ## Chapter 20 · Arithmetic futures
 
+[F10–F14](chapter20/ROADMAP.md) prioritize a necessary condition for genuine first failure. The [new graph](chapter20/tree/signed-entropy/README.md) gives a conditional lower bound above 0.99997312198 and a weighted crossing at 1.00002953. The earlier prescribed-mask bounds below remain separate.
+
 [F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.
 
 For 35 after 000, [prescribed zeros](chapter20/tree/astra-zero-memory/README.md) give a conditional dimension lower bound above 0.99996483606. Every sign assignment is allowed on runs through 17 separated by at least four zeros. [C20.11 and C20.14–15](CONJECTURES.md#chapter-20) separate the arithmetic hypotheses, graph estimates and finite evidence. Dimension one remains open.
