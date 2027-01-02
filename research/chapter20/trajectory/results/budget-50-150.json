@@ -1,0 +1,128 @@
+{
+  "seed": 150,
+  "pct": 50,
+  "minimum": 442048,
+  "plan": {
+    "ranks": {
+      "transformer.h.0.attn.c_q": 384,
+      "transformer.h.0.attn.c_k": 384,
+      "transformer.h.0.attn.c_v": 384,
+      "transformer.h.0.attn.c_proj": 256,
+      "transformer.h.0.mlp.c_fc": 384,
+      "transformer.h.0.mlp.c_proj": 224,
+      "transformer.h.1.attn.c_q": 368,
+      "transformer.h.1.attn.c_k": 320,
+      "transformer.h.1.attn.c_v": 288,
+      "transformer.h.1.attn.c_proj": 32,
+      "transformer.h.1.mlp.c_fc": 240,
+      "transformer.h.1.mlp.c_proj": 16,
+      "transformer.h.2.attn.c_q": 192,
+      "transformer.h.2.attn.c_k": 192,
+      "transformer.h.2.attn.c_v": 16,
+      "transformer.h.2.attn.c_proj": 16,
+      "transformer.h.2.mlp.c_fc": 48,
+      "transformer.h.2.mlp.c_proj": 16,
+      "transformer.h.3.attn.c_q": 208,
+      "transformer.h.3.attn.c_k": 160,
+      "transformer.h.3.attn.c_v": 32,
+      "transformer.h.3.attn.c_proj": 16,
+      "transformer.h.3.mlp.c_fc": 32,
+      "transformer.h.3.mlp.c_proj": 32,
+      "transformer.h.4.attn.c_q": 192,
+      "transformer.h.4.attn.c_k": 96,
+      "transformer.h.4.attn.c_v": 32,
+      "transformer.h.4.attn.c_proj": 16,
+      "transformer.h.4.mlp.c_fc": 64,
+      "transformer.h.4.mlp.c_proj": 32,
+      "transformer.h.5.attn.c_q": 256,
+      "transformer.h.5.attn.c_k": 112,
+      "transformer.h.5.attn.c_v": 32,
+      "transformer.h.5.attn.c_proj": 16,
+      "transformer.h.5.mlp.c_fc": 32,
+      "transformer.h.5.mlp.c_proj": 32
+    },
+    "per_block": {
+      "0": 2252160,
+      "1": 1269120,
+      "2": 445824,
+      "3": 445824,
+      "4": 445824,
+      "5": 445824
+    },
+    "parameters": 5304576,
+    "loss": 5.274977766808987e-08
+  },
+  "plan_s": 0.5665510830003768,
+  "initial": {
+    "params": 7270910,
+    "valid": {
+      "nats": 130710.6455078125,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 209.8674226480693,
+      "bpb": 3.388782864584189
+    },
+    "test": {
+      "nats": 133919.01782226562,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 219.86235340674077,
+      "bpb": 3.474897534045024
+    }
+  },
+  "final": {
+    "params": 7270910,
+    "valid": {
+      "nats": 112450.29211425781,
+      "tokens": 24448,
+      "bytes": 55647,
+      "ppl": 99.44156592002531,
+      "bpb": 2.9153679224352627
+    },
+    "test": {
+      "nats": 114396.29467773438,
+      "tokens": 24832,
+      "bytes": 55600,
+      "ppl": 100.16407057662194,
+      "bpb": 2.9683267451014372
+    }
+  },
+  "train": {
+    "seconds": 56.618757749994984,
+    "median_ms": 232.30810450331774,
+    "mean_ms": 235.9114906249791,
+    "controller_seconds": 0.0,
+    "trace": [
+      4.998976707458496,
+      5.121133327484131,
+      4.755166530609131,
+      4.824123859405518,
+      4.852934837341309,
+      4.460370063781738
+    ],
+    "events": [],
+    "windows": "c583816dcd4c58904759995ee399a25106682ec0ede64f790caa63e4ea1f45ac",
+    "start": 120,
+    "stop": 360
+  },
+  "axes_relative": 1.5517013025601045e-06,
+  "teacher_relative": 0.00020534172654151917,
+  "coord": {
+    "chosen": "axes",
+    "scores": {
+      "axes": []
+    },
+    "sensitivity": {
+      "axes": 0.4532528491312264
+    },
+    "changes": {
+      "axes": 4.766278177898924e-08
+    },
+    "gradients": 12,
+    "trial_steps": 0,
+    "score_batches": 0,
+    "calibration_s": 2.8707695420016535,
+    "search_s": 0.9990231660194695
+  },
+  "prefix_sha256": "11269b4451f5c921cb47525cd5a80c1dab3620d0d36ca1c875be7382d2c799cb"
+}
