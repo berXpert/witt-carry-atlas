@@ -1,0 +1,295 @@
+{
+  "seed": 35,
+  "weight_bits": 4,
+  "checkpoint": "95ea8158962c2849ed41271e9d7fe98c0a74cc1a4527d431955a0a4910e0a21b",
+  "layers": {
+    "transformer.h.0.attn.c_q": {
+      "norm": 22.809747140135446,
+      "calibrated_norm": 22.809747140135446,
+      "direct": 5.645747526878145,
+      "calibrated": 7.181022290709443,
+      "changed": 60,
+      "rank": 384
+    },
+    "transformer.h.0.attn.c_k": {
+      "norm": 22.739676903842017,
+      "calibrated_norm": 22.739676903842017,
+      "direct": 6.130830617623014,
+      "calibrated": 9.374324238150278,
+      "changed": 37,
+      "rank": 384
+    },
+    "transformer.h.0.attn.c_v": {
+      "norm": 20.586027993825653,
+      "calibrated_norm": 20.586027993825653,
+      "direct": 5.21316209102343,
+      "calibrated": 6.428404084345336,
+      "changed": 42,
+      "rank": 384
+    },
+    "transformer.h.0.attn.c_proj": {
+      "norm": 4.309669268113223,
+      "calibrated_norm": 4.309669268113223,
+      "direct": 0.9807525765563326,
+      "calibrated": 1.349548577767772,
+      "changed": 3,
+      "rank": 256
+    },
+    "transformer.h.0.mlp.c_fc": {
+      "norm": 31.70093483542315,
+      "calibrated_norm": 31.70093483542315,
+      "direct": 6.407648619043752,
+      "calibrated": 11.774615289633724,
+      "changed": 53,
+      "rank": 384
+    },
+    "transformer.h.0.mlp.c_proj": {
+      "norm": 20.08168904773647,
+      "calibrated_norm": 20.08168904773647,
+      "direct": 3.4274594681976516,
+      "calibrated": 6.136857860253761,
+      "changed": 24,
+      "rank": 128
+    },
+    "transformer.h.1.attn.c_q": {
+      "norm": 23.5082382060866,
+      "calibrated_norm": 23.5082382060866,
+      "direct": 5.697468652498395,
+      "calibrated": 8.29865746036796,
+      "changed": 7,
+      "rank": 368
+    },
+    "transformer.h.1.attn.c_k": {
+      "norm": 23.37270899355016,
+      "calibrated_norm": 23.37270899355016,
+      "direct": 6.5186165059041326,
+      "calibrated": 14.536892553270008,
+      "changed": 36,
+      "rank": 352
+    },
+    "transformer.h.1.attn.c_v": {
+      "norm": 19.759164084001487,
+      "calibrated_norm": 19.759164084001487,
+      "direct": 4.905650439348281,
+      "calibrated": 7.896037289233683,
+      "changed": 16,
+      "rank": 256
+    },
+    "transformer.h.1.attn.c_proj": {
+      "norm": 4.325501987852988,
+      "calibrated_norm": 4.325501987852988,
+      "direct": 0.9868383166573571,
+      "calibrated": 1.1203183114789292,
+      "changed": 3,
+      "rank": 32
+    },
+    "transformer.h.1.mlp.c_fc": {
+      "norm": 26.692892146895986,
+      "calibrated_norm": 26.692892146895986,
+      "direct": 5.2081453317323385,
+      "calibrated": 11.613133856437752,
+      "changed": 10,
+      "rank": 336
+    },
+    "transformer.h.1.mlp.c_proj": {
+      "norm": 8.26197625822026,
+      "calibrated_norm": 8.26197625822026,
+      "direct": 1.9750356931303605,
+      "calibrated": 2.2752647757948004,
+      "changed": 3,
+      "rank": 16
+    },
+    "transformer.h.2.attn.c_q": {
+      "norm": 19.524004446777933,
+      "calibrated_norm": 19.524004446777933,
+      "direct": 4.08981627292755,
+      "calibrated": 8.930283870041418,
+      "changed": 23,
+      "rank": 160
+    },
+    "transformer.h.2.attn.c_k": {
+      "norm": 17.99992228479275,
+      "calibrated_norm": 17.99992228479275,
+      "direct": 4.115846097435833,
+      "calibrated": 6.661483913901555,
+      "changed": 20,
+      "rank": 128
+    },
+    "transformer.h.2.attn.c_v": {
+      "norm": 10.532732805181105,
+      "calibrated_norm": 10.532732805181105,
+      "direct": 1.7091374847941716,
+      "calibrated": 2.3427357508767814,
+      "changed": 8,
+      "rank": 32
+    },
+    "transformer.h.2.attn.c_proj": {
+      "norm": 6.336308957629131,
+      "calibrated_norm": 6.336308957629131,
+      "direct": 0.9951137408644259,
+      "calibrated": 0.9587995721488694,
+      "changed": 3,
+      "rank": 16
+    },
+    "transformer.h.2.mlp.c_fc": {
+      "norm": 15.136922617024837,
+      "calibrated_norm": 15.136922617024837,
+      "direct": 2.790625648417849,
+      "calibrated": 5.716063395664663,
+      "changed": 13,
+      "rank": 80
+    },
+    "transformer.h.2.mlp.c_proj": {
+      "norm": 7.372879166193316,
+      "calibrated_norm": 7.372879166193316,
+      "direct": 1.8880002375978917,
+      "calibrated": 1.992284601998136,
+      "changed": 4,
+      "rank": 16
+    },
+    "transformer.h.3.attn.c_q": {
+      "norm": 16.48799668103803,
+      "calibrated_norm": 16.48799668103803,
+      "direct": 3.5485753637230277,
+      "calibrated": 9.316706490555749,
+      "changed": 39,
+      "rank": 96
+    },
+    "transformer.h.3.attn.c_k": {
+      "norm": 18.298633761118385,
+      "calibrated_norm": 18.298633761118385,
+      "direct": 4.362162276258418,
+      "calibrated": 7.010500731424695,
+      "changed": 18,
+      "rank": 128
+    },
+    "transformer.h.3.attn.c_v": {
+      "norm": 7.548618398056543,
+      "calibrated_norm": 7.548618398056543,
+      "direct": 1.3993227539537776,
+      "calibrated": 1.6854351026262686,
+      "changed": 5,
+      "rank": 16
+    },
+    "transformer.h.3.attn.c_proj": {
+      "norm": 6.460016524265869,
+      "calibrated_norm": 6.460016524265869,
+      "direct": 0.9439511723158736,
+      "calibrated": 0.9439511723158736,
+      "changed": 0,
+      "rank": 16
+    },
+    "transformer.h.3.mlp.c_fc": {
+      "norm": 16.028640731300175,
+      "calibrated_norm": 16.028640731300175,
+      "direct": 3.2760269929190033,
+      "calibrated": 6.500199623452078,
+      "changed": 12,
+      "rank": 112
+    },
+    "transformer.h.3.mlp.c_proj": {
+      "norm": 8.800219289177285,
+      "calibrated_norm": 8.800219289177285,
+      "direct": 1.9777171599765586,
+      "calibrated": 2.0359389851559015,
+      "changed": 9,
+      "rank": 16
+    },
+    "transformer.h.4.attn.c_q": {
+      "norm": 21.239832304324043,
+      "calibrated_norm": 21.239832304324043,
+      "direct": 4.423202187186856,
+      "calibrated": 9.190668019510206,
+      "changed": 28,
+      "rank": 176
+    },
+    "transformer.h.4.attn.c_k": {
+      "norm": 17.03542642741884,
+      "calibrated_norm": 17.03542642741884,
+      "direct": 3.9580251470132186,
+      "calibrated": 6.5779382333860825,
+      "changed": 15,
+      "rank": 96
+    },
+    "transformer.h.4.attn.c_v": {
+      "norm": 15.539598484138114,
+      "calibrated_norm": 15.539598484138114,
+      "direct": 2.583187084409877,
+      "calibrated": 3.3414256360953707,
+      "changed": 7,
+      "rank": 48
+    },
+    "transformer.h.4.attn.c_proj": {
+      "norm": 7.7365512835895345,
+      "calibrated_norm": 7.7365512835895345,
+      "direct": 1.2461173399065095,
+      "calibrated": 1.557088138479363,
+      "changed": 5,
+      "rank": 16
+    },
+    "transformer.h.4.mlp.c_fc": {
+      "norm": 14.915494078493621,
+      "calibrated_norm": 14.915494078493621,
+      "direct": 2.745001530547828,
+      "calibrated": 5.253679737092015,
+      "changed": 14,
+      "rank": 80
+    },
+    "transformer.h.4.mlp.c_proj": {
+      "norm": 9.36224534983121,
+      "calibrated_norm": 9.36224534983121,
+      "direct": 2.14646503190417,
+      "calibrated": 2.1529422592085683,
+      "changed": 11,
+      "rank": 16
+    },
+    "transformer.h.5.attn.c_q": {
+      "norm": 13.073756832261033,
+      "calibrated_norm": 13.073756832261033,
+      "direct": 2.606357184831166,
+      "calibrated": 4.030355537177076,
+      "changed": 7,
+      "rank": 48
+    },
+    "transformer.h.5.attn.c_k": {
+      "norm": 9.210359635977033,
+      "calibrated_norm": 9.210359635977033,
+      "direct": 1.786592422514683,
+      "calibrated": 1.786592422514683,
+      "changed": 0,
+      "rank": 16
+    },
+    "transformer.h.5.attn.c_v": {
+      "norm": 7.514532514818854,
+      "calibrated_norm": 7.514532514818854,
+      "direct": 1.401398410565972,
+      "calibrated": 1.5722288002607478,
+      "changed": 4,
+      "rank": 16
+    },
+    "transformer.h.5.attn.c_proj": {
+      "norm": 5.5857741702692465,
+      "calibrated_norm": 5.5857741702692465,
+      "direct": 1.0632927598223816,
+      "calibrated": 1.068034875988769,
+      "changed": 5,
+      "rank": 16
+    },
+    "transformer.h.5.mlp.c_fc": {
+      "norm": 18.99310408902721,
+      "calibrated_norm": 18.99310408902721,
+      "direct": 3.543993013107198,
+      "calibrated": 7.1052695704792255,
+      "changed": 14,
+      "rank": 176
+    },
+    "transformer.h.5.mlp.c_proj": {
+      "norm": 10.750130057610255,
+      "calibrated_norm": 10.750130057610255,
+      "direct": 2.465235738132544,
+      "calibrated": 2.903909451573886,
+      "changed": 2,
+      "rank": 16
+    }
+  }
+}

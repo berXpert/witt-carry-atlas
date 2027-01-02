@@ -1,0 +1,647 @@
+{
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "rows": [
+    {
+      "seed": 35,
+      "width": 128,
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "span": 2,
+      "fit_s": 0.6815228750056121,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "df28b60efd6dedfa5cce553534e491d91eb73703a7bec979de25674065be59e4",
+      "calibrated": "df28b60efd6dedfa5cce553534e491d91eb73703a7bec979de25674065be59e4"
+    },
+    {
+      "seed": 35,
+      "width": 4,
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "span": 2,
+      "fit_s": 0.7853333749808371,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "80442f9cf09469def6cc3cfcf5e1fe201dec5ccbfa8cdc2384bcb81fa8c0ea11",
+      "calibrated": "80442f9cf09469def6cc3cfcf5e1fe201dec5ccbfa8cdc2384bcb81fa8c0ea11"
+    },
+    {
+      "seed": 58,
+      "width": 128,
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "span": 2,
+      "fit_s": 0.49679566599661484,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "3c5dfbe58a5e9d00251027759187d67d57b5658fa8befb17bd07c13446433502",
+      "calibrated": "3c5dfbe58a5e9d00251027759187d67d57b5658fa8befb17bd07c13446433502"
+    },
+    {
+      "seed": 58,
+      "width": 4,
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "span": 2,
+      "fit_s": 0.4717860000091605,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "0e033ca2b37df0d0decaeba05384ddafbd5c27168c982f1bdae69d6d41f438e1",
+      "calibrated": "0e033ca2b37df0d0decaeba05384ddafbd5c27168c982f1bdae69d6d41f438e1"
+    },
+    {
+      "seed": 81,
+      "width": 128,
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "span": 2,
+      "fit_s": 0.5648072919866536,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "2182ac10ce35776a0d9ba1cfb6ab1f9c0271334b76b76c2fee13d55d686f0730",
+      "calibrated": "2182ac10ce35776a0d9ba1cfb6ab1f9c0271334b76b76c2fee13d55d686f0730"
+    },
+    {
+      "seed": 81,
+      "width": 4,
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "span": 2,
+      "fit_s": 0.5422377080249134,
+      "trace": [
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        },
+        {
+          "parameters": true,
+          "gradients": true,
+          "exp_avg": true,
+          "exp_avg_sq": true,
+          "step": true,
+          "logits": true
+        }
+      ],
+      "full": "e9acd29c4451319177d7d3cb8a3367c742ecb0e9a29e1de327d13efe4ecba4dd",
+      "calibrated": "e9acd29c4451319177d7d3cb8a3367c742ecb0e9a29e1de327d13efe4ecba4dd"
+    }
+  ]
+}
