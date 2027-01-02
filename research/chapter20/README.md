@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Learning a matrix from its actions
+
+[The wittprobe library](probe-tree/README.md) asks which products distinguish hidden coordinate groups. On three shuffled, symmetric examples of width 1,048,576 with rank-one sibling interactions, 197–199 forward products recovered the groups and fitted a 94 MiB representation. [Measurements and limits](probe-tree/FINDINGS.md) also cover variable ranks, nonsymmetric maps and compact Transformer training. This is an applied experiment inspired by the partner tests.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |
