@@ -1,5 +1,7 @@
 # Connections between programs
 
+**[Three appearances of the same polynomial](chapter20/tree/forced-futures/README.md)** connect centered words to the signed discrepancy inside 35 via Frobenius. On the 81-address quotient, replacing Frobenius by doubling gives [ranks 24, 18, 15, 13, 11](chapter20/tree/forced-futures/address.md). The last calculation is an operator comparison, with no identification of the underlying spaces.
+
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Replay guide](../CHECKS.md) · [Early roadmaps](continuations.md)
 
 **[Chapters 20 and 21](chapter21/README.md)** use the same test for discarded information. A new partner can separate factors with equal scaling futures. Two gradients can separate optimizer states with equal weights. A joint count can also prove that less information suffices for a [specific matrix product](chapter21/THEOREMS.md).

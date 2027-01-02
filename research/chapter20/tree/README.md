@@ -1,5 +1,7 @@
 # What arithmetic lives inside 35?
 
+**[Forced choices and signed profiles](forced-futures/README.md)** traces the later repairs of the 624 omissions. [Latest evidence](forced-futures/CHECKS.md) separates direct two-place calculations from returns inferred by local lemmas.
+
 **[Follow the coefficient from 4 to 79](signed-entropy/README.md)** and compare two weighted waiting times inside 35. The new graph leaves 624 universal omissions at length 20. The earlier checkpoints below retain their original scope.
 
 [Chapter 20](../README.md) · [Formal scope](lean/README.md) · [Reproduction](CHECKS.md) · [Research queue](../ROADMAP.md)

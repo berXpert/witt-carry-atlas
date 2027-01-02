@@ -1,5 +1,7 @@
 # A 3-adic parameter for the rescaled excess
 
+**[A second appearance in 35](../chapter20/tree/forced-futures/signed-profile.md)** uses the same evolution after removing two Frobenius shifts every four generations. In the new comparison the initial germ is obtained by a limit, with a quantitative error bound.
+
 [Two growth rates](two-rates.md) · [Earlier common-series problem](../../ratios/common-series/adic.md)
 
 **Research deduction from the signed comparison.** The series here come from the centered words $1^{2k}2$. The earlier common-series study concerns different families. No identification of the two sets of functions is assumed.

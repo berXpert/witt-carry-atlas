@@ -1,5 +1,7 @@
 # Chapter 21 · What can a computation forget?
 
+**[Which coordinates survive a second operation?](../chapter20/tree/forced-futures/address.md)** Chapter 20 computes a modular product by residue classes and checks a 24-dimensional quotient by finite-field elimination. Its operation counts apply to the structured kernel. Training experiments have separate baselines.
+
 [Chapter 20](../chapter20/README.md) · [Proofs and examples](THEOREMS.md) · [Library guide](LIBRARY.md) · [Checks and reviews](CHECKS.md) · [Roadmap](ROADMAP.md)
 
 **35 and 58 look alike until we change the question.** At four ternary digits the two numbers have the same scaling future through ten further digits. In the ordinary product experiment, the partner 17 and the appended digit 1 separate them. Switch now to multiplication *modulo 81*. Each passes with 40 partners, but they share only 20. In the same table 35 and 8 share 24. If I store just the number of successes, I cannot recover how often two factors succeed together.

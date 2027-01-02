@@ -1,5 +1,7 @@
 # Chapter 20 · Arithmetic futures and product memory
 
+**[When does a failure cost a choice?](tree/forced-futures/README.md)** follows 87 back to the family of 35, separates two signed profiles at degree 36 and tests which disturbances can force a sign long before they become visible. The new [cut theorem](tree/forced-futures/charges.md) gives sufficient conditions for dimension one. The required arithmetic estimates remain open. The conditional strict dimension bound now exceeds **0.99997312232**. [The two-mask law](tree/forced-futures/delay.md) holds for five finite certificates. Its extension to the arithmetic tree is open.
+
 **[From 35 to implicit computation](../chapter21/README.md)** follows a second question about partners. Multiplying modulo 81 and testing digit 1, both 35 and 58 pass with 40 partners. Only 20 partners pass with both. The [transform experiment](transforms/README.md) computes every overlap from 85 scores. Chapter 21 collects the [17 applications and libraries](../chapter21/LIBRARY.md), [proofs](../chapter21/THEOREMS.md) and [checks](../chapter21/CHECKS.md).
 
 **[Signed families and waiting times](tree/signed-entropy/README.md)** give a later conditional strict lower bound above 0.99997312198. The signed construction starts with 4 and 79. The width-six decoder needs 14 or 18 extra labels depending on the place. [Evidence and limitations](tree/signed-entropy/CHECKS.md).
