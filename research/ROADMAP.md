@@ -4,6 +4,10 @@
 
 [Early research roadmaps](continuations.md) · [Chapter 14 continuation](chapter14/ROADMAP.md)
 
+## Chapter 21 · Implicit computation and learning
+
+[Start with reachable optimizer states](chapter21/ROADMAP.md). Determine whether the positive-probe collision survives a fixed training history length. Then test an equality-checked execution planner on fresh seeds and a separate layerwise precision schedule. [Results](chapter21/README.md) · [Reproduction](chapter21/CHECKS.md).
+
 ## Family 389 · Chapters 15, 16 and 18
 
 [Four reviewed transfers](knowledge/family-389/README.md) from base `e1120519`.

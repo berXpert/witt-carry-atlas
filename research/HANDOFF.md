@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
+## Chapter 21 · Implicit computation and learning
+
+Integration base `e6e44c0222a31061bcd17cb407a658ffafe8fb46`. [Project heads](chapter21/LIBRARY.md) and [reviews](chapter21/CHECKS.md) trace the 17 studies. Start at [C21.7 and C21.8](chapter21/ROADMAP.md). The proposed Lean work starts with the paired observation lemma. Keep empirical equality, real arithmetic and formal certification separate.
+
 ## Chapter 20 · Signed entropy
 
 Integration base `7c91cbed57000bd261484ec819092edbd95a63ec`. [Reviews and replay](chapter20/tree/signed-entropy/CHECKS.md) distinguish the graph calculations, local arithmetic and formal scope. Resume at [F10–F14](chapter20/ROADMAP.md), prioritizing first failures. Dimension one remains open.

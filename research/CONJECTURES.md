@@ -14,6 +14,19 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | ✅ Formal theorem | Kernel-verified statement with a link to its source |
 | 🔴 Refuted | A counterexample with the failed hypothesis or conclusion identified |
 
+## Chapter 21
+
+| Claim | Evidence and scope |
+|---|---|
+| C21.1 · Implicit product | 🟢 [Joint counts suffice](chapter21/THEOREMS.md). 🔴 Two equal marginal histograms can give the identity or the swap. |
+| C21.2 · Execution coordinates | 🟢 [Canonical gradient pullback](chapter21/THEOREMS.md) before clipping preserves deterministic real trajectories. 🔴 Direct coordinate updates can disagree in one step. |
+| C21.3 · Paired gradients | 🟢 [Two opposite probes](chapter21/THEOREMS.md) recover both real AdamW moments at fixed weights and clock. 🟣 [Reviewed](chapter21/CHECKS.md) by Astra Lean and Astra Researcher. |
+| C21.4 · Compact continuation | 🔵 [CPU evidence](chapter21/README.md) for 2,880 matching losses and nine compact final digests per implementation. 🟣 [Report replay](chapter21/CHECKS.md). |
+| C21.5 · Endpoint implies state equality | 🔴 [Unrestricted fusion](chapter20/optim-dynamics/FINDINGS.md) changed moment histories even on runs matching final parameters. |
+| C21.6 · Positive probes | 🟢 [Three are sufficient and sharp](chapter21/THEOREMS.md) for fixed positive probes on unrestricted scalar moments. 🟣 [Research review](chapter21/CHECKS.md). |
+| C21.7 · Reachable collision | 🟡 [Four-step conjecture](chapter21/ROADMAP.md) imposes a common start and equal attained weight. |
+| C21.8 · Partition transfer | 🟡 [Held-out prediction](chapter21/ROADMAP.md) for three new seeds on the recorded CPU build. |
+
 ## Chapter 20
 
 | Claim | Evidence and scope |

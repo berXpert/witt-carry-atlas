@@ -2,6 +2,8 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Open questions](OPEN-QUESTIONS.md) · [Replay guide](../CHECKS.md) · [Early roadmaps](continuations.md)
 
+**[Chapters 20 and 21](chapter21/README.md)** use the same test for discarded information. A new partner can separate factors with equal scaling futures. Two gradients can separate optimizer states with equal weights. A joint count can also prove that less information suffices for a [specific matrix product](chapter21/THEOREMS.md).
+
 **[Chapter 20 · Signed returns](chapter20/tree/signed-entropy/README.md)** uses a Chapter 16 style cut between a prefix and its last sign run, then asks a Chapter 18 style decoding question inside each known class. The first measurement concerns finite incidence ranks. The second measures extra labels needed to recover a product class.
 
 [Family 389](knowledge/family-389/README.md) connects four measurement questions.

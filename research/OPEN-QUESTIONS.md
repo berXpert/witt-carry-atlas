@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Earlier Atlas questions](../OPEN-QUESTIONS.md)
 
+## Chapter 21
+
+Can two positive gradients fail to distinguish states **reachable from the same initialization**? [C21.7](chapter21/ROADMAP.md) fixes a four-step test. [C21.6](chapter21/THEOREMS.md) settles unrestricted states. Separate computational questions concern exact moment sharing, implementation transfer and when to switch precision.
+
 ## Chapter 20
 
 [F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.

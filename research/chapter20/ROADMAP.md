@@ -1,5 +1,7 @@
 # Chapter 20 roadmap · What can arithmetic memory predict?
 
+The [Chapter 21 application roadmap](../chapter21/ROADMAP.md) takes the partner question into implicit products and optimizer memory. The arithmetic program continues below.
+
 ## Next investigations · F10–F14
 
 Start with the [signed family](tree/signed-entropy/README.md), [replay](tree/signed-entropy/CHECKS.md) and [Lean handoff](tree/signed-entropy/lean-handoff.md). Preserve the F5–F9 questions and their original checkpoints below.

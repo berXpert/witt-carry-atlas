@@ -1,5 +1,7 @@
 # Chapter 20 · Arithmetic futures and product memory
 
+**[From 35 to implicit computation](../chapter21/README.md)** follows a second question about partners. Multiplying modulo 81 and testing digit 1, both 35 and 58 pass with 40 partners. Only 20 partners pass with both. The [transform experiment](transforms/README.md) computes every overlap from 85 scores. Chapter 21 collects the [17 applications and libraries](../chapter21/LIBRARY.md), [proofs](../chapter21/THEOREMS.md) and [checks](../chapter21/CHECKS.md).
+
 **[Signed families and waiting times](tree/signed-entropy/README.md)** give a later conditional strict lower bound above 0.99997312198. The signed construction starts with 4 and 79. The width-six decoder needs 14 or 18 extra labels depending on the place. [Evidence and limitations](tree/signed-entropy/CHECKS.md).
 
 **[What arithmetic lives inside 35?](tree/README.md)** Follow the three meanings of nesting from the [agreement experiment](tree/Agreement.md) to the [slope ring](tree/35-inside-35.md). Try the [interactive lab](tree/35-inside-35.html). [Prescribing zeros at 35](tree/astra-zero-memory/README.md) gives a conditional lower bound $\dim_H S_{35}>0.99996483606$. Dimension one remains open. [Checks](tree/CHECKS.md) distinguish the Lean statements, arithmetic arguments and finite censuses.
