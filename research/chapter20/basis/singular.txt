@@ -1,0 +1,20 @@
+81 rank 80 loss beyond zero {} coefficients 161 block work 429 fit 858 check 512 action error 3.47e-16
+  NumPy svd (values only)                        0.25659
+  SciPy svdvals                                  0.26446
+  block singular values after fit                0.07153
+  dense discover + block singular values         0.53614
+  integer rank from known table only             0.01750
+243 rank 237 loss beyond zero {1: 1, 2: 4} coefficients 485 block work 1317 fit 1348 check 512 action error 2.81e-16
+  NumPy svd (values only)                        3.65733
+  SciPy svdvals                                  3.61800
+  block singular values after fit                0.17491
+  dense discover + block singular values         0.93294
+  integer rank from known table only             0.05995
+729 rank 728 loss beyond zero {} coefficients 1457 block work 3987 fit 2348 check 512 action error 5.49e-16
+  NumPy svd (values only)                       53.22754
+  SciPy svdvals                                 53.40546
+  block singular values after fit                0.48331
+  dense discover + block singular values         2.53717
+  integer rank from known table only             0.14138
+2187 rank 2179 loss beyond zero {1: 1, 2: 6} coefficients 4373 block work 12003 fit 5285 check 512 action error 9.3e-16
+6561 rank 6560 loss beyond zero {} coefficients 13121 block work 36057 fit 14032 check 512 action error 1.11e-15
