@@ -1,0 +1,21 @@
+median microseconds, Apple LLVM 21.0.0 (clang-2100.5.3.3)
+N=81 ones_f=40 dots=85 slots=5041 total=123984 nonzero=3132 -> 1674 summands=123984 -> 22376
+  distinct scores 20   mode 21   frequency 936
+  compact plan 1.16   scores 5.89   both 6.96   histogram from scores 0.07
+  dense lookup plan 11.47   expand 1.93   scores+expand 7.79   full setup+output 20.09
+  pack 13.41   packed square 2.38   pack+square 15.62   with mod 3 16.14
+  Pascal setup 11.81   triangle 12.45   triangle+decode 20.16   full setup+output 31.29
+median microseconds, Apple LLVM 21.0.0 (clang-2100.5.3.3)
+N=243 ones_f=142 dots=248 slots=44650 total=4510728 nonzero=32724 -> 14252 summands=4510728 -> 511840
+  distinct scores 51   mode 79   frequency 4860
+  compact plan 2.21   scores 57.59   both 59.86   histogram from scores 0.15
+  dense lookup plan 98.78   expand 17.96   scores+expand 75.50   full setup+output 172.72
+  pack 120.92   packed square 39.89   pack+square 159.81   with mod 3 162.88
+  Pascal setup 147.71   triangle 136.45   triangle+decode 256.41   full setup+output 385.34
+median microseconds, Apple LLVM 21.0.0 (clang-2100.5.3.3)
+N=729 ones_f=483 dots=735 slots=399673 total=160355214 nonzero=339714 -> 130811 summands=160355214 -> 14457219
+  distinct scores 136   mode 318   frequency 22356
+  compact plan 9.54   scores 533.38   both 540.17   histogram from scores 0.33
+  dense lookup plan 883.14   expand 157.71   scores+expand 690.70   full setup+output 1546.04
+  pack 1104.42   packed square 892.86   pack+square 1994.35   with mod 3 2030.00
+  Pascal setup 1426.96   triangle 2480.54   triangle+decode 3705.08   full setup+output 5020.08
