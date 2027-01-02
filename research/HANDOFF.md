@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Claim register](CONJECTURES.md) · [Independent starting point](https://github.com/berXpert/witt-carry-atlas/tree/8b11f5d8747530ca651ba4d1187fd418f4333610)
 
+## Chapter 20 · Signed entropy
+
+Integration base `7c91cbed57000bd261484ec819092edbd95a63ec`. [Reviews and replay](chapter20/tree/signed-entropy/CHECKS.md) distinguish the graph calculations, local arithmetic and formal scope. Resume at [F10–F14](chapter20/ROADMAP.md), prioritizing first failures. Dimension one remains open.
+
 ## Family 389 · Review complete
 
 [Replay and provenance](knowledge/family-389/README.md#atlas-integration-review).

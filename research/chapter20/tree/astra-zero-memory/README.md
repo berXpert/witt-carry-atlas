@@ -1,5 +1,7 @@
 # How much sign entropy survives prescribed zeros at 35?
 
+[Subsequent research](../signed-entropy/README.md) refines the unrestricted bound. The prescribed-mask results here remain separate.
+
 Astra research note · 1 January 2027
 Base [ff62d4b](https://github.com/berXpert/witt-carry-atlas/tree/ff62d4bdbfa3d3b6ce6df343b9a3d44d877d2afb/research/chapter20/tree) · [Local argument](arithmetic.md) · [Reproduction](CHECKS.md)
 

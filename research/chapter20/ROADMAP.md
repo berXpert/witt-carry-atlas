@@ -1,6 +1,16 @@
 # Chapter 20 roadmap · What can arithmetic memory predict?
 
-## Next investigations · F5–F9
+## Next investigations · F10–F14
+
+Start with the [signed family](tree/signed-entropy/README.md), [replay](tree/signed-entropy/CHECKS.md) and [Lean handoff](tree/signed-entropy/lean-handoff.md). Preserve the F5–F9 questions and their original checkpoints below.
+
+1. **F10 · Second coefficients.** Freeze offsets 108 and 54 for generations 8 and 9 on the specified itinerary. Compare the two seed branches and test the two-step factor of three against a different return block.
+2. **F11 · Signed entropy.** Prove or refute preservation of the endpoint test by repeated polynomial gcd reduction. Compare capacities above five and bound the choices missed by each truncation.
+3. **F12 · The 624.** Start with the 200 two-sign and 184 four-sign omissions. Predict the two row types from the earlier coefficients, then replay both arithmetic places. Keep a counterexample if the prediction fails.
+4. **F13 · Multiplication.** Explain the width-six minima of 14 and 18, control for saturation, and study the two conflict graphs before extending to 2,187. Keep the separate-place and common encoders distinct.
+5. **F14 · First failures (priority).** Derive necessary conditions for a genuine first arithmetic failure, including interruptions. Seek a covering graph with growth at most 2.99991141575284 using the [strict rounding margin](tree/signed-entropy/graph-review.md). In parallel seek weighted crossings tending to one with uniformly bounded returns. A certificate rejection alone cannot supply the failure count.
+
+## Earlier investigations · F5–F9
 
 Resume from [the tree inside 35](tree/README.md) and [checks](tree/CHECKS.md), integrated from base `2131bbe633af15925602d6932e2a8b29bc2cec40`. Keep F1–F4 as the original questions. Record failed tests as well as improvements.
 

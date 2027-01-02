@@ -1,5 +1,7 @@
 # Chapter 20 · Arithmetic futures and product memory
 
+**[Signed families and waiting times](tree/signed-entropy/README.md)** give a later conditional strict lower bound above 0.99997312198. The signed construction starts with 4 and 79. The width-six decoder needs 14 or 18 extra labels depending on the place. [Evidence and limitations](tree/signed-entropy/CHECKS.md).
+
 **[What arithmetic lives inside 35?](tree/README.md)** Follow the three meanings of nesting from the [agreement experiment](tree/Agreement.md) to the [slope ring](tree/35-inside-35.md). Try the [interactive lab](tree/35-inside-35.html). [Prescribing zeros at 35](tree/astra-zero-memory/README.md) gives a conditional lower bound $\dim_H S_{35}>0.99996483606$. Dimension one remains open. [Checks](tree/CHECKS.md) distinguish the Lean statements, arithmetic arguments and finite censuses.
 
 [Roadmap](ROADMAP.md) · [Experiments and proofs](notes/Witt-product-memory.md) · [Independent replay](audit.md) · [Gold review](review.md) · [Lean](lean/README.md) · [Checks](CHECKS.md)

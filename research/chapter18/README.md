@@ -1,5 +1,7 @@
 # Chapter 18 · Witt arcs and normalized contact
 
+[Chapter 20 application](../chapter20/tree/signed-entropy/README.md) compares leading discrepancies under signed cubing and measures supplementary labels within known classes. The degree-161 departure limits the Frobenius comparison to leading terms. The product tables use a different domain from the contact decoder.
+
 **[Frobenius on jets](../knowledge/family-389/lean/README.md)** reduces residual kernels to constants.
 The [D13 certificate](../knowledge/family-389/geometry/D13-result.md) rules out compressing the seven even readings to six by affine recombination with the square bit fixed.
 Whether six new even forms suffice remains open.
