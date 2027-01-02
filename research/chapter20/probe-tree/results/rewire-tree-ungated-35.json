@@ -1,0 +1,118 @@
+{
+  "seed": 35,
+  "name": "ungated",
+  "family": "tree",
+  "layout": {
+    "0.qkv": {},
+    "0.out": {},
+    "1.expand": {},
+    "1.reduce": {},
+    "2.qkv": {
+      "2": 12,
+      "4": 6
+    },
+    "2.out": {
+      "2": 12,
+      "4": 6
+    },
+    "3.qkv": {},
+    "3.out": {},
+    "4.expand": {
+      "2": 18
+    },
+    "4.reduce": {
+      "2": 18
+    }
+  },
+  "groups": [
+    8,
+    4,
+    4,
+    8,
+    2
+  ],
+  "params": 87425,
+  "index_bytes": 9216,
+  "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "windows": "b557109a39c259db1f447f6352df2eaa6f4b57f719f5bbb6593dbc3dcab71cb1",
+  "steps": 1200,
+  "batch": 16,
+  "targets": 614400,
+  "events": [
+    {"step": 10, "swaps": [{"name": "layers.3.qkv", "axis": "out", "left": 82, "right": 95, "gain": 0.033812664449214935}, {"name": "layers.3.out", "axis": "in", "left": 82, "right": 95, "gain": 0.032733991742134094}, {"name": "layers.4.expand", "axis": "out", "left": 32, "right": 174, "gain": 0.031220493838191032}], "forwards": 0},
+    {"step": 20, "swaps": [{"name": "layers.3.out", "axis": "out", "left": 0, "right": 38, "gain": 0.017839418724179268}, {"name": "layers.2.out", "axis": "out", "left": 16, "right": 86, "gain": 0.013725118711590767}, {"name": "layers.3.qkv", "axis": "out", "left": 82, "right": 95, "gain": 0.012729995884001255}], "forwards": 0},
+    {"step": 30, "swaps": [{"name": "layers.2.out", "axis": "out", "left": 2, "right": 69, "gain": 0.03275406360626221}, {"name": "layers.4.reduce", "axis": "out", "left": 2, "right": 77, "gain": 0.031067457050085068}, {"name": "layers.4.expand", "axis": "in", "left": 38, "right": 67, "gain": 0.027461905032396317}], "forwards": 0},
+    {"step": 40, "swaps": [{"name": "layers.3.out", "axis": "out", "left": 41, "right": 64, "gain": 0.05442436784505844}, {"name": "layers.3.qkv", "axis": "out", "left": 53, "right": 64, "gain": 0.04537036269903183}, {"name": "layers.4.reduce", "axis": "out", "left": 7, "right": 81, "gain": 0.044705260545015335}], "forwards": 0},
+    {"step": 50, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 8, "right": 72, "gain": 0.047125738114118576}, {"name": "layers.4.reduce", "axis": "out", "left": 40, "right": 53, "gain": 0.03689097613096237}, {"name": "layers.3.out", "axis": "out", "left": 28, "right": 40, "gain": 0.034996408969163895}], "forwards": 0},
+    {"step": 60, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 39, "right": 50, "gain": 0.03448276221752167}, {"name": "layers.4.reduce", "axis": "out", "left": 23, "right": 90, "gain": 0.027964560315012932}, {"name": "layers.2.out", "axis": "out", "left": 23, "right": 73, "gain": 0.021525239571928978}], "forwards": 0},
+    {"step": 70, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 39, "right": 50, "gain": 0.04501795023679733}, {"name": "layers.4.reduce", "axis": "out", "left": 16, "right": 70, "gain": 0.03514287620782852}, {"name": "layers.2.qkv", "axis": "in", "left": 10, "right": 35, "gain": 0.027309438213706017}], "forwards": 0},
+    {"step": 80, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 21, "right": 85, "gain": 0.04791460931301117}, {"name": "layers.4.expand", "axis": "in", "left": 35, "right": 61, "gain": 0.02663200907409191}, {"name": "layers.2.out", "axis": "out", "left": 54, "right": 85, "gain": 0.02223900705575943}], "forwards": 0},
+    {"step": 90, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 20, "right": 83, "gain": 0.05968867987394333}, {"name": "layers.4.expand", "axis": "in", "left": 43, "right": 78, "gain": 0.0340186282992363}, {"name": "layers.2.out", "axis": "out", "left": 41, "right": 91, "gain": 0.03342406079173088}], "forwards": 0},
+    {"step": 100, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 11, "right": 90, "gain": 0.042259909212589264}, {"name": "layers.4.reduce", "axis": "out", "left": 18, "right": 61, "gain": 0.04006936401128769}, {"name": "layers.2.out", "axis": "out", "left": 17, "right": 37, "gain": 0.0385294109582901}], "forwards": 0},
+    {"step": 110, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 28, "right": 82, "gain": 0.03609051555395126}, {"name": "layers.4.reduce", "axis": "out", "left": 30, "right": 52, "gain": 0.030760549008846283}, {"name": "layers.2.out", "axis": "out", "left": 41, "right": 76, "gain": 0.02801823616027832}], "forwards": 0},
+    {"step": 120, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 17, "right": 84, "gain": 0.05894491821527481}, {"name": "layers.4.expand", "axis": "in", "left": 38, "right": 73, "gain": 0.03893812745809555}, {"name": "layers.2.qkv", "axis": "in", "left": 34, "right": 76, "gain": 0.026320014148950577}], "forwards": 0},
+    {"step": 130, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 45, "right": 66, "gain": 0.045549895614385605}, {"name": "layers.2.qkv", "axis": "in", "left": 21, "right": 49, "gain": 0.0369153693318367}, {"name": "layers.4.expand", "axis": "in", "left": 38, "right": 73, "gain": 0.033701054751873016}], "forwards": 0},
+    {"step": 140, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 33, "right": 70, "gain": 0.029935665428638458}, {"name": "layers.4.expand", "axis": "in", "left": 40, "right": 57, "gain": 0.027591459453105927}, {"name": "layers.2.qkv", "axis": "in", "left": 47, "right": 50, "gain": 0.024253517389297485}], "forwards": 0},
+    {"step": 150, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 12, "right": 69, "gain": 0.04624200612306595}, {"name": "layers.4.expand", "axis": "in", "left": 7, "right": 95, "gain": 0.03539259359240532}, {"name": "layers.2.qkv", "axis": "in", "left": 0, "right": 32, "gain": 0.02395543083548546}], "forwards": 0},
+    {"step": 160, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 17, "right": 77, "gain": 0.04025203734636307}, {"name": "layers.4.reduce", "axis": "out", "left": 12, "right": 49, "gain": 0.037598952651023865}, {"name": "layers.2.qkv", "axis": "in", "left": 17, "right": 80, "gain": 0.034788042306900024}], "forwards": 0},
+    {"step": 170, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 41, "right": 48, "gain": 0.07916590571403503}, {"name": "layers.4.expand", "axis": "in", "left": 47, "right": 73, "gain": 0.03835936263203621}, {"name": "layers.2.qkv", "axis": "in", "left": 53, "right": 92, "gain": 0.037088681012392044}], "forwards": 0},
+    {"step": 180, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 44, "right": 58, "gain": 0.06457208842039108}, {"name": "layers.4.expand", "axis": "in", "left": 45, "right": 61, "gain": 0.04518374800682068}, {"name": "layers.2.qkv", "axis": "in", "left": 17, "right": 80, "gain": 0.036949723958969116}], "forwards": 0},
+    {"step": 190, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 6, "right": 79, "gain": 0.049627527594566345}, {"name": "layers.4.reduce", "axis": "out", "left": 34, "right": 86, "gain": 0.04625575244426727}, {"name": "layers.4.expand", "axis": "in", "left": 34, "right": 70, "gain": 0.03287079185247421}], "forwards": 0},
+    {"step": 200, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 13, "right": 74, "gain": 0.050318922847509384}, {"name": "layers.4.expand", "axis": "in", "left": 11, "right": 75, "gain": 0.0385032594203949}, {"name": "layers.2.qkv", "axis": "in", "left": 6, "right": 42, "gain": 0.03352643549442291}], "forwards": 0},
+    {"step": 210, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 18, "right": 81, "gain": 0.04015008360147476}, {"name": "layers.4.reduce", "axis": "out", "left": 11, "right": 51, "gain": 0.036865971982479095}, {"name": "layers.2.qkv", "axis": "in", "left": 57, "right": 81, "gain": 0.03341147303581238}], "forwards": 0},
+    {"step": 225, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 24, "right": 91, "gain": 0.047534823417663574}, {"name": "layers.4.reduce", "axis": "out", "left": 3, "right": 91, "gain": 0.034124523401260376}, {"name": "layers.2.qkv", "axis": "in", "left": 2, "right": 24, "gain": 0.028415966778993607}], "forwards": 0},
+    {"step": 250, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 15, "right": 81, "gain": 0.0336335264146328}, {"name": "layers.4.reduce", "axis": "out", "left": 6, "right": 73, "gain": 0.03345417231321335}, {"name": "layers.2.qkv", "axis": "in", "left": 2, "right": 32, "gain": 0.03048304095864296}], "forwards": 0},
+    {"step": 275, "swaps": [{"name": "layers.2.out", "axis": "out", "left": 14, "right": 31, "gain": 0.050884515047073364}, {"name": "layers.4.reduce", "axis": "out", "left": 39, "right": 62, "gain": 0.0420573428273201}, {"name": "layers.2.qkv", "axis": "in", "left": 8, "right": 30, "gain": 0.039026372134685516}], "forwards": 0},
+    {"step": 300, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 19, "right": 77, "gain": 0.03921758383512497}, {"name": "layers.4.reduce", "axis": "out", "left": 6, "right": 92, "gain": 0.035340212285518646}, {"name": "layers.4.expand", "axis": "in", "left": 29, "right": 95, "gain": 0.026264749467372894}], "forwards": 0},
+    {"step": 325, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 41, "right": 94, "gain": 0.06416051089763641}, {"name": "layers.4.reduce", "axis": "out", "left": 14, "right": 68, "gain": 0.06300145387649536}, {"name": "layers.2.out", "axis": "out", "left": 9, "right": 48, "gain": 0.028543805703520775}], "forwards": 0},
+    {"step": 350, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 0, "right": 77, "gain": 0.03952612355351448}, {"name": "layers.4.reduce", "axis": "out", "left": 14, "right": 73, "gain": 0.03480544686317444}, {"name": "layers.4.expand", "axis": "in", "left": 2, "right": 67, "gain": 0.03473692387342453}], "forwards": 0},
+    {"step": 375, "swaps": [{"name": "layers.4.expand", "axis": "in", "left": 2, "right": 71, "gain": 0.06968891620635986}, {"name": "layers.2.qkv", "axis": "in", "left": 71, "right": 83, "gain": 0.03996714577078819}, {"name": "layers.4.reduce", "axis": "out", "left": 2, "right": 73, "gain": 0.03523873910307884}], "forwards": 0},
+    {"step": 400, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 61, "right": 78, "gain": 0.06543289870023727}, {"name": "layers.4.reduce", "axis": "out", "left": 16, "right": 80, "gain": 0.049853622913360596}, {"name": "layers.4.expand", "axis": "out", "left": 84, "right": 117, "gain": 0.032113559544086456}], "forwards": 0},
+    {"step": 425, "swaps": [{"name": "layers.4.reduce", "axis": "out", "left": 43, "right": 50, "gain": 0.0443667508661747}, {"name": "layers.2.qkv", "axis": "in", "left": 10, "right": 52, "gain": 0.03780259191989899}, {"name": "layers.4.expand", "axis": "in", "left": 26, "right": 88, "gain": 0.025166448205709457}], "forwards": 0},
+    {"step": 450, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 43, "right": 78, "gain": 0.045630551874637604}, {"name": "layers.4.reduce", "axis": "out", "left": 38, "right": 74, "gain": 0.031899355351924896}, {"name": "layers.2.out", "axis": "out", "left": 43, "right": 72, "gain": 0.0280458964407444}], "forwards": 0},
+    {"step": 475, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 39, "right": 89, "gain": 0.06360965967178345}, {"name": "layers.4.reduce", "axis": "out", "left": 1, "right": 89, "gain": 0.03323238715529442}, {"name": "layers.4.expand", "axis": "in", "left": 26, "right": 93, "gain": 0.023740150034427643}], "forwards": 0},
+    {"step": 500, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 23, "right": 48, "gain": 0.05287957191467285}, {"name": "layers.4.reduce", "axis": "out", "left": 20, "right": 61, "gain": 0.03326021134853363}, {"name": "layers.2.out", "axis": "out", "left": 68, "right": 89, "gain": 0.027938008308410645}], "forwards": 0},
+    {"step": 525, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 0, "right": 84, "gain": 0.07144142687320709}, {"name": "layers.4.reduce", "axis": "out", "left": 19, "right": 54, "gain": 0.047573238611221313}, {"name": "layers.2.out", "axis": "out", "left": 53, "right": 91, "gain": 0.028557894751429558}], "forwards": 0},
+    {"step": 550, "swaps": [{"name": "layers.2.qkv", "axis": "out", "left": 11, "right": 75, "gain": 0.060865290462970734}, {"name": "layers.2.out", "axis": "in", "left": 11, "right": 70, "gain": 0.034549906849861145}, {"name": "layers.4.reduce", "axis": "out", "left": 15, "right": 54, "gain": 0.0262824147939682}], "forwards": 0},
+    {"step": 575, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 44, "right": 72, "gain": 0.05852308124303818}, {"name": "layers.4.reduce", "axis": "in", "left": 85, "right": 116, "gain": 0.03274492174386978}, {"name": "layers.2.out", "axis": "out", "left": 66, "right": 92, "gain": 0.029872633516788483}], "forwards": 0},
+    {"step": 600, "swaps": [{"name": "layers.2.qkv", "axis": "out", "left": 11, "right": 75, "gain": 0.17578715085983276}, {"name": "layers.4.expand", "axis": "in", "left": 30, "right": 80, "gain": 0.04789378121495247}, {"name": "layers.4.reduce", "axis": "out", "left": 32, "right": 92, "gain": 0.04548652842640877}], "forwards": 0},
+    {"step": 650, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 28, "right": 65, "gain": 0.1686643362045288}, {"name": "layers.2.out", "axis": "out", "left": 38, "right": 89, "gain": 0.03618317097425461}, {"name": "layers.3.qkv", "axis": "in", "left": 26, "right": 39, "gain": 0.03513751178979874}], "forwards": 0},
+    {"step": 700, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 18, "right": 73, "gain": 0.11054711788892746}, {"name": "layers.4.expand", "axis": "in", "left": 35, "right": 79, "gain": 0.030897200107574463}, {"name": "layers.4.reduce", "axis": "out", "left": 22, "right": 78, "gain": 0.02971629984676838}], "forwards": 0},
+    {"step": 750, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 18, "right": 75, "gain": 0.18744859099388123}, {"name": "layers.4.expand", "axis": "in", "left": 6, "right": 82, "gain": 0.03341871127486229}, {"name": "layers.4.reduce", "axis": "out", "left": 8, "right": 53, "gain": 0.027170095592737198}], "forwards": 0},
+    {"step": 800, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 6, "right": 69, "gain": 0.34145045280456543}, {"name": "layers.4.expand", "axis": "in", "left": 14, "right": 68, "gain": 0.054440416395664215}, {"name": "layers.2.out", "axis": "out", "left": 36, "right": 70, "gain": 0.042510636150836945}], "forwards": 0},
+    {"step": 850, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 17, "right": 41, "gain": 0.19513511657714844}, {"name": "layers.4.reduce", "axis": "out", "left": 17, "right": 82, "gain": 0.0414419025182724}, {"name": "layers.4.expand", "axis": "out", "left": 45, "right": 129, "gain": 0.040436308830976486}], "forwards": 0},
+    {"step": 900, "swaps": [{"name": "layers.2.qkv", "axis": "in", "left": 22, "right": 75, "gain": 0.1367427110671997}, {"name": "layers.4.reduce", "axis": "out", "left": 46, "right": 72, "gain": 0.04620944708585739}, {"name": "layers.3.qkv", "axis": "in", "left": 34, "right": 45, "gain": 0.03747892752289772}], "forwards": 0}
+  ],
+  "trace": [
+    2.6047306060791016,
+    2.5214686393737793,
+    2.4415078163146973,
+    2.4538214206695557,
+    2.422452688217163,
+    2.3840675354003906,
+    2.356527805328369,
+    2.577186346054077,
+    2.5229105949401855,
+    2.1533939838409424,
+    2.1039323806762695,
+    2.141301155090332
+  ],
+  "elapsed": 15.87495262498851,
+  "moved": 181,
+  "swaps": 129,
+  "additional_forwards": 0,
+  "valid": {
+    "n": 55712,
+    "nll": 2.2013496440556595,
+    "ppl": 9.037202278662399,
+    "bpc": 3.175876214741785,
+    "acc": 0.35593767949454336
+  },
+  "test": {
+    "n": 55712,
+    "nll": 2.2328810124887535,
+    "ppl": 9.326697742421237,
+    "bpc": 3.221366363612652,
+    "acc": 0.34798607122343483
+  }
+}
