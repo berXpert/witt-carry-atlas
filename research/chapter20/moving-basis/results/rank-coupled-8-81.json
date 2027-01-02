@@ -1,0 +1,1036 @@
+{
+  "seed": 81,
+  "policy": "coupled",
+  "cap": 8,
+  "tolerance": 0.02,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "initial_sha256": "5d5aa6c12b191549e2bb3e0ad7fc798d759f2d40c9f1b17dfc988e01a5105b81",
+  "initial_ranks": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 64,
+    "transformer.h.0.attn.c_proj": 72,
+    "transformer.h.0.mlp.c_fc": 80,
+    "transformer.h.0.mlp.c_proj": 88,
+    "transformer.h.1.attn.c_q": 80,
+    "transformer.h.1.attn.c_k": 72,
+    "transformer.h.1.attn.c_v": 64,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 64,
+    "transformer.h.1.mlp.c_proj": 40,
+    "transformer.h.2.attn.c_q": 96,
+    "transformer.h.2.attn.c_k": 96,
+    "transformer.h.2.attn.c_v": 56,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 72,
+    "transformer.h.2.mlp.c_proj": 40,
+    "transformer.h.3.attn.c_q": 80,
+    "transformer.h.3.attn.c_k": 88,
+    "transformer.h.3.attn.c_v": 64,
+    "transformer.h.3.attn.c_proj": 32,
+    "transformer.h.3.mlp.c_fc": 64,
+    "transformer.h.3.mlp.c_proj": 40
+  },
+  "axes_report": {
+    "chosen": "axes",
+    "scores": {
+      "axes": []
+    },
+    "sensitivity": {
+      "axes": 0.7034644230378181
+    },
+    "changes": {
+      "axes": 2.2388581085391964e-08
+    },
+    "gradients": 12,
+    "trial_steps": 0,
+    "score_batches": 0,
+    "calibration_s": 1.017873500008136,
+    "search_s": 0.07407062500715256
+  },
+  "middle_train": {
+    "seconds": 44.8763122499804,
+    "trace": [
+      1.89081871509552,
+      1.7832255363464355,
+      1.857800841331482,
+      1.6165292263031006,
+      1.6827597618103027,
+      1.8216509819030762
+    ],
+    "windows": "04f50bb16b8a4b8932686fe055afdc9c6238749a90d98022dcf3d8aedf226393"
+  },
+  "train": {
+    "seconds": 24.36672737498884,
+    "trace": [
+      1.6204915046691895,
+      1.6885873079299927,
+      1.6318167448043823
+    ],
+    "windows": "fa563112c5355c2110a74753bbbbf57efadfe455ad72bc7d4b71b3f50f962195"
+  },
+  "records": [
+    {
+      "step": 400,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 88,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 64,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 64,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 96,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 72,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 56,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 72,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "moves": [
+          [
+            "transformer.h.1.attn.c_v",
+            "transformer.h.2.attn.c_k",
+            8,
+            384
+          ],
+          [
+            "transformer.h.1.mlp.c_fc",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.1.attn.c_v",
+            "transformer.h.2.attn.c_k",
+            8,
+            0.00015848775723411256
+          ],
+          [
+            "transformer.h.1.mlp.c_fc",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            0.0003781159549835248
+          ]
+        ],
+        "relative_error": 0.0003781159549835248,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0005913659115321934,
+      "seconds": 0.6226521249918733,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_q",
+          "transformer.h.0.attn.c_k",
+          "transformer.h.0.attn.c_v",
+          "transformer.h.0.attn.c_proj",
+          "transformer.h.0.mlp.c_fc",
+          "transformer.h.0.mlp.c_proj",
+          "transformer.h.1.attn.c_q",
+          "transformer.h.1.attn.c_k",
+          "transformer.h.1.attn.c_v",
+          "transformer.h.1.attn.c_proj",
+          "transformer.h.1.mlp.c_fc",
+          "transformer.h.1.mlp.c_proj",
+          "transformer.h.2.attn.c_q",
+          "transformer.h.2.attn.c_k",
+          "transformer.h.2.attn.c_v",
+          "transformer.h.2.attn.c_proj",
+          "transformer.h.2.mlp.c_fc",
+          "transformer.h.2.mlp.c_proj",
+          "transformer.h.3.attn.c_q",
+          "transformer.h.3.attn.c_k",
+          "transformer.h.3.attn.c_v",
+          "transformer.h.3.attn.c_proj",
+          "transformer.h.3.mlp.c_fc",
+          "transformer.h.3.mlp.c_proj"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.05614987485424694,
+          "transformer.h.0.attn.c_k": 0.05100002440692186,
+          "transformer.h.0.attn.c_v": 0.14081200720042564,
+          "transformer.h.0.attn.c_proj": 0.13902869920703576,
+          "transformer.h.0.mlp.c_fc": 0.04362704319224475,
+          "transformer.h.0.mlp.c_proj": 0.064539701387343,
+          "transformer.h.1.attn.c_q": 0.12263916567715671,
+          "transformer.h.1.attn.c_k": 0.10519940323947308,
+          "transformer.h.1.attn.c_v": 0.10517524579685533,
+          "transformer.h.1.attn.c_proj": 0.0976062537137683,
+          "transformer.h.1.mlp.c_fc": 0.08914078329819619,
+          "transformer.h.1.mlp.c_proj": 0.05248388961387784,
+          "transformer.h.2.attn.c_q": 0.14436387475468782,
+          "transformer.h.2.attn.c_k": 0.13756306761109227,
+          "transformer.h.2.attn.c_v": 0.08799334750376031,
+          "transformer.h.2.attn.c_proj": 0.04510095231949618,
+          "transformer.h.2.mlp.c_fc": 0.1269172498658374,
+          "transformer.h.2.mlp.c_proj": 0.09638897612353914,
+          "transformer.h.3.attn.c_q": 0.10927576107826376,
+          "transformer.h.3.attn.c_k": 0.09629187741820344,
+          "transformer.h.3.attn.c_v": 0.14987467646208108,
+          "transformer.h.3.attn.c_proj": 0.06494735614067859,
+          "transformer.h.3.mlp.c_fc": 0.09763277969887985,
+          "transformer.h.3.mlp.c_proj": 0.06875059138501327
+        },
+        "elapsed_s": 0.17022675002226606,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 500,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 56,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 72,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 56,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 56,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 72,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "moves": [
+          [
+            "transformer.h.0.attn.c_v",
+            "transformer.h.3.attn.c_v",
+            8,
+            384
+          ],
+          [
+            "transformer.h.2.mlp.c_fc",
+            "transformer.h.0.mlp.c_fc",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.0.attn.c_v",
+            "transformer.h.3.attn.c_v",
+            8,
+            0.00024617285576765044
+          ],
+          [
+            "transformer.h.2.mlp.c_fc",
+            "transformer.h.0.mlp.c_fc",
+            8,
+            0.0006510468437331225
+          ]
+        ],
+        "relative_error": 0.0006510468437331225,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0006740117678418756,
+      "seconds": 0.48115154198603705,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_v",
+          "transformer.h.0.attn.c_proj",
+          "transformer.h.0.mlp.c_proj",
+          "transformer.h.1.attn.c_q",
+          "transformer.h.1.attn.c_k",
+          "transformer.h.1.attn.c_v",
+          "transformer.h.1.attn.c_proj",
+          "transformer.h.2.attn.c_q",
+          "transformer.h.2.attn.c_k",
+          "transformer.h.2.attn.c_v",
+          "transformer.h.2.mlp.c_fc",
+          "transformer.h.3.attn.c_q",
+          "transformer.h.3.attn.c_k",
+          "transformer.h.3.attn.c_v",
+          "transformer.h.3.mlp.c_fc"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.006316765734575069,
+          "transformer.h.0.attn.c_k": 0.011875121054664817,
+          "transformer.h.0.attn.c_v": 0.07821059481752979,
+          "transformer.h.0.attn.c_proj": 0.09299701621072187,
+          "transformer.h.0.mlp.c_fc": 0.0036131104019537785,
+          "transformer.h.0.mlp.c_proj": 0.04890849160759381,
+          "transformer.h.1.attn.c_q": 0.08221609555798037,
+          "transformer.h.1.attn.c_k": 0.06460570611616578,
+          "transformer.h.1.attn.c_v": 0.06649306407549271,
+          "transformer.h.1.attn.c_proj": 0.05834266721785675,
+          "transformer.h.1.mlp.c_fc": 0.027274092832390018,
+          "transformer.h.1.mlp.c_proj": -0.021821084697224657,
+          "transformer.h.2.attn.c_q": 0.05551796511588991,
+          "transformer.h.2.attn.c_k": 0.09288849432459112,
+          "transformer.h.2.attn.c_v": 0.048490081246466255,
+          "transformer.h.2.attn.c_proj": 0.037355531049592106,
+          "transformer.h.2.mlp.c_fc": 0.048456277867606645,
+          "transformer.h.2.mlp.c_proj": 0.007233488940329158,
+          "transformer.h.3.attn.c_q": 0.057878643832289245,
+          "transformer.h.3.attn.c_k": 0.04929547418562741,
+          "transformer.h.3.attn.c_v": 0.05035069486322974,
+          "transformer.h.3.attn.c_proj": 0.005576496331533232,
+          "transformer.h.3.mlp.c_fc": 0.06380258956114626,
+          "transformer.h.3.mlp.c_proj": 0.011859530996708334
+        },
+        "elapsed_s": 0.11515320799662732,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 600,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 56,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 56,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 72,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 104,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "moves": [
+          [
+            "transformer.h.3.attn.c_v",
+            "transformer.h.0.attn.c_v",
+            8,
+            384
+          ],
+          [
+            "transformer.h.1.mlp.c_fc",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.3.attn.c_v",
+            "transformer.h.0.attn.c_v",
+            8,
+            0.00013082575203548791
+          ],
+          [
+            "transformer.h.1.mlp.c_fc",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            0.002657250643286002
+          ]
+        ],
+        "relative_error": 0.002657250643286002,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0019917809404432774,
+      "seconds": 0.4968204580072779,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.1.mlp.c_fc",
+          "transformer.h.2.attn.c_k",
+          "transformer.h.2.mlp.c_proj",
+          "transformer.h.3.attn.c_v",
+          "transformer.h.3.mlp.c_proj"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.023516120372142235,
+          "transformer.h.0.attn.c_k": 0.02914465537729949,
+          "transformer.h.0.attn.c_v": 0.01688507989405641,
+          "transformer.h.0.attn.c_proj": 0.037588821903060676,
+          "transformer.h.0.mlp.c_fc": 0.025227773729053826,
+          "transformer.h.0.mlp.c_proj": 0.022453282466623592,
+          "transformer.h.1.attn.c_q": 0.03717955436084064,
+          "transformer.h.1.attn.c_k": 0.03304456948473977,
+          "transformer.h.1.attn.c_v": 0.004527657555223996,
+          "transformer.h.1.attn.c_proj": -0.00625992732431313,
+          "transformer.h.1.mlp.c_fc": 0.04591518979833653,
+          "transformer.h.1.mlp.c_proj": 0.006573934548373073,
+          "transformer.h.2.attn.c_q": 0.026517254519322853,
+          "transformer.h.2.attn.c_k": 0.05415710860035283,
+          "transformer.h.2.attn.c_v": 0.03811438391093003,
+          "transformer.h.2.attn.c_proj": 0.025303018341905292,
+          "transformer.h.2.mlp.c_fc": 0.0329976361577663,
+          "transformer.h.2.mlp.c_proj": 0.05530279617333911,
+          "transformer.h.3.attn.c_q": 0.0231159073825995,
+          "transformer.h.3.attn.c_k": 0.025164933548485813,
+          "transformer.h.3.attn.c_v": 0.0678719343156069,
+          "transformer.h.3.attn.c_proj": 0.03985746655555311,
+          "transformer.h.3.mlp.c_fc": 0.02223639875090533,
+          "transformer.h.3.mlp.c_proj": 0.04956346747779339
+        },
+        "elapsed_s": 0.08819412501179613,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 700,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 104,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 96,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 80,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 48,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "moves": [
+          [
+            "transformer.h.2.attn.c_q",
+            "transformer.h.3.attn.c_q",
+            8,
+            384
+          ],
+          [
+            "transformer.h.0.mlp.c_proj",
+            "transformer.h.1.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.2.attn.c_q",
+            "transformer.h.3.attn.c_q",
+            8,
+            0.00034246970613219496
+          ],
+          [
+            "transformer.h.0.mlp.c_proj",
+            "transformer.h.1.mlp.c_proj",
+            8,
+            0.0007726881035639916
+          ]
+        ],
+        "relative_error": 0.0007726881035639916,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0007380547467619181,
+      "seconds": 0.537463916989509,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_v",
+          "transformer.h.0.attn.c_proj",
+          "transformer.h.0.mlp.c_proj",
+          "transformer.h.2.attn.c_q",
+          "transformer.h.2.attn.c_v",
+          "transformer.h.3.attn.c_q",
+          "transformer.h.3.attn.c_k"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.005935762887416929,
+          "transformer.h.0.attn.c_k": 0.038246524250366565,
+          "transformer.h.0.attn.c_v": 0.07812779145331028,
+          "transformer.h.0.attn.c_proj": 0.04463022330497146,
+          "transformer.h.0.mlp.c_fc": 0.030234843911201015,
+          "transformer.h.0.mlp.c_proj": 0.043165871148481694,
+          "transformer.h.1.attn.c_q": 0.018581197815290218,
+          "transformer.h.1.attn.c_k": 0.013165862207814127,
+          "transformer.h.1.attn.c_v": 0.01875034180702262,
+          "transformer.h.1.attn.c_proj": 0.029360226944675993,
+          "transformer.h.1.mlp.c_fc": -0.008568506054486447,
+          "transformer.h.1.mlp.c_proj": 0.02065560498609853,
+          "transformer.h.2.attn.c_q": 0.043473429952189724,
+          "transformer.h.2.attn.c_k": 0.008306051089829403,
+          "transformer.h.2.attn.c_v": 0.042664889799815864,
+          "transformer.h.2.attn.c_proj": 0.03646459986860395,
+          "transformer.h.2.mlp.c_fc": 0.012851537340490937,
+          "transformer.h.2.mlp.c_proj": -0.023049137726344204,
+          "transformer.h.3.attn.c_q": 0.04964478043579312,
+          "transformer.h.3.attn.c_k": 0.04344849391770156,
+          "transformer.h.3.attn.c_v": 0.011778790406577921,
+          "transformer.h.3.attn.c_proj": 0.030261591165494317,
+          "transformer.h.3.mlp.c_fc": 0.0032880189506131474,
+          "transformer.h.3.mlp.c_proj": -0.003784750305763751
+        },
+        "elapsed_s": 0.09915133300819434,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 800,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 80,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 48,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 40
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 80,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 72,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 48
+        },
+        "moves": [
+          [
+            "transformer.h.1.attn.c_q",
+            "transformer.h.0.attn.c_proj",
+            8,
+            384
+          ],
+          [
+            "transformer.h.1.mlp.c_proj",
+            "transformer.h.3.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.1.attn.c_q",
+            "transformer.h.0.attn.c_proj",
+            8,
+            0.0004849844164251878
+          ],
+          [
+            "transformer.h.1.mlp.c_proj",
+            "transformer.h.3.mlp.c_proj",
+            8,
+            0.001969961732098395
+          ]
+        ],
+        "relative_error": 0.001969961732098395,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0018900935538113117,
+      "seconds": 0.6134306669991929,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_k",
+          "transformer.h.1.attn.c_q",
+          "transformer.h.1.attn.c_k",
+          "transformer.h.1.attn.c_proj",
+          "transformer.h.1.mlp.c_proj",
+          "transformer.h.2.attn.c_proj",
+          "transformer.h.3.attn.c_q"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.03699220982422291,
+          "transformer.h.0.attn.c_k": 0.04855563202228519,
+          "transformer.h.0.attn.c_v": 0.01047383461402851,
+          "transformer.h.0.attn.c_proj": 0.004331192979267096,
+          "transformer.h.0.mlp.c_fc": 0.0375063976139729,
+          "transformer.h.0.mlp.c_proj": 0.015098746527261397,
+          "transformer.h.1.attn.c_q": 0.06552055119450073,
+          "transformer.h.1.attn.c_k": 0.042937484746108034,
+          "transformer.h.1.attn.c_v": 0.03284897515177432,
+          "transformer.h.1.attn.c_proj": 0.05445505790344263,
+          "transformer.h.1.mlp.c_fc": 0.033674160503555095,
+          "transformer.h.1.mlp.c_proj": 0.14880907887859596,
+          "transformer.h.2.attn.c_q": -0.02102650661175165,
+          "transformer.h.2.attn.c_k": 0.027762766405302952,
+          "transformer.h.2.attn.c_v": 0.007479161072865392,
+          "transformer.h.2.attn.c_proj": 0.05543892186173993,
+          "transformer.h.2.mlp.c_fc": 0.025966178072770796,
+          "transformer.h.2.mlp.c_proj": 0.0023045660570337745,
+          "transformer.h.3.attn.c_q": 0.04188722092900499,
+          "transformer.h.3.attn.c_k": -0.011121070863065796,
+          "transformer.h.3.attn.c_v": 0.037514924006051276,
+          "transformer.h.3.attn.c_proj": 0.03921837090835445,
+          "transformer.h.3.mlp.c_fc": 0.027853023751738037,
+          "transformer.h.3.mlp.c_proj": 0.00401880396832488
+        },
+        "elapsed_s": 0.1059434580092784,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 1000,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 80,
+          "transformer.h.0.mlp.c_fc": 88,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 72,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 56,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 48
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 72,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 64,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 48,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 48
+        },
+        "moves": [
+          [
+            "transformer.h.0.attn.c_proj",
+            "transformer.h.2.attn.c_v",
+            8,
+            384
+          ],
+          [
+            "transformer.h.0.mlp.c_fc",
+            "transformer.h.2.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.0.attn.c_proj",
+            "transformer.h.2.attn.c_v",
+            8,
+            0.0003428946892045183
+          ],
+          [
+            "transformer.h.0.mlp.c_fc",
+            "transformer.h.2.mlp.c_proj",
+            8,
+            0.0012296456538639533
+          ]
+        ],
+        "relative_error": 0.0012296456538639533,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0013586933491751552,
+      "seconds": 0.6448313329892699,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_proj",
+          "transformer.h.0.mlp.c_fc",
+          "transformer.h.1.mlp.c_proj",
+          "transformer.h.2.mlp.c_fc",
+          "transformer.h.3.mlp.c_fc",
+          "transformer.h.3.mlp.c_proj"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.012872952834809492,
+          "transformer.h.0.attn.c_k": -0.018355098188639563,
+          "transformer.h.0.attn.c_v": 0.02390570845671769,
+          "transformer.h.0.attn.c_proj": 0.05071307270831038,
+          "transformer.h.0.mlp.c_fc": 0.040741513436477694,
+          "transformer.h.0.mlp.c_proj": 0.00843710207059345,
+          "transformer.h.1.attn.c_q": 0.03377151931487665,
+          "transformer.h.1.attn.c_k": 0.018649836412780507,
+          "transformer.h.1.attn.c_v": 0.029807808069821973,
+          "transformer.h.1.attn.c_proj": -0.0005869056206657675,
+          "transformer.h.1.mlp.c_fc": -0.023313528155424423,
+          "transformer.h.1.mlp.c_proj": 0.04684429041689708,
+          "transformer.h.2.attn.c_q": -0.011563940598053879,
+          "transformer.h.2.attn.c_k": 0.02883488589259864,
+          "transformer.h.2.attn.c_v": 0.008124068826840025,
+          "transformer.h.2.attn.c_proj": 0.007493072955586433,
+          "transformer.h.2.mlp.c_fc": 0.044463565164281404,
+          "transformer.h.2.mlp.c_proj": 0.016780244661874222,
+          "transformer.h.3.attn.c_q": 0.017487846359315773,
+          "transformer.h.3.attn.c_k": 0.001938945256018898,
+          "transformer.h.3.attn.c_v": 0.032057028286389344,
+          "transformer.h.3.attn.c_proj": 0.02792511266401343,
+          "transformer.h.3.mlp.c_fc": 0.0423128363572165,
+          "transformer.h.3.mlp.c_proj": 0.10971549828954397
+        },
+        "elapsed_s": 0.11464574999990873,
+        "history_bytes": 31574016
+      }
+    },
+    {
+      "step": 1100,
+      "update": {
+        "before": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 96,
+          "transformer.h.1.attn.c_q": 72,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 56,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 104,
+          "transformer.h.2.attn.c_v": 64,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 48,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 48
+        },
+        "after": {
+          "transformer.h.0.attn.c_q": 64,
+          "transformer.h.0.attn.c_k": 64,
+          "transformer.h.0.attn.c_v": 64,
+          "transformer.h.0.attn.c_proj": 72,
+          "transformer.h.0.mlp.c_fc": 80,
+          "transformer.h.0.mlp.c_proj": 104,
+          "transformer.h.1.attn.c_q": 72,
+          "transformer.h.1.attn.c_k": 72,
+          "transformer.h.1.attn.c_v": 64,
+          "transformer.h.1.attn.c_proj": 40,
+          "transformer.h.1.mlp.c_fc": 48,
+          "transformer.h.1.mlp.c_proj": 40,
+          "transformer.h.2.attn.c_q": 88,
+          "transformer.h.2.attn.c_k": 96,
+          "transformer.h.2.attn.c_v": 64,
+          "transformer.h.2.attn.c_proj": 32,
+          "transformer.h.2.mlp.c_fc": 64,
+          "transformer.h.2.mlp.c_proj": 40,
+          "transformer.h.3.attn.c_q": 88,
+          "transformer.h.3.attn.c_k": 88,
+          "transformer.h.3.attn.c_v": 64,
+          "transformer.h.3.attn.c_proj": 32,
+          "transformer.h.3.mlp.c_fc": 64,
+          "transformer.h.3.mlp.c_proj": 48
+        },
+        "moves": [
+          [
+            "transformer.h.2.attn.c_k",
+            "transformer.h.1.attn.c_v",
+            8,
+            384
+          ],
+          [
+            "transformer.h.2.mlp.c_proj",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            960
+          ]
+        ],
+        "attempts": [
+          [
+            "transformer.h.2.attn.c_k",
+            "transformer.h.1.attn.c_v",
+            8,
+            0.00019974969245762492
+          ],
+          [
+            "transformer.h.2.mlp.c_proj",
+            "transformer.h.0.mlp.c_proj",
+            8,
+            0.0026931634624086888
+          ]
+        ],
+        "relative_error": 0.0026931634624086888,
+        "recycled_scalars": 10752
+      },
+      "check": 0.0030456501990556717,
+      "seconds": 0.6578344580193516,
+      "basis": {
+        "step": 100,
+        "changed": [
+          "transformer.h.0.attn.c_q",
+          "transformer.h.0.attn.c_v",
+          "transformer.h.1.attn.c_v",
+          "transformer.h.2.attn.c_k",
+          "transformer.h.2.attn.c_v",
+          "transformer.h.2.mlp.c_proj",
+          "transformer.h.3.attn.c_q",
+          "transformer.h.3.attn.c_k",
+          "transformer.h.3.attn.c_v",
+          "transformer.h.3.attn.c_proj",
+          "transformer.h.3.mlp.c_proj"
+        ],
+        "gain": {
+          "transformer.h.0.attn.c_q": 0.07528787043682494,
+          "transformer.h.0.attn.c_k": -0.004741355668527847,
+          "transformer.h.0.attn.c_v": 0.04654659005162476,
+          "transformer.h.0.attn.c_proj": 0.023429248521774748,
+          "transformer.h.0.mlp.c_fc": -0.018007142978276436,
+          "transformer.h.0.mlp.c_proj": 0.026682146312572375,
+          "transformer.h.1.attn.c_q": 0.020953686004592353,
+          "transformer.h.1.attn.c_k": 0.019002314332551395,
+          "transformer.h.1.attn.c_v": 0.054625454732712964,
+          "transformer.h.1.attn.c_proj": 0.01555769683860364,
+          "transformer.h.1.mlp.c_fc": 0.03716920699264026,
+          "transformer.h.1.mlp.c_proj": 0.01621388353059139,
+          "transformer.h.2.attn.c_q": 0.032937306498276975,
+          "transformer.h.2.attn.c_k": 0.05756411654447813,
+          "transformer.h.2.attn.c_v": 0.07428198897911131,
+          "transformer.h.2.attn.c_proj": 0.004205312083113588,
+          "transformer.h.2.mlp.c_fc": 0.002964034261449422,
+          "transformer.h.2.mlp.c_proj": 0.11454014052902572,
+          "transformer.h.3.attn.c_q": 0.04504327485908688,
+          "transformer.h.3.attn.c_k": 0.04273775291145765,
+          "transformer.h.3.attn.c_v": 0.04038886570212763,
+          "transformer.h.3.attn.c_proj": 0.07102035706761933,
+          "transformer.h.3.mlp.c_fc": -0.013447794625208509,
+          "transformer.h.3.mlp.c_proj": 0.05214847225903052
+        },
+        "elapsed_s": 0.1262774160131812,
+        "history_bytes": 31574016
+      }
+    }
+  ],
+  "ranks": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 64,
+    "transformer.h.0.attn.c_proj": 72,
+    "transformer.h.0.mlp.c_fc": 80,
+    "transformer.h.0.mlp.c_proj": 104,
+    "transformer.h.1.attn.c_q": 72,
+    "transformer.h.1.attn.c_k": 72,
+    "transformer.h.1.attn.c_v": 64,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 48,
+    "transformer.h.1.mlp.c_proj": 40,
+    "transformer.h.2.attn.c_q": 88,
+    "transformer.h.2.attn.c_k": 96,
+    "transformer.h.2.attn.c_v": 64,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 64,
+    "transformer.h.2.mlp.c_proj": 40,
+    "transformer.h.3.attn.c_q": 88,
+    "transformer.h.3.attn.c_k": 88,
+    "transformer.h.3.attn.c_v": 64,
+    "transformer.h.3.attn.c_proj": 32,
+    "transformer.h.3.mlp.c_fc": 64,
+    "transformer.h.3.mlp.c_proj": 48
+  },
+  "final": {
+    "valid": 5.868783361046912,
+    "test": 6.405816838131429,
+    "params": 934018,
+    "batch16_ms": 25.955958990380168
+  }
+}

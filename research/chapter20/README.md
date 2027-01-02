@@ -67,6 +67,10 @@ Strict paths require all four seeds 31, 35, 58 and 62 to have one common scale a
 
 The refined graph remembers whether a zero has just been taken from the residual state Z. That distinction certifies the factors 13 then 12 on 1022 then 10220, and 12 then 13 on 1011 then 10110 in this context. The [review and exact bounds](review.md) separate the highest dimension certifiable by the previous graph family from the actual dimension. Strict and checkpoint lower bounds now exceed 0.97676810 and 0.99342328. The full Hausdorff dimensions are unknown.
 
+## Learning experiments
+
+[Changing coordinates during training](moving-basis/README.md) tests whether two equivalent matrix factorizations respond alike to the next optimizer step. The package includes nanochat, GPT-2 and local Qwen experiments. These are finite machine learning measurements.
+
 ## Research record
 
 The earlier notes preserve intermediate cutoffs and failed guesses. The latest census supersedes their finite counts. See [checks](CHECKS.md) for which experiments are reproduced here.

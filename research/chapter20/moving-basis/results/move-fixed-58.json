@@ -1,0 +1,66 @@
+{
+  "seed": 58,
+  "mode": "fixed",
+  "options": {},
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "initial_sha256": "5f700747594504a6946c9cf12041746c07e2895dc09a9377f776903d078f7986",
+  "ranks": {
+    "transformer.h.0.attn.c_q": 64,
+    "transformer.h.0.attn.c_k": 64,
+    "transformer.h.0.attn.c_v": 56,
+    "transformer.h.0.attn.c_proj": 80,
+    "transformer.h.0.mlp.c_fc": 88,
+    "transformer.h.0.mlp.c_proj": 96,
+    "transformer.h.1.attn.c_q": 64,
+    "transformer.h.1.attn.c_k": 72,
+    "transformer.h.1.attn.c_v": 56,
+    "transformer.h.1.attn.c_proj": 40,
+    "transformer.h.1.mlp.c_fc": 64,
+    "transformer.h.1.mlp.c_proj": 40,
+    "transformer.h.2.attn.c_q": 88,
+    "transformer.h.2.attn.c_k": 80,
+    "transformer.h.2.attn.c_v": 56,
+    "transformer.h.2.attn.c_proj": 32,
+    "transformer.h.2.mlp.c_fc": 72,
+    "transformer.h.2.mlp.c_proj": 32,
+    "transformer.h.3.attn.c_q": 88,
+    "transformer.h.3.attn.c_k": 96,
+    "transformer.h.3.attn.c_v": 56,
+    "transformer.h.3.attn.c_proj": 32,
+    "transformer.h.3.mlp.c_fc": 72,
+    "transformer.h.3.mlp.c_proj": 40
+  },
+  "fit_s": 1.3675825420068577,
+  "middle_train": {
+    "seconds": 57.65281283299555,
+    "trace": [
+      1.9049798250198364,
+      1.8719947338104248,
+      1.8787379264831543,
+      1.6820613145828247,
+      1.6554094552993774,
+      1.8082469701766968
+    ],
+    "windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7",
+    "events": [],
+    "observe_s": 0.0
+  },
+  "train": {
+    "seconds": 28.69911154199508,
+    "trace": [
+      1.6665334701538086,
+      1.5461946725845337,
+      1.5463708639144897
+    ],
+    "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b",
+    "events": [],
+    "observe_s": 0.0
+  },
+  "final": {
+    "valid": 5.82852993278137,
+    "test": 6.266676465012588,
+    "params": 934018,
+    "batch16_ms": 26.783292007166892
+  }
+}
