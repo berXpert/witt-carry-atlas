@@ -1,0 +1,14 @@
+{
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "sha256": "bd38343c7c083d037b350432667fdb6251b887cb856772cbf14e1822b7d87d8b",
+  "ranks": {
+    "transformer.h.2.mlp.c_proj": 16,
+    "transformer.h.3.mlp.c_proj": 16
+  },
+  "steps": 8,
+  "trainable": 30720,
+  "initial": 7.489611419941866e-08,
+  "change": 0.004386813845485449,
+  "merged": 6.893892390280598e-08
+}
