@@ -23,6 +23,10 @@ An extension has label $D/d$ if the profile changes from $(d,d,e)$ to $(D,D,E)$ 
 
 [Explore the factor lab](Witt-factor-lab.html) by downloading the standalone HTML and opening it locally. Change the first factor to see the adaptive decision tree. All data are embedded.
 
+## Computing in a shared basis
+
+[The matrix library and experiments](tree-planner/README.md) explore when several operators can share a hierarchy. The [million-coordinate experiment](tree-planner/FINDINGS.md) recovers hidden groups from products and executes eight transformations in one pass through the learned coordinates. The [nanochat study](tree-planner/SCALE.md) tests how equivalent factor coordinates affect learning.
+
 ## Seeing the difference between futures and interactions
 
 | Test | Scope | Result |

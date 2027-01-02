@@ -1,0 +1,28 @@
+{
+  "seed": 150,
+  "mode": "dense",
+  "cut": 900,
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "initial": {
+    "valid": 6.159743484161561,
+    "test": 6.603452310085102,
+    "params": 1819522,
+    "batch16_ms": 10.932500008493662
+  },
+  "train": {
+    "seconds": 11.47524387500016,
+    "trace": [
+      1.7371939420700073,
+      1.7418172359466553,
+      1.7706362009048462
+    ],
+    "windows": "a569d5dce671adf712c10e160e4e3b06f80743ce57a1f51e4c7c6cf74234accc"
+  },
+  "final": {
+    "valid": 5.847055580192085,
+    "test": 6.293683128115329,
+    "params": 1819522,
+    "batch16_ms": 11.036750016501173
+  }
+}

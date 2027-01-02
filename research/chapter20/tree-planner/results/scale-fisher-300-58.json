@@ -1,0 +1,81 @@
+{
+  "seed": 58,
+  "mode": "fisher-300",
+  "cut": 300,
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "intervention": {
+    "ranks": {
+      "transformer.h.0.attn.c_q": 64,
+      "transformer.h.0.attn.c_k": 64,
+      "transformer.h.0.attn.c_v": 56,
+      "transformer.h.0.attn.c_proj": 80,
+      "transformer.h.0.mlp.c_fc": 88,
+      "transformer.h.0.mlp.c_proj": 96,
+      "transformer.h.1.attn.c_q": 64,
+      "transformer.h.1.attn.c_k": 72,
+      "transformer.h.1.attn.c_v": 56,
+      "transformer.h.1.attn.c_proj": 40,
+      "transformer.h.1.mlp.c_fc": 64,
+      "transformer.h.1.mlp.c_proj": 40,
+      "transformer.h.2.attn.c_q": 88,
+      "transformer.h.2.attn.c_k": 80,
+      "transformer.h.2.attn.c_v": 56,
+      "transformer.h.2.attn.c_proj": 32,
+      "transformer.h.2.mlp.c_fc": 72,
+      "transformer.h.2.mlp.c_proj": 32,
+      "transformer.h.3.attn.c_q": 88,
+      "transformer.h.3.attn.c_k": 96,
+      "transformer.h.3.attn.c_v": 56,
+      "transformer.h.3.attn.c_proj": 32,
+      "transformer.h.3.mlp.c_fc": 72,
+      "transformer.h.3.mlp.c_proj": 40
+    },
+    "method": "fisher",
+    "calibration_batches": 16,
+    "fit_seconds": 1.9950402500107884,
+    "search_seconds": 0.426332791976165,
+    "search_forwards": 1,
+    "reverse_products": 4,
+    "selected_parameters": 883968
+  },
+  "initial": {
+    "valid": 8.060950157397304,
+    "test": 8.321940065058316,
+    "params": 934018,
+    "batch16_ms": 10.926874994765967
+  },
+  "middle_train": {
+    "seconds": 33.10958791698795,
+    "trace": [
+      2.1804263591766357,
+      2.032045364379883,
+      2.0388998985290527,
+      1.8526660203933716,
+      1.8073315620422363,
+      1.8836147785186768
+    ],
+    "windows": "4a49c95f23e66f7fb003156789791ad3e580613aab2d3bbaba2002480fe138a7"
+  },
+  "middle": {
+    "valid": 6.669569313597911,
+    "test": 7.01124232401886,
+    "params": 934018,
+    "batch16_ms": 11.029957997379825
+  },
+  "train": {
+    "seconds": 13.660246499988716,
+    "trace": [
+      1.7723939418792725,
+      1.699960708618164,
+      1.7091952562332153
+    ],
+    "windows": "88c0325806e00321edf92f1f1269db08d9e40c070adfdd51a1dc4895ecdfc71b"
+  },
+  "final": {
+    "valid": 6.43816329173088,
+    "test": 6.77002306699856,
+    "params": 934018,
+    "batch16_ms": 10.83404102246277
+  }
+}
