@@ -195,7 +195,7 @@ The [direct check](frobenius/astra-review.md) reproduced the $k=11$ forecast. Th
 
 ## After extracting the signed operators
 
-- The [Hahn lift](frobenius/hahn.md) over $\mathbb F_{729}$ reaches every degree below 123. What is the Artin–Schreier residue at 123 on each branch? Does a fixed finite field suffice for every degree?
+- The [Hahn lift](frobenius/hahn.md) over $\mathbb F_{729}$ reaches 123 on the [real branch](frobenius/real123/README.md). What are the traces for the 18 nonreal descendants? Does the normalized orbit label $x-d$ predict the next real boundary? Does a fixed finite field suffice for every degree?
 - Can an independent calculation at $k=14$ check the [two forecast coefficients and streams](frobenius/conjugacy-forecast.txt)? Record the strict endpoints and the first disagreement if one occurs.
 
 ## Next comparisons
