@@ -50,6 +50,11 @@ Keep a mathematical statement separate from the evidence for it. Independent con
 | C20.17 · Signed entropy | 🔵 [Reduced graphs](chapter20/tree/signed-entropy/signed-review.md) reach exponent 0.37150672 rounded at capacity five. Arithmetic completeness is open. |
 | C20.18 · Waiting | 🟠 [Refined strict bound](chapter20/tree/signed-entropy/README.md) above 0.99997312198 under the local hypotheses. 🟣 [Spectral crossing](chapter20/tree/signed-entropy/graph-review.md) at 1.00002953. No bound on genuine first failures yet. |
 | C20.19 · Product classes | 🔵 [Supplementary minima](chapter20/tree/signed-entropy/graph-review.md) at width six are 14 and 18 on separate qualifying samples. 🔴 The proposed 27 at zero fails on this domain. |
+| C20.20 · Signed profiles | 🟠 [Normalized four-step evolution](chapter20/tree/forced-futures/signed-profile.md) under the rooted error estimates. The two odd offsets agree but degree 36 separates the seeds. |
+| C20.21 · Signed height | 🔵 [Quadratic jet inequalities](chapter20/tree/forced-futures/jets/README.md) give exponent below 0.40526 for the guarded recurrence. Arithmetic completeness is open. |
+| C20.22 · Product rays | 🟠 [Ratios and zero padding](chapter20/tree/forced-futures/Returns-35.md) for twice 23, 87 and 89 and [three intercepts at 5/3](chapter20/tree/forced-futures/boundary/README.md), conditional on the local formulas. |
+| C20.23 · Delayed failures | 🟣 [Uniform and varying charge bounds](chapter20/tree/forced-futures/charges.md) imply cut estimates. 🔴 A suitable arithmetic cover for dimension one remains open. |
+| C20.24 · Doubling quotient | 🔵 [Ranks on the 81-address quotient](chapter20/tree/forced-futures/address.md) separate the two primary components over the field of three elements. |
 
 ## Chapter 19
 

@@ -1,5 +1,7 @@
 # How much can 35 forget and still keep going?
 
+**[Later results](../forced-futures/README.md)** extend the coefficient recurrence, bound the signed exponent using two derivatives and revisit the 624 universal omissions below.
+
 [Chapter 20](../../README.md) · [Tree](../README.md) · [Next experiments](../../ROADMAP.md) · [Replay](CHECKS.md) · [Formalization](lean-handoff.md)
 
 The four low ternary digits of 35, read from the units end, are `2201`. Append `000` and read a continuation one trit at a time. At every prefix compare the two local orders, normalized by 10 at zero and 8 at one. The strict tree keeps a history only while they agree at every stop. Each further digit divides cylinder diameter by three. See the [entrance and local arithmetic](../astra-zero-memory/arithmetic.md).

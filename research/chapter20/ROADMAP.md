@@ -2,7 +2,17 @@
 
 The [Chapter 21 application roadmap](../chapter21/ROADMAP.md) takes the partner question into implicit products and optimizer memory. The arithmetic program continues below.
 
-## Next investigations · F10–F14
+## Next investigations · F15–F19
+
+Start from [forced choices](tree/forced-futures/README.md). Keep arithmetic survival, graph acceptance and avoidance of a fixed list separate.
+
+1. **F15 · Delayed decisions (priority).** On a fixed ordinary mask, track when a sign loses its last infinite continuation. Bound long delays separately from the density of first-failure depths. Try assigning each lost continuation to the interruption that first exposed its coefficient. Test both inequalities of the [variable charge theorem](tree/forced-futures/charges.md) on prefix maxima, including cuts passing through an unfinished block.
+2. **F16 · The 3-adic orbit.** Classify seeds up to the action of $(1+F)^2$. Freeze the first distinguishing coefficient below the first moving degree. Check the predicted period nine when the cutoff exceeds the second separation scale. [Astra Lean handoff](tree/forced-futures/signed-profile.md).
+3. **F17 · Boundary memory.** Find a digit criterion for the three intercepts at 5/3 beyond the eight signed starts. Track which of the equal leading ratios can be separated by one further nonzero digit.
+4. **F18 · Adaptive derivatives.** Track third-order coefficients at −1 selectively during long deletion bursts. Compare matched state budgets against uniform jets. Retain the independent companion and test both endpoint signs.
+5. **F19 · Beyond the 20-trit comparison.** Challenge the [two-mask delay law](tree/forced-futures/delay.md) outside the graphs. Group the 12,772 length-21 omissions on 95 masks by the last unresolved arithmetic comparison. Recompute a direct two-place sample within each group before adding any edge. Start with the most frequent masks, then test the largest delays. Check whether the motif overlap signal persists under several independent reflected controls.
+
+## Previous investigations · F10–F14
 
 Start with the [signed family](tree/signed-entropy/README.md), [replay](tree/signed-entropy/CHECKS.md) and [Lean handoff](tree/signed-entropy/lean-handoff.md). Preserve the F5–F9 questions and their original checkpoints below.
 

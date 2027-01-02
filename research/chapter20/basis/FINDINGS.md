@@ -1,5 +1,7 @@
 # Learning coordinates for matrix multiplication
 
+**[Characteristic-three refinement](../tree/forced-futures/address.md)** splits the 24 lost directions at width four into primary components of dimensions 11 and 13. A residue calculation also gives a product rule when cycle lengths vanish in the field.
+
 [Library guide](README.md) · [Chapter 20](../README.md) · [Speed comparisons](#speed-comparisons) · [Exact rank](#which-directions-disappear)
 
 **The useful question is which coordinates interact.** A dense matrix can mix every address in its original order while coupling only a handful of directions in a learned basis. We found two routes from a real array. One infers a permutation, then changes to Fourier coordinates along its cycles. The other learns small orthogonal matrices directly from local slices of a symmetric operator. A third route reads already discovered hierarchical rules and works exactly on their contrast spaces.

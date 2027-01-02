@@ -17,6 +17,8 @@ from the [D13 search for new forms](chapter18/duality/ROADMAP.md#d13-results).
 
 ## Chapter 20 · Arithmetic futures
 
+[Current investigations F15–F19](chapter20/ROADMAP.md) give priority to delayed arithmetic decisions. The [latest comparison](chapter20/tree/forced-futures/README.md) also connects the two Frobenius profiles and tests the doubling polynomial on the Chapter 21 product kernel.
+
 [F10–F14](chapter20/ROADMAP.md) prioritize a necessary condition for genuine first failure. The [new graph](chapter20/tree/signed-entropy/README.md) gives a conditional lower bound above 0.99997312198 and a weighted crossing at 1.00002953. The earlier prescribed-mask bounds below remain separate.
 
 [F5–F9](chapter20/ROADMAP.md) cover fixed points, multiplication, zero, higher contact and conditional entropy. The [737 checks](chapter20/tree/CHECKS.md) include the detector exclusion and a depth-13 census.
