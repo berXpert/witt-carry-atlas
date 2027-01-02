@@ -1,0 +1,25 @@
+{
+  "seed": 104,
+  "reference": "b76712eb711b0acce30fc649a2d955f2b83eb5d338d1345a269ea9f0bffe8d73",
+  "norm": 32.35230963137856,
+  "modes": {
+    "eight": {
+      "digest": "8fae6ebdc0cd424dd44969b86c80e7e685779c5679f951da4229b1fedab88d8a",
+      "norm": 32.279332178182,
+      "distance": 25.572560188507595,
+      "dot": 717.3356948795815
+    },
+    "four": {
+      "digest": "77e96da20c0d5cf8eabd8d2b79935270c9fe63f04d6948a02b324aaa1fdff418",
+      "norm": 32.39995335011717,
+      "distance": 28.57229730495223,
+      "dot": 640.0263711458892
+    },
+    "late": {
+      "digest": "dd5dffd6eb29b0e35429c34ccd2d6807180cfee16a6bd967a635dae096f66ca3",
+      "norm": 32.36878778520666,
+      "distance": 2.014295484645989,
+      "dot": 1045.1764874344344
+    }
+  }
+}

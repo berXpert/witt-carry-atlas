@@ -1,0 +1,1050 @@
+{
+  "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "torch": "2.14.1",
+  "records": [
+    {
+      "seed": 35,
+      "kind": "dense",
+      "checkpoint": "bde2eef223689fa52419ee2bc267d444b35ded54969d68e8b0fec6a21b0b2153",
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 35,
+      "kind": "dense",
+      "checkpoint": "bde2eef223689fa52419ee2bc267d444b35ded54969d68e8b0fec6a21b0b2153",
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 35,
+      "kind": "floor",
+      "checkpoint": "63d6f425b7a114f13618eeb566275312a6f10e8b278eeffb1d948cb6d2e42d59",
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 1.430511474609375e-06,
+          "gradients": 121,
+          "grad": 1.1920928955078125e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 35,
+      "kind": "floor",
+      "checkpoint": "63d6f425b7a114f13618eeb566275312a6f10e8b278eeffb1d948cb6d2e42d59",
+      "windows": "75d7023b3d492a5317e1f9c376aa35a719dae811a60424d60f1cb5f6f8473890",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 9.5367431640625e-07,
+          "gradients": 121,
+          "grad": 1.1920928955078125e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "kind": "dense",
+      "checkpoint": "c4fdbaf4762321c3778138fd754d1d3c5fdcc7a41ab8e01826f8721615d8f65c",
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "kind": "dense",
+      "checkpoint": "c4fdbaf4762321c3778138fd754d1d3c5fdcc7a41ab8e01826f8721615d8f65c",
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "kind": "floor",
+      "checkpoint": "a5189ffb7ab055787e11adfc548a64ba73acf6a4452b16caa079dac9d1dbbe3c",
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 2.384185791015625e-06,
+          "gradients": 121,
+          "grad": 1.1920928955078125e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "kind": "floor",
+      "checkpoint": "a5189ffb7ab055787e11adfc548a64ba73acf6a4452b16caa079dac9d1dbbe3c",
+      "windows": "7720f27d338cff255d5d9ebede318c3577d845a03de0e2cafb73076d3048bb3e",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 2.384185791015625e-06,
+          "gradients": 121,
+          "grad": 2.384185791015625e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 81,
+      "kind": "dense",
+      "checkpoint": "d79ae2e6d323b8f37e21281815a9d9fd1571fa96d0ad217f31e1b750b83d2957",
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 81,
+      "kind": "dense",
+      "checkpoint": "d79ae2e6d323b8f37e21281815a9d9fd1571fa96d0ad217f31e1b750b83d2957",
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 81,
+      "kind": "floor",
+      "checkpoint": "9bb5c29c56227adf3c37655a460251879c5665c41da0d1450194f8cccc843ffc",
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "width": 128,
+      "spans": {
+        "1": {
+          "logits": 9.5367431640625e-07,
+          "gradients": 121,
+          "grad": 1.1920928955078125e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    },
+    {
+      "seed": 81,
+      "kind": "floor",
+      "checkpoint": "9bb5c29c56227adf3c37655a460251879c5665c41da0d1450194f8cccc843ffc",
+      "windows": "6c94402645adfadd7a60a2f91c8ee4c6d005193d02dcf8ee3948ab05a4f703bb",
+      "width": 4,
+      "spans": {
+        "1": {
+          "logits": 2.384185791015625e-06,
+          "gradients": 121,
+          "grad": 1.1920928955078125e-07,
+          "worst": "lm_head.weight"
+        },
+        "2": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "3": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "4": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "5": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "6": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "7": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "8": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "16": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "32": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "64": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "96": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        },
+        "127": {
+          "logits": 0.0,
+          "gradients": 0,
+          "grad": 0.0,
+          "worst": null
+        }
+      }
+    }
+  ]
+}
